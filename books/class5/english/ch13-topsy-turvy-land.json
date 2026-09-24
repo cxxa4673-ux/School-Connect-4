@@ -23,6 +23,16 @@
    "text": "and sleep in beds on the wall,"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Us desh me log kaise chalte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "the sun comes up when the moon goes down"
   },
@@ -35,12 +45,40 @@
    "text": "There birds swim and fishes fly,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "In the poem people walk on their ___   (a) heads  (b) toes  (c) hands",
+     "a": "heads"
+    },
+    {
+     "q": "The poem is full of ___   (a) imagination  (b) history  (c) numbers",
+     "a": "imagination"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "and the cows wear shiny shoes,"
   },
   {
    "type": "p",
    "text": "the children sit in the sky at night"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Machhliyan kya karti hain?",
+     "a": ""
+    },
+    {
+     "q": "Agar tum ulti duniya banao to kya-kya badloge?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -53,15 +91,6 @@
     "shiny - chamakdar",
     "learn - seekhna",
     "funny - mazedaar"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Us desh me log kaise chalte hain?",
-    "Machhliyan kya karti hain?",
-    "Agar tum ulti duniya banao to kya-kya badloge?"
    ]
   },
   {
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "In the poem people walk on their ___",
-       "options": [
-        "heads",
-        "toes",
-        "hands"
-       ],
-       "answer": 0
-      },
-      {
        "q": "In that land, fishes ___",
        "options": [
         "fly",
         "swim in trees",
         "sing"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The poem is full of ___",
-       "options": [
-        "imagination",
-        "history",
-        "numbers"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Kalpana se chhoti cheez bhi mazedaar ban jaati hai."
   }
- ]
+ ],
+ "board_layer": true
 }

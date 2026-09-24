@@ -19,6 +19,16 @@
    "text": "Paani ke bina jeevan sambhav nahi."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Tanke kis kaam aate hain?",
+     "a": "Barish ka paani jama karna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paani ke srot - nadi, talab, kuan, barish."
   },
@@ -122,10 +132,6 @@
       {
        "q": "Sangrah ka matlab likho.",
        "a": "Jama karna."
-      },
-      {
-       "q": "Tanke kis kaam aate hain?",
-       "a": "Barish ka paani jama karna."
       }
      ]
     },
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: ank (numbers) ke saath likho - answers prabhavi hote hain."
   }
- ]
+ ],
+ "board_layer": true
 }

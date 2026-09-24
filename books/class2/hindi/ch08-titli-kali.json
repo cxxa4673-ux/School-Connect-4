@@ -27,6 +27,20 @@
    "text": "Kali khil kar phool banti hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Titli ke pankh kaisa?",
+     "a": ""
+    },
+    {
+     "q": "Kali se kya banta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Titli phool ka ras (nectar) peeti hai."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Titli ke pankh kaisa?",
-    "Kali se kya banta hai?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: rangon ke naam likhne ka abhyas karo."
   }
- ]
+ ],
+ "board_layer": true
 }

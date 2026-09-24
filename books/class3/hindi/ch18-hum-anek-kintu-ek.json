@@ -27,6 +27,20 @@
    "text": "Anek hone me bhi ekta - \"unity in diversity\"."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "\"Anek kintu ek\" ka matlab?",
+     "a": ""
+    },
+    {
+     "q": "Ekta kaise banaye rakhein?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Aapas me prem aur sahyog."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "\"Anek kintu ek\" ka matlab?",
-    "Ekta kaise banaye rakhein?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ko gaakar padho - bhav khulega."
   }
- ]
+ ],
+ "board_layer": true
 }

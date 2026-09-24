@@ -15,12 +15,50 @@
    "text": "Kaun kaun udta hai? Chidiya, titli, patang aur hawai jahaz - sab aasman me!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Patang ko kya chahiye udne ke liye?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pakshi ke pankh hote hain, patang ko hawa chahiye aur hawai jahaz ko itni taakat ki wo hawa me tair sake."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Patang udne ke liye kya chahiye?   (a) hawa aur dori  (b) engine  (c) paani",
+     "a": "hawa aur dori"
+    },
+    {
+     "q": "Hawai jahaz kaun chalata hai?   (a) pilot  (b) driver  (c) teacher",
+     "a": "pilot"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pakshi apne pankh fadfadaate hain; patang ko dori se niyantrit karte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Pakshi kitne pankh se udta hai (bade pakshi)?",
+     "a": ""
+    },
+    {
+     "q": "Hawai jahaz me kitne engine hote hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Patang ko kya chahiye udne ke liye?",
-    "Pakshi kitne pankh se udta hai (bade pakshi)?",
-    "Hawai jahaz me kitne engine hote hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Patang banao",
@@ -90,29 +119,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Patang udne ke liye kya chahiye?",
-       "options": [
-        "hawa aur dori",
-        "engine",
-        "paani"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Pakshi udta hai:",
        "options": [
         "pankh se",
         "cycle se",
         "dori se"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Hawai jahaz kaun chalata hai?",
-       "options": [
-        "pilot",
-        "driver",
-        "teacher"
        ],
        "answer": 0
       }
@@ -148,5 +159,6 @@
    "title": "Yaad rakho",
    "text": "Udhne ke liye halka hona aur sahi santulan zaroori hai - jaise patang me dori."
   }
- ]
+ ],
+ "board_layer": true
 }

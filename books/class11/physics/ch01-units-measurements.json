@@ -15,12 +15,30 @@
    "text": "Units and Measurements - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Maap ke liye ek ittefaqee (standard) rashi (unit) chahiye - isi ko SI system kehte hain."
   },
   {
    "type": "p",
    "text": "SI me 7 mool rashiyein (base quantities): length (metre), mass (kg), time (second), current (ampere), temperature (kelvin), amount (mole), luminous intensity (candela)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Napu ke prakar likho.",
+     "a": "Vyavasthit, yadrichh, vyaktigat (gross)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Vigyanik sankhyankan (scientific notation): 0.00045 m = 4.5 x 10^-4 m."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Dimensional analysis ke 4 upyog likho aur ek udaharan do.",
+     "a": "Sutra jaanch, unit badalna, sambandh nikaalna, kismat (constants) ka dimension."
+    }
+   ]
   },
   {
    "type": "p",
@@ -113,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -167,41 +197,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Napu ke prakar likho.",
-       "a": "Vyavasthit, yadrichh, vyaktigat (gross)."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apni miz (table) ki lambai scale se 3 baar naapo, ausat nikaalo aur napu batao (mm) - 5 line likho.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Naput (error) kam karne ke 2 tarike likho.",
+         "a": "Kaee baar maap lo aur ausat (mean) lo; sahi yantra chuno.",
+         "marks": 2
+        },
+        {
+         "q": "Ek lambai 1.234 m aur chaurai 0.56 m hai - kshetrafal sarthak ankh tak likho.",
+         "a": "0.69 m^2 (2 significant figures).",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Sarthak ankh ke 3 niyam likho.",
-       "a": "Non-zero sab sarthak; zero ke niyam; guna/division me kam ankh."
+       "a": "Non-zero sab sarthak; zero ke niyam; guna/division me kam ankh.",
+       "marks": 2
       },
       {
        "q": "1 light year kitne metre?",
-       "a": "9.46 x 10^15 m."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Dimensional analysis ke 4 upyog likho aur ek udaharan do.",
-       "a": "Sutra jaanch, unit badalna, sambandh nikaalna, kismat (constants) ka dimension."
-      },
-      {
-       "q": "Ek lambai 1.234 m aur chaurai 0.56 m hai - kshetrafal sarthak ankh tak likho.",
-       "a": "0.69 m^2 (2 significant figures)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Naput (error) kam karne ke 2 tarike likho.",
-       "a": "Kaee baar maap lo aur ausat (mean) lo; sahi yantra chuno."
+       "a": "9.46 x 10^15 m.",
+       "marks": 2
       }
      ]
     }
@@ -213,5 +246,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: dimensional formula ki table + significant figures ke niyam - dono yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

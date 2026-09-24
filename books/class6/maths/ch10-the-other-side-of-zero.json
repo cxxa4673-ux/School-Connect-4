@@ -19,12 +19,50 @@
    "text": "Seetak (temperature) -5°C, jaamin par -20, ya karz (loan) -500 rupaye. Ye sab negative sankhyayein hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Negative sankhya kab kaam aati hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Number line par zero ke daayein positive aur baayein negative sankhyayein hoti hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "-7 aur -3 me kaun bada hai?   (a) -3  (b) -7  (c) barabar",
+     "a": "-3"
+    },
+    {
+     "q": "-5°C ka matlab?   (a) paanch degree thanda  (b) paanch degree garam  (c) paanch degree barabar",
+     "a": "paanch degree thanda"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Negative sankhya aage - ka matlab hai ulti disha. Lift me -1 ka matlab hai ek manzil neeche."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "-3 aur -7 me kaun chhota hai?",
+     "a": ""
+    },
+    {
+     "q": "Number line par negative kis taraf hote hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -67,15 +105,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Negative sankhya kab kaam aati hai?",
-    "-3 aur -7 me kaun chhota hai?",
-    "Number line par negative kis taraf hote hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Temperature diary",
@@ -100,29 +129,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "-7 aur -3 me kaun bada hai?",
-       "options": [
-        "-3",
-        "-7",
-        "barabar"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Zero ke daayein kya hota hai?",
        "options": [
         "positive",
         "negative",
         "kuch nahi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "-5°C ka matlab?",
-       "options": [
-        "paanch degree thanda",
-        "paanch degree garam",
-        "paanch degree barabar"
        ],
        "answer": 0
       }
@@ -158,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Negative sankhya ulti disha batati hai - zero se door = chhoti."
   }
- ]
+ ],
+ "board_layer": true
 }

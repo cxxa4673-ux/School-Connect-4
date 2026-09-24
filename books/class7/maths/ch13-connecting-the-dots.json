@@ -19,12 +19,50 @@
    "text": "Graph paper par do lakeerein kheenchte hain - x-aksh (horizontal) aur y-aksh (vertical). Unka milan-bindu mool-bindu (origin) hota hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Coordinates (4, 3) ka matlab kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek bindu ko (x, y) se likhte hain - ise nirdeshank (coordinates) kehte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "(5, 2) me x kya hai?   (a) 5  (b) 2  (c) 7",
+     "a": "5"
+    },
+    {
+     "q": "(0, 4) kahan hoga?   (a) y-aksh par  (b) x-aksh par  (c) mool-bindu par",
+     "a": "y-aksh par"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Do nirdeshankon ke beech doori nikaalne ke liye Pythagoras pramey lagta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Mool-bindu kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "X-aksh aur Y-aksh me farak batao.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -61,15 +99,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Coordinates (4, 3) ka matlab kya hai?",
-    "Mool-bindu kya hota hai?",
-    "X-aksh aur Y-aksh me farak batao."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Plot my city",
@@ -94,29 +123,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "(5, 2) me x kya hai?",
-       "options": [
-        "5",
-        "2",
-        "7"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Mool-bindu ke nirdeshank?",
        "options": [
         "(0,0)",
         "(1,1)",
         "(0,1)"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "(0, 4) kahan hoga?",
-       "options": [
-        "y-aksh par",
-        "x-aksh par",
-        "mool-bindu par"
        ],
        "answer": 0
       }
@@ -152,5 +163,6 @@
    "title": "Yaad rakho",
    "text": "Pehle x, phir y - nirdeshank padhne ka kram yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

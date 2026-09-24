@@ -19,6 +19,16 @@
    "text": "Apna password kisi ko na batao."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+     "a": "Ek zaroori shabd: password"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ajnabi (stranger) se online baat nahi."
   },
@@ -117,10 +127,6 @@
       {
        "q": "Safe Computer Use ke bare me ek line likho.",
        "a": "Apna password kisi ko na batao"
-      },
-      {
-       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-       "a": "Ek zaroori shabd: password"
       }
      ]
     },
@@ -158,5 +164,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "board_layer": true
 }

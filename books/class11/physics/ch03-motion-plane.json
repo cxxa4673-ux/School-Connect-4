@@ -15,12 +15,30 @@
    "text": "Motion in a Plane - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan."
   },
   {
    "type": "p",
    "text": "Vector jodne ka niyam: triangle aur parallelogram law."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Vector ke 2 components likho.",
+     "a": "Ax = A cos theta, Ay = A sin theta."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Vector (cross) product: A x B = AB sin(theta) - bal-ghurn (torque) me."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kyun 45° par paris adhiktam hota hai - samjhao.",
+     "a": "sin 2theta max = 1 jab 2theta = 90°, isliye theta = 45°."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +135,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,41 +191,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Vector ke 2 components likho.",
-       "a": "Ax = A cos theta, Ay = A sin theta."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ek gend ko alag konon par uchhaalo (30°, 45°, 60°) - kaun sabse door jaati hai? 5 line likho.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Cricket me sixer maarna kaunsa kona hai - 2 line likho.",
+         "a": "Apne shabdon me likho: Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan. Vector jodne ka niyam: triangle aur parallelogram law.",
+         "marks": 2
+        },
+        {
+         "q": "Ek ball 20 m/s se 30° par uchhaali gayi. Udaan samay, unchai aur paris nikaalo (g = 10).",
+         "a": "T = 2 s, H = 5 m, R = 20 sqrt(3) = 34.6 m.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Dot product ka sutra?",
-       "a": "AB cos theta."
+       "a": "AB cos theta.",
+       "marks": 2
       },
       {
        "q": "Vritt gati me bal kis taraf?",
-       "a": "Kendra ki taraf."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ek ball 20 m/s se 30° par uchhaali gayi. Udaan samay, unchai aur paris nikaalo (g = 10).",
-       "a": "T = 2 s, H = 5 m, R = 20 sqrt(3) = 34.6 m."
-      },
-      {
-       "q": "Kyun 45° par paris adhiktam hota hai - samjhao.",
-       "a": "sin 2theta max = 1 jab 2theta = 90°, isliye theta = 45°."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Cricket me sixer maarna kaunsa kona hai - 2 line likho.",
-       "a": "Apne shabdon me likho: Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan. Vector jodne ka niyam: triangle aur parallelogram law."
+       "a": "Kendra ki taraf.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +240,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: projectile ke teen sutra (T, H, R) aur vector product - numerical me pakke karo."
   }
- ]
+ ],
+ "board_layer": true
 }

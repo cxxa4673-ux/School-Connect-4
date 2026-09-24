@@ -15,12 +15,30 @@
    "text": "Bharat ka duniya se jod - vyapar, vichaar aur safar!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se."
   },
   {
    "type": "p",
    "text": "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Buddhism Japan kaise pahuncha?",
+     "a": "Bharat se, samudri/sthal raste, bhikshuon dwara."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,10 +122,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,28 +169,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Seal kis sabhyata ke milte hain?",
-       "a": "Harappan sabhyata."
+       "a": "Harappan sabhyata.",
+       "marks": 2
       },
       {
-       "q": "Buddhism Japan kaise pahuncha?",
-       "a": "Bharat se, samudri/sthal raste, bhikshuon dwara."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Bharat aur duniya ke vyapar ke 5 point likho.",
-       "a": "Masale, kapda, ratna, sona, bandargah."
+       "a": "Masale, kapda, ratna, sona, bandargah.",
+       "marks": 2
       },
       {
        "q": "Bharat se kaun se vichaar baahar gaye - 5 line.",
-       "a": "Buddhism, ganit, shunya, ayurved, kala."
+       "a": "Buddhism, ganit, shunya, ayurved, kala.",
+       "marks": 2
       }
      ]
     }
@@ -182,5 +198,6 @@
    "title": "Yaad rakho",
    "text": "Bharat sada se duniya se juda raha - vyapar aur vichaar se."
   }
- ]
+ ],
+ "board_layer": true
 }

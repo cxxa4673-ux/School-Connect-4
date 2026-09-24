@@ -19,12 +19,50 @@
    "text": "Ladakh me bahut thand hoti hai. Wahan ghar patthar, mitti aur lakdi se bante hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ladakh ke ghar kaise bante hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chhat patti/ghaas se hoti hai aur deewarein andar se lakdi se - taaki garm rahein."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Ladakh me ghar kis se bante hain?   (a) patthar aur mitti  (b) sirf steel  (c) kagaz",
+     "a": "patthar aur mitti"
+    },
+    {
+     "q": "Nomadic log kya lekar chalte hain?   (a) tambu  (b) ghar  (c) dukan",
+     "a": "tambu"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch log ghoomnus (nomadic) hote hain - wo apne tambu (taap-e) ke saath ek jagah se doosri jagah jaate hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ghar me khidkiyan chhoti kyun hoti hain?",
+     "a": ""
+    },
+    {
+     "q": "Tumhare ilaake ke ghar kis cheez se bante hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -60,15 +98,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ladakh ke ghar kaise bante hain?",
-    "Ghar me khidkiyan chhoti kyun hoti hain?",
-    "Tumhare ilaake ke ghar kis cheez se bante hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "House types",
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Ladakh me ghar kis se bante hain?",
-       "options": [
-        "patthar aur mitti",
-        "sirf steel",
-        "kagaz"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Ghar me khidkiyan chhoti kyun?",
        "options": [
         "thand se bachne ke liye",
         "kam light ke liye",
         "kharcha bachane"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Nomadic log kya lekar chalte hain?",
-       "options": [
-        "tambu",
-        "ghar",
-        "dukan"
        ],
        "answer": 0
       }
@@ -151,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Ghar wahi achha jahan mausam se bacha ja sake."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Moving Charges and Magnetism - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Chumbakiya kshetra B; dhaara lekar chalne wale taar ke aas-paas chumbakiya kshetra banta hai."
   },
   {
    "type": "p",
    "text": "Biot-Savart ka niyam: dB = (mu0/4pi) I dl sin theta / r^2."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ampere ka niyam likho.",
+     "a": "Kul B.dl = mu0 I (enclosed)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Bala-kumbh (solenoid) ke andar B = mu0 n I."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Dhaara loop ka magnetic moment ka sutra likho aur 20 turn, 0.1 A, 0.02 m^2 ke liye nikaalo.",
+     "a": "m = N I A = 0.04 A m^2."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chumbakiya bal: F = q v B sin theta; F = B I L sin theta."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Dhaara loop (current loop) chumbakiya dvi-dhruv ki tarah - moment m = N I A."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Motor aur generator ke kaam me farak samjhao.",
+     "a": "Bijli se gati; gati se bijli."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +201,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Ampere ka niyam likho.",
-       "a": "Kul B.dl = mu0 I (enclosed)."
-      },
-      {
        "q": "Galvanometer ka upyog?",
-       "a": "Chhoti dhaara naapna."
+       "a": "Chhoti dhaara naapna.",
+       "marks": 2
       },
       {
        "q": "Ampere aur voltmeter me farak.",
-       "a": "Ammeter shreni me, voltmeter samantar me."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Ammeter shreni me, voltmeter samantar me.",
+       "marks": 2
+      },
       {
        "q": "2 A dhaara wale lamba taar se 20 cm door B nikaalo.",
-       "a": "B = 2 x 10^-6 T."
+       "a": "B = 2 x 10^-6 T.",
+       "marks": 2
       },
-      {
-       "q": "Dhaara loop ka magnetic moment ka sutra likho aur 20 turn, 0.1 A, 0.02 m^2 ke liye nikaalo.",
-       "a": "m = N I A = 0.04 A m^2."
-      },
-      {
-       "q": "Motor aur generator ke kaam me farak samjhao.",
-       "a": "Bijli se gati; gati se bijli."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
       {
        "q": "Compass kahan kaam aata hai - 4 line likho.",
-       "a": "Disha (direction) jaanne ke liye."
+       "a": "Disha (direction) jaanne ke liye.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +235,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Biot-Savart, Ampere aur bal ke sutra - numerical me pakke."
   }
- ]
+ ],
+ "board_layer": true
 }

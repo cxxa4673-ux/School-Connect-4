@@ -19,6 +19,16 @@
    "text": "Taapman (temperature) batata hai ki cheez kitni garam ya thandi hai - unit degree Celsius (°C)."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Taapman ki unit kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Thermometer me paara (mercury) ya alcohol hota hai jo garam hone par badhta hai - isse padha jaata hai."
   },
@@ -31,12 +41,40 @@
    "text": "Bukhar (fever) matlab sharir ka taapman 37 °C se zyada - usi se bimari ka pata chalta hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sharir ka taapman?   (a) 37 °C  (b) 100 °C  (c) 0 °C",
+     "a": "37 °C"
+    },
+    {
+     "q": "Taapman naapne ka yantra?   (a) thermometer  (b) scale  (c) ghadi",
+     "a": "thermometer"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Thermometer ko ragad kar saaf karo, bulb ko chhuo mat, aur padhte waqt aankh seedhi rakho."
   },
   {
    "type": "p",
    "text": "Kuch cheezein garam aur thandi ek saath ho sakti hain - jaise dhoop me chair ka loha garam aur lakdi thanda."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Clinical thermometer ki range kitni hai?",
+     "a": ""
+    },
+    {
+     "q": "Thermometer padhne ka sahi tarika kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Taapman ki unit kya hai?",
-    "Clinical thermometer ki range kitni hai?",
-    "Thermometer padhne ka sahi tarika kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Water temperature",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Sharir ka taapman?",
-       "options": [
-        "37 °C",
-        "100 °C",
-        "0 °C"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Barf ghalne ka taapman?",
        "options": [
         "0 °C",
         "100 °C",
         "37 °C"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Taapman naapne ka yantra?",
-       "options": [
-        "thermometer",
-        "scale",
-        "ghadi"
        ],
        "answer": 0
       }
@@ -163,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Haath hamesha sach nahi bolta - thermometer sach bolta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

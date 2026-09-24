@@ -25,6 +25,16 @@
    "text": "Lalu and Peelu were two little parrots."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "How did the parrots feel in the rain?",
+     "a": "They sat close together and sang - they felt cosy."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Lalu was red. Peelu was yellow."
   },
@@ -137,10 +147,6 @@
       {
        "q": "What did Peelu like to eat?",
        "a": "Ripe bananas."
-      },
-      {
-       "q": "How did the parrots feel in the rain?",
-       "a": "They sat close together and sang - they felt cosy."
       }
      ]
     },
@@ -165,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Red = laal, Yellow = peela. Dost ke saath sab mausam achhe lagte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

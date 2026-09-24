@@ -23,6 +23,16 @@
    "text": "Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Asset aur liability me farak.",
+     "a": "Jo milkiyat hai vs jo dena hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Basic shabdaavali: capital, drawings, assets, liabilities, revenue, expense."
   },
@@ -35,12 +45,32 @@
    "text": "Lekha-pustika (books): journal, ledger, trial balance."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Rupaye 50,000 se vyapar shuru - journal entry likho.",
+     "a": "Cash A/c Dr. 50,000; To Capital A/c 50,000."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Journal entry ka niyam: personal, real aur nominal accounts."
   },
   {
    "type": "p",
    "text": "Prakaran (GAAP) aur accounting ke 4 aadhar: going concern, consistency, accrual, materiality."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Trial balance ke 3 labh likho.",
+     "a": "Arithmetic check, ledger accuracy, statement base."
+    }
+   ]
   },
   {
    "type": "p",
@@ -160,10 +190,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Asset aur liability me farak.",
-       "a": "Jo milkiyat hai vs jo dena hai."
-      },
-      {
        "q": "Accounting ka ek aadhar likho.",
        "a": "Accrual - jab hua tab likho."
       },
@@ -177,16 +203,8 @@
      "name": "C. Thode bade jawab",
      "items": [
       {
-       "q": "Rupaye 50,000 se vyapar shuru - journal entry likho.",
-       "a": "Cash A/c Dr. 50,000; To Capital A/c 50,000."
-      },
-      {
        "q": "Kharida furniture 10,000 - entry likho.",
        "a": "Furniture A/c Dr. 10,000; To Cash 10,000."
-      },
-      {
-       "q": "Trial balance ke 3 labh likho.",
-       "a": "Arithmetic check, ledger accuracy, statement base."
       }
      ]
     },
@@ -207,5 +225,6 @@
    "title": "Yaad rakho",
    "text": "Exam tip: entry likhne ke baad debit = credit zaroor milao - yahin marks kat te hain."
   }
- ]
+ ],
+ "board_layer": true
 }

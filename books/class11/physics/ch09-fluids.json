@@ -15,12 +15,30 @@
    "text": "Mechanical Properties of Fluids - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Drav (fluid) me saila (dam) aur dabav (pressure) - dabav P = F/A; gehrai par dabav P = rho g h."
   },
   {
    "type": "p",
    "text": "Pascal ka niyam: dabav har disha me barabar - hydraulic lift isi par chalti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Hydraulic lift kaise chalti hai?",
+     "a": "Pascal niyam - chhote piston par bal."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Satal (streamline) pravah aur vikshubdh (turbulent) pravah me farak."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Reynolds number kya batata hai?",
+     "a": "Pravah satal ya vikshubdh."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Satalta ka samikaran (equation of continuity): A1 v1 = A2 v2 - pipe patli to chaal tez."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Shyyanata (viscosity): drav ki andar ki ragad; Stokes ka niyam F = 6 pi eta r v."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Bernoulli ka ek upyog vistar se likho (aeroplane ka pal).",
+     "a": "Upar tez hawa, kam dabav, upar lift."
+    }
+   ]
   },
   {
    "type": "p",
@@ -113,10 +151,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -167,45 +207,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Hydraulic lift kaise chalti hai?",
-       "a": "Pascal niyam - chhote piston par bal."
-      },
       {
        "q": "Kiranta (capillary) kya hai?",
-       "a": "Patli nali me drav ka upar chadhna."
+       "a": "Patli nali me drav ka upar chadhna.",
+       "marks": 2
       },
       {
-       "q": "Reynolds number kya batata hai?",
-       "a": "Pravah satal ya vikshubdh."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Ek 0.5 m^3 lakdi paani me tairi hai - aplavan bal nikaalo (rho = 1000 kg/m^3, g = 10).",
-       "a": "F = rho V g = 1000 x 0.5 x 10 = 5000 N."
+       "a": "F = rho V g = 1000 x 0.5 x 10 = 5000 N.",
+       "marks": 2
       },
       {
        "q": "5 m gehre paani me dabav nikaalo (rho = 1000, g = 10).",
-       "a": "P = 50,000 Pa = 50 kPa."
+       "a": "P = 50,000 Pa = 50 kPa.",
+       "marks": 2
       },
       {
-       "q": "Bernoulli ka ek upyog vistar se likho (aeroplane ka pal).",
-       "a": "Upar tez hawa, kam dabav, upar lift."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Jimmed (dam) ki deewar niche mote kyun? - 4 line likho.",
-       "a": "Gehrai par dabav zyada hota hai."
+       "a": "Gehrai par dabav zyada hota hai.",
+       "marks": 2
       }
      ]
     }
@@ -217,5 +241,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Archimedes aur Bernoulli - dono ke statements + numerical."
   }
- ]
+ ],
+ "board_layer": true
 }

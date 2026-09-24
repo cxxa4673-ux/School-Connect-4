@@ -15,8 +15,36 @@
    "text": "Subah sooraj nikalta hai, raat me chaand. Bade ghadi dekhte hain. Chalo time ke baare me seekhein."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Ek din me kitne ghante hote hain?   (a) 12  (b) 24  (c) 7",
+     "a": "24"
+    },
+    {
+     "q": "Ek saath me kitne minute hote hain?   (a) 30  (b) 60  (c) 100",
+     "a": "60"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Din aur raat milkar ek din banate hain. Ghadi par hum dekhte hain ki kitna time hua. Ghadi me do sui hoti hain - chhoti sui ghanta batati hai, lambi sui minute batati hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Subah pehle kya karte ho - brush ya nashta?",
+     "a": ""
+    },
+    {
+     "q": "Ek hafte me kitne din hote hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "clock",
@@ -34,15 +62,6 @@
     "Ek din me 24 ghante hote hain.",
     "Ek saath me 60 minute hote hain.",
     "Hafte ke 7 din: Somvar, Mangalvar, Budhvar, Guruvar, Shukravar, Shanivar, Ravivar."
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tum kitne baje school jaate ho?",
-    "Subah pehle kya karte ho - brush ya nashta?",
-    "Ek hafte me kitne din hote hain?"
    ]
   },
   {
@@ -70,15 +89,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Ek din me kitne ghante hote hain?",
-       "options": [
-        "12",
-        "24",
-        "7"
-       ],
-       "answer": 1
-      },
-      {
        "q": "Hafte me kitne din hote hain?",
        "options": [
         "5",
@@ -86,15 +96,6 @@
         "7"
        ],
        "answer": 2
-      },
-      {
-       "q": "Ek saath me kitne minute hote hain?",
-       "options": [
-        "30",
-        "60",
-        "100"
-       ],
-       "answer": 1
       }
      ]
     },
@@ -130,5 +131,6 @@
    "title": "Yaad rakho",
    "text": "24 ghante = 1 din. 7 din = 1 hafta. Chhoti sui ghanta, lambi sui minute batati hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Bachche jhule (swing) par jhoolte hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Bachche jhule (swing) par jhoolte hain. Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
   },
@@ -117,10 +127,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Bachche jhule (swing) par jhoolte hain. Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Bachche jhule (swing) par jhoolte hain. Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
       }
@@ -156,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ko gaakar padho - maza aayega."
   }
- ]
+ ],
+ "board_layer": true
 }

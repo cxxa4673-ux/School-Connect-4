@@ -19,6 +19,16 @@
    "text": "Curlylocks was a little girl with lovely curls."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did Curlylocks enter the house?",
+     "a": "Because the door was open and she was tired and hungry."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One day she walked into the forest and found a house."
   },
@@ -117,10 +127,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did Curlylocks enter the house?",
-       "a": "Because the door was open and she was tired and hungry."
-      },
-      {
        "q": "What should she have done instead?",
        "a": "She should have knocked and asked."
       }
@@ -143,5 +149,6 @@
    "title": "Yaad rakho",
    "text": "Kisi ke ghar me bina poochhe mat jao - pehle darwaza khatkhato."
   }
- ]
+ ],
+ "board_layer": true
 }

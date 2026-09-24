@@ -27,6 +27,20 @@
    "text": "Patra se door rehne wale se baat hoti hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Patra me pehle kya likhte hain?",
+     "a": ""
+    },
+    {
+     "q": "Patra kise likh sakte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Patra likhne se bhasha sudharti hai."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Patra me pehle kya likhte hain?",
-    "Patra kise likh sakte hain?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: patra likhne ke baad ek baar padho - galti sudhro."
   }
- ]
+ ],
+ "board_layer": true
 }

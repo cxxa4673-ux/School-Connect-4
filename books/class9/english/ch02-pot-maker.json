@@ -15,8 +15,26 @@
    "text": "Unit 2"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "p",
    "text": "Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "\"Artisan\" ka matlab likho.",
+     "a": "Kaarigar, haath se kaam karne wala."
+    }
+   ]
   },
   {
    "type": "p",
@@ -25,6 +43,16 @@
   {
    "type": "p",
    "text": "Kumbhar ne kaha - \"Machine sasti banayegi, par kala nahi sikha degi.\""
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kumbhar ki kala aur machine me 4 farak likho.",
+     "a": "Haath ki nakkashi, mitti, samay, aur design."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +126,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -134,28 +164,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "\"Artisan\" ka matlab likho.",
-       "a": "Kaarigar, haath se kaam karne wala."
-      },
       {
        "q": "Shram ka samman kyun zaroori hai?",
-       "a": "Har kaam se samaj chalta hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Kumbhar ki kala aur machine me 4 farak likho.",
-       "a": "Haath ki nakkashi, mitti, samay, aur design."
+       "a": "Har kaam se samaj chalta hai.",
+       "marks": 2
       },
       {
        "q": "Apne aas-paas ke 3 kaarigaron ke naam likho aur unka kaam.",
-       "a": "Apne shabdon me likho: Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai. Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\""
+       "a": "Apne shabdon me likho: Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai. Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\"",
+       "marks": 2
       }
      ]
     }
@@ -167,5 +188,6 @@
    "title": "Yaad rakho",
    "text": "Har mehnat ka apna samman - kaarigari ko zinda rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

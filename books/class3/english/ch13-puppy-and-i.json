@@ -23,6 +23,16 @@
    "text": "he wagged his tail and asked to play."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Puppy ne poochh hila kar kya kaha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "We ran in the field, we rolled in the grass,"
   },
@@ -35,12 +45,40 @@
    "text": "He licked my hand, I gave him bread,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The puppy wagged his ___   (a) tail  (b) ear  (c) paw",
+     "a": "tail"
+    },
+    {
+     "q": "The puppy is a friend so ___   (a) true  (b) silly  (c) slow",
+     "a": "true"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "he put his warm head on my bed."
   },
   {
    "type": "p",
    "text": "A puppy is a friend so true -"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dost ne puppy ko kya diya?",
+     "a": ""
+    },
+    {
+     "q": "Puppy kaisa dost hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -51,15 +89,6 @@
    "path": "books/assets/illus/an-cat-dog.jpg",
    "caption": "Billi aur kutta - saath khelte hue.",
    "frac": 0.86
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Puppy ne poochh hila kar kya kaha?",
-    "Dost ne puppy ko kya diya?",
-    "Puppy kaisa dost hai?"
-   ]
   },
   {
    "type": "box",
@@ -87,29 +116,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The puppy wagged his ___",
-       "options": [
-        "tail",
-        "ear",
-        "paw"
-       ],
-       "answer": 0
-      },
-      {
        "q": "They chased a ___",
        "options": [
         "leaf",
         "car",
         "bus"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The puppy is a friend so ___",
-       "options": [
-        "true",
-        "silly",
-        "slow"
        ],
        "answer": 0
       }
@@ -145,5 +156,6 @@
    "title": "Yaad rakho",
    "text": "Paltu jaanwar apne ho jaate hain - unki dekhbhal karo."
   }
- ]
+ ],
+ "board_layer": true
 }

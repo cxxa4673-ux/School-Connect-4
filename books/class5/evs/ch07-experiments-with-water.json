@@ -15,12 +15,50 @@
    "text": "Paani me cheezein tairti hain ya doobti hain - chalo experiment karein!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kaun si cheezein paani me tairti hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch cheezein paani me tairti hain (plastic ki gend, lakdi) aur kuch doob jaati hain (patthar, loha)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Lakdi paani me ___   (a) tairti hai  (b) doob jaati hai  (c) ghal jaati hai",
+     "a": "tairti hai"
+    },
+    {
+     "q": "Tel paani par ___   (a) upar aata hai  (b) neeche jaata hai  (c) ghalta hai",
+     "a": "upar aata hai"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Namak paani me ghul jaata hai. Ret nahi ghalti - wo neeche baith jaati hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Namak paani me kahan gaya?",
+     "a": ""
+    },
+    {
+     "q": "Tel paani me upar kyun aata hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -60,15 +98,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kaun si cheezein paani me tairti hain?",
-    "Namak paani me kahan gaya?",
-    "Tel paani me upar kyun aata hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Float or sink",
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Lakdi paani me ___",
-       "options": [
-        "tairti hai",
-        "doob jaati hai",
-        "ghal jaati hai"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Namak paani me ___",
        "options": [
         "ghalta hai",
         "doobta hai",
         "tairta hai"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Tel paani par ___",
-       "options": [
-        "upar aata hai",
-        "neeche jaata hai",
-        "ghalta hai"
        ],
        "answer": 0
       }
@@ -151,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Experiment karne se sawaal ka jawaab khud milta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

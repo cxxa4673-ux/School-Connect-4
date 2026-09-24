@@ -19,6 +19,16 @@
    "text": "Birbal ke jeevan par aadharit sakshatkar (interview) natak."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Birbal kaun the?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Birbal ki buddhi aur sahas."
   },
@@ -33,6 +43,20 @@
   {
    "type": "p",
    "text": "Natak me patra aur samvad ka mahatva."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Wo kis baat me mashhoor the?",
+     "a": ""
+    },
+    {
+     "q": "Natak ka andaaz kaisa hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -61,15 +85,6 @@
    "widths": [
     170,
     313
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Birbal kaun the?",
-    "Wo kis baat me mashhoor the?",
-    "Natak ka andaaz kaisa hai?"
    ]
   },
   {
@@ -159,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: natak me patra aur stage direction likho."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,8 +15,26 @@
    "text": "Vritt (circle) aur uske bhag - jya, chhap aur kon."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai."
+  },
+  {
    "type": "p",
    "text": "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sabse badi jya kaun hoti hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,40 @@
    "text": "Ek hi chhap (arc) ke kon kendra par dugne hote hain (central angle = 2 x inscribed angle)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sabse badi jya?   (a) vyas  (b) trijya  (c) chhap",
+     "a": "vyas"
+    },
+    {
+     "q": "Kendra kon aur chhap kon me sambandh?   (a) kendra dugna  (b) barabar  (c) aadha",
+     "a": "kendra dugna"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ardhvritt (semicircle) ka kon 90 degree hota hai."
   },
   {
    "type": "p",
    "text": "Cyclic quadrilateral ke sammukh konon ka jod 180 degree."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Semicircle ka kon kitna?",
+     "a": ""
+    },
+    {
+     "q": "Cyclic quadrilateral ke konon ka jod?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -82,15 +128,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sabse badi jya kaun hoti hai?",
-    "Semicircle ka kon kitna?",
-    "Cyclic quadrilateral ke konon ka jod?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Circle design",
@@ -109,21 +146,14 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Sabse badi jya?",
-       "options": [
-        "vyas",
-        "trijya",
-        "chhap"
-       ],
-       "answer": 0
-      },
       {
        "q": "Semicircle ka kon?",
        "options": [
@@ -132,41 +162,33 @@
         "60"
        ],
        "answer": 0
-      },
-      {
-       "q": "Kendra kon aur chhap kon me sambandh?",
-       "options": [
-        "kendra dugna",
-        "barabar",
-        "aadha"
-       ],
-       "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Vyas aur trijya ka sambandh likho.",
-       "a": "d = 2r."
+       "a": "d = 2r.",
+       "marks": 2
       },
       {
        "q": "Cyclic quadrilateral ke sammukh kon?",
-       "a": "Jod 180 degree."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Jod 180 degree.",
+       "marks": 2
+      },
       {
        "q": "Trijya 10 cm, kendra se jya ki doori 6 cm - jya nikaalo.",
-       "a": "Aadhi jya = 8 cm, jya = 16 cm."
+       "a": "Aadhi jya = 8 cm, jya = 16 cm.",
+       "marks": 2
       },
       {
        "q": "Ek vritt me barabar jya barabar chhap katati hain - kaaran likho.",
-       "a": "Kendra se saman doori par jya barabar hoti hain."
+       "a": "Kendra se saman doori par jya barabar hoti hain.",
+       "marks": 2
       }
      ]
     }
@@ -178,5 +200,6 @@
    "title": "Yaad rakho",
    "text": "Kendra se lamb jya ko aadha karta hai - yeh sabse zyada kaam aata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

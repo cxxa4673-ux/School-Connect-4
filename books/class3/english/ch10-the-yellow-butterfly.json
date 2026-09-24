@@ -19,6 +19,16 @@
    "text": "A yellow butterfly flew into Sonu’s garden."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Name two flowers from the story.",
+     "a": "Marigold and rose (also jasmine)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "It sat on a marigold, then on a rose, then on a white jasmine."
   },
@@ -148,10 +158,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Name two flowers from the story.",
-       "a": "Marigold and rose (also jasmine)."
-      },
-      {
        "q": "Why did Sonu not touch the eggs?",
        "a": "So that they would grow into butterflies safely."
       }
@@ -174,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Titli ko pakadna nahi - uska ghar uske bagiche me hai."
   }
- ]
+ ],
+ "board_layer": true
 }

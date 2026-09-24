@@ -19,6 +19,16 @@
    "text": "Tesu (palash flower) raja bazaar me - rangon ka mel."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Tyohaar ke naam likho.",
+     "a": "Holi, Diwali, Id, Christmas."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Tesu ke phool se rang (colour) banta hai - holi."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Tyohaar ke naam likho.",
-       "a": "Holi, Diwali, Id, Christmas."
-      },
-      {
        "q": "Rangon ke 3 naam likho.",
        "a": "Laal, peela, hara."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: tyohaar aur unke mahine yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

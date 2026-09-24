@@ -15,12 +15,30 @@
    "text": "Plant Kingdom - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae."
   },
   {
    "type": "p",
    "text": "Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Podhon ke samooh ko kram me likho aur har ek ki visheshta batao.",
+     "a": "Algae, bryophyte, pteridophyte, gymnosperm, angiosperm."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +121,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,41 +177,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Bryophyte ka ek udaharan likho.",
-       "a": "Moss (shaiv)."
+       "a": "Moss (shaiv).",
+       "marks": 2
       },
       {
        "q": "Angiosperms ke 2 varga likho.",
-       "a": "Dicot aur monocot."
+       "a": "Dicot aur monocot.",
+       "marks": 2
       },
       {
        "q": "Algae ka arthik mahatva likho.",
-       "a": "Khaana, agar, dawa."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Podhon ke samooh ko kram me likho aur har ek ki visheshta batao.",
-       "a": "Algae, bryophyte, pteridophyte, gymnosperm, angiosperm."
+       "a": "Khaana, agar, dawa.",
+       "marks": 2
       },
       {
        "q": "Gymnosperm aur angiosperm me 5 farak likho.",
-       "a": "Beej khaal, phool, samvahan, vriddhi, vividhta."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Beej khaal, phool, samvahan, vriddhi, vividhta.",
+       "marks": 2
+      },
       {
        "q": "Apne ghar ke 3 podhe - monocot ya dicot? Kaise pehchaana?",
-       "a": "Beej patti ki ginti se."
+       "a": "Beej patti ki ginti se.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +216,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: podh samooh ke kram aur udaharan - table bana kar yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

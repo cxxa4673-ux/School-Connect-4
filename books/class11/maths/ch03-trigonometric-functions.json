@@ -15,12 +15,30 @@
    "text": "Trigonometric Functions - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Kona (angle) radian aur degree me; 180° = pi radian."
   },
   {
    "type": "p",
    "text": "Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Agar sin theta = 3/5 ho to cos theta aur tan theta nikaalo (pratham chaturth me).",
+     "a": "cos = 4/5, tan = 3/4."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Yog aur antar ke sutra: sin(A + B), cos(A - B), tan(A + B)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek 30 m unchai ke mubarak (tower) ka shikhar 60° par dikhta hai kitni door se? ",
+     "a": "tan 60 = 30/d -> d = 30/sqrt3 = 10 sqrt3 lagbhag 17.3 m."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +135,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +191,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apne school ke gate se ek unchai (flag pole) ka kona andaza karo - tan se unchai nikaalo. 5 line.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Sin aur cos ka graaf ek saath banao.",
+         "a": "Apne shabdon me likho: Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot.",
+         "marks": 2
+        },
+        {
+         "q": "sin 75° ka maan nikaalo.",
+         "a": "sin(45 + 30) = (sqrt6 + sqrt2)/4 lagbhag 0.966.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Radian aur degree ka sambandh likho.",
-       "a": "180° = pi radian."
+       "a": "180° = pi radian.",
+       "marks": 2
       },
       {
        "q": "1 + tan^2 theta = ?",
-       "a": "sec^2 theta."
+       "a": "sec^2 theta.",
+       "marks": 2
       },
       {
        "q": "sin 90° aur cos 0° ka maan?",
-       "a": "Dono 1."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Agar sin theta = 3/5 ho to cos theta aur tan theta nikaalo (pratham chaturth me).",
-       "a": "cos = 4/5, tan = 3/4."
-      },
-      {
-       "q": "sin 75° ka maan nikaalo.",
-       "a": "sin(45 + 30) = (sqrt6 + sqrt2)/4 lagbhag 0.966."
-      },
-      {
-       "q": "Ek 30 m unchai ke mubarak (tower) ka shikhar 60° par dikhta hai kitni door se? ",
-       "a": "tan 60 = 30/d -> d = 30/sqrt3 = 10 sqrt3 lagbhag 17.3 m."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Sin aur cos ka graaf ek saath banao.",
-       "a": "Apne shabdon me likho: Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot."
+       "a": "Dono 1.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +245,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: teen mool identity aur 2A ke sutra - trigonometry ki reedh."
   }
- ]
+ ],
+ "board_layer": true
 }

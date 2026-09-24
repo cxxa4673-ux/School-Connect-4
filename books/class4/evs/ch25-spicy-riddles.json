@@ -15,12 +15,50 @@
    "text": "Kaun si cheez kaali hai par khane me laal? Mirch! Chalo paheliyan bujho."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Masale kya kaam aate hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Masale khaane ka swaad badhate hain. Haldi, mirch, dhaniya, jeera, adrak - sab rasoi me hote hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Haldi ka rang kaisa hota hai?   (a) peela  (b) kaala  (c) hara",
+     "a": "peela"
+    },
+    {
+     "q": "Masale khaane me kya badhate hain?   (a) swaad  (b) rang  (c) paani",
+     "a": "swaad"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch masale dawa me bhi kaam aate hain - jaise haldi ghaav par, adrak khansi me."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Haldi kis rang ki hoti hai?",
+     "a": ""
+    },
+    {
+     "q": "Kaun sa masala dawa me bhi kaam aata hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Masale kya kaam aate hain?",
-    "Haldi kis rang ki hoti hai?",
-    "Kaun sa masala dawa me bhi kaam aata hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Masala dhoondo",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Haldi ka rang kaisa hota hai?",
-       "options": [
-        "peela",
-        "kaala",
-        "hara"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kaun sa masala khansi me kaam aata hai?",
        "options": [
         "adrak",
         "namak",
         "cheeni"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Masale khaane me kya badhate hain?",
-       "options": [
-        "swaad",
-        "rang",
-        "paani"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Masale thoda-thoda - zyada mirch se pet kharab hota hai."
   }
- ]
+ ],
+ "board_layer": true
 }

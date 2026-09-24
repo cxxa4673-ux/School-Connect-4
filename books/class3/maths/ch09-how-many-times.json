@@ -15,8 +15,36 @@
    "text": "Table yaad karo - 2 se 10 tak! Guna se hisaab turant hota hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "6 x 4 = ?   (a) 20  (b) 24  (c) 28",
+     "a": "24"
+    },
+    {
+     "q": "9 x 10 = ?   (a) 19  (b) 90  (c) 99",
+     "a": "90"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Guna baar-baar jodne ka chhota tarika hai. 4 x 5 = 20 ka matlab 5 + 5 + 5 + 5."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "10 x 6 kitna?",
+     "a": ""
+    },
+    {
+     "q": "Kya 4 x 3 aur 3 x 4 same hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -48,15 +76,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "3 x 4 kitna hai?",
-    "10 x 6 kitna?",
-    "Kya 4 x 3 aur 3 x 4 same hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Table race",
@@ -81,29 +100,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "6 x 4 = ?",
-       "options": [
-        "20",
-        "24",
-        "28"
-       ],
-       "answer": 1
-      },
-      {
        "q": "7 x 5 = ?",
        "options": [
         "30",
         "35",
         "40"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "9 x 10 = ?",
-       "options": [
-        "19",
-        "90",
-        "99"
        ],
        "answer": 1
       }
@@ -152,5 +153,6 @@
    "title": "Yaad rakho",
    "text": "Table yaad ho to guna seconds me ho jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

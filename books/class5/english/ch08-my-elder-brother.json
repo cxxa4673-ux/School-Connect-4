@@ -19,6 +19,16 @@
    "text": "My elder brother is two years older than me. He thinks he knows everything."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did the brother shout \"slow down\"?",
+     "a": "He was worried the child would fall."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "When I ride my cycle too fast, he shouts, \"Slow down!\" When I eat only chips, he says, \"Eat your dal.\""
   },
@@ -100,10 +110,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did the brother shout \"slow down\"?",
-       "a": "He was worried the child would fall."
-      },
-      {
        "q": "What did the narrator understand?",
        "a": "That his brother cares for him."
       }
@@ -126,5 +132,6 @@
    "title": "Yaad rakho",
    "text": "Bade log tokte hain kyunki wo pyaar karte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

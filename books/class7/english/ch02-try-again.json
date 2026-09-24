@@ -19,6 +19,16 @@
    "text": "If at first you do not win,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What should we do if we do not win at first?",
+     "a": "Take a breath and try again."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "take a breath and try again."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What should we do if we do not win at first?",
-       "a": "Take a breath and try again."
-      },
-      {
        "q": "What is the central idea of the poem?",
        "a": "Keep trying and never give up."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Koshish karna band karna hi asli haar hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,8 +15,36 @@
    "text": "Kapda kaise banta hai? Rui se dhaga, dhage se kapda, phir rang!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kapda kis se banta hai?   (a) dhage se  (b) patthar se  (c) mitT se",
+     "a": "dhage se"
+    },
+    {
+     "q": "Rui se kya banta hai?   (a) dhaga  (b) kagaz  (c) glass",
+     "a": "dhaga"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kapde rui, resham (silk), oon (wool) ya kachha tel (nylon) se bante hain. Pehle dhaga banta hai, phir bunakar (weaver) use bun kar kapda banata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bunkar kya karta hai?",
+     "a": ""
+    },
+    {
+     "q": "Tumhare kapde kaun banata hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "bullets",
@@ -25,15 +53,6 @@
     "Bunkar handloom ya machine par dhage bun kar kapda banata hai.",
     "Phir rang aur chhapa (print) karte hain.",
     "Tailor kapde kat kar kurta, shirt, saree banata hai."
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kapda kis se banta hai?",
-    "Bunkar kya karta hai?",
-    "Tumhare kapde kaun banata hai?"
    ]
   },
   {
@@ -61,29 +80,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kapda kis se banta hai?",
-       "options": [
-        "dhage se",
-        "patthar se",
-        "mitT se"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Bunakar kya banata hai?",
        "options": [
         "kapda",
         "khana",
         "ghar"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Rui se kya banta hai?",
-       "options": [
-        "dhaga",
-        "kagaz",
-        "glass"
        ],
        "answer": 0
       }
@@ -119,5 +120,6 @@
    "title": "Yaad rakho",
    "text": "Kapda mehnat se banta hai - kapdon ki kadar karo."
   }
- ]
+ ],
+ "board_layer": true
 }

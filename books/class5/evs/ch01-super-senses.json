@@ -15,12 +15,50 @@
    "text": "Kutton ki sunghne ki taakat, cheenti ke nishaan, machhli ki hilchal - janwaron ke jaadu!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kutta kitna tez sungh sakta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Janwaron ke paas aise senses hote hain jo maano insaan se zyada tez hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Cheenti kis se raasta dhoondhti hai?   (a) khushboo ke nishaan se  (b) dekhkar  (c) sun kar",
+     "a": "khushboo ke nishaan se"
+    },
+    {
+     "q": "Machhli kaun si cheez mehsoos karti hai?   (a) paani ki hilchal  (b) hawa  (c) mitti",
+     "a": "paani ki hilchal"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kutta 400 guna tez soongh sakta hai. Cheenti khushboo ke nishaan (pheromone) se raasta dhoondhti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Cheenti raasta kaise dhoondhti hai?",
+     "a": ""
+    },
+    {
+     "q": "Tumhare paas kaun sa sense sabse tez hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kutta kitna tez sungh sakta hai?",
-    "Cheenti raasta kaise dhoondhti hai?",
-    "Tumhare paas kaun sa sense sabse tez hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Smell trail",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Cheenti kis se raasta dhoondhti hai?",
-       "options": [
-        "khushboo ke nishaan se",
-        "dekhkar",
-        "sun kar"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Chamgadar kis se raasta dhoondhta hai?",
        "options": [
         "awaaz se",
         "rang se",
         "chhune se"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Machhli kaun si cheez mehsoos karti hai?",
-       "options": [
-        "paani ki hilchal",
-        "hawa",
-        "mitti"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Janwaron ki taakat unke senses me hoti hai - unhe samjho, daro mat."
   }
- ]
+ ],
+ "board_layer": true
 }

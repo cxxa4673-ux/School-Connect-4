@@ -23,6 +23,16 @@
    "text": "Micro economics - vyakti, parivar aur firm ke faisle."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Arthashastra ki 3 kendriya samashyayein likho.",
+     "a": "Kya, kaise, kiske liye utpadan."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Macro economics - desh ki kul aay, mehngai, rojgar."
   },
@@ -160,10 +170,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Arthashastra ki 3 kendriya samashyayein likho.",
-       "a": "Kya, kaise, kiske liye utpadan."
-      },
-      {
        "q": "Opportunity cost kya hai?",
        "a": "Ek chunav chhodne ki keemat."
       },
@@ -207,5 +213,6 @@
    "title": "Yaad rakho",
    "text": "Exam tip: definition + diagram + example - teen likhne par poore marks."
   }
- ]
+ ],
+ "board_layer": true
 }

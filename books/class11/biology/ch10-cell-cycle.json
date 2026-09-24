@@ -15,12 +15,30 @@
    "text": "Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase."
   },
   {
    "type": "p",
    "text": "S-phase me DNA ka dublikaran (replication) hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Cell cycle ka matlab likho.",
+     "a": "Ek vibhajan se agle tak ka samay."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Mitosis se shareer ki vriddhi aur ghaav bhar jaate hain."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Meiosis ka mahatva likho.",
+     "a": "Vividhta aur ardh chromosome."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Meiosis: ardh-vibhajan (reductional) - do baar vibhajan, 4 haploid koshikayein."
   },
   {
    "type": "p",
    "text": "Meiosis me anuvanshik vividhta (variation) badhti hai - crossing over se."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Mitosis aur meiosis me 5 farak likho.",
+     "a": "Vibhajan ki baar, chromosome, koshikayein, mahatva."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +193,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Cell cycle ka matlab likho.",
-       "a": "Ek vibhajan se agle tak ka samay."
-      },
       {
        "q": "Haploid aur diploid me farak.",
-       "a": "n aur 2n chromosome."
+       "a": "n aur 2n chromosome.",
+       "marks": 2
       },
-      {
-       "q": "Meiosis ka mahatva likho.",
-       "a": "Vividhta aur ardh chromosome."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Mitosis ke chaar charan likho.",
-       "a": "Prophase, metaphase, anaphase, telophase."
+       "a": "Prophase, metaphase, anaphase, telophase.",
+       "marks": 2
       },
       {
-       "q": "Mitosis aur meiosis me 5 farak likho.",
-       "a": "Vibhajan ki baar, chromosome, koshikayein, mahatva."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Paudhon me mitosis kahan tez hota hai?",
-       "a": "Shirsh meristem aur kalika me."
+       "a": "Shirsh meristem aur kalika me.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +222,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: mitosis ke charan aur meiosis ke 2 vibhajan - diagram ke saath yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

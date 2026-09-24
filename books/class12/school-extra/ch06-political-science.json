@@ -23,6 +23,16 @@
    "text": "Shit-yuddh (Cold War) - do khintro ka samna."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Cold War kya tha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dwidhruviyata ka ant (end of bipolarity) - 1991 USSR ka patan."
   },
@@ -39,12 +49,40 @@
    "text": "Paryavaran aur vishv sansthaayein - UNFCCC, Kyoto, Paris samjhauta."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Cold War ka kaal?   (a) 1945-1991  (b) 1914-18  (c) 2001",
+     "a": "1945-1991"
+    },
+    {
+     "q": "Globalisation me?   (a) vyapar aur nivesh  (b) yuddh  (c) koi nahi",
+     "a": "vyapar aur nivesh"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vishvikaran (globalisation) - fayde aur nuksaan."
   },
   {
    "type": "p",
    "text": "Bharat me rajniti - ek dal varchasv (Congress system) aur uska ant."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Globalisation ke fayde?",
+     "a": ""
+    },
+    {
+     "q": "Bharat ki videsh niti ke 2 aadhar?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -80,15 +118,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Cold War kya tha?",
-    "Globalisation ke fayde?",
-    "Bharat ki videsh niti ke 2 aadhar?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "News notes",
@@ -110,29 +139,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Cold War ka kaal?",
-       "options": [
-        "1945-1991",
-        "1914-18",
-        "2001"
-       ],
-       "answer": 0
-      },
-      {
        "q": "USSR ka patan?",
        "options": [
         "1991",
         "1947",
         "1989"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Globalisation me?",
-       "options": [
-        "vyapar aur nivesh",
-        "yuddh",
-        "koi nahi"
        ],
        "answer": 0
       },
@@ -207,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: ghatna aur saal - table banakar yaad karo; rajniti me isse poore marks."
   }
- ]
+ ],
+ "board_layer": true
 }

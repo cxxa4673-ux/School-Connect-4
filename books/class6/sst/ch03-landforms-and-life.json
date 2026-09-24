@@ -19,6 +19,16 @@
    "text": "Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley)."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Char bhoomi-aakar ke naam likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain."
   },
@@ -27,8 +37,36 @@
    "text": "Maidan samtal aur upjaau hote hain - isliye wahan zyada log rehte hain aur kheti hoti hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Step kheti kahan hoti hai?   (a) pahad  (b) maidan  (c) samundar",
+     "a": "pahad"
+    },
+    {
+     "q": "Maidan kaisa hota hai?   (a) samtal  (b) uncha  (c) gehra",
+     "a": "samtal"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Marusthal me baal (sand) aur kam paani hota hai; wahan oont, cactus aur khaajur jaise jeev hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Maidan me zyada log kyun rehte hain?",
+     "a": ""
+    },
+    {
+     "q": "Marusthal me kaun se paudhe hote hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -70,15 +108,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Char bhoomi-aakar ke naam likho.",
-    "Maidan me zyada log kyun rehte hain?",
-    "Marusthal me kaun se paudhe hote hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Landform model",
@@ -103,29 +132,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Step kheti kahan hoti hai?",
-       "options": [
-        "pahad",
-        "maidan",
-        "samundar"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Oont kahan rehta hai?",
        "options": [
         "marusthal",
         "pahad",
         "jangal"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Maidan kaisa hota hai?",
-       "options": [
-        "samtal",
-        "uncha",
-        "gehra"
        ],
        "answer": 0
       }
@@ -161,5 +172,6 @@
    "title": "Yaad rakho",
    "text": "Bhoomi ka aakar batata hai ki wahan zindagi kaisi hogi."
   }
- ]
+ ],
+ "board_layer": true
 }

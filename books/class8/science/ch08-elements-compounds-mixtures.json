@@ -19,6 +19,16 @@
    "text": "Element ek hi tarah ke parmaanu (atoms) se bana padarth - jaise loha, taamba, oxygen."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Element aur compound me kya farak hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Element ke chinh (symbol): H (hydrogen), O (oxygen), Fe (loha), Cu (taamba), Au (sona)."
   },
@@ -31,12 +41,40 @@
    "text": "Mixture me cheezein kisi bhi anupat me mili hoti hain - hawa, samundar paani, chai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Paani ka formula?   (a) H2O  (b) HO2  (c) H2O2",
+     "a": "H2O"
+    },
+    {
+     "q": "Steel kya hai?   (a) alloy  (b) element  (c) compound",
+     "a": "alloy"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mixture ko alag karne ke tarike: chhaanta (filtration), evaporation, distillation, chromatography, magnet se."
   },
   {
    "type": "p",
    "text": "Compound ke gun uske element se alag hote hain - hydrogen jalta hai aur oxygen jalaati hai, par paani aag bujhaata hai!"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Mixture ke 3 udaharan do.",
+     "a": ""
+    },
+    {
+     "q": "Chromatography kis liye use hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -78,15 +116,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Element aur compound me kya farak hai?",
-    "Mixture ke 3 udaharan do.",
-    "Chromatography kis liye use hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Separate a mixture",
@@ -112,29 +141,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Paani ka formula?",
-       "options": [
-        "H2O",
-        "HO2",
-        "H2O2"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Loha aur rait alag karne ka aasan tarika?",
        "options": [
         "magnet",
         "distillation",
         "chromatography"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Steel kya hai?",
-       "options": [
-        "alloy",
-        "element",
-        "compound"
        ],
        "answer": 0
       }
@@ -170,5 +181,6 @@
    "title": "Yaad rakho",
    "text": "Element, compound, mixture - teenon ki pehchaan clear rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

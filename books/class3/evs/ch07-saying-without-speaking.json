@@ -15,12 +15,50 @@
    "text": "Bina bol kar bhi baat hoti hai - chehre se, haath se, aankhon se!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kabhi tum bina bole kaise batate ho ki tum khush ho?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jab hum haste hain, gussa karte hain ya dar jaate hain, humara chehra bolta hai. Isse \"bina bole kehna\" kehte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Muskurahat kis baat ka ishaara hai?   (a) khushi  (b) gussa  (c) dar",
+     "a": "khushi"
+    },
+    {
+     "q": "Gussa chehre par kaise dikhta hai?   (a) bhaunhein chadhti hain  (b) muskurahat  (c) so jana",
+     "a": "bhaunhein chadhti hain"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch log haath se ishaare karte hain (sign language) aur kuch aankhon se bhi baat kar lete hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nacheez log haath se kaise baat karte hain?",
+     "a": ""
+    },
+    {
+     "q": "Kisi ke chehre se kaise pata chalega ki wo dukhi hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kabhi tum bina bole kaise batate ho ki tum khush ho?",
-    "Nacheez log haath se kaise baat karte hain?",
-    "Kisi ke chehre se kaise pata chalega ki wo dukhi hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Mime khel",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Muskurahat kis baat ka ishaara hai?",
-       "options": [
-        "khushi",
-        "gussa",
-        "dar"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Bina bole baat karne ko kya kehte hain?",
        "options": [
         "ishaara",
         "chillaana",
         "gaana"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Gussa chehre par kaise dikhta hai?",
-       "options": [
-        "bhaunhein chadhti hain",
-        "muskurahat",
-        "so jana"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Logon ke chehre padho - kabhi kabhi ye shabdon se zyada bolta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

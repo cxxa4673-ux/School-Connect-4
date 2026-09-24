@@ -15,12 +15,34 @@
    "text": "Charge, current aur Ohm ke niyam - numericals ka adda."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 4 - Effects of Current: 13 marks ka bhaag",
+   "marks": "Sabse zyada numerical yahin se - 1 MCQ/AR + 3-ank ka numerical + 5-ank ka combination (heat/power) aur case study",
+   "asked": "Ohm ka niyam, resistance, series aur parallel circuit, heating effect (H = I2Rt), power (P = VI), fuse ka kaam",
+   "tip": "Numericals me pehle saare maan (values) likho, phir sutra, phir hal - step-waise likhne se ank milte hain."
+  },
+  {
    "type": "p",
    "text": "Vidyut aavesh (charge) ka unit coulomb (C); current (I) = charge/samay - unit ampere (A)."
   },
   {
    "type": "p",
    "text": "Ohm ka niyam: V = I x R (samyog taapman par) - V in volt, I in ampere, R in ohm."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kya bulb ke filament ka resistance bulb ke jalta waqt badalta hai?",
+     "a": "Haan - garm hone par filament ka resistance badh jaata hai, isliye thande bulb ka resistance kam hota hai (isi se pehla dhaaka zyada current hoti hai)."
+    },
+    {
+     "q": "Series me har bulb par voltage kam kyun ho jaata hai?",
+     "a": "Poora voltage sab me bat jaata hai (V = V1 + V2 + ...); isliye ek zyada resistance wala bulb kam roshni deta hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +55,20 @@
   {
    "type": "p",
    "text": "Samanantar (parallel) me: 1/R = 1/R1 + 1/R2 + ...; voltage same, current bat jaata hai - ghar me parallel hi lagta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ghar me appliances parallel me kyun jodte hain?",
+     "a": "Har appliance ko poora voltage milta hai, ek ko on-off karne se doosre par asar nahi, aur kul resistance kam hota hai."
+    },
+    {
+     "q": "Fuse circuit me kahan lagta hai aur kis niyam par kaam karta hai?",
+     "a": "Live wire me lagta hai; heating effect (H = I2Rt) par - zyada current aate hi fuse wire tung jaati hai aur circuit toot jaata hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -102,108 +138,324 @@
    ]
   },
   {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Ohm ka niyam likhne me \"constant taapman\" ki shart na likhna.",
+    "Series aur parallel ka sutra ulta likh dena: series me R = R1 + R2, parallel me 1/R = 1/R1 + 1/R2.",
+    "Resistivity ki ikai (ohm-metre) na likhna aur uska taapman par asar bhoolna.",
+    "Power ka sutra galat: P = VI = I2R = V2/R; units me watt bhi likhna.",
+    "Heating effect ka formula H = I2Rt me \"t\" bhool jaana - time dene par I2Rt hi likhna hai."
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "I = Q/t   (ampere)",
+    "V = W/Q   (volt = joule/coulomb)",
+    "Ohm ka niyam: V = IR   (constant taapman par)",
+    "Resistance: R = rho.l/A; series Rs = R1 + R2 + R3; parallel 1/Rp = 1/R1 + 1/R2",
+    "Power: P = VI = I2R = V2/R (watt)",
+    "Heating: H = I2Rt (joule)",
+    "Energy: 1 unit = 1 kWh = 3.6 x 10^6 J",
+    "Fuse: tung (melt) hone wala patla tar - current limit"
+   ]
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Current",
+     "charge ka bahav - ampere; ammeter series me"
+    ],
+    [
+     "Potential",
+     "ek unit charge ke liye kharch kaam - volt; voltmeter parallel me"
+    ],
+    [
+     "Ohm ka niyam",
+     "V = IR (taapman constant)"
+    ],
+    [
+     "Good conductor",
+     "kam resistivity - copper, silver, aluminium"
+    ],
+    [
+     "Insulator",
+     "bahut zyada resistivity - rubber, glass"
+    ],
+    [
+     "Series",
+     "current same, V bat jaata hai, R jodta hai"
+    ],
+    [
+     "Parallel",
+     "V same, I bat jaata hai, 1/R jodta hai"
+    ],
+    [
+     "Resistance badhta",
+     "lambai badhne par, area kam hone par, taapman badhne par"
+    ],
+    [
+     "Power",
+     "P = VI = I2R = V2/R"
+    ],
+    [
+     "Heating effect",
+     "H = I2Rt - bulb, iron, heater, fuse"
+    ],
+    [
+     "Fuse",
+     "live wire me, sasta - tungsten nahi (tin-lead)"
+    ],
+    [
+     "1 unit",
+     "1 kWh = 3.6 x 10^6 J"
+    ]
+   ]
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Do resistors 4 ohm aur 6 ohm (a) series (b) parallel me jodne par kul resistance nikalo.",
+     "a": "(a) Series: 10 ohm. (b) Parallel: 1/R = 1/4 + 1/6 = 5/12 -> R = 2.4 ohm.",
+     "marks": 3
+    },
+    {
+     "q": "Ek bulb 220 V par 100 W ka hai. (a) Current nikalo. (b) Resistance nikalo. (c) 5 ghante chalane me kitni energy kharch hogi?",
+     "a": "(a) I = P/V = 100/220 = 0.45 A. (b) R = V2/P = 48400/100 = 484 ohm. (c) E = 0.1 kW x 5 h = 0.5 kWh (unit).",
+     "marks": 3
+    },
+    {
+     "q": "Ghar me appliances parallel me kyun lagte hain - do kaaran likho.",
+     "a": "Har appliance ko poora 220 V milta hai; ek band karne se doosre par asar nahi padta (aur kisi bhi appliance ka resistance uske hisaab se kaam karta hai).",
+     "marks": 2
+    }
+   ]
+  },
+  {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
-       "q": "Ohm ka niyam?",
+       "q": "Ammeter circuit me kaise jodte hain?",
        "options": [
-        "V = IR",
-        "V = I/R",
-        "I = VR"
+        "series",
+        "parallel",
+        "dono",
+        "kabhi nahi"
        ],
        "answer": 0
       },
       {
-       "q": "Series me current?",
+       "q": "Do 6 ohm resistors parallel me kul resistance?",
        "options": [
-        "same",
-        "bat jaata hai",
-        "zero"
+        "3 ohm",
+        "12 ohm",
+        "6 ohm",
+        "1.5 ohm"
        ],
        "answer": 0
       },
       {
-       "q": "P = ?",
+       "q": "Power ka sutra kaun sa hai?",
        "options": [
-        "VI",
-        "V/I",
-        "I/V"
+        "P = I2R",
+        "P = IR",
+        "P = V/R",
+        "P = I/R"
        ],
        "answer": 0
       },
       {
-       "q": "1 unit = ?",
+       "q": "Fuse kaun se taraf lagta hai?",
+       "options": [
+        "live wire",
+        "neutral",
+        "earth",
+        "kahin bhi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Resistance kam hota hai jab -",
+       "options": [
+        "kshetrafal (area) badhta hai",
+        "lambai badhti hai",
+        "taapman badhta hai",
+        "prakriti badalti hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 kWh kitne joule hote hain?",
        "options": [
         "3.6 x 10^6 J",
-        "1000 J",
-        "1 J"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "R kis par nirbhar karta hai?",
-       "options": [
-        "lambai-chaurai-padarth",
-        "rang",
-        "aakar"
+        "3.6 x 10^3 J",
+        "1 J",
+        "1000 J"
        ],
        "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "A. Assertion-Reason",
+     "marks": 1,
+     "type": "ar",
      "items": [
       {
-       "q": "Do 4 ohm ka shreni pratirodh kya hoga?",
-       "a": "8 ohm."
+       "q": "A: Parallel me kul resistance kam ho jaata hai.",
+       "reason": "R: Parallel me current ke liye kai raaste hote hain, isliye resistance kam ho jaata hai.",
+       "answer": 0,
+       "why": "Dono sahi hain aur yahi vyakhya hai."
       },
       {
-       "q": "Do 4 ohm ka samantar pratirodh?",
-       "a": "2 ohm."
+       "q": "A: Ohm ka niyam har paristhiti me lagta hai.",
+       "reason": "R: Ohm ka niyam sirf constant taapman par vaidh hai.",
+       "answer": 3,
+       "why": "Assertion galat hai - taapman badalne par V aur I ka anupat nahi rehta."
       },
       {
-       "q": "Ek bulb 100 W 220 V par - current kitna?",
-       "a": "I = P/V = 100/220 lagbhag 0.45 A."
-      },
-      {
-       "q": "Vidyut shakti kya hai?",
-       "a": "Oorja ke khapat ki dar - watt me."
+       "q": "A: Tungsten bulb ke filament ka resistance thande samay kam hota hai.",
+       "reason": "R: Garm hone par metal ke atoms ki gati badhti hai isliye resistance badh jaata hai.",
+       "answer": 0,
+       "why": "Dono sahi hain aur sahi vyakhya hai."
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek circuit me 3 ohm, 4 ohm aur 5 ohm shreni me hain aur 12 V battery lagi hai. Current nikaalo.",
-       "a": "R = 12 ohm; I = V/R = 1 A."
+       "q": "Current ki paribhasha likho.",
+       "a": "Ek second me behte hue charge ki matra - I = Q/t (ampere).",
+       "marks": 2
       },
       {
-       "q": "5 ohm aur 10 ohm samantar me, 15 V battery - kul current aur har branch ka current nikaalo.",
-       "a": "R = 3.33 ohm; I = 4.5 A; branches: 3 A aur 1.5 A."
+       "q": "Ek good conductor aur ek insulator ka naam likho.",
+       "a": "Conductor: copper/silver; insulator: rubber/glass.",
+       "marks": 2
       },
       {
-       "q": "Vidyut oorja aur bill ke bare me 5 line likho (formula ke saath).",
-       "a": "P = VI; unit kWh; 10 bulbs x 60 W, 5 ghante = 3 kWh per day."
+       "q": "Kya 4 ohm aur 4 ohm series me 8 ohm deta hai? Samjhao.",
+       "a": "Haan - series me resistance jodte hain: R = R1 + R2 = 8 ohm.",
+       "marks": 2
+      },
+      {
+       "q": "Electric power ki paribhasha likho.",
+       "a": "Energy kharch hone ki dar - P = W/t = VI (watt).",
+       "marks": 2
+      },
+      {
+       "q": "Do upkaran likho jisme heating effect kaam aata hai.",
+       "a": "Electric iron aur immersion rod (heater); fuse bhi.",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "D. Sochne wale sawaal",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek ghar me 5 bulbs (40 W) 6 ghante aur 1 fridge (200 W) 24 ghante chalta hai. Roz ka unit nikaalo.",
-       "a": "Bulb: 5x40x6 = 1200 Wh = 1.2 kWh; fridge: 200x24 = 4800 Wh = 4.8 kWh; total = 6 kWh (6 units)."
+       "q": "(a) Series aur parallel circuit me 3 antar likho. (b) Ghar me kaun sa use hota hai?",
+       "a": "(a) Series: current same, voltage bat jaata hai, ek kharab hone par sab band; parallel: voltage same, current bat jaata hai, ek kharab hone par baaki chalte hain. (b) Parallel.",
+       "marks": 3
       },
       {
-       "q": "Kyun mota taar patle taar se kam garam hota hai?",
-       "a": "Mote taar ka pratirodh kam hota hai, isliye H = I^2 R t kam garmi paida karta hai."
+       "q": "Ohm ka niyam likho aur ek graph se samjhao (V vs I).",
+       "a": "V = IR (constant taapman). V-I graph seedhi line hoti hai jiska dhalan (slope) resistance deta hai.",
+       "marks": 3
+      },
+      {
+       "q": "(a) 2 ohm, 3 ohm aur 6 ohm ke teen resistors parallel me - kul resistance nikalo.",
+       "a": "(a) 1/R = 1/2 + 1/3 + 1/6 = 1 -> R = 1 ohm.",
+       "marks": 3
+      },
+      {
+       "q": "Electron ki drishti se resistance ka kaaran samjhao aur taapman ka asar likho.",
+       "a": "Electron ions/atoms se takraate hain (relaxation time kam) - resistance badhta hai. Taapman badhne par takraav zyada - resistance badhta hai (metal me).",
+       "marks": 3
+      },
+      {
+       "q": "Ek 60 W aur ek 100 W bulb same voltage par - kaun sa zyada resistance rakhta hai? Kaaran likho.",
+       "a": "60 W wala - kyunki P = V2/R, isliye kam power ke liye zyada resistance chahiye.",
+       "marks": 3
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya",
+     "marks": 5,
+     "type": "qa",
+     "items": [
+      {
+       "q": "(a) Ohm ka niyam likho. (b) Iska graph aur verify karne ki vidhi likho. (c) Is niyam ki 2 seemayein likho.",
+       "a": "(a) V = IR, constant taapman par. (b) Battery, rheostat, ammeter (series), voltmeter (parallel), nichrome ki taar; V aur I ke readings lekar V-I graph banao - seedhi line milegi. (c) Ye har padarth par lagta nahi (diode), aur taapman badalne par hisaab badal jaata hai.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Heating effect ka sutra likho aur samjhao. (b) Har roz ke teen upkaran likho jisme ye kaam aata hai. (c) 5 A current 2 ohm ke tar me 10 min me kitni heat banegi?",
+       "a": "(a) H = I2Rt - current ka heat. (b) Electric iron, heater, bulb, fuse. (c) H = 5 x 5 x 2 x 600 = 30000 J = 30 kJ.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Circuit me fuse ka kya kaam hai? (b) Fuse ki do khaas baatein likho. (c) Ghar ke liye 5 A fuse kitne watt tak theek hai (220 V par)?",
+       "a": "(a) Zyada current aate hi tung ho kar circuit tod deta hai. (b) Kam melting point (tin-lead) aur proper current rating. (c) P = VI = 220 x 5 = 1100 W.",
+       "marks": 5
+      }
+     ]
+    },
+    {
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case: Ghar ki bijli ka bill",
+       "passage": "Sharma ji ke ghar me 4 bulb (har ek 60 W) 5 ghante, ek fridge (200 W) 24 ghante aur ek TV (100 W) 4 ghante chalta hai. Ek unit ki keemat 6 rupaye hai.",
+       "sub": [
+        {
+         "q": "(a) Ek din ki kul energy kWh me nikalo.",
+         "a": "Bulb: 4 x 60 x 5 = 1200 Wh; fridge: 200 x 24 = 4800 Wh; TV: 100 x 4 = 400 Wh. Kul = 6400 Wh = 6.4 kWh.",
+         "marks": 1
+        },
+        {
+         "q": "(b) Ek din ka bill nikalo.",
+         "a": "6.4 x 6 = 38.4 rupaye (lagbhag 38 rupaye).",
+         "marks": 1
+        },
+        {
+         "q": "(c) 30 din ka bill likho.",
+         "a": "6.4 x 30 = 192 kWh -> 192 x 6 = 1152 rupaye.",
+         "marks": 1
+        },
+        {
+         "q": "(d) Bijli bachane ka ek upay likho jo vigyan se juda ho.",
+         "a": "LED bulb (kam watt, same roshni) ya 5-star rating wale appliances - power kam hoti hai to energy bachti hai.",
+         "marks": 1
+        }
+       ],
+       "marks": 4
       }
      ]
     }
@@ -215,5 +467,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: numericals me formula + unit + steps likho - marks steps par milte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

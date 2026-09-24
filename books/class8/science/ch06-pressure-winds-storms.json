@@ -19,6 +19,16 @@
    "text": "Pressure = bal / kshetrafal; kasai sandal (chappal) ka patla strap zyada pressure deta hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Wind kaise banta hai?",
+     "a": "Garam hawa upar jaati hai, thandi hawa us jagah aati hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Hawa ka daba (atmospheric pressure) sab taraf se lagta hai - isi se straw se paani peete hain."
   },
@@ -134,10 +144,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Wind kaise banta hai?",
-       "a": "Garam hawa upar jaati hai, thandi hawa us jagah aati hai."
-      },
-      {
        "q": "Cyclone me sabse tez hawa kahan?",
        "a": "Aankh ke charon taraf."
       }
@@ -160,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Hawa ka daba samjho - toofan se bachav karo."
   }
- ]
+ ],
+ "board_layer": true
 }

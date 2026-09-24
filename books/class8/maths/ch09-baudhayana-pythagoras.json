@@ -19,6 +19,16 @@
    "text": "Baudhayana Shulbasutra me samkon triangle ka niyam likha hua hai - Pythagoras se lagbhag 300 saal pehle."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Niyam likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Niyam: samkon triangle me (karn)^2 = (aadhaar)^2 + (lamb)^2."
   },
@@ -27,12 +37,40 @@
    "text": "Jaise 3, 4, 5 ka triangle samkon hota hai: 9 + 16 = 25."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "6, 8 ka karn?   (a) 10  (b) 12  (c) 14",
+     "a": "10"
+    },
+    {
+     "q": "Niyam kaun se sambandh me hai?   (a) karn^2 = a^2 + b^2  (b) a + b = c  (c) a x b = c",
+     "a": "karn^2 = a^2 + b^2"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Karn (hypotenuse) hamesha sabse badi bhuja hoti hai, samkon ke saamne."
   },
   {
    "type": "p",
    "text": "Pythagorean triplets: 3-4-5, 5-12-13, 8-15-17, 7-24-25."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "6, 8, ? - karn kitna hoga?",
+     "a": ""
+    },
+    {
+     "q": "Karn samkon ke saamne kyun hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -79,15 +117,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Niyam likho.",
-    "6, 8, ? - karn kitna hoga?",
-    "Karn samkon ke saamne kyun hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Rope trick",
@@ -112,29 +141,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "6, 8 ka karn?",
-       "options": [
-        "10",
-        "12",
-        "14"
-       ],
-       "answer": 0
-      },
-      {
        "q": "9, 12 ka karn?",
        "options": [
         "15",
         "16",
         "13"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Niyam kaun se sambandh me hai?",
-       "options": [
-        "karn^2 = a^2 + b^2",
-        "a + b = c",
-        "a x b = c"
        ],
        "answer": 0
       }
@@ -170,5 +181,6 @@
    "title": "Yaad rakho",
    "text": "Bharat ki khoj ko bhoolna nahi - Baudhayana-Pythagoras niyam."
   }
- ]
+ ],
+ "board_layer": true
 }

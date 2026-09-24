@@ -23,6 +23,16 @@
    "text": "up in the sky,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Would you like to fly? Why?",
+     "a": "Yes, to see the world from above (accept any sensible reason)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "where are you going"
   },
@@ -142,10 +152,6 @@
       {
        "q": "What can fly in the sky? Write two things.",
        "a": "Aeroplane and bird."
-      },
-      {
-       "q": "Would you like to fly? Why?",
-       "a": "Yes, to see the world from above (accept any sensible reason)."
       }
      ]
     },
@@ -170,5 +176,6 @@
    "title": "Yaad rakho",
    "text": "Bade sapne dekho aur unhe paane ke liye mehnat karo."
   }
- ]
+ ],
+ "board_layer": true
 }

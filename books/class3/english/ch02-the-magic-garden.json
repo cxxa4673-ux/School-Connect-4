@@ -23,6 +23,16 @@
    "text": "The children said, \"Let us make it green!\""
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bagecha pehle kaisa tha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "They dug the soil, pulled out weeds and planted seeds."
   },
@@ -35,12 +45,40 @@
    "text": "Slowly the garden turned green. Flowers bloomed - yellow, pink and red."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The garden was first ___   (a) dry and dusty  (b) green  (c) wet",
+     "a": "dry and dusty"
+    },
+    {
+     "q": "The real magic was the children’s ___   (a) love and work  (b) money  (c) toys",
+     "a": "love and work"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Butterflies and bees came. Birds built nests in the small tree."
   },
   {
    "type": "p",
    "text": "\"This is a magic garden!\" said the children."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachchon ne kya-kya kiya?",
+     "a": ""
+    },
+    {
+     "q": "Teacher ne kya kaha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -82,15 +120,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bagecha pehle kaisa tha?",
-    "Bachchon ne kya-kya kiya?",
-    "Teacher ne kya kaha?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Our garden",
@@ -116,29 +145,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The garden was first ___",
-       "options": [
-        "dry and dusty",
-        "green",
-        "wet"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Who planted the seeds?",
        "options": [
         "the children",
         "the birds",
         "the bees"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The real magic was the children’s ___",
-       "options": [
-        "love and work",
-        "money",
-        "toys"
        ],
        "answer": 0
       }
@@ -174,5 +185,6 @@
    "title": "Yaad rakho",
    "text": "Mehnat se hi \"jaadu\" hota hai - kuch bhi apne aap nahi usta."
   }
- ]
+ ],
+ "board_layer": true
 }

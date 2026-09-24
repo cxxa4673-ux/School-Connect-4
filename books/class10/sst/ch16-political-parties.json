@@ -15,12 +15,30 @@
    "text": "Part C - Democratic Politics"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Rajnitik dal (political party) logon ka samooh hai jo chunav lada kar satta paana chahta hai."
   },
   {
    "type": "p",
    "text": "Dal ke kaam: niti (policy) banana, ummedwar chunna, kanoon banane me madad, sarkar chalana, aur virodh karna."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Vipaksh ka kaam kya hai?",
+     "a": "Sarkar se sawaal poochhna aur virodh karna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -102,10 +120,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -147,28 +167,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Vipaksh ka kaam kya hai?",
-       "a": "Sarkar se sawaal poochhna aur virodh karna."
-      },
       {
        "q": "Dal ko audited account kyun dena padta hai?",
-       "a": "Paardarshita ke liye."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Paardarshita ke liye.",
+       "marks": 2
+      },
       {
        "q": "Rajnitik dal ke 5 kaam likho.",
-       "a": "Niti, ummedwar, kanoon, sarkar, virodh."
+       "a": "Niti, ummedwar, kanoon, sarkar, virodh.",
+       "marks": 2
       },
       {
        "q": "Dal me sudhar ke 5 upay likho.",
-       "a": "Andar ki loktantra, paisa seema, aay batana, mahila reservation, paardarshita."
+       "a": "Andar ki loktantra, paisa seema, aay batana, mahila reservation, paardarshita.",
+       "marks": 2
       }
      ]
     }
@@ -180,5 +196,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: dal ke kaam + chunautiyaan - dono likhna."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship)."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Utpadan ke 4 kaarak likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Zameen me mitti, paani, khanij aur jungle sab aate hain - iske badle lagaan/kirya milti hai."
   },
@@ -31,12 +41,40 @@
    "text": "Punji = mashin, auzaar, paisa, bhawan; iske badle byaaj/labh milta hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Utpadan ke kitne kaarak?   (a) 4  (b) 3  (c) 5",
+     "a": "4"
+    },
+    {
+     "q": "Jokhim kaun uthaata hai?   (a) ushmata  (b) mazdoor  (c) kisan",
+     "a": "ushmata"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ushmata (entrepreneur) wo hai jo sab jod kar kaam shuru karta hai aur jokhim uthaata hai; iske badle labh (profit) milta hai."
   },
   {
    "type": "p",
    "text": "Utpadan ke kaarak ek doosre par nirbhar hain - ek kam ho to kaam nahi chalta."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ushmata kya karta hai?",
+     "a": ""
+    },
+    {
+     "q": "Punji ke 2 udaharan do.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -78,15 +116,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Utpadan ke 4 kaarak likho.",
-    "Ushmata kya karta hai?",
-    "Punji ke 2 udaharan do."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Start a business",
@@ -112,29 +141,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Utpadan ke kitne kaarak?",
-       "options": [
-        "4",
-        "3",
-        "5"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Shram ka badla?",
        "options": [
         "vetan",
         "byaaj",
         "kirya"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Jokhim kaun uthaata hai?",
-       "options": [
-        "ushmata",
-        "mazdoor",
-        "kisan"
        ],
        "answer": 0
       }
@@ -170,5 +181,6 @@
    "title": "Yaad rakho",
    "text": "Chaaron kaarak mil kar hi utpadan hota hai."
   }
- ]
+ ],
+ "board_layer": true
 }

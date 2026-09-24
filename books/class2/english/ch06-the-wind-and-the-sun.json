@@ -19,6 +19,16 @@
    "text": "The wind and the sun had an argument. \"I am stronger,\" said the wind."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What did the wind try to do?",
+     "a": "It tried to blow the coat off."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"Let us see,\" said the sun. \"That traveller has a coat. Whoever makes him take it off is stronger.\""
   },
@@ -109,10 +119,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What did the wind try to do?",
-       "a": "It tried to blow the coat off."
-      },
-      {
        "q": "What is the lesson of the story?",
        "a": "Kindness is stronger than force."
       }
@@ -135,5 +141,6 @@
    "title": "Yaad rakho",
    "text": "Zor se nahi, pyaar aur narmi se kaam hota hai."
   }
- ]
+ ],
+ "board_layer": true
 }

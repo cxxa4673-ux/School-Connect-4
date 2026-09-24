@@ -15,8 +15,36 @@
    "text": "Mitti se ghada, matka aur kulhad - kumhar ke haath ka kamaal!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kumhar kya banata hai?   (a) bartan  (b) kapde  (c) khana",
+     "a": "bartan"
+    },
+    {
+     "q": "Bartan ko pakka karne ke liye kya karte hain?   (a) aavon me pakate hain  (b) paani me rakhte hain  (c) rang dete hain",
+     "a": "aavon me pakate hain"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kumhar (potter) mitti ko paani se gundh kar chak par rakhta hai aur ghumakar bartan banata hai. Phir unhe aanch me pakata hai (aavon me)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Matka kis kaam aata hai?",
+     "a": ""
+    },
+    {
+     "q": "Plastic ke bartan aur mitti ke bartan me kya farak hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "bullets",
@@ -25,15 +53,6 @@
     "Chak par ghumana - haath se shape dena.",
     "Sukhana - dhoop me.",
     "Aavon me pakana - mazboot banane ke liye."
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kumhar kis cheez se bartan banata hai?",
-    "Matka kis kaam aata hai?",
-    "Plastic ke bartan aur mitti ke bartan me kya farak hai?"
    ]
   },
   {
@@ -61,29 +80,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kumhar kya banata hai?",
-       "options": [
-        "bartan",
-        "kapde",
-        "khana"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Matka kis kaam aata hai?",
        "options": [
         "paani thanda rakhna",
         "khana pakana",
         "kapde dhona"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bartan ko pakka karne ke liye kya karte hain?",
-       "options": [
-        "aavon me pakate hain",
-        "paani me rakhte hain",
-        "rang dete hain"
        ],
        "answer": 0
       }
@@ -119,5 +120,6 @@
    "title": "Yaad rakho",
    "text": "Mitti ke bartan bina bijli ke sabzi taaza aur paani thanda rakhte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

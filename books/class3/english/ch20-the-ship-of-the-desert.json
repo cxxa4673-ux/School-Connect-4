@@ -23,6 +23,16 @@
    "text": "It can walk on hot sand for many days without water."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Oont ko registaan ki ship kyun kehte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "It stores fat in its hump - not water. From the fat, it gets energy."
   },
@@ -35,12 +45,40 @@
    "text": "Its wide feet do not sink in the sand."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The camel is called the ship of the ___   (a) desert  (b) sea  (c) river",
+     "a": "desert"
+    },
+    {
+     "q": "A camel can drink ___ litres in ten minutes.   (a) 100  (b) 10  (c) 1",
+     "a": "100"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "A camel can drink 100 litres of water in ten minutes!"
   },
   {
    "type": "p",
    "text": "In Rajasthan, camels carry people and goods to far villages."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Oont ke hump me kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Oont ke pair kaise hote hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -80,15 +118,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Oont ko registaan ki ship kyun kehte hain?",
-    "Oont ke hump me kya hota hai?",
-    "Oont ke pair kaise hote hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Camel facts",
@@ -114,29 +143,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The camel is called the ship of the ___",
-       "options": [
-        "desert",
-        "sea",
-        "river"
-       ],
-       "answer": 0
-      },
-      {
        "q": "A camel stores fat in its ___",
        "options": [
         "hump",
         "legs",
         "ears"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "A camel can drink ___ litres in ten minutes.",
-       "options": [
-        "100",
-        "10",
-        "1"
        ],
        "answer": 0
       }
@@ -172,5 +183,6 @@
    "title": "Yaad rakho",
    "text": "Oont ki tarah sabra rakho - dheere chalna kamzori nahi, taakat hai."
   }
- ]
+ ],
+ "board_layer": true
 }

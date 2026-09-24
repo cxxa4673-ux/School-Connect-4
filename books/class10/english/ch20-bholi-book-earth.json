@@ -15,12 +15,30 @@
    "text": "Footprints without Feet - 9 & 10"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "\"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere samajhti thi."
   },
   {
    "type": "p",
    "text": "Ghar me sab usko \"bewakoof\" kehte; school jaana shuru kiya to usne bolna-padhna seekha."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Bholi ne himmat kaise payi?",
+     "a": "Shiksha aur adhyapak ke sahara se."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Sabak: shiksha se himmat aati hai; nazarandaz ki gayi ladki bhi khud ka faisla le sakti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Bholi ke charitran ka vikas likho - 100 shabdon me.",
+     "a": "Dheere se aatm-vishwasi tak."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,10 +136,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -162,45 +192,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Bholi ne himmat kaise payi?",
-       "a": "Shiksha aur adhyapak ke sahara se."
-      },
-      {
        "q": "Mars walon ne kya samjha?",
-       "a": "Kitaab ko shastra (pooja ki cheez)."
+       "a": "Kitaab ko shastra (pooja ki cheez).",
+       "marks": 2
       },
       {
        "q": "Dono kahaniyon ka saanjha bhav?",
-       "a": "Gyaan aur himmat."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Bholi ke charitran ka vikas likho - 100 shabdon me.",
-       "a": "Dheere se aatm-vishwasi tak."
+       "a": "Gyaan aur himmat.",
+       "marks": 2
       },
       {
        "q": "\"Shiksha sabse badi taakat hai\" - 6 line likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Ladkiyon ki shiksha kyun zaroori hai - 5 line.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "\"Books are our best friends\" - 4 line.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -212,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Bholi ka badlav (character development) aur play ka vyang - dono note karo."
   }
- ]
+ ],
+ "board_layer": true
 }

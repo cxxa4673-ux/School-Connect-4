@@ -15,12 +15,50 @@
    "text": "Train ki khidki se dekho - gaadi, khet, pul, mandir, ghar!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Khidki se tumhe kya-kya dikha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khidki se kaee tarah ke drishya dikhte hain - engine ka dhuaan, kheton me kaam karte log, nadi par patla pul."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Khidki se khet me kya dikhta hai?   (a) kisan kaam karte hue  (b) hawai jahaz  (c) samundar",
+     "a": "kisan kaam karte hue"
+    },
+    {
+     "q": "Chhote station par kya milta hai?   (a) chai-biscuit  (b) kitabein  (c) khilone",
+     "a": "chai-biscuit"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch jagah pahad, kuch jagah karkhane aur kuch jagah chhote station dikhte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Khet me kya ho raha tha?",
+     "a": ""
+    },
+    {
+     "q": "Bachche train ko dekh kar kya karte hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "bullets",
@@ -30,15 +68,6 @@
     "Karkhane se dhuaan nikalta hai.",
     "Chhote station par chai-biscuit milte hain.",
     "Bachche train ko dekh kar haath hilate hain."
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Khidki se tumhe kya-kya dikha?",
-    "Khet me kya ho raha tha?",
-    "Bachche train ko dekh kar kya karte hain?"
    ]
   },
   {
@@ -66,29 +95,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Khidki se khet me kya dikhta hai?",
-       "options": [
-        "kisan kaam karte hue",
-        "hawai jahaz",
-        "samundar"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Karkhaane se kya nikalta hai?",
        "options": [
         "dhuaan",
         "paani",
         "gaana"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Chhote station par kya milta hai?",
-       "options": [
-        "chai-biscuit",
-        "kitabein",
-        "khilone"
        ],
        "answer": 0
       }
@@ -124,5 +135,6 @@
    "title": "Yaad rakho",
    "text": "Safar me aankhein khol kar dekho - duniya rangeen hai."
   }
- ]
+ ],
+ "board_layer": true
 }

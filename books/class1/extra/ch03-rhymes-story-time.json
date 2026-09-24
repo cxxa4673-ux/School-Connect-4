@@ -43,6 +43,16 @@
    "text": "Titli rani, titli rani,"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chanda mama kya pakayenge?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "kahan gayi thi subah se?"
   },
@@ -71,6 +81,20 @@
    "text": "Ek, do, teen, chaar, paanch -"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Chanda mama kis cheez ka naam hai?   (a) chand  (b) phool  (c) pakka khana",
+     "a": "chand"
+    },
+    {
+     "q": "Mendak ne kya kaha?   (a) baantne se kam nahi hota  (b) mujhe kuch nahi chahiye  (c) paani khatam",
+     "a": "baantne se kam nahi hota"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "sab milkar karenge kaam."
   },
@@ -91,6 +115,20 @@
    "text": "Aas-paas kaudi, ped ke niche ek chhota paani ka gaddha tha."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chidiya kyun pyasi thi?",
+     "a": ""
+    },
+    {
+     "q": "Mendak ne kya seekha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chidiya ne paani piya aur usne apne dost mendak ko bhi bulaya."
   },
@@ -101,15 +139,6 @@
   {
    "type": "p",
    "text": "Dono ne milkar paani piya aur khelne lage."
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Chanda mama kya pakayenge?",
-    "Chidiya kyun pyasi thi?",
-    "Mendak ne kya seekha?"
-   ]
   },
   {
    "type": "box",
@@ -136,29 +165,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Chanda mama kis cheez ka naam hai?",
-       "options": [
-        "chand",
-        "phool",
-        "pakka khana"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Chidiya ko kya chahiye tha?",
        "options": [
         "paani",
         "khana",
         "kapde"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Mendak ne kya kaha?",
-       "options": [
-        "baantne se kam nahi hota",
-        "mujhe kuch nahi chahiye",
-        "paani khatam"
        ],
        "answer": 0
       }
@@ -194,5 +205,6 @@
    "title": "Yaad rakho",
    "text": "Gaana, kahani aur khel - teeno padhai ka hissa hain."
   }
- ]
+ ],
+ "board_layer": true
 }

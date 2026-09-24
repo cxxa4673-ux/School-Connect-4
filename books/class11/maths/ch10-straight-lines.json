@@ -15,12 +15,30 @@
    "text": "Straight Lines - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Do binduon ke beech dhalan (slope) m = (y2 - y1)/(x2 - x1)."
   },
   {
    "type": "p",
    "text": "Rekha ke samikaran: dhalan-bindu roop y - y1 = m(x - x1)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "(2, 3) se guzarne wali aur dhalan 4 wali rekha ka samikaran likho.",
+     "a": "y - 3 = 4(x - 2) -> 4x - y - 5 = 0."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Do rekhaon ke beech ka kona: tan theta = |(m1 - m2)/(1 + m1 m2)|."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Do rekhaon 2x + 3y = 6 aur 4x + 6y = 12 ke beech ka sambandh batao.",
+     "a": "Samantar (same slope) - ek hi rekha."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +131,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +187,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "(1, 2) aur (3, 6) se guzarne wali rekha ki dhalan likho.",
-       "a": "m = 2."
+       "a": "m = 2.",
+       "marks": 2
       },
       {
        "q": "Rekha 3x + 4y - 12 = 0 ka x-intercept?",
-       "a": "4."
+       "a": "4.",
+       "marks": 2
       },
       {
        "q": "Lambavat rekha ka udaharan do (slope 2).",
-       "a": "Slope -1/2."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "(2, 3) se guzarne wali aur dhalan 4 wali rekha ka samikaran likho.",
-       "a": "y - 3 = 4(x - 2) -> 4x - y - 5 = 0."
+       "a": "Slope -1/2.",
+       "marks": 2
       },
       {
        "q": "Rekha 3x + 4y - 10 = 0 se bindu (1, 2) ki doori nikaalo.",
-       "a": "d = |3 + 8 - 10|/5 = 0.2."
+       "a": "d = |3 + 8 - 10|/5 = 0.2.",
+       "marks": 2
       },
       {
-       "q": "Do rekhaon 2x + 3y = 6 aur 4x + 6y = 12 ke beech ka sambandh batao.",
-       "a": "Samantar (same slope) - ek hi rekha."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Ek nakshe par 3 bindu lo aur unse guzarne wali rekha ka samikaran nikaalo.",
-       "a": "Apne shabdon me likho: Do binduon ke beech dhalan (slope) m = (y2 - y1)/(x2 - x1). Rekha ke samikaran: dhalan-bindu roop y - y1 = m(x - x1)."
+       "a": "Apne shabdon me likho: Do binduon ke beech dhalan (slope) m = (y2 - y1)/(x2 - x1). Rekha ke samikaran: dhalan-bindu roop y - y1 = m(x - x1).",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +226,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: slope ke roop aur doori ka sutra - numerical me hamesha."
   }
- ]
+ ],
+ "board_layer": true
 }

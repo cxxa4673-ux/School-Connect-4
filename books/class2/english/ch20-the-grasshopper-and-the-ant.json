@@ -19,6 +19,16 @@
    "text": "It was summer. A grasshopper sang all day on a leaf."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did the ant work in summer?",
+     "a": "To store food for the rainy season."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "An ant was busy carrying food to her home."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did the ant work in summer?",
-       "a": "To store food for the rainy season."
-      },
-      {
        "q": "What did the grasshopper learn?",
        "a": "To work first and then enjoy."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Kaam pehle, maza baad me - yehi samajhdari hai."
   }
- ]
+ ],
+ "board_layer": true
 }

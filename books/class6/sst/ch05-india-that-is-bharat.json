@@ -19,12 +19,50 @@
    "text": "Hamare desh ke do naam hain: Bharat aur India. Bharat naam \"Bharat Vansh\" aur Raja Bharat se juda hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Hamare desh ke do naam kya hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat ek vishal desh hai - pahad, nadiyan, maidan, registan, jungle aur samudra-tat."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bharat ka rashtriya pakshi?   (a) mor  (b) kabutar  (c) tota",
+     "a": "mor"
+    },
+    {
+     "q": "Neela chakra kya darshata hai?   (a) nyay  (b) khel  (c) paani",
+     "a": "nyay"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Yahan kaee bhashayein, tyohaar, khaan-peen aur kapde hain - isi vividhta me ekta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tiranga ke rang kya batate hain?",
+     "a": ""
+    },
+    {
+     "q": "Bharat ki vividhta ke 3 udaharan do.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Hamare desh ke do naam kya hain?",
-    "Tiranga ke rang kya batate hain?",
-    "Bharat ki vividhta ke 3 udaharan do."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My India",
@@ -97,29 +126,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bharat ka rashtriya pakshi?",
-       "options": [
-        "mor",
-        "kabutar",
-        "tota"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Tiranga me kitne rang hain?",
        "options": [
         "3",
         "2",
         "4"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Neela chakra kya darshata hai?",
-       "options": [
-        "nyay",
-        "khel",
-        "paani"
        ],
        "answer": 0
       }
@@ -155,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Vividhta me ekta - yahi Bharat ki pehchaan hai."
   }
- ]
+ ],
+ "board_layer": true
 }

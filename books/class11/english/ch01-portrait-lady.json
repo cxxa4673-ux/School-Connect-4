@@ -15,12 +15,30 @@
    "text": "Hornbill - Prose 1"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Lekhak Khushwant Singh apni dadi (grandmother) ka chitr (portrait) banate hain."
   },
   {
    "type": "p",
    "text": "Dadi ka shareer kamzor tha par aatma (spirit) majboot - roz mandir aur Gurudwara."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Dadi ka charitran 3 line me likho.",
+     "a": "Dharmik, mehnati, pyaar wali."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Shahar jaane ke baad rishta badla - dadi ki aadat bhi badli, lekin pyaar wahi raha."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Shahar jaane ka asar kya hua?",
+     "a": "Dono ke beech doori aur chhoti baatein kam."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dadi ne rajma (panjiri) khilana chhoda kyunki lekhak ko pasand nahi tha - chhoti si baat."
   },
   {
    "type": "p",
    "text": "Dadi ki mrityu (death) ke samay lekhak bahar the - chidiyaon ka shaant ghoonsla ka pratik."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Lekhak ne mrityu ke baad chidiyaon ka pratik kaise bandha - samjhao.",
+     "a": "Shaant wapsi ka pratik."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +133,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +189,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Dadi ka charitran 3 line me likho.",
-       "a": "Dharmik, mehnati, pyaar wali."
-      },
       {
        "q": "Dadi ne lekhak ko kaise pyaar dikhaya?",
-       "a": "Khaana, khayal, prarthana, saath."
+       "a": "Khaana, khayal, prarthana, saath.",
+       "marks": 2
       },
-      {
-       "q": "Shahar jaane ka asar kya hua?",
-       "a": "Dono ke beech doori aur chhoti baatein kam."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "\"Dadi ka pyaar nishchhal (selfless) tha\" - 100 shabdon me likho.",
-       "a": "Apne shabdon me likho: Lekhak Khushwant Singh apni dadi (grandmother) ka chitr (portrait) banate hain. Dadi ka shareer kamzor tha par aatma (spirit) majboot - roz mandir aur Gurudwara."
+       "a": "Apne shabdon me likho: Lekhak Khushwant Singh apni dadi (grandmother) ka chitr (portrait) banate hain. Dadi ka shareer kamzor tha par aatma (spirit) majboot - roz mandir aur Gurudwara.",
+       "marks": 2
       },
       {
-       "q": "Lekhak ne mrityu ke baad chidiyaon ka pratik kaise bandha - samjhao.",
-       "a": "Shaant wapsi ka pratik."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Apni dadi/nani ke saath ki ek yaad likho (5 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: dadi ka charitran aur ant ka pratik - 5 mark ka sawaal."
   }
- ]
+ ],
+ "board_layer": true
 }

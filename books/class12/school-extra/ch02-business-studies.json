@@ -23,6 +23,16 @@
    "text": "Management ke kaam: planning, organising, staffing, directing, controlling."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Delegation kya hai?",
+     "a": "Kaam aur adhikar dena."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Prabandhan ke siddhant - Fayol ke 14 siddhant aur Taylor ka scientific management."
   },
@@ -35,12 +45,32 @@
    "text": "Niyojan (planning) - uddeshya, strategi, niti aur kaaryakram."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Management ke 5 kaam likh kar samjhao.",
+     "a": "Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan. Management ke kaam: planning, organising, staffing, directing, controlling."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sangathan (organising) - vibhajan, adhikar aur zimmedari, kendrikaran."
   },
   {
    "type": "p",
    "text": "Karmchari chayan (staffing) aur prashikshan (training)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Taylor ke 4 siddhant likho.",
+     "a": "Science, harmony, cooperation, development."
+    }
+   ]
   },
   {
    "type": "p",
@@ -164,10 +194,6 @@
        "a": "Vyaktigat kaushal chahiye."
       },
       {
-       "q": "Delegation kya hai?",
-       "a": "Kaam aur adhikar dena."
-      },
-      {
        "q": "Ek marketing mix ka hissa likho.",
        "a": "Price / product / place / promotion."
       }
@@ -176,14 +202,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Management ke 5 kaam likh kar samjhao.",
-       "a": "Apne shabdon me likho: Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan. Management ke kaam: planning, organising, staffing, directing, controlling."
-      },
-      {
-       "q": "Taylor ke 4 siddhant likho.",
-       "a": "Science, harmony, cooperation, development."
-      },
       {
        "q": "Consumer ke 4 adhikar likho.",
        "a": "Suraksha, jaankari, chunav, sunwai."
@@ -207,5 +225,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: planning-controlling aur marketing mix - board me har saal."
   }
- ]
+ ],
+ "board_layer": true
 }

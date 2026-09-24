@@ -15,6 +15,16 @@
    "text": "Dabba kholte hi pata chalta hai - 3D cheez ka naksha kaise banta hai!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Cuboid aur cube me kya farak hai?",
+     "a": "Cube ke saare chehre square; cuboid me lambai-chaurai alag."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dabba 3D hota hai - uske chehre (faces), kinare (edges) aur kone (vertices) hote hain."
   },
@@ -133,10 +143,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Cuboid aur cube me kya farak hai?",
-       "a": "Cube ke saare chehre square; cuboid me lambai-chaurai alag."
-      },
-      {
        "q": "Cone kaisa dikhta hai?",
        "a": "Ice-cream cone jaisa - neeche gol, upar nok."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "3D cheez ko kaagaz par banane ke liye uska \"jaal\" banate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

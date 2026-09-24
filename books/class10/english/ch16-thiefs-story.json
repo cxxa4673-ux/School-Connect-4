@@ -15,6 +15,14 @@
    "text": "Footprints without Feet - 2"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila."
   },
@@ -23,12 +31,32 @@
    "text": "Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Chori karte samay ladka kyun ruka?",
+     "a": "Anil ke vishwas aur pyaar ki yaad aayi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ladka Anil ki nayi-kayi sikhayi hui baat (naya note pehchaanna) shuru kar chuka tha."
   },
   {
    "type": "p",
    "text": "Ek raat usne Anil ke paise chura liye - station ki taraf bhaga."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "\"Vishwas\" par 6 line likho.",
+     "a": "Trust se rishta mazboot hota hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +126,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,45 +182,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Chori karte samay ladka kyun ruka?",
-       "a": "Anil ke vishwas aur pyaar ki yaad aayi."
-      },
-      {
        "q": "Anil kaisa vyakti tha?",
-       "a": "Saral, dayalu, bharosemand."
+       "a": "Saral, dayalu, bharosemand.",
+       "marks": 2
       },
       {
        "q": "\"Redemption\" ka matlab?",
-       "a": "Sudhaar / galti se wapas achhe raaste par."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ladke ke mann ki uljhan (dilemma) ka varnan 100 shabdon me likho.",
-       "a": "Lalach vs imaandaari."
+       "a": "Sudhaar / galti se wapas achhe raaste par.",
+       "marks": 2
       },
       {
-       "q": "\"Vishwas\" par 6 line likho.",
-       "a": "Trust se rishta mazboot hota hai."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "q": "Ladke ke mann ki uljhan (dilemma) ka varnan 100 shabdon me likho.",
+       "a": "Lalach vs imaandaari.",
+       "marks": 2
+      },
       {
        "q": "Chori karna kyun galat hai - 5 line.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "Agar tum Anil hote to kya karte - 5 line.",
-       "a": "Apne shabdon me likho: Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila. Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya."
+       "a": "Apne shabdon me likho: Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila. Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya.",
+       "marks": 2
       }
      ]
     }
@@ -202,5 +221,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: thief ke mann ka badlav - kahani ka mool bhav."
   }
- ]
+ ],
+ "board_layer": true
 }

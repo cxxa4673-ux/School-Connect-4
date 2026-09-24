@@ -15,12 +15,30 @@
    "text": "Hornbill - Prose 7"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh."
   },
   {
    "type": "p",
    "text": "Raasta bahut mushkil tha - thand, unchai aur khaali ilaake."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Tsetan kaun tha?",
+     "a": "Gaadi chalane wala saathi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Raste me bhojan, aaram aur sthaaniya logon se milna."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ladakh ki khasiyatein likho.",
+     "a": "Pahaad, vihara, momos, thukpa."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Hor (high altitude sickness) - lekhak bimaar ho gaye, ilaaj ke liye bhi gaye."
   },
   {
    "type": "p",
    "text": "Ladakh ke log, unka bhojan, aur Sanskriti ka varnan."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek yatra se hum kya seekhte hain - 6 line.",
+     "a": "Sabra, naye log, sahanshilta."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +133,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +189,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Tsetan kaun tha?",
-       "a": "Gaadi chalane wala saathi."
-      },
       {
        "q": "High altitude sickness ke lakshan?",
-       "a": "Sar dard, ulti, thakan."
+       "a": "Sar dard, ulti, thakan.",
+       "marks": 2
       },
-      {
-       "q": "Ladakh ki khasiyatein likho.",
-       "a": "Pahaad, vihara, momos, thukpa."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Lekhak ki yatra ka varnan 100 shabdon me likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       },
       {
-       "q": "Ek yatra se hum kya seekhte hain - 6 line.",
-       "a": "Sabra, naye log, sahanshilta."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Apni kisi yatra (5 line) likho - kya seekha?",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: silk road ki yatra ke anubhav - varnan wala sawaal."
   }
- ]
+ ],
+ "board_layer": true
 }

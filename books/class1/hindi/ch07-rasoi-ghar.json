@@ -19,6 +19,16 @@
    "text": "Rasoi ghar (kitchen) me khana banta hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Rasoi ghar (kitchen) me khana banta hai. Bartan (vessels) - kadhai, chamach, thali."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bartan (vessels) - kadhai, chamach, thali."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Rasoi ghar (kitchen) me khana banta hai. Bartan (vessels) - kadhai, chamach, thali."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Rasoi ghar (kitchen) me khana banta hai. Bartan (vessels) - kadhai, chamach, thali."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: rasoi ki cheezon ke naam likho."
   }
- ]
+ ],
+ "board_layer": true
 }

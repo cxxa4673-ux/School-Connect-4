@@ -15,12 +15,30 @@
    "text": "Kinetic Theory - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain."
   },
   {
    "type": "p",
    "text": "Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Boyle ka niyam likho.",
+     "a": "T sthir par P V = sthir."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Varg-mool (rms) chaal: v_rms = sqrt(3 R T / M); ausat chaal thodi kam hoti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Real gas ideal se kyun hatta hai?",
+     "a": "Anu ka aayatan aur aakarshan bal."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +131,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,41 +187,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Boyle ka niyam likho.",
-       "a": "T sthir par P V = sthir."
-      },
       {
        "q": "Mean free path kya hai?",
-       "a": "Do takraav ke beech ausat doori."
+       "a": "Do takraav ke beech ausat doori.",
+       "marks": 2
       },
       {
-       "q": "Real gas ideal se kyun hatta hai?",
-       "a": "Anu ka aayatan aur aakarshan bal."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "0.5 mol gais 300 K par 2 litre me hai - dabav nikaalo (R = 8.314).",
-       "a": "P = nRT/V = 0.5 x 8.314 x 300 / 0.002 = 623,550 Pa lagbhag 6.2 x 10^5 Pa."
+       "a": "P = nRT/V = 0.5 x 8.314 x 300 / 0.002 = 623,550 Pa lagbhag 6.2 x 10^5 Pa.",
+       "marks": 2
       },
       {
        "q": "Taap badhne par anu ki chaal kaise badalti hai - samjhao.",
-       "a": "v_rms ~ sqrt(T)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "v_rms ~ sqrt(T).",
+       "marks": 2
+      },
       {
        "q": "Tin (3) gais ke naam likho jo hamare jeevan me kaam aate hain.",
-       "a": "Oxygen, nitrogen, CO2."
+       "a": "Oxygen, nitrogen, CO2.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +221,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: PV = nRT aur v_rms - dono numerical me pakke karo."
   }
- ]
+ ],
+ "board_layer": true
 }

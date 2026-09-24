@@ -15,12 +15,34 @@
    "text": "Aankh ka camera, indradhanush aur taro ka jhilmil."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 3 - Natural Phenomena: 12 marks ka bhaag",
+   "marks": "1 MCQ/AR + 2 ya 3-ank ka sawaal (dosh aur upay)",
+   "asked": "Eye ke bhaag, power of accommodation, myopia/hypermetropia/presbyopia aur unke lens, prism dispersion, atmosphere ka scattering, twilight",
+   "tip": "Dosh ka lens aur uski wajah likhna zaroori hai - \"myopia = concave\" bina kaaran likhne se aadhe ank jaate hain."
+  },
+  {
    "type": "p",
    "text": "Aankh ke bhaag: cornea (praksh andar), iris (putli ka aakar), lens (focus), retina (pratibimb), optic nerve (signal brain tak)."
   },
   {
    "type": "p",
    "text": "Cornea se lens tak praksh apvartit hota hai; lens ki focus doori badalne ki khamta - samanvayan (accommodation)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Aankh ka lens apna focal length kaise badal jaata hai?",
+     "a": "Ciliary muscles se - paas dekhne par lens mota (focal length kam) aur dur dekhne par patla (focal length zyada) ho jaata hai."
+    },
+    {
+     "q": "Retina par image ulti banti hai, phir bhi hum seedha kyun dekhte hain?",
+     "a": "Image ulti retina par banti hai, par brain use samajhkar seedha bana deta hai - yahi brain ka kaam hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +55,20 @@
   {
    "type": "p",
    "text": "Vayumandal ka apvartan: taaron ka jhilmil (scintillation), suraj ka pehle dikhna (advanced sunrise) aur der tak dikhna."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Aakash (sky) neela kyun dikhta hai?",
+     "a": "Blue colour ki wavelength chhoti hoti hai isliye woh vaayu ke kanon se zyada bikir (scatter) hoti hai - isliye poori sky neeli dikhti hai."
+    },
+    {
+     "q": "Suryodaya ke samay sooraj laal kyun dikhta hai?",
+     "a": "Light ko bahut maatra me vaayu se guzarna padta hai; blue-chhota rang bikar ho jaata hai aur laal-lamba rang seedha aankh tak pahunchta hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,104 +144,331 @@
    ]
   },
   {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Myopia aur hypermetropia ka lens ulta likh dena: myopia - concave, hypermetropia - convex.",
+    "Retina aur cornea ka kaam mila dena: cornea light ko andar pahunchata hai (max refraction), retina par image banti hai.",
+    "Dispersion aur scattering ko ek maan lena - dispersion prism me hota hai, scattering vaayu ke kanon se.",
+    "Presbyopia ko sirf \"budhapa\" likhna; iska kaaran ciliary muscle ki kamzori aur lens ki lachilta kam hona likhna chahiye.",
+    "Twilight (sunset ke baad roshni) ka kaaran atmospheric refraction likhna bhool jaana."
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Cornea (sabse zyada refraction) -> pupil (roshni control) -> lens -> retina (image)",
+    "Power of accommodation: 25 cm se anant tak",
+    "Myopia: dur ki cheezein dhundhli; lens = concave (negative power)",
+    "Hypermetropia: paas ki cheezein dhundhli; lens = convex (positive power)",
+    "Presbyopia: budhape me dono; bifocal lens",
+    "Dispersion: safed light se 7 rang (VIBGYOR)",
+    "Scattering: chhoti wavelength zyada scatter (Rayleigh)"
+   ]
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Cornea",
+     "sabse aage, light ka max refraction yahin"
+    ],
+    [
+     "Iris",
+     "aankh ka rang; pupil ka aakaar badalta hai"
+    ],
+    [
+     "Pupil",
+     "roshni ka dwar - kam roshni me failta hai"
+    ],
+    [
+     "Lens",
+     "ciliary muscle se focal length badalta hai"
+    ],
+    [
+     "Retina",
+     "image banta hai - rods (roshni) aur cones (rang)"
+    ],
+    [
+     "Optic nerve",
+     "image ka signal brain tak"
+    ],
+    [
+     "Myopia",
+     "dur ki cheez dhundhli - concave lens"
+    ],
+    [
+     "Hypermetropia",
+     "paas ki cheez dhundhli - convex lens"
+    ],
+    [
+     "Presbyopia",
+     "budhape me dono - bifocal"
+    ],
+    [
+     "Cataract",
+     "lens ka dhundhla hona - operation se theek"
+    ],
+    [
+     "Prism",
+     "safed light 7 rangon me - dispersion"
+    ],
+    [
+     "Sky neeli",
+     "blue ka scattering zyada"
+    ],
+    [
+     "Sunset laal",
+     "blue scatter, laal seedha aankh tak"
+    ],
+    [
+     "Twilight",
+     "atmospheric refraction se sooraj dikhta rehta hai"
+    ]
+   ]
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Myopia ka kaaran likho. (b) Iska sanshodhan kaun sa lens se hota hai? (c) Ek line me samjhao.",
+     "a": "(a) Lens ki converging power zyada (ya aksh (eyeball) lamba) - image retina se pehle ban jaati hai. (b) Concave lens. (c) Ye dur ki cheezein kamzor dikhata hai.",
+     "marks": 3
+    },
+    {
+     "q": "Aakash neela aur sunset ke waqt sooraj laal dikhta hai - kyun?",
+     "a": "Chhoti wavelength (blue) zyada scatter hoti hai; shaam ko light ki doori zyada hone se blue-violet scatter ho jaate hain aur laal bachta hai.",
+     "marks": 3
+    },
+    {
+     "q": "Presbyopia kya hai? Bifocal lens kyun istemal hota hai?",
+     "a": "Budhape me ciliary muscle kamzor aur lens lachilta kam - paas aur dur dono dhundhle. Bifocal lens me upar se dur (concave) aur niche se paas (convex) dekhne ka hissa hota hai.",
+     "marks": 3
+    }
+   ]
+  },
+  {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
-       "q": "Myopia me kaun sa lens?",
+       "q": "Myopia ka sanshodhan kaun sa lens?",
        "options": [
         "concave",
         "convex",
-        "bifocal"
+        "bifocal",
+        "cylindrical"
        ],
        "answer": 0
       },
       {
-       "q": "Safed praksh ka 7 rang me batna?",
+       "q": "Aankh me sabse zyada refraction kahan hota hai?",
+       "options": [
+        "cornea",
+        "lens",
+        "retina",
+        "pupil"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aakash neela kyun hai?",
+       "options": [
+        "blue ka scattering zyada",
+        "blue ka absorption kam",
+        "sooraj neela hai",
+        "vaayu neeli hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Safed light 7 rang me tootna kya kehlata hai?",
        "options": [
         "dispersion",
         "reflection",
-        "scattering"
+        "scattering",
+        "tyndall effect"
        ],
        "answer": 0
       },
       {
-       "q": "Aakash neela kyun?",
+       "q": "Retina par kaam karne wali cells jo rang pehchaan ti hain?",
        "options": [
-        "chhote kan neela phailate hain",
-        "paani",
-        "dhool"
+        "cones",
+        "rods",
+        "neurons",
+        "platelets"
        ],
        "answer": 0
       },
       {
-       "q": "Presbyopia kya hai?",
+       "q": "Twilight (shaam ki roshni) ka kaaran?",
        "options": [
-        "umar se nazar kamzor",
-        "aankh ka rang",
-        "aankh ka dard"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Taare jhilmil kyun karte hain?",
-       "options": [
-        "vayumandal ka apvartan",
-        "praksh kam",
-        "aankh kamzor"
+        "atmospheric refraction",
+        "scattering hi",
+        "dispersion",
+        "reflection"
        ],
        "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "A. Assertion-Reason",
+     "marks": 1,
+     "type": "ar",
      "items": [
       {
-       "q": "Aankh me pratibimb kahan banta hai?",
-       "a": "Retina par."
+       "q": "A: Hypermetropia ka lens convex hota hai.",
+       "reason": "R: Ye paas ki cheezein dhundhli dikhata hai, isliye converging power badhani padti hai.",
+       "answer": 0,
+       "why": "Dono sahi hain aur sahi vyakhya hai."
       },
       {
-       "q": "Tyndall effect ka ek udaharan likho.",
-       "a": "Dhoop me dhool ka raasta dikhna."
+       "q": "A: Retina par image ulti banti hai.",
+       "reason": "R: Brain usse seedha samajh leta hai.",
+       "answer": 0,
+       "why": "Dono sahi hain - yahi kram hai."
       },
       {
-       "q": "Hypermetropia ka ilaaj likho.",
-       "a": "Convex lens ka chashma."
+       "q": "A: Danger (khatre) ke samay pupil failta hai.",
+       "reason": "R: Iris pupil ka aakaar badalta hai, par sirf roshni ke aadhar par.",
+       "answer": 3,
+       "why": "Assertion galat nahi, par kaaran poori tarah sahi nahi - bhaav (emotion) bhi pupil ko badal sakte hain, isliye \"sirf\" galat hai."
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Aankh ke 5 bhaag aur unke kaam likho.",
-       "a": "Cornea - praksh andar; iris - putli; lens - focus; retina - image; optic nerve - signal."
+       "q": "Power of accommodation ka matlab likho.",
+       "a": "Aankh ka lens khud ko adjust karke 25 cm se anant tak saaf dekhna.",
+       "marks": 2
       },
       {
-       "q": "Vikiran (dispersion) kya hai? Indradhanush kaise banta hai - 5 line likho.",
-       "a": "Safed praksh ka 7 rang me batna; paani ki boond me refraction + internal reflection se rainbow."
+       "q": "Cataract kya hai?",
+       "a": "Lens ka dhundhla (milky) ho jaana - operation (IOL) se theek hota hai.",
+       "marks": 2
       },
       {
-       "q": "Sooraj pehle dikhta hai aur der tak dikhta hai - kaaran likho.",
-       "a": "Vayumandal ka apvartan - praksh mudta hai, isliye sooraj kshitiij ke pehle upar dikhta hai."
+       "q": "Rods aur cones ka kaam likho.",
+       "a": "Rods - kam roshni me dekhna; cones - rang pehchaan na.",
+       "marks": 2
+      },
+      {
+       "q": "Prism me kaun sa rang sabse zyada jhukta hai?",
+       "a": "Violet (sabse zyada RI) - kam se kam laal jhukta hai.",
+       "marks": 2
+      },
+      {
+       "q": "Ek kaaran likho jisse aankh ko chashma lagta hai.",
+       "a": "Lens ki kam ya zyada converging power kyunki aksh (eyeball) ki lambai badal jaati hai.",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "D. Sochne wale sawaal",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek vyakti 50 cm se door saaf nahi dekh sakta. Uska dosh aur lens batao.",
-       "a": "Myopia - concave lens (f = -50 cm)."
+       "q": "(a) Myopia aur hypermetropia me 3 antar likho. (b) Har ek ka lens likho.",
+       "a": "(a) Myopia: dur ki cheez dhundhli, image retina se pehle; hypermetropia: paas ki dhundhli, image retina ke peeche. (b) Concave / convex.",
+       "marks": 3
       },
       {
-       "q": "Kyun suraj grahan me nangi aankh se dekhna khatarnak hai?",
-       "a": "Tez praksh retina ko jalata hai - surakshit chashma use karo."
+       "q": "Aankh ke bhaag aage se peeche tak samjhao (cornea, pupil, lens, retina).",
+       "a": "Cornea light ka refraction karta hai, pupil badalta hai, lens focus badalta hai, retina par image banta hai aur optic nerve signal le jaata hai.",
+       "marks": 3
+      },
+      {
+       "q": "(a) Aakash neela kyun? (b) Shaam ke waqt laal kyun? Ek-ek kaaran likho.",
+       "a": "(a) Blue ki wavelength chhoti hai isliye zyada scattering. (b) Shaam ko light ke path ki lambai badh jaati hai - blue scatter ho jaata hai, laal bachta hai.",
+       "marks": 3
+      },
+      {
+       "q": "Ek vyakti 1.5 m se paas nahi dekh sakta. (a) Kaun sa dosh? (b) Kaun sa lens? (c) Uske lens ki power nikalo.",
+       "a": "(a) Hypermetropia. (b) Convex. (c) 1/f = 1/v - 1/u with v = 1.5 m (near point) aur u = 0.25 m - P = +3.33 D (approx).",
+       "marks": 3
+      },
+      {
+       "q": "Dispersion aur scattering ka antar udaharan ke saath likho.",
+       "a": "Dispersion: prism se safed light 7 rang me tootna; scattering: vaayu ke kanon se light ka bikarna (sky neela, sunset laal).",
+       "marks": 3
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya",
+     "marks": 5,
+     "type": "qa",
+     "items": [
+      {
+       "q": "(a) Aankh ka chitra banakar bhaag likho. (b) Bhaag ka kaam likho. (c) Aankh me image kaise banta hai aur brain kya karta hai?",
+       "a": "(a) Cornea, iris, pupil, lens, retina, optic nerve. (b) Light ka refraction har bhaag me hota hai aur aankh me focus hota hai. (c) Image ulta-bada retina par banta hai - brain use seedha samajh leta hai.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Teen aankh ke dosh likho. (b) Har ek ka kaaran aur lens likho. (c) Kaun sa chashma dono ke liye kaam aata hai?",
+       "a": "(a) Myopia, hypermetropia, presbyopia. (b) Myopia (lens power zyada/aksh lamba) - concave; hypermetropia (lens power kam) - convex; presbyopia (ciliary muscle kamzor) - bifocal. (c) Bifocal (presbyopia ke liye).",
+       "marks": 5
+      },
+      {
+       "q": "(a) Prism se safed light ka dispersion samjhao. (b) VIBGYOR ka kram likho. (c) Iska ek rozmarra udaharan do.",
+       "a": "(a) Har rang ki wavelength aur RI alag - isliye prism se nikalte waqt har rang alag-alag jhukta hai. (b) Violet, Indigo, Blue, Green, Yellow, Orange, Red. (c) Indradhanush (rainbow) - paani ki boondon me dispersion.",
+       "marks": 5
+      }
+     ]
+    },
+    {
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case: Chashme ka number badhta kyun hai",
+       "passage": "Nisha ne dekha ki 12 saal ki umar me uske padosi Renu ko dur ki cheezein dhundhli dikhti thi. 5 saal baad Renu ka number -2.0 D se -3.5 D ho gaya.",
+       "sub": [
+        {
+         "q": "(a) Renu ko kaun sa dosh hai?",
+         "a": "Myopia (nearsightedness) - dur ki cheezein dhundhli.",
+         "marks": 1
+        },
+        {
+         "q": "(b) Number badhne ka kya matlab hai?",
+         "a": "Concave lens ki power zyada lagti hai - means aankh ki converging power aur badh gayi ya aksh ki lambai badh gayi.",
+         "marks": 1
+        },
+        {
+         "q": "(c) Nisha ko kya salah doge?",
+         "a": "Sahi roshni me padho, screen ka kam istemal, 20-20-20 niyam, aankh ki jaanch har saal.",
+         "marks": 1
+        },
+        {
+         "q": "(d) Ek line likho ki lasik/power ke bina kya nuksaan ho sakta hai.",
+         "a": "Ankh par zyada zor padta hai, sir dard aur aankh me thakan badhti hai - sahi number ke chashme se bachaav hota hai.",
+         "marks": 1
+        }
+       ],
+       "marks": 4
       }
      ]
     }
@@ -217,5 +480,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: eye defects ki table + dispersion diagram - 3 mark ka favourite."
   }
- ]
+ ],
+ "board_layer": true
 }

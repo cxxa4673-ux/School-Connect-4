@@ -19,6 +19,16 @@
    "text": "\"Seekho\" - seekhne ki bhavna wali kavita."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek cheez likho jo tumne nayi seekhi.",
+     "a": "ek udaharan ke saath."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Seekhna kabhi band nahi karna chahiye."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek cheez likho jo tumne nayi seekhi.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      },
-      {
        "q": "Gyaan kaise badhta hai?",
        "a": "Padhne aur poochhne se."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz ek naya shabd seekho."
   }
- ]
+ ],
+ "board_layer": true
 }

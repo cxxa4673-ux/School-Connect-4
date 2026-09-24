@@ -19,6 +19,16 @@
    "text": "\"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo. Achhi baatein jeevan ko sudhaarti hain."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Achhi baatein jeevan ko sudhaarti hain."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo. Achhi baatein jeevan ko sudhaarti hain."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo. Achhi baatein jeevan ko sudhaarti hain."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz ek subhashit yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

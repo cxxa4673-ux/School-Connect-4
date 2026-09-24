@@ -15,12 +15,50 @@
    "text": "School trip! Bus, ticket, khana, samay - poora hisaab!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "56 logon ke liye kitni boat chahiye?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek school ke bachche Bhopal ghaye. Bus me 52 bachche aur 4 teacher the."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "8 log ek boat me. 24 logon ke liye kitni boat?   (a) 3  (b) 4  (c) 2",
+     "a": "3"
+    },
+    {
+     "q": "52 + 4 = ?   (a) 56  (b) 54  (c) 58",
+     "a": "56"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ticket ka hisaab, khane ka hisaab, aur samay ka hisaab - sab sochna padta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sab ticket ka kharcha kitna hua?",
+     "a": ""
+    },
+    {
+     "q": "Bhopal me kya-kya dekhne layak hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "56 logon ke liye kitni boat chahiye?",
-    "Sab ticket ka kharcha kitna hua?",
-    "Bhopal me kya-kya dekhne layak hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Trip plan",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "8 log ek boat me. 24 logon ke liye kitni boat?",
-       "options": [
-        "3",
-        "4",
-        "2"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Ek ticket 20 rupaye. 10 ticket ka kitna?",
        "options": [
         "200",
         "20",
         "2000"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "52 + 4 = ?",
-       "options": [
-        "56",
-        "54",
-        "58"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Yatra me hisaab lagana zaroori hai - warna kharcha badh jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

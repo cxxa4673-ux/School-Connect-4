@@ -15,12 +15,30 @@
    "text": "Sexual Reproduction in Flowering Plants - board pattern: concept + diagram + short answer."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai."
+  },
+  {
    "type": "p",
    "text": "Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium."
   },
   {
    "type": "p",
    "text": "Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Paragann ka matlab likho.",
+     "a": "Paragkosh se vartikagr tak pollen pahunchana."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Beejandashay me beejanda (ovule) - bhurntthali (embryo sac) banta hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Phool ke bhagon ko diagram se samjhao (6 line).",
+     "a": "Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium. Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paragann (pollination) ke prakar: swayamparagann (self) aur parparagann (cross)."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Dvigun-pravan (double fertilisation) - ek shukranu beejanda se, doosra kendra se."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Double fertilisation ki ghatnayein likho.",
+     "a": "Pollen tube, shukranu, zygote, endosperm."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +201,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Paragann ka matlab likho.",
-       "a": "Paragkosh se vartikagr tak pollen pahunchana."
-      },
-      {
        "q": "Beej ka bhag likho.",
-       "a": "Bhurntthali, beej-kosh, beej-chol."
+       "a": "Bhurntthali, beej-kosh, beej-chol.",
+       "marks": 2
       },
       {
        "q": "Parthenocarpy ka udaharan.",
-       "a": "Kela (banana) - beej bina phal."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Phool ke bhagon ko diagram se samjhao (6 line).",
-       "a": "Apne shabdon me likho: Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium. Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi."
-      },
-      {
-       "q": "Double fertilisation ki ghatnayein likho.",
-       "a": "Pollen tube, shukranu, zygote, endosperm."
+       "a": "Kela (banana) - beej bina phal.",
+       "marks": 2
       },
       {
        "q": "Parparagann ke 3 udaharan likho.",
-       "a": "Makkai (wind), lotus (water), sunflower (insect)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Makkai (wind), lotus (water), sunflower (insect).",
+       "marks": 2
+      },
       {
        "q": "Apne ghar ke phool ke ang dikhao aur likho (5 line).",
-       "a": "Apne aas-paas dekh kar likho."
+       "a": "Apne aas-paas dekh kar likho.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +235,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: flower ka diagram aur double fertilisation - 3 mark me pakka."
   }
- ]
+ ],
+ "board_layer": true
 }

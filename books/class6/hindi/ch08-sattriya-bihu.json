@@ -19,6 +19,16 @@
    "text": "Sattriya nritya (Assam) ka parichay - Srimanta Sankardeva se juda."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sattriya kahan ka nritya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bihu nritya - Bihu tyohaar ka nritya, khushi aur ekta."
   },
@@ -33,6 +43,20 @@
   {
    "type": "p",
    "text": "Kala ka sanrakshan aur yuvaon ka yogdan."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bihu kis tyohaar se juda?",
+     "a": ""
+    },
+    {
+     "q": "Nritya se kya milta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -65,15 +89,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sattriya kahan ka nritya?",
-    "Bihu kis tyohaar se juda?",
-    "Nritya se kya milta hai?"
    ]
   },
   {
@@ -163,5 +178,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: nritya ke naam aur rajya yaad karo - matching me kaam aayega."
   }
- ]
+ ],
+ "board_layer": true
 }

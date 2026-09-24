@@ -15,12 +15,30 @@
    "text": "Biomes aur jeev - prithvi ke bade parivesh!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra."
   },
   {
    "type": "p",
    "text": "Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ecotourism kya hai?",
+     "a": "Bina nuksaan ke jungle dekhna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,10 +127,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -154,28 +174,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Ecotourism kya hai?",
-       "a": "Bina nuksaan ke jungle dekhna."
-      },
       {
        "q": "Vanvasiyon ko jungle se kya milta hai?",
-       "a": "Khaana, dawa, lakdi, rozgaar."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Khaana, dawa, lakdi, rozgaar.",
+       "marks": 2
+      },
       {
        "q": "Bharat ke 5 biome likho aur ek-ek jeev batao.",
-       "a": "Apne shabdon me likho: Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra. Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban)."
+       "a": "Apne shabdon me likho: Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra. Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).",
+       "marks": 2
       },
       {
        "q": "Jungle bachane ke 5 tarike likho.",
-       "a": "Ped katai rok, aag se bachav, shikar band, jaagrukta, vanvasi adhikar."
+       "a": "Ped katai rok, aag se bachav, shikar band, jaagrukta, vanvasi adhikar.",
+       "marks": 2
       }
      ]
     }
@@ -187,5 +203,6 @@
    "title": "Yaad rakho",
    "text": "Jungle aur jeev ek doosre ke saathi - dono ko bachao."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Flamingo - Poems"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "\"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr."
   },
   {
    "type": "p",
    "text": "\"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "\"A Thing of Beauty\" ka saar likho.",
+     "a": "Sundarta sukhad hai, dukh kam karti hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "\"A Roadside Stand\" (Robert Frost) - gareeb kisan ke sapne aur shahar ki udaseenta."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Aunt Jennifer ka dukh kya hai?",
+     "a": "Patniva (purush) ka dabav aur bandhan."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"Aunt Jennifer's Tigers\" (Adrienne Rich) - auraat ki azaadi aur purush-pradhan samaj."
   },
   {
    "type": "p",
    "text": "Sab kavitaon me bhaav, pratik (symbol) aur chhanda (rhyme) - board me yehi poochha jaata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Kavitaon me pratik (symbol) ka mahatva likho.",
+     "a": "Chhote chinh, bade bhaav."
+    }
+   ]
   },
   {
    "type": "p",
@@ -111,10 +149,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -165,41 +205,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "\"A Thing of Beauty\" ka saar likho.",
-       "a": "Sundarta sukhad hai, dukh kam karti hai."
-      },
       {
        "q": "Roadside stand wale kisan ki samashya.",
-       "a": "Gareebi aur shahar ka beparvahi."
+       "a": "Gareebi aur shahar ka beparvahi.",
+       "marks": 2
       },
-      {
-       "q": "Aunt Jennifer ka dukh kya hai?",
-       "a": "Patniva (purush) ka dabav aur bandhan."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Kisi ek kavita ka saar aur bhaav 100 shabd me likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
-       "q": "Kavitaon me pratik (symbol) ka mahatva likho.",
-       "a": "Chhote chinh, bade bhaav."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Apni maa/pita par 4 line ki kavita likho.",
-       "a": "Apne shabdon me likho: \"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr. \"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne."
+       "a": "Apne shabdon me likho: \"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr. \"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +234,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: chhah kavitaon ke kavi aur theme - table bana kar yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

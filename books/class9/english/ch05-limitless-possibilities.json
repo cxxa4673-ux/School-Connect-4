@@ -15,8 +15,26 @@
    "text": "Unit 5"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "p",
    "text": "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sapna ne kya banaya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,40 @@
    "text": "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\""
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sapna ne kya banaya?   (a) chhota telescope  (b) radio  (c) computer",
+     "a": "chhota telescope"
+    },
+    {
+     "q": "Poem ka saar?   (a) saath jeetna  (b) akela jeetna  (c) medal",
+     "a": "saath jeetna"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi."
   },
   {
    "type": "p",
    "text": "Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Usne kya seekha?",
+     "a": ""
+    },
+    {
+     "q": "Poem ka saar kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +114,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sapna ne kya banaya?",
-    "Usne kya seekha?",
-    "Poem ka saar kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Dream map",
@@ -94,21 +131,14 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Sapna ne kya banaya?",
-       "options": [
-        "chhota telescope",
-        "radio",
-        "computer"
-       ],
-       "answer": 0
-      },
       {
        "q": "Sapna aage kya bani?",
        "options": [
@@ -117,41 +147,33 @@
         "kisan"
        ],
        "answer": 0
-      },
-      {
-       "q": "Poem ka saar?",
-       "options": [
-        "saath jeetna",
-        "akela jeetna",
-        "medal"
-       ],
-       "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "\"Limitless\" ka matlab likho.",
-       "a": "Jiski koi had nahi."
+       "a": "Jiski koi had nahi.",
+       "marks": 2
       },
       {
        "q": "Kyun doosre khiladi ruk gaye?",
-       "a": "Gira hua saathi dekh kar madad karne."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Gira hua saathi dekh kar madad karne.",
+       "marks": 2
+      },
       {
        "q": "Apne sapne ke bare me 8 line likho aur 3 koshish likho.",
-       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\"",
+       "marks": 2
       },
       {
        "q": "\"Saath jeetna\" par 5 line likho.",
-       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\"",
+       "marks": 2
       }
      ]
     }
@@ -163,5 +185,6 @@
    "title": "Yaad rakho",
    "text": "Sapne badi soch se - mehnat se poore."
   }
- ]
+ ],
+ "board_layer": true
 }

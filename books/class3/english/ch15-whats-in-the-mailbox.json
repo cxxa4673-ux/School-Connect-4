@@ -23,6 +23,16 @@
    "text": "letters for me!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Who sends letters to the child?",
+     "a": "His uncle and his cousin."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One from my uncle,"
   },
@@ -129,10 +139,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Who sends letters to the child?",
-       "a": "His uncle and his cousin."
-      },
-      {
        "q": "What does the child send back?",
        "a": "A drawing and a rhyme."
       }
@@ -155,5 +161,6 @@
    "title": "Yaad rakho",
    "text": "Chitthi aur postcard likhna dil jodta hai - kabhi kabhi likho."
   }
- ]
+ ],
+ "board_layer": true
 }

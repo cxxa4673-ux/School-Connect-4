@@ -15,6 +15,16 @@
    "text": "Chart se ek nazar me pata chalta hai - kaun aage hai!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Table aur chart me kya farak hai?",
+     "a": "Table me number, chart me shakal me dikhate hain."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Aankde (data) ko table me likhne se turant samajh aata hai."
   },
@@ -121,10 +131,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Table aur chart me kya farak hai?",
-       "a": "Table me number, chart me shakal me dikhate hain."
-      },
-      {
        "q": "Survey kya hota hai?",
        "a": "Logon se poochh kar jaankari jama karna."
       }
@@ -147,5 +153,6 @@
    "title": "Yaad rakho",
    "text": "Chart banane se sach turant dikh jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

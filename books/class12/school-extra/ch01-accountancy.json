@@ -23,6 +23,16 @@
    "text": "Partnership me: profit sharing ratio, capital, drawings aur interest."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Active aur sleeping partner me farak.",
+     "a": "Kaam karta hai vs sirf poonji."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sajhedar ke prakar: active, sleeping, secret, nominal."
   },
@@ -35,12 +45,32 @@
    "text": "Goodwill ka mulyankan - average profit, super profit aur capitalisation vidhi."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek liquidity ratio likho.",
+     "a": "Current ratio = CA/CL."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Company ke khate (accounts): share capital, debenture aur unka nirgaman."
   },
   {
    "type": "p",
    "text": "Vittiya vivaran (financial statements): balance sheet aur profit & loss."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Debenture aur share me 4 farak likho.",
+     "a": "Karz vs poonji, byaaj vs laabhansh."
+    }
+   ]
   },
   {
    "type": "p",
@@ -160,16 +190,8 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Active aur sleeping partner me farak.",
-       "a": "Kaam karta hai vs sirf poonji."
-      },
-      {
        "q": "Balance sheet ka matlab likho.",
        "a": "Ek din ki sthiti - assets aur liabilities."
-      },
-      {
-       "q": "Ek liquidity ratio likho.",
-       "a": "Current ratio = CA/CL."
       }
      ]
     },
@@ -183,10 +205,6 @@
       {
        "q": "Goodwill ke 3 mulyankan vidhi likho.",
        "a": "Average, super profit, capitalisation."
-      },
-      {
-       "q": "Debenture aur share me 4 farak likho.",
-       "a": "Karz vs poonji, byaaj vs laabhansh."
       }
      ]
     },
@@ -207,5 +225,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: goodwill aur ratio analysis ke numerical - board me pakke sawaal."
   }
- ]
+ ],
+ "board_layer": true
 }

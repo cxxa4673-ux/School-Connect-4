@@ -19,6 +19,16 @@
    "text": "Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Mean kaise nikaalte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mean (ausat) saare aankdon ka jod / sankhya. Median beech wala aankda. Mode sabse zyada baar aane wala."
   },
@@ -31,12 +41,40 @@
    "text": "Dot plot me har aankda ek bindu se dikhate hain - turant ginti dikh jaati hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "2, 4, 6, 8, 10 ka mean?   (a) 6  (b) 5  (c) 7",
+     "a": "6"
+    },
+    {
+     "q": "Line graph kya dikhata hai?   (a) samay ke saath badlav  (b) sirf rang  (c) sirf nakshe",
+     "a": "samay ke saath badlav"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Line graph samay ke saath badlav dikhaata hai - jaise taapman ya bikri."
   },
   {
    "type": "p",
    "text": "Infographic me chitra aur numbers milkar kahani banate hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dot plot kya dikhata hai?",
+     "a": ""
+    },
+    {
+     "q": "Range nikaalne ka tarika kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -73,15 +111,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Mean kaise nikaalte hain?",
-    "Dot plot kya dikhata hai?",
-    "Range nikaalne ka tarika kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Family survey",
@@ -106,29 +135,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "2, 4, 6, 8, 10 ka mean?",
-       "options": [
-        "6",
-        "5",
-        "7"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Range nikaalne ka tarika?",
        "options": [
         "bada - chhota",
         "jodna",
         "guna"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Line graph kya dikhata hai?",
-       "options": [
-        "samay ke saath badlav",
-        "sirf rang",
-        "sirf nakshe"
        ],
        "answer": 0
       }
@@ -164,5 +175,6 @@
    "title": "Yaad rakho",
    "text": "Data ki kahani padhne ke liye mean, median aur range - teenon dekho."
   }
- ]
+ ],
+ "board_layer": true
 }

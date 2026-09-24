@@ -19,6 +19,16 @@
    "text": "Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Universal adult franchise kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vote ka adhikaar sadharan taur par 1893 ke New Zealand me pehli baar mila; Bharat me 1950 me sarvajanik matadhikar mila."
   },
@@ -31,12 +41,40 @@
    "text": "Chunav ke prakar: Lok Sabha, Vidhan Sabha, Panchayat/Municipal aur Rajya Sabha (vidhayakon dwara)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Vote ki umar?   (a) 18 saal  (b) 21 saal  (c) 16 saal",
+     "a": "18 saal"
+    },
+    {
+     "q": "Loak Sabha ke sadasy ko kya kehte hain?   (a) MP  (b) MLA  (c) sarpanch",
+     "a": "MP"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "EVM aur VVPAT se vote daalte hain; NOTA ka option bhi hai."
   },
   {
    "type": "p",
    "text": "Chunav achar sanhita (Model code of conduct) lagti hai - jhuthe vade, prachar, kharch par niyam."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chunav kaun karata hai?",
+     "a": ""
+    },
+    {
+     "q": "NOTA kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -78,15 +116,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Universal adult franchise kya hai?",
-    "Chunav kaun karata hai?",
-    "NOTA kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Mock election",
@@ -111,29 +140,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Vote ki umar?",
-       "options": [
-        "18 saal",
-        "21 saal",
-        "16 saal"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Chunav ka sanchalan kaun karta hai?",
        "options": [
         "Election Commission",
         "Supreme Court",
         "PM"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Loak Sabha ke sadasy ko kya kehte hain?",
-       "options": [
-        "MP",
-        "MLA",
-        "sarpanch"
        ],
        "answer": 0
       }
@@ -169,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Vote sirf kagaz nahi - badlav ka hathiyar hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Shivaji ke asht-pradhan me kaun-kaun the?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Shivaji ke paas chhota par tez sainya, pahadi kile aur ganimi yuddh (guerrilla) ki takneek thi."
   },
@@ -31,12 +41,40 @@
    "text": "Shivaji ki neetiyan: kisanon se insaaf, bhasha lok-bhasha (Marathi) me kaam, dharmik sahanubhuti."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Shivaji ne raajya kab sthapit kiya?   (a) 1674  (b) 1526  (c) 1707",
+     "a": "1674"
+    },
+    {
+     "q": "Panipat 3 kab hua?   (a) 1761  (b) 1526  (c) 1556",
+     "a": "1761"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Shivaji ke baad Peshwaon ka daur aaya - Bajirao I ne 1720 se 1740 tak Maratha shakti phailai."
   },
   {
    "type": "p",
    "text": "Maratha raajya Gujarat, Malwa, Bundelkhand, Odisha tak phaila."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ganimi yuddh kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Peshwa kaun the?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -73,15 +111,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Shivaji ke asht-pradhan me kaun-kaun the?",
-    "Ganimi yuddh kya hota hai?",
-    "Peshwa kaun the?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Fort sketch",
@@ -106,29 +135,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Shivaji ne raajya kab sthapit kiya?",
-       "options": [
-        "1674",
-        "1526",
-        "1707"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Asht-pradhan me kitne mantri?",
        "options": [
         "8",
         "10",
         "6"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Panipat 3 kab hua?",
-       "options": [
-        "1761",
-        "1526",
-        "1556"
        ],
        "answer": 0
       }
@@ -164,5 +175,6 @@
    "title": "Yaad rakho",
    "text": "Chhota par sabal - himmat aur soojh-boojh se raajya banta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

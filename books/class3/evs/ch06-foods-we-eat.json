@@ -15,8 +15,36 @@
    "text": "Kisi ke ghar me idli, kisi ke ghar me roti, kisi ke ghar me chawal - sab ka khaana alag!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Khaana humein kya deta hai?   (a) urja  (b) neend  (c) kapde",
+     "a": "urja"
+    },
+    {
+     "q": "Bharat me khaana kaisa hai?   (a) har rajya me alag  (b) sab jagah ek  (c) sirf ek prakaar",
+     "a": "har rajya me alag"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat me har rajya ka khaana alag hai. Khaana hamare shareer ko urja (energy) deta hai, bada karta hai aur bimari se bachata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Khaana kyun zaroori hai?",
+     "a": ""
+    },
+    {
+     "q": "Kaun sa khaana taakat deta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -59,15 +87,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhara favourite khaana kya hai?",
-    "Khaana kyun zaroori hai?",
-    "Kaun sa khaana taakat deta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Khaana diary",
@@ -93,29 +112,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Khaana humein kya deta hai?",
-       "options": [
-        "urja",
-        "neend",
-        "kapde"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Doodh se kya mazboot hota hai?",
        "options": [
         "haddi aur daant",
         "baal",
         "nakhun"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bharat me khaana kaisa hai?",
-       "options": [
-        "har rajya me alag",
-        "sab jagah ek",
-        "sirf ek prakaar"
        ],
        "answer": 0
       }
@@ -151,5 +152,6 @@
    "title": "Yaad rakho",
    "text": "Har tarah ka khaana khao - sirf mithaiyaan nahi, sabzi bhi."
   }
- ]
+ ],
+ "board_layer": true
 }

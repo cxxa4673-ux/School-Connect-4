@@ -15,12 +15,50 @@
    "text": "Baarish aayi - mehak, keechad aur kagaz ki kashti!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Baarish ke baad mitti se kaisi smell aati hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Baarish ke baad mitti ki mehak aati hai. Kaee prakaar ke keede aur mendhak nikal aate hain. Paudhon ko paani milta hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Baarish ke baad mitti se kya aati hai?   (a) mehak  (b) dhool  (c) garam hawa",
+     "a": "mehak"
+    },
+    {
+     "q": "Baarish ke baad kaun nikalta hai?   (a) mendhak  (b) sher  (c) haathi",
+     "a": "mendhak"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Baarish se nadi-talab bharte hain aur zameen ke neeche paani jama hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Baarish ke baad kaun se jeev dikhte hain?",
+     "a": ""
+    },
+    {
+     "q": "Indradhanush kab banta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Baarish ke baad mitti se kaisi smell aati hai?",
-    "Baarish ke baad kaun se jeev dikhte hain?",
-    "Indradhanush kab banta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Rain journal",
@@ -89,15 +118,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Baarish ke baad mitti se kya aati hai?",
-       "options": [
-        "mehak",
-        "dhool",
-        "garam hawa"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Indradhanush me kitne rang hote hain?",
        "options": [
         "5",
@@ -105,15 +125,6 @@
         "3"
        ],
        "answer": 1
-      },
-      {
-       "q": "Baarish ke baad kaun nikalta hai?",
-       "options": [
-        "mendhak",
-        "sher",
-        "haathi"
-       ],
-       "answer": 0
       }
      ]
     },
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Baarish ka paani jama karo - aage kaam aayega."
   }
- ]
+ ],
+ "board_layer": true
 }

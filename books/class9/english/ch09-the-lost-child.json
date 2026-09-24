@@ -15,12 +15,30 @@
    "text": "Unit 9"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "lead",
    "text": "Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand."
   },
   {
    "type": "p",
    "text": "Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachcha mela me kya-kya maangta tha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,40 @@
    "text": "Ek dayalu aadmi usse poochhta hai: kya chahiye? Wo ab gubbare aur mithaai bhool chuka hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bachcha kahan kho gaya?   (a) mela  (b) school  (c) mandir",
+     "a": "mela"
+    },
+    {
+     "q": "Kahani ka sandesh?   (a) suraksha aur pyaar  (b) mithaai  (c) khel",
+     "a": "suraksha aur pyaar"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mool bhav: suraksha aur maa-baap ka pyaar har cheez se badhkar hai."
   },
   {
    "type": "p",
    "text": "Language focus: simple past tense, \"he wanted\", \"he had lost\"."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kho jaane par uski halat kaisi hui?",
+     "a": ""
+    },
+    {
+     "q": "Kahani ka sandesh kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -80,15 +126,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bachcha mela me kya-kya maangta tha?",
-    "Kho jaane par uski halat kaisi hui?",
-    "Kahani ka sandesh kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Safety list",
@@ -107,21 +144,14 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Bachcha kahan kho gaya?",
-       "options": [
-        "mela",
-        "school",
-        "mandir"
-       ],
-       "answer": 0
-      },
       {
        "q": "Kho jaane par usne kya kiya?",
        "options": [
@@ -130,41 +160,33 @@
         "sona"
        ],
        "answer": 0
-      },
-      {
-       "q": "Kahani ka sandesh?",
-       "options": [
-        "suraksha aur pyaar",
-        "mithaai",
-        "khel"
-       ],
-       "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "\"Fair\" ka matlab likho.",
-       "a": "Mela."
+       "a": "Mela.",
+       "marks": 2
       },
       {
        "q": "Dayalu aadmi ne kya kiya?",
-       "a": "Madad ki, khaana/lakh khilauna offer kiya."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Madad ki, khaana/lakh khilauna offer kiya.",
+       "marks": 2
+      },
       {
        "q": "Bachche ki bhaavna kaise badalti hai - 6 line likho.",
-       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain.",
+       "marks": 2
       },
       {
        "q": "Is kahani se kya seekh milti hai - 5 line likho.",
-       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain.",
+       "marks": 2
       }
      ]
     }
@@ -176,5 +198,6 @@
    "title": "Yaad rakho",
    "text": "Bheed me bade ka haath pakde rakho - suraksha pehle."
   }
- ]
+ ],
+ "board_layer": true
 }

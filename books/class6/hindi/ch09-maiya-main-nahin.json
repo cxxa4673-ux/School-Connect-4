@@ -19,12 +19,32 @@
    "text": "Surdas ke pad - Krishna aur Yashoda maa ka jhagda."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Bal-leela kya hai?",
+     "a": "Krishna ke bachpan ke kisse."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Krishna makhan khane se inkaar karte hain."
   },
   {
    "type": "p",
    "text": "Yashoda ki narazgi aur bal-krishna ki masoom baatein."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Surdas ke bare me 5 line likho.",
+     "a": "Surdas ke pad - Krishna aur Yashoda maa ka jhagda. Krishna makhan khane se inkaar karte hain."
+    }
+   ]
   },
   {
    "type": "p",
@@ -122,10 +142,6 @@
       {
        "q": "Bhakti ka matlab likho.",
        "a": "Ishwar se prem."
-      },
-      {
-       "q": "Bal-leela kya hai?",
-       "a": "Krishna ke bachpan ke kisse."
       }
      ]
     },
@@ -135,10 +151,6 @@
       {
        "q": "Pad ka saar 6 line me likho.",
        "a": "Pad ka arth: kavita."
-      },
-      {
-       "q": "Surdas ke bare me 5 line likho.",
-       "a": "Apne shabdon me likho: Surdas ke pad - Krishna aur Yashoda maa ka jhagda. Krishna makhan khane se inkaar karte hain."
       }
      ]
     },
@@ -159,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: pad ko sur me padho - bhav khul jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

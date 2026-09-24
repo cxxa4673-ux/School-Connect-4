@@ -15,12 +15,30 @@
    "text": "Hawa ka kambal - mausam se jalvayu tak!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Vayumandal (atmosphere) gas ki parat hai - nitrogen 78%, oxygen 21%, aur kuch gas jaise CO2."
   },
   {
    "type": "p",
    "text": "Paratein: troposphere (mausam), stratosphere (ozone), mesosphere, thermosphere."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Jalvayu ka matlab kya hai?",
+     "a": "Lambhe samay ka mausam ka average."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +121,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -148,28 +168,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Jalvayu ka matlab kya hai?",
-       "a": "Lambhe samay ka mausam ka average."
-      },
       {
        "q": "Greenhouse gas ke 2 naam likho.",
-       "a": "CO2 aur methane."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "CO2 aur methane.",
+       "marks": 2
+      },
       {
        "q": "Jalvayu parivartan ke 4 asar likho.",
-       "a": "Garmi, glacier pighalna, samudra sthar, fasal par asar."
+       "a": "Garmi, glacier pighalna, samudra sthar, fasal par asar.",
+       "marks": 2
       },
       {
        "q": "Bharat ke monsoon ka mahatva likho (5 line).",
-       "a": "Kheti, paani, nadiyaan, arthavyavastha - sab monsoon par."
+       "a": "Kheti, paani, nadiyaan, arthavyavastha - sab monsoon par.",
+       "marks": 2
       }
      ]
     }
@@ -181,5 +197,6 @@
    "title": "Yaad rakho",
    "text": "Jalvayu hamare jeevan ka kambal hai - ise bachao."
   }
- ]
+ ],
+ "board_layer": true
 }

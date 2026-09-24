@@ -15,6 +15,14 @@
    "text": "Nadi ka signal aur hormone ka ishara - sab kontrol me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "Aam taur par 1 MCQ + ek 3-ank ka sawaal (reflex arc, hormone, tropism)",
+   "asked": "Reflex arc ka path, neuron ki sanrachna, pituitary/thyroid/adrenaline ke kaam, plant hormones aur tropism",
+   "tip": "Reflex action aur voluntary action ka farak table bana kar yaad karo - yahi sabse zyada poochha jaata hai."
+  },
+  {
    "type": "p",
    "text": "Tantrika tantra (nervous system) ka main hissa: neuron, brain, spinal cord aur nerves."
   },
@@ -23,12 +31,40 @@
    "text": "Neuron ka sanrachna: dendrite (signal leta hai), cell body, axon (signal bhejta hai), nerve ending."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Reflex action kaun karta hai - brain ya spinal cord? Kaise?",
+     "a": "Spinal cord - isliye ki jawab bahut jaldi chahiye. Brain ko baad me suchna jaati hai, isliye hume pata chalta hai ki kya hua."
+    },
+    {
+     "q": "Ek hi neuron se doosre neuron tak suchna kaise jaati hai?",
+     "a": "Synapse par neurotransmitter (chemical) ke through - electrical signal wahan chemical signal ban jaata hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Reflex action: spinal cord ke through turant response - chubhne par haath hatana (reflex arc)."
   },
   {
    "type": "p",
    "text": "Manav mastaishk (brain) ke bhaag: agramastishk (cerebrum - sochna), madhyamastishk (cerebellum - santulan), medulla (saans, dil ki dhadkan)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Thyroid hormone iodine ke bina kyun nahi ban sakta?",
+     "a": "Thyroxine me iodine ka atom hota hai; iodine ki kami se ghaiga (goitre) ho jaata hai - isliye iodised namak istemal karte hain."
+    },
+    {
+     "q": "Paudhon me phototropism kaise hota hai?",
+     "a": "Shoot ke tip par auxin light ke opposite taraf jam jaata hai - us taraf zyada badhne se shoot light ki taraf jhukta hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,104 +145,319 @@
    ]
   },
   {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Reflex arc me brain ko pehla sthan dena - reflex spinal cord se chalti hai.",
+    "Hormones ke naam aage-peeche likhna: insulin (pancreas), thyroxine (thyroid), adrenaline (adrenal), growth hormone (pituitary).",
+    "Nervous aur hormonal control ka antar na likhna: nervous - bijli ki tarah tez aur short-lived; hormonal - chemical, dheema par lamba asar.",
+    "Tropism aur nastic movement ko mila dena (chhui-mui ka patta Tropism nahi, turgor pressure ka nastic movement hai).",
+    "Pituitary aur pineal gland ka kaam ulta likh dena."
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Reflex arc: receptor -> sensory neuron -> spinal cord -> motor neuron -> effector",
+    "Neuron ke bhaag: dendrite, cell body, axon, myelin sheath, nerve ending",
+    "Thyroxine: metabolism aur growth; iodine chahiye",
+    "Insulin: blood sugar kam karta hai (pancreas)",
+    "Adrenaline: emergency hormone - heart rate, saans badhata hai",
+    "Growth hormone (pituitary): body ka badhav",
+    "Plant hormone: auxin (light ki taraf), gibberellin (stem), cytokinin (cell division), abscisic acid (patti girna, dormancy)"
+   ]
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Nervous tissue",
+     "neuron - suchna ka transport (electrical + chemical)"
+    ],
+    [
+     "Reflex action",
+     "spinal cord se, bahut tez, protective"
+    ],
+    [
+     "Cerebrum",
+     "sochna, yaad, bhaav - sabse bada hissa"
+    ],
+    [
+     "Cerebellum",
+     "santulan aur body posture"
+    ],
+    [
+     "Medulla",
+     "saans, dil ki dhadkan, khoon ka dabaav"
+    ],
+    [
+     "Pons",
+     "saans ki gati aur neend"
+    ],
+    [
+     "Endocrine gland",
+     "duct ke bina hormone seedha khoon me - pituitary, thyroid, adrenal, pancreas"
+    ],
+    [
+     "Feedback",
+     "hormone ki matra balance rakhna (insulin-glucose cycle)"
+    ],
+    [
+     "Plant hormone",
+     "auxin, gibberellin, cytokinin, abscisic acid"
+    ],
+    [
+     "Tropism",
+     "phototropism, geotropism, hydrotropism, thigmotropism, chemotropism"
+    ],
+    [
+     "Nastic movement",
+     "chhui-mui - touch se patta band, turgor se"
+    ]
+   ]
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Reflex arc ka path banayein aur ek udaharan do.",
+     "a": "Stimulus -> receptor -> sensory neuron -> spinal cord -> motor neuron -> effector (muscle). Udaharan: garam bartan chhoo kar haath hatana.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Insulin kahan banta hai? (b) Iska kaam likho. (c) Kami hone par kaun sa rog hota hai?",
+     "a": "(a) Pancreas (beta cells). (b) Blood me glucose kam karta hai. (c) Diabetes.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Phototropism kya hai? (b) Iski ek udaharan do.",
+     "a": "(a) Light ki taraf badhna (positive) ya ulta (negative). (b) Sunflower ka phool sooraj ki taraf.",
+     "marks": 2
+    }
+   ]
+  },
+  {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
-       "q": "Signal lene wala bhaag?",
+       "q": "Reflex action ka control kahan hota hai?",
        "options": [
-        "dendrite",
-        "axon",
-        "myelin"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Santulan banaane wala bhaag?",
-       "options": [
-        "cerebellum",
+        "spinal cord",
         "cerebrum",
+        "cerebellum",
         "medulla"
        ],
        "answer": 0
       },
       {
-       "q": "Insulin kahan banta hai?",
+       "q": "Growth hormone kis gland se nikalti hai?",
        "options": [
-        "pankreas",
+        "pituitary",
         "thyroid",
-        "pituitary"
+        "adrenal",
+        "pancreas"
        ],
        "answer": 0
       },
       {
-       "q": "Phototropism kis hormone se?",
+       "q": "Emergency hormone kaun sa hai?",
        "options": [
-        "auxin",
+        "adrenaline",
+        "insulin",
         "thyroxine",
-        "insulin"
+        "testosterone"
        ],
        "answer": 0
       },
       {
-       "q": "Reflex action ka kendra?",
+       "q": "Cerebellum ka kaam?",
        "options": [
-        "spinal cord",
-        "brain",
-        "nerve"
+        "santulan aur posture",
+        "sochna",
+        "saans",
+        "aankh ki roshni"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chhui-mui (touch-me-not) me patta band hona kya hai?",
+       "options": [
+        "nastic movement",
+        "phototropism",
+        "geotropism",
+        "chemotropism"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Thyroid ke liye kaun sa tatva zaroori hai?",
+       "options": [
+        "iodine",
+        "iron",
+        "calcium",
+        "sodium"
        ],
        "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "A. Assertion-Reason",
+     "marks": 1,
+     "type": "ar",
      "items": [
       {
-       "q": "Neuron ke 3 bhaag likho.",
-       "a": "Dendrite, cell body, axon."
+       "q": "A: Hormones khoon me seedhe milkar kaam karte hain.",
+       "reason": "R: Endocrine glands me duct nahi hote - isliye ye seedha khoon me chhoote hain.",
+       "answer": 0,
+       "why": "Dono sahi hain aur yehi vyakhya hai."
       },
       {
-       "q": "Goitre ka karan rokne ke liye kya khayein?",
-       "a": "Iodine wala namak."
+       "q": "A: Reflex action bahut tez hoti hai.",
+       "reason": "R: Reflex ka path spinal cord se jaata hai, brain se nahi - isliye time bachta hai.",
+       "answer": 0,
+       "why": "Dono sahi hain aur sahi jodi hai."
       },
       {
-       "q": "Ek hormone aur uska kaam likho.",
-       "a": "Adrenaline - emergency me dil ki dhadkan badhata hai."
+       "q": "A: Neurons divide karke nayi neurons bana sakte hain.",
+       "reason": "R: Neuron me centriole nahi hota isliye division nahi hoti.",
+       "answer": 3,
+       "why": "Assertion galat hai - neurons divide nahi hote (isliye nerve damage sthai ho jaata hai)."
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Reflex action aur voluntary action me 4 farak likho.",
-       "a": "Reflex: turant, spinal cord, protection; Voluntary: soch kar, brain se."
+       "q": "Synapse kya hai?",
+       "a": "Do neurons ke beech ka jod - jahan neurotransmitter se signal aage badhta hai.",
+       "marks": 2
       },
       {
-       "q": "Paudhon me tropism ke 3 prakar udaharan ke saath likho.",
-       "a": "Phototropism - suraj ki taraf; geotropism - jad neeche; hydrotropism - paani ki taraf."
+       "q": "Ek endocrine gland ka naam aur uske hormone ka kaam likho.",
+       "a": "Adrenal - adrenaline; emergency me heart rate aur saans badhata hai.",
+       "marks": 2
       },
       {
-       "q": "Manav mastaishk ke 3 bhaag aur unke kaam likho.",
-       "a": "Cerebrum - sochna, cerebellum - santulan, medulla - saans/dhadkan."
+       "q": "Chhui-mui me patta band hona kaun sa movement hai?",
+       "a": "Nastic (touch/turgor pressure) movement - tropism nahi.",
+       "marks": 2
+      },
+      {
+       "q": "Geotropism kya hai?",
+       "a": "Gurutva ke prati badhna - jad niche (positive), shoot upar (negative).",
+       "marks": 2
+      },
+      {
+       "q": "Medulla oblongata ke do kaam likho.",
+       "a": "Saans, dil ki dhadkan aur khoon ke dabaav ko niyantrit karta hai.",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "D. Sochne wale sawaal",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek bachche ko chot lagne par turant haath hat jaata hai. Is process ke steps likho.",
-       "a": "Receptor -> sensory neuron -> spinal cord -> motor neuron -> muscle."
+       "q": "(a) Nervous aur hormonal control me 3 antar likho. (b) Har ek ka ek udaharan do.",
+       "a": "(a) Nervous: signal bijli jaisa, bahut tez, chhota asar; hormonal: chemical, dheema, lamba asar; nervous sirf body me jahan nerve hai. (b) Haath hatana (nervous) aur blood sugar ka control (insulin).",
+       "marks": 3
       },
       {
-       "q": "Insulin banbandh ho jaaye to kya hoga? 3 line likho.",
-       "a": "Sugar badhega, diabetes hoga - insulin injection chahiye."
+       "q": "(a) Neuron ka chitra bana kar bhaag likho. (b) Suchna kis roop me chalti hai?",
+       "a": "(a) Dendrite, cell body, axon, myelin sheath, nerve ending. (b) Dendrite par electrical signal, axon tak jaata hai, synapse par neurotransmitter (chemical), phir dobara electrical.",
+       "marks": 3
+      },
+      {
+       "q": "Human brain ke teen bhaag aur unke kaam likho.",
+       "a": "Cerebrum - sochna, yaad, bhaav; cerebellum - santulan aur muscle coordination; medulla - saans, dhadkan, BP (brain stem me).",
+       "marks": 3
+      },
+      {
+       "q": "Reflex action aur voluntary action me 3 antar likho.",
+       "a": "Reflex: spinal cord se, turant, bina soch; voluntary: brain se, soch kar, control me.",
+       "marks": 3
+      },
+      {
+       "q": "(a) Auxin kya karta hai? (b) Iski maddad se phototropism kaise hota hai?",
+       "a": "(a) Auxin cell ko lamba karta hai (cell elongation). (b) Light ke opposite taraf auxin jam jaata hai - us taraf zyada lamba hone se shoot light ki taraf jhukta hai.",
+       "marks": 3
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya",
+     "marks": 5,
+     "type": "qa",
+     "items": [
+      {
+       "q": "(a) Endocrine glands kya hote hain? (b) Chaar glands aur unke hormones likho. (c) Hormone ka kam aur zyada hona kya karta hai - do udaharan do.",
+       "a": "(a) Duct-less glands jo hormone seedha khoon me chhoote hain. (b) Pituitary - growth hormone; thyroid - thyroxine; pancreas - insulin; adrenal - adrenaline. (c) Insulin kam = diabetes, zyada = sugar kam (hypoglycaemia); thyroxine kam = ghaiga, zyada = metabolism tez.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Reflex action kya hai? (b) Iska path samjhao. (c) Iska kya labh hai? (d) Do udaharan likho.",
+       "a": "(a) Bahut tez, automatic jawab jo bina soche chalta hai. (b) Receptor -> sensory neuron -> spinal cord -> motor neuron -> effector. (c) Chot se turant bachav, isliye jawab ka time bachta hai. (d) Garam bartan chhoona, aankh me kuch girne par palak band hona.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Plant hormones ke naam aur kaam likho. (b) Tropism ke 4 prakar udaharan ke saath likho.",
+       "a": "(a) Auxin - elongation aur phototropism; gibberellin - stem ka badhav; cytokinin - cell division; abscisic acid - patti girna. (b) Phototropism (light), geotropism (gurutva), hydrotropism (paani), thigmotropism (sparsh), chemotropism (rasayan).",
+       "marks": 5
+      }
+     ]
+    },
+    {
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case: School me aag se bachav",
+       "passage": "Vidyalaya me aag lagne ka abhyas hua. Rohan ne dekha ki dhuaan dekh kar uske dil ki dhadkan tez ho gayi, sans tez hui aur usne bhaag kar sab ko bahar nikala. Baad me uski teacher ne bataya ki ye sab ek hormone ki wajah se hua.",
+       "sub": [
+        {
+         "q": "(a) Kaun sa hormone nikla tha aur kahan se?",
+         "a": "Adrenaline - adrenal gland se.",
+         "marks": 1
+        },
+        {
+         "q": "(b) Is hormone ke do kaam likho.",
+         "a": "Heart rate badhata hai, saans tez karta hai, khoon muscle me bhejta hai (emergency response).",
+         "marks": 1
+        },
+        {
+         "q": "(c) Is situation me nervous system ne bhi kya kiya?",
+         "a": "Dhuaan dekhkar sensory neuron ne signal bheja - spinal cord se reflex aur brain se soch kar bhaagne ka faisla.",
+         "marks": 1
+        },
+        {
+         "q": "(d) Adrenaline ko \"emergency hormone\" kyun kehte hain?",
+         "a": "Khatre ke waqt body ko turant ladne ya bhaagne ke liye tayyar karta hai.",
+         "marks": 1
+        }
+       ],
+       "marks": 4
       }
      ]
     }
@@ -218,5 +469,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: hormone table + brain diagram - 5 mark question ka favourite."
   }
- ]
+ ],
+ "board_layer": true
 }

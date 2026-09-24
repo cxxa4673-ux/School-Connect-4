@@ -19,12 +19,50 @@
    "text": "Itihaas (history) kisi bhi samay ki jaankari hai jo sabooton se milti hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Itihaas ke 4 srote likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Itihaas ke srot (sources): shilalekh (inscriptions), sikke (coins), imaarat, chitrakala, puraani kitaabein, murtiyan, auzaar aur muh ki parampara (oral history)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sikke kis kaam aate hain itihaas me?   (a) samay aur raja batane  (b) khelne  (c) khane",
+     "a": "samay aur raja batane"
+    },
+    {
+     "q": "Timeline kya dikhata hai?   (a) ghatnaon ka kram  (b) naksha  (c) khaana",
+     "a": "ghatnaon ka kram"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Timeline ek seedhi lakeer hoti hai jis par samay-ke-anusaar ghatnayein likhi jaati hain - jaise BC (Isa se pehle) aur AD (Isa ke baad)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Shilalekh kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Timeline ka faayda kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -60,15 +98,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Itihaas ke 4 srote likho.",
-    "Shilalekh kya hota hai?",
-    "Timeline ka faayda kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My timeline",
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Sikke kis kaam aate hain itihaas me?",
-       "options": [
-        "samay aur raja batane",
-        "khelne",
-        "khane"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Puraatatv-vidya me kya karte hain?",
        "options": [
         "khudai aur khoj",
         "khel",
         "chitra"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Timeline kya dikhata hai?",
-       "options": [
-        "ghatnaon ka kram",
-        "naksha",
-        "khaana"
        ],
        "answer": 0
       }
@@ -151,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Itihaas saboot maangta hai - bina saboot kahani sirf kahani hai."
   }
- ]
+ ],
+ "board_layer": true
 }

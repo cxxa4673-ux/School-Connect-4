@@ -27,6 +27,20 @@
    "text": "Mausam (weather) ka anumaan aur fasal."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kisan ne kya hoshiyari dikhayi?",
+     "a": ""
+    },
+    {
+     "q": "Fasal kaisi hoti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Buddhi se paisa bachaya aur fasal bachayi."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kisan ne kya hoshiyari dikhayi?",
-    "Fasal kaisi hoti hai?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: fasal aur mahine ka jod likho."
   }
- ]
+ ],
+ "board_layer": true
 }

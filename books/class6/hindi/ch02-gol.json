@@ -19,6 +19,16 @@
    "text": "Lekhak apne bachpan ka \"gol\" khel yaad karte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Gol khel kaisa tha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khel ke niyam simple par anand bharpoor."
   },
@@ -33,6 +43,20 @@
   {
    "type": "p",
    "text": "Aaj mobile ne khelon ki jagah le li - chintaa."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aaj ke khelon me kya badla?",
+     "a": ""
+    },
+    {
+     "q": "Khel se kya milta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -61,15 +85,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Gol khel kaisa tha?",
-    "Aaj ke khelon me kya badla?",
-    "Khel se kya milta hai?"
    ]
   },
   {
@@ -159,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: sansmaran me samay ke kram (pehle, phir, aakhir) ka dhyan rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

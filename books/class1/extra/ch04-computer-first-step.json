@@ -73,25 +73,54 @@
    "text": "1. Mouse ko halke se pakdo."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Computer ke kis bhaag par tasveer dikhti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "2. Bina dabaye screen par nishaan chalao (move)."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Screen wala bhaag?   (a) monitor  (b) mouse  (c) speaker",
+     "a": "monitor"
+    },
+    {
+     "q": "Mouse kis liye hai?   (a) screen par nishaan chalane  (b) likhne  (c) awaaz sunne",
+     "a": "screen par nishaan chalane"
+    }
+   ]
   },
   {
    "type": "p",
    "text": "3. Ek baar halka dabao - click."
   },
   {
-   "type": "p",
-   "text": "4. Click ka kaam bade log karte hain, hum sirf seekh rahe hain."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Computer ke kis bhaag par tasveer dikhti hai?",
-    "Keyboard kis kaam aata hai?",
-    "Computer chhune se pehle kya karna chahiye?"
+    {
+     "q": "Keyboard kis kaam aata hai?",
+     "a": ""
+    },
+    {
+     "q": "Computer chhune se pehle kya karna chahiye?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "4. Click ka kaam bade log karte hain, hum sirf seekh rahe hain."
   },
   {
    "type": "box",
@@ -119,29 +148,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Screen wala bhaag?",
-       "options": [
-        "monitor",
-        "mouse",
-        "speaker"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Likhne ke liye kaun sa bhaag?",
        "options": [
         "keyboard",
         "monitor",
         "CPU"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Mouse kis liye hai?",
-       "options": [
-        "screen par nishaan chalane",
-        "likhne",
-        "awaaz sunne"
        ],
        "answer": 0
       }
@@ -177,5 +188,6 @@
    "title": "Yaad rakho",
    "text": "Computer ek auzaar hai - samajh se use karo, na ki shor se."
   }
- ]
+ ],
+ "board_layer": true
 }

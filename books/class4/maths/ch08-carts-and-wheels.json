@@ -15,25 +15,54 @@
    "text": "Gaadi ke pahiye gol kyun hote hain - chalo pata karein!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Pahiye gol kyun hote hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pahiye gol hone se gaadi chalna aasan hota hai. Kone wale pahiye se chalna mushkil hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Pahiye ka shape kaisa hota hai?   (a) gol  (b) square  (c) triangle",
+     "a": "gol"
+    },
+    {
+     "q": "Gol ke kendra se doori?   (a) sab jagah barabar  (b) kabhi kam  (c) kabhi zyada",
+     "a": "sab jagah barabar"
+    }
+   ]
   },
   {
    "type": "p",
    "text": "Har pahiye ka ek kendra (centre) hota hai, jahan dhaara (axle) lagta hai."
   },
   {
-   "type": "p",
-   "text": "Gol ke kendra se kinare tak ki doori sab jagah barabar hoti hai - isi liye gaadi seedhi chalti hai."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Pahiye gol kyun hote hain?",
-    "Pahiye ka kendra kya kaam aata hai?",
-    "Gol ke kinare se kendra tak ki doori kaisi hoti hai?"
+    {
+     "q": "Pahiye ka kendra kya kaam aata hai?",
+     "a": ""
+    },
+    {
+     "q": "Gol ke kinare se kendra tak ki doori kaisi hoti hai?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Gol ke kendra se kinare tak ki doori sab jagah barabar hoti hai - isi liye gaadi seedhi chalti hai."
   },
   {
    "type": "box",
@@ -60,29 +89,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Pahiye ka shape kaisa hota hai?",
-       "options": [
-        "gol",
-        "square",
-        "triangle"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Gaadi me kitne pahiye hote hain (cycle)?",
        "options": [
         "2",
         "3",
         "4"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Gol ke kendra se doori?",
-       "options": [
-        "sab jagah barabar",
-        "kabhi kam",
-        "kabhi zyada"
        ],
        "answer": 0
       }
@@ -118,5 +129,6 @@
    "title": "Yaad rakho",
    "text": "Gol shape kaam aasan kar deta hai - isi liye pahiye gol hote hain."
   }
- ]
+ ],
+ "board_layer": true
 }

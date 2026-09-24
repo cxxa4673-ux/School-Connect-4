@@ -19,6 +19,16 @@
    "text": "Ria wanted many things. She wanted a new doll, a new bag, a new bicycle."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What did Ria do with her old bag?",
+     "a": "She put her books in it."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Her mother said, \"You have a doll, a bag and a bicycle.\""
   },
@@ -105,10 +115,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What did Ria do with her old bag?",
-       "a": "She put her books in it."
-      },
-      {
        "q": "Why did Ria stop wanting new things?",
        "a": "Because she saw she already had many things."
       }
@@ -131,5 +137,6 @@
    "title": "Yaad rakho",
    "text": "Jo hai usme khush raho - Bina zaroorat ki cheez maangna theek nahi."
   }
- ]
+ ],
+ "board_layer": true
 }

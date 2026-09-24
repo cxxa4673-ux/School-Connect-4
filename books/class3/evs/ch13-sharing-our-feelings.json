@@ -15,12 +15,50 @@
    "text": "Kabhi khushi, kabhi udaasi, kabhi dar - dil ki baat kehna zaroori hai!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aaj tumhe kaisa laga - khush ya udaas? Kyun?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Har insaan kaee tarah ki feelings mehsoos karta hai. Apni feelings kehna aur doosron ki sunna - dono zaroori hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Dil bhaari lage to kya karna chahiye?   (a) kisi se baat karna  (b) chhupana  (c) chillaana",
+     "a": "kisi se baat karna"
+    },
+    {
+     "q": "Dost udaas ho to hum kya karein?   (a) sunna aur tasalli dena  (b) hasna  (c) bhaag jana",
+     "a": "sunna aur tasalli dena"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jo bachche apni baat keh lete hain, unka dil halka ho jaata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dar lage to kya karna chahiye?",
+     "a": ""
+    },
+    {
+     "q": "Dost udaas ho to tum kya karoge?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -58,15 +96,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Aaj tumhe kaisa laga - khush ya udaas? Kyun?",
-    "Dar lage to kya karna chahiye?",
-    "Dost udaas ho to tum kya karoge?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Feelings chart",
@@ -92,29 +121,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Dil bhaari lage to kya karna chahiye?",
-       "options": [
-        "kisi se baat karna",
-        "chhupana",
-        "chillaana"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Gussa aaye to sabse pehle:",
        "options": [
         "gehri saans",
         "maar-peet",
         "bhaagna"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Dost udaas ho to hum kya karein?",
-       "options": [
-        "sunna aur tasalli dena",
-        "hasna",
-        "bhaag jana"
        ],
        "answer": 0
       }
@@ -150,5 +161,6 @@
    "title": "Yaad rakho",
    "text": "Feeling kehna kamzori nahi - samajhdari hai."
   }
- ]
+ ],
+ "board_layer": true
 }

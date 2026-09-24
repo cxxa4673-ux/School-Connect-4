@@ -15,8 +15,26 @@
    "text": "Ek ghaat wale bahupad - rekha aur shunyak."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai."
+  },
+  {
    "type": "p",
    "text": "Raikhiya bahupad (linear polynomial) ka roop: ax + b (a != 0) - ghaat 1."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kya x^2 + 1 linear hai?",
+     "a": "Nahi - ghaat 2 hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "Graaf hamesha seedhi rekha hoti hai - dhalan (slope) a se aata hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Do raikhiya samikaran x + y = 7 aur x - y = 1 ko vilopan se hal karo.",
+     "a": "Jodne par 2x = 8, x = 4; y = 3."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Do raikhiya bahupad barabar rakhne par raikhiya samikaran (linear equation) banta hai."
   },
   {
    "type": "p",
    "text": "Ek chalar wale samikaran ka ek hal; do chalar wale (ax + by = c) ke anant hal hote hain."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek dukaan 5 rupaye me ek pen bechti hai aur 50 rupaye ki table lagati hai. Samikaran banao aur 20 pen par kharch batao.",
+     "a": "y = 50 + 5x; 20 pen par 150 rupaye."
+    }
+   ]
   },
   {
    "type": "p",
@@ -110,10 +148,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -164,49 +204,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ek taxi 30 rupaye se shuru hoti hai aur 12 rupaye/km leti hai. y = 30 + 12x banao aur 5 km, 10 km ka kiraya nikaalo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Linear sambandh ka graaf seedha kyun hota hai - 4 line likho.",
+         "a": "Kyunki barabar antar par barabar badlav hota hai (constant slope).",
+         "marks": 2
+        },
+        {
+         "q": "Ek mobile plan: 200 rupaye + 1.5 rupaye/minute. 300 minute ka bill nikaalo aur samikaran likho.",
+         "a": "y = 200 + 1.5x; x = 300 -> 650 rupaye.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "3x + 9 = 0 hal karo.",
-       "a": "x = -3."
+       "a": "x = -3.",
+       "marks": 2
       },
       {
        "q": "y = 2x + 1 me x = 3 par y?",
-       "a": "7."
-      },
-      {
-       "q": "Kya x^2 + 1 linear hai?",
-       "a": "Nahi - ghaat 2 hai."
+       "a": "7.",
+       "marks": 2
       },
       {
        "q": "Shunyak ka doosra naam kya hai?",
-       "a": "Zero of polynomial."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ek mobile plan: 200 rupaye + 1.5 rupaye/minute. 300 minute ka bill nikaalo aur samikaran likho.",
-       "a": "y = 200 + 1.5x; x = 300 -> 650 rupaye."
-      },
-      {
-       "q": "Do raikhiya samikaran x + y = 7 aur x - y = 1 ko vilopan se hal karo.",
-       "a": "Jodne par 2x = 8, x = 4; y = 3."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek dukaan 5 rupaye me ek pen bechti hai aur 50 rupaye ki table lagati hai. Samikaran banao aur 20 pen par kharch batao.",
-       "a": "y = 50 + 5x; 20 pen par 150 rupaye."
-      },
-      {
-       "q": "Linear sambandh ka graaf seedha kyun hota hai - 4 line likho.",
-       "a": "Kyunki barabar antar par barabar badlav hota hai (constant slope)."
+       "a": "Zero of polynomial.",
+       "marks": 2
       }
      ]
     }
@@ -218,5 +258,6 @@
    "title": "Yaad rakho",
    "text": "Linear ka graaf seedha - shunyak wahin jahan rekha x-aksh kaatte."
   }
- ]
+ ],
+ "board_layer": true
 }

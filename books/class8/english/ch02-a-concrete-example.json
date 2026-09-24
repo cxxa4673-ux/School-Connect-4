@@ -19,6 +19,16 @@
    "text": "Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Engineer ko kya galti hui thi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek naya engineer sheher ke pul ka kaam dekhte aaya. Usne sabko bataya - \"Mere design ke hisaab se yeh pul sabse mazboot banega.\""
   },
@@ -31,12 +41,40 @@
    "text": "Kuch dinon baad dekha gaya ki cement ki ek bag ki nami se kaam kamzor pad raha tha - bag geela ho gaya tha."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Rahim chacha ka kaam kya tha?   (a) mazdoori  (b) padhai  (c) dukaan",
+     "a": "mazdoori"
+    },
+    {
+     "q": "Engineer ne kya kiya?   (a) maafi maangi  (b) kaam chhod diya  (c) kuch nahi bola",
+     "a": "maafi maangi"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Engineer ne maafi maangi aur Rahim chacha ko apne saath tarikh (team) me rakha."
   },
   {
    "type": "p",
    "text": "Usne seekha - \"Khaooshta hisaab (concrete example)\" sab kuch nahi hota; zameeni tajurba bhi zaroori hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Rahim chacha ne kya bataya?",
+     "a": ""
+    },
+    {
+     "q": "Engineer ne kya sikha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Engineer ko kya galti hui thi?",
-    "Rahim chacha ne kya bataya?",
-    "Engineer ne kya sikha?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Talk to elders",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Rahim chacha ka kaam kya tha?",
-       "options": [
-        "mazdoori",
-        "padhai",
-        "dukaan"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Galti kya thi?",
        "options": [
         "cement geeli thi",
         "pul chhota tha",
         "kaam nahi tha"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Engineer ne kya kiya?",
-       "options": [
-        "maafi maangi",
-        "kaam chhod diya",
-        "kuch nahi bola"
        ],
        "answer": 0
       }
@@ -167,5 +178,6 @@
    "title": "Yaad rakho",
    "text": "Padhai + tajurba = kaamyaabi."
   }
- ]
+ ],
+ "board_layer": true
 }

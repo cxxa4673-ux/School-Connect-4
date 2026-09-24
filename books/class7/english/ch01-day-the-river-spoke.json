@@ -19,6 +19,16 @@
    "text": "In a small town, the river had become dirty. Plastic, factory water and garbage floated in it."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did the children act?",
+     "a": "Because the river was dying and could not speak for itself."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One morning the children found the river making no sound at all - no fish, no frogs, no birds."
   },
@@ -104,10 +114,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did the children act?",
-       "a": "Because the river was dying and could not speak for itself."
-      },
-      {
        "q": "What is the message?",
        "a": "Everyone can act together to save nature."
       }
@@ -130,5 +136,6 @@
    "title": "Yaad rakho",
    "text": "Nadi bol na sake to hum uski awaaz bane - act together."
   }
- ]
+ ],
+ "board_layer": true
 }

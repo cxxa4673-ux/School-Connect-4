@@ -23,6 +23,16 @@
    "text": "Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Fitness ka matlab likho.",
+     "a": "Swasth sharir aur mann."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Olympic khelon ka itihaas aur moto (Citius, Altius, Fortius)."
   },
@@ -35,12 +45,32 @@
    "text": "Yoga - ashtanga, aasan, pranayam aur labh."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Olympic ke bare me 5 line likho.",
+     "a": "Praacheen Greece se aadhunik khel."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sharirik shiksha me vyavsay (career): coach, teacher, physio."
   },
   {
    "type": "p",
    "text": "Dhyan (meditation) aur mansik swasthya."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Swasth rehne ke 5 niyam likho.",
+     "a": "Vyayam, neend, paani, aahar, safai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -160,10 +190,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Fitness ka matlab likho.",
-       "a": "Swasth sharir aur mann."
-      },
-      {
        "q": "Vyayam se pehle warm-up kyun?",
        "a": "Chot se bachav."
       },
@@ -179,14 +205,6 @@
       {
        "q": "Yoga ke 4 labh likho.",
        "a": "Lachilapan, shaant, saans, ekagrata."
-      },
-      {
-       "q": "Olympic ke bare me 5 line likho.",
-       "a": "Praacheen Greece se aadhunik khel."
-      },
-      {
-       "q": "Swasth rehne ke 5 niyam likho.",
-       "a": "Vyayam, neend, paani, aahar, safai."
       }
      ]
     },
@@ -207,5 +225,6 @@
    "title": "Yaad rakho",
    "text": "Exam tip: aasan ka naam, labh aur vidhi - teenon likho."
   }
- ]
+ ],
+ "board_layer": true
 }

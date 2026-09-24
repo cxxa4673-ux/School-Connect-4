@@ -15,8 +15,30 @@
    "text": "Ek se do, do se chaar - jeevan aage badhta hai."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "1 MCQ/AR + ek 3-ank — plus case study (contraception, pregnancy)",
+   "asked": "Asexual reproduction ke prakar, flower ke bhaag, human reproductive system, contraception ke tarike, STI",
+   "tip": "Diagram (flower, male/female system) aur contraception ke tarike - dono har saal poochhe jaate hain."
+  },
+  {
    "type": "p",
    "text": "Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Binary fission aur budding me kya farak hai?",
+     "a": "Binary fission me ek cell do me bat jaata hai (amoeba, bacteria). Budding me parent par ek chhota ubhaar (bud) banta hai jo alag ho jaata hai (yeast, hydra)."
+    },
+    {
+     "q": "Regeneration aur reproduction me kya antar hai?",
+     "a": "Regeneration sirf kata hua bhaag wapas banata hai; reproduction me naya jeev banta hai (planaria me regeneration se reproduction bhi hota hai)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -29,6 +51,20 @@
   {
    "type": "p",
    "text": "Manav me purush janan tantra: vrishan (testis), shukraana (vas deferens), shishn; stree janan tantra: andashay (ovary), fallopian tube, garbhashay (uterus)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Bee ka phool tak aana paudhon ke liye kyun zaroori hai?",
+     "a": "Bee pollen ko ek phool se doosre tak le jaati hai - isse cross-pollination hota hai aur naye beej banti hain."
+    },
+    {
+     "q": "Contraception ka ek tarika likho jo pregnancy aur STI dono se bachaay. ",
+     "a": "Condom/Nirodh - ye sperm ko rokta hai aur STI (HIV, syphilis) se bhi bachaata hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,104 +140,339 @@
    ]
   },
   {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Asexual reproduction ke prakar list karte waqt \"vegetative propagation\" ko bhool jaana.",
+    "Flower ke male (androecium - stamen) aur female (gynoecium - pistil) bhaag ulta likh dena.",
+    "Fertilisation (nishchan) kahan hota hai - yahi sabse zyada gaddi hoti hai: oviduct/fallopian tube me, uterus me nahi.",
+    "IUDs (Copper-T) ka kaam galat likhna - ye sperm ko rokta hai/shukranu nikalna rokta hai, aur poori tarah pregnancy nahi rok paate (surgical method ka option).",
+    "Placenta ka kaam sirf \"khana dena\" likhna - gas aur kachre ka adan-pradan bhi likhna chahiye."
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Asexual ke prakar: fission, budding, fragmentation, regeneration, spore, vegetative propagation",
+    "Vegetative: patta se (bryophyllum), jad se (sweet potato), tana se (potato/ginger)",
+    "Flower ke bhaag: sepal, petal, stamen (anther + filament), pistil (stigma + style + ovary)",
+    "Human male: testis me sperm + testosterone",
+    "Human female: ovary me egg (ovum) + estrogen/progesterone",
+    "Nishchan (fertilisation): oviduct me; zygote banta hai",
+    "Contraception: barrier, hormonal, IUD, surgical (vasectomy/tubectomy)"
+   ]
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Asexual reproduction",
+     "ek parent, clone jaise santan (bina gamete)"
+    ],
+    [
+     "Fission",
+     "amoeba, bacteria - binary/multiple"
+    ],
+    [
+     "Budding",
+     "yeast, hydra"
+    ],
+    [
+     "Fragmentation",
+     "spirogyra (kadam-kadam me toot kar)"
+    ],
+    [
+     "Vegetative propagation",
+     "potato (tana), bryophyllum (patti), sweet potato (jad)"
+    ],
+    [
+     "Tissue culture",
+     "lab me naya paudha - bina beej"
+    ],
+    [
+     "Pollen",
+     "male gamete - paraganu"
+    ],
+    [
+     "Ovule",
+     "female gamete - andan"
+    ],
+    [
+     "Pollination",
+     "pollen ka stigma tak pahunchna (self/cross)"
+    ],
+    [
+     "Fertilisation",
+     "ovule + pollen = beej aur phal (ovary se phal)"
+    ],
+    [
+     "Puberty",
+     "12-14 saal me; hormone ke kaaran badlav"
+    ],
+    [
+     "Male system",
+     "testis, vas deferens, semical vesicle, prostate, urethra"
+    ],
+    [
+     "Female system",
+     "ovary, oviduct, uterus, cervix, vagina"
+    ],
+    [
+     "Menstrual cycle",
+     "28 din, ovulation 14ve din - na nishchan par rakt srav"
+    ],
+    [
+     "Contraception",
+     "barrier (condom), hormonal (goli), IUD (Copper-T), surgical"
+    ],
+    [
+     "STI",
+     "HIV, syphilis, gonorrhoea - condom se bachav"
+    ]
+   ]
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Vegetative propagation ke do tarike likho. (b) Iska ek labh likho.",
+     "a": "(a) Tana se (potato, ginger) aur patta se (bryophyllum). (b) Beej ke bina ek hi prakar ke gun wale paudhe milte hain, aur beej ke bina ugne se jaldi.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Nishchan kahan hota hai? (b) Zygote aur bhrun me farak likho.",
+     "a": "(a) Oviduct (fallopian tube) me testis/sperm + ovum = zygote. (b) Zygote ek single cell hai; bhrun barabar baar-baar bantne se bana padarth hai.",
+     "marks": 3
+    },
+    {
+     "q": "Contraception ke do tarike likho aur batao kaise kaam karte hain.",
+     "a": "Barrier: condom sperm ko rokta hai; hormonal: goli/incision ovulation ya nishchan rokta hai (IUD aur vasectomy/tubectomy bhi).",
+     "marks": 2
+    }
+   ]
+  },
+  {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
-       "q": "Amoeba kis se badhta hai?",
-       "options": [
-        "binary fission",
-        "budding",
-        "spore"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Fertilisation manav me kahan?",
-       "options": [
-        "fallopian tube",
-        "uterus",
-        "ovary"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Yeast me prajanan ka tarika?",
+       "q": "Yeast me kaun sa reproduction hota hai?",
        "options": [
         "budding",
         "fission",
-        "spore"
+        "fragmentation",
+        "vegetative"
        ],
        "answer": 0
       },
       {
-       "q": "Garbhashay kya hai?",
+       "q": "Nishchan kahan hota hai?",
        "options": [
+        "oviduct",
         "uterus",
         "ovary",
-        "testis"
+        "vagina"
        ],
        "answer": 0
       },
       {
-       "q": "Condom kya karta hai?",
+       "q": "Flower ka male bhaag?",
        "options": [
-        "shukranu rokta hai",
-        "hormone deta hai",
-        "kuch nahi"
+        "stamen",
+        "pistil",
+        "ovary",
+        "ovule"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kondom kaun se method me aata hai?",
+       "options": [
+        "barrier",
+        "hormonal",
+        "IUD",
+        "surgical"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Menstrual cycle kitne din ka hota hai?",
+       "options": [
+        "28 din",
+        "14 din",
+        "40 din",
+        "7 din"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Placenta ka kaam?",
+       "options": [
+        "bhrun aur maa ke beech khana aur gas ka adan-pradan",
+        "sperm banana",
+        "egg banana",
+        "haddi banana"
        ],
        "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "A. Assertion-Reason",
+     "marks": 1,
+     "type": "ar",
      "items": [
       {
-       "q": "Vegetative propagation ke 2 udaharan likho.",
-       "a": "Potato, sugarcane."
+       "q": "A: Asexual reproduction me santan bilkul ek jaisi hoti hai.",
+       "reason": "R: Isme ek hi parent ka DNA use hota hai isliye koi variation nahi hota.",
+       "answer": 0,
+       "why": "Dono sahi hain aur yehi vyakhya hai."
       },
       {
-       "q": "Zygote se kya banta hai?",
-       "a": "Embryo."
+       "q": "A: Potato me vegetative propagation tana se hota hai.",
+       "reason": "R: Potato ke aankh (bud) wale hisse se naya paudha banta hai.",
+       "answer": 0,
+       "why": "Dono sahi hain - potato ka tana hi ugta hai."
       },
       {
-       "q": "Reproductive health ke 2 niyam likho.",
-       "a": "Safai, sahi jaankari."
+       "q": "A: Sexual reproduction me variation zyada hoti hai.",
+       "reason": "R: Do parents ke gamete milte hain isliye santan me dono ke gun aate hain.",
+       "answer": 0,
+       "why": "Dono sahi hain aur sahi vyakhya hai."
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Asexual prajanan ke 5 tarike udaharan ke saath likho.",
-       "a": "Fission - Amoeba; Budding - Yeast; Fragmentation - Planaria; Spore - Rhizopus; Vegetative - Potato."
+       "q": "Binary fission ka ek udaharan do.",
+       "a": "Amoeba (aur bacteria) - ek cell do me bat jaata hai.",
+       "marks": 2
       },
       {
-       "q": "Manav stree janan tantra ke 4 ang likho aur kaam batao.",
-       "a": "Ovary - egg; fallopian tube - fertilisation; uterus - baby badhta hai; vagina - janm ka marg."
+       "q": "Pollination ke do prakar likho.",
+       "a": "Self-pollination (same phool me) aur cross-pollination (doosre phool me) - hawa, paani, keet, pakshi se.",
+       "marks": 2
       },
       {
-       "q": "Contraception kyun zaroori hai - 4 point likho.",
-       "a": "Jansankhya niyantran, maa ki sehat, bimari se bachav, sikhsha-padhai ka samay."
+       "q": "Ek IUD ka naam likho aur uska kaam batao.",
+       "a": "Copper-T - uterus me rakha jaata hai; sperm ko aage rokta hai (aur fertilization nahi hone deta).",
+       "marks": 2
+      },
+      {
+       "q": "Placenta ka ek kaam likho.",
+       "a": "Bhrun ko poshan aur oxygen pahunchana aur kachra nikalna; hormone bhi banata hai.",
+       "marks": 2
+      },
+      {
+       "q": "Ek STI ka naam aur bachav ka tarika likho.",
+       "a": "HIV / syphilis / gonorrhoea - condom ka istemal aur cleanliness.",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "D. Sochne wale sawaal",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek kisan aalu ke kande se naya paudha ugaata hai. Yeh kaun sa prajanan hai? 3 line likho.",
-       "a": "Vegetative propagation (asexual) - kande ki aankh se naya paudha."
+       "q": "(a) Asexual aur sexual reproduction me 3 antar likho. (b) Har ek ka ek udaharan do.",
+       "a": "(a) Asexual: ek parent, gamete nahi, santan identical; sexual: do parents, gamete, variation; asexual tez aur simple. (b) Yeast (budding) aur insaan (sexual).",
+       "marks": 3
       },
       {
-       "q": "Kyun HIV jaise rog se bachne ke liye jaankari zaroori hai?",
-       "a": "Sahi jaankari se bachav aur samman bana rehta hai."
+       "q": "Flower ka chitra bana kar female bhaag ke naam likho aur unke kaam likho.",
+       "a": "Pistil: stigma (pollen pakadta hai), style (nalk), ovary (ovule) aur bhar me - nishchan ke baad ovule beej aur ovary phal banata hai.",
+       "marks": 3
+      },
+      {
+       "q": "Human female reproductive system ke bhaag aur unke kaam likho.",
+       "a": "Ovary (egg + hormone), oviduct (nishchan), uterus (bhrun ka ghar), cervix, vagina. Menstrual cycle se ovulation hoti hai.",
+       "marks": 3
+      },
+      {
+       "q": "Paudhon me beej bikherne (seed dispersal) ke teen tarike likho.",
+       "a": "Hawa se (halke, pankh wale), paani se (nariyal), jaanvar/insaan se (kantile, chipakne wale), aur explosion (balsam).",
+       "marks": 3
+      },
+      {
+       "q": "(a) Tissue culture kya hai? (b) Iska ek labh likho.",
+       "a": "(a) Lab me ek chhote hisse (tissue) se naye paudhe banana (sterile medium me). (b) Bahut kam samay me hazaron ek jaise (disease-free) paudhe mil jaate hain.",
+       "marks": 3
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya",
+     "marks": 5,
+     "type": "qa",
+     "items": [
+      {
+       "q": "(a) Asexual reproduction ke 5 prakar likho. (b) Har ek ka ek udaharan do. (c) Asexual reproduction ka ek labh aur ek nuksaan likho.",
+       "a": "(a) Fission, budding, fragmentation, regeneration, vegetative propagation/spore. (b) Amoeba, yeast, spirogyra, planaria, potato. (c) Labh: tez aur ek jaise paudhe; nuksaan: variation nahi hone se ek bimari sab ko laga sakti hai.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Human male ke reproductive system ka varnan karo. (b) Sperm ke bhaag likho. (c) Hormone ka kaam likho.",
+       "a": "(a) Testis (sperm + testosterone) -> vas deferens -> semical vesicle/prostate -> urethra. (b) Head (nucleus), middle piece (mitochondria - energy), tail (movement). (c) Testosterone se male features aur sperm ka banna.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Contraception ke chaar tarike likho (b) har ek kaise kaam karta hai (c) kaun sa tarika STI se bhi bachaata hai.",
+       "a": "(a) Barrier, hormonal, IUD, surgical. (b) Barrier sperm rokta hai; hormonal ovulation rokta hai; IUD uterus me sperm ko rokta hai; surgical vas deferens ya oviduct band kar dete hain. (c) Condom (barrier) STI aur pregnancy dono se bachaata hai.",
+       "marks": 5
+      }
+     ]
+    },
+    {
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case: Aam ka baug",
+       "passage": "Ek kisan ko bahut acchi variety ke aam ke paudhe chahiye the. Usne beej laga kar paudhe badhaye, par 7 saal baad pale aam chhote aur khatte the. Uske padosi ne bataya ki wo grafting (a form of vegetative propagation) kare.",
+       "sub": [
+        {
+         "q": "(a) Beej se paudhon me gun ek jaise kyun nahi aate?",
+         "a": "Sexual reproduction me variation hota hai - isliye santan me maa-baap ke gun mil jaate hain.",
+         "marks": 1
+        },
+        {
+         "q": "(b) Grafting se kya labh hota hai?",
+         "a": "Wahi achhi variety ke gun same milte hain aur phal jaldi lagte hain.",
+         "marks": 1
+        },
+        {
+         "q": "(c) Vegetative propagation ka do aur udaharan likho.",
+         "a": "Potato (tana se), bryophyllum (patti se), sugarcane (tana se).",
+         "marks": 1
+        },
+        {
+         "q": "(d) Ye kisan ko kya salah doge?",
+         "a": "Achhi variety ke ped se grafting/budding karo (beej se nahi) aur tissue culture ka vikalp bhi dekho.",
+         "marks": 1
+        }
+       ],
+       "marks": 4
       }
      ]
     }
@@ -213,5 +484,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: reproductive health ke sawaal me \"sahi jaankari + samman\" likhna mat bhoolo."
   }
- ]
+ ],
+ "board_layer": true
 }

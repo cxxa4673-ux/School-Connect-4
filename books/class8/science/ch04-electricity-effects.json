@@ -19,6 +19,16 @@
    "text": "Bijli ke taar me charge ka bahav (current) hota hai - ampere me naapte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Heating effect ka 2 udaharan do.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Heating effect: current taron se guzarte waqt garmi paida karta hai - heater, iron, bulb, toaster."
   },
@@ -31,12 +41,40 @@
    "text": "Magnetic effect: Oersted ne dekha ki current wale taar ke paas compass sui hilti hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Current ki unit?   (a) ampere  (b) volt  (c) watt",
+     "a": "ampere"
+    },
+    {
+     "q": "Electromagnet ko kaise band karte hain?   (a) current hata kar  (b) turns badha kar  (c) keel tod kar",
+     "a": "current hata kar"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Electromagnet: lohe ki keel par insulated taar lipto, current do - magnet ban gaya; current hatao - magnet khatam."
   },
   {
    "type": "p",
    "text": "Electromagnet ke upyog: bell, crane (kabadi uthana), door lock, motor, speaker."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Fuse kaam kaise karta hai?",
+     "a": ""
+    },
+    {
+     "q": "Electromagnet kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -78,15 +116,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Heating effect ka 2 udaharan do.",
-    "Fuse kaam kaise karta hai?",
-    "Electromagnet kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Make an electromagnet",
@@ -112,29 +141,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Current ki unit?",
-       "options": [
-        "ampere",
-        "volt",
-        "watt"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Fuse kis dhatu ka banta hai?",
        "options": [
         "tin-sikha mishran",
         "loha",
         "taamba"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Electromagnet ko kaise band karte hain?",
-       "options": [
-        "current hata kar",
-        "turns badha kar",
-        "keel tod kar"
        ],
        "answer": 0
       }
@@ -170,5 +181,6 @@
    "title": "Yaad rakho",
    "text": "Bijli bekar nahi jaati - ya garmi banti hai ya magnet."
   }
- ]
+ ],
+ "board_layer": true
 }

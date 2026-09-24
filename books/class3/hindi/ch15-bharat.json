@@ -27,6 +27,20 @@
    "text": "Anek bhasha, tyohaar aur khaan-paan."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bharat me kya-kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Ekta kaise dikhti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sabhi Bharatiya bhai-behen - ekta."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bharat me kya-kya hai?",
-    "Ekta kaise dikhti hai?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ko bhaav ke saath padho."
   }
- ]
+ ],
+ "board_layer": true
 }

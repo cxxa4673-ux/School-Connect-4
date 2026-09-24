@@ -23,6 +23,16 @@
    "text": "the frog goes hopping, hop and glide."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Saap kaise chalta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The snake goes winding, round and round,"
   },
@@ -35,12 +45,40 @@
    "text": "The fish goes swimming, swish and sway,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The frog goes ___   (a) hopping  (b) flying  (c) sliding",
+     "a": "hopping"
+    },
+    {
+     "q": "The snake goes ___   (a) winding  (b) hopping  (c) striding",
+     "a": "winding"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "the bird goes flying far away."
   },
   {
    "type": "p",
    "text": "The worm goes wriggling on the ground -"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bandar kaise chalta hai?",
+     "a": ""
+    },
+    {
+     "q": "Keeda (worm) kaise chalta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -84,15 +122,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Saap kaise chalta hai?",
-    "Bandar kaise chalta hai?",
-    "Keeda (worm) kaise chalta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Move like me",
@@ -118,29 +147,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The frog goes ___",
-       "options": [
-        "hopping",
-        "flying",
-        "sliding"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The monkey ___ without a sound.",
        "options": [
         "swings",
         "swims",
         "wriggles"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The snake goes ___",
-       "options": [
-        "winding",
-        "hopping",
-        "striding"
        ],
        "answer": 0
       }
@@ -176,5 +187,6 @@
    "title": "Yaad rakho",
    "text": "Har jeev ka apna tarika hai - tarike alag, zindagi ek."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,8 +15,26 @@
    "text": "Samroopta (similarity) - aakar same, maap badle."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain."
+  },
+  {
    "type": "p",
    "text": "Samroop (similar) triangles me kone barabar aur bhujaayein samanupati hoti hain."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "3, 4, 5 samkon triangle hai? Kaaran.",
+     "a": "Haan - 9 + 16 = 25."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "Thales pramey (BPT): agar kisi triangle ki ek bhuja ke samantar rekha khinchi jaaye to baaki do bhujaayein samanupati me bantt jaati hain."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Pythagoras pramey ka praman likho.",
+     "a": "Samroop triangles bana kar ya area method se: karn^2 = aadhar^2 + lamb^2."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Samroop triangles me: area ka anupat = saman bhujaon ke vargon ka anupat."
   },
   {
    "type": "p",
    "text": "Pythagoras pramey: samkon triangle me karn^2 = aadhar^2 + lamb^2; iska vilom bhi sahi hai."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek 6 m unchai ke khambhe ki chhaya 4 m hai. Usi samay 15 m unchai wale ped ki chhaya kitni?",
+     "a": "6/4 = 15/x -> x = 10 m."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,49 +193,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Do samroop triangles ke kone barabar hote hain - haan/na.",
-       "a": "Haan."
-      },
-      {
-       "q": "3, 4, 5 samkon triangle hai? Kaaran.",
-       "a": "Haan - 9 + 16 = 25."
+       "a": "Haan.",
+       "marks": 2
       },
       {
        "q": "Samroopta ka sahi chinh likho.",
-       "a": "~ (tilde)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "~ (tilde).",
+       "marks": 2
+      },
       {
        "q": "BPT ka praman likho (chhote shabdon me).",
-       "a": "DE || BC to AD/DB = AE/EC - samroop triangles aur samanupat se sabit hota hai."
+       "a": "DE || BC to AD/DB = AE/EC - samroop triangles aur samanupat se sabit hota hai.",
+       "marks": 2
       },
-      {
-       "q": "Pythagoras pramey ka praman likho.",
-       "a": "Samroop triangles bana kar ya area method se: karn^2 = aadhar^2 + lamb^2."
-      },
-      {
-       "q": "Ek 6 m unchai ke khambhe ki chhaya 4 m hai. Usi samay 15 m unchai wale ped ki chhaya kitni?",
-       "a": "6/4 = 15/x -> x = 10 m."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
       {
        "q": "Ek triangle me DE || BC, AD = 3 cm, DB = 5 cm, AE = 4.5 cm. EC nikaalo.",
-       "a": "AD/DB = AE/EC -> 3/5 = 4.5/EC -> EC = 7.5 cm."
+       "a": "AD/DB = AE/EC -> 3/5 = 4.5/EC -> EC = 7.5 cm.",
+       "marks": 2
       },
       {
        "q": "Do samroop triangles ke area 81 cm^2 aur 49 cm^2 hain; bhujaon ka anupat nikaalo.",
-       "a": "Sqrt(81/49) = 9:7."
+       "a": "Sqrt(81/49) = 9:7.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +232,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: samroopta me bhujaon ka anupat likhna mat bhoolo - warna proof adhoora."
   }
- ]
+ ],
+ "board_layer": true
 }

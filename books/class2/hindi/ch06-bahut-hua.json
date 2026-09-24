@@ -19,6 +19,16 @@
    "text": "\"Bahut hua\" - ab bas, ye kehna bhi zaroori."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kab tum \"bas\" kehte ho?",
+     "a": "\"Bahut hua\" - ab bas, ye kehna bhi zaroori. Zyada (excess) kuch bhi achha nahi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Zyada (excess) kuch bhi achha nahi."
   },
@@ -117,10 +127,6 @@
       {
        "q": "Shanti ka matlab likho.",
        "a": "Sukoon."
-      },
-      {
-       "q": "Kab tum \"bas\" kehte ho?",
-       "a": "Apne shabdon me likho: \"Bahut hua\" - ab bas, ye kehna bhi zaroori. Zyada (excess) kuch bhi achha nahi."
       }
      ]
     },
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ke patra ki bhaavna likho."
   }
- ]
+ ],
+ "board_layer": true
 }

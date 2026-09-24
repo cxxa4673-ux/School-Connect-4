@@ -19,6 +19,16 @@
    "text": "The wind grew strong. The clouds turned dark grey."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Toofan me ped kaise ho gaye?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The tall tree bent. The little plants shook with fear."
   },
@@ -31,12 +41,40 @@
    "text": "The grass said, \"Hold my hand, little leaf!\""
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The clouds turned ___   (a) white  (b) dark grey  (c) blue",
+     "a": "dark grey"
+    },
+    {
+     "q": "After the storm came the ___   (a) rain  (b) sun  (c) snow",
+     "a": "sun"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "All the plants held together."
   },
   {
    "type": "p",
    "text": "The storm passed. The sun came out."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Phool ne kisse haath pakda?",
+     "a": ""
+    },
+    {
+     "q": "Baagicha kaisa bacha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -47,15 +85,6 @@
    "path": "books/assets/illus/scene-garden.jpg",
    "caption": "School ki bagiya me paudhe sinchna.",
    "frac": 0.86
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Toofan me ped kaise ho gaye?",
-    "Phool ne kisse haath pakda?",
-    "Baagicha kaisa bacha?"
-   ]
   },
   {
    "type": "box",
@@ -83,29 +112,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The clouds turned ___",
-       "options": [
-        "white",
-        "dark grey",
-        "blue"
-       ],
-       "answer": 1
-      },
-      {
        "q": "The garden was safe because plants ___",
        "options": [
         "ran away",
         "held together",
         "shouted"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "After the storm came the ___",
-       "options": [
-        "rain",
-        "sun",
-        "snow"
        ],
        "answer": 1
       }
@@ -141,5 +152,6 @@
    "title": "Yaad rakho",
    "text": "Mushkil waqt me milkar rehna - yahi asli taakat hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Pariksha ka darr aur usse ladna."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kahani ka saar 6 line me likho.",
+     "a": "Saar: Pariksha ka darr aur usse ladna. Mehnat aur taiyari se darr kam hota hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mehnat aur taiyari se darr kam hota hai."
   },
@@ -133,10 +143,6 @@
      "name": "C. Thode bade jawab",
      "items": [
       {
-       "q": "Kahani ka saar 6 line me likho.",
-       "a": "Saar: Pariksha ka darr aur usse ladna. Mehnat aur taiyari se darr kam hota hai."
-      },
-      {
        "q": "Pariksha ki taiyari ke 5 tarike likho.",
        "a": "Vyavharik upay likho - 3-4 bindu."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: samay-prabandhan (time management) ke tips answers me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

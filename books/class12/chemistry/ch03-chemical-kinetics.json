@@ -15,12 +15,30 @@
    "text": "Chemical Kinetics - board pattern: concept + equation + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai."
+  },
+  {
    "type": "p",
    "text": "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan."
   },
   {
    "type": "p",
    "text": "Rate = k [A]^x [B]^y; k = rate constant; x + y = order."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Order aur molecularity me farak.",
+     "a": "Order prabandh (experimental), molecularity ganit."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Shunya order reaction: rate = k (sadhra se swatantra)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Pratham order, k = 0.02 /s - half life nikaalo.",
+     "a": "t1/2 = 0.693/0.02 = 34.65 s."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pratham order: k = (2.303/t) log (a / (a - x)); half-life t1/2 = 0.693/k."
   },
   {
    "type": "p",
    "text": "Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Taap 10 K badhne par rate lagbhag double kyun? 5 line.",
+     "a": "Takraav badhte hain, Ea paar karne wale anu badhte hain."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Order aur molecularity me farak.",
-       "a": "Order prabandh (experimental), molecularity ganit."
-      },
-      {
        "q": "Catalyst rate kaise badhata hai?",
-       "a": "Ea kam karta hai."
+       "a": "Ea kam karta hai.",
+       "marks": 2
       },
       {
        "q": "Rate ka matlab likho.",
-       "a": "Ekank samay me sadrata ka parivartan."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Pratham order, k = 0.02 /s - half life nikaalo.",
-       "a": "t1/2 = 0.693/0.02 = 34.65 s."
+       "a": "Ekank samay me sadrata ka parivartan.",
+       "marks": 2
       },
       {
        "q": "Arrhenius se Ea nikaalo jab taap 300 se 310 K, rate double.",
-       "a": "Ea = lagbhag 53 kJ/mol."
+       "a": "Ea = lagbhag 53 kJ/mol.",
+       "marks": 2
       },
       {
-       "q": "Taap 10 K badhne par rate lagbhag double kyun? 5 line.",
-       "a": "Takraav badhte hain, Ea paar karne wale anu badhte hain."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Fridge me khaana kyun rakhate hain - 4 line.",
-       "a": "Rate dheemi hoti hai."
+       "a": "Rate dheemi hoti hai.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: first order ke numerical aur Arrhenius - har saal aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

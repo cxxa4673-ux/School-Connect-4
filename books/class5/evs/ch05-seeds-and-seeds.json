@@ -15,12 +15,50 @@
    "text": "Ek chhote se beej me poora ped chhupa hota hai!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Beej me kya hota hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Har beej (seed) me ek chhota putla - bhroon - chhupa hota hai, uska khana aur ek chilka."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Beej ko ugne ke liye kya chahiye?   (a) paani aur hawa  (b) sirf dhoop  (c) sirf mitti",
+     "a": "paani aur hawa"
+    },
+    {
+     "q": "Beej me chhupa putla kya kehlata hai?   (a) bhroon  (b) jadd  (c) patte",
+     "a": "bhroon"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Beej ko ugne ke liye paani, hawa aur sahi taapman chahiye."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Beej ugne ke liye kya-kya chahiye?",
+     "a": ""
+    },
+    {
+     "q": "Beej kitni door tak jaa sakte hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Beej me kya hota hai?",
-    "Beej ugne ke liye kya-kya chahiye?",
-    "Beej kitni door tak jaa sakte hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Seed sprout race",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Beej ko ugne ke liye kya chahiye?",
-       "options": [
-        "paani aur hawa",
-        "sirf dhoop",
-        "sirf mitti"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Nariyal ka beej kaise failta hai?",
        "options": [
         "paani se",
         "hawa se",
         "insaan se"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Beej me chhupa putla kya kehlata hai?",
-       "options": [
-        "bhroon",
-        "jadd",
-        "patte"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Ek beej se sau daane - ye sabse bada jaadu hai."
   }
- ]
+ ],
+ "board_layer": true
 }

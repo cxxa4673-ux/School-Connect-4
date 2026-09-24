@@ -15,8 +15,36 @@
    "text": "Ped, keede, chidiya, billi - sab ek jaal se jude hain. Ek bhi khatm ho to farak padta hai!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Tiddi kya khati hai?   (a) patte  (b) doodh  (c) roti",
+     "a": "patte"
+    },
+    {
+     "q": "Web of life ka matlab?   (a) sab jeev jude hain  (b) sab alag hain  (c) sirf jaanwar",
+     "a": "sab jeev jude hain"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kudrat me sab jeev ek dusre par nirbhar hain. Paudha sooraj se khaana banata hai, keeda paudha khata hai, chidiya keeda khati hai, billi chidiya par najar rakhti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Agar saare keede khatam ho jayein to kya hoga?",
+     "a": ""
+    },
+    {
+     "q": "Sabse upar kaun hai is jaal me?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -59,15 +87,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kaun paudhe ko khata hai?",
-    "Agar saare keede khatam ho jayein to kya hoga?",
-    "Sabse upar kaun hai is jaal me?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Zindagi ka jaal",
@@ -92,29 +111,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Tiddi kya khati hai?",
-       "options": [
-        "patte",
-        "doodh",
-        "roti"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Chidiya kis par najar rakhti hai?",
        "options": [
         "tiddi",
         "patthar",
         "kitaab"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Web of life ka matlab?",
-       "options": [
-        "sab jeev jude hain",
-        "sab alag hain",
-        "sirf jaanwar"
        ],
        "answer": 0
       }
@@ -150,5 +151,6 @@
    "title": "Yaad rakho",
    "text": "Kudrat ka jaal na tootne do - har jeev zaroori hai."
   }
- ]
+ ],
+ "board_layer": true
 }

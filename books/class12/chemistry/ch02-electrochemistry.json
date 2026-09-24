@@ -15,12 +15,30 @@
    "text": "Electrochemistry - board pattern: concept + equation + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai."
+  },
+  {
    "type": "p",
    "text": "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh."
   },
   {
    "type": "p",
    "text": "Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Electrode potential kya hai?",
+     "a": "Electrode par vibhav ka vikas."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Nernst samikaran: E = E0 - (0.059/n) log Q (298 K par)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "2 A dhaara 30 minute - aavesh q nikaalo.",
+     "a": "Q = 2 x 1800 = 3600 C."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "EMF (vidyut chalit bal) aur Gibbs urja: delta G = -n F E(cell)."
   },
   {
    "type": "p",
    "text": "Chaalakta (conductivity) aur molar chaalakta; Kohlrausch ka niyam."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Kohlrausch ka niyam likho aur ek udaharan do.",
+     "a": "Lambd0 = nu+ Lambd+ + nu- Lambd-."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Electrode potential kya hai?",
-       "a": "Electrode par vibhav ka vikas."
-      },
-      {
        "q": "Fuel cell ka fayda.",
-       "a": "Paryavaran-friendly, high efficiency."
+       "a": "Paryavaran-friendly, high efficiency.",
+       "marks": 2
       },
       {
        "q": "Salt bridge ka kaam.",
-       "a": "Ion ka bahav aur circuit pura karna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "2 A dhaara 30 minute - aavesh q nikaalo.",
-       "a": "Q = 2 x 1800 = 3600 C."
+       "a": "Ion ka bahav aur circuit pura karna.",
+       "marks": 2
       },
       {
        "q": "E0(cell) = 1.1 V, n = 2 - delta G nikaalo.",
-       "a": "dG = -2 x 96500 x 1.1 = -212 kJ/mol."
+       "a": "dG = -2 x 96500 x 1.1 = -212 kJ/mol.",
+       "marks": 2
       },
       {
-       "q": "Kohlrausch ka niyam likho aur ek udaharan do.",
-       "a": "Lambd0 = nu+ Lambd+ + nu- Lambd-."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Mobile ki battery charge hone me kya hota hai - 4 line.",
-       "a": "Electrolysis aur ion ka bahav."
+       "a": "Electrolysis aur ion ka bahav.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Nernst, dG = -nFE aur Faraday ke niyam - board me zaroori."
   }
- ]
+ ],
+ "board_layer": true
 }

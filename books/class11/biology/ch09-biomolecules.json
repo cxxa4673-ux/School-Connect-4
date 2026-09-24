@@ -15,6 +15,14 @@
    "text": "Biomolecules - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids."
   },
@@ -23,12 +31,32 @@
    "text": "Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Peptide bond kya hai?",
+     "a": "Do amino acid ke beech ka bandh."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Protein: amino acid ke polymer; 20 amino acids; peptide bond."
   },
   {
    "type": "p",
    "text": "Lipid: fatty acid aur glycerol - urja bhandar aur membrane ke liye."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Chaaron biomolecules ka kaam 6 line me likho.",
+     "a": "Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids. Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -105,10 +133,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -159,41 +189,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Peptide bond kya hai?",
-       "a": "Do amino acid ke beech ka bandh."
-      },
-      {
        "q": "Enzyme kis se prabhavit hota hai?",
-       "a": "Temperature aur pH se."
+       "a": "Temperature aur pH se.",
+       "marks": 2
       },
       {
        "q": "Metabolism ke 2 prakar likho.",
-       "a": "Catabolism aur anabolism."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Chaaron biomolecules ka kaam 6 line me likho.",
-       "a": "Apne shabdon me likho: Koshika me biomolecules: carbohydrates, proteins, lipids, nucleic acids. Carbohydrate: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch, cellulose)."
+       "a": "Catabolism aur anabolism.",
+       "marks": 2
       },
       {
        "q": "Enzyme ki kriya par temperature ka asar samjhao.",
-       "a": "Kam taap - dheemi; zyada taap - denature."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kam taap - dheemi; zyada taap - denature.",
+       "marks": 2
+      },
       {
        "q": "Apne khaane me carbohydrate, protein aur fat ke ek-ek source likho.",
-       "a": "Chawal/roti, dal/anda, ghee/tel."
+       "a": "Chawal/roti, dal/anda, ghee/tel.",
+       "marks": 2
       }
      ]
     }
@@ -205,5 +223,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: biomolecules ka monomer + enzyme ke gun - table bana kar yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

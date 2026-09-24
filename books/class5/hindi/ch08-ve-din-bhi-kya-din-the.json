@@ -19,6 +19,16 @@
    "text": "Lekhak apne bachpan ke dino ko yaad karte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Lekhak ko kya yaad aata hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Us samay ke khel, skool aur dost."
   },
@@ -31,12 +41,40 @@
    "text": "Aaj aur kal me farak - technology ka aana."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sansmaran ka matlab?   (a) yaadein  (b) kahani  (c) geet",
+     "a": "yaadein"
+    },
+    {
+     "q": "Saadgi ka matlab?   (a) saralta  (b) mehngai  (c) bheed",
+     "a": "saralta"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Yaadein (memories) jeevan ka khazana hain."
   },
   {
    "type": "p",
    "text": "Bachpan ke anubhav aage kaam aate hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aaj aur kal me farak?",
+     "a": ""
+    },
+    {
+     "q": "Yaadein kyun zaroori?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Lekhak ko kya yaad aata hai?",
-    "Aaj aur kal me farak?",
-    "Yaadein kyun zaroori?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Memory lane",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Sansmaran ka matlab?",
-       "options": [
-        "yaadein",
-        "kahani",
-        "geet"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Purane dinon me kya tha?",
        "options": [
         "aapas ka pyaar",
         "mobile",
         "TV"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Saadgi ka matlab?",
-       "options": [
-        "saralta",
-        "mehngai",
-        "bheed"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: yaadein likhte samay kram (order) ka dhyan rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

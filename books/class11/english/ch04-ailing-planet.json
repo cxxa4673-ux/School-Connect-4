@@ -15,12 +15,30 @@
    "text": "Hornbill - Prose 4"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain."
   },
   {
    "type": "p",
    "text": "Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Bharat me 2 paryavaran kanoon likho.",
+     "a": "Environment Protection Act 1986; Forest Conservation Act 1980."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Paryavaran ke saath vikas - sustainable development ki zaroorat."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "\"Hum prithvi ke uttaradhikari (custodian) hain, maalik nahi\" - 100 shabdon me likho.",
+     "a": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Green movement (paryavaran andolan) ka yogdan - kanoon aur jaagrukta."
   },
   {
    "type": "p",
    "text": "Bharat me paryavaran adalat, forest conservation act jaise kadam."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Green movement ke yogdan par 6 line likho.",
+     "a": "Jaagrukta, kanoon, jungle bachav."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +193,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Bharat me 2 paryavaran kanoon likho.",
-       "a": "Environment Protection Act 1986; Forest Conservation Act 1980."
-      },
-      {
        "q": "Paryavaran andolan ka ek udaharan do.",
-       "a": "Chipko andolan."
+       "a": "Chipko andolan.",
+       "marks": 2
       },
       {
        "q": "Hum paryavaran ko kaise bachayein (3 tarike)?",
-       "a": "Ped lagana, plastic kam, kachra alg."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "\"Hum prithvi ke uttaradhikari (custodian) hain, maalik nahi\" - 100 shabdon me likho.",
-       "a": "Apne shabdon me likho: Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm."
+       "a": "Ped lagana, plastic kam, kachra alg.",
+       "marks": 2
       },
       {
-       "q": "Green movement ke yogdan par 6 line likho.",
-       "a": "Jaagrukta, kanoon, jungle bachav."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Apne mohalle me 3 paryavaran samashya likho aur unka samadhan batao.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +222,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: sustainable development aur green movement - dono likho."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,12 +19,32 @@
    "text": "Kavita me bachche apne papa ke bachpan ke bare me sochte hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Bachpan ka matlab likho.",
+     "a": "Bachche hone ki avastha."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Papa bhi bachche the - khelte, daudte, girte the."
   },
   {
    "type": "p",
    "text": "Bachpan aur badhapan (adulthood) me farak."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kavita ka saar 5 line me likho.",
+     "a": "Saar: Kavita me bachche apne papa ke bachpan ke bare me sochte hain. Papa bhi bachche the - khelte, daudte, girte the."
+    }
+   ]
   },
   {
    "type": "p",
@@ -134,10 +154,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Bachpan ka matlab likho.",
-       "a": "Bachche hone ki avastha."
-      },
-      {
        "q": "Kavita ka mool bhav likho.",
        "a": "Bade bhi bachche the."
       }
@@ -146,10 +162,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Kavita ka saar 5 line me likho.",
-       "a": "Saar: Kavita me bachche apne papa ke bachpan ke bare me sochte hain. Papa bhi bachche the - khelte, daudte, girte the."
-      },
       {
        "q": "Apne papa ya mummy ke bachpan ke bare me poochh kar 5 line likho.",
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
@@ -173,5 +185,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: bhav (feeling) ke saath kavita padho."
   }
- ]
+ ],
+ "board_layer": true
 }

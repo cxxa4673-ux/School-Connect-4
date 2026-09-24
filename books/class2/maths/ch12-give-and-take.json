@@ -15,8 +15,36 @@
    "text": "Kuch do, kuch lo - ghatane ka khel! Chalo bade numbers ka ghatav karte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "45 - 23 = ?   (a) 22  (b) 23  (c) 32",
+     "a": "22"
+    },
+    {
+     "q": "Ghatav me jawaab chhota ya bada hota hai?   (a) chhota  (b) bada  (c) wahi",
+     "a": "chhota"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ghatav me ikai se ikai aur dahai se dahai nikaalte hain. Ikai chhoti ho to dahai se 10 udhaar lete hain (borrow)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Borrow kab karte hain?",
+     "a": ""
+    },
+    {
+     "q": "70 - 35 kitna hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "bullets",
@@ -24,15 +52,6 @@
     "48 - 26: 8 - 6 = 2 (ikai), 4 - 2 = 2 (dahai) -> 22",
     "52 - 37: 2 me se 7 nahi nikalta -> 12 - 7 = 5, 4 - 3 = 1 -> 15",
     "60 - 24 = 36"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "45 - 23 kitna hoga?",
-    "Borrow kab karte hain?",
-    "70 - 35 kitna hai?"
    ]
   },
   {
@@ -60,29 +79,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "45 - 23 = ?",
-       "options": [
-        "22",
-        "23",
-        "32"
-       ],
-       "answer": 0
-      },
-      {
        "q": "52 - 37 = ?",
        "options": [
         "15",
         "25",
         "85"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ghatav me jawaab chhota ya bada hota hai?",
-       "options": [
-        "chhota",
-        "bada",
-        "wahi"
        ],
        "answer": 0
       }
@@ -131,5 +132,6 @@
    "title": "Yaad rakho",
    "text": "Jahan ikai kam pade, wahan dahai se 10 udhaar lo."
   }
- ]
+ ],
+ "board_layer": true
 }

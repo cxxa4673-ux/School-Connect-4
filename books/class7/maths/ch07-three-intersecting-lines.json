@@ -19,6 +19,16 @@
    "text": "Teen rekha-khands mil kar triangle banate hain. Triangle ke teen kone aur teen bhujaayein hoti hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Triangle ke kono ka jod kitna hota hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kono ka khaas niyam: triangle ke teenon andar ke kono ka jod 180° hota hai (angle sum property)."
   },
@@ -27,8 +37,36 @@
    "text": "Bahari kone (exterior angle) ka niyam: bahari kona apne door ke do andar ke kono ke jod ke barabar hota hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Triangle ke andar ke kono ka jod?   (a) 180°  (b) 90°  (c) 360°",
+     "a": "180°"
+    },
+    {
+     "q": "Bahari kona = ?   (a) door ke do andar kono ka jod  (b) 90°  (c) 180°",
+     "a": "door ke do andar kono ka jod"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Triangle ke prakar: samabahu, samdvibahu, vishambahu; nyoonkon (acute), samkon (right), adhik kon (obtuse)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Exterior angle ka niyam kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Samabahu triangle me har kona kitne degree ka hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Triangle ke kono ka jod kitna hota hai?",
-    "Exterior angle ka niyam kya hai?",
-    "Samabahu triangle me har kona kitne degree ka hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Angle sum proof",
@@ -97,29 +126,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Triangle ke andar ke kono ka jod?",
-       "options": [
-        "180°",
-        "90°",
-        "360°"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Samabahu triangle me har kona?",
        "options": [
         "60°",
         "90°",
         "45°"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bahari kona = ?",
-       "options": [
-        "door ke do andar kono ka jod",
-        "90°",
-        "180°"
        ],
        "answer": 0
       }
@@ -155,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "180° - triangle ka jaadu number."
   }
- ]
+ ],
+ "board_layer": true
 }

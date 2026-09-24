@@ -23,6 +23,16 @@
    "text": "Samajik sanrachna: jaati, varg, ling aur samuday."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sanskritisation kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jansankhya (demography) - sankhyiki aur parivartan."
   },
@@ -39,12 +49,40 @@
    "text": "Bharat me samajik sudhar (social reform) ke aandolan."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sanskritisation ka matlab?   (a) upar ki jaati ke riwaz  (b) dharm badalna  (c) vyapar",
+     "a": "upar ki jaati ke riwaz"
+    },
+    {
+     "q": "Samajik sudharak ka ek naam.   (a) Raja Ram Mohan Roy  (b) Napoleon  (c) Darwin",
+     "a": "Raja Ram Mohan Roy"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Gramin (rural) aur shahari (urban) jeevan ka farak."
   },
   {
    "type": "p",
    "text": "Samajik samasyaayein: gareebi, bhedbhav, dalit mudde."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Shahar aur gaon me farak likho.",
+     "a": ""
+    },
+    {
+     "q": "Samajik sudhar ke 2 naam likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -76,15 +114,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sanskritisation kya hai?",
-    "Shahar aur gaon me farak likho.",
-    "Samajik sudhar ke 2 naam likho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Community map",
@@ -106,29 +135,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Sanskritisation ka matlab?",
-       "options": [
-        "upar ki jaati ke riwaz",
-        "dharm badalna",
-        "vyapar"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Demography kya hai?",
        "options": [
         "jansankhya ka adhyayan",
         "bhoomi",
         "vyapar"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Samajik sudharak ka ek naam.",
-       "options": [
-        "Raja Ram Mohan Roy",
-        "Napoleon",
-        "Darwin"
        ],
        "answer": 0
       },
@@ -203,5 +214,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: definition + udaharan + apni raay - teenon likho."
   }
- ]
+ ],
+ "board_layer": true
 }

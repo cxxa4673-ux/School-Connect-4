@@ -19,12 +19,32 @@
    "text": "Do bachche - ek ameer, ek gareeb; poshak (dress) ka mudda."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sachcha dost kaisa hota hai?",
+     "a": "Sukh-dukh me saath dene wala."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ameer ladke ne gareeb dost ko apni poshak di."
   },
   {
    "type": "p",
    "text": "Dosti (friendship) me bhedbhav (discrimination) nahi hona chahiye."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kahani ka saar 5 line me likho.",
+     "a": "Saar: Do bachche - ek ameer, ek gareeb; poshak (dress) ka mudda. Ameer ladke ne gareeb dost ko apni poshak di."
+    }
+   ]
   },
   {
    "type": "p",
@@ -134,10 +154,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Sachcha dost kaisa hota hai?",
-       "a": "Sukh-dukh me saath dene wala."
-      },
-      {
        "q": "Dene ki khushi par 1 line likho.",
        "a": "Apne shabdon me likho: Do bachche - ek ameer, ek gareeb; poshak (dress) ka mudda. Ameer ladke ne gareeb dost ko apni poshak di."
       }
@@ -146,10 +162,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Kahani ka saar 5 line me likho.",
-       "a": "Saar: Do bachche - ek ameer, ek gareeb; poshak (dress) ka mudda. Ameer ladke ne gareeb dost ko apni poshak di."
-      },
       {
        "q": "Dosti me samanata par 4 line likho.",
        "a": "Kaaran ke saath likho - 2-3 bindu do."
@@ -173,5 +185,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ke patra ke gun table me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

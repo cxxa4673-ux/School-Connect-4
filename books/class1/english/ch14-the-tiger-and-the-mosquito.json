@@ -19,12 +19,32 @@
    "text": "A big tiger was sleeping under a tree."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did the tiger get angry?",
+     "a": "Because the mosquito buzzed near his ear and did not go away."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "A little mosquito came buzzing near his ear."
   },
   {
    "type": "p",
    "text": "\"Go away!\" said the tiger."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Write: The mosquito is ___. The tiger is ___.",
+     "a": "The mosquito is small. The tiger is big."
+    }
+   ]
   },
   {
    "type": "p",
@@ -124,10 +144,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did the tiger get angry?",
-       "a": "Because the mosquito buzzed near his ear and did not go away."
-      },
-      {
        "q": "What lesson did the tiger learn?",
        "a": "That even a small creature can trouble a big one, so we should not be rude."
       }
@@ -136,10 +152,6 @@
     {
      "name": "C. Likho",
      "items": [
-      {
-       "q": "Write: The mosquito is ___. The tiger is ___.",
-       "a": "The mosquito is small. The tiger is big."
-      },
       {
        "q": "Write one good habit in class.",
        "a": "To be gentle with everyone (any good habit)."
@@ -154,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Kabhi kisi ko chhota mat samjho. Sabka apna mahatva hai."
   }
- ]
+ ],
+ "board_layer": true
 }

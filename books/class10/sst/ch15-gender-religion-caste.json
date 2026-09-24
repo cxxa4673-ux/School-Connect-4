@@ -15,6 +15,14 @@
    "text": "Part C - Democratic Politics"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Samaj me bhedbhav hai - ling (gender), dharm aur jati ke aadhar par."
   },
@@ -23,12 +31,32 @@
    "text": "Ling bhedbhav: ladkiyon ko shiksha aur kaam me kam mauka; ghar ka kaam unka \"kartavya\" maana jaata hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mahilaon ke adhikar ka ek kanoon likho.",
+     "a": "Equal Remuneration Act, 1976."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mahilaon ka raajnitik pratinidhitva kam hai - panchayat me 1/3 (kuch rajyaon me 50%) seat reserved."
   },
   {
    "type": "p",
    "text": "Dharm ke aadhar par rajneeti tab khatarnak hoti hai jab ek dharm ko doosre par thopa jaaye (communalism)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ling bhedbhav ke 5 kaaran likho aur samadhan batao.",
+     "a": "Shiksha, parampara, tankhwah, suraksha, jaagrukta."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +131,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -148,28 +178,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Mahilaon ke adhikar ka ek kanoon likho.",
-       "a": "Equal Remuneration Act, 1976."
-      },
       {
        "q": "Casteism ke 2 asar likho.",
-       "a": "Bhedbhav aur vote bank."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ling bhedbhav ke 5 kaaran likho aur samadhan batao.",
-       "a": "Shiksha, parampara, tankhwah, suraksha, jaagrukta."
+       "a": "Bhedbhav aur vote bank.",
+       "marks": 2
       },
       {
        "q": "Secularism Bharat me kaise kaam karta hai - 5 line.",
-       "a": "Koi rajya dharm nahi; sab dharmon ko samman."
+       "a": "Koi rajya dharm nahi; sab dharmon ko samman.",
+       "marks": 2
       }
      ]
     }
@@ -181,5 +202,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: ling-dharm-jati - teenon ke udaharan aur kanoon yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

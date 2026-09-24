@@ -15,8 +15,36 @@
    "text": "Left hai left, right hai right - rasta dhoondhna ek akal hai!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Chammach aam taur par kaun sa haath pakadta hai?   (a) right  (b) left  (c) dono",
+     "a": "right"
+    },
+    {
+     "q": "Baayein mudo ka matlab?   (a) left turn  (b) right turn  (c) ruko",
+     "a": "left turn"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Left aur right pata karne ke liye hum apne haath ka istemal karte hain. Jo haath chammach pakadta hai, wo aam taur par right hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "School se ghar jaate waqt pehla mod kaun sa hai - left ya right?",
+     "a": ""
+    },
+    {
+     "q": "Naksha me upar kya hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "bullets",
@@ -24,15 +52,6 @@
     "Doobara right-left confuse ho jaye to saamne wale se poochhna chahiye.",
     "Rasta batane ke liye \"baayein mudo\" (turn left) ya \"daayein mudo\" (turn right) kehte hain.",
     "Naksha (map) me north-upar hota hai - baayein side west, daayein side east."
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhara right haath kaun sa hai? Kaise pata karte ho?",
-    "School se ghar jaate waqt pehla mod kaun sa hai - left ya right?",
-    "Naksha me upar kya hota hai?"
    ]
   },
   {
@@ -60,29 +79,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Chammach aam taur par kaun sa haath pakadta hai?",
-       "options": [
-        "right",
-        "left",
-        "dono"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Naksha me upar kaun si disha hoti hai?",
        "options": [
         "north",
         "south",
         "east"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Baayein mudo ka matlab?",
-       "options": [
-        "left turn",
-        "right turn",
-        "ruko"
        ],
        "answer": 0
       }
@@ -118,5 +119,6 @@
    "title": "Yaad rakho",
    "text": "Left-right saaf pata karo - rasta bhatakna nahi padega."
   }
- ]
+ ],
+ "board_layer": true
 }

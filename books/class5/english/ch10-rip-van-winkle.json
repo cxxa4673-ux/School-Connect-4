@@ -19,6 +19,16 @@
    "text": "Rip Van Winkle lived in a small village near the hills. He was kind but never worked at home."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why was Rip a favourite in the village?",
+     "a": "He was kind and helpful."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One afternoon he walked into the hills with his dog and met strange old men playing nine-pins."
   },
@@ -104,10 +114,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why was Rip a favourite in the village?",
-       "a": "He was kind and helpful."
-      },
-      {
        "q": "What had changed in the village?",
        "a": "Houses, clothes and people."
       }
@@ -130,5 +136,6 @@
    "title": "Yaad rakho",
    "text": "Samay rukta nahi - isliye aaj hi kaam karo."
   }
- ]
+ ],
+ "board_layer": true
 }

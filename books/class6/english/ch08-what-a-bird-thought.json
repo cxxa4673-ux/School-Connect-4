@@ -19,6 +19,16 @@
    "text": "Kavita - chhoti chidiya ki soch."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chidiya ne pehle kya dekha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"I lived first in a little house,\nAnd lived there very well.\""
   },
@@ -31,12 +41,40 @@
    "text": "Phir ghosla dekha - \"Duniya ghosle jitni hai.\" Phir ud kar aakash dekha - \"Arre, duniya bahut badi hai!\""
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Chidiya pehle kahan thi?   (a) ande me  (b) ghosle me  (c) aakash me",
+     "a": "ande me"
+    },
+    {
+     "q": "Kavita ka saar?   (a) sekhne se duniya khulti hai  (b) udna achha hai  (c) ghosla sudharo",
+     "a": "sekhne se duniya khulti hai"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Har baar uski soch badli - kyunki usne nayi cheez dekhi."
   },
   {
    "type": "p",
    "text": "Kavita ka saar: jaise-jaise hum dekhte hain, hamari samajh badhti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Uski soch kaise badli?",
+     "a": ""
+    },
+    {
+     "q": "Kavita ka saar kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -74,15 +112,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Chidiya ne pehle kya dekha?",
-    "Uski soch kaise badli?",
-    "Kavita ka saar kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "New view",
@@ -107,29 +136,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Chidiya pehle kahan thi?",
-       "options": [
-        "ande me",
-        "ghosle me",
-        "aakash me"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Usne kya socha?",
        "options": [
         "duniya bahut badi hai",
         "duniya chhoti hai",
         "kuch nahi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kavita ka saar?",
-       "options": [
-        "sekhne se duniya khulti hai",
-        "udna achha hai",
-        "ghosla sudharo"
        ],
        "answer": 0
       }
@@ -165,5 +176,6 @@
    "title": "Yaad rakho",
    "text": "Seekhna hi duniya ko bada karta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,8 +15,36 @@
    "text": "Idhar dekho! Sooraj gol hai. Udhar chat teen kone wali. Tumhare aas-paas har jagah shapes hain. Chalo sab shapes ko pehchaanein."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Circle me kitne kone hote hain?   (a) 0  (b) 3  (c) 4",
+     "a": "0"
+    },
+    {
+     "q": "Carrom board ka shape kya hai?   (a) square  (b) circle  (c) triangle",
+     "a": "square"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch cheezein gol hoti hain, kuch mein kone hote hain. Jis shape ka koi kona nahi hota, wo circle hai. Jis shape ke teen kone hote hain, wo triangle hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Circle jaisi do cheezein ghar me dhoondo.",
+     "a": ""
+    },
+    {
+     "q": "Square aur rectangle me kya farak hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "image",
@@ -32,15 +60,6 @@
    "type": "diagram",
    "name": "shapes_board",
    "caption": "Circle ka kona nahi, square ke 4 barabar bhuja, triangle ki 3 bhuja, rectangle ki 2 lambi aur 2 chhoti bhuja."
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhare tiffin box ka shape kya hai?",
-    "Circle jaisi do cheezein ghar me dhoondo.",
-    "Square aur rectangle me kya farak hai?"
-   ]
   },
   {
    "type": "h2",
@@ -82,29 +101,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Circle me kitne kone hote hain?",
-       "options": [
-        "0",
-        "3",
-        "4"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Chat ka shape kya hota hai?",
        "options": [
         "triangle",
         "circle",
         "square"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Carrom board ka shape kya hai?",
-       "options": [
-        "square",
-        "circle",
-        "triangle"
        ],
        "answer": 0
       }
@@ -142,5 +143,6 @@
    "title": "Yaad rakho",
    "text": "Circle - kona nahi. Triangle - 3 kone. Square - 4 barabar kone. Rectangle - 2 lambi, 2 chhoti bhuja."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Bharat ke padosi desh: Pakistan, Afghanistan, China (Tibet), Nepal, Bhutan, Bangladesh, Myanmar aur samundar ke paar Sri Lanka aur Maldives."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bharat ke saat padosi deshon ke naam likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat ki seema lagbhag 15,200 km lambi hai aur samudri seema 7,500 km."
   },
@@ -27,8 +37,36 @@
    "text": "Padosiyon ke saath sanbandh: vyapaar, safar, sanskritik aadan-pradan aur safalta ke samjhaute."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bharat ki seema lagbhag kitni lambi hai?   (a) 15,200 km  (b) 7,500 km  (c) 5,000 km",
+     "a": "15,200 km"
+    },
+    {
+     "q": "Kandla kya hai?   (a) bandargah  (b) pahar  (c) nadi",
+     "a": "bandargah"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat ke maarg (routes): Himalaya ke darre (Khyber, Nathu La), samudri bandargah (Kandla, Chennai, Vizag)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Samudri seema kitni lambi hai?",
+     "a": ""
+    },
+    {
+     "q": "SAARC kis liye bana hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bharat ke saat padosi deshon ke naam likho.",
-    "Samudri seema kitni lambi hai?",
-    "SAARC kis liye bana hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Neighbour map",
@@ -97,29 +126,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bharat ki seema lagbhag kitni lambi hai?",
-       "options": [
-        "15,200 km",
-        "7,500 km",
-        "5,000 km"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Sri Lanka kis taraf hai?",
        "options": [
         "dakshin",
         "uttar",
         "pashchim"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kandla kya hai?",
-       "options": [
-        "bandargah",
-        "pahar",
-        "nadi"
        ],
        "answer": 0
       }
@@ -155,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Padosi se mil kar rehna hi samajhdari hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -27,6 +27,20 @@
    "text": "Do doston aur reechh ki kahani."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Reechh ko kaise bhagaya?",
+     "a": ""
+    },
+    {
+     "q": "Ekanki me kya hota hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mushkil me samajhdari dikhani chahiye."
   },
@@ -61,14 +75,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Reechh ko kaise bhagaya?",
-    "Ekanki me kya hota hai?"
    ]
   },
   {
@@ -158,5 +164,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: samvad ko bhaav ke saath bolo."
   }
- ]
+ ],
+ "board_layer": true
 }

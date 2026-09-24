@@ -15,6 +15,14 @@
    "text": "Relations and Functions - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b)."
   },
@@ -27,6 +35,16 @@
    "text": "Sambandh ke prakar: svararthi (reflexive), sammit (symmetric), sankraman (transitive) - teenon ho to tulyata (equivalence)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Domain aur range me farak likho.",
+     "a": "Domain = input, range = output."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Phalan (function) ek vishesh sambandh - har x ke liye keval ek y."
   },
@@ -37,6 +55,16 @@
   {
    "type": "p",
    "text": "Praant (domain) = x ke sambhav maan; parisr (range) = y ke prapt maan."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Batao ki f(x) = 3x - 4 ekek aur onto hai (R se R me) - inverse bhi nikaalo.",
+     "a": "f^-1(y) = (y + 4)/3."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +135,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +191,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Domain aur range me farak likho.",
-       "a": "Domain = input, range = output."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apne parivar ke naam lo aur \"bhai-behen\" ka sambandh likho. Kya yeh sankraman hai? 5 line.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "f(x) = x^3 ka graaf banao.",
+         "a": "Apne shabdon me likho: Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b). Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}.",
+         "marks": 2
+        },
+        {
+         "q": "Ek sambandh ka udaharan do jo sammit ho par sankraman nahi.",
+         "a": "R = {(1,2),(2,1),(3,4)}.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "A x B me kitne jode jab n(A) = 3, n(B) = 2?",
-       "a": "6 jode."
+       "a": "6 jode.",
+       "marks": 2
       },
       {
        "q": "Tulyata sambandh ke liye kaunse 3 gun chahiye?",
-       "a": "Reflexive, symmetric, transitive."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Reflexive, symmetric, transitive.",
+       "marks": 2
+      },
       {
        "q": "f(x) = 2x + 1 aur g(x) = x^2 ho to (f o g)(2) aur (g o f)(2) nikaalo.",
-       "a": "f(g(2)) = f(4) = 9; g(f(2)) = g(5) = 25."
-      },
-      {
-       "q": "Batao ki f(x) = 3x - 4 ekek aur onto hai (R se R me) - inverse bhi nikaalo.",
-       "a": "f^-1(y) = (y + 4)/3."
-      },
-      {
-       "q": "Ek sambandh ka udaharan do jo sammit ho par sankraman nahi.",
-       "a": "R = {(1,2),(2,1),(3,4)}."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "f(x) = x^3 ka graaf banao.",
-       "a": "Apne shabdon me likho: Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b). Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}."
+       "a": "f(g(2)) = f(4) = 9; g(f(2)) = g(5) = 25.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +245,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: tulyata ke 3 gun + composite function ka numerical - pakke karo."
   }
- ]
+ ],
+ "board_layer": true
 }

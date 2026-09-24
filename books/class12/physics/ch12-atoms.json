@@ -15,12 +15,30 @@
    "text": "Atoms - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak."
   },
   {
    "type": "p",
    "text": "Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Spectrum kya dikhata hai?",
+     "a": "Atom ke urja sthar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Urja: E_n = -13.6/n^2 eV."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "n = 1 se n = 3 jaane ke liye urja nikaalo.",
+     "a": "E = -1.51 - (-13.6) = 12.09 eV."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Hydrogen spectrum ki shreniyaan: Lyman (UV), Balmer (visible), Paschen (IR)."
   },
   {
    "type": "p",
    "text": "Foton ka utsarg (emission) aur avshoshan (absorption) - spectrum me rekhaayein."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Bohr ke model se hydrogen ki pehli trijya nikaalo.",
+     "a": "r = 0.53 angstrom."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,45 +193,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Spectrum kya dikhata hai?",
-       "a": "Atom ke urja sthar."
-      },
-      {
        "q": "Sthir kaksha kya hai?",
-       "a": "Jahan electron urja nahi nikalta (no radiation)."
+       "a": "Jahan electron urja nahi nikalta (no radiation).",
+       "marks": 2
       },
       {
        "q": "Lyman shreni ka kshetra likho.",
-       "a": "Ultraviolet."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "n = 1 se n = 3 jaane ke liye urja nikaalo.",
-       "a": "E = -1.51 - (-13.6) = 12.09 eV."
-      },
-      {
-       "q": "Bohr ke model se hydrogen ki pehli trijya nikaalo.",
-       "a": "r = 0.53 angstrom."
+       "a": "Ultraviolet.",
+       "marks": 2
       },
       {
        "q": "Balmer shreni ki pehli 3 rekhaon ka varnan likho.",
-       "a": "H-alpha, H-beta, H-gamma."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "H-alpha, H-beta, H-gamma.",
+       "marks": 2
+      },
       {
        "q": "Laser ke 2 upyog likho - 3 line.",
-       "a": "Surgery, bar code scanner."
+       "a": "Surgery, bar code scanner.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +227,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: E_n = -13.6/n^2 aur spectrum shreniyaan - bahut poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

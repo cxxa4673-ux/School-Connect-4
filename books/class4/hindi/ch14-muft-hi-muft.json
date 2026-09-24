@@ -19,6 +19,16 @@
    "text": "Gujarati lokkatha - \"muft hi muft\" (muft me hi muft)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Lok-katha kya hoti hai?",
+     "a": "Purani janta ki kahani."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Lalach (greed) me aadmi sab kuch kho deta hai."
   },
@@ -27,12 +37,32 @@
    "text": "Muft ki cheez ka mol (value) nahi samajhta log."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kahani ka saar 5 line me likho.",
+     "a": "Saar: Gujarati lokkatha - \"muft hi muft\" (muft me hi muft). Lalach (greed) me aadmi sab kuch kho deta hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sanyam (control) aur santosh ka paath."
   },
   {
    "type": "p",
    "text": "Lok-kathayein (folk tales) me seekh chhupi hoti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Gujarat ki ek aur lok-katha ka naam likho.",
+     "a": "Gujarati lokkatha - \"muft hi muft\" (muft me hi muft). Lalach (greed) me aadmi sab kuch kho deta hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -134,10 +164,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Lok-katha kya hoti hai?",
-       "a": "Purani janta ki kahani."
-      },
-      {
        "q": "Kahani ka naitik likho.",
        "a": "Lalach bura hota hai."
       }
@@ -145,16 +171,7 @@
     },
     {
      "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Kahani ka saar 5 line me likho.",
-       "a": "Saar: Gujarati lokkatha - \"muft hi muft\" (muft me hi muft). Lalach (greed) me aadmi sab kuch kho deta hai."
-      },
-      {
-       "q": "Gujarat ki ek aur lok-katha ka naam likho.",
-       "a": "Apne shabdon me likho: Gujarati lokkatha - \"muft hi muft\" (muft me hi muft). Lalach (greed) me aadmi sab kuch kho deta hai."
-      }
-     ]
+     "items": []
     },
     {
      "name": "D. Sochne wale sawaal",
@@ -173,5 +190,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: lok-katha ke ant se seekh alag line me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

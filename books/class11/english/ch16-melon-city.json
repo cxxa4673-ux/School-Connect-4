@@ -15,6 +15,14 @@
    "text": "Snapshots - 8"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle."
   },
@@ -23,12 +31,32 @@
    "text": "Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mehrab kya hai?",
+     "a": "Darwaze ka upar wala gol hissa (arch)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Raja ne \"dosh\" dhoondhne ko kaha - sab ne nirdosh logon ko blame kiya."
   },
   {
    "type": "p",
    "text": "Aakhir me raja ne khud apne ko doshi maana - aur \"maut\" ki saza paayi."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Satire kya hai?",
+     "a": "Vyang - hasi ke saath sudhaar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +123,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +179,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Mehrab kya hai?",
-       "a": "Darwaze ka upar wala gol hissa (arch)."
-      },
       {
        "q": "Nagrikon ne melon raja kyun chuna?",
-       "a": "Wo kuch bolta nahi - shant raja."
+       "a": "Wo kuch bolta nahi - shant raja.",
+       "marks": 2
       },
       {
-       "q": "Satire kya hai?",
-       "a": "Vyang - hasi ke saath sudhaar."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "\"Judgement aur justice\" par 100 shabdon me likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "Kavita ka vyang samjhao (6 line).",
-       "a": "Nirdosh par ilzaam, melon raja."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Nirdosh par ilzaam, melon raja.",
+       "marks": 2
+      },
       {
        "q": "Kisi ek \"funny law\" (ajeeb kanoon) ke baare me likho.",
-       "a": "Kalpana se likho - apna naya vichaar jodo."
+       "a": "Kalpana se likho - apna naya vichaar jodo.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +213,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: vyang (satire) aur irony - dono ke udaharan likho."
   }
- ]
+ ],
+ "board_layer": true
 }

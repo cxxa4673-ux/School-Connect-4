@@ -15,12 +15,30 @@
    "text": "Limits and Derivatives - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai."
   },
   {
    "type": "p",
    "text": "Left-hand aur right-hand limit barabar ho to limit hoti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Limit ki paribhasha likho.",
+     "a": "Phalan ka nazdeeki maan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +125,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +181,39 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Limit ki paribhasha likho.",
-       "a": "Phalan ka nazdeeki maan."
-      },
-      {
        "q": "d/dx (5x^4) likho.",
-       "a": "20x^3."
+       "a": "20x^3.",
+       "marks": 2
       },
       {
        "q": "Avkalaj ka geometric matlab?",
-       "a": "Graaf ki dhalan."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Graaf ki dhalan.",
+       "marks": 2
+      },
       {
        "q": "lim (x -> 3) (x^2 - 9)/(x - 3) nikaalo.",
-       "a": "x + 3 -> 6."
+       "a": "x + 3 -> 6.",
+       "marks": 2
       },
       {
        "q": "f(x) = x^2 + 3x ka avkalaj pehle siddhant se nikaalo.",
-       "a": "f'(x) = 2x + 3."
+       "a": "f'(x) = 2x + 3.",
+       "marks": 2
       },
       {
        "q": "s = 5t^2 + 2t ho to t = 2 par veg aur tvaran nikaalo.",
-       "a": "v = 10t + 2 = 22; a = 10."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "v = 10t + 2 = 22; a = 10.",
+       "marks": 2
+      },
       {
        "q": "Graaf par dhalan (slope) ko dikhao - ek rekha ka example.",
-       "a": "Apne shabdon me likho: Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai. Left-hand aur right-hand limit barabar ho to limit hoti hai."
+       "a": "Apne shabdon me likho: Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai. Left-hand aur right-hand limit barabar ho to limit hoti hai.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +225,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: pehla siddhant wala avkalaj aur product-quotient rule - pakke karo."
   }
- ]
+ ],
+ "board_layer": true
 }

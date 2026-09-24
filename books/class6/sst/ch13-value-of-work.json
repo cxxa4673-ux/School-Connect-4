@@ -19,12 +19,50 @@
    "text": "Kaam ke prakar: shaareerik (paidal, uthana-phirana), mansik (sochna, padhna), ghar ka kaam (khana, safai, dekhbhal) aur samudayik kaam (samaroh, madad)."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kaam ke kitne prakar likhe hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ghar ka kaam bina paise ke hota hai - par wo sabse zaroori kaam hai. Isiliye use \"dekhbhal ka kaam\" kehte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Ghar ka kaam kis tarah ka hai?   (a) dekhbhal  (b) vyapaar  (c) khel",
+     "a": "dekhbhal"
+    },
+    {
+     "q": "Safai karmachari ka kaam kaisa hai?   (a) shaareerik + zaroori  (b) aasan  (c) bekaar",
+     "a": "shaareerik + zaroori"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kaam ka samman (dignity of labour) ka matlab: kisi bhi kaam ko chhota na samajhna."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ghar ka kaam zaroori kyun hai?",
+     "a": ""
+    },
+    {
+     "q": "\"Kaam ka samman\" ka matlab kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -60,15 +98,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kaam ke kitne prakar likhe hain?",
-    "Ghar ka kaam zaroori kyun hai?",
-    "\"Kaam ka samman\" ka matlab kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Work diary",
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Ghar ka kaam kis tarah ka hai?",
-       "options": [
-        "dekhbhal",
-        "vyapaar",
-        "khel"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kaam ka samman ka matlab?",
        "options": [
         "kisi kaam ko chhota na samajhna",
         "sirf paisa",
         "sirf bade kaam"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Safai karmachari ka kaam kaisa hai?",
-       "options": [
-        "shaareerik + zaroori",
-        "aasan",
-        "bekaar"
        ],
        "answer": 0
       }
@@ -151,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Har kaam karne wale ka samman karo - kaam se hi sab chalta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Vistas - 4"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "Pearl S. Buck ki kahani - Dr. Sadao Hoki, Japanese surgeon."
   },
   {
    "type": "p",
    "text": "Yuddh ke samay ek American yudhasi (soldier) ghayal state me aata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Dr. Sadao ka dharm kya tha?",
+     "a": "Ghayal ki jaan bachana - dushman bhi ho to."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +117,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +173,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Dr. Sadao ka dharm kya tha?",
-       "a": "Ghayal ki jaan bachana - dushman bhi ho to."
-      },
-      {
        "q": "Hana kaun thi?",
-       "a": "Sadao ki patni."
+       "a": "Sadao ki patni.",
+       "marks": 2
       },
       {
        "q": "Gaon walon ka vishwas kyun nahi tha?",
-       "a": "Yuddh aur shak ke kaaran."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Yuddh aur shak ke kaaran.",
+       "marks": 2
+      },
       {
        "q": "Sadao ki uljhan ka varnan likho (100 shabd).",
-       "a": "Imaan vs deshbhakti."
+       "a": "Imaan vs deshbhakti.",
+       "marks": 2
       },
       {
        "q": "Manavata aur deshbhakti me santulan kaise?",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Kisi ghayal jaanvar/insaan ki madad ka anubhav likho (5 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +212,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Sadao ki uljhan aur humanity ka vishleshan - 5 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

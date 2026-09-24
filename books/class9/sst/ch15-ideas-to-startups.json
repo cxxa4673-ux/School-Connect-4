@@ -15,12 +15,30 @@
    "text": "Vichaar se ustaad - startup kaise banta hai!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai."
   },
   {
    "type": "p",
    "text": "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "UPI ne vyapar me kya badla?",
+     "a": "Digital payment aasan kiya."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +125,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,28 +172,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Kaarak ke 3 naam likho.",
-       "a": "Punji, shram, vichaar."
+       "a": "Punji, shram, vichaar.",
+       "marks": 2
       },
       {
-       "q": "UPI ne vyapar me kya badla?",
-       "a": "Digital payment aasan kiya."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Ek startup ki kahani likho (10 line) - vichaar se safalta tak.",
-       "a": "Vichaar ka arth: naya product."
+       "a": "Vichaar ka arth: naya product.",
+       "marks": 2
       },
       {
        "q": "Startup ke 4 jokhim (risks) likho aur unka samadhan batao.",
-       "a": "Paisa kam - loan; grahak kam - prachar; takneek - seekho; muqabla - naya suvidha."
+       "a": "Paisa kam - loan; grahak kam - prachar; takneek - seekho; muqabla - naya suvidha.",
+       "marks": 2
       }
      ]
     }
@@ -185,5 +201,6 @@
    "title": "Yaad rakho",
    "text": "Vichaar chhota ho ya bada - mehnat se hi bada hota hai."
   }
- ]
+ ],
+ "board_layer": true
 }

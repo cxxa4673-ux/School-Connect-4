@@ -19,25 +19,54 @@
    "text": "Kuch parivaar ghoomnus (migratory) hote hain - kaam ke liye ek jagah se doosri jagah jaate hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ghoomnus parivaar kaun hote hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bade karkhane me kaam khatam ho gaya to unhe naya shehar jana pada. Bachchon ka school bhi badal gaya."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Ghoomnus parivaar kya karte hain?   (a) jagah badalte hain  (b) ek jagah rehte hain  (c) ghoomte nahi",
+     "a": "jagah badalte hain"
+    },
+    {
+     "q": "Gaon walon ne kya kiya?   (a) apna kaam shuru kiya  (b) shehar chala  (c) school band",
+     "a": "apna kaam shuru kiya"
+    }
+   ]
   },
   {
    "type": "p",
    "text": "Kuch gaon walon ne milkar apna kaam shuru kiya - ab wo shehar nahi chhodte."
   },
   {
-   "type": "p",
-   "text": "Naye jagah jaane par bachchon ko dosti todni padti hai aur nayi bhasha seekhni padti hai - ye mushkil hota hai."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Ghoomnus parivaar kaun hote hain?",
-    "Kaam khatam hone par kya hota hai?",
-    "Naya shehar jaane par bachchon ko kya mushkil hoti hai?"
+    {
+     "q": "Kaam khatam hone par kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Naya shehar jaane par bachchon ko kya mushkil hoti hai?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Naye jagah jaane par bachchon ko dosti todni padti hai aur nayi bhasha seekhni padti hai - ye mushkil hota hai."
   },
   {
    "type": "box",
@@ -64,29 +93,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Ghoomnus parivaar kya karte hain?",
-       "options": [
-        "jagah badalte hain",
-        "ek jagah rehte hain",
-        "ghoomte nahi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Naye shehar me sabse mushkil kya hoti hai?",
        "options": [
         "naya school aur bhasha",
         "khana",
         "kapde"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Gaon walon ne kya kiya?",
-       "options": [
-        "apna kaam shuru kiya",
-        "shehar chala",
-        "school band"
        ],
        "answer": 0
       }
@@ -122,5 +133,6 @@
    "title": "Yaad rakho",
    "text": "Nayi jagah nayi shuruat bhi hoti hai - himmat rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

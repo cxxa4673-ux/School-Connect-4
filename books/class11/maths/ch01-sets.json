@@ -15,6 +15,14 @@
    "text": "Sets - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Samooh (set) vastuon ka sankalan hai - jaise {1, 2, 3} ya varnamaala ke swar."
   },
@@ -25,6 +33,16 @@
   {
    "type": "p",
    "text": "Khaali samooh (empty set) phi, seemit (finite) aur aseemit (infinite) samooh."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Roster aur set-builder me farak likho.",
+     "a": "Roster me tattv likhe jaate hain; set-builder me niyam."
+    }
+   ]
   },
   {
    "type": "p",
@@ -39,6 +57,16 @@
    "text": "Sangya (union) A  U  B - dono ke tattv; chhish (intersection) A  N  B - sirf saanjhe tattv."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek class me 40 bachche hain - 25 cricket khelte hain, 20 badminton, 10 dono. Kitne koi khel nahi khelte?",
+     "a": "n(A  U  B) = 25 + 20 - 10 = 35; koi khel nahi = 5."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Antar (difference) A - B = keval A ke tattv jo B me nahi."
   },
@@ -49,6 +77,16 @@
   {
    "type": "p",
    "text": "Ganit (cardinal) sankhya: n(A  U  B) = n(A) + n(B) - n(A  N  B)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Shakti (power) samooh ka udaharan do A = {a, b} ke liye.",
+     "a": "phi, {a}, {b}, {a, b} - 4 upasamooh."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,41 +201,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Roster aur set-builder me farak likho.",
-       "a": "Roster me tattv likhe jaate hain; set-builder me niyam."
-      },
-      {
        "q": "n(A) = 12, n(B) = 15, n(A  N  B) = 5 ho to n(A  U  B)?",
-       "a": "12 + 15 - 5 = 22."
+       "a": "12 + 15 - 5 = 22.",
+       "marks": 2
       },
       {
        "q": "Complement ka udaharan do.",
-       "a": "U = 1..10 me A = even, to A' = odd."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ek class me 40 bachche hain - 25 cricket khelte hain, 20 badminton, 10 dono. Kitne koi khel nahi khelte?",
-       "a": "n(A  U  B) = 25 + 20 - 10 = 35; koi khel nahi = 5."
+       "a": "U = 1..10 me A = even, to A' = odd.",
+       "marks": 2
       },
       {
-       "q": "Shakti (power) samooh ka udaharan do A = {a, b} ke liye.",
-       "a": "phi, {a}, {b}, {a, b} - 4 upasamooh."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Venn aarekh mein A  N  B ko shade karo.",
-       "a": "A  N  B ka arth: saanjhe tattv."
+       "a": "A  N  B ka arth: saanjhe tattv.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +230,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: n(A  U  B) ka sutra aur power set (2^n) - har saal sawaal."
   }
- ]
+ ],
+ "board_layer": true
 }

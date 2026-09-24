@@ -15,12 +15,30 @@
    "text": "Biodiversity and Conservation - board pattern: concept + diagram + short answer."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai."
+  },
+  {
    "type": "p",
    "text": "Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata."
   },
   {
    "type": "p",
    "text": "Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Species-area sambandh likho.",
+     "a": "Bada area -> zyada species (curve)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Kilk-vinash ke kaaran: aawas ka nash, ati-shikar, pradushan, aakraman."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kilk-vinash ke 4 kaaran likho.",
+     "a": "Habitat loss, over-exploitation, pollution, invasion."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +131,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +187,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Species-area sambandh likho.",
-       "a": "Bada area -> zyada species (curve)."
-      },
-      {
        "q": "Ex-situ ke 2 udaharan.",
-       "a": "Zoo, botanical garden."
+       "a": "Zoo, botanical garden.",
+       "marks": 2
       },
       {
        "q": "Bharat ke 2 hotspot ke naam likho.",
-       "a": "Western Ghats, Himalaya."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Biodiversity ke 3 star likho aur 3 labh likho.",
-       "a": "Apne shabdon me likho: Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata. Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species)."
+       "a": "Western Ghats, Himalaya.",
+       "marks": 2
       },
       {
-       "q": "Kilk-vinash ke 4 kaaran likho.",
-       "a": "Habitat loss, over-exploitation, pollution, invasion."
+       "q": "Biodiversity ke 3 star likho aur 3 labh likho.",
+       "a": "Apne shabdon me likho: Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata. Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species).",
+       "marks": 2
       },
       {
        "q": "In-situ aur ex-situ me farak likho (5 line).",
-       "a": "In-situ ka arth: national park, biosphere."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "In-situ ka arth: national park, biosphere.",
+       "marks": 2
+      },
       {
        "q": "Apne kshetra ke 3 paudhe/jaanvar likho jo kam ho rahe hain - 5 line.",
-       "a": "Apne aas-paas dekh kar likho."
+       "a": "Apne aas-paas dekh kar likho.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +226,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: hotspots, in-situ/ex-situ aur extinction ke kaaran - teenon yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

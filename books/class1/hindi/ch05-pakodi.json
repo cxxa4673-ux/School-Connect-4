@@ -19,6 +19,16 @@
    "text": "Pakodi (fritter) banane ka mazedaar varnan."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Pakodi (fritter) banane ka mazedaar varnan. Besan, pyaz aur masale - swaad."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Besan, pyaz aur masale - swaad."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Pakodi (fritter) banane ka mazedaar varnan. Besan, pyaz aur masale - swaad."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Pakodi (fritter) banane ka mazedaar varnan. Besan, pyaz aur masale - swaad."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: khane ki cheezon ke naam likh kar yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,8 +15,36 @@
    "text": "Khana banate waqt kya-kya hota hai? Pakna, chhanana, talu, sekna!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Chawal kaise pakte hain?   (a) ubaal kar  (b) tal kar  (c) sek kar",
+     "a": "ubaal kar"
+    },
+    {
+     "q": "Sehat ke liye achha hai:   (a) uba hua khaana  (b) tala hua khaana  (c) sirf mithai",
+     "a": "uba hua khaana"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khana banane ke kaee tarike hain - ubaalna (boiling), talna (frying), sekna (roasting), bhaap dena (steaming)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kya khaana bina aag ke ban sakta hai?",
+     "a": ""
+    },
+    {
+     "q": "Kaun sa khaana sehat ke liye achha hai - tala hua ya ubla hua?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -54,15 +82,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ghar me aaj kya bana? Kaise bana?",
-    "Kya khaana bina aag ke ban sakta hai?",
-    "Kaun sa khaana sehat ke liye achha hai - tala hua ya ubla hua?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Salad banao",
@@ -88,29 +107,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Chawal kaise pakte hain?",
-       "options": [
-        "ubaal kar",
-        "tal kar",
-        "sek kar"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Idli kis tarike se banti hai?",
        "options": [
         "bhaap se",
         "tal kar",
         "sek kar"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Sehat ke liye achha hai:",
-       "options": [
-        "uba hua khaana",
-        "tala hua khaana",
-        "sirf mithai"
        ],
        "answer": 0
       }
@@ -146,5 +147,6 @@
    "title": "Yaad rakho",
    "text": "Ghar ka khaana sabse achha - kam tel, kam mirch, zyada pyaar."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Science ka tareeka kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena."
   },
@@ -27,12 +37,40 @@
    "text": "Scientific method: nirikshan -> sawaal -> hypothesis -> prayog -> nateeja."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Khana pakna kis shakha me?   (a) chemistry  (b) physics  (c) biology",
+     "a": "chemistry"
+    },
+    {
+     "q": "Scientific method ka pehla step?   (a) nirikshan  (b) nateeja  (c) hypothesis",
+     "a": "nirikshan"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Science ki teen shakhaayein: Physics (gati, bal, oorja), Chemistry (padarth), Biology (jeev)."
   },
   {
    "type": "p",
    "text": "Kuch bade vaigyanik: Aryabhatta, C.V. Raman, Marie Curie, A.P.J. Abdul Kalam."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Physics kis bare me padhti hai?",
+     "a": ""
+    },
+    {
+     "q": "Ek sawaal jo tum science se poochhna chahte ho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -69,15 +107,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Science ka tareeka kya hai?",
-    "Physics kis bare me padhti hai?",
-    "Ek sawaal jo tum science se poochhna chahte ho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Curiosity list",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Khana pakna kis shakha me?",
-       "options": [
-        "chemistry",
-        "physics",
-        "biology"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Paudha badhna kis me?",
        "options": [
         "biology",
         "physics",
         "chemistry"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Scientific method ka pehla step?",
-       "options": [
-        "nirikshan",
-        "nateeja",
-        "hypothesis"
        ],
        "answer": 0
       }
@@ -160,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Poochhna seekho - science wahi se shuru hoti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

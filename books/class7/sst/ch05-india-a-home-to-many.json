@@ -19,6 +19,16 @@
    "text": "Bharat me 700 se zyada janjatiyan (tribes) aur sainkdon bhashaayein hain - jaise Gond, Bhil, Santhal, Toda, Jarawa."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Janjati kya hoti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Adivasi samuday jungle, pahar aur tat ke paas rehte hain. Unki kala, nritya (Chhau, Gussadi), dharma aur bhasha alag hain."
   },
@@ -27,8 +37,36 @@
    "text": "Bhasha ke prakar: Indo-Aryan (Hindi, Bangla), Dravid (Tamil, Telugu), Austro-Asiatic (Santhali), Tibeto-Burman."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bharat me kitni janjatiyan hain (lagbhag)?   (a) 700 se zyada  (b) 50  (c) 10",
+     "a": "700 se zyada"
+    },
+    {
+     "q": "Toda samuday kahan rehta hai?   (a) Nilgiri  (b) Delhi  (c) Assam",
+     "a": "Nilgiri"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat ka samvidhaan sabhi bhasha, dharm aur sanskriti ka aadar karta hai (Article 29-30)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Adivasi samuday kahan rehte hain?",
+     "a": ""
+    },
+    {
+     "q": "Bharat me kitni bhashayein hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -70,15 +108,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Janjati kya hoti hai?",
-    "Adivasi samuday kahan rehte hain?",
-    "Bharat me kitni bhashayein hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Language count",
@@ -103,29 +132,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bharat me kitni janjatiyan hain (lagbhag)?",
-       "options": [
-        "700 se zyada",
-        "50",
-        "10"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Santhali bhasha kis samuday ki hai?",
        "options": [
         "Santhal",
         "Gond",
         "Toda"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Toda samuday kahan rehta hai?",
-       "options": [
-        "Nilgiri",
-        "Delhi",
-        "Assam"
        ],
        "answer": 0
       }
@@ -161,5 +172,6 @@
    "title": "Yaad rakho",
    "text": "Alag-alag bhasha aur reet - par ek hi desh."
   }
- ]
+ ],
+ "board_layer": true
 }

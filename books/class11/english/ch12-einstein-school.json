@@ -15,12 +15,30 @@
    "text": "Snapshots - 4"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the."
   },
   {
    "type": "p",
    "text": "Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Albert ki soch kaisi thi?",
+     "a": "Sawaal poochhna aur samajhna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Ek adhyaapak ne kaha - \"tum fail ho jaoge\" to shahar chhod do."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Albert ne Italy kyun jaana chaha?",
+     "a": "Bhai ke paas aur azaad mahaul."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Albert ne Germany chhodkar Italy jaane ka faisla kiya - par medical certificate chahiye tha."
   },
   {
    "type": "p",
    "text": "Doctor ne unhe anxiety ki advice di - aur Albert ne school chhoda."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Einstein ke jeevan se 4 seekh likho.",
+     "a": "Curiosity, sabra, sawaal, himmat."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +133,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +189,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Albert ki soch kaisi thi?",
-       "a": "Sawaal poochhna aur samajhna."
-      },
       {
        "q": "School ka tareeka kaisa tha?",
-       "a": "Ratne (rote learning) par zor."
+       "a": "Ratne (rote learning) par zor.",
+       "marks": 2
       },
-      {
-       "q": "Albert ne Italy kyun jaana chaha?",
-       "a": "Bhai ke paas aur azaad mahaul."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "\"Har bachche ka tarika alag hota hai\" - 100 shabdon me likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
-       "q": "Einstein ke jeevan se 4 seekh likho.",
-       "a": "Curiosity, sabra, sawaal, himmat."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Kya tumhe ratne se ya samajhne se padhai achhi lagti hai - 5 line.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Einstein ki soch aur school ka farak - 5 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

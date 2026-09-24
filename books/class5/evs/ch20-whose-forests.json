@@ -19,12 +19,50 @@
    "text": "Jangal me ped, jaanwar, chidiya aur insaan rehte hain. Adivasi log jangal me saikdon saal se rehte aaye hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Jangal me kaun-kaun rehta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jangal se unhe khana, lakdi, jaddi-buti, madhu aur chhaya milti hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Jangal kis ka hai?   (a) sab ka  (b) sirf sarkar  (c) kisi ka nahi",
+     "a": "sab ka"
+    },
+    {
+     "q": "Jangal se dawa milti hai?   (a) haan  (b) nahi  (c) kabhi",
+     "a": "haan"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Par bahut se jangal kaat kar sadak aur karkhane bane. Isse jaanwar bina ghar ke reh jaate hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Jangal se kya-kya milta hai?",
+     "a": ""
+    },
+    {
+     "q": "Jangal kaatne se kya hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -60,15 +98,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Jangal me kaun-kaun rehta hai?",
-    "Jangal se kya-kya milta hai?",
-    "Jangal kaatne se kya hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Tree count",
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Jangal kis ka hai?",
-       "options": [
-        "sab ka",
-        "sirf sarkar",
-        "kisi ka nahi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Jangal kaatne se kya hota hai?",
        "options": [
         "janwar bina ghar",
         "zyada paani",
         "thand"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Jangal se dawa milti hai?",
-       "options": [
-        "haan",
-        "nahi",
-        "kabhi"
        ],
        "answer": 0
       }
@@ -151,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Jangal sabka hai - humari zindagi usse judi hai."
   }
- ]
+ ],
+ "board_layer": true
 }

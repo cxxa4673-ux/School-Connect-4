@@ -19,6 +19,16 @@
    "text": "Kavita me bachche naav (boat) banane ki baat karte hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Naav ka matlab likho.",
+     "a": "Paani me chalne wala saadhan."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kaagaz, lakdi ya patte se naav banane ka tarika."
   },
@@ -27,12 +37,32 @@
    "text": "Paani me naav chalane ka anand (fun) aur vigyan (float-sink)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kaagaz ki naav banane ka tarika 5 line me likho.",
+     "a": "Naav ka arth: boat."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mehnat aur kalpana se chhoti cheez bhi sundar banti hai."
   },
   {
    "type": "p",
    "text": "Kavita me lay (rhythm) aur repetition - \"naav banao, naav banao\"."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Kavita ka saar likho (5 line).",
+     "a": "Saar: Kavita me bachche naav (boat) banane ki baat karte hain. Kaagaz, lakdi ya patte se naav banane ka tarika."
+    }
+   ]
   },
   {
    "type": "p",
@@ -134,10 +164,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Naav ka matlab likho.",
-       "a": "Paani me chalne wala saadhan."
-      },
-      {
        "q": "Paani me savdhani ke 2 niyam likho.",
        "a": "Dhire chalo, bade ke saath jao."
       }
@@ -145,16 +171,7 @@
     },
     {
      "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Kaagaz ki naav banane ka tarika 5 line me likho.",
-       "a": "Naav ka arth: boat."
-      },
-      {
-       "q": "Kavita ka saar likho (5 line).",
-       "a": "Saar: Kavita me bachche naav (boat) banane ki baat karte hain. Kaagaz, lakdi ya patte se naav banane ka tarika."
-      }
-     ]
+     "items": []
     },
     {
      "name": "D. Sochne wale sawaal",
@@ -173,5 +190,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ka lay pakad kar padho - maza aayega."
   }
- ]
+ ],
+ "board_layer": true
 }

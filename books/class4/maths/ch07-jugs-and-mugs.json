@@ -15,12 +15,50 @@
    "text": "Kitne litre paani? Kitne ml? Naapne ke liye jug aur mug!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1 litre me kitne ml?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paani, doodh aur tel litre (l) aur millilitre (ml) me naapte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 litre = kitne ml?   (a) 1000  (b) 100  (c) 10",
+     "a": "1000"
+    },
+    {
+     "q": "Baalti me kitna paani aata hai?   (a) 10 litre  (b) 1 litre  (c) 50 ml",
+     "a": "10 litre"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1 litre = 1000 ml. Chhoti bottle 500 ml ki hoti hai, badi 1 litre ki."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tum ek din me kitne glass paani peete ho?",
+     "a": ""
+    },
+    {
+     "q": "Baalti me kitne litre aate hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -52,15 +90,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "1 litre me kitne ml?",
-    "Tum ek din me kitne glass paani peete ho?",
-    "Baalti me kitne litre aate hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Water count",
@@ -85,29 +114,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 litre = kitne ml?",
-       "options": [
-        "1000",
-        "100",
-        "10"
-       ],
-       "answer": 0
-      },
-      {
        "q": "2 litre doodh me kitne 500 ml ke glass?",
        "options": [
         "4",
         "2",
         "6"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Baalti me kitna paani aata hai?",
-       "options": [
-        "10 litre",
-        "1 litre",
-        "50 ml"
        ],
        "answer": 0
       }
@@ -143,5 +154,6 @@
    "title": "Yaad rakho",
    "text": "Paani ki naap yaad rakho - 1 litre = 1000 ml."
   }
- ]
+ ],
+ "board_layer": true
 }

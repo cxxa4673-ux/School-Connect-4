@@ -15,12 +15,50 @@
    "text": "Saath me khaana khane ka maza hi alag hai!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tumhare ghar me saath khate hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch ghar me sab log ek saath baith kar khate hain. Saath khaane se baatein hoti hain aur pyaar badhta hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Saath khana khane se kya badhta hai?   (a) pyaar aur baatein  (b) bimari  (c) kaam",
+     "a": "pyaar aur baatein"
+    },
+    {
+     "q": "Daawat (bhoj) kab hoti hai?   (a) shaadi-tyohaar  (b) raat ko  (c) kabhi nahi",
+     "a": "shaadi-tyohaar"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bhoj (daawat) me log ek saath baith kar khate hain - shaadi, tyohaar me."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tyohaar me kya banate hain?",
+     "a": ""
+    },
+    {
+     "q": "Patte par khaana kaisa lagta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhare ghar me saath khate hain?",
-    "Tyohaar me kya banate hain?",
-    "Patte par khaana kaisa lagta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Family meal",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Saath khana khane se kya badhta hai?",
-       "options": [
-        "pyaar aur baatein",
-        "bimari",
-        "kaam"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kerala me khaana kis patte par?",
        "options": [
         "banana patta",
         "aam patta",
         "neem patta"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Daawat (bhoj) kab hoti hai?",
-       "options": [
-        "shaadi-tyohaar",
-        "raat ko",
-        "kabhi nahi"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Saath baith kar khaana - yeh apnapan hai."
   }
- ]
+ ],
+ "board_layer": true
 }

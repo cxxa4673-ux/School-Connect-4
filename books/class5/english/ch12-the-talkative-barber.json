@@ -19,6 +19,16 @@
    "text": "There was a barber in a small town who could not stop talking."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did the traveller stand up?",
+     "a": "He was getting late because of the talk."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "A traveller came for a shave. He sat on the chair. The barber began, \"Have you heard about the merchant's camel?\""
   },
@@ -104,10 +114,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did the traveller stand up?",
-       "a": "He was getting late because of the talk."
-      },
-      {
        "q": "What is the lesson of the story?",
        "a": "Work should not suffer because of too much talking."
       }
@@ -130,5 +136,6 @@
    "title": "Yaad rakho",
    "text": "Kaam ka samay kaam, baat ka samay baat."
   }
- ]
+ ],
+ "board_layer": true
 }

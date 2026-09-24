@@ -15,6 +15,14 @@
    "text": "Part A - History"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Bharat me rashtravad angrezi mirchi se badha - 1919 Rowlatt Act aur Jallianwala Bagh hatyakand ne desh ko hila diya."
   },
@@ -23,12 +31,32 @@
    "text": "1920 me Asahyog andolan - Gandhi ji ne angrezi school-kal, adalat aur titl chhodo (boycott) ki baat kahi."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Khadi ka mahatva likho.",
+     "a": "Swadeshi aur garib ko rozgaar."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1921-22 me andolan - charkha, khadi aur swadeshi ka prateek ban gaya."
   },
   {
    "type": "p",
    "text": "1930 Dandi yatra se namak kanoon toda - \"Namak satyagrah\"."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Asahyog andolan ka pura varnan 6 line me likho.",
+     "a": "Boycott, charkha, prachar, logon ki bhaagidari."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -154,28 +184,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Khadi ka mahatva likho.",
-       "a": "Swadeshi aur garib ko rozgaar."
-      },
       {
        "q": "Bhagat Singh ne kya kiya?",
-       "a": "Angrezi hukumat ke khilaaf sangharsh."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Asahyog andolan ka pura varnan 6 line me likho.",
-       "a": "Boycott, charkha, prachar, logon ki bhaagidari."
+       "a": "Angrezi hukumat ke khilaaf sangharsh.",
+       "marks": 2
       },
       {
        "q": "1942 ke andolan ka mahatva likho.",
-       "a": "\"Karo ya maro\" ka sandesh aur azaadi ki tez chal."
+       "a": "\"Karo ya maro\" ka sandesh aur azaadi ki tez chal.",
+       "marks": 2
       }
      ]
     }
@@ -187,5 +208,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: 1919-1947 ki timeline banao - itihaas ke 5 mark yahin se aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

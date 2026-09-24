@@ -19,6 +19,16 @@
    "text": "Bharat me ek jagah hai jahan desh ke shaheedon ko yaad kiya jaata hai - National War Memorial, Delhi."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Memorial kahan hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Yeh India Gate ke paas 2019 me bana - 40 acre me, 4 chakriya (circles) me."
   },
@@ -31,12 +41,40 @@
    "text": "Yahan veer sipahi, unki veeranganaayein (widows) aur bachche sammanit hote hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Memorial kis sheher me?   (a) Delhi  (b) Mumbai  (c) Chennai",
+     "a": "Delhi"
+    },
+    {
+     "q": "Martyr ka matlab?   (a) shaheed  (b) sipahi  (c) neta",
+     "a": "shaheed"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1971 ke yudh ke veer aur 1999 Kargil ke shaheedon ke naam yahan likhe hain."
   },
   {
    "type": "p",
    "text": "Memorial ka matlab: hum unhe nahi bhoolte jo desh ke liye lade."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Yeh kab bana?",
+     "a": ""
+    },
+    {
+     "q": "Amar Chakra kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Memorial kahan hai?",
-    "Yeh kab bana?",
-    "Amar Chakra kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Salute our heroes",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Memorial kis sheher me?",
-       "options": [
-        "Delhi",
-        "Mumbai",
-        "Chennai"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kab bana?",
        "options": [
         "2019",
         "1950",
         "2000"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Martyr ka matlab?",
-       "options": [
-        "shaheed",
-        "sipahi",
-        "neta"
        ],
        "answer": 0
       }
@@ -163,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Shaheedon ka samman - hamara kartavya."
   }
- ]
+ ],
+ "board_layer": true
 }

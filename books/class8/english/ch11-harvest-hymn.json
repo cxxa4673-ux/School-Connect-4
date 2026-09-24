@@ -19,12 +19,32 @@
    "text": "Kavita - fasal ka tyohaar."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kavita me kis cheez ki khushbu hai?",
+     "a": "Gehoon ki baaliyon ki."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"Golden fields are bending low,\nFarmers sing and home they go.\""
   },
   {
    "type": "p",
    "text": "Gehoon ki baaliyan jhuk rahi hain, hawa me khusboo hai, kheton me hulchul hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kisan ke jeevan ka 5 kaam likho (boai se katai tak).",
+     "a": "Hal chalana, boai, paani, nirai, katai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -141,10 +161,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Kavita me kis cheez ki khushbu hai?",
-       "a": "Gehoon ki baaliyon ki."
-      },
-      {
        "q": "Ek fasal tyohaar ka naam likho.",
        "a": "Makar Sankranti / Bihu / Onam."
       }
@@ -153,10 +169,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Kisan ke jeevan ka 5 kaam likho (boai se katai tak).",
-       "a": "Hal chalana, boai, paani, nirai, katai."
-      },
       {
        "q": "Apni 4 line ki \"fasal\" kavita likho.",
        "a": "Apne shabdon me likho: \"Golden fields are bending low,\nFarmers sing and home they go.\" Gehoon ki baaliyan jhuk rahi hain, hawa me khusboo hai, kheton me hulchul hai."
@@ -171,5 +183,6 @@
    "title": "Yaad rakho",
    "text": "Kisan ka pasina hamari thaali me hai."
   }
- ]
+ ],
+ "board_layer": true
 }

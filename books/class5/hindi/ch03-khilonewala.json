@@ -19,6 +19,16 @@
    "text": "Khilonewala (toy seller) gali me aata hai aur bachche daudte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Khilonewala kya laata hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Wo tarah-tarah ke khilone laata hai - chimta, mor, ghoda."
   },
@@ -31,12 +41,40 @@
    "text": "Kavita me karuna (compassion) - kuch bachche kharid nahi paate."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Khilonewala kya bechta hai?   (a) khilone  (b) mitti  (c) khaana",
+     "a": "khilone"
+    },
+    {
+     "q": "Karuna ka matlab?   (a) daya  (b) krodh  (c) lalach",
+     "a": "daya"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kavi bachchon ke mann ki baat likhta hai."
   },
   {
    "type": "p",
    "text": "Khilone se seekh - rang, aakaar, aawaz."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachche kyun daudte hain?",
+     "a": ""
+    },
+    {
+     "q": "Kavita ka bhav?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Khilonewala kya laata hai?",
-    "Bachche kyun daudte hain?",
-    "Kavita ka bhav?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Toy talk",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Khilonewala kya bechta hai?",
-       "options": [
-        "khilone",
-        "mitti",
-        "khaana"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Bachche kya karte hain?",
        "options": [
         "daudte hain",
         "rote hain",
         "sote hain"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Karuna ka matlab?",
-       "options": [
-        "daya",
-        "krodh",
-        "lalach"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita padhte samay ruk kar bachchon ki bhavna socho."
   }
- ]
+ ],
+ "board_layer": true
 }

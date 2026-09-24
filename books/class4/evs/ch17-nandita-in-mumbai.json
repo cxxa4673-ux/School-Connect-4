@@ -19,25 +19,54 @@
    "text": "Nandita apne mama ke yahan aayi. Unka ghar chhota tha par saaf tha."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nandita kahan aayi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mumbai me oonchi imaaratein hain aur gaadiyan tez chalti hain."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Nandita kahan aayi?   (a) Mumbai  (b) Delhi  (c) Kolkata",
+     "a": "Mumbai"
+    },
+    {
+     "q": "Shehar me address kyun yaad rakhna chahiye?   (a) kho na jaayein  (b) sajne ke liye  (c) kuch nahi",
+     "a": "kho na jaayein"
+    }
+   ]
   },
   {
    "type": "p",
    "text": "Usne seekha: shehar me address yaad rakhna zaroori hai, aur signal par rukna chahiye."
   },
   {
-   "type": "p",
-   "text": "Nandita ko school me naye dost mil gaye. Ab wo Mumbai me khush hai."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Nandita kahan aayi?",
-    "Shehar me kis cheez ka dhyaan rakhna chahiye?",
-    "Nandita ko naye dost kaise mile?"
+    {
+     "q": "Shehar me kis cheez ka dhyaan rakhna chahiye?",
+     "a": ""
+    },
+    {
+     "q": "Nandita ko naye dost kaise mile?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Nandita ko school me naye dost mil gaye. Ab wo Mumbai me khush hai."
   },
   {
    "type": "box",
@@ -64,29 +93,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Nandita kahan aayi?",
-       "options": [
-        "Mumbai",
-        "Delhi",
-        "Kolkata"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Shehar me gaadiyan kaisi chalti hain?",
        "options": [
         "tez aur zyada",
         "dheere",
         "nahi chalti"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Shehar me address kyun yaad rakhna chahiye?",
-       "options": [
-        "kho na jaayein",
-        "sajne ke liye",
-        "kuch nahi"
        ],
        "answer": 0
       }
@@ -122,5 +133,6 @@
    "title": "Yaad rakho",
    "text": "Naya shehar kuch bhi ho - himmat se sab seekh jaate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

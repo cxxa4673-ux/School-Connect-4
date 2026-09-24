@@ -15,12 +15,50 @@
    "text": "2, 4, 6, 8 - ye 2 ke gune hain. Aur 1, 2, 4, 8 - ye 8 ke gunankhand!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "4 ke pehle 4 gune likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kisi number ko 1, 2, 3... se guna karo to jo aaye wo uske gune (multiples) hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "6 ke pehle 3 gune?   (a) 6, 12, 18  (b) 6, 7, 8  (c) 1, 2, 3",
+     "a": "6, 12, 18"
+    },
+    {
+     "q": "1 har number ka ___ hota hai.   (a) gunankhand  (b) gune  (c) aadha",
+     "a": "gunankhand"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jo numbers kisi number ko poora-poora baant dein, wo uske gunankhand (factors) hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "12 ke gunankhand batao.",
+     "a": ""
+    },
+    {
+     "q": "Ek number ka sabse bada gunankhand kaunsa hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "4 ke pehle 4 gune likho.",
-    "12 ke gunankhand batao.",
-    "Ek number ka sabse bada gunankhand kaunsa hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Factor hunt",
@@ -97,29 +126,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "6 ke pehle 3 gune?",
-       "options": [
-        "6, 12, 18",
-        "6, 7, 8",
-        "1, 2, 3"
-       ],
-       "answer": 0
-      },
-      {
        "q": "8 ke gunankhand?",
        "options": [
         "1, 2, 4, 8",
         "2, 4, 6, 8",
         "1, 8, 16"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "1 har number ka ___ hota hai.",
-       "options": [
-        "gunankhand",
-        "gune",
-        "aadha"
        ],
        "answer": 0
       }
@@ -155,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Gune badhte jaate hain, gunankhand chhote se chhote (1 tak) aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

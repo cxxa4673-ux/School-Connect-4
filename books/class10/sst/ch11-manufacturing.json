@@ -15,12 +15,30 @@
    "text": "Part B - Geography"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai - jaise kapas se kapda, loha se machine."
   },
   {
    "type": "p",
    "text": "Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Udyog ke sthaan ke 2 kaarak likho.",
+     "a": "Kachcha maal aur bazaar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,10 +127,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -154,28 +174,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Udyog ke sthaan ke 2 kaarak likho.",
-       "a": "Kachcha maal aur bazaar."
-      },
       {
        "q": "Pradushan ke 3 prakar likho.",
-       "a": "Hawa, paani, dhwani."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Hawa, paani, dhwani.",
+       "marks": 2
+      },
       {
        "q": "Udyog se hone wale pradushan aur unke samadhan likho (5 line).",
-       "a": "Scrubber, treatment plant, tree belt, waste management."
+       "a": "Scrubber, treatment plant, tree belt, waste management.",
+       "marks": 2
       },
       {
        "q": "\"Make in India\" ka udyog par kya asar hai - 5 line.",
-       "a": "Bharat me udyog badhna, rozgaar, technology."
+       "a": "Bharat me udyog badhna, rozgaar, technology.",
+       "marks": 2
       }
      ]
     }
@@ -187,5 +203,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: udyog ke kendra aur pradushan ke upay yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

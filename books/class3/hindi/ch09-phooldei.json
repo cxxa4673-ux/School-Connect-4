@@ -27,6 +27,20 @@
    "text": "Prakriti ke prati prem aur samman."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Phooldei me kya karte hain?",
+     "a": ""
+    },
+    {
+     "q": "Prakriti se kya milta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sthaniya tyohaar aur parampara."
   },
@@ -57,14 +71,6 @@
    "widths": [
     170,
     313
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Phooldei me kya karte hain?",
-    "Prakriti se kya milta hai?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: rajya aur unke tyohaar yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

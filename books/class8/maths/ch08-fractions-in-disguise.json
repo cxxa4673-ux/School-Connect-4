@@ -19,6 +19,16 @@
    "text": "Ek hi cheez alag roop me likhi ja sakti hai: 1/2 = 0.5 = 50% = 1:1..."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "3/5 ko pratishat me likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bhinn se dashamlav: ansh ko har se bhaag do. 3/4 = 0.75."
   },
@@ -27,12 +37,40 @@
    "text": "Dashamlav se bhinn: 0.6 = 6/10 = 3/5."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "3/8 ka dashamlav?   (a) 0.375  (b) 0.38  (c) 0.3",
+     "a": "0.375"
+    },
+    {
+     "q": "60% ko saral bhinn me?   (a) 3/5  (b) 6/10  (c) 2/5",
+     "a": "3/5"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pratishat se bhinn: 45% = 45/100 = 9/20."
   },
   {
    "type": "p",
    "text": "Sanketik bhinn (mixed) ko visham bhinn me badlo: 2 1/2 = 5/2."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "0.75 ko bhinn me badlo.",
+     "a": ""
+    },
+    {
+     "q": "2 1/3 ko visham bhinn me likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -74,15 +112,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "3/5 ko pratishat me likho.",
-    "0.75 ko bhinn me badlo.",
-    "2 1/3 ko visham bhinn me likho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Fraction wall",
@@ -107,29 +136,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "3/8 ka dashamlav?",
-       "options": [
-        "0.375",
-        "0.38",
-        "0.3"
-       ],
-       "answer": 0
-      },
-      {
        "q": "0.9 ko pratishat me?",
        "options": [
         "90%",
         "9%",
         "0.9%"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "60% ko saral bhinn me?",
-       "options": [
-        "3/5",
-        "6/10",
-        "2/5"
        ],
        "answer": 0
       }
@@ -165,5 +176,6 @@
    "title": "Yaad rakho",
    "text": "Bhinn, dashamlav, pratishat - teenon ek hi cheez bataate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

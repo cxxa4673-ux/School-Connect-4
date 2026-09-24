@@ -15,12 +15,30 @@
    "text": "Snapshots - 1"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "William Saroyan ki kahani - Armenian parivar ke do ladke Aram aur Mourad."
   },
   {
    "type": "p",
    "text": "Mourad ek sundar safed ghoda (white horse) le aaya - bagair bataye."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mourad ghoda kyun laaya?",
+     "a": "Ghode se pyaar aur sawari ka shauk."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Ghode ka asli maalik John Byro - usne ghoda pehchaan liya par ilzaam nahi lagaya."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Bachpan ki masoomiyat ka udaharan do.",
+     "a": "Chori ko \"udhaar\" samajhna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Byro ne kaha - \"gala (beaten hoof) theek ho gaya, ghoda khush lagta hai\"."
   },
   {
    "type": "p",
    "text": "Ladke sharminda hue aur ghoda wapas kar diye - bina kisi ko bataye."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Aram ke mann ki uljhan likho.",
+     "a": "Chori vs parivar ki imaandaari."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +133,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +189,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Mourad ghoda kyun laaya?",
-       "a": "Ghode se pyaar aur sawari ka shauk."
-      },
       {
        "q": "Byro ne kya kaha?",
-       "a": "Ghoda khush lagta hai, theek ho gaya hai."
+       "a": "Ghoda khush lagta hai, theek ho gaya hai.",
+       "marks": 2
       },
-      {
-       "q": "Bachpan ki masoomiyat ka udaharan do.",
-       "a": "Chori ko \"udhaar\" samajhna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "\"Imaandaari sabse bada gehna hai\" - 100 shabdon me likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
-       "q": "Aram ke mann ki uljhan likho.",
-       "a": "Chori vs parivar ki imaandaari."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Aisa koi mauka likho jab tumne sach bol kar santi (relief) paayi.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: imaandaari aur innocence ka theme - 5 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

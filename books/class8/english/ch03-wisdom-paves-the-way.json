@@ -19,6 +19,16 @@
    "text": "Vishal ke gaon me ek chhota talab sukh gaya tha. Sab paani ke liye door jaate the - khali matke wapas aate the."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Talab kyun sookh gaya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vishal ki dadi Neema ne kaha - \"Yugon se hamare gaon me baarish ka paani zameen me jaata tha; ab ghar ne sab jagah pakka kar diya.\""
   },
@@ -31,12 +41,40 @@
    "text": "Kuch aadmi hansne lage - \"Barish nahi aayi to gaddhe kya karenge?\""
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Dadi ka naam?   (a) Neema  (b) Razia  (c) Shanti",
+     "a": "Neema"
+    },
+    {
+     "q": "Ek saal baad kya hua?   (a) talab bhara  (b) gaon chhoda  (c) kuch nahi",
+     "a": "talab bhara"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Garmiyon ke bad barish aayi. Gaddhon ne paani roka, zameen mosam (soaked) hui, talab bharna shuru hua - aur adhoora kaam jawas (kamaal) dikhaya."
   },
   {
    "type": "p",
    "text": "Agle saal tak talab jeevada ho gaya, kheti bhi sudhri."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachchon ne kya kiya?",
+     "a": ""
+    },
+    {
+     "q": "Ek sookhi nadi (river) ko kaise bacha sakte ho?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Talab kyun sookh gaya?",
-    "Bachchon ne kya kiya?",
-    "Ek sookhi nadi (river) ko kaise bacha sakte ho?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Rain harvest plan",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Dadi ka naam?",
-       "options": [
-        "Neema",
-        "Razia",
-        "Shanti"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Bachchon ne kya khoda?",
        "options": [
         "gaddha",
         "kuan",
         "khet"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ek saal baad kya hua?",
-       "options": [
-        "talab bhara",
-        "gaon chhoda",
-        "kuch nahi"
        ],
        "answer": 0
       }
@@ -172,5 +183,6 @@
    "title": "Yaad rakho",
    "text": "Tark (logic) aur kaam saath chalein to sookha talab bhi bharta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

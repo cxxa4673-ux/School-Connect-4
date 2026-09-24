@@ -15,12 +15,30 @@
    "text": "Biotechnology and its Applications - board pattern: concept + diagram + short answer."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai."
+  },
+  {
    "type": "p",
    "text": "Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal."
   },
   {
    "type": "p",
    "text": "Bt toxin - Bacillus thuringiensis se; keede ko maarta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "GM fasal kya hai?",
+     "a": "Jisme gene badal kar gun sudhara gaya."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Dawa (medicine): insulin, human growth hormone, vaccine, aur gene therapy."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Molecular diagnosis ka fayda.",
+     "a": "Bimari jaldi pakdi jaati hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Gene therapy - ADA (severe combined immunodeficiency) ka ilaaj."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Transgenic jaanvar - dawa aur protein ke liye."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Gene therapy ki vidhi likho.",
+     "a": "Sahi gene patient ke cell me daalna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +201,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "GM fasal kya hai?",
-       "a": "Jisme gene badal kar gun sudhara gaya."
-      },
       {
        "q": "Transgenic jaanvar ka udaharan.",
-       "a": "Insulin banane wali cow/sheep."
+       "a": "Insulin banane wali cow/sheep.",
+       "marks": 2
       },
-      {
-       "q": "Molecular diagnosis ka fayda.",
-       "a": "Bimari jaldi pakdi jaati hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Bt cotton ka kaam samjhao (5 line).",
-       "a": "Toxin protein keede ko maarta hai."
-      },
-      {
-       "q": "Gene therapy ki vidhi likho.",
-       "a": "Sahi gene patient ke cell me daalna."
+       "a": "Toxin protein keede ko maarta hai.",
+       "marks": 2
       },
       {
        "q": "Biotech ke 4 aahaar upyog likho.",
-       "a": "Apne shabdon me likho: Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal. Bt toxin - Bacillus thuringiensis se; keede ko maarta hai."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Apne shabdon me likho: Kheti me: GM (genetically modified) fasal - Bt cotton, Bt brinjal. Bt toxin - Bacillus thuringiensis se; keede ko maarta hai.",
+       "marks": 2
+      },
       {
        "q": "GM khaane ke bare me apni raay likho (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +235,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Bt cotton, gene therapy aur ELISA - teenon board me aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

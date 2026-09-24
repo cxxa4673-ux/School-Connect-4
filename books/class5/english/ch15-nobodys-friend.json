@@ -19,6 +19,16 @@
    "text": "Tom had many marbles bright,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why was Tom alone?",
+     "a": "He did not share and kept things to himself."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "but not a single friend in sight."
   },
@@ -121,10 +131,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why was Tom alone?",
-       "a": "He did not share and kept things to himself."
-      },
-      {
        "q": "What makes a good friend?",
        "a": "Sharing, listening and being kind."
       }
@@ -147,5 +153,6 @@
    "title": "Yaad rakho",
    "text": "Baantne se cheezein kam nahi hoti - dosti badhti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

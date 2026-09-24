@@ -19,6 +19,16 @@
    "text": "Ek chatur vyakti rakh (ash) se rassi (rope) banane ki baat karta hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Vyang ka matlab likho.",
+     "a": "Hasi ke saath sudhaar."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Raja ki shart - rassi banane par inaam, warna saza."
   },
@@ -27,12 +37,32 @@
    "text": "Buddhi (cleverness) se bade se bada kaam ho jaata hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kahani ka saar 5 line me likho.",
+     "a": "Saar: Ek chatur vyakti rakh (ash) se rassi (rope) banane ki baat karta hai. Raja ki shart - rassi banane par inaam, warna saza."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Rakh se rassi nahi banti - par sawaal ka jawaab chatur the."
   },
   {
    "type": "p",
    "text": "Raja ko apni galti samajh aati hai."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek aur chatur kahani likho jo tum jaante ho.",
+     "a": "Ek chatur vyakti rakh (ash) se rassi (rope) banane ki baat karta hai. Raja ki shart - rassi banane par inaam, warna saza."
+    }
+   ]
   },
   {
    "type": "p",
@@ -134,10 +164,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Vyang ka matlab likho.",
-       "a": "Hasi ke saath sudhaar."
-      },
-      {
        "q": "Chatur vyakti ne kya kiya?",
        "a": "Shart chatur tarike se poori ki."
       }
@@ -145,16 +171,7 @@
     },
     {
      "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Kahani ka saar 5 line me likho.",
-       "a": "Saar: Ek chatur vyakti rakh (ash) se rassi (rope) banane ki baat karta hai. Raja ki shart - rassi banane par inaam, warna saza."
-      },
-      {
-       "q": "Ek aur chatur kahani likho jo tum jaante ho.",
-       "a": "Apne shabdon me likho: Ek chatur vyakti rakh (ash) se rassi (rope) banane ki baat karta hai. Raja ki shart - rassi banane par inaam, warna saza."
-      }
-     ]
+     "items": []
     },
     {
      "name": "D. Sochne wale sawaal",
@@ -173,5 +190,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ka vyang alag line me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

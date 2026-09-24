@@ -15,6 +15,14 @@
    "text": "Dhatu aur adhatu - gun, abhikriya aur dhatukarma."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 1 - Chemical Substances: 25 marks ka bhaag",
+   "marks": "2-3 sawaal: 1 MCQ + ek 2/3-ank aur aksar ek case study (amphoteric oxides, ionic yogik, dhatu-nishkarshan)",
+   "asked": "Dhatu/non-metal ke gun, ionic bonding, reactivity series, nishkarshan, mishradhatu (alloy), corrosion",
+   "tip": "Table se padho - dhatu/non-metal ke gun aur reactive series ka table gine hue ank ka kaam deta hai."
+  },
+  {
    "type": "p",
    "text": "Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar."
   },
@@ -23,12 +31,40 @@
    "text": "Adhatu: chamak bhinn, bhaurbhur (brittle), taap-bijli ke kuch Galat, apwaad - carbon ke allotrope graphite bijli ka suvaahak."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sodium ko paani me daalne par kya hota hai? Ye itna kriyashil kyun hai?",
+     "a": "Bhapak kar jal jaata hai, hydrogen nikalti hai aur NaOH banta hai. Sodium ka ionisation energy kam, isliye hawa-nami se bhi abhikriya karta hai (miti tel me rakhte hain)."
+    },
+    {
+     "q": "Metal ke gun me chamek (lustre) hai, par non-metal? Do udaharan likho.",
+     "a": "Non-metals aam taur par bina chamek wale aur bhurbhure hote hain - jaise sulphur, charcoal. Par iodine aur graphite me thodi chamek hoti hai (apwaad)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dhatu ke rasayanik gun: dhatu + oxygen -> dhatu oxaij (jaise 4Na + O2 -> 2Na2O); kuch dhatu paani se abhikriya karte hain (Na, K), kuch bhaap se (Fe), kuch kisi se nahi (Cu, Ag, Au)."
   },
   {
    "type": "p",
    "text": "Kriyashilta shreni (reactivity series): K > Na > Ca > Mg > Al > Zn > Fe > Pb > Cu > Hg > Ag > Au - isse jyada kriyashil dhatu kam kriyashil ko hatata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Aluminium ka oxide (Al2O3) acid aur base dono se kriyakriya kyun karta hai?",
+     "a": "Ye amphoteric oxide hai - acid se salt + water, base se aluminate salt banata hai. Isi karan Al ka bartan khaane ke liye theek nahi."
+    },
+    {
+     "q": "Thermit abhikriya ka samikaran likho aur uska ek upyog batao.",
+     "a": "Fe2O3 + 2Al -> Al2O3 + 2Fe (bahut heat deti hai) - rail ki patti jodne me istemal."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,104 +145,315 @@
    ]
   },
   {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Dhatu ke saare gun ek hi line me likh dena - exam me at least 4 gun (chamek, tarwad, aaghat-sthithi, aushmiya-vidyut chalakta) likhna chahiye.",
+    "Ionic bond me electron ka adan-pradan aur coulombic attraction dono likhna zaroori hai - sirf \"electron transfer\" likhne se poora ank nahi milta.",
+    "Reactif series me H2 ka sthan bhool jaana - H2 se upar wali dhatuyein HCl/H2SO4 se hydrogen nikaal deti hain, neeche wali nahi.",
+    "Alloy ke naam aur unke ghatak theek na likhna: brass = Cu + Zn, bronze = Cu + Sn, solder = Pb + Sn.",
+    "Non-metal ka \"chamak\" aur \"vidyut chalakta\" ek jaisa maan lena - graphite vidyut ka chalak hai, heera nahi."
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Dhatu + O2 -> dhatu oxide   (4Na + O2 -> 2Na2O)",
+    "Dhatu + paani -> hydroxide + H2   (2Na + 2H2O -> 2NaOH + H2)",
+    "Dhatu + acid -> salt + H2   (Zn + 2HCl -> ZnCl2 + H2)",
+    "Amphoteric oxide: Al2O3, ZnO (acid aur base dono se)",
+    "Thermit: Fe2O3 + 2Al -> 2Fe + Al2O3",
+    "Ionic yogik: Na (2,8,1) + Cl (2,8,7) -> Na+ Cl-",
+    "Alloy: brass Cu+Zn, bronze Cu+Sn, solder Pb+Sn, steel Fe+C"
+   ]
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Dhatu ke gun",
+     "chamek, tarwad, aaghat-sthithi, aushmiya-vidyut chalak, sonorous"
+    ],
+    [
+     "Non-metal ke gun",
+     "bhurbhura, kam ghanatva, kharab chalak (graphite apwaad), brittleness"
+    ],
+    [
+     "Metal + water",
+     "Na/K bahut kriyashil, Mg bhaap se, Fe/Al acid se, Cu/Au se nahi"
+    ],
+    [
+     "Reactivity series",
+     "K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Hg > Ag > Au"
+    ],
+    [
+     "Ionic bond",
+     "electron transfer + electrostatic attraction - strong bond, high m.p."
+    ],
+    [
+     "Nishkarshan",
+     "sulphide/oxide ko carbon se reduce karna (roasting/calcination)"
+    ],
+    [
+     "Amphoteric",
+     "Al2O3, ZnO - acid aur base dono ke saath salt"
+    ],
+    [
+     "Aqua regia",
+     "3 HCl : 1 HNO3 - sona ghul jaata hai"
+    ],
+    [
+     "Alloy",
+     "dhatu me doosre tatva milakar gun badhana (stainless steel, brass)"
+    ],
+    [
+     "Corrosion",
+     "loha par jang; rokne ke liye paint/galvanisation/alloy"
+    ]
+   ]
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Ek dhatu \"X\" hawa me jal kar safed rang ka churn banati hai, jo paani me ghul kar halka kshareeya ghol deti hai. X kaun hai? Samikaran likho.",
+     "a": "Magnesium: 2Mg + O2 -> 2MgO; MgO + H2O -> Mg(OH)2 (kshareeya).",
+     "marks": 3
+    },
+    {
+     "q": "(a) Ionic yogik ke do gun likho. (b) Ionic yogik ka melting point zyada kyun hota hai?",
+     "a": "(a) Sthai, kshareeya/dravyein me ghulne wale, kristallin. (b) Ions ke beech strong electrostatic attraction hota hai - todne ke liye zyada energy chahiye.",
+     "marks": 2
+    },
+    {
+     "q": "Aluminium ka oxide amphoteric hai - ek udaharan se samjhao.",
+     "a": "Al2O3 + 6HCl -> 2AlCl3 + 3H2O (acid); Al2O3 + 2NaOH -> 2NaAlO2 + H2O (base). Isliye ye dono ke saath kriyakriya karta hai.",
+     "marks": 2
+    }
+   ]
+  },
+  {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
-       "q": "Sabse jyada kriyashil dhatu?",
+       "q": "Sodium ko tel me kyun rakha jaata hai?",
        "options": [
-        "K",
-        "Au",
-        "Cu"
+        "hawa-nami ke sampark me aane se rokne ke liye",
+        "rang badalne se rokne ke liye",
+        "uska taapman badhane ke liye",
+        "khada hone se rokne ke liye"
        ],
        "answer": 0
       },
       {
-       "q": "Ionic yogik ki khaas baat?",
+       "q": "Sona kis me ghul jaata hai?",
        "options": [
-        "paani me ghulti hai",
-        "gas hai",
-        "bhaurbhur hai"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Steel me kya hota hai?",
-       "options": [
-        "Fe + C",
-        "Cu + Zn",
-        "Pb + Sn"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Graphite kya hai?",
-       "options": [
-        "adhatu par suvaahak",
-        "dhatu",
-        "mishradhatu"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Jang rokne ka tarika?",
-       "options": [
-        "galvanisation",
+        "aqua regia",
         "paani",
-        "garmi"
+        "HCl",
+        "NaOH"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ionic yogik vidyut ka chalak kyun hota hai?",
+       "options": [
+        "aayane me ions mukta hote hain",
+        "mein electron hote hain",
+        "paani hone se",
+        "dhatu hone se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse kriyashil dhatu kaun si hai?",
+       "options": [
+        "potassium",
+        "calcium",
+        "iron",
+        "copper"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Alloy \"brass\" me kaun-kaun se dhatu hote hain?",
+       "options": [
+        "Cu + Zn",
+        "Cu + Sn",
+        "Pb + Sn",
+        "Fe + C"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Graphite vidyut ka chalak kyun hai?",
+       "options": [
+        "iske paas ek mukta electron hai",
+        "ye chamek wala hai",
+        "ye sonorous hai",
+        "iske phan hai"
        ],
        "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "A. Assertion-Reason",
+     "marks": 1,
+     "type": "ar",
      "items": [
       {
-       "q": "Kriyashilta shreni kya batati hai?",
-       "a": "Dhatuon ki abhikriya karne ki chamta ka kram."
+       "q": "A: Ionic yogik paani me ghul jaate hain.",
+       "reason": "R: Paani ke dipole ions ke aas-paas jakad kar unhe mukta rehne dete hain.",
+       "answer": 0,
+       "why": "Dono sahi hain - isi karan ye ghol vidyut ke chalak bante hain."
       },
       {
-       "q": "Roasting aur calcination me farak likho.",
-       "a": "Roasting sulfide ayask me hawa ke saath; calcination carbonate ayask me bina hawa."
+       "q": "A: Copper HCl se hydrogen gas nikalti nahi.",
+       "reason": "R: Copper, hydrogen se kam kriyashil hai, isliye HCl use oxidise nahi kar sakta.",
+       "answer": 0,
+       "why": "Dono sahi hain aur reason assertion ki sahi vyakhya hai."
       },
       {
-       "q": "Ek apwaad (exception) likho jahan adhatu bijli chalata hai.",
-       "a": "Graphite."
+       "q": "A: Na aur Cl se bana yogik vidyut ka achha chalak hai.",
+       "reason": "R: Isme ionon ki sthiti driddh hai, isliye mukta ion nahi hain.",
+       "answer": 3,
+       "why": "Assertion galat hai - solid NaCl vidyut ka kharab chalak hai, pighla hua ya ghol chalak hai."
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Dhatu abhikriya ke 3 samikaran likho (paani, oxygen, acid ke saath).",
-       "a": "4Na + O2 -> 2Na2O; 2Na + 2H2O -> 2NaOH + H2; Zn + 2HCl -> ZnCl2 + H2."
+       "q": "Non-metal ka ek aisa udaharan do jo vidyut ka chalak hai aur batao kyun.",
+       "a": "Graphite - carbon ki parat (layer) me ek mukta electron per atom hota hai.",
+       "marks": 2
       },
       {
-       "q": "Loha ko jang se bachane ke 5 tarike likho.",
-       "a": "Paint, oiling, galvanisation, alloying, chromium plating."
+       "q": "Sodium ke 3 gun likho.",
+       "a": "Bahut kriyashil, narm (chhuri se kata jaata hai), halka (paani par tairta hai).",
+       "marks": 2
       },
       {
-       "q": "Aaynik yogik ke 4 gun likho aur ek udaharan do.",
-       "a": "Uchch gala/uchch kvaathankan, paani me ghulansheel, pighli avastha me chalak, bhaurbhur - NaCl."
+       "q": "Kya koi dhatu drav (liquid) ho sakte hain? Naam likho.",
+       "a": "Haan - mercury (paras), sabse kam melting point wali dhatu.",
+       "marks": 2
+      },
+      {
+       "q": "Nishkarshan (extraction) me roasting aur calcination me farak likho.",
+       "a": "Roasting: sulphide ore ko hawa me garam karna; calcination: carbonate ore ko had se kam hawa me garam karna.",
+       "marks": 2
+      },
+      {
+       "q": "Do non-metals likho jo aapke aas-paas paaye jaate hain aur unke ek-ek upyog likho.",
+       "a": "Oxygen - saans, welding; sulphur - dawai aur rubber (vulcanisation).",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "D. Sochne wale sawaal",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek dhatu X paani se abhikriya karta hai aur gas nikalta hai. X kya ho sakta hai? Kaaran likho.",
-       "a": "Na ya K - ye atyant kriyashil dhatu hain aur H2 nikaalte hain."
+       "q": "(a) Ionic yogik ka nirman sodium aur chlorine ke udaharan se samjhao. (b) Isme kaun electron deta hai aur kaun leta hai?",
+       "a": "(a) Na (2,8,1) apna 1 electron chhod deta hai -> Na+; Cl (2,8,7) ek electron leta hai -> Cl-. (b) Na electron deta hai, Cl leta hai; dono ions ke beech strong attraction se NaCl banta hai.",
+       "marks": 3
       },
       {
-       "q": "Kyun bijli ke taar me taamba aur aluminium use karte hain?",
-       "a": "Dono achhe chalak hain, halke aur sasti bhi."
+       "q": "Reactif (reactivity) series kya hai? Iska ek vyavharik upyog likho.",
+       "a": "Dhatuon ka kriyashilta ke anusaar kram. Upyog: jaan-na ki kaun si dhatu kis yogik se doosri dhatu ko hata sakti hai (Fe + CuSO4) aur nishkarshan me carbon kaun se oxide ko reduce kar sakta hai.",
+       "marks": 3
+      },
+      {
+       "q": "Ek dhatu ki O2 ke saath, paani ke saath aur HCl ke saath abhikriya likho (Zn ka udaharan le kar).",
+       "a": "2Zn + O2 -> 2ZnO; Zn + paani (bhaap) -> ZnO + H2; Zn + 2HCl -> ZnCl2 + H2.",
+       "marks": 3
+      },
+      {
+       "q": "Dhatu aur non-metal me char-char antar likho.",
+       "a": "Dhatu: chamek, tarwad, aaghat-sthithi, chalak, sonorous. Non-metal: kam chamek, bhurbhura, kharab chalak, chamek nahi (iodine apwaad).",
+       "marks": 3
+      },
+      {
+       "q": "Kya hota hai jab: (a) Zn ko CuSO4 me daala jaaye (b) Fe ko CuSO4 me daala jaaye. Kaaran likho.",
+       "a": "(a) Zn ne Cu ko hataya - ZnSO4 + Cu (Zn zyada kriyashil). (b) Fe Ne bhi hataya - FeSO4 + Cu (Fe zyada kriyashil); ghol ka rang hara ho jaata hai.",
+       "marks": 3
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya",
+     "marks": 5,
+     "type": "qa",
+     "items": [
+      {
+       "q": "(a) Metal ke nishkarshan ke liye 3 steps likho. (b) Har step me kya hota hai? (c) Sulphide ore ko pehle oxide me kyun badalte hain?",
+       "a": "(a) Sadharan dhatuyein: concentration -> roasting/calcination -> reduction; medium: calcination -> reduction -> refining; (b) ore ko dhatu oxide me badalna aur carbon/CO se reduce karna. (c) Sulphide seedhe reduce nahi hoti - pehle oxide banani padti hai taaki carbon usse oxygen chheen sake.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Dhatu ke chaar gun aur non-metal ke chaar gun likho. (b) Do apwaad likho jahan non-metal dhatu jaise vyavhar kare.",
+       "a": "(a) Dhatu: chamek, tarwad, chalak, sonorous; non-metal: bina chamek, bhurbhura, kharab chalak, chhota ghanatva. (b) Graphite vidyut ka chalak hai aur iodine me chamek hoti hai.",
+       "marks": 5
+      },
+      {
+       "q": "Alloy kya hai? Alloy banane ke do labh likho aur teen alloy ke naam unke ghatak ke saath do.",
+       "a": "Alloy = dhatu me doosra tatva milakar banaya padarth. Labh: karodh (jang) se bachav aur mazbooti/melting point me badlav. Udaharan: steel (Fe+C), brass (Cu+Zn), bronze (Cu+Sn), solder (Pb+Sn).",
+       "marks": 5
+      }
+     ]
+    },
+    {
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case: Kitchen me dhatu ke bartan",
+       "passage": "Sita ke ghar me aluminium, copper aur stainless steel ke bartan hain. Usne dekha ki tamatar (acidic) ko aluminium ke bartan me zyada der rakhne se swad bigad jaata hai aur bartan ki chamek kam ho jaati hai.",
+       "sub": [
+        {
+         "q": "(a) Tamatar ke acid ka aluminium par kya asar hota hai?",
+         "a": "Al2O3 ki parat acid me ghulti hai, aluminium ghulne lagta hai - isliye swad aur bartan dono bigadte hain.",
+         "marks": 1
+        },
+        {
+         "q": "(b) Stainless steel me kaun-kaun se tatva hote hain aur jang kyun nahi lagti?",
+         "a": "Fe + C + Cr + Ni; chromium ki parat (oxide layer) hawa-nami se bachaati hai.",
+         "marks": 1
+        },
+        {
+         "q": "(c) Copper ke bartan ko tel se saaf kyun karte hain?",
+         "a": "Copper hawa ke sampark se basic copper carbonate (halka hara) banata hai - acid (neem) se saaf hota hai par tel parat banakar bachaata hai.",
+         "marks": 1
+        },
+        {
+         "q": "(d) Ek alloy ki tark sanrachna likho jo loha ko jang se bachaata hai.",
+         "a": "Stainless steel: Fe + ~18% Cr + ~8% Ni (+ C) - galvanised steel bhi.",
+         "marks": 1
+        }
+       ],
+       "marks": 4
       }
      ]
     }
@@ -218,5 +465,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: reactivity series ek baar likh kar deewar par chipka do."
   }
- ]
+ ],
+ "board_layer": true
 }

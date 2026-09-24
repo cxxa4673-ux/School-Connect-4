@@ -15,12 +15,30 @@
    "text": "First Flight - Poems"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "\"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta."
   },
   {
    "type": "p",
    "text": "Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Pinjre ka sher kya sochta hai?",
+     "a": "Azaadi ki raat aur jungle ki yaad."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Sandesh: jaanwar ko pinjre me rakhna unse unki azaadi chhinna hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kavita ka sandesh?",
+     "a": "Jaanwar ko azaad rakho."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"How to Tell Wild Animals\" - Carolyn Wells: hasya kavita - kavita me jaanwar pehchaane ke mazedaar tarike."
   },
   {
    "type": "p",
    "text": "Sher, tapir, leopard, bear, hyena, crocodile, chameleon - sab ka mazedaar varnan."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "\"Tiger in the Zoo\" ka bhavarth 100 shabdon me likho.",
+     "a": "Pinjde ka dukh, azaadi ki chah."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +136,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,45 +192,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Pinjre ka sher kya sochta hai?",
-       "a": "Azaadi ki raat aur jungle ki yaad."
-      },
       {
        "q": "Hasya kavita me kaunsa jaanwar hai?",
-       "a": "Sher, leopard, bear, crocodile, chameleon."
-      },
-      {
-       "q": "Kavita ka sandesh?",
-       "a": "Jaanwar ko azaad rakho."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "\"Tiger in the Zoo\" ka bhavarth 100 shabdon me likho.",
-       "a": "Pinjde ka dukh, azaadi ki chah."
+       "a": "Sher, leopard, bear, crocodile, chameleon.",
+       "marks": 2
       },
       {
        "q": "Hasya kavita ka maza kaise badhta hai - 6 line.",
-       "a": "Rhyme, exaggeration, comparison."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Rhyme, exaggeration, comparison.",
+       "marks": 2
+      },
       {
        "q": "Jaanwar ke samman par 5 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       },
       {
        "q": "Apni 4-line hasya kavita likho.",
-       "a": "Apne shabdon me likho: \"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta. Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai."
+       "a": "Apne shabdon me likho: \"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta. Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai.",
+       "marks": 2
       }
      ]
     }
@@ -202,5 +226,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: poems me kavi ka naam + symbol - dono likho."
   }
- ]
+ ],
+ "board_layer": true
 }

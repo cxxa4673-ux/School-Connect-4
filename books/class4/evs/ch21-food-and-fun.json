@@ -15,6 +15,16 @@
    "text": "School me mid-day meal - sab milkar khate hain, maza bhi, sehat bhi!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mid-day meal ka faayda batao.",
+     "a": "Bachche bhookh se school nahi chhodte."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch schoolon me bachchon ko dopahar ka khaana milta hai - mid day meal."
   },
@@ -101,10 +111,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Mid-day meal ka faayda batao.",
-       "a": "Bachche bhookh se school nahi chhodte."
-      },
-      {
        "q": "Khaana kaise lena chahiye?",
        "a": "Jitna kha sako utna hi."
       }
@@ -127,5 +133,6 @@
    "title": "Yaad rakho",
    "text": "Khaana barbaad karna mehnat ka apmaan hai."
   }
- ]
+ ],
+ "board_layer": true
 }

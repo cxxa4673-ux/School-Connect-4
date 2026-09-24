@@ -15,12 +15,30 @@
    "text": "Application of Integrals - board pattern: formula + method + solved example."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi."
+  },
+  {
    "type": "p",
    "text": "Curve ke neeche ka kshetrafal (area) - integral se."
   },
   {
    "type": "p",
    "text": "X-axis ke upar ka area = int y dx."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Limits kaise dhoondhein?",
+     "a": "Curves ke intersection se."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Simple curves: y = x^2, y^2 = 4ax, x^2 + y^2 = r^2 (circle), ellipse."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Graph kyun zaroori hai?",
+     "a": "Sahi curve aur area pehchaan ne ke liye."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Circle ka area integral se nikaalna (pi r^2 verify)."
   },
   {
    "type": "p",
    "text": "Parv (parabola) aur rekha ke beech ka area."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ellipse x^2/9 + y^2/4 = 1 ka area nikaalo.",
+     "a": "pi x 3 x 2 = 6 pi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,45 +193,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Limits kaise dhoondhein?",
-       "a": "Curves ke intersection se."
-      },
       {
        "q": "Circle ka area integral se likho.",
-       "a": "int -r se r sqrt(r^2 - x^2) dx = pi r^2."
+       "a": "int -r se r sqrt(r^2 - x^2) dx = pi r^2.",
+       "marks": 2
       },
       {
-       "q": "Graph kyun zaroori hai?",
-       "a": "Sahi curve aur area pehchaan ne ke liye."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "y = x^2 aur x = 2 ke beech x-axis ke saath area nikaalo.",
-       "a": "8/3 square units."
+       "a": "8/3 square units.",
+       "marks": 2
       },
       {
        "q": "y = x^2 aur y = x ke beech ka area nikaalo.",
-       "a": "1/6 square units."
+       "a": "1/6 square units.",
+       "marks": 2
       },
       {
-       "q": "Ellipse x^2/9 + y^2/4 = 1 ka area nikaalo.",
-       "a": "pi x 3 x 2 = 6 pi."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Apne kamre ka area naapo - aayat aur varg me likho (5 line).",
-       "a": "Apne shabdon me likho: Curve ke neeche ka kshetrafal (area) - integral se. X-axis ke upar ka area = int y dx."
+       "a": "Apne shabdon me likho: Curve ke neeche ka kshetrafal (area) - integral se. X-axis ke upar ka area = int y dx.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +227,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: graph banao aur limits likho - area wale sawaal me marks yahin milte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

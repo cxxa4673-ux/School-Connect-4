@@ -15,8 +15,36 @@
    "text": "Bade numbers bhi mazedaar hote hain - 100 se 1000 tak ginte hain!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "999 ke baad kya aata hai?   (a) 998  (b) 1000  (c) 1001",
+     "a": "1000"
+    },
+    {
+     "q": "Sabse bada teen anka number:   (a) 100  (b) 999  (c) 1000",
+     "a": "999"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "999 ke baad 1000 aata hai. Saikde me teen anka hote hain: sau, dahai aur ikai. Jaise 345 = 3 sau + 4 dahai + 5 ikai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1000 me kitne saikde hote hain?",
+     "a": ""
+    },
+    {
+     "q": "Sabse bada teen anka number kaun hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "numberline",
@@ -73,15 +101,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "786 me sau, dahai, ikai likho.",
-    "1000 me kitne saikde hote hain?",
-    "Sabse bada teen anka number kaun hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Number cards",
@@ -106,29 +125,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "999 ke baad kya aata hai?",
-       "options": [
-        "998",
-        "1000",
-        "1001"
-       ],
-       "answer": 1
-      },
-      {
        "q": "508 me dahai ka anka kaun hai?",
        "options": [
         "5",
         "0",
         "8"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Sabse bada teen anka number:",
-       "options": [
-        "100",
-        "999",
-        "1000"
        ],
        "answer": 1
       }
@@ -173,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Har anka ki apni jagah hoti hai - jagah badalne se number badal jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

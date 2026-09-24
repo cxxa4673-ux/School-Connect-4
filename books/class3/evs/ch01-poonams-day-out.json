@@ -15,12 +15,50 @@
    "text": "Poonam chhat par gayi aur wahan usne dekha - chhipkali, makkhi, chidiya! Aao janwar dhoondte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Poonam ne chhat par kya-kya dekha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Poonam ke ghar ki chhat par ek chhota bagicha tha. Subah wahan titli, chidiya aur ek chhipkali dikhi."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kutta kaise chalta hai?   (a) udta  (b) daudta  (c) rengta",
+     "a": "daudta"
+    },
+    {
+     "q": "Chidiya kahan rehti hai?   (a) ped par  (b) paani me  (c) zameen me",
+     "a": "ped par"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Poonam ne ek table banaya - kaun udta hai, kaun chalta hai, kaun rengta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kaun sa janwar rengta hai?",
+     "a": ""
+    },
+    {
+     "q": "Machhli kahan rehti hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -63,15 +101,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Poonam ne chhat par kya-kya dekha?",
-    "Kaun sa janwar rengta hai?",
-    "Machhli kahan rehti hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Bahar jao aur dekho",
@@ -96,28 +125,10 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kutta kaise chalta hai?",
-       "options": [
-        "udta",
-        "daudta",
-        "rengta"
-       ],
-       "answer": 1
-      },
-      {
        "q": "Machhli kahan rehti hai?",
        "options": [
         "paani me",
         "ped par",
-        "zameen me"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Chidiya kahan rehti hai?",
-       "options": [
-        "ped par",
-        "paani me",
         "zameen me"
        ],
        "answer": 0
@@ -154,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Janwar humare aas-paas hi rehte hain - dhyaan se dekho to duniya jeevant lagti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

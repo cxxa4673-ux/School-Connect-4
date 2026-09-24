@@ -15,6 +15,14 @@
    "text": "Part A - History"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "1789 ki French kraanti ne \"rashtra\" (nation) ka vichaar duniya ko diya - log raja ke nahi, desh ke nagrik ban gaye."
   },
@@ -23,12 +31,32 @@
    "text": "Frederic Sorrieu (1848) ne ek chitr banaya jisme duniya ke log rashtriya jhande lekar ek saath chale - rashtravad ki kalpana."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Civil Code ke 2 fayde likho.",
+     "a": "Kanoon ke samne samanata, sampatti ka adhikar."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Napoleon ke daur me Civil Code (1804) aaya - samanata, sampatti ka adhikar aur kanoon ka raaj."
   },
   {
    "type": "p",
    "text": "1848 me Europe me kraanti ki lehar aayi - Germany aur Italy ek rashtra banane ke liye lade."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Italy ke ekikaran ki kahani 6 line me likho.",
+     "a": "Mazzini ki soch, Cavour ki rajneeti, Garibaldi ka sainya."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,10 +132,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,28 +179,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Civil Code ke 2 fayde likho.",
-       "a": "Kanoon ke samne samanata, sampatti ka adhikar."
-      },
       {
        "q": "Rashtragaan ka mahatva kya hai?",
-       "a": "Ek rashtra ki bhavna jagaata hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Italy ke ekikaran ki kahani 6 line me likho.",
-       "a": "Mazzini ki soch, Cavour ki rajneeti, Garibaldi ka sainya."
+       "a": "Ek rashtra ki bhavna jagaata hai.",
+       "marks": 2
       },
       {
        "q": "Rashtravad labh aur hani - 4-4 point likho.",
-       "a": "Labh: ekta, swabhiman; hani: yuddh, vivaad, chauvinism."
+       "a": "Labh: ekta, swabhiman; hani: yuddh, vivaad, chauvinism.",
+       "marks": 2
       }
      ]
     }
@@ -182,5 +203,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: rashtravad ke prateek aur netaon ki table yaad rakho - 3 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

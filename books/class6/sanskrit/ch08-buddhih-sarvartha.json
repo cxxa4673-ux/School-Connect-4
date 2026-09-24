@@ -19,6 +19,16 @@
    "text": "\"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai. Buddhi (wisdom) se badi samasya hal hoti hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Buddhi (wisdom) se badi samasya hal hoti hai."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai. Buddhi (wisdom) se badi samasya hal hoti hai."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai. Buddhi (wisdom) se badi samasya hal hoti hai."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: subhashit yaad karo - pariksha me kaam aata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

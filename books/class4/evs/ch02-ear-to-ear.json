@@ -15,12 +15,50 @@
    "text": "Kutta bhaunkta hai, gaay bolti hai, chuha cheekhta hai - kaun kaun si awaazein sunte hain?"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kaun kaun se janwar tumhare ilaake me hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Janwar bina bole bhi kaee tarah ki awaaz nikalte hain - koi bhaunkta hai, koi tarraata hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kutta kaise bolta hai?   (a) bhaunkta hai  (b) tarraata hai  (c) cheekhta hai",
+     "a": "bhaunkta hai"
+    },
+    {
+     "q": "Janwar apni baat kaise samjhaate hain?   (a) awaaz aur ishaare se  (b) likhkar  (c) sirf bolkar",
+     "a": "awaaz aur ishaare se"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch awaazein insaan sun nahi sakta, par janwar sun lete hain. Kaano ke alawa janwar soonghna aur chehre se pehchaan bhi karte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Janwar apni baat kaise samjhaate hain?",
+     "a": ""
+    },
+    {
+     "q": "Tumhare paas kaun sa sense sabse tez hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kaun kaun se janwar tumhare ilaake me hain?",
-    "Janwar apni baat kaise samjhaate hain?",
-    "Tumhare paas kaun sa sense sabse tez hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Awaaz pehchaano",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kutta kaise bolta hai?",
-       "options": [
-        "bhaunkta hai",
-        "tarraata hai",
-        "cheekhta hai"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Sher ki awaaz?",
        "options": [
         "dahaad",
         "meow",
         "cheeh"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Janwar apni baat kaise samjhaate hain?",
-       "options": [
-        "awaaz aur ishaare se",
-        "likhkar",
-        "sirf bolkar"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Janwaron ki awaaz sun kar unki bhaav samajhna seekho."
   }
- ]
+ ],
+ "board_layer": true
 }

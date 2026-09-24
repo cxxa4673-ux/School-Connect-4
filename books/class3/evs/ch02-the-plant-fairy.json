@@ -15,8 +15,36 @@
    "text": "Paudhe ki pari aa gayi - patte, phool aur tana pehchaano!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Paudha paani kis hisse se leta hai?   (a) jadd  (b) patta  (c) phool",
+     "a": "jadd"
+    },
+    {
+     "q": "Phool se kya banta hai?   (a) phal aur beej  (b) patta  (c) jadd",
+     "a": "phal aur beej"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Har paudhe ke patte alag hote hain. Kuch patte bade, kuch chhote, kuch gol, kuch lambi. Phool se paudhe ki pehchaan hoti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sabse bada patta kiska dekha?",
+     "a": ""
+    },
+    {
+     "q": "Phool ke bina paudha kaise pehchanoge?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -54,15 +82,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhare ghar me kaun se paudhe hain?",
-    "Sabse bada patta kiska dekha?",
-    "Phool ke bina paudha kaise pehchanoge?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Patta khazana",
@@ -88,29 +107,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Paudha paani kis hisse se leta hai?",
-       "options": [
-        "jadd",
-        "patta",
-        "phool"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Tulsi ke patte kaise hote hain?",
        "options": [
         "chhote hare",
         "bade laal",
         "lambe peele"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Phool se kya banta hai?",
-       "options": [
-        "phal aur beej",
-        "patta",
-        "jadd"
        ],
        "answer": 0
       }
@@ -146,5 +147,6 @@
    "title": "Yaad rakho",
    "text": "Paudhe humein oxygen aur khaana dete hain - unko paani do."
   }
- ]
+ ],
+ "board_layer": true
 }

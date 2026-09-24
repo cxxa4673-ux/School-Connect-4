@@ -15,12 +15,30 @@
    "text": "Electromagnetic Induction - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Vidyut-chumbakiya preran (induction): badalte chumbakiya flux se EMF paida hota hai."
   },
   {
    "type": "p",
    "text": "Faraday ke niyam: e = -d(flux)/dt; Lenz ka niyam rit (opposing) disha batata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Flux ka matlab likho.",
+     "a": "Kshetra rekhaon ki sankhya jo kshetrafal se guzarti hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Swapr (self) preran: e = -L dI/dt; inductance ka unit henry."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Lamination kyun?",
+     "a": "Eddy current kam karne ke liye."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paraspar (mutual) preran: ek coil me dhaara badalne se doosri coil me EMF."
   },
   {
    "type": "p",
    "text": "Urja bhandar: U = (1/2) L I^2."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Motional EMF ka sutra se samjhao ki generator kaise kaam karta hai.",
+     "a": "Coil ghoomti hai, flux badalta hai, EMF paida hoti hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Flux ka matlab likho.",
-       "a": "Kshetra rekhaon ki sankhya jo kshetrafal se guzarti hai."
-      },
       {
        "q": "AC aur DC generator me farak.",
-       "a": "AC me EMF disha badalti hai; DC me nahi (commutator)."
+       "a": "AC me EMF disha badalti hai; DC me nahi (commutator).",
+       "marks": 2
       },
-      {
-       "q": "Lamination kyun?",
-       "a": "Eddy current kam karne ke liye."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "0.2 m^2 ke loop me B 0.5 T se 0.1 T 0.1 s me badalta hai - EMF nikaalo.",
-       "a": "e = (0.2 x 0.4)/0.1 = 0.8 V."
-      },
-      {
-       "q": "Motional EMF ka sutra se samjhao ki generator kaise kaam karta hai.",
-       "a": "Coil ghoomti hai, flux badalta hai, EMF paida hoti hai."
+       "a": "e = (0.2 x 0.4)/0.1 = 0.8 V.",
+       "marks": 2
       },
       {
        "q": "Self aur mutual induction me 4 farak likho.",
-       "a": "Ek coil vs do coil, L vs M."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Ek coil vs do coil, L vs M.",
+       "marks": 2
+      },
       {
        "q": "Metal detector kaise kaam karta hai - 4 line likho.",
-       "a": "Eddy current se."
+       "a": "Eddy current se.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Faraday ka niyam aur motional EMF - numerical me pakka sawaal."
   }
- ]
+ ],
+ "board_layer": true
 }

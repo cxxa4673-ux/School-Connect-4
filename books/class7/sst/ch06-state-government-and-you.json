@@ -19,6 +19,16 @@
    "text": "Sarkar ke teen star: kendra (Union), rajya (State) aur sthanik (Local). Samvidhaan me adhikar baante hue hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sarkar ke teen ang kaun-kaun se hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur nyaypalika (nyay karti)."
   },
@@ -27,12 +37,40 @@
    "text": "Vidhanika me Sansad (Lok Sabha + Rajya Sabha) aur Vidhan Sabha hoti hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kayde kaun banata hai?   (a) vidhanika  (b) nyaypalika  (c) kriyatmak",
+     "a": "vidhanika"
+    },
+    {
+     "q": "RTE kis baare me hai?   (a) shiksha ka adhikar  (b) sadak  (c) bijli",
+     "a": "shiksha ka adhikar"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chunav me 18 saal se upar ke nagrik vote de sakte hain. Vote hamara sabse bada adhikar hai."
   },
   {
    "type": "p",
    "text": "Nagrik ke kartavya: kayde maanna, kar bharna, safai rakhna, sabka aadar karna, vaatavaran bachana."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Vote dene ki umar kitni hai?",
+     "a": ""
+    },
+    {
+     "q": "Nagrik ke 3 kartavya likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sarkar ke teen ang kaun-kaun se hain?",
-    "Vote dene ki umar kitni hai?",
-    "Nagrik ke 3 kartavya likho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My rights & duties",
@@ -101,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kayde kaun banata hai?",
-       "options": [
-        "vidhanika",
-        "nyaypalika",
-        "kriyatmak"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Vote dene ki umar?",
        "options": [
         "18 saal",
         "21 saal",
         "16 saal"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "RTE kis baare me hai?",
-       "options": [
-        "shiksha ka adhikar",
-        "sadak",
-        "bijli"
        ],
        "answer": 0
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Adhikar aur kartavya - dono ek saath chalte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

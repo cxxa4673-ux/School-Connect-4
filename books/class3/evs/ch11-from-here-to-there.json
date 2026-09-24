@@ -15,8 +15,36 @@
    "text": "School kaise jaate ho? Paid, cycle, bus ya gaadi? Har zariya ka apna maza!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sabse tez sawaari kaun si hai?   (a) paidal  (b) cycle  (c) hawai jahaz",
+     "a": "hawai jahaz"
+    },
+    {
+     "q": "Lambi doori ke liye sahi:   (a) train  (b) cycle  (c) paidal",
+     "a": "train"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Aaane-jaane ke kaee zariye hain. Kuch ghar ke paas hote hain (paid, cycle), kuch door ke liye (bus, train, hawai jahaz)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sabse tez zariya kaun sa hai?",
+     "a": ""
+    },
+    {
+     "q": "Paidal jaane se kya faayda hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -52,15 +80,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tum school kaise jaate ho?",
-    "Sabse tez zariya kaun sa hai?",
-    "Paidal jaane se kya faayda hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Doori ka naksha",
@@ -85,29 +104,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Sabse tez sawaari kaun si hai?",
-       "options": [
-        "paidal",
-        "cycle",
-        "hawai jahaz"
-       ],
-       "answer": 2
-      },
-      {
        "q": "Paidal chalne se sehat:",
        "options": [
         "achhi hoti hai",
         "kharab hoti hai",
         "kuch nahi hota"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Lambi doori ke liye sahi:",
-       "options": [
-        "train",
-        "cycle",
-        "paidal"
        ],
        "answer": 0
       }
@@ -143,5 +144,6 @@
    "title": "Yaad rakho",
    "text": "Sawaari chuno doori ke hisaab se - chhoti doori paidal hi achhi hai."
   }
- ]
+ ],
+ "board_layer": true
 }

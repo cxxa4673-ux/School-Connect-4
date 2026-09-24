@@ -15,6 +15,16 @@
    "text": "Haathi bhaari bojh utha leta hai, chuha nahi. Chalo dekhein kaun kitna uthaa sakta hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Bhaari cheez uthane me kya lagta hai?",
+     "a": "Zyada taakat / zor."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bhaar (weight) ka matlab hai cheez kitni bhaari hai. Halki cheez aasani se uthai jaati hai, bhaari nahi."
   },
@@ -130,10 +140,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Bhaari cheez uthane me kya lagta hai?",
-       "a": "Zyada taakat / zor."
-      },
-      {
        "q": "Do bhaari cheezein batao.",
        "a": "Gas cylinder, almirah."
       }
@@ -165,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Har cheez ki apni taakat hoti hai - chhota hokar bhi kaam ho jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

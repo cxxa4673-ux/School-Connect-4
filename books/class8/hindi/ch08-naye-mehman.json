@@ -19,6 +19,16 @@
    "text": "Ghar me naye mehman (guest) ka aana - ekanki."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Ghar me naye mehman (guest) ka aana - ekanki. Mehman ke saath vyavhaar aur seva."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mehman ke saath vyavhaar aur seva."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Ghar me naye mehman (guest) ka aana - ekanki. Mehman ke saath vyavhaar aur seva."
-      },
-      {
        "q": "Paath ka ek pramukh bindu likho.",
        "a": "Apne shabdon me likho: Ghar me naye mehman (guest) ka aana - ekanki. Mehman ke saath vyavhaar aur seva."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: samvad wale hisse dhyaan se likho."
   }
- ]
+ ],
+ "board_layer": true
 }

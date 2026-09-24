@@ -15,6 +15,14 @@
    "text": "Janata ka raj - loktantra ke arth aur adhaar!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain."
   },
@@ -23,12 +31,32 @@
    "text": "Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Election Commission ka kaam likho.",
+     "a": "Chunav karana aur unhe nishpaksh rakhna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Prakar: pratykch (direct - Switzerland me kuch) aur apratyakch (representative - Bharat)."
   },
   {
    "type": "p",
    "text": "Bharat ki loktantra ki jadein: prachin sabha (Vaishali), Buddha aur Jain vichar, panchayat parampara."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Loktantra aur gair-loktantra me 5 farak likho.",
+     "a": "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain. Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -102,10 +130,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -147,28 +177,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Election Commission ka kaam likho.",
-       "a": "Chunav karana aur unhe nishpaksh rakhna."
-      },
       {
        "q": "Loktantra me jawabdehi kyun zaroori?",
-       "a": "Isse sarkar janta ke prati jawaabdeh rehti hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Loktantra aur gair-loktantra me 5 farak likho.",
-       "a": "Apne shabdon me likho: Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain. Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi."
+       "a": "Isse sarkar janta ke prati jawaabdeh rehti hai.",
+       "marks": 2
       },
       {
        "q": "Loktantra ki 4 chunautiyaan likho aur unka samadhan batao.",
-       "a": "Bhedbhav - shiksha; bhrashtachar - jaankari; garibi - yojana; fake news - sahi jaankari."
+       "a": "Bhedbhav - shiksha; bhrashtachar - jaankari; garibi - yojana; fake news - sahi jaankari.",
+       "marks": 2
       }
      ]
     }
@@ -180,5 +201,6 @@
    "title": "Yaad rakho",
    "text": "Loktantra janta ki bhaagidari se hi zinda rehti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

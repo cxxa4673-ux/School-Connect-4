@@ -19,25 +19,54 @@
    "text": "Kalbeliya log saanp pakadte the, unhe palkar dikhate the aur been bajate the."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Saanp been ki awaaz sunta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Saanp asli me been ki awaaz nahi sunta - uske paas bahar wale kaan nahi hote."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Saanp ke bahar wale kaan hote hain?   (a) nahi  (b) haan  (c) sirf ek",
+     "a": "nahi"
+    },
+    {
+     "q": "Ab jungle se saanp pakadna ___   (a) mana hai  (b) free hai  (c) majboori hai",
+     "a": "mana hai"
+    }
+   ]
   },
   {
    "type": "p",
    "text": "Wo been aur haath ki hilchal dekhkar hilta hai. Saanp apni skin chhodkar badhta hai."
   },
   {
-   "type": "p",
-   "text": "Ab kanoon kehta hai ki jungle se saanp pakadna mana hai, isliye kalbeliya log doosre kaam karte hain."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Saanp been ki awaaz sunta hai?",
-    "Kalbeliya log kya karte the?",
-    "Saanp pakadna ab kyun rok diya gaya?"
+    {
+     "q": "Kalbeliya log kya karte the?",
+     "a": ""
+    },
+    {
+     "q": "Saanp pakadna ab kyun rok diya gaya?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Ab kanoon kehta hai ki jungle se saanp pakadna mana hai, isliye kalbeliya log doosre kaam karte hain."
   },
   {
    "type": "box",
@@ -64,29 +93,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Saanp ke bahar wale kaan hote hain?",
-       "options": [
-        "nahi",
-        "haan",
-        "sirf ek"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Saanp kitni baar skin chhodta hai?",
        "options": [
         "kayi baar",
         "kabhi nahi",
         "sirf ek"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ab jungle se saanp pakadna ___",
-       "options": [
-        "mana hai",
-        "free hai",
-        "majboori hai"
        ],
        "answer": 0
       }
@@ -122,5 +133,6 @@
    "title": "Yaad rakho",
    "text": "Janwar ko tang karna kanoon bhi mana karta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,6 +15,16 @@
    "text": "Ek chitthi videsh se - nayi jagah, naye log, alag khaana!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Do cheezein likho jo videsh me alag hain.",
+     "a": "Khaana, kapde, bhasha, mausam."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ammu didi videsh chali gayi thi. Usne khat likha: wahan log alag kapde pehente hain aur alag bhasha bolte hain."
   },
@@ -92,10 +102,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Do cheezein likho jo videsh me alag hain.",
-       "a": "Khaana, kapde, bhasha, mausam."
-      },
-      {
        "q": "Ammu ko kya miss karta hoga?",
        "a": "Ghar ka khaana aur parivaar."
       }
@@ -118,5 +124,6 @@
    "title": "Yaad rakho",
    "text": "Har jagah log alag hain - par pyaar ek jaisa hota hai."
   }
- ]
+ ],
+ "board_layer": true
 }

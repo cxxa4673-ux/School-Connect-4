@@ -19,6 +19,16 @@
    "text": "Garam hota hamesha thande ki taraf jaata hai - ye vaigyanik niyam hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Convection ka ek udaharan do.",
+     "a": "Paani ubalna / hawa ka chalna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chaalakta (conduction): thos padarth me ushma ka safar - chamach garam hona."
   },
@@ -134,10 +144,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Convection ka ek udaharan do.",
-       "a": "Paani ubalna / hawa ka chalna."
-      },
-      {
        "q": "Kaale kapde garmi me kyun bura lagta hai?",
        "a": "Wo ushma sokh lete hain."
       }
@@ -160,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Ushma hamesha garam se thande ki taraf - ye niyam yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

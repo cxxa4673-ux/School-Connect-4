@@ -15,6 +15,14 @@
    "text": "Part A - History"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Vishwa ek doosre se juda hua hai - vyapar, palayan (migration), paisa aur technology se."
   },
@@ -23,12 +31,32 @@
    "text": "Prachin sone ka rasta (silk route), Arab vyapari, aur Bharatiya masale - yeh global vyapar ki jadein."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Bharat ka global vyapar me kya jaata tha?",
+     "a": "Masale, kapda, chai, anaj."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1492 ke baad Europe ke khogjour ne naye samudri raste khoje - America, Africa aur Asia jude."
   },
   {
    "type": "p",
    "text": "Colonisation se bazaar bade, par ghulami (slavery) aur bhookh (famine) bhi badhi."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Colonisation ke 4 asar likho (achhe-bure).",
+     "a": "Vyapar badha, par loot, ghulami, bhookh."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,10 +132,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,28 +179,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Bharat ka global vyapar me kya jaata tha?",
-       "a": "Masale, kapda, chai, anaj."
-      },
       {
        "q": "WTO kya karta hai?",
-       "a": "Deshon ke vyapar ke niyam banata hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Colonisation ke 4 asar likho (achhe-bure).",
-       "a": "Vyapar badha, par loot, ghulami, bhookh."
+       "a": "Deshon ke vyapar ke niyam banata hai.",
+       "marks": 2
       },
       {
        "q": "Aaj globalisation ka hamare jeevan par kya asar hai - 5 line.",
-       "a": "Sasta saamaan, MNC jobs, par local udyog par daba."
+       "a": "Sasta saamaan, MNC jobs, par local udyog par daba.",
+       "marks": 2
       }
      ]
     }
@@ -182,5 +203,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: 19ve sadi ke badlav aur 1929 ke depression ko jod kar padho."
   }
- ]
+ ],
+ "board_layer": true
 }

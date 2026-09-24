@@ -15,12 +15,50 @@
    "text": "Aadha, chauthai, teen chauthai - baantne ka hisaab!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chauthai ka matlab kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kisi cheez ko do barabar hisson me baanto to har hissa aadha (1/2) hota hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "2 barabar hisse me ek hissa kya kehlata hai?   (a) aadha  (b) chauthai  (c) tihai",
+     "a": "aadha"
+    },
+    {
+     "q": "8 ke chauthai kitne?   (a) 2  (b) 4  (c) 1",
+     "a": "2"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chaar barabar hisson me baanto to har hissa chauthai (1/4) hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "4 roti ke chauthai kitne hisse honge?",
+     "a": ""
+    },
+    {
+     "q": "Aadha aur chauthai me kaun bada hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -58,15 +96,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Chauthai ka matlab kya hai?",
-    "4 roti ke chauthai kitne hisse honge?",
-    "Aadha aur chauthai me kaun bada hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Paper folding",
@@ -91,29 +120,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "2 barabar hisse me ek hissa kya kehlata hai?",
-       "options": [
-        "aadha",
-        "chauthai",
-        "tihai"
-       ],
-       "answer": 0
-      },
-      {
        "q": "1/2 aur 1/4 me kaun bada?",
        "options": [
         "1/2",
         "1/4",
         "barabar"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "8 ke chauthai kitne?",
-       "options": [
-        "2",
-        "4",
-        "1"
        ],
        "answer": 0
       }
@@ -149,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Bhinn me neeche wala number jitna bada, hissa utna chhota."
   }
- ]
+ ],
+ "board_layer": true
 }

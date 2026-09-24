@@ -19,6 +19,16 @@
    "text": "Prakriti se milne wali cheezein jo hamare kaam aati hain - wo natural resources hain: mitti, paani, hawa, khanij, jungle."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Renewable aur non-renewable me kya farak hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Prakar: navikarniya (renewable - dhoop, hawa, paani) aur anavikarniya (non-renewable - koyal, petroleum, khanij)."
   },
@@ -31,12 +41,40 @@
    "text": "Anavikarniya resources ek din khatam ho jayenge - isliye bachat zaroori hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Dhoop kaun sa resource hai?   (a) navikarniya  (b) anavikarniya  (c) khanij",
+     "a": "navikarniya"
+    },
+    {
+     "q": "Reuse ka matlab?   (a) dobara istemaal  (b) phenk dena  (c) tod dena",
+     "a": "dobara istemaal"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat me loha Odisha-Jharkhand, koyal Jharkhand-Bengal, petroleum Assam-Gujarat-Mumbai High me."
   },
   {
    "type": "p",
    "text": "Soorya urja, pawan urja aur jal urja - saaf aur anant (unlimited) urja ke srot."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "3R ka matlab kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Bharat me loha kahan milta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -78,15 +116,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Renewable aur non-renewable me kya farak hai?",
-    "3R ka matlab kya hai?",
-    "Bharat me loha kahan milta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Resource audit",
@@ -111,29 +140,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Dhoop kaun sa resource hai?",
-       "options": [
-        "navikarniya",
-        "anavikarniya",
-        "khanij"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Coal kahan milta hai?",
        "options": [
         "Jharkhand-Bengal",
         "Kerala",
         "Goa"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Reuse ka matlab?",
-       "options": [
-        "dobara istemaal",
-        "phenk dena",
-        "tod dena"
        ],
        "answer": 0
       }
@@ -169,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Prakriti ka khazana anant nahi - bachat karo."
   }
- ]
+ ],
+ "board_layer": true
 }

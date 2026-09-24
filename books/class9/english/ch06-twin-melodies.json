@@ -15,8 +15,26 @@
    "text": "Unit 6"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "p",
    "text": "Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Do behno me kya farak tha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,8 +45,36 @@
    "text": "Gaon ke mela me unhone imaandaari se pesh kiya; logon ne kaha - \"Do sur, ek dil.\""
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Ek behna kya karti thi?   (a) gaana  (b) bajaana  (c) likhna",
+     "a": "gaana"
+    },
+    {
+     "q": "Sangit kaisa dost hai?   (a) kabhi chhodta nahi  (b) bhaag jaata  (c) chhup jaata",
+     "a": "kabhi chhodta nahi"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Unhone sikhaya - kala se rishte bante hain, aur sangeet sabko jodta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Logon ne kya kaha?",
+     "a": ""
+    },
+    {
+     "q": "Sangit ka kya mahatva hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Do behno me kya farak tha?",
-    "Logon ne kya kaha?",
-    "Sangit ka kya mahatva hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Music diary",
@@ -90,21 +127,14 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Ek behna kya karti thi?",
-       "options": [
-        "gaana",
-        "bajaana",
-        "likhna"
-       ],
-       "answer": 0
-      },
       {
        "q": "Logon ne kya kaha?",
        "options": [
@@ -113,41 +143,48 @@
         "kuch nahi"
        ],
        "answer": 0
-      },
-      {
-       "q": "Sangit kaisa dost hai?",
-       "options": [
-        "kabhi chhodta nahi",
-        "bhaag jaata",
-        "chhup jaata"
-       ],
-       "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ek hafte tak roz ek gaana suno aur likho - kis din kis gaane se kya mehsoos hua (2 line daily).  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Apni 6 line ki kavita \"Sangit\" likho.",
+         "a": "Apne shabdon me likho: Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi. Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me.",
+         "marks": 2
+        },
+        {
+         "q": "Sangit tumhare jeevan me kya karta hai - 6 line likho.",
+         "a": "Apne shabdon me likho: Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi. Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "\"Harmony\" ka matlab likho.",
-       "a": "Surtal, milaap."
+       "a": "Surtal, milaap.",
+       "marks": 2
       },
       {
        "q": "Sangit kya jodta hai?",
-       "a": "Logon ke dil."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Sangit tumhare jeevan me kya karta hai - 6 line likho.",
-       "a": "Apne shabdon me likho: Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi. Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me."
-      },
-      {
-       "q": "Apni 6 line ki kavita \"Sangit\" likho.",
-       "a": "Apne shabdon me likho: Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi. Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me."
+       "a": "Logon ke dil.",
+       "marks": 2
       }
      ]
     }
@@ -159,5 +196,6 @@
    "title": "Yaad rakho",
    "text": "Sangit dilon ka sabse purana pul hai."
   }
- ]
+ ],
+ "board_layer": true
 }

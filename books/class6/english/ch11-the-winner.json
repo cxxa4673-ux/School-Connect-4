@@ -19,6 +19,16 @@
    "text": "Do bhai-behen - Asha aur Aman - daud (race) me bhaag liye."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Asha ne kya dekha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Asha tez daudi par race ke beech me usne dekha ki Aman gir gaya."
   },
@@ -27,12 +37,40 @@
    "text": "Woh ruk gayi, bhai ko uthaya aur dono ne saath daud kar finish ki."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Race me kaun gira?   (a) Aman  (b) Asha  (c) referee",
+     "a": "Aman"
+    },
+    {
+     "q": "Sabak?   (a) saath jeetna  (b) akela jeetna  (c) haarna",
+     "a": "saath jeetna"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Log bole - \"Tum jeet sakti thi!\" Asha ne kaha - \"Haan, par saath jeetna achha lagta hai.\""
   },
   {
    "type": "p",
    "text": "Referee ne Asha ko \"true winner\" ka medal diya."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Usne kya kiya?",
+     "a": ""
+    },
+    {
+     "q": "Medal kis ko mila?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Asha ne kya dekha?",
-    "Usne kya kiya?",
-    "Medal kis ko mila?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Team game",
@@ -101,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Race me kaun gira?",
-       "options": [
-        "Aman",
-        "Asha",
-        "referee"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Asha ne kya kiya?",
        "options": [
         "saath daudi",
         "chhod diya",
         "tez daudi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Sabak?",
-       "options": [
-        "saath jeetna",
-        "akela jeetna",
-        "haarna"
        ],
        "answer": 0
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Saath jeetna - sabse achhi jeet."
   }
- ]
+ ],
+ "board_layer": true
 }

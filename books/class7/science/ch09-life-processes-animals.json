@@ -19,6 +19,16 @@
    "text": "Pachan (digestion): khana mooh se pet tak jaata hai, wahan ras usse todte hain aur poshan khoon me jaata hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Pachan me laar ka kaam kya hai?",
+     "a": "Khana geela karke todna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Shwasan (respiration): oxygen lekar carbon dioxide chhodna. Kuch jaanwar phephde se saans lete hain (insaan, machhli - gills se), kuch twacha se."
   },
@@ -135,10 +145,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Pachan me laar ka kaam kya hai?",
-       "a": "Khana geela karke todna."
-      },
-      {
        "q": "Do sarvahari jaanwar ke naam likho.",
        "a": "Murgi, bhaloo, insaan (koi bhi do)."
       }
@@ -161,5 +167,6 @@
    "title": "Yaad rakho",
    "text": "Sehat ke liye khana achhe se chabao aur saans khul kar lo."
   }
- ]
+ ],
+ "board_layer": true
 }

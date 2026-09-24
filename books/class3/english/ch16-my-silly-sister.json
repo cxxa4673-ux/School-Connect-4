@@ -19,6 +19,16 @@
    "text": "My sister Riya is four years old. She says the funniest things."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Where did Riya put the cap?",
+     "a": "On her teddy bear."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Yesterday she put my cap on her teddy bear. \"Now he will go to school,\" she said."
   },
@@ -109,10 +119,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Where did Riya put the cap?",
-       "a": "On her teddy bear."
-      },
-      {
        "q": "Why does everyone laugh?",
        "a": "Because Riya says funny things."
       }
@@ -135,5 +141,6 @@
    "title": "Yaad rakho",
    "text": "Chhote bachchon ki baatein hasi aur sikh deti hain - unko gussa mat karo."
   }
- ]
+ ],
+ "board_layer": true
 }

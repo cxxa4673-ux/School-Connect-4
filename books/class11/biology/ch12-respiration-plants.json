@@ -15,12 +15,30 @@
    "text": "Respiration in Plants - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana."
   },
   {
    "type": "p",
    "text": "Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Aerobic aur anaerobic me farak likho.",
+     "a": "O2 ki maujoodgi aur utpad."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Krebs chakra (mitochondria): pyruvate se CO2, ATP, NADH."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "ETC ka kaam kya hai?",
+     "a": "NADH se ATP banana."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "ETC (electron transport chain): NADH se ATP - oxidative phosphorylation."
   },
   {
    "type": "p",
    "text": "Anaerobi shaans (fermentation): yeast me alcohol, muscle me lactic acid."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Din me podhe shaans karte hain - phir bhi oxygen kyun dete hain?",
+     "a": "Photosynthesis ki dar shaans se zyada hoti hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -100,10 +138,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -154,41 +194,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Aerobic aur anaerobic me farak likho.",
-       "a": "O2 ki maujoodgi aur utpad."
-      },
       {
        "q": "Fermentation ka ek upyog likho.",
-       "a": "Dahi, bread, sharaab banaana."
+       "a": "Dahi, bread, sharaab banaana.",
+       "marks": 2
       },
-      {
-       "q": "ETC ka kaam kya hai?",
-       "a": "NADH se ATP banana."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Shaans ke 3 charan likho (sthal ke saath).",
-       "a": "Glycolysis, Krebs, ETC."
+       "a": "Glycolysis, Krebs, ETC.",
+       "marks": 2
       },
       {
-       "q": "Din me podhe shaans karte hain - phir bhi oxygen kyun dete hain?",
-       "a": "Photosynthesis ki dar shaans se zyada hoti hai."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Bhaagte samay manspeshi me jalan kyun hoti hai?",
-       "a": "Lactic acid ke karan."
+       "a": "Lactic acid ke karan.",
+       "marks": 2
       }
      ]
     }
@@ -200,5 +223,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: glycolysis, Krebs aur ETC - teenon charan aur unke sthal yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

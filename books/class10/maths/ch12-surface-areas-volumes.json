@@ -15,8 +15,26 @@
    "text": "Ghan, belan, shanku aur goom - kshetrafal aur aayatan."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain."
+  },
+  {
    "type": "p",
    "text": "Ghan (cube): kshetrafal 6a^2, aayatan a^3; dhanakaar (cuboid): 2(lb + bh + hl), aayatan lbh."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Goom ka kshetrafal (r = 7)?",
+     "a": "4 x 22/7 x 49 = 616 cm^2."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "Shanku (cone): tirchhi unchai l = sqrt(r^2 + h^2); vakr kshetrafal pirl, kul pir(l + r), aayatan (1/3)pir^2h."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek 3 cm trijya aur 4 cm unchai ka shanku - vakr kshetrafal aur aayatan nikaalo.",
+     "a": "l = 5; CSA = pirl lagbhag 47 cm^2; V = (1/3)pi(9)(4) lagbhag 37.7 cm^3."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Goom (sphere): kshetrafal 4pir^2, aayatan (4/3)pir^3; ardha-goom (hemisphere): 3pir^2, (2/3)pir^3."
   },
   {
    "type": "p",
    "text": "Mila hua aakar (jaise shanku + belan, goom + belan) me hisse alag-alag jodo."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek 5 cm trijya ka gola (sphere) pighla kar 1 cm trijya ki goliyaan banaayi gayi. Kitni goliyaan banengi?",
+     "a": "Anupat = (5/1)^3 = 125 goliyaan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -115,10 +153,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -169,53 +209,54 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ek belan wala glass aur ek goom (ball) lo. Paani ke athavle (displacement) se aayatan nikaalo aur sutra se jaancho.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Ek tanki belan aakar ki hai - r = 1.4 m, h = 5 m. Kitne litre paani?",
+         "a": "V = 30.8 m^3 = 30800 litre.",
+         "marks": 2
+        },
+        {
+         "q": "21 cm vyas ke goom (sphere) ka aayatan nikaalo.",
+         "a": "r = 10.5; V = (4/3)(22/7)(10.5^3) lagbhag 4851 cm^3.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Cube ka aayatan (a = 5 cm)?",
-       "a": "125 cm^3."
+       "a": "125 cm^3.",
+       "marks": 2
       },
       {
        "q": "r = 7 cm, h = 10 cm ke belan ka aayatan?",
-       "a": "1540 cm^3."
-      },
-      {
-       "q": "Goom ka kshetrafal (r = 7)?",
-       "a": "4 x 22/7 x 49 = 616 cm^2."
+       "a": "1540 cm^3.",
+       "marks": 2
       },
       {
        "q": "l nikaalo jab r = 3, h = 4.",
-       "a": "l = 5."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "l = 5.",
+       "marks": 2
+      },
       {
        "q": "7 cm trijya ke belan me 10 cm paani hai. Ek 7 cm trijya ka goom (ball) daala jaata hai. Kitna paani badhega?",
-       "a": "Ball ka aayatan = (4/3)pir^3 = 1437 cm^3 (paani utna oopar aayega)."
-      },
-      {
-       "q": "Ek 3 cm trijya aur 4 cm unchai ka shanku - vakr kshetrafal aur aayatan nikaalo.",
-       "a": "l = 5; CSA = pirl lagbhag 47 cm^2; V = (1/3)pi(9)(4) lagbhag 37.7 cm^3."
-      },
-      {
-       "q": "21 cm vyas ke goom (sphere) ka aayatan nikaalo.",
-       "a": "r = 10.5; V = (4/3)(22/7)(10.5^3) lagbhag 4851 cm^3."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek 5 cm trijya ka gola (sphere) pighla kar 1 cm trijya ki goliyaan banaayi gayi. Kitni goliyaan banengi?",
-       "a": "Anupat = (5/1)^3 = 125 goliyaan."
-      },
-      {
-       "q": "Ek tanki belan aakar ki hai - r = 1.4 m, h = 5 m. Kitne litre paani?",
-       "a": "V = 30.8 m^3 = 30800 litre."
+       "a": "Ball ka aayatan = (4/3)pir^3 = 1437 cm^3 (paani utna oopar aayega).",
+       "marks": 2
       }
      ]
     }
@@ -227,5 +268,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: pi ki value wahi use karo jo sawaal me di ho - warna answer match nahi karega."
   }
- ]
+ ],
+ "board_layer": true
 }

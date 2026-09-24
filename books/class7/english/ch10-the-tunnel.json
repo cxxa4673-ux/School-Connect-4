@@ -19,12 +19,36 @@
    "text": "A train was going through the mountains. Just before a long tunnel, the lights went out."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tunnel me kya hua?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "A little girl, Asha, began to cry. Her father held her hand and said, \"Look, we can still hear the wheels singing.\""
   },
   {
    "type": "p",
    "text": "The boy next to them started counting: \"One, two, three...\" Soon the whole coach joined in."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The lights went out before a ___   (a) tunnel  (b) station  (c) bridge",
+     "a": "tunnel"
+    },
+    {
+     "q": "The coach was filled with ___ after the tunnel.   (a) sunlight  (b) rain  (c) smoke",
+     "a": "sunlight"
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,17 +59,22 @@
    "text": "When the train came out of the tunnel, bright sunlight filled the coach and everyone clapped."
   },
   {
-   "type": "p",
-   "text": "Asha looked back at the dark mouth of the tunnel and said, \"It was not so long after all.\""
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Tunnel me kya hua?",
-    "Logon ne andhera kaise kaata?",
-    "Asha ne ant me kya kaha?"
+    {
+     "q": "Logon ne andhera kaise kaata?",
+     "a": ""
+    },
+    {
+     "q": "Asha ne ant me kya kaha?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Asha looked back at the dark mouth of the tunnel and said, \"It was not so long after all.\""
   },
   {
    "type": "box",
@@ -72,29 +101,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The lights went out before a ___",
-       "options": [
-        "tunnel",
-        "station",
-        "bridge"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The boy started ___",
        "options": [
         "counting",
         "shouting",
         "sleeping"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The coach was filled with ___ after the tunnel.",
-       "options": [
-        "sunlight",
-        "rain",
-        "smoke"
        ],
        "answer": 0
       }
@@ -130,5 +141,6 @@
    "title": "Yaad rakho",
    "text": "Andhere me saath ho to raasta chhota lagta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

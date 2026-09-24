@@ -15,8 +15,26 @@
    "text": "Samaj ko samajhne ka tareeka - social science kya hai?"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Economics kya padhti hai?",
+     "a": "Kaam, paisa aur bazaar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -105,10 +123,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -150,28 +170,31 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Economics kya padhti hai?",
-       "a": "Kaam, paisa aur bazaar."
+       "q": "Srot (source) kya hota hai?",
+       "a": "Purani cheez jo itihaas batati hai.",
+       "marks": 2
       },
       {
-       "q": "Srot (source) kya hota hai?",
-       "a": "Purani cheez jo itihaas batati hai."
+       "q": "Kyun social science padhna zaroori hai - 5 line.",
+       "a": "Samaj samajhne, sahi faisla lene, nagrik banne ke liye.",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
        "q": "Social science ke 4 vishay aur unke sawaal likho.",
-       "a": "Apne shabdon me likho: Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar. Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai."
-      },
-      {
-       "q": "Kyun social science padhna zaroori hai - 5 line.",
-       "a": "Samaj samajhne, sahi faisla lene, nagrik banne ke liye."
+       "a": "Apne shabdon me likho: Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar. Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai.",
+       "marks": 3
       }
      ]
     }
@@ -183,5 +206,6 @@
    "title": "Yaad rakho",
    "text": "Social science = insaan + samaj ka adhyayan."
   }
- ]
+ ],
+ "board_layer": true
 }

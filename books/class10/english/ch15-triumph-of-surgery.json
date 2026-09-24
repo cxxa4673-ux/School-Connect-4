@@ -15,12 +15,30 @@
    "text": "Footprints without Feet - 1"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "Mrs. Pumphrey ek ameer (rich) aurat thi jise apne kutte (Tricki) se prem tha."
   },
   {
    "type": "p",
    "text": "Tricki ko zyada khilaane se wo mota ho gaya - chalna-phirna mushkil ho gaya."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Tricki sust kyun ho gaya?",
+     "a": "Zyada khaane se mota ho gaya."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Mrs. Pumphrey ko yeh sun kar bura laga - par usne daktar ki baat maani."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "\"Pyaar me bhi samajhdari zaroori hai\" - 6 line.",
+     "a": "Mrs. Pumphrey ek ameer (rich) aurat thi jise apne kutte (Tricki) se prem tha. Tricki ko zyada khilaane se wo mota ho gaya - chalna-phirna mushkil ho gaya."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Teen din tak Tricki ko bhookha rakha gaya - wo patla aur phurtila ho gaya."
   },
   {
    "type": "p",
    "text": "Mr. Herriot ne ise \"triumph of surgery\" kaha - asli dawa \"khana band\" thi."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Janwaron ke khaane ka dhyan kaise rakhein - 5 line.",
+     "a": "Vyavharik upay likho - 3-4 bindu."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +136,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,45 +192,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Tricki sust kyun ho gaya?",
-       "a": "Zyada khaane se mota ho gaya."
-      },
-      {
        "q": "Mr. Herriot kaun tha?",
-       "a": "Veterinary daktar."
+       "a": "Veterinary daktar.",
+       "marks": 2
       },
       {
        "q": "\"Triumph\" ka matlab?",
-       "a": "Badi jeet."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Mrs. Pumphrey ka pyaar aur galti - 100 shabdon me likho.",
-       "a": "Pyaar achha par hadh se zyada khilana galat."
+       "a": "Badi jeet.",
+       "marks": 2
       },
       {
-       "q": "\"Pyaar me bhi samajhdari zaroori hai\" - 6 line.",
-       "a": "Apne shabdon me likho: Mrs. Pumphrey ek ameer (rich) aurat thi jise apne kutte (Tricki) se prem tha. Tricki ko zyada khilaane se wo mota ho gaya - chalna-phirna mushkil ho gaya."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Janwaron ke khaane ka dhyan kaise rakhein - 5 line.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "q": "Mrs. Pumphrey ka pyaar aur galti - 100 shabdon me likho.",
+       "a": "Pyaar achha par hadh se zyada khilana galat.",
+       "marks": 2
       },
       {
        "q": "Apne paaltu jaanwar ke liye pyaar dikhao - 4 line.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -202,5 +226,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Tricki ki haalat ka kaaran - over-feeding - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

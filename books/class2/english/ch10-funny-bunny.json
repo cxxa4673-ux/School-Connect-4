@@ -23,6 +23,16 @@
    "text": "hops in the garden day and night."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Funny Bunny kaise lagta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "His ears are long, his tail is small,"
   },
@@ -35,6 +45,20 @@
    "text": "He eats a carrot, then a leaf,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Funny Bunny’s ears are ___   (a) long  (b) short  (c) round",
+     "a": "long"
+    },
+    {
+     "q": "He hides behind the ___   (a) bushes  (b) wall  (c) tree top",
+     "a": "bushes"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "he hides behind the bushes brief."
   },
@@ -43,17 +67,22 @@
    "text": "I love my Funny Bunny so -"
   },
   {
-   "type": "p",
-   "text": "he makes me laugh wherever we go!"
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Funny Bunny kaise lagta hai?",
-    "Wo kya khaata hai?",
-    "Wo kahan chhupata hai?"
+    {
+     "q": "Wo kya khaata hai?",
+     "a": ""
+    },
+    {
+     "q": "Wo kahan chhupata hai?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "he makes me laugh wherever we go!"
   },
   {
    "type": "box",
@@ -81,29 +110,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Funny Bunny’s ears are ___",
-       "options": [
-        "long",
-        "short",
-        "round"
-       ],
-       "answer": 0
-      },
-      {
        "q": "He eats a ___",
        "options": [
         "carrot",
         "bone",
         "fish"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "He hides behind the ___",
-       "options": [
-        "bushes",
-        "wall",
-        "tree top"
        ],
        "answer": 0
       }
@@ -139,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Janwaron se pyaar karo - woh humein hamesha khush karte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

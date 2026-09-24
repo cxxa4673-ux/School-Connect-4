@@ -19,6 +19,16 @@
    "text": "Lekhak apni maa ke sneha ka varnan karte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Lekhak ki maa kaisi thi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Maa ka tyag aur parishram."
   },
@@ -33,6 +43,20 @@
   {
    "type": "p",
    "text": "Maa ke sapne aur bachche ki zimmedari."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Maa ka tyag likho?",
+     "a": ""
+    },
+    {
+     "q": "Sanskar kya hote hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -61,15 +85,6 @@
    "widths": [
     160,
     323
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Lekhak ki maa kaisi thi?",
-    "Maa ka tyag likho?",
-    "Sanskar kya hote hain?"
    ]
   },
   {
@@ -159,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: aatmkatha me \"main\" ka prayog karo."
   }
- ]
+ ],
+ "board_layer": true
 }

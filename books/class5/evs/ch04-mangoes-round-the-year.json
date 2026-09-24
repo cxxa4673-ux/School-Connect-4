@@ -15,12 +15,50 @@
    "text": "Aam garmi me aate hain - phir saal bhar kaise rehte hain?"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aam kis mausam me aate hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Aam garmi ka phal hai. Log unhe achar, murabba aur amchur bana kar rakhte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Aam kis mausam ke phal hain?   (a) garmi  (b) sardi  (c) barsaat",
+     "a": "garmi"
+    },
+    {
+     "q": "Amchur kis se banta hai?   (a) sookhe aam se  (b) taaze aam se  (c) chhilke se",
+     "a": "sookhe aam se"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Achar me tel, namak aur masala daalne se kharab hone wale bacteria nahi lagte."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Achar kyun kharab nahi hota?",
+     "a": ""
+    },
+    {
+     "q": "Ghar me kaun si cheezein sookhakar rakhi jaati hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Aam kis mausam me aate hain?",
-    "Achar kyun kharab nahi hota?",
-    "Ghar me kaun si cheezein sookhakar rakhi jaati hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Make achar list",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Aam kis mausam ke phal hain?",
-       "options": [
-        "garmi",
-        "sardi",
-        "barsaat"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Achar me kis cheez se kharab hone se bachaate hain?",
        "options": [
         "namak aur tel",
         "cheeni",
         "paani"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Amchur kis se banta hai?",
-       "options": [
-        "sookhe aam se",
-        "taaze aam se",
-        "chhilke se"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Mausam ke phal mausam me khao; bacha hua hissa surakshit tarike se rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

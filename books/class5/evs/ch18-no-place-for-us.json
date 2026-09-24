@@ -15,6 +15,16 @@
    "text": "Jinka ghar gir gaya - unka kya hua?"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Suvidha ke 3 udaharan likho.",
+     "a": "School, hospital, paani, bus."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek gaon me log kachche ghar me rehte the. Ek badi baarish me gaon ke ghar gir gaye."
   },
@@ -96,10 +106,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Suvidha ke 3 udaharan likho.",
-       "a": "School, hospital, paani, bus."
-      },
-      {
        "q": "Apne haq ke liye kya karna chahiye?",
        "a": "Shanti se likhit aawaz, samuh banakar madad maangna."
       }
@@ -122,5 +128,6 @@
    "title": "Yaad rakho",
    "text": "Aawaz uthana galat nahi - apna haq maangna seekho."
   }
- ]
+ ],
+ "board_layer": true
 }

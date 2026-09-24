@@ -15,6 +15,14 @@
    "text": "Electromagnetic Waves - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat."
   },
@@ -23,12 +31,32 @@
    "text": "Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "EM wave kya hai?",
+     "a": "Vidyut aur chumbakiya kshetra ki tarang."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chaal c = 1/sqrt(mu0 epsilon0) = 3 x 10^8 m/s (nirvaat me)."
   },
   {
    "type": "p",
    "text": "EM spectrum: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "EM spectrum ka chart banao (7 tarang, upyog ke saath).",
+     "a": "Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat. Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +135,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,41 +191,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "EM wave kya hai?",
-       "a": "Vidyut aur chumbakiya kshetra ki tarang."
-      },
-      {
        "q": "Kaunsi tarang sabse kam wavelength?",
-       "a": "Gamma rays."
+       "a": "Gamma rays.",
+       "marks": 2
       },
       {
        "q": "Microwave oven kaise garam karta hai?",
-       "a": "Paani ke anuon me kampan se."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "EM spectrum ka chart banao (7 tarang, upyog ke saath).",
-       "a": "Apne shabdon me likho: Vidyut-chumbakiya tarang (EM wave): E aur B dono lambavat aur ek doosre ke lambavat. Maxwell ne bhavishyavani ki; Hertz ne pramaanit kiya."
+       "a": "Paani ke anuon me kampan se.",
+       "marks": 2
       },
       {
        "q": "EM waves ke gun likho (5 line).",
-       "a": "Transverse, charge ki zaroorat nahi, c par chalti hain."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Transverse, charge ki zaroorat nahi, c par chalti hain.",
+       "marks": 2
+      },
       {
        "q": "Mobile se kaunsi tarang nikalta hai - 3 line likho.",
-       "a": "Radio/microwave (RF)."
+       "a": "Radio/microwave (RF).",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +225,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: EM spectrum ka kram aur upyog - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

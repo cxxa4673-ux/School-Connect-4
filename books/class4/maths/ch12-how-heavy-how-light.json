@@ -15,12 +15,50 @@
    "text": "Kilo, gram aur tarazu - wazan ka khel!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1 kg me kitne gram hote hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Wazan kilogram (kg) aur gram (g) me naapte hain. 1 kg = 1000 g."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 kg = kitne gram?   (a) 1000  (b) 100  (c) 10",
+     "a": "1000"
+    },
+    {
+     "q": "Kaun bhaari - 1 kg loha ya 1 kg rui?   (a) barabar  (b) loha  (c) rui",
+     "a": "barabar"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Badi cheezein kg me (aata, chawal), chhoti cheezein g me (mirch, masala)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tumhara school bag kitna bhaari hai?",
+     "a": ""
+    },
+    {
+     "q": "Kaun bhaari - 1 kg loha ya 1 kg rui?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -52,15 +90,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "1 kg me kitne gram hote hain?",
-    "Tumhara school bag kitna bhaari hai?",
-    "Kaun bhaari - 1 kg loha ya 1 kg rui?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Weight guess",
@@ -85,29 +114,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 kg = kitne gram?",
-       "options": [
-        "1000",
-        "100",
-        "10"
-       ],
-       "answer": 0
-      },
-      {
        "q": "500 g + 500 g = kitna?",
        "options": [
         "1 kg",
         "500 g",
         "2 kg"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kaun bhaari - 1 kg loha ya 1 kg rui?",
-       "options": [
-        "barabar",
-        "loha",
-        "rui"
        ],
        "answer": 0
       }
@@ -143,5 +154,6 @@
    "title": "Yaad rakho",
    "text": "Wazan naapne ke liye barabar tarazu chahiye."
   }
- ]
+ ],
+ "board_layer": true
 }

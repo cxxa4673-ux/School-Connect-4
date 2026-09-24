@@ -19,8 +19,28 @@
    "text": "Formula aur function se ginti aasan."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Spreadsheet: Data Analysis ke bare me ek line likho.",
+     "a": "Formula aur function se ginti aasan"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Logical function - IF, AND, OR."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+     "a": "Vyavharik upay likho - 3-4 bindu."
+    }
+   ]
   },
   {
    "type": "p",
@@ -115,10 +135,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Spreadsheet: Data Analysis ke bare me ek line likho.",
-       "a": "Formula aur function se ginti aasan"
-      },
-      {
        "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
        "a": "Ek zaroori shabd: if"
       }
@@ -130,10 +146,6 @@
       {
        "q": "Spreadsheet: Data Analysis par 5 line likho - kya, kaise aur kyun.",
        "a": "Kaaran ke saath likho - 2-3 bindu do."
-      },
-      {
-       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
       }
      ]
     },
@@ -158,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "board_layer": true
 }

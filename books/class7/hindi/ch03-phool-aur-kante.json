@@ -19,6 +19,16 @@
    "text": "Phool aur kante ka sambandh - khushi aur dukh."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Phool aur kante ka rishta?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jeevan me sukh-dukh dono zaroori."
   },
@@ -33,6 +43,20 @@
   {
    "type": "p",
    "text": "Kavita me vyang (irony) aur niti."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dukh ka kya kaam?",
+     "a": ""
+    },
+    {
+     "q": "Kavita ka sandesh?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -67,15 +91,6 @@
    "widths": [
     170,
     313
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Phool aur kante ka rishta?",
-    "Dukh ka kya kaam?",
-    "Kavita ka sandesh?"
    ]
   },
   {
@@ -165,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ka vyang aur niti alag likho."
   }
- ]
+ ],
+ "board_layer": true
 }

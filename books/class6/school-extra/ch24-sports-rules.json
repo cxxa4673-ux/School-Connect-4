@@ -19,8 +19,28 @@
    "text": "Kabaddi - 7 khiladi, 2 half, raider aur stopper."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sports and Rules ke bare me ek line likho.",
+     "a": "Kabaddi - 7 khiladi, 2 half, raider aur stopper"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kho-kho - 9 khiladi, chase aur run."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+     "a": "Vyavharik upay likho - 3-4 bindu."
+    }
+   ]
   },
   {
    "type": "p",
@@ -115,10 +135,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Sports and Rules ke bare me ek line likho.",
-       "a": "Kabaddi - 7 khiladi, 2 half, raider aur stopper"
-      },
-      {
        "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
        "a": "Ek zaroori shabd: kabaddi"
       }
@@ -130,10 +146,6 @@
       {
        "q": "Sports and Rules par 5 line likho - kya, kaise aur kyun.",
        "a": "Kaaran ke saath likho - 2-3 bindu do."
-      },
-      {
-       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
       }
      ]
     },
@@ -158,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "board_layer": true
 }

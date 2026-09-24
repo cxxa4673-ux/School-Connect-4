@@ -15,8 +15,36 @@
    "text": "Eent se ghar banta hai - aur eent se patterns bhi! Chalo deewar banate hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Eent ka shape kaisa hota hai?   (a) rectangle jaisa  (b) gol  (c) triangle",
+     "a": "rectangle jaisa"
+    },
+    {
+     "q": "Eent banane ke liye mitti ko kya karte hain?   (a) pakate hain  (b) dhote hain  (c) rangte hain",
+     "a": "pakate hain"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek eent ka shape rectangle jaisa hota hai. Eenton ko do tarah se lagate hain - lambai me (stretcher) aur chaurai me (header)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Eent se ghar ke alawa kya-kya banate hain?",
+     "a": ""
+    },
+    {
+     "q": "Deewar me eenton ka pattern kaise hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -44,15 +72,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ek eent ki kitni bhuja hoti hai?",
-    "Eent se ghar ke alawa kya-kya banate hain?",
-    "Deewar me eenton ka pattern kaise hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Brick pattern",
@@ -77,29 +96,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Eent ka shape kaisa hota hai?",
-       "options": [
-        "rectangle jaisa",
-        "gol",
-        "triangle"
-       ],
-       "answer": 0
-      },
-      {
        "q": "1 m chaudi deewar me kitni eent lagti hai?",
        "options": [
         "500",
         "50",
         "5000"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Eent banane ke liye mitti ko kya karte hain?",
-       "options": [
-        "pakate hain",
-        "dhote hain",
-        "rangte hain"
        ],
        "answer": 0
       }
@@ -135,5 +136,6 @@
    "title": "Yaad rakho",
    "text": "Eent ki ek lambai = do chaurai (aam taur par). Isi se hisaab lagao."
   }
- ]
+ ],
+ "board_layer": true
 }

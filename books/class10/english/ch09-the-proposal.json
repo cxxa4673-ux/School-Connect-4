@@ -15,12 +15,30 @@
    "text": "First Flight - Prose 9 (Drama)"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me."
   },
   {
    "type": "p",
    "text": "Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Lomov kaise aaya tha?",
+     "a": "Formal kapde pehne, prastaav dene."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Jhagda tez hota hai - dono gaaliyan dene lagte hain. Lomov ki tabiyat kharab ho jaati hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "\"Oxen Meadows\" kya hai?",
+     "a": "Zameen ka tukda jispar jhagda hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Natalya ko pata chalta hai ki Lomov prastaav de raha hai - wo bhi shaadi maan leti hai."
   },
   {
    "type": "p",
    "text": "Phir \"kutta\" (Squeezer vs Guess) par jhagda shuru - phir bhool jaate hain."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Natalya aur Lomov ka charitran likho.",
+     "a": "Vyavharik upay likho - 3-4 bindu."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +136,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,45 +192,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Lomov kaise aaya tha?",
-       "a": "Formal kapde pehne, prastaav dene."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Do-teen doston ke saath ek chhota natak banao (2 minute) - ek chhoti baat par jhagda aur phir sulah.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "\"Shaadi ek sauda nahi\" - 4 line.",
+         "a": "Apne shabdon me likho: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene.",
+         "marks": 2
+        },
+        {
+         "q": "Chhote jhagde bade jhagde ban jaate hain - 5 line likho.",
+         "a": "Apne shabdon me likho: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Chubukov ne kya kaha?",
-       "a": "Khushi se haan; phir jhagde me shaamil."
+       "a": "Khushi se haan; phir jhagde me shaamil.",
+       "marks": 2
       },
-      {
-       "q": "\"Oxen Meadows\" kya hai?",
-       "a": "Zameen ka tukda jispar jhagda hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Natak ka vyang (satire) kis par hai - 100 shabdon me likho.",
-       "a": "Dikhawa, chhoti baaton par ladai, shaadi ka sauda."
-      },
-      {
-       "q": "Natalya aur Lomov ka charitran likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Chhote jhagde bade jhagde ban jaate hain - 5 line likho.",
-       "a": "Apne shabdon me likho: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
-      },
-      {
-       "q": "\"Shaadi ek sauda nahi\" - 4 line.",
-       "a": "Apne shabdon me likho: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
+       "a": "Dikhawa, chhoti baaton par ladai, shaadi ka sauda.",
+       "marks": 2
       }
      ]
     }
@@ -202,5 +241,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: play ke teen charitra aur vyang ka point - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

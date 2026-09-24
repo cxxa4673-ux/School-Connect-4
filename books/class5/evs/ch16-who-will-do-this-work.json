@@ -15,12 +15,50 @@
    "text": "Ghar ka kachra kaun uthata hai, sauchalay kaun saaf karta hai - socha hai?"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ghar ka kachra kaun uthata hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bahut se log aisa kaam karte hain jise hum dekhte hi nahi - safai karmachari, kachra uthane wale, mali, dhobi."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Safai karmachari ko kya chahiye?   (a) surakshit saadhan  (b) kuch nahi  (c) sirf jhadoo",
+     "a": "surakshit saadhan"
+    },
+    {
+     "q": "Bhed-bhav kaisa hota hai?   (a) galat  (b) theek  (c) zaroori",
+     "a": "galat"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ye kaam samman ke saath hona chahiye, aur unko surakshit saadhan milne chahiye - dastane, mask, boots."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Safai karmachari ko kaun se saadhan chahiye?",
+     "a": ""
+    },
+    {
+     "q": "Kisi ka kaam dekh kar kaisa bartav karna chahiye?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -52,15 +90,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ghar ka kachra kaun uthata hai?",
-    "Safai karmachari ko kaun se saadhan chahiye?",
-    "Kisi ka kaam dekh kar kaisa bartav karna chahiye?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Respect work",
@@ -85,29 +114,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Safai karmachari ko kya chahiye?",
-       "options": [
-        "surakshit saadhan",
-        "kuch nahi",
-        "sirf jhadoo"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kisi ka kaam dekh kar hamein ___ karna chahiye.",
        "options": [
         "samman",
         "mazak",
         "hansna"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bhed-bhav kaisa hota hai?",
-       "options": [
-        "galat",
-        "theek",
-        "zaroori"
        ],
        "answer": 0
       }
@@ -143,5 +154,6 @@
    "title": "Yaad rakho",
    "text": "Har kaam karne wale ka samman karo."
   }
- ]
+ ],
+ "board_layer": true
 }

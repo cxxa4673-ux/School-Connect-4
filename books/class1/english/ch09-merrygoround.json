@@ -19,6 +19,16 @@
    "text": "Round and round the merry-go-round,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Write two things you see in a fair.",
+     "a": "Swing, balloon (any two)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "up and down we go."
   },
@@ -125,10 +135,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Write two things you see in a fair.",
-       "a": "Swing, balloon (any two)."
-      },
-      {
        "q": "Is a merry-go-round fun? What do you do on it?",
        "a": "Yes. We sit on it and it goes round and round."
       }
@@ -155,5 +161,6 @@
    "title": "Yaad rakho",
    "text": "Mela me kisi bade ke saath raho aur dhyaan se jhoola jhoolo."
   }
- ]
+ ],
+ "board_layer": true
 }

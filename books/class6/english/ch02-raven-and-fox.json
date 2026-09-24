@@ -19,6 +19,16 @@
    "text": "Ek kauwa hai - use roti ka tukda mila. Woh ped par baith kar khaane hi wala tha."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Lomdi ne kaise tareef ki?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek lomdi (fox) ne dekha. Usne mithi baatein shuru kin - \"Kitne sundar pankh hain! Kitni madhur awaaz hogi tumhari!\""
   },
@@ -27,12 +37,40 @@
    "text": "Kauwa khush hokar gaana gaane laga - \"Kawwaa!\" Tukda neeche gir gaya."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kauwa kis ped par baitha?   (a) ped par  (b) chhat par  (c) bandar par",
+     "a": "ped par"
+    },
+    {
+     "q": "Sabak?   (a) mithi baaton se bacho  (b) gaana gaao  (c) roti khao",
+     "a": "mithi baaton se bacho"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Lomdi tukda lekar bhaag gayi. Kauwe ne seekha - jhuti tareef se bachna chahiye."
   },
   {
    "type": "p",
    "text": "Isi kahani ka pura naam: mithi baaton se dhokha."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tukda kaise gira?",
+     "a": ""
+    },
+    {
+     "q": "Is kahani se kya seekh milti hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Lomdi ne kaise tareef ki?",
-    "Tukda kaise gira?",
-    "Is kahani se kya seekh milti hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Role play",
@@ -101,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kauwa kis ped par baitha?",
-       "options": [
-        "ped par",
-        "chhat par",
-        "bandar par"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Lomdi ne kya maanga?",
        "options": [
         "gaana",
         "tukda",
         "paani"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Sabak?",
-       "options": [
-        "mithi baaton se bacho",
-        "gaana gaao",
-        "roti khao"
        ],
        "answer": 0
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Tareef sunne se pehle socho - kya sach hai?"
   }
- ]
+ ],
+ "board_layer": true
 }

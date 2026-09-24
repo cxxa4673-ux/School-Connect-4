@@ -19,6 +19,16 @@
    "text": "Swami (ladka) aur uski dadi (grandmother) ka rishta."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Swami aur dadi kaise jaate hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dadi ke saath ek din ka safar aur ghatayein."
   },
@@ -31,12 +41,40 @@
    "text": "Bachche dadi-nani se bahut seekhte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Swami kis ke saath gaya?   (a) dadi  (b) dost  (c) guru",
+     "a": "dadi"
+    },
+    {
+     "q": "Kahani ka vishay?   (a) parivar aur prem  (b) khel  (c) vyapar",
+     "a": "parivar aur prem"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Hasya (humour) ke saath samajik vyavhaar."
   },
   {
    "type": "p",
    "text": "Bado ki baat sunna aur unka samman."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dadi ne kya samjhaya?",
+     "a": ""
+    },
+    {
+     "q": "Kahani ka hasya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -74,15 +112,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Swami aur dadi kaise jaate hain?",
-    "Dadi ne kya samjhaya?",
-    "Kahani ka hasya?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Family interview",
@@ -108,29 +137,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Swami kis ke saath gaya?",
-       "options": [
-        "dadi",
-        "dost",
-        "guru"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Dadi ka gun?",
        "options": [
         "anubhav",
         "jaldi",
         "gussa"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kahani ka vishay?",
-       "options": [
-        "parivar aur prem",
-        "khel",
-        "vyapar"
        ],
        "answer": 0
       }
@@ -179,5 +190,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: samvad (dialogue) ko sahi chihn ke saath likho."
   }
- ]
+ ],
+ "board_layer": true
 }

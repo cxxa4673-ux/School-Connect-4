@@ -15,12 +15,30 @@
    "text": "Snapshots - 7"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein."
   },
   {
    "type": "p",
    "text": "Shahid ko cancer tha - usne Amitav se kaha \"meri yaadein likho\"."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Yaadein jeevan ko kaise amar banati hain?",
+     "a": "Logon ke dilon me rehne se."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +113,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +169,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Yaadein jeevan ko kaise amar banati hain?",
-       "a": "Logon ke dilon me rehne se."
-      },
-      {
        "q": "Shahid ki kavita ka vishay?",
-       "a": "Kashmir, ghar, aur pyaar."
+       "a": "Kashmir, ghar, aur pyaar.",
+       "marks": 2
       },
       {
        "q": "Amitav ka rishta Shahid se?",
-       "a": "Dost."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Dost.",
+       "marks": 2
+      },
       {
        "q": "Dosti par 100 shabdon ka anuchhed likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "Ek yaad jo tumhe himmat deti hai - 6 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
+      },
       {
        "q": "Apne kisi dost ke liye 5 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +208,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: dosti aur yaadein - saar aur bhaav dono likho."
   }
- ]
+ ],
+ "board_layer": true
 }

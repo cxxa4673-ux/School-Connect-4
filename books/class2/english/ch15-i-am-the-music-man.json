@@ -23,6 +23,16 @@
    "text": "I come from far away."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Music man kaun kaun se instrument bajaata hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "I can play the drum - dum, dum, dum!"
   },
@@ -35,12 +45,40 @@
    "text": "I can play the jingles - ting, ting, ting!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The drum makes the sound ___   (a) dum dum  (b) tu tu  (c) ting ting",
+     "a": "dum dum"
+    },
+    {
+     "q": "The jingles make the sound ___   (a) ting ting  (b) vroom  (c) moo",
+     "a": "ting ting"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "What can you play, my little friend?"
   },
   {
    "type": "p",
    "text": "Come and play along with me,"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tum kaun sa instrument baja sakte ho?",
+     "a": ""
+    },
+    {
+     "q": "Bina instrument ke hum kya kar sakte hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -76,15 +114,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Music man kaun kaun se instrument bajaata hai?",
-    "Tum kaun sa instrument baja sakte ho?",
-    "Bina instrument ke hum kya kar sakte hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Class band",
@@ -110,29 +139,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The drum makes the sound ___",
-       "options": [
-        "dum dum",
-        "tu tu",
-        "ting ting"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The flute makes the sound ___",
        "options": [
         "tu tu",
         "dum dum",
         "chan chan"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The jingles make the sound ___",
-       "options": [
-        "ting ting",
-        "vroom",
-        "moo"
        ],
        "answer": 0
       }
@@ -168,5 +179,6 @@
    "title": "Yaad rakho",
    "text": "Sangeet se dimaag shaant aur khush hota hai - roz thoda gaao."
   }
- ]
+ ],
+ "board_layer": true
 }

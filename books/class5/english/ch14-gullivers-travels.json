@@ -19,6 +19,16 @@
    "text": "Gulliver was a ship's doctor. A storm broke his ship and he swam to a strange shore."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "How did Gulliver reach the strange land?",
+     "a": "He swam after his ship broke in a storm."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "He slept on the beach. When he woke up, he was tied with thin strings!"
   },
@@ -108,10 +118,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "How did Gulliver reach the strange land?",
-       "a": "He swam after his ship broke in a storm."
-      },
-      {
        "q": "Why did the tiny people begin to like him?",
        "a": "He was kind and helpful."
       }
@@ -134,5 +140,6 @@
    "title": "Yaad rakho",
    "text": "Bade ho ya chhote - vinamr aur madadgar sab ko pasand aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

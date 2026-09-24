@@ -15,12 +15,30 @@
    "text": "Body Fluids and Circulation - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets."
   },
   {
    "type": "p",
    "text": "RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Universal donor kaun?",
+     "a": "O negative (sabse surakshit)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +121,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,41 +177,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Rakt ka pH kitna?",
-       "a": "lagbhag 7.4."
-      },
-      {
-       "q": "Universal donor kaun?",
-       "a": "O negative (sabse surakshit)."
+       "a": "lagbhag 7.4.",
+       "marks": 2
       },
       {
        "q": "Lymph ka kaam likho.",
-       "a": "Vahika me taral lautaana aur raksha."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Vahika me taral lautaana aur raksha.",
+       "marks": 2
+      },
       {
        "q": "Manav hriday ka varnan likho (4 kaksh aur valve ke saath).",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       },
       {
        "q": "Rakt ke 3 koshikaon ka kaam likho.",
-       "a": "RBC, WBC, platelets."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "RBC, WBC, platelets.",
+       "marks": 2
+      },
       {
        "q": "Ek ECG ka chitra dekho aur uske bhaag likho.",
-       "a": "P, QRS, T wave."
+       "a": "P, QRS, T wave.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +216,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: hriday ke kaksh, valve aur circulation ke chakra - diagram ke saath yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

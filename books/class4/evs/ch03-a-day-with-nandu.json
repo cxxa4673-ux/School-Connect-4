@@ -15,12 +15,50 @@
    "text": "Nandu haathi hai - uske din ka safar jaan lo!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nandu subah kya karta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Haathi subah uthta hai, soond se paani bharta hai aur geeli mitti apne shareer par lagata hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Haathi apne shareer par kya lagate hain?   (a) geeli mitti  (b) tel  (c) rang",
+     "a": "geeli mitti"
+    },
+    {
+     "q": "Haathi kis cheez se paani bharte hain?   (a) soond  (b) pair  (c) kaan",
+     "a": "soond"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Nandu ke ghar me dadi, maa aur bachche haathi sab saath rehte hain - haathi jhund me rehte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Haathi mitti kyun lagate hain?",
+     "a": ""
+    },
+    {
+     "q": "Haathi akele rehte hain ya jhund me?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Nandu subah kya karta hai?",
-    "Haathi mitti kyun lagate hain?",
-    "Haathi akele rehte hain ya jhund me?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Haathi ki diary",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Haathi apne shareer par kya lagate hain?",
-       "options": [
-        "geeli mitti",
-        "tel",
-        "rang"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Haathi kahan rehte hain?",
        "options": [
         "jhund me",
         "akele",
         "ped ke upar"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Haathi kis cheez se paani bharte hain?",
-       "options": [
-        "soond",
-        "pair",
-        "kaan"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Haathi samajhdar janwar hai - unhe tang karna galat hai."
   }
- ]
+ ],
+ "board_layer": true
 }

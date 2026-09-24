@@ -15,8 +15,26 @@
    "text": "Unit 7"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "p",
    "text": "Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Daakiya ka kaam kya tha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,8 +45,36 @@
    "text": "Daakiya ne khud unke bete ko chitthi likhi - \"Aapki maa roz aapka naam leti hai.\""
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Daakiya kis gaon me jaata tha?   (a) 12 ghar  (b) 5 ghar  (c) 1 ghar",
+     "a": "12 ghar"
+    },
+    {
+     "q": "Shabdon me kya hoti hai?   (a) taakat  (b) rang  (c) bojh",
+     "a": "taakat"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch dinon me bete ka patra aaya - maa ki aankhen bhar aayin. Daakiya ne seekha - shabd jodte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Usne kya kiya?",
+     "a": ""
+    },
+    {
+     "q": "Poem ka saar kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Daakiya ka kaam kya tha?",
-    "Usne kya kiya?",
-    "Poem ka saar kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Letter day",
@@ -90,21 +127,14 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Daakiya kis gaon me jaata tha?",
-       "options": [
-        "12 ghar",
-        "5 ghar",
-        "1 ghar"
-       ],
-       "answer": 0
-      },
       {
        "q": "Usne kya likha?",
        "options": [
@@ -113,41 +143,48 @@
         "kavita"
        ],
        "answer": 0
-      },
-      {
-       "q": "Shabdon me kya hoti hai?",
-       "options": [
-        "taakat",
-        "rang",
-        "bojh"
-       ],
-       "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apne kisi door ke rishtedaar ko ek chitthi likho - 8 line. Usme ek achhi baat zaroor likho.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "\"Shabd ki taakat\" par apni 4 line likho.",
+         "a": "Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati.",
+         "marks": 2
+        },
+        {
+         "q": "Kisi ko likhe gaye achhe shabdon ka asar - 5 line likho.",
+         "a": "Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "\"Carrier\" ka matlab likho.",
-       "a": "Pahunchane wala."
+       "a": "Pahunchane wala.",
+       "marks": 2
       },
       {
        "q": "Shabd kaise madad karte hain?",
-       "a": "Achhe shabd himmat dete hain."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Kisi ko likhe gaye achhe shabdon ka asar - 5 line likho.",
-       "a": "Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
-      },
-      {
-       "q": "\"Shabd ki taakat\" par apni 4 line likho.",
-       "a": "Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
+       "a": "Achhe shabd himmat dete hain.",
+       "marks": 2
       }
      ]
     }
@@ -159,5 +196,6 @@
    "title": "Yaad rakho",
    "text": "Shabd chote - taakat badi."
   }
- ]
+ ],
+ "board_layer": true
 }

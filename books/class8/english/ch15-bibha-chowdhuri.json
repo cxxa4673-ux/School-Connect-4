@@ -19,6 +19,16 @@
    "text": "1913 me Kolkata me janmi Bibha Chowdhuri bharat ki pehli mahila physicist me se ek thi."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bibha Chowdhuri kis kshetra ki scientist thi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Unhone 1940s me cosmic rays par kaam kiya - unke papers aaj bhi vigyan ki duniya me padhe jaate hain."
   },
@@ -31,12 +41,40 @@
    "text": "Unhone particle physics me \"meson\" jaise kaam me yogdaan diya - aur unka naam (KGF, cosmic rays) research me likha gaya."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bibha ka janm kis saal?   (a) 1913  (b) 1923  (c) 1903",
+     "a": "1913"
+    },
+    {
+     "q": "Unke guru kaun the?   (a) D. M. Bose  (b) Newton  (c) Einstein",
+     "a": "D. M. Bose"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Siksha: Kolkata, Paris; unke guru (mentor) me Debendra Mohan Bose shamil the."
   },
   {
    "type": "p",
    "text": "Bibha ne sabit kiya - jigyaasa (curiosity) aur mehnat ke aage koi rukawat nahi."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Unhone kahan kaam kiya?",
+     "a": ""
+    },
+    {
+     "q": "Unki kahani se kya seekh milti hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bibha Chowdhuri kis kshetra ki scientist thi?",
-    "Unhone kahan kaam kiya?",
-    "Unki kahani se kya seekh milti hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Girls in science",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bibha ka janm kis saal?",
-       "options": [
-        "1913",
-        "1923",
-        "1903"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Unka kshetra?",
        "options": [
         "physics",
         "chemistry",
         "biology"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Unke guru kaun the?",
-       "options": [
-        "D. M. Bose",
-        "Newton",
-        "Einstein"
        ],
        "answer": 0
       }
@@ -167,5 +178,6 @@
    "title": "Yaad rakho",
    "text": "Jigyaasa aur mehnat - rukawat nahi rok sakti."
   }
- ]
+ ],
+ "board_layer": true
 }

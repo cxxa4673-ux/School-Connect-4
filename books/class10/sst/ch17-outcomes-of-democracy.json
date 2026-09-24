@@ -15,6 +15,14 @@
    "text": "Part C - Democratic Politics"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye."
   },
@@ -23,12 +31,32 @@
    "text": "Loktantra me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko samman milta hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Jawabdehi ka matlab likho.",
+     "a": "Sarkar janta ke prati jawaabdeh."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Arthik vikas me loktantra gair-loktantra se peeche nahi - par garibi aur beth (inequality) ghatana zaroori hai."
   },
   {
    "type": "p",
    "text": "Loktantra me samajik vividhta ka samman hota hai aur vivaad shanti se suljhate hain."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Loktantra ke 5 nateeje likho.",
+     "a": "Jawabdehi, samman, khula faisla, vivaad ka samadhan, samajik vividhta."
+    }
+   ]
   },
   {
    "type": "p",
@@ -102,10 +130,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -147,28 +177,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Jawabdehi ka matlab likho.",
-       "a": "Sarkar janta ke prati jawaabdeh."
-      },
       {
        "q": "Samajik vividhta kya hai?",
-       "a": "Alag-alag samooh ka saath hona."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Loktantra ke 5 nateeje likho.",
-       "a": "Jawabdehi, samman, khula faisla, vivaad ka samadhan, samajik vividhta."
+       "a": "Alag-alag samooh ka saath hona.",
+       "marks": 2
       },
       {
        "q": "Loktantra ki kamzori aur samadhan - 6 line.",
-       "a": "Kanoon, jaankari, bhaagidari, shiksha."
+       "a": "Kanoon, jaankari, bhaagidari, shiksha.",
+       "marks": 2
       }
      ]
     }
@@ -180,5 +201,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: \"outcomes of democracy\" me achhayi-kamzori ki tulna likho."
   }
- ]
+ ],
+ "board_layer": true
 }

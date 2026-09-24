@@ -23,6 +23,16 @@
    "text": "rain on the tree,"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Baarish kis-kis par girti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "rain on the rooftop"
   },
@@ -35,12 +45,40 @@
    "text": "Rain on the flowers,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The umbrella keeps the child ___   (a) wet  (b) dry  (c) cold",
+     "a": "dry"
+    },
+    {
+     "q": "After the rain we may see a ___   (a) rainbow  (b) moon  (c) star",
+     "a": "rainbow"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "rain on the street,"
   },
   {
    "type": "p",
    "text": "my little red umbrella"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachche ko baarish se kaun bachaata hai?",
+     "a": ""
+    },
+    {
+     "q": "Baarish ke baad kya dikhta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -80,15 +118,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Baarish kis-kis par girti hai?",
-    "Bachche ko baarish se kaun bachaata hai?",
-    "Baarish ke baad kya dikhta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Rainy day drawing",
@@ -114,15 +143,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The umbrella keeps the child ___",
-       "options": [
-        "wet",
-        "dry",
-        "cold"
-       ],
-       "answer": 1
-      },
-      {
        "q": "The rain falls on the ___",
        "options": [
         "books",
@@ -130,15 +150,6 @@
         "bed"
        ],
        "answer": 1
-      },
-      {
-       "q": "After the rain we may see a ___",
-       "options": [
-        "rainbow",
-        "moon",
-        "star"
-       ],
-       "answer": 0
       }
      ]
     },
@@ -172,5 +183,6 @@
    "title": "Yaad rakho",
    "text": "Baarish ka maza lo, par bheegne se bacho - thandi lag sakti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

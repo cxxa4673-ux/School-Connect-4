@@ -19,6 +19,16 @@
    "text": "Rahim ke dohe - niti (ethics) aur jeevan ki seekh."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dohe ka chhand kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dohe chhote par arth gehra - doha chhand me."
   },
@@ -33,6 +43,20 @@
   {
    "type": "p",
    "text": "Sahyog aur karuna ka bhav."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Rahim ne vinamrata par kya kaha?",
+     "a": ""
+    },
+    {
+     "q": "Ek doha likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -61,15 +85,6 @@
    "widths": [
     220,
     263
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Dohe ka chhand kya hai?",
-    "Rahim ne vinamrata par kya kaha?",
-    "Ek doha likho."
    ]
   },
   {
@@ -159,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: doha likh kar yaad karo - matra ka dhyan rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

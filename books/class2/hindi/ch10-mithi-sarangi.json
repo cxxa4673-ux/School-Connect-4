@@ -19,6 +19,16 @@
    "text": "Sarangi (string instrument) ki mithi dhun."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Do sangeet vaadya likho.",
+     "a": "Sitar, tabla, flute, sarangi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sangeet se mann khush hota hai."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Do sangeet vaadya likho.",
-       "a": "Sitar, tabla, flute, sarangi."
-      },
-      {
        "q": "Sangeet se kya milta hai?",
        "a": "Khushi aur shaanti."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: vaadyon ke naam yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

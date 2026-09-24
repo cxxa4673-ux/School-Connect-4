@@ -15,12 +15,30 @@
    "text": "Biological Classification - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia."
   },
   {
    "type": "p",
    "text": "Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur eubacteria."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mycorrhiza ka fayda likho.",
+     "a": "Podhe ko khanij aur paani."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Fungi: saprophyte ya parasite; dhaage (hyphae) se bane - ascomycetes, basidiomycetes, deuteromycetes."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Paanch jagat ka vargikaran Whittaker ne kyun kiya - 6 line likho.",
+     "a": "Koshika prakar, poshan (nutrition) aur shareer ke aadhar par."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Lichens (fungi + algae ka sahabhar) aur mycorrhiza (fungi + root)."
   },
   {
    "type": "p",
    "text": "Virus: jeev aur nirjeev ke beech - keval protein coat aur nucleic acid; HIV, TMV."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Fungi ke 3 varga likho aur ek-ek example do.",
+     "a": "Ascomycetes (yeast), Basidiomycetes (mushroom), Deuteromycetes (alternaria)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,41 +197,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Prokaryote aur eukaryote me farak likho.",
-       "a": "Nucleus ki maujoodgi."
-      },
-      {
-       "q": "Mycorrhiza ka fayda likho.",
-       "a": "Podhe ko khanij aur paani."
+       "a": "Nucleus ki maujoodgi.",
+       "marks": 2
       },
       {
        "q": "Prions kya hain?",
-       "a": "Sanakrmak protein - rog ke kaaran."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Paanch jagat ka vargikaran Whittaker ne kyun kiya - 6 line likho.",
-       "a": "Koshika prakar, poshan (nutrition) aur shareer ke aadhar par."
+       "a": "Sanakrmak protein - rog ke kaaran.",
+       "marks": 2
       },
       {
-       "q": "Fungi ke 3 varga likho aur ek-ek example do.",
-       "a": "Ascomycetes (yeast), Basidiomycetes (mushroom), Deuteromycetes (alternaria)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Rog failaane wale 3 suchkramu (microbes) ke naam likho.",
-       "a": "Virus (COVID/Flu), bacteria (TB), fungi (ringworm)."
+       "a": "Virus (COVID/Flu), bacteria (TB), fungi (ringworm).",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +226,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: 5 jagat aur virus/viroid/prion ka farak - dono likho."
   }
- ]
+ ],
+ "board_layer": true
 }

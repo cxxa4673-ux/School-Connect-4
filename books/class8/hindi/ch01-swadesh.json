@@ -19,6 +19,16 @@
    "text": "Swadesh (apna desh) ke liye kavi ka prem."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Swadesh (apna desh) ke liye kavi ka prem. Bharat ki mitti, nadi aur logon ka varnan."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat ki mitti, nadi aur logon ka varnan."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Swadesh (apna desh) ke liye kavi ka prem. Bharat ki mitti, nadi aur logon ka varnan."
-      },
-      {
        "q": "Paath ka ek pramukh bindu likho.",
        "a": "Apne shabdon me likho: Swadesh (apna desh) ke liye kavi ka prem. Bharat ki mitti, nadi aur logon ka varnan."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ka ras aur alankar alag likho."
   }
- ]
+ ],
+ "board_layer": true
 }

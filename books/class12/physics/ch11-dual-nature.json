@@ -15,12 +15,30 @@
    "text": "Dual Nature of Radiation and Matter - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna."
   },
   {
    "type": "p",
    "text": "Dehli (threshold) aavritti aur nirvachan (work function) - kam aavritti par kuch nahi hota."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Work function kya hai?",
+     "a": "Electron nikalne ke liye chahiye nyuntam urja."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Prakash ka kand (photon) - urja E = h nu = hc/lambda."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Nirvachan 2 eV hai, aavritti 1.5 x 10^15 Hz - KE(max) nikaalo.",
+     "a": "nu0 = phi/h = 4.8 x 10^14 Hz; KE = h(nu - nu0) = lagbhag 4.3 eV."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "De Broglie tarang: lambda = h / p = h / mv."
   },
   {
    "type": "p",
    "text": "Davisson-Germer pramey - electron ki tarang prakriti."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Photoelectric effect ke 3 niyam likho.",
+     "a": "Nirvachan, tivrata se dhaara, taap se kuch nahi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,45 +193,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Work function kya hai?",
-       "a": "Electron nikalne ke liye chahiye nyuntam urja."
-      },
-      {
        "q": "Photon ki chaal kitni?",
-       "a": "c = 3 x 10^8 m/s."
+       "a": "c = 3 x 10^8 m/s.",
+       "marks": 2
       },
       {
        "q": "Dvi-prakriti kya hai?",
-       "a": "Prakash aur padarth ke tarang aur kan gun."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Nirvachan 2 eV hai, aavritti 1.5 x 10^15 Hz - KE(max) nikaalo.",
-       "a": "nu0 = phi/h = 4.8 x 10^14 Hz; KE = h(nu - nu0) = lagbhag 4.3 eV."
+       "a": "Prakash aur padarth ke tarang aur kan gun.",
+       "marks": 2
       },
       {
        "q": "De Broglie tarang ka udaharan: 100 g gend 10 m/s se - lambda nikaalo.",
-       "a": "lambda = 6.63e-34/1 = 6.63 x 10^-34 m (bahut chhoti)."
+       "a": "lambda = 6.63e-34/1 = 6.63 x 10^-34 m (bahut chhoti).",
+       "marks": 2
       },
       {
-       "q": "Photoelectric effect ke 3 niyam likho.",
-       "a": "Nirvachan, tivrata se dhaara, taap se kuch nahi."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Solar cell paryavaran ke liye achha kyun - 4 line.",
-       "a": "Saaf urja, koi pradushan nahi."
+       "a": "Saaf urja, koi pradushan nahi.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +227,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: photoelectric samikaran aur De Broglie - numerical me pakke."
   }
- ]
+ ],
+ "board_layer": true
 }

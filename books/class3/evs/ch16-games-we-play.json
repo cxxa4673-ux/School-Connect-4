@@ -15,8 +15,36 @@
    "text": "Kabaddi, cricket, khokho, sapaata - khel se sehat aur dost bante hain!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kabaddi me kitne khiladi hote hain ek team me?   (a) 5  (b) 7  (c) 11",
+     "a": "7"
+    },
+    {
+     "q": "Ludo kahan khelte hain?   (a) ghar me  (b) nadi me  (c) chhat par",
+     "a": "ghar me"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch khel ghar ke andar khelte hain (chausar, ludo), kuch bahar (cricket, kabaddi). Har khel ke apne niyam hote hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Khel ke niyam kyun zaroori hain?",
+     "a": ""
+    },
+    {
+     "q": "Kya ladkiyan bhi sab khel khel sakti hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "image",
@@ -60,15 +88,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhara favourite khel kaun sa hai?",
-    "Khel ke niyam kyun zaroori hain?",
-    "Kya ladkiyan bhi sab khel khel sakti hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Khel banayein",
@@ -93,29 +112,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kabaddi me kitne khiladi hote hain ek team me?",
-       "options": [
-        "5",
-        "7",
-        "11"
-       ],
-       "answer": 1
-      },
-      {
        "q": "Khel me kya seekhte hain?",
        "options": [
         "milkar rehna aur niyam",
         "sirf jeetna",
         "kuch nahi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ludo kahan khelte hain?",
-       "options": [
-        "ghar me",
-        "nadi me",
-        "chhat par"
        ],
        "answer": 0
       }
@@ -151,5 +152,6 @@
    "title": "Yaad rakho",
    "text": "Khel khelo, niyam maano, haar-jeet me hanso."
   }
- ]
+ ],
+ "board_layer": true
 }

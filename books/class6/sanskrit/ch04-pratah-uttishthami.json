@@ -19,6 +19,16 @@
    "text": "Pratah (subah) uthna - \"aham pratah uttishthami\"."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Pratah (subah) uthna - \"aham pratah uttishthami\". Dantadhavanam (daant saaf) karomi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dantadhavanam (daant saaf) karomi."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Pratah (subah) uthna - \"aham pratah uttishthami\". Dantadhavanam (daant saaf) karomi."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Pratah (subah) uthna - \"aham pratah uttishthami\". Dantadhavanam (daant saaf) karomi."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: apni dincharya Sanskrit me bolne ka abhyas karo."
   }
- ]
+ ],
+ "board_layer": true
 }

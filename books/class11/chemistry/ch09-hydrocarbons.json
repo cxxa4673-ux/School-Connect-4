@@ -15,6 +15,14 @@
    "text": "Hydrocarbons - concept, formula aur board pattern me sawaal."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo."
+  },
+  {
    "type": "p",
    "text": "Hydrocarbon = karbon + hydrogen; prakar: alkane, alkene, alkyne aur arene."
   },
@@ -25,6 +33,16 @@
   {
    "type": "p",
    "text": "Alkene (CnH2n): ek dvi baandh; sp2; addition kriya - Markovnikov ka niyam."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Cracking kya hai?",
+     "a": "Bade hydrocarbon ko todkar chhote banana."
+    }
+   ]
   },
   {
    "type": "p",
@@ -39,6 +57,16 @@
    "text": "Benzene ki sanrachna: 6 karbon ka chakra, baiju (delocalised) 6 pi electron."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Benzene ki sanrachna banao aur resonance samjhao.",
+     "a": "6 pi electron delocalised."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kriya ke prakar: substitution (alkane), addition (alkene/alkyne), elimination."
   },
@@ -49,6 +77,16 @@
   {
    "type": "p",
    "text": "Peroksaid prabhav (peroxide effect) - antipar Markovnikov (Kharasch)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Hydrocarbon ke 3 pradushan ki jaanch likho.",
+     "a": "CO, unburnt HC, dhuaan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -116,10 +154,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -170,45 +210,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "CNG ka mukhya gais kaun?",
-       "a": "Methane."
-      },
-      {
-       "q": "Cracking kya hai?",
-       "a": "Bade hydrocarbon ko todkar chhote banana."
+       "a": "Methane.",
+       "marks": 2
       },
       {
        "q": "Alkyne ka ek udaharan likho.",
-       "a": "Ethyne (C2H2)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Ethyne (C2H2).",
+       "marks": 2
+      },
       {
        "q": "Alkene ki addition kriya samjhao (ethene + HBr).",
-       "a": "Markovnikov ke hisaab se product banta hai."
+       "a": "Markovnikov ke hisaab se product banta hai.",
+       "marks": 2
       },
-      {
-       "q": "Benzene ki sanrachna banao aur resonance samjhao.",
-       "a": "6 pi electron delocalised."
-      },
-      {
-       "q": "Hydrocarbon ke 3 pradushan ki jaanch likho.",
-       "a": "CO, unburnt HC, dhuaan."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
       {
        "q": "LPG aur CNG me farak likho - 4 line.",
-       "a": "LPG butane/propane (bhaari), CNG methane (halka)."
+       "a": "LPG butane/propane (bhaari), CNG methane (halka).",
+       "marks": 2
       }
      ]
     }
@@ -220,5 +244,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: alkane/alkene/alkyne ke sutra aur Markovnikov - bahut poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

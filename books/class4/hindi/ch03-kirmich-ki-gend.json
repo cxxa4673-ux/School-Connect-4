@@ -19,6 +19,16 @@
    "text": "Kirmich (school) me bachchon ne gend kho di - phir nayi gend bana li."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Gend kaise kho gayi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Purani gend kachre me se nahi mili, to bachchon ne khud banayi."
   },
@@ -31,12 +41,40 @@
    "text": "Nayi gend banane me sansadhan (purane kapde, taar) ka upyog."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bachchon ne kya banaya?   (a) nayi gend  (b) bat  (c) kite",
+     "a": "nayi gend"
+    },
+    {
+     "q": "Kahani ki seekh?   (a) mil kar kaam karo  (b) jhagda karo  (c) ro do",
+     "a": "mil kar kaam karo"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bachchon ne milkar kaam kiya - team spirit."
   },
   {
    "type": "p",
    "text": "Nuksaan (loss) ke baad haar na maanna."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachchon ne nayi gend kaise banayi?",
+     "a": ""
+    },
+    {
+     "q": "Kahani se kya seekha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Gend kaise kho gayi?",
-    "Bachchon ne nayi gend kaise banayi?",
-    "Kahani se kya seekha?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Make a toy",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bachchon ne kya banaya?",
-       "options": [
-        "nayi gend",
-        "bat",
-        "kite"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Gend banane me kya use hua?",
        "options": [
         "purane kapde",
         "lakdi",
         "patthar"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kahani ki seekh?",
-       "options": [
-        "mil kar kaam karo",
-        "jhagda karo",
-        "ro do"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ke charan (steps) number lagakar likho."
   }
- ]
+ ],
+ "board_layer": true
 }

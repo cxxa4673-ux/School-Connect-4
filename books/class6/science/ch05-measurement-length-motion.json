@@ -19,6 +19,16 @@
    "text": "Lambai ki SI unit meter hai; chhoti lambai cm/mm me aur lambi km me naapte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Lambai ki SI unit kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sahi tareeka: scale ko vastu ke saath chipkao, aankh seedhi rakho, aur broken scale se naapna galat hai."
   },
@@ -31,12 +41,40 @@
    "text": "Gati ke prakar: saral rekha (straight line), vartul (circular), dohlan (oscillatory/back-forth)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Lambai ki SI unit?   (a) meter  (b) second  (c) kg",
+     "a": "meter"
+    },
+    {
+     "q": "Ghadi ki sui ki gati?   (a) vartul  (b) saral rekha  (c) sthir",
+     "a": "vartul"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Distance aur displacement me farak: distance kul chal, displacement seedha antar."
   },
   {
    "type": "p",
    "text": "Chaali ki SI unit m/s hai; gati ka graph samay-sthan ya samay-chaal hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Gati ke 3 prakar likho.",
+     "a": ""
+    },
+    {
+     "q": "Scale se naapne ka sahi tarika kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -73,15 +111,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Lambai ki SI unit kya hai?",
-    "Gati ke 3 prakar likho.",
-    "Scale se naapne ka sahi tarika kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Measure your class",
@@ -107,29 +136,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Lambai ki SI unit?",
-       "options": [
-        "meter",
-        "second",
-        "kg"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Chaali ka unit?",
        "options": [
         "m/s",
         "m",
         "s"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ghadi ki sui ki gati?",
-       "options": [
-        "vartul",
-        "saral rekha",
-        "sthir"
        ],
        "answer": 0
       }
@@ -165,5 +176,6 @@
    "title": "Yaad rakho",
    "text": "Naapna sahi seekho - unit likhna mat bhoolo."
   }
- ]
+ ],
+ "board_layer": true
 }

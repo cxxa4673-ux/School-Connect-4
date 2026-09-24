@@ -15,12 +15,30 @@
    "text": "First Flight - Prose 6"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya."
   },
   {
    "type": "p",
    "text": "Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mijbil ko hawai jahaaz me kaise le gaye?",
+     "a": "Box me, khaas vyavastha se."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Mijbil ne flight me sabko hairan kar diya - wo thanda paani maangta, chaaron taraf ghoomta."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Mijbil aur lekhak ka rishta - 100 shabdon me likho.",
+     "a": "Pyaar, dekhbhal, saath, jaanwar ka vishwas."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Lekhak ne dekha - otter ka dil bada, samajh tez aur pyaar bhara hota hai."
   },
   {
    "type": "p",
    "text": "Mijbil duniya ke liye naya tha - kuch log ise \"mink\" samajhte the."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Jaanwar paalna kya sikhata hai - 6 line likho.",
+     "a": "Zimmedari, pyaar, samay dena, sabra."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Mijbil ko hawai jahaaz me kaise le gaye?",
-       "a": "Box me, khaas vyavastha se."
-      },
-      {
        "q": "Mijbil ki awaaz kaisi thi?",
-       "a": "Taraha-taraha ki - chhoti bayein."
+       "a": "Taraha-taraha ki - chhoti bayein.",
+       "marks": 2
       },
       {
        "q": "Otter kahan rehta hai?",
-       "a": "Paani ke aas-paas."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Mijbil aur lekhak ka rishta - 100 shabdon me likho.",
-       "a": "Pyaar, dekhbhal, saath, jaanwar ka vishwas."
+       "a": "Paani ke aas-paas.",
+       "marks": 2
       },
       {
-       "q": "Jaanwar paalna kya sikhata hai - 6 line likho.",
-       "a": "Zimmedari, pyaar, samay dena, sabra."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Jaanwar ka samman kyun zaroori hai - 5 line likho.",
-       "a": "Apne shabdon me likho: Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya. Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha."
+       "a": "Apne shabdon me likho: Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya. Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha.",
+       "marks": 2
       },
       {
        "q": "\"Pets are family\" - is par 4 line likho.",
-       "a": "Apne shabdon me likho: Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya. Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha."
+       "a": "Apne shabdon me likho: Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya. Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Mijbil ki aadatein + lekhak ka prem - 3 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

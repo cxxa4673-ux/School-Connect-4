@@ -15,8 +15,26 @@
    "text": "Nagarjun - Yah Danturit Muskan aur Fasal - kavita | bhav-arth, shabd aur board-style abhyas."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (14); Vyakaran (16); Pathya-pustak (30); Lekhan (20)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Rachna (lekhan) me sanket binduon ko kram me jodo - anuchhed ki ek hi disha rakhna."
+  },
+  {
    "type": "p",
    "text": "Nagarjun ki kavitayein - bachche ki muskan aur fasal."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr."
+    }
+   ]
   },
   {
    "type": "p",
@@ -90,10 +108,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -117,37 +137,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr."
-      },
       {
        "q": "Patra/kavi ka naam likho.",
-       "a": "Apne shabdon me likho: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Apne shabdon me likho: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr.",
+       "marks": 2
+      },
       {
        "q": "Paath ka saar 6-8 line me likho.",
-       "a": "Saar: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr."
+       "a": "Saar: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr.",
+       "marks": 2
       },
       {
        "q": "Ise aaj ke samaj se jodo (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Is vishay par apna vichaar likho (4 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -159,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: kavita ka pratik aur sandesh alag likho."
   }
- ]
+ ],
+ "board_layer": true
 }

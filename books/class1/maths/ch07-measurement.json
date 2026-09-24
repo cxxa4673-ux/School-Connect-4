@@ -15,6 +15,16 @@
    "text": "Pencil chhoti hai, scale lambi. Haathi bhaari hai, chuha halka. Chalo maapna seekhein!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ghar ki do cheezein likho jo lambi hain.",
+     "a": "Jaise: darwaza, sofa / bed."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Hum lambai (length) aur bhaar (weight) dono maapte hain. Lambai ke liye haath ka span, kadam ya scale use karte hain. Bhaar ke liye taul (balance) kaam aata hai."
   },
@@ -129,10 +139,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ghar ki do cheezein likho jo lambi hain.",
-       "a": "Jaise: darwaza, sofa / bed."
-      },
-      {
        "q": "Ek cheez likho jo halki hai.",
        "a": "Jaise: rui, kagaz, patti."
       },
@@ -157,5 +163,6 @@
    "title": "Yaad rakho",
    "text": "Lambai naapne ke liye scale, span ya kadam use karte hain. Bhaar naapne ke liye taul use karte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

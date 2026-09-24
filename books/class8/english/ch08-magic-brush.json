@@ -19,6 +19,16 @@
    "text": "Ek chhote gaon me ek ladki Meera rehti thi, jo deewaron par koi bhi cheez bana kar jaan daal deti thi - par kitaabon me kamzor thi."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Meera ki khaas baat kya thi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek din usse ek purani chitrakar (painter) ki brush mili - usse jo bhi banao, wo ek pal ke liye sajiv ho jaata."
   },
@@ -31,12 +41,40 @@
    "text": "Par jab usne khana banaya, to kuch der me hi gayab ho gaya - usne samjha, jadu karne ke liye sirf sapne nahi, samay (time) aur kaam bhi chahiye."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Meera kya banati achhi thi?   (a) chitra  (b) khana  (c) kapde",
+     "a": "chitra"
+    },
+    {
+     "q": "Kahani ka sabak?   (a) kala + mehnat  (b) sirf jadu  (c) sirf naseeb",
+     "a": "kala + mehnat"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Phir Meera ne apne gaon ka bazar banaya - jisme har cheez apne aap nahi hoti thi, par logon ne khud mehnat karke banaya."
   },
   {
    "type": "p",
    "text": "Saal bhar baad uska naam gaon ke bade chitrakar me gaya."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Jadu ki brush ka nuksaan kya tha?",
+     "a": ""
+    },
+    {
+     "q": "Aakhir me Meera ne kya seekha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Meera ki khaas baat kya thi?",
-    "Jadu ki brush ka nuksaan kya tha?",
-    "Aakhir me Meera ne kya seekha?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Story magic",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Meera kya banati achhi thi?",
-       "options": [
-        "chitra",
-        "khana",
-        "kapde"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Jadu ki brush se banayi cheez?",
        "options": [
         "kuch der me gayab",
         "sada rehti",
         "kharab hoti"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kahani ka sabak?",
-       "options": [
-        "kala + mehnat",
-        "sirf jadu",
-        "sirf naseeb"
        ],
        "answer": 0
       }
@@ -167,5 +178,6 @@
    "title": "Yaad rakho",
    "text": "Kalpana se shuru, mehnat se poora."
   }
- ]
+ ],
+ "board_layer": true
 }

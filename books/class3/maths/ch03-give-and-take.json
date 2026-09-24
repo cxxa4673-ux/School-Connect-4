@@ -15,8 +15,36 @@
    "text": "Do sau padhne ke liye 100 + 100 - aao jodna aur ghatana karein!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "245 + 132 = ?   (a) 377  (b) 367  (c) 387",
+     "a": "377"
+    },
+    {
+     "q": "378 + 156 = ?   (a) 524  (b) 534  (c) 544",
+     "a": "534"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jod aur ghatav me pehle ikai, phir dahai, phir sau jodo ya ghatao. Carry aur borrow dhyaan se likho."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "700 - 350 kitna hai?",
+     "a": ""
+    },
+    {
+     "q": "Carry kis kaam aata hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "bullets",
@@ -62,15 +90,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "456 + 234 kitna hoga?",
-    "700 - 350 kitna hai?",
-    "Carry kis kaam aata hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Dukan hisaab",
@@ -95,29 +114,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "245 + 132 = ?",
-       "options": [
-        "377",
-        "367",
-        "387"
-       ],
-       "answer": 0
-      },
-      {
        "q": "700 - 350 = ?",
        "options": [
         "450",
         "350",
         "300"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "378 + 156 = ?",
-       "options": [
-        "524",
-        "534",
-        "544"
        ],
        "answer": 1
       }
@@ -166,5 +167,6 @@
    "title": "Yaad rakho",
    "text": "Ikai, dahai, sau - isi kram me jodo ya ghatao."
   }
- ]
+ ],
+ "board_layer": true
 }

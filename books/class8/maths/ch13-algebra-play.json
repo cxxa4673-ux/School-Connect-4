@@ -19,6 +19,16 @@
    "text": "Expression me pad (terms) hote hain: 5x + 3y - 7 me teen pad hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "(x + 3)^2 ka vistar kya hoga?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Samaan pad jodte hain: 4x + 7x = 11x. Alag akshar wale jod nahi sakte: 4x + 7y waise hi rehta hai."
   },
@@ -27,12 +37,40 @@
    "text": "Guna: 2x x 3y = 6xy; (x + 2)(x + 3) = x^2 + 5x + 6."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "(x + 2)^2 = ?   (a) x^2 + 4x + 4  (b) x^2 + 4  (c) x^2 + 2x + 4",
+     "a": "x^2 + 4x + 4"
+    },
+    {
+     "q": "x^2 - 9 ke gunankhand?   (a) (x+3)(x-3)  (b) (x+9)(x-1)  (c) (x-3)^2",
+     "a": "(x+3)(x-3)"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sarvalikaran (identities) yaad rakho: (a+b)^2 = a^2 + 2ab + b^2; (a-b)^2 = a^2 - 2ab + b^2; (a+b)(a-b) = a^2 - b^2."
   },
   {
    "type": "p",
    "text": "Gunankhandan (factorisation) se expression todte hain: x^2 + 5x + 6 = (x+2)(x+3)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "4x + 7y aur 3x + 2y jodo.",
+     "a": ""
+    },
+    {
+     "q": "Gunankhandan kya hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "(x + 3)^2 ka vistar kya hoga?",
-    "4x + 7y aur 3x + 2y jodo.",
-    "Gunankhandan kya hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Pattern to formula",
@@ -101,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "(x + 2)^2 = ?",
-       "options": [
-        "x^2 + 4x + 4",
-        "x^2 + 4",
-        "x^2 + 2x + 4"
-       ],
-       "answer": 0
-      },
-      {
        "q": "5a x 3b = ?",
        "options": [
         "15ab",
         "8ab",
         "15a+b"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "x^2 - 9 ke gunankhand?",
-       "options": [
-        "(x+3)(x-3)",
-        "(x+9)(x-1)",
-        "(x-3)^2"
        ],
        "answer": 0
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Samaan pad hi jodte hain - akshar alag ho to alag rehta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

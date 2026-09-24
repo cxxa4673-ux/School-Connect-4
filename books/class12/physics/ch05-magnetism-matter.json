@@ -15,12 +15,30 @@
    "text": "Magnetism and Matter - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Chumb (magnet) ke do dhrauv (poles) - samnaam pratikarshit, vipreet aakarshit."
   },
   {
    "type": "p",
    "text": "Chumbakiya dvi-dhruv moment m; chumbakiya kshetra rekhaayein (bar magnet)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Chumbakiya dvi-dhruv moment kya hai?",
+     "a": "m = pole strength x doori."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +113,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +169,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Chumbakiya dvi-dhruv moment kya hai?",
-       "a": "m = pole strength x doori."
-      },
-      {
        "q": "Diamagnetic padarth ka udaharan.",
-       "a": "Bismuth, taamba."
+       "a": "Bismuth, taamba.",
+       "marks": 2
       },
       {
        "q": "Permanent magnet kis se?",
-       "a": "Steel se."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Steel se.",
+       "marks": 2
+      },
       {
        "q": "Teen chumbakiya padarthon ka varnan likho (6 line).",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       },
       {
        "q": "Hysteresis chakra ka mahatva likho.",
-       "a": "Kam kshetra-hani wala padarth transformer ke liye chuno."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kam kshetra-hani wala padarth transformer ke liye chuno.",
+       "marks": 2
+      },
       {
        "q": "Ek chumb ke upyog 5 likho.",
-       "a": "Compass, speaker, hard disk, MRI, door latch."
+       "a": "Compass, speaker, hard disk, MRI, door latch.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +208,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: teen chumbakiya padarth aur hysteresis - dono yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

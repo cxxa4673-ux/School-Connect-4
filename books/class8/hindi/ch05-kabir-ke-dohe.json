@@ -19,6 +19,16 @@
    "text": "Kabir ke dohe - nirgun bhakti aur samajik sandesh."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Kabir ke dohe - nirgun bhakti aur samajik sandesh. Sadguru, satsang aur mann ki shuddhi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sadguru, satsang aur mann ki shuddhi."
   },
@@ -116,10 +126,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Kabir ke dohe - nirgun bhakti aur samajik sandesh. Sadguru, satsang aur mann ki shuddhi."
-      },
-      {
        "q": "Paath ka ek pramukh bindu likho.",
        "a": "Apne shabdon me likho: Kabir ke dohe - nirgun bhakti aur samajik sandesh. Sadguru, satsang aur mann ki shuddhi."
       }
@@ -155,5 +161,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: doha likh kar yaad karo - matra ka dhyan rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

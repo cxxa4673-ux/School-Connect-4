@@ -15,12 +15,30 @@
    "text": "Part D - Economics"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Upbhokta (consumer) wo hai jo cheez khareedta hai - uske paas adhikar hain."
   },
   {
    "type": "p",
    "text": "Shoshan (exploitation): ghatiya maal, galat daam, milaawat (adulteration), aur jhuthe vade."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Bill kyun maangna chahiye?",
+     "a": "Shikayat aur suraksha ke liye."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +121,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -148,28 +168,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Upbhokta ka ek adhikar likho.",
-       "a": "Jaankari ka adhikar."
+       "a": "Jaankari ka adhikar.",
+       "marks": 2
       },
       {
-       "q": "Bill kyun maangna chahiye?",
-       "a": "Shikayat aur suraksha ke liye."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Upbhokta ke 6 adhikar likho.",
-       "a": "Suraksha, jaankari, chunav, sunwai, shikayat, shiksha."
+       "a": "Suraksha, jaankari, chunav, sunwai, shikayat, shiksha.",
+       "marks": 2
       },
       {
        "q": "Ek jaagruk upbhokta kaise bane - 5 line.",
-       "a": "Label padhna, bill maangna, shikayat karna, taulna, jaankari lena."
+       "a": "Label padhna, bill maangna, shikayat karna, taulna, jaankari lena.",
+       "marks": 2
       }
      ]
     }
@@ -181,5 +197,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: 6 adhikar aur teen court ke sthar - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

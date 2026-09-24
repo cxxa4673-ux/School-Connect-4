@@ -19,6 +19,16 @@
    "text": "\"Sannimitte varam tyagah\" - samay par kiya tyag behtar."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Sannimitte varam tyagah\" - samay par kiya tyag behtar. Nirnay (decision) lene me samay ki samajh."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Nirnay (decision) lene me samay ki samajh."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Sannimitte varam tyagah\" - samay par kiya tyag behtar. Nirnay (decision) lene me samay ki samajh."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Sannimitte varam tyagah\" - samay par kiya tyag behtar. Nirnay (decision) lene me samay ki samajh."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ka saar apne shabdon me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

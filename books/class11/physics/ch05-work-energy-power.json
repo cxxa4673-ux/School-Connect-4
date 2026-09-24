@@ -15,12 +15,30 @@
    "text": "Work, Energy and Power - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta. Kaam scalar hai."
   },
   {
    "type": "p",
    "text": "Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Zero kaam ka udaharan do.",
+     "a": "Cheez ko utha kar chalna - bal upar, visthapan aage."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Urja sanrakshan: urja na banti hai na nasht hoti hai, keval roop badalti hai - swatantra patan me PE se KE."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "2 kg ki vastu 3 m uchi se girti hai - niche pahunchne par gati urja nikaalo (g = 10).",
+     "a": "KE = mgh = 2 x 10 x 3 = 60 J."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sthitij urja: gravitation ke liye mgh; spring ke liye (1/2)kx^2."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Takraav (collision): elastic me urja aur samveg dono sthir; inelastic me urja ka kuch hissa chala jaata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Kaam-urja pramey se samjhao ki 10 m/s ki gati rukne me kitna kaam chahiye (m = 2 kg).",
+     "a": "W = 0 - 1/2 x 2 x 100 = -100 J."
+    }
+   ]
   },
   {
    "type": "p",
@@ -113,10 +151,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -167,45 +207,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Zero kaam ka udaharan do.",
-       "a": "Cheez ko utha kar chalna - bal upar, visthapan aage."
-      },
-      {
        "q": "Work-energy theorem likho.",
-       "a": "W = KE(final) - KE(initial)."
+       "a": "W = KE(final) - KE(initial).",
+       "marks": 2
       },
       {
        "q": "kWh kis rashi ka unit?",
-       "a": "Urja ka."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "2 kg ki vastu 3 m uchi se girti hai - niche pahunchne par gati urja nikaalo (g = 10).",
-       "a": "KE = mgh = 2 x 10 x 3 = 60 J."
+       "a": "Urja ka.",
+       "marks": 2
       },
       {
        "q": "500 W ka heater 2 ghante chalta hai - kitni urja kharch hui (kWh)?",
-       "a": "0.5 kW x 2 h = 1 kWh."
+       "a": "0.5 kW x 2 h = 1 kWh.",
+       "marks": 2
       },
       {
-       "q": "Kaam-urja pramey se samjhao ki 10 m/s ki gati rukne me kitna kaam chahiye (m = 2 kg).",
-       "a": "W = 0 - 1/2 x 2 x 100 = -100 J."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Bijli bachane ke 3 tarike likho - physics ke hisaab se.",
-       "a": "Shakti kam wale yantra, samay kam, LED."
+       "a": "Shakti kam wale yantra, samay kam, LED.",
+       "marks": 2
       }
      ]
     }
@@ -217,5 +241,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: kaam-urja pramey aur elastic-inelastic takraav me kaam ki jaanch - numerical me pakke."
   }
- ]
+ ],
+ "board_layer": true
 }

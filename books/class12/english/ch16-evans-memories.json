@@ -15,12 +15,30 @@
    "text": "Vistas - 7 aur 8"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "\"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha dena chahta hai."
   },
   {
    "type": "p",
    "text": "Governor (jail adhikari) aur shikshak ke saath tayaari."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Evans ka kaam kya tha?",
+     "a": "Jail me pariksha dena (chatur kaid)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Vyang: kaid ka chatur dimag aur adhikariyon ki laparwahi."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Bama ki shiksha ka sandesh.",
+     "a": "Shiksha se anyay se ladna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +131,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,41 +187,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Evans ka kaam kya tha?",
-       "a": "Jail me pariksha dena (chatur kaid)."
-      },
       {
        "q": "Zitkala-Sa kaisi thi?",
-       "a": "Swabhimani, asanmaan se dukhi."
+       "a": "Swabhimani, asanmaan se dukhi.",
+       "marks": 2
       },
       {
-       "q": "Bama ki shiksha ka sandesh.",
-       "a": "Shiksha se anyay se ladna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "\"Memories of Childhood\" ki dono rachnaon ka varnan likho (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "Samajik anyay ke viruddh shiksha ki shakti samjhao.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Apne bachpan ki ek yaad likho jo tumhe badal gayi (6 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +221,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Evans ka ant aur do aatmkathayein - 5 mark ke sawaal me poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

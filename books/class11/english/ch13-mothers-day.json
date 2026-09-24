@@ -15,12 +15,30 @@
    "text": "Snapshots - 5 (Play)"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "J.B. Priestley ka ek-hank play - Mrs. Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain."
   },
   {
    "type": "p",
    "text": "Pati aur bachche unka kaam karte rahte hain, unhe samman nahi dete."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Personality swap ka matlab?",
+     "a": "vyavhaar ka badal jaana."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Mrs. Pearson ab sateek (assertive) ho jaati hai - kaam khoon (refuse) karti hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Natak ka sandesh likho.",
+     "a": "Ghar ke kaam aur maa ka samman zaroori."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Parivar hairaan hota hai - ab wo unka samman karne lagte hain."
   },
   {
    "type": "p",
    "text": "Play batata hai - ghar ke kaam ka samman aur mahilaon ka yogdan."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Parivar ke vyavhaar me badlav kaise aaya - 6 line.",
+     "a": "Vyavharik upay likho - 3-4 bindu."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +133,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +189,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Personality swap ka matlab?",
-       "a": "vyavhaar ka badal jaana."
-      },
       {
        "q": "Mrs. Pearson ne kya karna band kiya?",
-       "a": "Poore din kaam karna."
+       "a": "Poore din kaam karna.",
+       "marks": 2
       },
-      {
-       "q": "Natak ka sandesh likho.",
-       "a": "Ghar ke kaam aur maa ka samman zaroori."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Ghar ke kaam ka mahatva 100 shabdon me likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
-       "q": "Parivar ke vyavhaar me badlav kaise aaya - 6 line.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Apni maa ke 5 kaam likho jinhe hum aksar bhool jaate hain.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: natak ka sandesh aur Mrs. Pearson ka charitran - 5 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

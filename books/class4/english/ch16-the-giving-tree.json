@@ -19,6 +19,16 @@
    "text": "A tree loved a little boy. Every day the boy came to play, ate its apples and slept in its shade."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What did the boy do in the tree's shade?",
+     "a": "He played and slept."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The boy grew up. \"I need money,\" he said. \"Take my apples and sell them,\" said the tree."
   },
@@ -104,10 +114,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What did the boy do in the tree's shade?",
-       "a": "He played and slept."
-      },
-      {
        "q": "What is the message of the story?",
        "a": "Trees give without asking - be grateful."
       }
@@ -130,5 +136,6 @@
    "title": "Yaad rakho",
    "text": "Ped bina kuch maange dete rehte hain - humein bhi dena seekhna chahiye."
   }
- ]
+ ],
+ "board_layer": true
 }

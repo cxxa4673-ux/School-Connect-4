@@ -19,6 +19,16 @@
    "text": "Ek bachcha aam (mango) ka ped ugata hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Ek bachcha aam (mango) ka ped ugata hai. Beej (seed) se paudha aur paudhe se ped."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Beej (seed) se paudha aur paudhe se ped."
   },
@@ -121,10 +131,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Ek bachcha aam (mango) ka ped ugata hai. Beej (seed) se paudha aur paudhe se ped."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Ek bachcha aam (mango) ka ped ugata hai. Beej (seed) se paudha aur paudhe se ped."
       }
@@ -160,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: chhote vaakya likho - galti kam hogi."
   }
- ]
+ ],
+ "board_layer": true
 }

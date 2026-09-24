@@ -19,6 +19,16 @@
    "text": "Nanha fankar (chhota kalakar) apni kala dikhata hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nanha fankar kya karta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kala ke prakar: naach, sangeet, chitr, kathputli."
   },
@@ -31,12 +41,40 @@
    "text": "Chhoti umar me bada kaam - mehnat se."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Fankar kya hai?   (a) kalakar  (b) kisan  (c) vyapari",
+     "a": "kalakar"
+    },
+    {
+     "q": "Prashansa se kya badhta hai?   (a) hosla  (b) darr  (c) neend",
+     "a": "hosla"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Prashansa (praise) se hosla badhta hai."
   },
   {
    "type": "p",
    "text": "Kala se khushi aur pehchaan milti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aatm-vishwas kyun zaroori?",
+     "a": ""
+    },
+    {
+     "q": "Kala ke 3 prakar likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Nanha fankar kya karta hai?",
-    "Aatm-vishwas kyun zaroori?",
-    "Kala ke 3 prakar likho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Talent show",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Fankar kya hai?",
-       "options": [
-        "kalakar",
-        "kisan",
-        "vyapari"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kala ke prakar?",
        "options": [
         "naach, sangeet, chitr",
         "khel",
         "padhai"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Prashansa se kya badhta hai?",
-       "options": [
-        "hosla",
-        "darr",
-        "neend"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kala par likhte samay udaharan do."
   }
- ]
+ ],
+ "board_layer": true
 }

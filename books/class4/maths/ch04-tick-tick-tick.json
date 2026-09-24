@@ -15,12 +15,50 @@
    "text": "Ghadi ki sui ghoomti hai - samay ka hisaab chalta hai!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ghadi ke chhote kante ko kya kehte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ghadi me chhota kanta ghante batata hai aur bada kanta minute."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 ghante me kitne minute?   (a) 60  (b) 30  (c) 100",
+     "a": "60"
+    },
+    {
+     "q": "Ek din me kitne ghante?   (a) 24  (b) 12  (c) 60",
+     "a": "24"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1 ghante me 60 minute, 1 minute me 60 second hote hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1 ghante me kitne minute hote hain?",
+     "a": ""
+    },
+    {
+     "q": "Tum subah kitne baje uthte ho?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -61,15 +99,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ghadi ke chhote kante ko kya kehte hain?",
-    "1 ghante me kitne minute hote hain?",
-    "Tum subah kitne baje uthte ho?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My day clock",
@@ -94,29 +123,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 ghante me kitne minute?",
-       "options": [
-        "60",
-        "30",
-        "100"
-       ],
-       "answer": 0
-      },
-      {
        "q": "1 minute me kitne second?",
        "options": [
         "60",
         "10",
         "100"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ek din me kitne ghante?",
-       "options": [
-        "24",
-        "12",
-        "60"
        ],
        "answer": 0
       }
@@ -152,5 +163,6 @@
    "title": "Yaad rakho",
    "text": "Samay ka palan karo - ghadi dekh kar kaam shuru karo."
   }
- ]
+ ],
+ "board_layer": true
 }

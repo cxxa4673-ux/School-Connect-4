@@ -19,8 +19,28 @@
    "text": "Watercolour paani se pighalta hai - halka aur paardarshi."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Watercolour and Poster Colour ke bare me ek line likho.",
+     "a": "Watercolour paani se pighalta hai - halka aur paardarshi"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Poster colour gehra aur opaque hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+     "a": "Vyavharik upay likho - 3-4 bindu."
+    }
+   ]
   },
   {
    "type": "p",
@@ -111,10 +131,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Watercolour and Poster Colour ke bare me ek line likho.",
-       "a": "Watercolour paani se pighalta hai - halka aur paardarshi"
-      },
-      {
        "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
        "a": "Ek zaroori shabd: watercolour"
       }
@@ -126,10 +142,6 @@
       {
        "q": "Watercolour and Poster Colour par 5 line likho - kya, kaise aur kyun.",
        "a": "Kaaran ke saath likho - 2-3 bindu do."
-      },
-      {
-       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
       }
      ]
     },
@@ -154,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -23,6 +23,16 @@
    "text": "good morning, sun, that climbs the sky."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kavita me kis-kis ko good morning kaha gaya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Good morning, trees with leaves so green,"
   },
@@ -35,12 +45,40 @@
    "text": "Good morning, mother, father too,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The sun climbs the ___   (a) sky  (b) sea  (c) road",
+     "a": "sky"
+    },
+    {
+     "q": "A morning wish can make a day feel ___   (a) light  (b) heavy  (c) dark",
+     "a": "light"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "good morning, friends, I say to you."
   },
   {
    "type": "p",
    "text": "A morning wish, so small and bright,"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Good morning kehne se kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Tum subah kisko good morning kehte ho?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -57,15 +95,6 @@
     "leaves - patte",
     "bright - chamakdar",
     "wish - shubhkamna"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kavita me kis-kis ko good morning kaha gaya?",
-    "Good morning kehne se kya hota hai?",
-    "Tum subah kisko good morning kehte ho?"
    ]
   },
   {
@@ -94,29 +123,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The sun climbs the ___",
-       "options": [
-        "sky",
-        "sea",
-        "road"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The poem says good morning to ___",
        "options": [
         "birds",
         "cars",
         "trains"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "A morning wish can make a day feel ___",
-       "options": [
-        "light",
-        "heavy",
-        "dark"
        ],
        "answer": 0
       }
@@ -152,5 +163,6 @@
    "title": "Yaad rakho",
    "text": "Ek chhota \"good morning\" kisi ka pura din badal sakta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

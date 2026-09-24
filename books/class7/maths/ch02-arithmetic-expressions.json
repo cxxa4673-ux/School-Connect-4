@@ -15,6 +15,16 @@
    "text": "Jod, ghatav, guna, bhaag - BODMAS ka niyam!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "BODMAS ke saare kadam likho.",
+     "a": "Bracket, Of, Division, Multiplication, Addition, Subtraction."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Arithmetic expression me kaee sankriyayein (operations) hoti hain. Unhe sahi kram me karna zaroori hai."
   },
@@ -122,10 +132,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "BODMAS ke saare kadam likho.",
-       "a": "Bracket, Of, Division, Multiplication, Addition, Subtraction."
-      },
-      {
        "q": "Expression me bracket kyun lagate hain?",
        "a": "Kram badalne ke liye."
       }
@@ -148,5 +154,6 @@
    "title": "Yaad rakho",
    "text": "Pehle bracket, phir guna-bhaag, aakhir me jod-ghatav."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,6 +15,14 @@
    "text": "Snapshots - 2"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Marga Minco ki kahani - ek ladki apni maa ki purani dost (Mrs. Dorling) ke ghar jaati hai."
   },
@@ -23,12 +31,32 @@
    "text": "Yudhh ke samay Mrs. Dorling ne unke ghar se saamaan lekar \"rakh\" liya tha."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ladki ko address kaise mila?",
+     "a": "Maa ke saaman/purane kagazon se."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ladki ko pata chalta hai - wo saamaan ab unke ghar ki shaan ban gaya hai."
   },
   {
    "type": "p",
    "text": "Mrs. Dorling ne usse pehchaana nahi - aur ladki ka bharama (trust) toot jaata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ladki ka manobhaav (psychological state) likho.",
+     "a": "Umeed se vishwasghaat, phir mukti."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +127,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +183,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Ladki ko address kaise mila?",
-       "a": "Maa ke saaman/purane kagazon se."
-      },
-      {
        "q": "Yaadein saamaan me kyun nahi hoti?",
-       "a": "Yaadein mann me hoti hain."
+       "a": "Yaadein mann me hoti hain.",
+       "marks": 2
       },
       {
        "q": "Mrs. Dorling ka vyavhaar kaisa tha?",
-       "a": "Lalchi aur dhokhebaaz."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "\"Cheezein rishton se badhkar nahi hoti\" - 100 shabdon me likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Lalchi aur dhokhebaaz.",
+       "marks": 2
       },
       {
-       "q": "Ladki ka manobhaav (psychological state) likho.",
-       "a": "Umeed se vishwasghaat, phir mukti."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "q": "\"Cheezein rishton se badhkar nahi hoti\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Apni koi purani cheez dekh kar kya yaad aata hai - 5 line.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +217,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: yaadein vs saamaan aur vishwasghaat - 5 mark ka sawaal."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,6 +15,14 @@
    "text": "First Flight - Prose 5"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\"."
   },
@@ -23,12 +31,32 @@
    "text": "Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Coorg ke log kaise hain?",
+     "a": "Veer, mehnati, hospitality wale."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Unke paau (bread) ke bina khushi adhoori - shaadi, tyohaar, sab ka saath."
   },
   {
    "type": "p",
    "text": "Coorg (Karnataka ka \"Scotland\"): hariyali, kaapi ke bagaan, aur Kodavu ka shaandar log."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Teen anuchhedon ka saar apne shabdon me likho (150 shabd).",
+     "a": "Saar: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,10 +132,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -158,45 +188,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apne kshetra ki ek khaas cheez likho (khaana, tyohaar, fasal) aur 6 line me uski tareef karo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Chai ke bagaan me kaam kaise hota hai - 4 line likho.",
+         "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai.",
+         "marks": 2
+        },
+        {
+         "q": "Apni manzil (pahad/samundar/shahar) ka varnan 5 line me likho.",
+         "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Goa ke pader kaun sa bread banate the?",
-       "a": "Paau aur bol."
-      },
-      {
-       "q": "Coorg ke log kaise hain?",
-       "a": "Veer, mehnati, hospitality wale."
+       "a": "Paau aur bol.",
+       "marks": 2
       },
       {
        "q": "Chai kaise phaili?",
-       "a": "China se duniya me."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Teen anuchhedon ka saar apne shabdon me likho (150 shabd).",
-       "a": "Saar: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+       "a": "China se duniya me.",
+       "marks": 2
       },
       {
        "q": "Bharat ki vividhta par 8-10 line likho.",
-       "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Apni manzil (pahad/samundar/shahar) ka varnan 5 line me likho.",
-       "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
-      },
-      {
-       "q": "Chai ke bagaan me kaam kaise hota hai - 4 line likho.",
-       "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+       "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai.",
+       "marks": 2
       }
      ]
     }
@@ -208,5 +242,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: teen bhaagon ke naam aur sthaan - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

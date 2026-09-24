@@ -15,12 +15,30 @@
    "text": "Hornbill - Prose 3"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana."
   },
   {
    "type": "p",
    "text": "Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mummy kya hoti hai?",
+     "a": "Mare hue raja ka surakshit shareer."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "CT scan se pata chala - pichhli haddi (leg) tooti thi, infection ho gaya."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Tut ki khoj ne itihaas me kya joda - 100 shabdon me likho.",
+     "a": "Vyavharik upay likho - 3-4 bindu."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Tut ke samay me kya hua - uske pita ne Akhenaten ki soch badli."
   },
   {
    "type": "p",
    "text": "Mummy ko nikalne se pehle kai vidhi (rituals) aur vivaad hue."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Vigyan aur puratatv (archaeology) ka saath samjhao.",
+     "a": "CT, DNA aur dating techniques."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +133,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +189,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Mummy kya hoti hai?",
-       "a": "Mare hue raja ka surakshit shareer."
-      },
-      {
        "q": "CT scan se kya fayda?",
-       "a": "Shareerandhar (internal) bina khole dekhna."
+       "a": "Shareerandhar (internal) bina khole dekhna.",
+       "marks": 2
       },
       {
        "q": "Pharaoh ka matlab?",
-       "a": "Misr ka raja."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Tut ki khoj ne itihaas me kya joda - 100 shabdon me likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Misr ka raja.",
+       "marks": 2
       },
       {
-       "q": "Vigyan aur puratatv (archaeology) ka saath samjhao.",
-       "a": "CT, DNA aur dating techniques."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Apne kshetra ke kisi purane smarak ke baare me 5 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Tut ki maut ke kaaran aur khoj ke tathya - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

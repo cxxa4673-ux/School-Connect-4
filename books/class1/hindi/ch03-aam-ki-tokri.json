@@ -19,6 +19,16 @@
    "text": "Tokri (basket) me aam bhare jaate hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Tokri (basket) me aam bhare jaate hain. Tokri me kitne aam? Ginti (counting) seekho."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Tokri me kitne aam? Ginti (counting) seekho."
   },
@@ -121,10 +131,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Tokri (basket) me aam bhare jaate hain. Tokri me kitne aam? Ginti (counting) seekho."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Tokri (basket) me aam bhare jaate hain. Tokri me kitne aam? Ginti (counting) seekho."
       }
@@ -160,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: ginti likh kar abhyas karo."
   }
- ]
+ ],
+ "board_layer": true
 }

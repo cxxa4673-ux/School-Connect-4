@@ -19,6 +19,16 @@
    "text": "Helen Keller was born in America in 1880. She was a healthy baby."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why could Helen not see or hear?",
+     "a": "She fell very ill when she was two."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "When she was two, she fell very ill. After that she could not see or hear."
   },
@@ -108,10 +118,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why could Helen not see or hear?",
-       "a": "She fell very ill when she was two."
-      },
-      {
        "q": "What did Helen become?",
        "a": "A writer and the first deaf-blind college graduate."
       }
@@ -134,5 +140,6 @@
    "title": "Yaad rakho",
    "text": "Himmat aur mehnat se badi mushkil bhi paar hoti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

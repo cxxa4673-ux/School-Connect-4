@@ -15,6 +15,16 @@
    "text": "Kabaadi wala purani cheezein le jaata hai - aur poora hisaab karta hai!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "2 kg loha aur 3 kg akhbar ka kul daam kitna (12 aur 8 rupaye)?",
+     "a": "24 + 24 = 48 rupaye."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kabaadi wale bhaiya loki (paper), loha, plastic aur purane bartan tole (weigh) karke kharidte hain."
   },
@@ -122,10 +132,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "2 kg loha aur 3 kg akhbar ka kul daam kitna (12 aur 8 rupaye)?",
-       "a": "24 + 24 = 48 rupaye."
-      },
-      {
        "q": "Kabaad bechne ka ek faayda likho.",
        "a": "Purani cheez ka recycle hota hai aur safai rehti hai."
       }
@@ -148,5 +154,6 @@
    "title": "Yaad rakho",
    "text": "Kabaad bech kar paisa kama sakte hain - aur safai bhi rahti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

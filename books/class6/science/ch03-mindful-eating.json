@@ -19,6 +19,16 @@
    "text": "Swasth rehne ke liye santulit aahar chahiye - anaj, dal, sabzi, phal, doodh aur paani."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Santulit aahar kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khaane me milte hain: oorja dene wale (carbohydrate, fat), badan banane wale (protein), bachav karne wale (vitamin, mineral) aur fibre (pachan ke liye)."
   },
@@ -31,12 +41,40 @@
    "text": "Mindful eating: dhyan se, aaram se, chaba kar khaana; TV/mobile dekh kar nahi."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Protein ka kaam?   (a) badan banana  (b) oorja  (c) paani",
+     "a": "badan banana"
+    },
+    {
+     "q": "Nashta skip karne se?   (a) kamzori  (b) taakat  (c) kuch nahi",
+     "a": "kamzori"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Din me kam se kam 8 glass paani piyo; junk food aur cold drink kam karo."
   },
   {
    "type": "p",
    "text": "Nashta skip karna galat hai - nashta din ka sabse zaroori khaana hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Vitamin C ki kami se kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Mindful eating ka matlab kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -78,15 +116,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Santulit aahar kya hai?",
-    "Vitamin C ki kami se kya hota hai?",
-    "Mindful eating ka matlab kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My food diary",
@@ -111,29 +140,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Protein ka kaam?",
-       "options": [
-        "badan banana",
-        "oorja",
-        "paani"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Amla kis vitamin ka srot?",
        "options": [
         "C",
         "A",
         "D"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Nashta skip karne se?",
-       "options": [
-        "kamzori",
-        "taakat",
-        "kuch nahi"
        ],
        "answer": 0
       }
@@ -169,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Dhyan se khao, achha khao - sehat apne aap aayegi."
   }
- ]
+ ],
+ "board_layer": true
 }

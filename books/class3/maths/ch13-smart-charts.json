@@ -15,8 +15,36 @@
    "text": "Kaun se phool sabse zyada? Chart banao aur turant dekho!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Table me sabse zyada kaun sa fal hai?   (a) aam  (b) kela  (c) angoor",
+     "a": "aam"
+    },
+    {
+     "q": "Data ka matlab:   (a) jaankari  (b) rang  (c) khel",
+     "a": "jaankari"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jaankari ikattha karke table ya chart me likhna \"data handling\" hai. Chart ke baad sabse zyada aur kam turant dikh jaata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Seb aur angoor milakar kitne bachche?",
+     "a": ""
+    },
+    {
+     "q": "Tum chaart kaise banaoge?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -54,15 +82,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sabse zyada pasandeeda fal kaun sa?",
-    "Seb aur angoor milakar kitne bachche?",
-    "Tum chaart kaise banaoge?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Class survey",
@@ -88,29 +107,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Table me sabse zyada kaun sa fal hai?",
-       "options": [
-        "aam",
-        "kela",
-        "angoor"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Sabse kam kitne bachche?",
        "options": [
         "3",
         "5",
         "9"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Data ka matlab:",
-       "options": [
-        "jaankari",
-        "rang",
-        "khel"
        ],
        "answer": 0
       }
@@ -155,5 +156,6 @@
    "title": "Yaad rakho",
    "text": "Data se pata chalta hai ki kaun aage hai aur kaun peeche."
   }
- ]
+ ],
+ "board_layer": true
 }

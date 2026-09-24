@@ -15,12 +15,50 @@
    "text": "Ek kilo loha aur ek kilo rui - dono barabar wazan ke!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1 litre paani ka wazan kitna?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Wazan aur aayatan (volume) alag cheezein hain. 1 litre paani ka wazan 1 kg hota hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 litre paani ka wazan?   (a) 1 kg  (b) 100 g  (c) 10 kg",
+     "a": "1 kg"
+    },
+    {
+     "q": "Volume kaise nikalte hain?   (a) lambai x chaurai x unchai  (b) lambai + chaurai  (c) wazan x 2",
+     "a": "lambai x chaurai x unchai"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bade dabbe ka aayatan = lambai x chaurai x unchai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aayatan kaise nikalte hain?",
+     "a": ""
+    },
+    {
+     "q": "Ek bada aur ek chhota bag - kaun bhara lagega?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "1 litre paani ka wazan kitna?",
-    "Aayatan kaise nikalte hain?",
-    "Ek bada aur ek chhota bag - kaun bhara lagega?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Weight guess",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 litre paani ka wazan?",
-       "options": [
-        "1 kg",
-        "100 g",
-        "10 kg"
-       ],
-       "answer": 0
-      },
-      {
        "q": "2 m x 3 m x 1 m dabbe ka aayatan?",
        "options": [
         "6 cubic m",
         "5 cubic m",
         "7 cubic m"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Volume kaise nikalte hain?",
-       "options": [
-        "lambai x chaurai x unchai",
-        "lambai + chaurai",
-        "wazan x 2"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Wazan aur aayatan dono naap hain - par alag cheezon ke liye."
   }
- ]
+ ],
+ "board_layer": true
 }

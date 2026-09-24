@@ -15,6 +15,16 @@
    "text": "Boond-boond se sagar banta hai - aur boond-boond bachane se desh!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Paani bachane ka ek tarika likho.",
+     "a": "Tap band rakhna / baalti se nahana."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paani bahut zaroori hai par bahut kam milta hai. Hum aise tarike apna sakte hain jinse paani bache - baalti se nahana, tap band rakhna, barsaat ka paani jama karna."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Paani bachane ka ek tarika likho.",
-       "a": "Tap band rakhna / baalti se nahana."
-      },
-      {
        "q": "Kya paani kabhi khatam ho sakta hai?",
        "a": "Haan, isliye bachana zaroori hai."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Har boond bachao - boond-boond se hi sagar bachta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

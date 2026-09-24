@@ -19,6 +19,16 @@
    "text": "Roshni seedhi rekha me chalti hai (rectilinear propagation) - isliye chhaya banti hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Umbra aur penumbra me farak batao.",
+     "a": "Umbra bilkul kaali chhaya, penumbra halki chhaya."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chhaya ke prakar: sanku-chhaya (umbra, bilkul kaali) aur upachhaya (penumbra, halki)."
   },
@@ -109,10 +119,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Umbra aur penumbra me farak batao.",
-       "a": "Umbra bilkul kaali chhaya, penumbra halki chhaya."
-      },
-      {
        "q": "Avatal darpan kaisa hota hai?",
        "a": "Andar dhansaa hua (concave)."
       }
@@ -135,5 +141,6 @@
    "title": "Yaad rakho",
    "text": "Roshni seedhi chalti hai - isi se chhaya aur pratibimb bante hain."
   }
- ]
+ ],
+ "board_layer": true
 }

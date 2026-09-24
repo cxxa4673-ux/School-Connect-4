@@ -15,12 +15,30 @@
    "text": "Vistas - 5"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "John Updike ki kahani - Jack apni beti Jo ko kahani sunata hai."
   },
   {
    "type": "p",
    "text": "Kahani me Roger Skunk (badbu wala skunk) ki durgandh ka ilaaj."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Jo ka kaaran kya tha?",
+     "a": "Wo maa ko galat samajhti hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +113,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +169,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Skunk ka kya matlab?",
-       "a": "Badbu wala jaanvar."
-      },
-      {
-       "q": "Jo ka kaaran kya tha?",
-       "a": "Wo maa ko galat samajhti hai."
+       "a": "Badbu wala jaanvar.",
+       "marks": 2
       },
       {
        "q": "Jack ki kahani ka ant kaisa?",
-       "a": "Maa ki jeet, Jo ka gussa."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Maa ki jeet, Jo ka gussa.",
+       "marks": 2
+      },
       {
        "q": "Jo aur Jack ke rishte ka varnan likho (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "Bachche aur maa-baap ke farak (generation gap) samjhao.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Apne chhote bhai/behen ko ek kahani sunao aur 5 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +208,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Jo ka gussa aur Jack ki majboori - 5 mark me."
   }
- ]
+ ],
+ "board_layer": true
 }

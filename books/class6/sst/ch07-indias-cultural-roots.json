@@ -19,12 +19,50 @@
    "text": "Bharat ki sanskritik jadein bahut gehari hain. Sabse puraani jaankari Vedon me hai - Rigveda, Samaveda, Yajurveda, Atharvaveda."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Char Ved ke naam likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Upanishad, Puran aur do mahakavya - Ramayan aur Mahabharat - hamari parampara ke bade stambh hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sabse puraana Ved?   (a) Rigveda  (b) Samaveda  (c) Yajurveda",
+     "a": "Rigveda"
+    },
+    {
+     "q": "Sangam sahitya kis bhasha me hai?   (a) Tamil  (b) Hindi  (c) Bengali",
+     "a": "Tamil"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bhasha ke kshetra me Sanskrit, Pali, Prakrit aur Tamil jaise puraane bhashaayein hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Do mahakavya kaun se hain?",
+     "a": ""
+    },
+    {
+     "q": "Bharatiya ganit me kya yogdan raha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -60,15 +98,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Char Ved ke naam likho.",
-    "Do mahakavya kaun se hain?",
-    "Bharatiya ganit me kya yogdan raha?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Family heritage",
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Sabse puraana Ved?",
-       "options": [
-        "Rigveda",
-        "Samaveda",
-        "Yajurveda"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Shunya ka yogdan kis kshetra me?",
        "options": [
         "ganit",
         "sangeet",
         "khel"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Sangam sahitya kis bhasha me hai?",
-       "options": [
-        "Tamil",
-        "Hindi",
-        "Bengali"
        ],
        "answer": 0
       }
@@ -151,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Apni sanskriti jaanne se apni jadein mazboot hoti hain."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -27,6 +27,20 @@
    "text": "Buddhi (cleverness) se bachta hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chuha kya shararat karta hai?",
+     "a": ""
+    },
+    {
+     "q": "Billi ka kya hua?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kahani me hasya aur shararat."
   },
@@ -63,14 +77,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Chuha kya shararat karta hai?",
-    "Billi ka kya hua?"
    ]
   },
   {
@@ -160,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: jaanvaron ki kahani me unki aadat likho."
   }
- ]
+ ],
+ "board_layer": true
 }

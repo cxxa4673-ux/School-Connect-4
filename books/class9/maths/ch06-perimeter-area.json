@@ -15,8 +15,26 @@
    "text": "Ghere ki lambai aur andar ki jagah."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai."
+  },
+  {
    "type": "p",
    "text": "Parimap (perimeter) matlab kisi aakar ke kinare ki kul lambai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek triangle ki bhujaayein 13, 14, 15 hain - Heron sutra se area nikaalo.",
+     "a": "s = 21; area = sqrt(21x8x7x6) = 84."
+    }
+   ]
   },
   {
    "type": "p",
@@ -115,10 +133,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -169,53 +189,64 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apne kamre ki lambai aur chaurai naapo. Area aur parimap nikaalo. 25 cm x 25 cm tile se kitne lagege?  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun khet me beej ki matra area se tay hoti hai - 3 line likho.",
+         "a": "Beej har square meter me nishchit matra me boya jaata hai.",
+         "marks": 2
+        },
+        {
+         "q": "Ek aayat ka parimap 40 m hai aur lambai chaurai se 4 m zyada. Maap nikaalo.",
+         "a": "l + b = 20; l = b + 4 -> b = 8, l = 12.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "20 m x 15 m khet ka area?",
-       "a": "300 m^2."
+       "a": "300 m^2.",
+       "marks": 2
       },
       {
        "q": "Varg ka area 49 - bhuja?",
-       "a": "7."
+       "a": "7.",
+       "marks": 2
       },
       {
        "q": "Heron me a=3,b=4,c=5 to s?",
-       "a": "6."
+       "a": "6.",
+       "marks": 2
       },
       {
        "q": "Ring ka area ka sutra likho.",
-       "a": "pi (R^2 - r^2)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ek triangle ki bhujaayein 13, 14, 15 hain - Heron sutra se area nikaalo.",
-       "a": "s = 21; area = sqrt(21x8x7x6) = 84."
+       "a": "pi (R^2 - r^2).",
+       "marks": 2
       },
       {
        "q": "Ek 10 m x 8 m kamre me 2 m x 2 m ke tile lagane hain - kitne chahiye?",
-       "a": "80/4 = 20 tiles."
+       "a": "80/4 = 20 tiles.",
+       "marks": 2
       },
       {
        "q": "Vishrit rekha (fencing) ke liye khet ka parimap (25 m x 18 m) nikaalo.",
-       "a": "86 m."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek aayat ka parimap 40 m hai aur lambai chaurai se 4 m zyada. Maap nikaalo.",
-       "a": "l + b = 20; l = b + 4 -> b = 8, l = 12."
-      },
-      {
-       "q": "Kyun khet me beej ki matra area se tay hoti hai - 3 line likho.",
-       "a": "Beej har square meter me nishchit matra me boya jaata hai."
+       "a": "86 m.",
+       "marks": 2
       }
      ]
     }
@@ -227,5 +258,6 @@
    "title": "Yaad rakho",
    "text": "Perimeter = bahar ka ghera; Area = andar ki jagah."
   }
- ]
+ ],
+ "board_layer": true
 }

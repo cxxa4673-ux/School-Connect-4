@@ -15,12 +15,30 @@
    "text": "The d- and f-Block Elements - board pattern: concept + equation + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai."
+  },
+  {
    "type": "p",
    "text": "d-block (transition) elements - 3d, 4d, 5d shreni; f-block (inner transition) - lanthanide aur actinide."
   },
   {
    "type": "p",
    "text": "Transition elements ke gun: ashuddh (variable) oxidation avastha, rang, chumbakatva, catalysing."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Transition element ka matlab likho.",
+     "a": "d-shell adhura bhara hua."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Ashuddh oxidation - Fe: +2, +3; Mn: +2 se +7."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Transition elements ke 5 gun likho.",
+     "a": "Variable oxidation, rang, chumbakatva, catalysis, alloy."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Lanthanide sankuchan (contraction) aur uske prabhav."
   },
   {
    "type": "p",
    "text": "KMnO4 (permanganate) aur K2Cr2O7 (dichromate) - banane ke tarike aur upyog."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Lanthanide sankuchan ke prabhav likho.",
+     "a": "Trijya me chhota antar, rashayan me samanata."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Transition element ka matlab likho.",
-       "a": "d-shell adhura bhara hua."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Gharelu cheezein jaise haldi, gulab jal, iron ka keel - kis ka rang kaise badalta hai? 5 line.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Gharelu 3 cheezein jisme transition metal - 4 line.",
+         "a": "Steel ka bartan, taamba ka taar, iron ki keel.",
+         "marks": 2
+        },
+        {
+         "q": "KMnO4 banane ki vidhi likho (5 line).",
+         "a": "MnO2 se alkaline oxidation.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Lanthanide sankuchan ka kaaran.",
-       "a": "Nucleus ka aavesh badhna aur 4f ka kamzor parichhan."
+       "a": "Nucleus ka aavesh badhna aur 4f ka kamzor parichhan.",
+       "marks": 2
       },
       {
        "q": "K2Cr2O7 ka ek upyog.",
-       "a": "Oxidising agent."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Transition elements ke 5 gun likho.",
-       "a": "Variable oxidation, rang, chumbakatva, catalysis, alloy."
-      },
-      {
-       "q": "KMnO4 banane ki vidhi likho (5 line).",
-       "a": "MnO2 se alkaline oxidation."
-      },
-      {
-       "q": "Lanthanide sankuchan ke prabhav likho.",
-       "a": "Trijya me chhota antar, rashayan me samanata."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Gharelu 3 cheezein jisme transition metal - 4 line.",
-       "a": "Steel ka bartan, taamba ka taar, iron ki keel."
+       "a": "Oxidising agent.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +246,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: transition element ke gun aur KMnO4/K2Cr2O7 - board me poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

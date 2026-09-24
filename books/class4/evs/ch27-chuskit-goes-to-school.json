@@ -15,6 +15,16 @@
    "text": "Chuskit wheelchair par hai - par uske sapne bade hain!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Chuskit ko pehle kis cheez se dikkat thi?",
+     "a": "Seerhiyan aur patthar wala raasta."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chuskit Ladakh me rehti hai. Chhoti umar me ek durghatna me uske pair chalne band ho gaye."
   },
@@ -96,10 +106,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Chuskit ko pehle kis cheez se dikkat thi?",
-       "a": "Seerhiyan aur patthar wala raasta."
-      },
-      {
        "q": "Sabke liye school aasan banane ke liye kya chahiye?",
        "a": "Ramp, chauda darwaza, sahara."
       }
@@ -122,5 +128,6 @@
    "title": "Yaad rakho",
    "text": "Sabke liye suvidha banane se sab padh paate hain - milkar koshish karo."
   }
- ]
+ ],
+ "board_layer": true
 }

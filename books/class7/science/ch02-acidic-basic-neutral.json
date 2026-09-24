@@ -19,6 +19,16 @@
    "text": "Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Acid aur base me kya farak hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda."
   },
@@ -27,8 +37,36 @@
    "text": "Jo na amliya na kshaariya hon, wo udasin (neutral) hain - paani, namak ka ghol."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Nimbu ka ras kis prakar ka hai?   (a) amliya  (b) kshaariya  (c) udasin",
+     "a": "amliya"
+    },
+    {
+     "q": "Acid + base se kya banta hai?   (a) salt aur paani  (b) sirf gas  (c) sirf acid",
+     "a": "salt aur paani"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Acid aur base milne par lavan (salt) aur paani banta hai - ise udasinikaran kehte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Litmus paper kis kaam aata hai?",
+     "a": ""
+    },
+    {
+     "q": "Acid aur base milne par kya banta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -65,15 +103,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Acid aur base me kya farak hai?",
-    "Litmus paper kis kaam aata hai?",
-    "Acid aur base milne par kya banta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Kitchen test",
@@ -99,29 +128,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Nimbu ka ras kis prakar ka hai?",
-       "options": [
-        "amliya",
-        "kshaariya",
-        "udasin"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Laal litmus kis me neela hota hai?",
        "options": [
         "base",
         "acid",
         "neutral"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Acid + base se kya banta hai?",
-       "options": [
-        "salt aur paani",
-        "sirf gas",
-        "sirf acid"
        ],
        "answer": 0
       }
@@ -157,5 +168,6 @@
    "title": "Yaad rakho",
    "text": "Tez acid/base ko haath mat lagao - safety pehle."
   }
- ]
+ ],
+ "board_layer": true
 }

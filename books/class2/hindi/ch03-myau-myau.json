@@ -19,8 +19,28 @@
    "text": "Billi (cat) ki aawaz myau-myau."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Billi ke bachche ko kya kehte hain?",
+     "a": "Billi ka bachcha (kitten)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Billi ka bachcha (kitten) chhota aur pyara."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "5 jaanvar aur unki aawaz likho.",
+     "a": "Billi (cat) ki aawaz myau-myau. Billi ka bachcha (kitten) chhota aur pyara."
+    }
+   ]
   },
   {
    "type": "p",
@@ -115,10 +135,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Billi ke bachche ko kya kehte hain?",
-       "a": "Billi ka bachcha (kitten)."
-      },
-      {
        "q": "Kutte ki aawaz likho.",
        "a": "Bhow-bhow."
       }
@@ -130,10 +146,6 @@
       {
        "q": "Billi par 3 line likho.",
        "a": "Billi ka arth: myau-myau."
-      },
-      {
-       "q": "5 jaanvar aur unki aawaz likho.",
-       "a": "Apne shabdon me likho: Billi (cat) ki aawaz myau-myau. Billi ka bachcha (kitten) chhota aur pyara."
       }
      ]
     },
@@ -154,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: jaanvaron ki aawaz nakal se yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

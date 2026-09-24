@@ -23,6 +23,16 @@
    "text": "Padarthon ke gun: kathorta (hardness), lachilapan (flexibility), chalak (transparent) aur kuchh (opaque), chhiddar (porous)."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Loha kis kaam aata hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Lakdi halki aur aasani se kaati ja sakti hai - isliye furniture banta hai."
   },
@@ -35,12 +45,40 @@
    "text": "Plastic paani se bachata hai, halka hai, par jalne par zeherila dhuan deta hai - isliye kam karna chahiye."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Pul kis padarth se banta hai?   (a) loha  (b) kapda  (c) lakdi",
+     "a": "loha"
+    },
+    {
+     "q": "Jalne par zeherila dhuan?   (a) plastic  (b) lakdi  (c) kapda",
+     "a": "plastic"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kapda halka, malleable aur hawa aane deta hai - hum ise pehnte hain."
   },
   {
    "type": "p",
    "text": "Kaanch, mitti aur dhaatu - sab ke alag-alag gun hain; sahi jagah sahi padarth ka istemaal karo."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kaanch ke do gun likho.",
+     "a": ""
+    },
+    {
+     "q": "Plastic ka nuksaan kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -82,15 +120,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Loha kis kaam aata hai?",
-    "Kaanch ke do gun likho.",
-    "Plastic ka nuksaan kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Material sort",
@@ -115,29 +144,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Pul kis padarth se banta hai?",
-       "options": [
-        "loha",
-        "kapda",
-        "lakdi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Hawa aane deta hai?",
        "options": [
         "kapda",
         "plastic",
         "loha"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Jalne par zeherila dhuan?",
-       "options": [
-        "plastic",
-        "lakdi",
-        "kapda"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Sahi kaam ke liye sahi padarth chuno."
   }
- ]
+ ],
+ "board_layer": true
 }

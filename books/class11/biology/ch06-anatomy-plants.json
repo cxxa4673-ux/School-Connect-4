@@ -15,12 +15,30 @@
    "text": "Anatomy of Flowering Plants - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Uttak (tissue) kya hai - saman koshikaon ka samooh."
   },
   {
    "type": "p",
    "text": "Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Uttak ki paribhasha likho.",
+     "a": "Saman koshikaon ka samooh jo vishesh kaam karta hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Sanyukt (complex) uttak: xylem (paani le jaata hai) aur phloem (khana le jaata hai)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Cork kya karta hai?",
+     "a": "Paani aur rog se raksha."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Epidermis, periderm aur cork (kaapu) - bahari raksha."
   },
   {
    "type": "p",
    "text": "Ek-beejpatri (monocot) aur do-beejpatri (dicot) jad aur tana me farak."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Secondary growth ka varnan karo (6 line).",
+     "a": "Cambium se naye xylem-phloem; tana mota."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +193,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Uttak ki paribhasha likho.",
-       "a": "Saman koshikaon ka samooh jo vishesh kaam karta hai."
-      },
       {
        "q": "Sclerenchyma ke gun likho.",
-       "a": "Sakht deewar, ghan (dead) koshikayein."
+       "a": "Sakht deewar, ghan (dead) koshikayein.",
+       "marks": 2
       },
-      {
-       "q": "Cork kya karta hai?",
-       "a": "Paani aur rog se raksha."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Monocot aur dicot tana me 5 farak likho.",
-       "a": "Vascular bundles ka bichhav, cambium, pith, xylem ka aakar."
+       "a": "Vascular bundles ka bichhav, cambium, pith, xylem ka aakar.",
+       "marks": 2
       },
       {
-       "q": "Secondary growth ka varnan karo (6 line).",
-       "a": "Cambium se naye xylem-phloem; tana mota."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Ek podhe ke tane ka chhota transverse section banao aur bhaag likho.",
-       "a": "Apne shabdon me likho: Uttak (tissue) kya hai - saman koshikaon ka samooh. Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary)."
+       "a": "Apne shabdon me likho: Uttak (tissue) kya hai - saman koshikaon ka samooh. Vibhajan (meristematic) uttak: shirsh (apical), visthapit (lateral, cambium), aur adhaar (intercalary).",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +222,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: xylem-phloem ke kaam aur monocot-dicot farak - dono zaroori."
   }
- ]
+ ],
+ "board_layer": true
 }

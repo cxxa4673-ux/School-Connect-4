@@ -15,8 +15,36 @@
    "text": "Bade number wale sawaal, kahani ke saath - ganit mazedar lagta hai!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "320 - 145 = ?   (a) 165  (b) 175  (c) 185",
+     "a": "175"
+    },
+    {
+     "q": "450 + ___ = 600   (a) 150  (b) 250  (c) 350",
+     "a": "150"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kahani wale sawaal me pehle likho: kitne the, kitne aaye, kitne gaye. Phir jod ya ghatav karo."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "125 + 275 ka jawaab batao.",
+     "a": ""
+    },
+    {
+     "q": "Missing number: 450 + ___ = 600",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "bullets",
@@ -24,15 +52,6 @@
     "Raju ke paas 320 rupaye the. Usne 145 ka khel khareeda -> 320 - 145 = 175 rupaye bache.",
     "Ek bag me 250 santre the. 125 aur daale -> 250 + 125 = 375 santre.",
     "Class me 480 kitabein thi. 156 baant di -> 480 - 156 = 324 kitabein bachi."
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Aapke paas 200 hai, 75 kharch hua - kitna bacha?",
-    "125 + 275 ka jawaab batao.",
-    "Missing number: 450 + ___ = 600"
    ]
   },
   {
@@ -60,15 +79,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "320 - 145 = ?",
-       "options": [
-        "165",
-        "175",
-        "185"
-       ],
-       "answer": 1
-      },
-      {
        "q": "250 + 125 = ?",
        "options": [
         "365",
@@ -76,15 +86,6 @@
         "385"
        ],
        "answer": 1
-      },
-      {
-       "q": "450 + ___ = 600",
-       "options": [
-        "150",
-        "250",
-        "350"
-       ],
-       "answer": 0
       }
      ]
     },
@@ -131,5 +132,6 @@
    "title": "Yaad rakho",
    "text": "Sawaal dhyaan se padho - \"aaye\" ka matlab jod, \"gaye\" ka matlab ghatav."
   }
- ]
+ ],
+ "board_layer": true
 }

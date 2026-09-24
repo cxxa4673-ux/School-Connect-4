@@ -19,6 +19,16 @@
    "text": "Ek dak-sevak (postman) ki zubani apni kahani."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dakiye ka kaam kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Roz gaon-gaon chitthi pahunchana - mehnat aur zimmedari."
   },
@@ -31,12 +41,40 @@
    "text": "Logon ki khushi dekhte hi thakan door."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Dakiya kya pahunchata hai?   (a) chitthi  (b) sabzi  (c) kitab",
+     "a": "chitthi"
+    },
+    {
+     "q": "Nishtha ka matlab?   (a) lagan  (b) aalas  (c) krodh",
+     "a": "lagan"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chhota kaam bhi bada hota hai - samman ka haq."
   },
   {
    "type": "p",
    "text": "Imaandaari (honesty) aur nishtha (dedication)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Mushkil mausam me kaam kaise karta hai?",
+     "a": ""
+    },
+    {
+     "q": "Kahani ka sandesh?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Dakiye ka kaam kya hai?",
-    "Mushkil mausam me kaam kaise karta hai?",
-    "Kahani ka sandesh?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Thank a worker",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Dakiya kya pahunchata hai?",
-       "options": [
-        "chitthi",
-        "sabzi",
-        "kitab"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Dakiye ka kaam kaisa?",
        "options": [
         "mehnati",
         "aasaan",
         "bekaar"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Nishtha ka matlab?",
-       "options": [
-        "lagan",
-        "aalas",
-        "krodh"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: patra ke patra ki zubani likho - pratham purush me."
   }
- ]
+ ],
+ "board_layer": true
 }

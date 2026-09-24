@@ -19,6 +19,16 @@
    "text": "\"Jalate chalo\" - andhere ko door karne ka sandesh."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Gyaan kaise badhta hai?",
+     "a": "Padhai aur mehnat se."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Gyaan ka deepak roshni deta hai."
   },
@@ -122,10 +132,6 @@
       {
        "q": "Prerna ka matlab likho.",
        "a": "Hosla dena."
-      },
-      {
-       "q": "Gyaan kaise badhta hai?",
-       "a": "Padhai aur mehnat se."
       }
      ]
     },
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ka mool bhav ek line me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

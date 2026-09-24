@@ -23,6 +23,16 @@
    "text": "carries his house along."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kachhua kya apne saath le kar chalta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "He goes for a walk"
   },
@@ -35,6 +45,20 @@
    "text": "Then he climbs a rock,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The turtle carries his ___ along.   (a) house  (b) bag  (c) ball",
+     "a": "house"
+    },
+    {
+     "q": "The turtle slides down from a ___   (a) rock  (b) tree  (c) cloud",
+     "a": "rock"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "and slides down with a bump!"
   },
@@ -43,17 +67,22 @@
    "text": "He is not fast, but he is happy"
   },
   {
-   "type": "p",
-   "text": "as he takes a little jump."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Kachhua kya apne saath le kar chalta hai?",
-    "Kachhua tez chalta hai ya dheere?",
-    "Wo kya gaa raha hai?"
+    {
+     "q": "Kachhua tez chalta hai ya dheere?",
+     "a": ""
+    },
+    {
+     "q": "Wo kya gaa raha hai?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "as he takes a little jump."
   },
   {
    "type": "keywords",
@@ -92,29 +121,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The turtle carries his ___ along.",
-       "options": [
-        "house",
-        "bag",
-        "ball"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The turtle is very ___",
        "options": [
         "slow",
         "fast",
         "big"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The turtle slides down from a ___",
-       "options": [
-        "rock",
-        "tree",
-        "cloud"
        ],
        "answer": 0
       }
@@ -154,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Dheere chalna koi kamzori nahi - apni raftaar se aage badho."
   }
- ]
+ ],
+ "board_layer": true
 }

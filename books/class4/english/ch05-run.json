@@ -19,6 +19,16 @@
    "text": "Run in the morning, run in the noon,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "When does the poem ask us to run?",
+     "a": "In the morning and at noon."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "run with the wind and the big silver moon."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "When does the poem ask us to run?",
-       "a": "In the morning and at noon."
-      },
-      {
        "q": "What does running do for our body?",
        "a": "It keeps us fit and strong."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Roz khelo aur daudo - sehat banati hai."
   }
- ]
+ ],
+ "board_layer": true
 }

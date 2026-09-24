@@ -19,6 +19,16 @@
    "text": "Ped ki zubani nibandh - wo kya kehta hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ped kya-kya deta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ped sabko deta hai - phal, chhaya, oxygen, lakdi."
   },
@@ -33,6 +43,20 @@
   {
    "type": "p",
    "text": "Van mahotsav aur ped bachao aandolan."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ped katne se kya hani?",
+     "a": ""
+    },
+    {
+     "q": "Ped bachane ke 3 tarike?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -61,15 +85,6 @@
    "widths": [
     170,
     313
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ped kya-kya deta hai?",
-    "Ped katne se kya hani?",
-    "Ped bachane ke 3 tarike?"
    ]
   },
   {
@@ -159,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: nibandh me bhumika, vishay aur upasanghar likho."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Paisa samajhdaari se - bachat, budget aur nivesh!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai."
   },
   {
    "type": "p",
    "text": "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Need aur want me farak likho.",
+     "a": "Zaroori (need) aur ichha (want)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -113,10 +131,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -158,28 +178,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Need aur want me farak likho.",
-       "a": "Zaroori (need) aur ichha (want)."
-      },
       {
        "q": "SIP kya hai?",
-       "a": "Har mahine thoda nivesh (systematic investment plan)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Har mahine thoda nivesh (systematic investment plan).",
+       "marks": 2
+      },
       {
        "q": "Ek mahine ka budget banao (3000 rupaye) aur 5 line me likho kya bachaya.",
-       "a": "Apne shabdon me likho: Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai. Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return."
+       "a": "Apne shabdon me likho: Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai. Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return.",
+       "marks": 2
       },
       {
        "q": "Digital paisa surakshit rakhne ke 5 niyam likho.",
-       "a": "OTP gupt, PIN gupt, sahi app, link na kholo, bank ko batao."
+       "a": "OTP gupt, PIN gupt, sahi app, link na kholo, bank ko batao.",
+       "marks": 2
       }
      ]
     }
@@ -191,5 +207,6 @@
    "title": "Yaad rakho",
    "text": "Chhoti bachat hi badi daulat banati hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,8 +15,26 @@
    "text": "Sankhyaon ki duniya - aparimey, vargmul aur dashamlav."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai."
+  },
+  {
    "type": "p",
    "text": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sidh karo ki sqrt3 aparimey hai (mantra ke saath).",
+     "a": "Maan lo p/q - 3q^2 = p^2 se virodh."
+    }
+   ]
   },
   {
    "type": "p",
@@ -25,6 +43,16 @@
   {
    "type": "p",
    "text": "Vargmul (sqrt) aur ghanmul (cbrt) - sqrt ka matlab wo sankhya jiska varg diya ho."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek computer 1 GB = 2^30 byte batata hai. Ise approx likho.",
+     "a": "2^30 = 1,073,741,824 byte (lagbhag 107 crore)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,10 +132,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -158,49 +188,54 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Sankhya rekha par sqrt2 (1.414) aur sqrt3 (1.732) ka sthan banao - 1 se 2 ke beech kidhar?  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun pi aparimey hai - 4 line likho.",
+         "a": "Iski dashamlav ginti khatam nahi hoti aur dohrai nahi jaati.",
+         "marks": 2
+        },
+        {
+         "q": "2^3 x 2^4 ko saral karo aur niyam likho.",
+         "a": "2^7 = 128; a^m x a^n = a^(m+n).",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "144 ka vargmul likho.",
-       "a": "12."
+       "a": "12.",
+       "marks": 2
       },
       {
        "q": "27 ka ghanmul likho.",
-       "a": "3."
+       "a": "3.",
+       "marks": 2
       },
       {
        "q": "5/8 ko dashamlav me likho.",
-       "a": "0.625."
+       "a": "0.625.",
+       "marks": 2
       },
       {
        "q": "Ek aparimey sankhya likho.",
-       "a": "sqrt5."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Sidh karo ki sqrt3 aparimey hai (mantra ke saath).",
-       "a": "Maan lo p/q - 3q^2 = p^2 se virodh."
-      },
-      {
-       "q": "2^3 x 2^4 ko saral karo aur niyam likho.",
-       "a": "2^7 = 128; a^m x a^n = a^(m+n)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek computer 1 GB = 2^30 byte batata hai. Ise approx likho.",
-       "a": "2^30 = 1,073,741,824 byte (lagbhag 107 crore)."
-      },
-      {
-       "q": "Kyun pi aparimey hai - 4 line likho.",
-       "a": "Iski dashamlav ginti khatam nahi hoti aur dohrai nahi jaati."
+       "a": "sqrt5.",
+       "marks": 2
       }
      ]
     }
@@ -212,5 +247,6 @@
    "title": "Yaad rakho",
    "text": "Sankhyaon ke prakar alag pehchaano - tabhi sawaal aasan hote hain."
   }
- ]
+ ],
+ "board_layer": true
 }

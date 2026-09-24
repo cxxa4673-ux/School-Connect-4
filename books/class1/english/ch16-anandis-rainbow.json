@@ -23,6 +23,16 @@
    "text": "One day the rain stopped and the sun came out."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Anandi kahan rehti thi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Anandi ran out and looked up."
   },
@@ -35,6 +45,20 @@
    "text": "\"It is a bow of colours,\" said her grandmother."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "A rainbow has ___ colours.   (a) three  (b) five  (c) seven",
+     "a": "seven"
+    },
+    {
+     "q": "Anandi saw the rainbow in the ___   (a) sky  (b) river  (c) box",
+     "a": "sky"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Anandi counted: red, orange, yellow, green, blue, indigo, violet."
   },
@@ -43,21 +67,26 @@
    "text": "She painted a rainbow on her paper."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Indradhanush me kitne rang hote hain?",
+     "a": ""
+    },
+    {
+     "q": "Anandi ne kya banaya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"You can find these colours everywhere,\" said her grandmother."
   },
   {
    "type": "p",
    "text": "Anandi smiled. Now she sees a rainbow in her garden too."
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Anandi kahan rehti thi?",
-    "Indradhanush me kitne rang hote hain?",
-    "Anandi ne kya banaya?"
-   ]
   },
   {
    "type": "keywords",
@@ -129,29 +158,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "A rainbow has ___ colours.",
-       "options": [
-        "three",
-        "five",
-        "seven"
-       ],
-       "answer": 2
-      },
-      {
        "q": "A rainbow comes after the ___",
        "options": [
         "rain",
         "night",
         "snow"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Anandi saw the rainbow in the ___",
-       "options": [
-        "sky",
-        "river",
-        "box"
        ],
        "answer": 0
       }
@@ -191,5 +202,6 @@
    "title": "Yaad rakho",
    "text": "Baarish aur dhoop saath aayein to indradhanush banta hai - saat rangon ka."
   }
- ]
+ ],
+ "board_layer": true
 }

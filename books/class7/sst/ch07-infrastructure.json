@@ -19,6 +19,16 @@
    "text": "Adhara-rachana (infrastructure) matlab desh ki wo suvidhaayein jin par vikas khada hota hai - sadak, rail, bandargah, bijli, paani, internet aur school-hospital."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Adhara-rachana kya hoti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat me railways duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi."
   },
@@ -27,12 +37,40 @@
    "text": "Sadkein: Swarnim Chaturbhuj (Golden Quadrilateral), Rajmarg (National Highways), Pradhan Mantri Gram Sadak Yojana."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bharat ki pehli train kab chali?   (a) 1853  (b) 1947  (c) 1900",
+     "a": "1853"
+    },
+    {
+     "q": "UPI kis kshetra me aata hai?   (a) digital  (b) urja  (c) sadak",
+     "a": "digital"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bijli: therma, hydro, solar, wind aur nuclear. Aaj Bharat me solar bijli tezi se badh rahi hai."
   },
   {
    "type": "p",
    "text": "Digital India se internet aur UPI se bade badlav aaye - gaon me bhi online bhugtan hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bharat ki pehli train kab chali?",
+     "a": ""
+    },
+    {
+     "q": "Digital India se kya faayda hua?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Adhara-rachana kya hoti hai?",
-    "Bharat ki pehli train kab chali?",
-    "Digital India se kya faayda hua?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Infrastructure audit",
@@ -101,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bharat ki pehli train kab chali?",
-       "options": [
-        "1853",
-        "1947",
-        "1900"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Golden Quadrilateral kya hai?",
        "options": [
         "rajmarg",
         "rail",
         "bandargah"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "UPI kis kshetra me aata hai?",
-       "options": [
-        "digital",
-        "urja",
-        "sadak"
        ],
        "answer": 0
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Vikas ke liye sadak, bijli aur internet - teenon chahiye."
   }
- ]
+ ],
+ "board_layer": true
 }

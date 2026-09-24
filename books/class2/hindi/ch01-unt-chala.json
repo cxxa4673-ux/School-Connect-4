@@ -19,8 +19,28 @@
    "text": "Unt (camel) chala - chhap-chhap karti chaal."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Unt ki ek visheshta likho.",
+     "a": "Paani kam me jee leta hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Unt registan (desert) me rehta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Unt ke bare me 3 line likho.",
+     "a": "Unt ka arth: camel."
+    }
+   ]
   },
   {
    "type": "p",
@@ -115,10 +135,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Unt ki ek visheshta likho.",
-       "a": "Paani kam me jee leta hai."
-      },
-      {
        "q": "Ek registan ka naam likho.",
        "a": "Thar."
       }
@@ -130,10 +146,6 @@
       {
        "q": "Kavita ka saar 3 line me likho.",
        "a": "Saar: Unt (camel) chala - chhap-chhap karti chaal. Unt registan (desert) me rehta hai."
-      },
-      {
-       "q": "Unt ke bare me 3 line likho.",
-       "a": "Unt ka arth: camel."
       }
      ]
     },
@@ -154,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita me jaanvar ki chaal ki nakal karke padho."
   }
- ]
+ ],
+ "board_layer": true
 }

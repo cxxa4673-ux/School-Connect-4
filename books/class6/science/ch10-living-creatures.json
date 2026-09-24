@@ -23,6 +23,16 @@
    "text": "Nirjeev (non-living) me ye gun nahi hote - jaise pathar, kursi, paani."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Jeevit cheezon ke 4 gun likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paudhe: khud khana banate hain (photosynthesis) - isliye utpadak kehlate hain."
   },
@@ -35,12 +45,40 @@
    "text": "Jeevon ke gun: vikas, shwasan, utsarjan, prajanan, gati, anukoolan."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Paudhe kya hain?   (a) utpadak  (b) upbhokta  (c) nirjeev",
+     "a": "utpadak"
+    },
+    {
+     "q": "Nirjeev ka udaharan?   (a) pathar  (b) ped  (c) gaay",
+     "a": "pathar"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch cheezein confusion paida karti hain: beej sota hai, sookha ped hai par phir bhi jeevit tha; bulb jal raha par nirjeev."
   },
   {
    "type": "p",
    "text": "Cell se hi jeevan chalta hai - jeevit cheezein cellon se bani hoti hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Herbivore kya khaate hain?",
+     "a": ""
+    },
+    {
+     "q": "Beej jeevit hai ya nirjeev - kyun?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -76,15 +114,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Jeevit cheezon ke 4 gun likho.",
-    "Herbivore kya khaate hain?",
-    "Beej jeevit hai ya nirjeev - kyun?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Living or not",
@@ -110,29 +139,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Paudhe kya hain?",
-       "options": [
-        "utpadak",
-        "upbhokta",
-        "nirjeev"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Ghaas khane wala?",
        "options": [
         "herbivore",
         "carnivore",
         "omnivore"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Nirjeev ka udaharan?",
-       "options": [
-        "pathar",
-        "ped",
-        "gaay"
        ],
        "answer": 0
       }
@@ -168,5 +179,6 @@
    "title": "Yaad rakho",
    "text": "Jeevan ke gun pehchaano - science ka pehla sabak."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Ghaat me adhaar (base) aur ghaatank (exponent) hote hain: 2^5 = 2 x 2 x 2 x 2 x 2 = 32."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ghaat ke 2 niyam likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ghaat ke niyam: a^m x a^n = a^(m+n); a^m ÷ a^n = a^(m-n); (a^m)^n = a^(m x n)."
   },
@@ -27,8 +37,36 @@
    "text": "a^0 = 1 (a kabhi 0 na ho) aur a^(-n) = 1/a^n."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "3^4 = ?   (a) 81  (b) 12  (c) 64",
+     "a": "81"
+    },
+    {
+     "q": "10^0 = ?   (a) 1  (b) 0  (c) 10",
+     "a": "1"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bade numbers ko scientific notation me likhte hain: 4,50,000 = 4.5 x 10^5."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "5^0 kitna hoga?",
+     "a": ""
+    },
+    {
+     "q": "2^(-2) ka matlab kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ghaat ke 2 niyam likho.",
-    "5^0 kitna hoga?",
-    "2^(-2) ka matlab kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Power of doubling",
@@ -97,29 +126,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "3^4 = ?",
-       "options": [
-        "81",
-        "12",
-        "64"
-       ],
-       "answer": 0
-      },
-      {
        "q": "2^5 x 2^3 = ?",
        "options": [
         "2^8",
         "2^15",
         "4^8"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "10^0 = ?",
-       "options": [
-        "1",
-        "0",
-        "10"
        ],
        "answer": 0
       }
@@ -155,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Ghaat likhna hi aasaan hai - par niyam yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

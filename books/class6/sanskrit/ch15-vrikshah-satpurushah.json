@@ -19,6 +19,16 @@
    "text": "\"Vrikshah satpurushah iva\" - ped sadhu purush jaise hote hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Vrikshah satpurushah iva\" - ped sadhu purush jaise hote hain. Vriksh (ped) khud dhoop me rehta hai, chhaya deta hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vriksh (ped) khud dhoop me rehta hai, chhaya deta hai."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Vrikshah satpurushah iva\" - ped sadhu purush jaise hote hain. Vriksh (ped) khud dhoop me rehta hai, chhaya deta hai."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Vrikshah satpurushah iva\" - ped sadhu purush jaise hote hain. Vriksh (ped) khud dhoop me rehta hai, chhaya deta hai."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: subhashit ka bhav likhna zaroori hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "In a school there was a big boy, Hari, who troubled the little ones."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why were the little children afraid?",
+     "a": "Hari used to tease and trouble them."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "He pulled their bags, laughed at their shoes and ate their tiffin."
   },
@@ -104,10 +114,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why were the little children afraid?",
-       "a": "Hari used to tease and trouble them."
-      },
-      {
        "q": "What did Hari learn?",
        "a": "That helping feels better than teasing."
       }
@@ -130,5 +136,6 @@
    "title": "Yaad rakho",
    "text": "Kisi ko chidhana bahaduri nahi - madad karna hai."
   }
- ]
+ ],
+ "board_layer": true
 }

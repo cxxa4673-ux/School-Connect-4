@@ -19,6 +19,16 @@
    "text": "In a royal kitchen, the cook threw away peels of vegetables."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why should we not waste food?",
+     "a": "Many people go hungry; food takes hard work to grow."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The old grandmother said, \"Do not throw them. Bring them to me.\""
   },
@@ -137,10 +147,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why should we not waste food?",
-       "a": "Many people go hungry; food takes hard work to grow."
-      },
-      {
        "q": "Name two peels that can be cooked.",
        "a": "Potato peel and banana stem."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Khaana aur paisa - dono barbaad na karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -27,6 +27,20 @@
    "text": "Sabra (patience) ka mazedaar sabak."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Birbal ne kya kiya?",
+     "a": ""
+    },
+    {
+     "q": "Raja ne kya shart rakhi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Raja ki shart aur Birbal ki upaay (trick)."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Birbal ne kya kiya?",
-    "Raja ne kya shart rakhi?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ka ant apne shabdon me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

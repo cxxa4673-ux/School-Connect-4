@@ -19,6 +19,16 @@
    "text": "Raat me gaon me bagh (tiger) aata hai - darr ka mahaul."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Paryavaran bachane ke 2 tarike likho.",
+     "a": "Jungle bachao, ped lagao."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kavita me darr (fear) aur sahas (courage) dono."
   },
@@ -142,10 +152,6 @@
       {
        "q": "Ek vanya jeev ka naam likho.",
        "a": "Bagh, sher, hiran."
-      },
-      {
-       "q": "Paryavaran bachane ke 2 tarike likho.",
-       "a": "Jungle bachao, ped lagao."
       }
      ]
     },
@@ -179,5 +185,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ka mahaul (setting) likhna na bhoolo."
   }
- ]
+ ],
+ "board_layer": true
 }

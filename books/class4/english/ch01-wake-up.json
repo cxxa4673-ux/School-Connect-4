@@ -19,6 +19,16 @@
    "text": "Wake up, wake up, the sun is here,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What does the school bell do?",
+     "a": "It rings a happy tune."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "the little birds are singing near."
   },
@@ -117,10 +127,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What does the school bell do?",
-       "a": "It rings a happy tune."
-      },
-      {
        "q": "Why should we get up early?",
        "a": "To reach school on time and stay healthy."
       }
@@ -143,5 +149,6 @@
    "title": "Yaad rakho",
    "text": "Subah jaldi uthne se din lamba milta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

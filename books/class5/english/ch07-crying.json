@@ -19,6 +19,16 @@
    "text": "Crying is good for everyone,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What do tears do?",
+     "a": "They wash the hurt and bring relief."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "even the biggest, bravest one."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What do tears do?",
-       "a": "They wash the hurt and bring relief."
-      },
-      {
        "q": "Should we hide our tears?",
        "a": "No, it is fine to cry sometimes."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Apne feelings batao - rona kamzori nahi."
   }
- ]
+ ],
+ "board_layer": true
 }

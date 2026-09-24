@@ -15,12 +15,30 @@
    "text": "Waves - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Tarang (wave) - urja aur sandesh ek sthaan se doosre tak bina padarth ke."
   },
   {
    "type": "p",
    "text": "Anupreshi (longitudinal) aur anuprasth (transverse) tarang: dhwani anupreshi, prakash anuprasth."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Thos me dhwani tez kyun?",
+     "a": "Anu paas-paas hote hain."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Superposition ka siddhant: do tarangon ka jod - vyatikaran (interference) banti hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek tarang ki aavritti 500 Hz aur tatkalamb 0.68 m hai - chaal nikaalo.",
+     "a": "v = 500 x 0.68 = 340 m/s."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kampan (standing) tarang: node (shant bindu) aur antinode (adhiktam)."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Dhwani ka partav (reflection) se pratidhwani (echo); 17 m se zyada doori chahiye."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Kampan tarang me node aur antinode ka varnan karo.",
+     "a": "Node - shant; antinode - adhiktam visthapan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Tarang ke 2 prakar likho.",
-       "a": "Anupreshi aur anuprasth."
-      },
-      {
-       "q": "Thos me dhwani tez kyun?",
-       "a": "Anu paas-paas hote hain."
+       "a": "Anupreshi aur anuprasth.",
+       "marks": 2
       },
       {
        "q": "Doppler prabhav kya hai?",
-       "a": "Chaal ke karan aavritti me badlav."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ek tarang ki aavritti 500 Hz aur tatkalamb 0.68 m hai - chaal nikaalo.",
-       "a": "v = 500 x 0.68 = 340 m/s."
-      },
-      {
-       "q": "Kampan tarang me node aur antinode ka varnan karo.",
-       "a": "Node - shant; antinode - adhiktam visthapan."
+       "a": "Chaal ke karan aavritti me badlav.",
+       "marks": 2
       },
       {
        "q": "Dhwani ke 3 upyog hamesha ke jeevan se likho.",
-       "a": "Baatchit, sangeet, sonar/ultrasound."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Baatchit, sangeet, sonar/ultrasound.",
+       "marks": 2
+      },
       {
        "q": "Bus ke horn se Doppler prabhav samjhao - 4 line likho.",
-       "a": "Paas tez, door dheemi swar."
+       "a": "Paas tez, door dheemi swar.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: v = f lambda, beat aur Doppler - teen sawaalon ki taiyari karo."
   }
- ]
+ ],
+ "board_layer": true
 }

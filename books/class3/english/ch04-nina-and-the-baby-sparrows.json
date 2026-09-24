@@ -23,6 +23,16 @@
    "text": "Their wings were too small to fly."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Gauraiyaan kahan se giri?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Nina picked them up gently and put them in a small basket with cotton."
   },
@@ -35,6 +45,20 @@
    "text": "Every day she watched them try their wings."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Where did the baby sparrows fall?   (a) on the roof  (b) in a pond  (c) on the road",
+     "a": "on the roof"
+    },
+    {
+     "q": "What did Nina give them to eat?   (a) soaked gram  (b) chocolates  (c) milk only",
+     "a": "soaked gram"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One morning the babies flew to the neem tree."
   },
@@ -43,17 +67,22 @@
    "text": "They chirped as if to say, \"Thank you, Nina!\""
   },
   {
-   "type": "p",
-   "text": "Nina felt happier than she had ever felt."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Gauraiyaan kahan se giri?",
-    "Nina ne unko kya khilaya?",
-    "Aakhir me gauraiyaan kya kar payi?"
+    {
+     "q": "Nina ne unko kya khilaya?",
+     "a": ""
+    },
+    {
+     "q": "Aakhir me gauraiyaan kya kar payi?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Nina felt happier than she had ever felt."
   },
   {
    "type": "box",
@@ -81,29 +110,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Where did the baby sparrows fall?",
-       "options": [
-        "on the roof",
-        "in a pond",
-        "on the road"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Nina kept them in a ___",
        "options": [
         "basket",
         "bucket",
         "box of stones"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "What did Nina give them to eat?",
-       "options": [
-        "soaked gram",
-        "chocolates",
-        "milk only"
        ],
        "answer": 0
       }
@@ -139,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Chhote jeevon ki madad karo - yeh sabse achhi aadat hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "1947 me Jammu-Kashmir ki badlabh (thandi) pathar (pahadiyon) par history ki sabse badi veerta ki kahani likhi gayi."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Major Somnath Sharma kaun se regiment me the?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Major Somnath Sharma, Indian Army ke 4th Kumaon Regiment me the - haath tootne ke baad bhi duty me wapas aa gaye the."
   },
@@ -31,12 +41,40 @@
    "text": "Martyr se pehle unhone field me wireless par kaha - \"Mera haath toota hai, par main pichhe nahi hatunga.\""
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Major Somnath Sharma ka regiment?   (a) Kumaon  (b) Rajputana  (c) Sikh",
+     "a": "Kumaon"
+    },
+    {
+     "q": "Yeh ghatna kis saal?   (a) 1947  (b) 1962  (c) 1971",
+     "a": "1947"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Unhone goli chalate rehna aur apne sipahion ko himmat di; sirf apne saathiyon ke liye zameen bachayi."
   },
   {
    "type": "p",
    "text": "Major Somnath Sharma ki shaheedi me desh ko pehla Param Vir Chakra mila (maranottar)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Unka aakhri sandesh kya tha?",
+     "a": ""
+    },
+    {
+     "q": "Param Vir Chakra kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Major Somnath Sharma kaun se regiment me the?",
-    "Unka aakhri sandesh kya tha?",
-    "Param Vir Chakra kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Letter to a soldier",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Major Somnath Sharma ka regiment?",
-       "options": [
-        "Kumaon",
-        "Rajputana",
-        "Sikh"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Unhe kaun sa award mila?",
        "options": [
         "Param Vir Chakra",
         "Vir Chakra",
         "Ashoka Chakra"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Yeh ghatna kis saal?",
-       "options": [
-        "1947",
-        "1962",
-        "1971"
        ],
        "answer": 0
       }
@@ -167,5 +178,6 @@
    "title": "Yaad rakho",
    "text": "Real hero wo hai jo kartavya nibhaate waqt na hilta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

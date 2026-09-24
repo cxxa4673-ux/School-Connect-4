@@ -15,12 +15,50 @@
    "text": "Pehle log kya karte the aur ab kya karte hain - samay badla!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tumhare ghar me pehle kya hota tha - bade se poochho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pehle chakki se aata peesta tha, ab machine se. Pehle khana chulhe par banta tha, ab gas par."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Pehle aata kaise peesta tha?   (a) chakki se  (b) mixer se  (c) machine se",
+     "a": "chakki se"
+    },
+    {
+     "q": "Nayi cheezon ka achha pehlu?   (a) kaam aasan hua  (b) kachra badha  (c) samay badha",
+     "a": "kaam aasan hua"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pehle khat likhkar sandesh bhejte the, ab phone se. Kuch badlav achhe hain, kuch se kachra badha."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nayi cheezein kis kaam aati hain?",
+     "a": ""
+    },
+    {
+     "q": "Kaun se purane kaam achhe the?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -58,15 +96,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhare ghar me pehle kya hota tha - bade se poochho.",
-    "Nayi cheezein kis kaam aati hain?",
-    "Kaun se purane kaam achhe the?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Pehle vs ab",
@@ -91,29 +120,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Pehle aata kaise peesta tha?",
-       "options": [
-        "chakki se",
-        "mixer se",
-        "machine se"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Sandesh pehle kaise bhejte the?",
        "options": [
         "khat (letter)",
         "phone",
         "email"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Nayi cheezon ka achha pehlu?",
-       "options": [
-        "kaam aasan hua",
-        "kachra badha",
-        "samay badha"
        ],
        "answer": 0
       }
@@ -149,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Nayi cheezein apnao par purani achhi aadatein mat chhodo."
   }
- ]
+ ],
+ "board_layer": true
 }

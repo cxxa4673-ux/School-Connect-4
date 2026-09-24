@@ -15,12 +15,50 @@
    "text": "Deewarein bhi bolti hain! Kile, mahal aur purane ghar sab batate hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kile ki deewarein moti kyun hoti thi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Purane kile ki deewarein moti hoti thi - dushman ko rokne ke liye. Unme burj aur teer chhodne ke liye chhed hote the."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kile ki deewarein ___ hoti thi.   (a) moti  (b) patli  (c) kachi",
+     "a": "moti"
+    },
+    {
+     "q": "Deewar par chhed-teer kis liye hote the?   (a) hamla rokne ke liye  (b) hawa ke liye  (c) sajne ke liye",
+     "a": "hamla rokne ke liye"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch deewaron par chitra bane hote hain - unse pata chalta hai log kaise rehte the."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Purani deewarein humein kya batati hain?",
+     "a": ""
+    },
+    {
+     "q": "Aaj ke ghar ki deewar kaisi banti hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kile ki deewarein moti kyun hoti thi?",
-    "Purani deewarein humein kya batati hain?",
-    "Aaj ke ghar ki deewar kaisi banti hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Wall watch",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kile ki deewarein ___ hoti thi.",
-       "options": [
-        "moti",
-        "patli",
-        "kachi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Purani deewaron par kya milta hai?",
        "options": [
         "chitra",
         "TV",
         "dukan"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Deewar par chhed-teer kis liye hote the?",
-       "options": [
-        "hamla rokne ke liye",
-        "hawa ke liye",
-        "sajne ke liye"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Deewarein kitaab hain - unhe dekhkar itihaas padho."
   }
- ]
+ ],
+ "board_layer": true
 }

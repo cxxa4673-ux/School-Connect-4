@@ -19,6 +19,16 @@
    "text": "Guru (teacher) aur chela (disciple) ka sambandh."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek guru ka naam likho.",
+     "a": "Guru ka arth: shikshak."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Guru ki shiksha aur chele ki shraddha (faith)."
   },
@@ -134,10 +144,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek guru ka naam likho.",
-       "a": "Guru ka arth: shikshak."
-      },
-      {
        "q": "Shiksha ka mahatva likho.",
        "a": "Gyaan aur safalta."
       }
@@ -173,5 +179,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: shiksha se judi kahani me udaharan zaroor do."
   }
- ]
+ ],
+ "board_layer": true
 }

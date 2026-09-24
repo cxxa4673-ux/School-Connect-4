@@ -15,6 +15,14 @@
    "text": "Prithvi ki satah kaise bani - bhukhamp se pahad tak!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan (bahirjany) milkar satah ko badalti hain."
   },
@@ -23,12 +31,32 @@
    "text": "Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Weathering kya hai?",
+     "a": "Chattano ka tootna (wahi jagah, tanpaan ke bina)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Plate tectonic siddhant: prithvi ki satah kaee bade plate se bani hai jo dheere-dheere hilte hain."
   },
   {
    "type": "p",
    "text": "Plate ke milne par pahad bante hain (Himalaya), alag hone par daraar aur naya samundar banta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Bhukhamp se bachav ke 5 upay likho.",
+     "a": "Pakka ghar, bharkam furniture, drill, emergency kit, kholi jagah."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,10 +132,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,28 +179,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Weathering kya hai?",
-       "a": "Chattano ka tootna (wahi jagah, tanpaan ke bina)."
-      },
       {
        "q": "Delta kaise banta hai?",
-       "a": "Nadi ke kan samundar me jama hone se."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Bhukhamp se bachav ke 5 upay likho.",
-       "a": "Pakka ghar, bharkam furniture, drill, emergency kit, kholi jagah."
+       "a": "Nadi ke kan samundar me jama hone se.",
+       "marks": 2
       },
       {
        "q": "Plates ke 3 prakar ke seema likho (convergent, divergent, transform).",
-       "a": "Milna, alag hona, sarakna."
+       "a": "Milna, alag hona, sarakna.",
+       "marks": 2
       }
      ]
     }
@@ -182,5 +203,6 @@
    "title": "Yaad rakho",
    "text": "Prithvi ki satah hamesha badalti rehti hai - aapda ke liye taiyar raho."
   }
- ]
+ ],
+ "board_layer": true
 }

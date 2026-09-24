@@ -19,6 +19,16 @@
    "text": "Pehle log ginti ke liye ungliyan, lakdi ke tukde aur gatte (tally) use karte the."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Shunya ki khoj kisne ki?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat me hi shunya (zero) ki khoj hui - Brahmagupta ne 628 AD me iske niyam likhe."
   },
@@ -31,12 +41,40 @@
    "text": "Aryabhatta, Brahmagupta, Bhaskaracharya aur Mahavira ne ganit ke kaee niyam likhe."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Shunya ke niyam kisne likhe?   (a) Brahmagupta  (b) Newton  (c) Euclid",
+     "a": "Brahmagupta"
+    },
+    {
+     "q": "Binary system me kitne ank?   (a) 2  (b) 10  (c) 1",
+     "a": "2"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Aaj computer bhi 0 aur 1 par chalta hai - binary system."
   },
   {
    "type": "p",
    "text": "Sankhyaon ke prakar: prakritik (1, 2, 3...), poorn (0, 1, 2...), integer (..., -1, 0, 1...), parimey aur aparimey."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sankhyaon ke 4 prakar likho.",
+     "a": ""
+    },
+    {
+     "q": "Computer kis paddhati par chalta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Shunya ki khoj kisne ki?",
-    "Sankhyaon ke 4 prakar likho.",
-    "Computer kis paddhati par chalta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Number story",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Shunya ke niyam kisne likhe?",
-       "options": [
-        "Brahmagupta",
-        "Newton",
-        "Euclid"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Poorn sankhya ka sabse chhota?",
        "options": [
         "0",
         "1",
         "-1"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Binary system me kitne ank?",
-       "options": [
-        "2",
-        "10",
-        "1"
        ],
        "answer": 0
       }
@@ -163,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Ganit ki jadein Bharat me hain - garv karo."
   }
- ]
+ ],
+ "board_layer": true
 }

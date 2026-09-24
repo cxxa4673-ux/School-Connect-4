@@ -19,6 +19,16 @@
    "text": "I am going to school today,"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachche ko pehle din kaisa laga?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "with a new bag and a bright smile."
   },
@@ -31,12 +41,40 @@
    "text": "I meet my teacher at the door."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The child goes to school with a new ___   (a) bag  (b) bike  (c) hat",
+     "a": "bag"
+    },
+    {
+     "q": "The child shares a ___ with a friend.   (a) crayon  (b) sandwich  (c) ball",
+     "a": "crayon"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "She says, \"Come in, we have room for more.\""
   },
   {
    "type": "p",
    "text": "I make a friend, we share a crayon."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Teacher ne kya kaha?",
+     "a": ""
+    },
+    {
+     "q": "Tumhara pehla din kaisa tha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -53,15 +91,6 @@
     "teacher - adhyapak",
     "friend - dost",
     "share - baantna"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bachche ko pehle din kaisa laga?",
-    "Teacher ne kya kaha?",
-    "Tumhara pehla din kaisa tha?"
    ]
   },
   {
@@ -90,29 +119,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The child goes to school with a new ___",
-       "options": [
-        "bag",
-        "bike",
-        "hat"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Who says \"Be brave, my child\"?",
        "options": [
         "mother",
         "friend",
         "teacher"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The child shares a ___ with a friend.",
-       "options": [
-        "crayon",
-        "sandwich",
-        "ball"
        ],
        "answer": 0
       }
@@ -148,5 +159,6 @@
    "title": "Yaad rakho",
    "text": "Naya din, naya dost - school me sab kuch seekhne ko milta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

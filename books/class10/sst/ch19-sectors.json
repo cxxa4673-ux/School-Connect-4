@@ -15,6 +15,14 @@
    "text": "Part D - Economics"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana)."
   },
@@ -23,12 +31,32 @@
    "text": "Prathmik me pratyaksh prakriti se kaam; dvitiyak me kachcha maal tayyar banana; tritiyak me seva."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Dvitiyak kshetra ka udaharan.",
+     "a": "Kapda ya Gadi banane wali udyog."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat me ab bhi sabse zyada log kheti me kaam karte hain (prathmik kshetra)."
   },
   {
    "type": "p",
    "text": "GDP me sabse bada hissa tritiyak kshetra ka hai - par wahan kaam kam logon ko milta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Teen kshetra ki tulna karo (5 line).",
+     "a": "Prathmik - prakriti, dvitiyak - udyog, tritiyak - seva."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,10 +132,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,28 +179,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Dvitiyak kshetra ka udaharan.",
-       "a": "Kapda ya Gadi banane wali udyog."
-      },
       {
        "q": "Unorganised sector ka matlab?",
-       "a": "Bina suraksha aur kam tankhwah wala kaam."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Teen kshetra ki tulna karo (5 line).",
-       "a": "Prathmik - prakriti, dvitiyak - udyog, tritiyak - seva."
+       "a": "Bina suraksha aur kam tankhwah wala kaam.",
+       "marks": 2
       },
       {
        "q": "Rojgar badhane ke 5 upay likho.",
-       "a": "Manufacturing, skill, MSME, MGNREGA, tourism."
+       "a": "Manufacturing, skill, MSME, MGNREGA, tourism.",
+       "marks": 2
       }
      ]
     }
@@ -182,5 +203,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: teen kshetra aur unke udaharan - table banao."
   }
- ]
+ ],
+ "board_layer": true
 }

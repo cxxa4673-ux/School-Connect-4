@@ -19,6 +19,16 @@
    "text": "Loktantra (democracy) ka matlab: logon ka raaj, logon ke liye raaj. Yahan log apne pratinidhi chunte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Loktantra ka matlab kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Samvidhaan (Constitution) hamara sabse bada niyam-granth hai - isme adhikar aur kartavya likhe hain."
   },
@@ -27,8 +37,36 @@
    "text": "Sarkar ke teen star hain: kendra (Union), rajya (State) aur sthanik (Local)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Loktantra me raaj kiska hota hai?   (a) logon ka  (b) sirf raja ka  (c) sirf fauj ka",
+     "a": "logon ka"
+    },
+    {
+     "q": "Chunav me vote ka adhikar kaun rakhta hai?   (a) vayask nagrik  (b) sirf bade  (c) sirf ameer",
+     "a": "vayask nagrik"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sthanik star par gaon me Gram Panchayat aur shehar me Nagar Palika kaam karti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Samvidhaan kis liye hai?",
+     "a": ""
+    },
+    {
+     "q": "Sthanik sarkar kya kaam karti hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -60,15 +98,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Loktantra ka matlab kya hai?",
-    "Samvidhaan kis liye hai?",
-    "Sthanik sarkar kya kaam karti hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Class election",
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Loktantra me raaj kiska hota hai?",
-       "options": [
-        "logon ka",
-        "sirf raja ka",
-        "sirf fauj ka"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Gaon me kaun si sarkar hoti hai?",
        "options": [
         "Gram Panchayat",
         "Nagar Palika",
         "Sansad"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Chunav me vote ka adhikar kaun rakhta hai?",
-       "options": [
-        "vayask nagrik",
-        "sirf bade",
-        "sirf ameer"
        ],
        "answer": 0
       }
@@ -151,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Loktantra tabhi chalega jab har nagrik vote daale aur niyam mane."
   }
- ]
+ ],
+ "board_layer": true
 }

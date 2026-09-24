@@ -19,12 +19,36 @@
    "text": "In a village lived Hari, a funny man. He laughed at small things - a duck walking, a donkey braying, a child learning to whistle."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Hari kis baat par hastaa tha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "When the flour spilled, he said, \"Today the floor is eating like a king!\""
   },
   {
    "type": "p",
    "text": "When rain spoiled his clothes, he said, \"The sky has washed them for free!\""
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Hari was a ___ man.   (a) funny  (b) silent  (c) angry",
+     "a": "funny"
+    },
+    {
+     "q": "The headman said laughter is also a big ___   (a) help  (b) problem  (c) waste",
+     "a": "help"
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,17 +59,22 @@
    "text": "During the flood, he carried children on his back and kept a funny story going all the way to the hill."
   },
   {
-   "type": "p",
-   "text": "The headman said, \"Laughter is also a big help.\""
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Hari kis baat par hastaa tha?",
-    "Log unse naraz kyun hote the?",
-    "Baadh ke samay Hari ne kya kiya?"
+    {
+     "q": "Log unse naraz kyun hote the?",
+     "a": ""
+    },
+    {
+     "q": "Baadh ke samay Hari ne kya kiya?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "The headman said, \"Laughter is also a big help.\""
   },
   {
    "type": "box",
@@ -72,29 +101,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Hari was a ___ man.",
-       "options": [
-        "funny",
-        "silent",
-        "angry"
-       ],
-       "answer": 0
-      },
-      {
        "q": "During the flood Hari carried ___",
        "options": [
         "children",
         "plants",
         "books"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The headman said laughter is also a big ___",
-       "options": [
-        "help",
-        "problem",
-        "waste"
        ],
        "answer": 0
       }
@@ -130,5 +141,6 @@
    "title": "Yaad rakho",
    "text": "Hansi dil ki dawa hai - use baantte raho."
   }
- ]
+ ],
+ "board_layer": true
 }

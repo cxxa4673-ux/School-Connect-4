@@ -19,6 +19,16 @@
    "text": "Anuvad - ek bhasha se doosri me badalna."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Anuvad - ek bhasha se doosri me badalna. Hindi vakya ko Sanskrit me likhna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Hindi vakya ko Sanskrit me likhna."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Anuvad - ek bhasha se doosri me badalna. Hindi vakya ko Sanskrit me likhna."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Anuvad - ek bhasha se doosri me badalna. Hindi vakya ko Sanskrit me likhna."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 5 vakya Hindi se Sanskrit me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

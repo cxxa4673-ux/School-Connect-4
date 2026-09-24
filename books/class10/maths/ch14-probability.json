@@ -15,8 +15,26 @@
    "text": "Sambhavna - \"kitne chances?\" ka ganit."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain."
+  },
+  {
    "type": "p",
    "text": "Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kya samnbhavna 1.5 ho sakti hai?",
+     "a": "Nahi - 0 se 1 ke beech hi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "0 <= P(E) <= 1; P(E) + P(not E) = 1 - isse ulta sawaal aasan ho jaata hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Do sikke ek saath uchhaale jaate hain - kam se kam ek head ki samnbhavna?",
+     "a": "P = 3/4 (HH, HT, TH)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sikka (coin): P(head) = 1/2; paasa (die): har number ka 1/6; taash (cards): 52 patte, 4 rang."
   },
   {
    "type": "p",
    "text": "Taash ke patte: 26 laal (heart, diamond), 26 kaale (spade, club); 12 mukhya patte (face cards), 4 ikka."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek factory ke 1000 bulb me 30 kharab hain. Ek bulb nikalne par kharab nikalne ki samnbhavna? Achha nikalne ki?",
+     "a": "P(kharab) = 0.03; P(achha) = 0.97."
+    }
+   ]
   },
   {
    "type": "p",
@@ -102,10 +140,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -156,53 +196,54 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ek paasa 30 baar uchhaalo aur 1-6 ki baar likho. Experimental samnbhavna nikaalo aur 1/6 se tulo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun experimental samnbhavna theoretical se alag ho sakti hai? 4 line likho.",
+         "a": "Prayogon ki sankhya kam hone par parinaam asamaan (uneven) ho jaate hain; zyada prayog se theoretical ke paas aate hain.",
+         "marks": 2
+        },
+        {
+         "q": "52 patton ki gaddi se ek patta nikala jaata hai - (a) ikka, (b) laal, (c) mukhya patta ki samnbhavna likho.",
+         "a": "(a) 1/13, (b) 1/2, (c) 12/52 = 3/13.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Do paase uchhaalne par kul parinaam?",
-       "a": "36."
+       "a": "36.",
+       "marks": 2
       },
       {
        "q": "Ek paase par asam sankhya aane ki samnbhavna?",
-       "a": "3/6 = 1/2."
-      },
-      {
-       "q": "Kya samnbhavna 1.5 ho sakti hai?",
-       "a": "Nahi - 0 se 1 ke beech hi."
+       "a": "3/6 = 1/2.",
+       "marks": 2
       },
       {
        "q": "Taash me ikka (ace) ki samnbhavna?",
-       "a": "4/52 = 1/13."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "4/52 = 1/13.",
+       "marks": 2
+      },
       {
        "q": "Ek thaili me 3 laal, 5 neeli aur 2 hari gend hain. Ek gend nikala jaata hai - laal, neeli, hari ki samnbhavna nikaalo.",
-       "a": "Kul 10; P(laal) = 3/10, P(neeli) = 5/10 = 1/2, P(hari) = 2/10 = 1/5."
-      },
-      {
-       "q": "Do sikke ek saath uchhaale jaate hain - kam se kam ek head ki samnbhavna?",
-       "a": "P = 3/4 (HH, HT, TH)."
-      },
-      {
-       "q": "52 patton ki gaddi se ek patta nikala jaata hai - (a) ikka, (b) laal, (c) mukhya patta ki samnbhavna likho.",
-       "a": "(a) 1/13, (b) 1/2, (c) 12/52 = 3/13."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek factory ke 1000 bulb me 30 kharab hain. Ek bulb nikalne par kharab nikalne ki samnbhavna? Achha nikalne ki?",
-       "a": "P(kharab) = 0.03; P(achha) = 0.97."
-      },
-      {
-       "q": "Kyun experimental samnbhavna theoretical se alag ho sakti hai? 4 line likho.",
-       "a": "Prayogon ki sankhya kam hone par parinaam asamaan (uneven) ho jaate hain; zyada prayog se theoretical ke paas aate hain."
+       "a": "Kul 10; P(laal) = 3/10, P(neeli) = 5/10 = 1/2, P(hari) = 2/10 = 1/5.",
+       "marks": 2
       }
      ]
     }
@@ -214,5 +255,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: \"kam se kam ek\" ke sawaal me 1 - P(none) use karo - time bachta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

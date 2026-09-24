@@ -19,6 +19,16 @@
    "text": "Bharat ek aashcharya desh hai - pahad, nadiyaan, samundar, registan aur hare khet."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bharat me kitni bhashaein hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Yahan 22 bhashaein aur 1000 se zyada boliyaan hain; har rajya ka apna khana, kapde aur tyohaar."
   },
@@ -31,12 +41,40 @@
    "text": "Bharat ki khoj: shunya, ayurved, yoga, aur duniya ka pehla vishwavidyalaya (Nalanda)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bharat me kitni bhashaein (official)?   (a) 22  (b) 10  (c) 5",
+     "a": "22"
+    },
+    {
+     "q": "\"Unity in diversity\" ka matlab?   (a) alag hokar bhi ek  (b) sab ek jaise  (c) koi alag nahi",
+     "a": "alag hokar bhi ek"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Aaj Bharat chandrayaan, mangalyaan, UPI aur IT me aage hai."
   },
   {
    "type": "p",
    "text": "Hamein \"Unity in Diversity\" par garv hai - alag hokar bhi ek."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Do tyohaar likho jo sab manate hain.",
+     "a": ""
+    },
+    {
+     "q": "Bharat ki 2 khoj likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bharat me kitni bhashaein hain?",
-    "Do tyohaar likho jo sab manate hain.",
-    "Bharat ki 2 khoj likho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My India",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bharat me kitni bhashaein (official)?",
-       "options": [
-        "22",
-        "10",
-        "5"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Duniya ka pehla vishwavidyalaya?",
        "options": [
         "Nalanda",
         "Oxford",
         "Taxila"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "\"Unity in diversity\" ka matlab?",
-       "options": [
-        "alag hokar bhi ek",
-        "sab ek jaise",
-        "koi alag nahi"
        ],
        "answer": 0
       }
@@ -163,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Alag-alag hokar bhi hum ek Bharat hain."
   }
- ]
+ ],
+ "board_layer": true
 }

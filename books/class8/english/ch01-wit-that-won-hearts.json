@@ -19,6 +19,16 @@
    "text": "Yeh kahani Birbal jaisi soojh-boojh ki hai - jahan buddhi se bade se bade jhagde sulajh jaate hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aaya kya karne ki baat kar raha tha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek aaya (aya) Raja ke darbar me pehuncha aur bhaari bori lekar bola - \"Main is bori ko patle patte par todkar dikha dunga agar naam ho to.\""
   },
@@ -31,12 +41,40 @@
    "text": "Chhota sipahi Birju aage aaya. Usne bori kholi - usme kapas (cotton) tha. Bola - \"Paatte par nahi, hawa par nahi, balki hona hi nahi - isliye yeh bori kisi pinhar se nahi tootegi.\""
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Aaya ne bori me kya rakha tha?   (a) kapas  (b) loha  (c) patte",
+     "a": "kapas"
+    },
+    {
+     "q": "Kahani ka sabak?   (a) soch se jeet  (b) daulat se jeet  (c) shakti se jeet",
+     "a": "soch se jeet"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sawaal hi galat tha - aur yeh samajhna sabse badi buddhi hai."
   },
   {
    "type": "p",
    "text": "Raja ne Birju ko inaam diya aur kaha - \"Sahi jawaab wohi hota hai jo sawaal ko hi sudhaar de.\""
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Birju ne kya jawaab diya?",
+     "a": ""
+    },
+    {
+     "q": "Tumhare school me aisa koi sawaal kabhi aaya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Aaya kya karne ki baat kar raha tha?",
-    "Birju ne kya jawaab diya?",
-    "Tumhare school me aisa koi sawaal kabhi aaya?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Wit practice",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Aaya ne bori me kya rakha tha?",
-       "options": [
-        "kapas",
-        "loha",
-        "patte"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Birju ka sahi jawaab kya tha?",
        "options": [
         "sawaal hi galat tha",
         "bori patli hai",
         "kuch nahi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kahani ka sabak?",
-       "options": [
-        "soch se jeet",
-        "daulat se jeet",
-        "shakti se jeet"
        ],
        "answer": 0
       }
@@ -176,5 +187,6 @@
    "title": "Yaad rakho",
    "text": "Sahi sawaal, sahi jawaab - buddhi se bada kaam hota hai."
   }
- ]
+ ],
+ "board_layer": true
 }

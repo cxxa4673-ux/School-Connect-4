@@ -15,12 +15,30 @@
    "text": "Zaroorat anant, srot simit - isliye chunna padta hai!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain."
   },
   {
    "type": "p",
    "text": "Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Subsidy kya hai?",
+     "a": "Sarkar ki madad (ghati daam par)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +116,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -143,28 +163,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Subsidy kya hai?",
-       "a": "Sarkar ki madad (ghati daam par)."
-      },
       {
        "q": "Mixed economy ka matlab?",
-       "a": "Sarkar aur niji kshetra dono saath."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Sarkar aur niji kshetra dono saath.",
+       "marks": 2
+      },
       {
        "q": "Teen mukhya arthik sawaal likho aur udaharan do.",
-       "a": "Kya-kaise-kiske liye utpadan."
+       "a": "Kya-kaise-kiske liye utpadan.",
+       "marks": 2
       },
       {
        "q": "Ek parivar ka budget banao (3000 rupaye) aur batao kya chhoda aur kyun.",
-       "a": "Apne shabdon me likho: Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain. Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti."
+       "a": "Apne shabdon me likho: Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain. Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti.",
+       "marks": 2
       }
      ]
     }
@@ -176,5 +192,6 @@
    "title": "Yaad rakho",
    "text": "Chunav karna hi economics hai - kyunki srot simit hai."
   }
- ]
+ ],
+ "board_layer": true
 }

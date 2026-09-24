@@ -19,12 +19,32 @@
    "text": "A tailor lived in a small town. He had a big elephant friend."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "How did the tailor feel in the morning?",
+     "a": "He was thankful to his friend."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The tailor sewed clothes all day. The elephant helped him carry the bundles."
   },
   {
    "type": "p",
    "text": "One day a rich man gave the tailor a golden button to sew on his coat."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Write: My best friend is ___.",
+     "a": "My best friend is ___ (naam likho)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -129,10 +149,6 @@
        "a": "He sewed clothes."
       },
       {
-       "q": "How did the tailor feel in the morning?",
-       "a": "He was thankful to his friend."
-      },
-      {
        "q": "What did you learn from this story?",
        "a": "Good friends help us and we should do our work carefully."
       }
@@ -141,10 +157,6 @@
     {
      "name": "C. Likho",
      "items": [
-      {
-       "q": "Write: My best friend is ___.",
-       "a": "My best friend is ___ (naam likho)."
-      },
       {
        "q": "Write two ways to help a friend.",
        "a": "Share my things; help with homework."
@@ -159,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Apna kaam dhyaan se karo aur dost ki madad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

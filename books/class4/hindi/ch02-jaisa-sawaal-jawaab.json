@@ -19,12 +19,32 @@
    "text": "Kahani me saadhu ke sawaal ka chatur jawaab diya jaata hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "\"Jaisa sawaal waisa jawaab\" ka matlab likho.",
+     "a": "Sawaal ke hisaab se jawaab."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Har sawaal ka jawaab usi tarah dena chahiye - \"jaisa sawaal waisa jawaab\"."
   },
   {
    "type": "p",
    "text": "Buddhi (wisdom) se bade se bada sawaal hal ho jaata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek aisa sawaal likho jiska jawaab sochna pade.",
+     "a": "Sawaal ka arth: prashn."
+    }
+   ]
   },
   {
    "type": "p",
@@ -134,10 +154,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "\"Jaisa sawaal waisa jawaab\" ka matlab likho.",
-       "a": "Sawaal ke hisaab se jawaab."
-      },
-      {
        "q": "Kahani ke ek patra ka naam likho.",
        "a": "Saadhu / sainik."
       }
@@ -149,10 +165,6 @@
       {
        "q": "Kahani ka saar 5 line me likho.",
        "a": "Saar: Kahani me saadhu ke sawaal ka chatur jawaab diya jaata hai. Har sawaal ka jawaab usi tarah dena chahiye - \"jaisa sawaal waisa jawaab\"."
-      },
-      {
-       "q": "Ek aisa sawaal likho jiska jawaab sochna pade.",
-       "a": "Sawaal ka arth: prashn."
       }
      ]
     },
@@ -173,5 +185,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ka saar apne shabdon me likho - yaad rehta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

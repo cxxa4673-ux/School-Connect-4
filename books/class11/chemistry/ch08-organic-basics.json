@@ -15,6 +15,14 @@
    "text": "Organic Chemistry: Some Basic Principles and Techniques - concept, formula aur board pattern me sawaal."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo."
+  },
+  {
    "type": "p",
    "text": "Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai."
   },
@@ -25,6 +33,16 @@
   {
    "type": "p",
    "text": "Vargeekaran (classification): khand (chain), shakha (branched), chakra (cyclic) aur sugandhi (aromatic)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Samghat ke 2 prakar likho.",
+     "a": "Chain aur functional isomerism."
+    }
+   ]
   },
   {
    "type": "p",
@@ -121,10 +139,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -175,45 +195,54 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Samghat ke 2 prakar likho.",
-       "a": "Chain aur functional isomerism."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Tel aur sabun ka ghonsla (soap) banao (naariyal tel + kshaar) - 5 line likho (bade ki nigrani me).  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Apne ghar me 5 karbanik padarth likho aur upyog batao.",
+         "a": "Cheeni, tel, sirka, kapda, plastic.",
+         "marks": 2
+        },
+        {
+         "q": "Samghat (isomerism) ke 3 prakar samjhao.",
+         "a": "Chain, position, functional.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Heterolysis se kya banta hai?",
-       "a": "Carbocation aur carbanion."
+       "a": "Carbocation aur carbanion.",
+       "marks": 2
       },
       {
        "q": "IUPAC me sabse pehle kya dekhte hain?",
-       "a": "Sabse lambi chain."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Sabse lambi chain.",
+       "marks": 2
+      },
       {
        "q": "Ethanol aur ethanoic acid ki sanrachna banao aur functional group batao.",
-       "a": "Ethanol - OH; acid - COOH."
+       "a": "Ethanol - OH; acid - COOH.",
+       "marks": 2
       },
       {
        "q": "Karbanik yogik ke shudhikaran ke 3 tarike likho.",
-       "a": "Distillation, crystallization, chromatography."
-      },
-      {
-       "q": "Samghat (isomerism) ke 3 prakar samjhao.",
-       "a": "Chain, position, functional."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Apne ghar me 5 karbanik padarth likho aur upyog batao.",
-       "a": "Cheeni, tel, sirka, kapda, plastic."
+       "a": "Distillation, crystallization, chromatography.",
+       "marks": 2
       }
      ]
     }
@@ -225,5 +254,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: functional groups + IUPAC naam - organic ka aadhar."
   }
- ]
+ ],
+ "board_layer": true
 }

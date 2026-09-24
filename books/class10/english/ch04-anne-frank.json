@@ -15,12 +15,30 @@
    "text": "First Flight - Prose 4"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi."
   },
   {
    "type": "p",
    "text": "Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "\"Paper has more patience than people\" ka matlab?",
+     "a": "Diary sunne wali hai - kabhi katti nahi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +121,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +177,39 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "\"Paper has more patience than people\" ka matlab?",
-       "a": "Diary sunne wali hai - kabhi katti nahi."
-      },
-      {
        "q": "Anne ke parivar ko kyun chhupna pada?",
-       "a": "Nazi atyachar se."
+       "a": "Nazi atyachar se.",
+       "marks": 2
       },
       {
        "q": "Diary kis bhasha me likhi?",
-       "a": "Dutch."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Dutch.",
+       "marks": 2
+      },
       {
        "q": "Anne Frank ke jeevan se hum kya seekh sakte hain - 100 shabdon me.",
-       "a": "Himmat, aasha, likhne ki shakti, manavta."
+       "a": "Himmat, aasha, likhne ki shakti, manavta.",
+       "marks": 2
       },
       {
        "q": "Is chapter ka saar apne shabdon me likho.",
-       "a": "Saar: Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi. Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Saar: Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi. Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya.",
+       "marks": 2
+      },
       {
        "q": "Yuddh bachchon ke jeevan ko kaise badalta hai - 5 line likho.",
-       "a": "Apne shabdon me likho: Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi. Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya."
+       "a": "Apne shabdon me likho: Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi. Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya.",
+       "marks": 2
       },
       {
        "q": "Anne ki diary aaj bhi padhi jaati hai - kyun?",
-       "a": "Sachchi bhavna aur aasha ke liye."
+       "a": "Sachchi bhavna aur aasha ke liye.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +221,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Anne Frank me diary ka mahatva aur sandesh - dono likho."
   }
- ]
+ ],
+ "board_layer": true
 }

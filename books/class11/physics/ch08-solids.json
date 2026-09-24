@@ -15,12 +15,30 @@
    "text": "Mechanical Properties of Solids - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Thos (solid) me pratyastata (elasticity) - bal hatane par aakar wapas."
   },
   {
    "type": "p",
    "text": "Pratibal (stress) = bal / kshetrafal (F/A); vikriti (strain) = lambai me badlav / mool lambai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Bulk modulus kya batata hai?",
+     "a": "Aayatan me badlav ke prati pratyastata."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Bulk modulus (B) = dabav / aayatan vikriti; aayatan ghatne par rinatmak."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Graaf me A-B kya hai?",
+     "a": "Plastic kshetra (permanent badlav)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Shear (aprupi) modulus: sirf mudne (shape) me lagta hai."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Lachila (ductile) padarth - lamba khinch sakte hain; bhagn (brittle) - turant toot jaate hain."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Elasticity ka rozana jeevan me 5 upyog likho.",
+     "a": "Spring, bridge, cricket bat, katputli, brake."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,10 +146,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -162,41 +202,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Bulk modulus kya batata hai?",
-       "a": "Aayatan me badlav ke prati pratyastata."
-      },
       {
        "q": "Steel ki Y rubber se zyada kyun?",
-       "a": "Steel kam stretch hota hai."
+       "a": "Steel kam stretch hota hai.",
+       "marks": 2
       },
-      {
-       "q": "Graaf me A-B kya hai?",
-       "a": "Plastic kshetra (permanent badlav)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Ek taar (L = 2 m, A = 10^-6 m^2) par 100 N bal lagta hai aur 1 mm lamba hoti hai - Y nikaalo.",
-       "a": "Y = (100/10^-6)/(0.001/2) = 2 x 10^11 N/m^2."
+       "a": "Y = (100/10^-6)/(0.001/2) = 2 x 10^11 N/m^2.",
+       "marks": 2
       },
       {
-       "q": "Elasticity ka rozana jeevan me 5 upyog likho.",
-       "a": "Spring, bridge, cricket bat, katputli, brake."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Rubber ki gend aur steel ki gend me farak - 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -208,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: pratibal, vikriti aur Y ke numerical + graaf ke naam - pakke karo."
   }
- ]
+ ],
+ "board_layer": true
 }

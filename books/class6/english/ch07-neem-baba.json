@@ -19,6 +19,16 @@
    "text": "Gaon me ek purana neem ka ped tha - sab usse \"Neem Baba\" kehte the."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Neem Baba kis tarah bade hue?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek ladka Amrit roz uski chhaya me khelta aur usse baatein karta - \"Babaji, aap itne bade kaise hue?\""
   },
@@ -31,12 +41,40 @@
    "text": "Uske patte kadwe hain, par dawa hai; chhaya thandi hai; aur uski jad zameen ko pakad rakhti hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Neem ke patte kaise?   (a) kadwe  (b) meethe  (c) khatte",
+     "a": "kadwe"
+    },
+    {
+     "q": "Amrit ne kya kiya?   (a) ped bachaya  (b) kaat diya  (c) kuch nahi",
+     "a": "ped bachaya"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek din log ped kaatne aaye. Amrit ne gaon walon ko jama kiya - \"Yeh humara baba hai, iski raksha karo.\""
   },
   {
    "type": "p",
    "text": "Gaon ne neem ki raksha ki aur naye paudhe bhi lagaye."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Neem ke patte kaise hain?",
+     "a": ""
+    },
+    {
+     "q": "Amrit ne kya kiya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Neem Baba kis tarah bade hue?",
-    "Neem ke patte kaise hain?",
-    "Amrit ne kya kiya?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Tree story",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Neem ke patte kaise?",
-       "options": [
-        "kadwe",
-        "meethe",
-        "khatte"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Neem ki chhaya?",
        "options": [
         "thandi",
         "garam",
         "koi nahi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Amrit ne kya kiya?",
-       "options": [
-        "ped bachaya",
-        "kaat diya",
-        "kuch nahi"
        ],
        "answer": 0
       }
@@ -163,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Ped hamare parivar - raksha karo."
   }
- ]
+ ],
+ "board_layer": true
 }

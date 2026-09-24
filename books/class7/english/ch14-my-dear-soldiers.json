@@ -23,6 +23,16 @@
    "text": "who guard the hills and hold the bay,"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kavita me sainikon ki kaun si baatein batayi gayi hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "the wind is cold, the night is long,"
   },
@@ -35,12 +45,40 @@
    "text": "We sit at home and sleep in peace -"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The soldiers guard the hills and hold the ___   (a) bay  (b) school  (c) market",
+     "a": "bay"
+    },
+    {
+     "q": "The poem ends with ___   (a) thank you  (b) goodbye  (c) sorry",
+     "a": "thank you"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "you bought that peace, you did not lease."
   },
   {
    "type": "p",
    "text": "So here is what my heart will say:"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Hamein shaanti kaise mili hai?",
+     "a": ""
+    },
+    {
+     "q": "Kavita sainikon se kya keh rahi hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -53,15 +91,6 @@
     "steady - atal",
     "peace - shaanti",
     "lease - kiraye par"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kavita me sainikon ki kaun si baatein batayi gayi hain?",
-    "Hamein shaanti kaise mili hai?",
-    "Kavita sainikon se kya keh rahi hai?"
    ]
   },
   {
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The soldiers guard the hills and hold the ___",
-       "options": [
-        "bay",
-        "school",
-        "market"
-       ],
-       "answer": 0
-      },
-      {
        "q": "We sleep in ___ because of them.",
        "options": [
         "peace",
         "fear",
         "noise"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The poem ends with ___",
-       "options": [
-        "thank you",
-        "goodbye",
-        "sorry"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Jin raksha karte hain unhe dhanyavaad bolo."
   }
- ]
+ ],
+ "board_layer": true
 }

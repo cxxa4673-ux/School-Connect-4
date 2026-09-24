@@ -27,6 +27,20 @@
    "text": "Himmat (courage) aur samajhdari se kaam."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bagh kahan chhupa?",
+     "a": ""
+    },
+    {
+     "q": "Logon ne kya kiya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jaanvaron ko chhedna nahi chahiye."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bagh kahan chhupa?",
-    "Logon ne kya kiya?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ka hasya wala hissa likho."
   }
- ]
+ ],
+ "board_layer": true
 }

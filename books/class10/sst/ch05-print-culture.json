@@ -15,12 +15,30 @@
    "text": "Part A - History"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye)."
   },
   {
    "type": "p",
    "text": "China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Akhbaar ke 2 fayde likho.",
+     "a": "Khabar aur vichaar sab tak pahunchna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,10 +122,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,28 +169,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Akhbaar ke 2 fayde likho.",
-       "a": "Khabar aur vichaar sab tak pahunchna."
-      },
       {
        "q": "Print ne andolan me kaise madad ki?",
-       "a": "Sandesh door-door pahunchaya."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Sandesh door-door pahunchaya.",
+       "marks": 2
+      },
       {
        "q": "Print culture ke 5 asar likho.",
-       "a": "Shiksha, jaagrukta, sudhar, andolan, bhasha ka vikas."
+       "a": "Shiksha, jaagrukta, sudhar, andolan, bhasha ka vikas.",
+       "marks": 2
       },
       {
        "q": "Digital daur me akhbaar ka bhavishya - 5 line likho.",
-       "a": "Online news, par padhne ki aadat ka mahatva."
+       "a": "Online news, par padhne ki aadat ka mahatva.",
+       "marks": 2
       }
      ]
     }
@@ -182,5 +198,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: print ke fayde aur censor - dono yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

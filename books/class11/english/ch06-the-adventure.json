@@ -15,6 +15,14 @@
    "text": "Hornbill - Prose 6"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani."
   },
@@ -23,12 +31,32 @@
    "text": "Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Parallel universe ka matlab?",
+     "a": "Samanantar duniya jahan ghatnayein alag hui hain."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Hosh aane par wo ek aisi duniya me hain jahan itihaas alag hai - Maratha rajya vijay hua."
   },
   {
    "type": "p",
    "text": "Wahan ke log \"Bharat\" ka itihaas doosri tarah likhte hain - aur wo usme mahatvapurn hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Vigyan-katha (science fiction) ka mahatva likho.",
+     "a": "Kalpana se vigyan ko nayi disha."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +123,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +179,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Parallel universe ka matlab?",
-       "a": "Samanantar duniya jahan ghatnayein alag hui hain."
-      },
-      {
        "q": "Gaitonde ko kaun sa itihaas mila?",
-       "a": "Jahan Maratha rajya vijayi tha."
+       "a": "Jahan Maratha rajya vijayi tha.",
+       "marks": 2
       },
       {
        "q": "Narlikar ka yogdan?",
-       "a": "Vigyan-katha aur astrophysics."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "\"Itihaas ek rekha nahi, kai sambhavnayein hain\" - 100 shabdon me likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Vigyan-katha aur astrophysics.",
+       "marks": 2
       },
       {
-       "q": "Vigyan-katha (science fiction) ka mahatva likho.",
-       "a": "Kalpana se vigyan ko nayi disha."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "q": "\"Itihaas ek rekha nahi, kai sambhavnayein hain\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Apni ek vigyan-katha (5 line) likho.",
-       "a": "Apne shabdon me likho: Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani. Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain."
+       "a": "Apne shabdon me likho: Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani. Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +213,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: parallel universe aur Gaitonde ke anubhav - 5 mark me aata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

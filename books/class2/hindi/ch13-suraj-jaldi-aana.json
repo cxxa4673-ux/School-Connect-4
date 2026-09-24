@@ -27,6 +27,20 @@
    "text": "Suraj se din shuru hota hai - school aur kaam."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Suraj jaldi aane se kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Roshni se kya milta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Suraj ki garmi se sab kuch milta hai."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Suraj jaldi aane se kya hota hai?",
-    "Roshni se kya milta hai?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: subah jaldi uthne ki aadat banao."
   }
- ]
+ ],
+ "board_layer": true
 }

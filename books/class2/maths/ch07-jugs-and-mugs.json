@@ -15,8 +15,36 @@
    "text": "Ek glass paani, ek balti paani, ek mug chai - kitna paani? Chalo maapte hain!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 litre me kitne ml hote hain?   (a) 100  (b) 500  (c) 1000",
+     "a": "1000"
+    },
+    {
+     "q": "Aadha litre kitne ml hai?   (a) 250  (b) 500  (c) 750",
+     "a": "500"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paani, doodh, tel - in ko naapne ke liye litre use hota hai. Chhoti matra ke liye millilitre (ml) hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ghar me sabse bada bartan kaun sa hai?",
+     "a": ""
+    },
+    {
+     "q": "Ek bucket aur ek glass - kaun zyada paani rakhta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -71,15 +99,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ek litre doodh me kitne 200 ml ke glass bharenge?",
-    "Ghar me sabse bada bartan kaun sa hai?",
-    "Ek bucket aur ek glass - kaun zyada paani rakhta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Paani bharo aur gino",
@@ -104,29 +123,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 litre me kitne ml hote hain?",
-       "options": [
-        "100",
-        "500",
-        "1000"
-       ],
-       "answer": 2
-      },
-      {
        "q": "Kaun zyada paani rakhta hai?",
        "options": [
         "glass",
         "balti",
         "chammach"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Aadha litre kitne ml hai?",
-       "options": [
-        "250",
-        "500",
-        "750"
        ],
        "answer": 1
       }
@@ -171,5 +172,6 @@
    "title": "Yaad rakho",
    "text": "Paani bacha kar use karo - 1 litre = 1000 ml."
   }
- ]
+ ],
+ "board_layer": true
 }

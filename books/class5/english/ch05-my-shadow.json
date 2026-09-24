@@ -19,6 +19,16 @@
    "text": "I have a little shadow that goes in and out with me,"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Subah aur shaam me saya kaisa lagta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "and what can be the use of him is more than I can see."
   },
@@ -27,12 +37,40 @@
    "text": "He is very, very like me from the heels up to the head,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The shadow goes in and out with ___   (a) me  (b) the dog  (c) the sun",
+     "a": "me"
+    },
+    {
+     "q": "A shadow is made when light is ___   (a) blocked  (b) bright  (c) cold",
+     "a": "blocked"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "and I see him jump before me when I jump into my bed."
   },
   {
    "type": "p",
    "text": "The funniest thing about him is the way he likes to grow -"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Saya chhota-bada kyun lagta hai?",
+     "a": ""
+    },
+    {
+     "q": "Tumhari saya tumhare jaisi kyun lagti hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -45,15 +83,6 @@
     "heels - edi",
     "shoots up - tezi se badhna",
     "low - neeche"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Subah aur shaam me saya kaisa lagta hai?",
-    "Saya chhota-bada kyun lagta hai?",
-    "Tumhari saya tumhare jaisi kyun lagti hai?"
    ]
   },
   {
@@ -81,29 +110,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The shadow goes in and out with ___",
-       "options": [
-        "me",
-        "the dog",
-        "the sun"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Sometimes the shadow grows very ___",
        "options": [
         "tall",
         "short",
         "thin"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "A shadow is made when light is ___",
-       "options": [
-        "blocked",
-        "bright",
-        "cold"
        ],
        "answer": 0
       }
@@ -139,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Saya roshni se banta hai - dhoop me khelo aur apni saya dekho."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,12 +19,32 @@
    "text": "A tree gives us shade,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why is a tree called our friend?",
+     "a": "It gives us shade, fruit, wood and clean air."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "a tree gives us fruit."
   },
   {
    "type": "p",
    "text": "A tree gives us wood"
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Write two things we get from trees.",
+     "a": "Fruit and wood (also shade, paper)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -125,10 +145,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why is a tree called our friend?",
-       "a": "It gives us shade, fruit, wood and clean air."
-      },
-      {
        "q": "What should we do if we cut a tree?",
        "a": "We should plant two new trees."
       }
@@ -137,10 +153,6 @@
     {
      "name": "C. Likho",
      "items": [
-      {
-       "q": "Write two things we get from trees.",
-       "a": "Fruit and wood (also shade, paper)."
-      },
       {
        "q": "Complete: Birds live in the ___.",
        "a": "Birds live in the tree."
@@ -155,5 +167,6 @@
    "title": "Yaad rakho",
    "text": "Ped mat kaato - lagao. Har saal ek ped lagane ka vaada karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "First Flight - Prose 1"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi."
   },
   {
    "type": "p",
    "text": "Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Lencho ka bhagwan par vishwas kaisa tha?",
+     "a": "Andha aur adig (unbreakable) vishwas."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Usne bhagwan ko chitthi likhi - 100 peso maangne ke liye. Patra par \"God\" likha aur daakiye ko diya."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Yeh kahani kaunsi irony dikhati hai?",
+     "a": "Lencho ne imaandar logon par chor ka ilzaam lagaya."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Post office ke karmchariyon ne yeh chitthi padhi - wo hairan rah gaye."
   },
   {
    "type": "p",
    "text": "Sab ne mil kar 70 peso jama kiye aur wapas Lencho ko bheja."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Yeh kahani kahaan ki hai?",
+     "a": "Latin America (Mexico jaisa) - sookhe kshetra."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,49 +193,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Lencho ki fasal kaise tabah hui?",
-       "a": "Toofani baarish se."
-      },
-      {
-       "q": "Lencho ka bhagwan par vishwas kaisa tha?",
-       "a": "Andha aur adig (unbreakable) vishwas."
+       "a": "Toofani baarish se.",
+       "marks": 2
       },
       {
        "q": "Postmaster ne kya kiya?",
-       "a": "Chanda jama karke chitthi ka jawaab bheja."
+       "a": "Chanda jama karke chitthi ka jawaab bheja.",
+       "marks": 2
       },
       {
-       "q": "Yeh kahani kaunsi irony dikhati hai?",
-       "a": "Lencho ne imaandar logon par chor ka ilzaam lagaya."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Lencho ka charitran 100 shabdon me likho - mehnat, aastha aur saralta ke saath.",
-       "a": "Kisan, mehnati, bhagwan par vishwas, saral, gusse me ilzaam."
+       "a": "Kisan, mehnati, bhagwan par vishwas, saral, gusse me ilzaam.",
+       "marks": 2
       },
       {
        "q": "\"Aastha\" par ek anuchhed likho - Lencho ke vishwas se seekh lete hue.",
-       "a": "Aastha andar ki shakti hai; mushkil me sahara deti hai."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Yeh kahani kahaan ki hai?",
-       "a": "Latin America (Mexico jaisa) - sookhe kshetra."
+       "a": "Aastha andar ki shakti hai; mushkil me sahara deti hai.",
+       "marks": 2
       },
       {
        "q": "Irony (vyang) kya hai? Is kahani me ek udaharan do.",
-       "a": "Jab vachan se ulta arth nikle - daakiye par chor ka ilzaam."
+       "a": "Jab vachan se ulta arth nikle - daakiye par chor ka ilzaam.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +232,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Lencho ki aastha aur ant ki irony - 5 mark ka favourite sawaal."
   }
- ]
+ ],
+ "board_layer": true
 }

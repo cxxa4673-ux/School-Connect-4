@@ -15,6 +15,14 @@
    "text": "First Flight - Prose 3"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara."
   },
@@ -23,12 +31,32 @@
    "text": "Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Maa pakshi ne kya kiya?",
+     "a": "Beta udne ko kaha / uske saamne khana lekar udi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kahani 2 - \"Black Aeroplane\": ek pilot raat me badalon ke beech fas gaya tha."
   },
   {
    "type": "p",
    "text": "Ek kaala hawai jahaaz usko raasta dikhane laga - usne pairi (fuel) ki kami ke baad bhi ground tak pahunchaya."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "\"Himmat hi safalta ki pehli seedhi\" - 100 shabdon me likho.",
+     "a": "Dar ko kaabu karna, pehla kadam lena, prayas karna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +126,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,45 +182,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Maa pakshi ne kya kiya?",
-       "a": "Beta udne ko kaha / uske saamne khana lekar udi."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Aisi ek cheez likho jo pehli baar karne me dar lagta hai (cycle, stage, talaash). Use kaise kaabu karoge - 5 line.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "\"Vishwas\" par 4 line likho.",
+         "a": "Apne-aap par aur doosron par vishwas.",
+         "marks": 2
+        },
+        {
+         "q": "Kya tumhe kabhi bina maange madad mili? 5 line likho.",
+         "a": "Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Black Aeroplane ka doosra naam?",
-       "a": "The Mystery of the Black Aeroplane."
+       "a": "The Mystery of the Black Aeroplane.",
+       "marks": 2
       },
       {
        "q": "Pilot ke liye kaala jahaaz kaun tha?",
-       "a": "Ek anjaani madadgar."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "\"Himmat hi safalta ki pehli seedhi\" - 100 shabdon me likho.",
-       "a": "Dar ko kaabu karna, pehla kadam lena, prayas karna."
+       "a": "Ek anjaani madadgar.",
+       "marks": 2
       },
       {
        "q": "Seagull ki udaan ki kahani apne shabdon me likho.",
-       "a": "Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Kya tumhe kabhi bina maange madad mili? 5 line likho.",
-       "a": "Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
-      },
-      {
-       "q": "\"Vishwas\" par 4 line likho.",
-       "a": "Apne-aap par aur doosron par vishwas."
+       "a": "Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya.",
+       "marks": 2
       }
      ]
     }
@@ -202,5 +236,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: dono kahaniyan ek saath padho - comparison sawaal aata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

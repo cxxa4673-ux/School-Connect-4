@@ -19,6 +19,16 @@
    "text": "Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Fibonacci anukram ke agle 2 number likho (1,1,2,3,5,8,...).",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13... har number pehle do ka jod hota hai."
   },
@@ -27,8 +37,36 @@
    "text": "Divisibility ke niyam: 2 (joda), 3 (ankon ka jod 3 se), 5 (ant me 0/5), 9 (ankon ka jod 9 se), 11 (ekantarit ankon ka farak)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Fibonacci anukram ka agla: 1,1,2,3,5,8,?   (a) 13  (b) 11  (c) 10",
+     "a": "13"
+    },
+    {
+     "q": "5 se vibhajya hone ke liye ant me kya ho?   (a) 0 ya 5  (b) sirf 0  (c) koi bhi",
+     "a": "0 ya 5"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sankhyaon ke jadu: kisi 2-ank wali sankhya ko ulta karke jodne par 9, 99 ya 1089 jaise jawaab aate hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Divisibility by 3 ka niyam kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Cryptarithm kya hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -65,15 +103,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Fibonacci anukram ke agle 2 number likho (1,1,2,3,5,8,...).",
-    "Divisibility by 3 ka niyam kya hai?",
-    "Cryptarithm kya hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Magic number",
@@ -98,29 +127,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Fibonacci anukram ka agla: 1,1,2,3,5,8,?",
-       "options": [
-        "13",
-        "11",
-        "10"
-       ],
-       "answer": 0
-      },
-      {
        "q": "417 kis se vibhajya hai?",
        "options": [
         "3",
         "5",
         "9"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "5 se vibhajya hone ke liye ant me kya ho?",
-       "options": [
-        "0 ya 5",
-        "sirf 0",
-        "koi bhi"
        ],
        "answer": 0
       }
@@ -156,5 +167,6 @@
    "title": "Yaad rakho",
    "text": "Sankhyaon ke niyam jaano - puzzles aasan ho jaate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Little by little the seed grows tall,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What does the poet learn little by little?",
+     "a": "To read a book and to cook."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "little by little it leaves the wall."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What does the poet learn little by little?",
-       "a": "To read a book and to cook."
-      },
-      {
        "q": "Why should we not worry?",
        "a": "Because small steps together make big things happen."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Roj thoda-thoda karo - ek din bada ban jaoge."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Laws of Motion - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Newton ka pehla niyam (jaedta / inertia): vastu apni avastha nahi badalti jab tak bahri bal na lage."
   },
   {
    "type": "p",
    "text": "Doosra niyam: F = ma; bal, tvaran ki disha me lagta hai; a = F / m."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Jaedta ka ek udaharan do.",
+     "a": "Bus rukne par aage jhukna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Samveg sanrakshan (conservation of momentum): bahri bal 0 ho to kul samveg sthir - rocket, bandook ki pichhaat (recoil)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Gharshap ke 2 prakar likho.",
+     "a": "Ragadee (static) aur saraek (kinetic)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Gharshap (friction): rukh (opposing) bal; ragadee (static) > saraek (kinetic). Gharshap gunank (mu) surface par nirbhar karta hai."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Raste par mod (banking) - theta = tan^-1(v^2/rg) se tez ghumne me suraksha."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek 1000 kg car 20 m/s se 50 m ki khadi (radius) par mudti hai - aavashyak bal nikaalo.",
+     "a": "F = mv^2/r = 1000 x 400/50 = 8000 N."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,10 +146,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -162,45 +202,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Jaedta ka ek udaharan do.",
-       "a": "Bus rukne par aage jhukna."
-      },
       {
        "q": "Weight aur mass me farak?",
-       "a": "Mass sthir, weight g par nirbhar."
+       "a": "Mass sthir, weight g par nirbhar.",
+       "marks": 2
       },
       {
-       "q": "Gharshap ke 2 prakar likho.",
-       "a": "Ragadee (static) aur saraek (kinetic)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "5 kg ki vastu par 20 N bal lagta hai - tvaran nikaalo; 4 s me veg kitni hogi?",
-       "a": "a = 4 m/s^2; v = at = 16 m/s."
+       "a": "a = 4 m/s^2; v = at = 16 m/s.",
+       "marks": 2
       },
       {
        "q": "Rocket kailase udta hai - teesre niyam se samjhao.",
-       "a": "Gas niche, rocket upar - pratikriya."
+       "a": "Gas niche, rocket upar - pratikriya.",
+       "marks": 2
       },
       {
-       "q": "Ek 1000 kg car 20 m/s se 50 m ki khadi (radius) par mudti hai - aavashyak bal nikaalo.",
-       "a": "F = mv^2/r = 1000 x 400/50 = 8000 N."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Seat belt kyun pehnna chahiye - 4 line likho.",
-       "a": "Jaedta se bachav, samveg me turant badlav rokna."
+       "a": "Jaedta se bachav, samveg me turant badlav rokna.",
+       "marks": 2
       }
      ]
     }
@@ -212,5 +236,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: F = ma aur momentum wale numerical + teesre niyam ka udaharan - pakke karo."
   }
- ]
+ ],
+ "board_layer": true
 }

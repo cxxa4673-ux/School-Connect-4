@@ -19,6 +19,16 @@
    "text": "Kisi sankhya ko anupat me baantne ke liye pehle kul hisse gino: 2:3 me kul 5 hisse."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "300 rupaye 1:2 me baanto.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jaise 500 rupaye 2:3 me baanto - 200 aur 300."
   },
@@ -27,12 +37,40 @@
    "text": "Do se zyada pad wala anupat: 1:2:3 matlab 6 hisse."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "600 rupaye 3:2 me baanto.   (a) 360 aur 240  (b) 300 aur 300  (c) 400 aur 200",
+     "a": "360 aur 240"
+    },
+    {
+     "q": "Chaali 60 km/h se 3 ghante me kitni doori?   (a) 180 km  (b) 20 km  (c) 120 km",
+     "a": "180 km"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pie chart me 360° ko hisson me baantte hain: 25% = 90°, 50% = 180°."
   },
   {
    "type": "p",
    "text": "Inverse proportion me: zyada naukar - kam din; zyada speed - kam samay (same doori)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "25% pie chart me kitne degree?",
+     "a": ""
+    },
+    {
+     "q": "Inverse proportion ka udaharan do.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "300 rupaye 1:2 me baanto.",
-    "25% pie chart me kitne degree?",
-    "Inverse proportion ka udaharan do."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Pie chart",
@@ -97,29 +126,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "600 rupaye 3:2 me baanto.",
-       "options": [
-        "360 aur 240",
-        "300 aur 300",
-        "400 aur 200"
-       ],
-       "answer": 0
-      },
-      {
        "q": "50% pie me kitne degree?",
        "options": [
         "180°",
         "90°",
         "360°"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Chaali 60 km/h se 3 ghante me kitni doori?",
-       "options": [
-        "180 km",
-        "20 km",
-        "120 km"
        ],
        "answer": 0
       }
@@ -155,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Anupat me pehle kul hisse gino - phir baanto."
   }
- ]
+ ],
+ "board_layer": true
 }

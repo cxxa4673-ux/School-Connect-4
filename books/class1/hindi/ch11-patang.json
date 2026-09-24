@@ -19,6 +19,16 @@
    "text": "Patang (kite) aasman me udti hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Patang (kite) aasman me udti hai. Dori (string) se patang control me rehti hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dori (string) se patang control me rehti hai."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Patang (kite) aasman me udti hai. Dori (string) se patang control me rehti hai."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Patang (kite) aasman me udti hai. Dori (string) se patang control me rehti hai."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: aakash me dikhne wali cheezein likho."
   }
- ]
+ ],
+ "board_layer": true
 }

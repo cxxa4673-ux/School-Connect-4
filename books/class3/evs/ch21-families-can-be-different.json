@@ -15,6 +15,16 @@
    "text": "Kuch parivaar chhote, kuch bade - har parivaar khaas!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Chhota parivaar kaun kaun se log?",
+     "a": "Maa, papa aur bachche."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kisi ghar me maa-papa aur ek bachcha, kisi me dadi-dada bhi, kisi me mama-mami, chacha-chachi. Har parivaar ka apna mel hota hai."
   },
@@ -93,10 +103,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Chhota parivaar kaun kaun se log?",
-       "a": "Maa, papa aur bachche."
-      },
-      {
        "q": "Parivaar me miljul kar kya karte hain?",
        "a": "Khana khate, safai karte, tyohaar manate hain."
       }
@@ -119,5 +125,6 @@
    "title": "Yaad rakho",
    "text": "Parivaar bada ya chhota ho - pyar se hi ghar chalta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

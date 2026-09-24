@@ -15,12 +15,30 @@
    "text": "System of Particles and Rotational Motion - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Kendra (centre of mass) - jahan saara mass ek bindu par maana ja sakta hai."
   },
   {
    "type": "p",
    "text": "Ghumav (rotational) gati me konik veg (omega), konik tvaran (alpha) aur torque kaam karte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kendra ka matlab kya hai?",
+     "a": "Jahan kul mass kendrit maana jaaye."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Yaad rakhne yogya I: chhadi (rod) kendra se (1/12)ML^2; disk (1/2)MR^2; ring MR^2; sphere (2/5)MR^2."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Disk ka I kyun ring se kam hai?",
+     "a": "Mass kendra ke paas hota hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Konik samveg (angular momentum) L = I omega; bahri torque 0 ho to L sthir."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Ghurn gati ki urja KE = (1/2) I omega^2 - rolling me KE(total) = 1/2 mv^2 + 1/2 I omega^2."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Pahiye ka moment of inertia ka practical mahatva likho.",
+     "a": "Ghurn aasan, kam urja."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +201,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Kendra ka matlab kya hai?",
-       "a": "Jahan kul mass kendrit maana jaaye."
-      },
       {
        "q": "Konik tvaran ka sutra likho.",
-       "a": "alpha = (omega - omega0)/t."
+       "a": "alpha = (omega - omega0)/t.",
+       "marks": 2
       },
       {
-       "q": "Disk ka I kyun ring se kam hai?",
-       "a": "Mass kendra ke paas hota hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Ek 2 kg ki disk (r = 0.5 m) 4 rad/s se ghoom rahi hai - konik samveg aur urja nikaalo.",
-       "a": "I = 0.25 kg m^2; L = 1 kg m^2/s; KE = 2 J."
+       "a": "I = 0.25 kg m^2; L = 1 kg m^2/s; KE = 2 J.",
+       "marks": 2
       },
       {
        "q": "Ballet dancer apni bahein kyun sametta hai - samjhao.",
-       "a": "I ghatta hai to omega badhta hai (L sthir)."
+       "a": "I ghatta hai to omega badhta hai (L sthir).",
+       "marks": 2
       },
       {
-       "q": "Pahiye ka moment of inertia ka practical mahatva likho.",
-       "a": "Ghurn aasan, kam urja."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Cycle ka pahiya aur ring ka I tulna karo - 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +235,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: I ki table + torque-tvaran samikaran - numerical me har baar."
   }
- ]
+ ],
+ "board_layer": true
 }

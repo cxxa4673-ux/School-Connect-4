@@ -19,6 +19,16 @@
    "text": "Shehar ki sarkar ko Nagar Palika (Municipality) aur bade shehron me Mahanagar Nigam (Municipal Corporation) kehte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Shehar ki sarkar ka kya naam hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Iske kaam: safai, paani, sadak, naali, street light, park, market aur building ka permission."
   },
@@ -27,8 +37,36 @@
    "text": "Shehar ka pramukh Nagar Pramukh/Mayor hota hai aur prabandhan ke liye Commissioner (IAS) hota hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bade shehar ki sarkar?   (a) Mahanagar Nigam  (b) Gram Panchayat  (c) Sansad",
+     "a": "Mahanagar Nigam"
+    },
+    {
+     "q": "Sudh kachra kis me?   (a) neela bin  (b) hara bin  (c) koi bhi",
+     "a": "neela bin"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Shehar me waste management ka kaam bada hota hai - \"sudh kachra\" aur \"gila kachra\" alag-alag."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nagarpalika ka kaam kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Kachra kaise alag karna chahiye?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Shehar ki sarkar ka kya naam hai?",
-    "Nagarpalika ka kaam kya hai?",
-    "Kachra kaise alag karna chahiye?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Clean city drive",
@@ -97,29 +126,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bade shehar ki sarkar?",
-       "options": [
-        "Mahanagar Nigam",
-        "Gram Panchayat",
-        "Sansad"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Shehar ka pramukh?",
        "options": [
         "Mayor",
         "Sarpanch",
         "Mukhiya"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Sudh kachra kis me?",
-       "options": [
-        "neela bin",
-        "hara bin",
-        "koi bhi"
        ],
        "answer": 0
       }
@@ -155,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Shehar saaf rakhna sirf sarkar ka kaam nahi - sabka kartavya hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -23,6 +23,16 @@
    "text": "Samaj ke aadhar: parivar, jaati, dharm, vyavsay."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sociology ka matlab?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sanskritikaran (culture) - riwaz, mulya, manyaatein."
   },
@@ -39,12 +49,40 @@
    "text": "Samajik samasyaayein: gareebi, bhedbhav, niraksharta."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sociology kis ka?   (a) samaj  (b) paisa  (c) mann",
+     "a": "samaj"
+    },
+    {
+     "q": "Social change ka kaaran?   (a) shiksha aur shaharikaran  (b) sirf paisa  (c) kuch nahi",
+     "a": "shiksha aur shaharikaran"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Samajik adhyayan ki vidhiyaan: survey, interview, observation."
   },
   {
    "type": "p",
    "text": "Bharat me vividhata - bhasha, dharm, tyohaar."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Social change ke 2 kaaran likho.",
+     "a": ""
+    },
+    {
+     "q": "Bharat ki vividhata kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -80,15 +118,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sociology ka matlab?",
-    "Social change ke 2 kaaran likho.",
-    "Bharat ki vividhata kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Family custom",
@@ -110,29 +139,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Sociology kis ka?",
-       "options": [
-        "samaj",
-        "paisa",
-        "mann"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Parivar kis prakar ki sanstha?",
        "options": [
         "samajik",
         "arthik",
         "rajneetik"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Social change ka kaaran?",
-       "options": [
-        "shiksha aur shaharikaran",
-        "sirf paisa",
-        "kuch nahi"
        ],
        "answer": 0
       },
@@ -207,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Exam tip: samajik mudde par apni raay ke saath udaharan - dono likho."
   }
- ]
+ ],
+ "board_layer": true
 }

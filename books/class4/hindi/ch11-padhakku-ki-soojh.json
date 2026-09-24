@@ -19,6 +19,16 @@
    "text": "Padhakku (padaku) ladka - padhne ka shauk."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Padhakku ka shauk kya tha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Soojh (samajh/buddhi) se samasya hal."
   },
@@ -31,12 +41,40 @@
    "text": "Buddhi aur mehnat milkar safalta deti hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Padhakku ka shauk?   (a) padhai  (b) khel  (c) sona",
+     "a": "padhai"
+    },
+    {
+     "q": "Gyaan ka sahi upyog?   (a) doosron ki madad  (b) dikhawa  (c) kaam nahi",
+     "a": "doosron ki madad"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kitabon se practical (vyavharik) gyaan."
   },
   {
    "type": "p",
    "text": "Doosron ki madad karna - gyaan baantna."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Usne soojh kaise lagayi?",
+     "a": ""
+    },
+    {
+     "q": "Kahani se kya seekha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Padhakku ka shauk kya tha?",
-    "Usne soojh kaise lagayi?",
-    "Kahani se kya seekha?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Book club",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Padhakku ka shauk?",
-       "options": [
-        "padhai",
-        "khel",
-        "sona"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Soojh ka matlab?",
        "options": [
         "samajh",
         "mehnat",
         "khel"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Gyaan ka sahi upyog?",
-       "options": [
-        "doosron ki madad",
-        "dikhawa",
-        "kaam nahi"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 20 minute padho - aadat ban jaayegi."
   }
- ]
+ ],
+ "board_layer": true
 }

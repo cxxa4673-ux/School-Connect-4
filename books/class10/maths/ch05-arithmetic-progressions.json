@@ -15,8 +15,26 @@
    "text": "Ek hi antar, badhti shreni - AP ka hisaab."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain."
+  },
+  {
    "type": "p",
    "text": "AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15..."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kya 2, 4, 8, 16 AP hai?",
+     "a": "Nahi - antar badal jaata hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "n pado ka jod: Sn = n/2 [2a + (n - 1)d] = n/2 (a + l), jahan l = antim pad."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kitne pado ka jod 3 + 6 + 9 + ... = 165 hoga?",
+     "a": "3n(n+1)/2 = 165 -> n(n+1) = 110 -> n = 10."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Padon ka jod aur antar: Sn - S(n-1) = an."
   },
   {
    "type": "p",
    "text": "Shabd samasyaein: bachat, seat arrangement, mazdoori ke din, aur seedhi ki seedhiyaan."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek company pehle saal 5000 cycle banati hai aur har saal 200 badhati hai. 10 saal me kul kitni?",
+     "a": "a = 5000, d = 200, n = 10; S10 = 5(10000 + 1800) = 59000."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,10 +146,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -162,53 +202,39 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "AP ka 5th pad: a = 3, d = 4.",
-       "a": "19."
+       "a": "19.",
+       "marks": 2
       },
       {
        "q": "AP 7, 13, 19 me 10va pad?",
-       "a": "61."
-      },
-      {
-       "q": "Kya 2, 4, 8, 16 AP hai?",
-       "a": "Nahi - antar badal jaata hai."
+       "a": "61.",
+       "marks": 2
       },
       {
        "q": "n pado ka jod 1 se 100 tak?",
-       "a": "5050."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "AP 10, 7, 4, ... ka 30va pad aur 30 pado ka jod nikaalo.",
-       "a": "a = 10, d = -3; a30 = 10 + 29(-3) = -77; S30 = 15(10 - 77) = -1005."
+       "a": "5050.",
+       "marks": 2
       },
       {
-       "q": "Kitne pado ka jod 3 + 6 + 9 + ... = 165 hoga?",
-       "a": "3n(n+1)/2 = 165 -> n(n+1) = 110 -> n = 10."
+       "q": "AP 10, 7, 4, ... ka 30va pad aur 30 pado ka jod nikaalo.",
+       "a": "a = 10, d = -3; a30 = 10 + 29(-3) = -77; S30 = 15(10 - 77) = -1005.",
+       "marks": 2
       },
       {
        "q": "Ek seedhi ki pehli seedhi 25 cm aur antim 45 cm; 11 seedhiyaan - kul lambai?",
-       "a": "AP: a = 25, d = 2, n = 11; S11 = 11/2 (25 + 45) = 385 cm."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek company pehle saal 5000 cycle banati hai aur har saal 200 badhati hai. 10 saal me kul kitni?",
-       "a": "a = 5000, d = 200, n = 10; S10 = 5(10000 + 1800) = 59000."
+       "a": "AP: a = 25, d = 2, n = 11; S11 = 11/2 (25 + 45) = 385 cm.",
+       "marks": 2
       },
       {
        "q": "Rahim ne 100 rupaye se bachat shuru ki aur har mahine 50 badhaye. 24 mahine me kul?",
-       "a": "AP: a = 100, d = 50, n = 24; S24 = 12(200 + 1150) = 16200."
+       "a": "AP: a = 100, d = 50, n = 24; S24 = 12(200 + 1150) = 16200.",
+       "marks": 2
       }
      ]
     }
@@ -220,5 +246,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: AP me a aur d pehle likho - aadhe sawaal wahin hal ho jaate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

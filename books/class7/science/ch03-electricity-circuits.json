@@ -19,6 +19,16 @@
    "text": "Bijli ke liye cell (battery), taar, switch aur bulb chahiye - inhe jodne par bandh paripath (circuit) banta hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bandh paripath me kya hota hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paripath bandh ho to bijli behti hai; khula ho to nahi. Switch isi liye lagta hai."
   },
@@ -27,8 +37,36 @@
    "text": "Bijli ka behta hai - ise dhara (current) kehte hain. Cell ka dhan-atmak (+) aur rin-atmak (-) sira hota hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bijli ke achhe conductor kaun?   (a) copper  (b) plastic  (c) lakdi",
+     "a": "copper"
+    },
+    {
+     "q": "Ghar me kaun sa jod hota hai?   (a) parallel  (b) series  (c) koi nahi",
+     "a": "parallel"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bijli ke conductor: copper, aluminium - inme bijli behti hai. Insulator: plastic, lakdi - inme nahi behti (safety ke liye)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Conductor aur insulator me kya farak hai?",
+     "a": ""
+    },
+    {
+     "q": "Ghar me parallel jod kyun lagta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bandh paripath me kya hota hai?",
-    "Conductor aur insulator me kya farak hai?",
-    "Ghar me parallel jod kyun lagta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Make a circuit",
@@ -97,29 +126,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bijli ke achhe conductor kaun?",
-       "options": [
-        "copper",
-        "plastic",
-        "lakdi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Switch ka kaam?",
        "options": [
         "circuit band-khol",
         "bijli banana",
         "roshni dena"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ghar me kaun sa jod hota hai?",
-       "options": [
-        "parallel",
-        "series",
-        "koi nahi"
        ],
        "answer": 0
       }
@@ -155,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Bijli se khelo mat - taar, paani aur chhu na - ye khatarnak hai."
   }
- ]
+ ],
+ "board_layer": true
 }

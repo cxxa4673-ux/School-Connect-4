@@ -19,6 +19,16 @@
    "text": "6th se 10th shatabdi me Bharat me kaee bade rajyasthapit hue."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Harshavardhana ne kis shehar se raaj kiya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Harshavardhana (606-647) ne Kannauj se uttar Bharat par raaj kiya. Unke darbar me Banabhatta the."
   },
@@ -27,12 +37,40 @@
    "text": "Dakshin me Chalukya, Pallav aur Rashtrakuta rajvansh lade aur san-skriti ko badhaya."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Harshavardhana ka kaal?   (a) 606-647  (b) 1206-1526  (c) 1526-1707",
+     "a": "606-647"
+    },
+    {
+     "q": "Brihadeshwara mandir kahan hai?   (a) Thanjavur  (b) Delhi  (c) Patna",
+     "a": "Thanjavur"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pallav rajvansh ne Mahabalipuram ke mandir banwaye; Chola rajvansh ne Brihadeshwara mandir (Thanjavur) banwaya."
   },
   {
    "type": "p",
    "text": "Rajput rajvansh (Prithviraj Chauhan, Maharana Pratap) ne bahaduri se seema ki raksha ki."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chola rajvansh ne kya banwaya?",
+     "a": ""
+    },
+    {
+     "q": "Is daur me kala ka vikas kaise hua?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -74,15 +112,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Harshavardhana ne kis shehar se raaj kiya?",
-    "Chola rajvansh ne kya banwaya?",
-    "Is daur me kala ka vikas kaise hua?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Temple study",
@@ -107,29 +136,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Harshavardhana ka kaal?",
-       "options": [
-        "606-647",
-        "1206-1526",
-        "1526-1707"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Mahabalipuram kis rajvansh ne banwaya?",
        "options": [
         "Pallav",
         "Chola",
         "Chalukya"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Brihadeshwara mandir kahan hai?",
-       "options": [
-        "Thanjavur",
-        "Delhi",
-        "Patna"
        ],
        "answer": 0
       }
@@ -165,5 +176,6 @@
    "title": "Yaad rakho",
    "text": "Raja badalte rahe - par kala aur sanskriti aage badhti rahi."
   }
- ]
+ ],
+ "board_layer": true
 }

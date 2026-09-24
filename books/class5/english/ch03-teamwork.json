@@ -19,6 +19,16 @@
    "text": "Ten little sticks in a bundle tight,"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ek akeli tili kyun toot jaati hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "no one can break them with all his might."
   },
@@ -27,12 +37,40 @@
    "text": "One little stick is weak and thin,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "A single stick is ___   (a) weak  (b) strong  (c) heavy",
+     "a": "weak"
+    },
+    {
+     "q": "The poem teaches us to work ___   (a) together  (b) alone  (c) silently",
+     "a": "together"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "it snaps in a second and falls in the bin."
   },
   {
    "type": "p",
    "text": "So be the bundle, strong and true -"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Team me kaam karne se kya faayda hai?",
+     "a": ""
+    },
+    {
+     "q": "Tumhari class ne milkar kya kiya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -45,15 +83,6 @@
     "might - taakat",
     "snap - tootna",
     "weak - kamzor"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ek akeli tili kyun toot jaati hai?",
-    "Team me kaam karne se kya faayda hai?",
-    "Tumhari class ne milkar kya kiya hai?"
    ]
   },
   {
@@ -81,29 +110,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "A single stick is ___",
-       "options": [
-        "weak",
-        "strong",
-        "heavy"
-       ],
-       "answer": 0
-      },
-      {
        "q": "A bundle of sticks is ___",
        "options": [
         "strong",
         "thin",
         "light"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The poem teaches us to work ___",
-       "options": [
-        "together",
-        "alone",
-        "silently"
        ],
        "answer": 0
       }
@@ -139,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Milkar kaam karo - akele mushkil, saath me aasan."
   }
- ]
+ ],
+ "board_layer": true
 }

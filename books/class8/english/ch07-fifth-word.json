@@ -19,6 +19,16 @@
    "text": "Ek chhoti si gaon me ek bada rahasya tha - ek purane kuven ke paas ek pathar par likhe the sirf chaar shabd."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Pathar par kaun se chaar shabd the?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Gaon ke bachche \"char shabd (four words)\" ko padh kar wapas aa gaye - \"Paani lo, mut karo, safai rakho, dhanyavaad.\""
   },
@@ -31,12 +41,40 @@
    "text": "Bachchon ne socha, khoda, khoja - aur paanchva shabd mila, patthar ke neeche, mitthi me dabba: \"Aage badho (pass it on)\"."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Pathar par kitne shabd the?   (a) 4  (b) 5  (c) 6",
+     "a": "4"
+    },
+    {
+     "q": "Rahasya kahan chhupa tha?   (a) patthar ke neeche  (b) kuven me  (c) mandir me",
+     "a": "patthar ke neeche"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Matlab - jo achhi baat mili, use aage badhao. Baat karne se hi paanchwa shabd jeevit rehta hai."
   },
   {
    "type": "p",
    "text": "Bachchon ne gaon me ek jagriti abhiyaan chalaya - safai, paani, shiksha."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Paanchwa shabd kahan mila?",
+     "a": ""
+    },
+    {
+     "q": "Bachchon ne kya abhiyaan chalaya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Pathar par kaun se chaar shabd the?",
-    "Paanchwa shabd kahan mila?",
-    "Bachchon ne kya abhiyaan chalaya?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Fifth word",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Pathar par kitne shabd the?",
-       "options": [
-        "4",
-        "5",
-        "6"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Paanchwa shabd kya tha?",
        "options": [
         "Aage badho",
         "Dhanyavaad",
         "Safai"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Rahasya kahan chhupa tha?",
-       "options": [
-        "patthar ke neeche",
-        "kuven me",
-        "mandir me"
        ],
        "answer": 0
       }
@@ -167,5 +178,6 @@
    "title": "Yaad rakho",
    "text": "Gyaan baantne se badhta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

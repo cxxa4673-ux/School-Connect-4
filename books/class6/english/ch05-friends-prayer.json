@@ -19,6 +19,16 @@
    "text": "Kavita - dost ke liye prarthana."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kavita me bachcha kya maangta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"Keep my friend safe, O Lord, I pray,\nIn every step along the way.\""
   },
@@ -31,12 +41,40 @@
    "text": "Woh chahta hai ki uska dost kabhi akela na rahe aur mushkil me himmat kare."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kavita ka vishay?   (a) dost ke liye prarthana  (b) barish  (c) khel",
+     "a": "dost ke liye prarthana"
+    },
+    {
+     "q": "Kavita ka saar?   (a) nisswarth dosti  (b) swarth  (c) daulat",
+     "a": "nisswarth dosti"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dost ke liye prarthana karne ka matlab hai: bina swarth ke dua dena."
   },
   {
    "type": "p",
    "text": "Kavita ka saar: asli dosti doosre ke bhale ki ichha karti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dost ke liye prarthana kyun karta hai?",
+     "a": ""
+    },
+    {
+     "q": "Sabak kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kavita me bachcha kya maangta hai?",
-    "Dost ke liye prarthana kyun karta hai?",
-    "Sabak kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Blessing card",
@@ -101,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kavita ka vishay?",
-       "options": [
-        "dost ke liye prarthana",
-        "barish",
-        "khel"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Bachcha kis se prarthana karta hai?",
        "options": [
         "bhagwan",
         "dost",
         "ma"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kavita ka saar?",
-       "options": [
-        "nisswarth dosti",
-        "swarth",
-        "daulat"
        ],
        "answer": 0
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Dost ke liye dua - sabse achhi dosti."
   }
- ]
+ ],
+ "board_layer": true
 }

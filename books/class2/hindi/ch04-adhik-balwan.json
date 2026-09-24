@@ -27,6 +27,20 @@
    "text": "Shakti (power) ke saath buddhi (wisdom) zaroori."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sabse balwan kaun tha?",
+     "a": ""
+    },
+    {
+     "q": "Kahani ki seekh kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chhota prani buddhi se bada ban sakta hai."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sabse balwan kaun tha?",
-    "Kahani ki seekh kya hai?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ka ant apne shabdon me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

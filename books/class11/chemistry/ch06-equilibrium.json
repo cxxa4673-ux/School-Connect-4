@@ -15,6 +15,14 @@
    "text": "Equilibrium - concept, formula aur board pattern me sawaal."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo."
+  },
+  {
    "type": "p",
    "text": "Ulta (reversible) kriya me aage aur peeche dono chalte hain; santulan par dono ki dar barabar."
   },
@@ -25,6 +33,16 @@
   {
    "type": "p",
    "text": "Homogeneous aur heterogeneous santulan; thos (solid) padarth K me nahi likhe jaate."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ulta kriya kya hai?",
+     "a": "Jo dono dishaon me chalti hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -39,6 +57,16 @@
    "text": "Dabav badhne par kam aayatan wali taraf santulan jaata hai; taap badhne par bhathi-shosh taraf."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Antacid pH par kaise asar?",
+     "a": "Acid ko neutralise karta hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ayanik santulan: kamzor tezaab (weak acid) aur kamzor kshaar (base) ka aayanan (ionisation)."
   },
@@ -49,6 +77,16 @@
   {
    "type": "p",
    "text": "pH = -log[H+]; pH 7 = neutral, <7 acid, >7 base."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Le Chatelier ke siddhant se samjhao ki N2 + 3H2 -> 2NH3 me dabav ka kya asar.",
+     "a": "Kam aayatan taraf - ammonia zyada banega."
+    }
+   ]
   },
   {
    "type": "p",
@@ -115,10 +153,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -169,45 +209,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Ulta kriya kya hai?",
-       "a": "Jo dono dishaon me chalti hai."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Nimbu, sabun, dahi aur namak ke paani me pH patti/indi to daalo - rang dekho aur pH likho.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Cheeni paani me ghulne par bhi santulan hota hai - kyun? 4 line likho.",
+         "a": "Saturated ghol me ghulna aur jama hona.",
+         "marks": 2
+        },
+        {
+         "q": "Ka aur Kb ka sambandh likho.",
+         "a": "Ka x Kb = Kw.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Thos padarth K me kyun nahi?",
-       "a": "Uska sankendran (concentration) sthir hota hai."
+       "a": "Uska sankendran (concentration) sthir hota hai.",
+       "marks": 2
       },
-      {
-       "q": "Antacid pH par kaise asar?",
-       "a": "Acid ko neutralise karta hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "0.001 M HCl ka pH nikaalo.",
-       "a": "[H+] = 10^-3, pH = 3."
-      },
-      {
-       "q": "Le Chatelier ke siddhant se samjhao ki N2 + 3H2 -> 2NH3 me dabav ka kya asar.",
-       "a": "Kam aayatan taraf - ammonia zyada banega."
-      },
-      {
-       "q": "Ka aur Kb ka sambandh likho.",
-       "a": "Ka x Kb = Kw."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Cheeni paani me ghulne par bhi santulan hota hai - kyun? 4 line likho.",
-       "a": "Saturated ghol me ghulna aur jama hona."
+       "a": "[H+] = 10^-3, pH = 3.",
+       "marks": 2
       }
      ]
     }
@@ -219,5 +258,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: pH, Kp-Kc sambandh aur Le Chatelier - teenon numerical me aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

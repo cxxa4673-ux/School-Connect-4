@@ -23,6 +23,16 @@
    "text": "the train moves on with a chuk-chuk-chuk."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Train kahan-kahan se guzarti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "It crosses the river on a long steel bridge,"
   },
@@ -35,6 +45,20 @@
    "text": "I see the fields, I see the cows,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The train crosses the river on a ___ bridge.   (a) steel  (b) paper  (c) wood",
+     "a": "steel"
+    },
+    {
+     "q": "What races past the poet’s eyes?   (a) trees  (b) cars  (c) clouds",
+     "a": "trees"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "I see the trees racing past my eyes."
   },
@@ -43,17 +67,22 @@
    "text": "All night long the wheels go round -"
   },
   {
-   "type": "p",
-   "text": "what a wonderful, wonderful sound!"
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Train kahan-kahan se guzarti hai?",
-    "Train ki awaaz kaisi hai?",
-    "Bachche ko safar me kya-kya dikhta hai?"
+    {
+     "q": "Train ki awaaz kaisi hai?",
+     "a": ""
+    },
+    {
+     "q": "Bachche ko safar me kya-kya dikhta hai?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "what a wonderful, wonderful sound!"
   },
   {
    "type": "box",
@@ -81,29 +110,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The train crosses the river on a ___ bridge.",
-       "options": [
-        "steel",
-        "paper",
-        "wood"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The train moves with a sound of ___",
        "options": [
         "chuk-chuk",
         "tring-tring",
         "moo-moo"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "What races past the poet’s eyes?",
-       "options": [
-        "trees",
-        "cars",
-        "clouds"
        ],
        "answer": 0
       }
@@ -139,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Safar me khidki ke bahar dekho - duniya kitni badi hai!"
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,6 +15,14 @@
    "text": "First Flight - Poems"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "\"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai."
   },
@@ -23,12 +31,32 @@
    "text": "Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ladka gend kaise khoya?",
+     "a": "Khelte-khelte nadi/naali me gir gayi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas nahi milta."
   },
   {
    "type": "p",
    "text": "Yeh pehli baar hai jab ladka \"loss\" ka dukh samajhta hai - yeh seekh growing up ka hissa hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "\"Amanda\" me maa aur beti ka rishta - 6 line.",
+     "a": "Bina samjhe tokna - bachche ka dabaav."
+    }
+   ]
   },
   {
    "type": "p",
@@ -94,10 +122,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -148,45 +178,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Ladka gend kaise khoya?",
-       "a": "Khelte-khelte nadi/naali me gir gayi."
-      },
-      {
        "q": "Amanda ke sapne likho.",
-       "a": "Mermaid, orphan, azaad."
+       "a": "Mermaid, orphan, azaad.",
+       "marks": 2
       },
       {
        "q": "Kavi ka sandesh?",
-       "a": "Bachchon ko khud rehne do."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "\"The Ball Poem\" ka saar likho.",
-       "a": "Loss, responsibility, growing up."
+       "a": "Bachchon ko khud rehne do.",
+       "marks": 2
       },
       {
-       "q": "\"Amanda\" me maa aur beti ka rishta - 6 line.",
-       "a": "Bina samjhe tokna - bachche ka dabaav."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "q": "\"The Ball Poem\" ka saar likho.",
+       "a": "Loss, responsibility, growing up.",
+       "marks": 2
+      },
       {
        "q": "Maa-baap ko bachchon se kaise baat karni chahiye - 5 line.",
-       "a": "Apne shabdon me likho: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+       "a": "Apne shabdon me likho: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi.",
+       "marks": 2
       },
       {
        "q": "Apni 4-line kavita \"Azaadi\" likho.",
-       "a": "Apne shabdon me likho: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+       "a": "Apne shabdon me likho: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi.",
+       "marks": 2
       }
      ]
     }
@@ -198,5 +217,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: \"loss\" aur \"freedom\" - dono kavitaon ka theme."
   }
- ]
+ ],
+ "board_layer": true
 }

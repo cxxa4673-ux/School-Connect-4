@@ -19,6 +19,16 @@
    "text": "If I were an apple"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why do you think the apple wants to stay on the tree?",
+     "a": "It likes the tree and its bird friends."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "and grew on a tree,"
   },
@@ -126,10 +136,6 @@
       {
        "q": "What is the colour of an apple?",
        "a": "Red or green."
-      },
-      {
-       "q": "Why do you think the apple wants to stay on the tree?",
-       "a": "It likes the tree and its bird friends."
       }
      ]
     },
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Fruit roz khao - sehata ke liye zaroori hai."
   }
- ]
+ ],
+ "board_layer": true
 }

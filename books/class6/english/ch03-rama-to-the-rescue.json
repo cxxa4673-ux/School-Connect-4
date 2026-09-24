@@ -19,6 +19,16 @@
    "text": "Ek gaon me chhota ladka Rama apni dadi ke saath rehta tha."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Rama kaun tha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek din gaon ki bhainsar (buffalo) khet me ghus gayi aur bachchon ko daraane lagi."
   },
@@ -27,12 +37,40 @@
    "text": "Gaanw waale dar kar bhaagne lage, par Rama ne himmat se kaam liya - usne sab bachchon ko ek jagah jama kiya."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Rama kaun tha?   (a) gaon ka ladka  (b) shikari  (c) sipahi",
+     "a": "gaon ka ladka"
+    },
+    {
+     "q": "Sabak?   (a) soch aur himmat  (b) bhaag jao  (c) chup raho",
+     "a": "soch aur himmat"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Usne dhol baja kar bhainsar ka dhyan bhatkaya aur usse khet se bahar khada kar diya."
   },
   {
    "type": "p",
    "text": "Gaon walon ne Rama ki himmat ki tareef ki. Rama ne kaha - \"Darr se nahi, soch se kaam lo.\""
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Khatra kya tha?",
+     "a": ""
+    },
+    {
+     "q": "Rama ne kya kiya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Rama kaun tha?",
-    "Khatra kya tha?",
-    "Rama ne kya kiya?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Rescue plan",
@@ -101,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Rama kaun tha?",
-       "options": [
-        "gaon ka ladka",
-        "shikari",
-        "sipahi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Rama ne kya bajaya?",
        "options": [
         "dhol",
         "bansuri",
         "ghanti"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Sabak?",
-       "options": [
-        "soch aur himmat",
-        "bhaag jao",
-        "chup raho"
        ],
        "answer": 0
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Darr ko soch se haraao."
   }
- ]
+ ],
+ "board_layer": true
 }

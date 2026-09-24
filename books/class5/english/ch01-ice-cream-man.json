@@ -23,6 +23,16 @@
    "text": "a little bell rings down our street."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ice-cream wala kaise bulata hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The ice-cream man with his cart so neat"
   },
@@ -35,12 +45,40 @@
    "text": "Mango, vanilla, orange, rose -"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The ice-cream man comes in the ___   (a) summer  (b) winter  (c) rain",
+     "a": "summer"
+    },
+    {
+     "q": "The joy of ice-cream comes on a ___ day.   (a) summer  (b) rainy  (c) cold",
+     "a": "summer"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "he calls out names in a singing way."
   },
   {
    "type": "p",
    "text": "One small coin and a happy face,"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kavita me kaun-kaun se flavour hain?",
+     "a": ""
+    },
+    {
+     "q": "Garmi me thanda khaane ka maza kyun alag hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -57,15 +95,6 @@
     "corner - kona",
     "coin - sikka",
     "joy - khushi"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ice-cream wala kaise bulata hai?",
-    "Kavita me kaun-kaun se flavour hain?",
-    "Garmi me thanda khaane ka maza kyun alag hota hai?"
    ]
   },
   {
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The ice-cream man comes in the ___",
-       "options": [
-        "summer",
-        "winter",
-        "rain"
-       ],
-       "answer": 0
-      },
-      {
        "q": "He calls out flavours in a ___ way.",
        "options": [
         "singing",
         "angry",
         "sleepy"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The joy of ice-cream comes on a ___ day.",
-       "options": [
-        "summer",
-        "rainy",
-        "cold"
        ],
        "answer": 0
       }
@@ -151,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Thandi cheezein khaane ke baad paani piyo."
   }
- ]
+ ],
+ "board_layer": true
 }

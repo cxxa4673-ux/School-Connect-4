@@ -19,6 +19,16 @@
    "text": "1885 me Indian National Congress bana - A.O. Hume aur bharatiya netaon ki pahal."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Congress kab bana?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Moderate daur (1885-1905): yachika, appeal, sansad me sawaal. Phir Garam dal (Lokmanya Tilak, Lala Lajpat Rai, Bipin Chandra Pal)."
   },
@@ -31,12 +41,40 @@
    "text": "1919 Jallianwala Bagh hatyakand (Amritsar) ne pure desh ko jaga diya."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Congress kab bana?   (a) 1885  (b) 1905  (c) 1919",
+     "a": "1885"
+    },
+    {
+     "q": "Dandi yatra ka vishay?   (a) namak  (b) cheeni  (c) kapda",
+     "a": "namak"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1920 se Mahatma Gandhi ne asahyog andolan shuru kiya - satya aur ahimsa ka hathiyar."
   },
   {
    "type": "p",
    "text": "1930 Dandi yatra se namak satyagrah; \"Karo ya maro\" ka nara 1942 ke Quit India me."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dandi yatra ka kya maksad tha?",
+     "a": ""
+    },
+    {
+     "q": "INA ka netritva kisne kiya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -78,15 +116,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Congress kab bana?",
-    "Dandi yatra ka kya maksad tha?",
-    "INA ka netritva kisne kiya?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Freedom timeline",
@@ -112,29 +141,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Congress kab bana?",
-       "options": [
-        "1885",
-        "1905",
-        "1919"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Jallianwala Bagh hatyakand kis saal?",
        "options": [
         "1919",
         "1849",
         "1930"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Dandi yatra ka vishay?",
-       "options": [
-        "namak",
-        "cheeni",
-        "kapda"
        ],
        "answer": 0
       }
@@ -170,5 +181,6 @@
    "title": "Yaad rakho",
    "text": "Azaadi aasan nahi mili - qurbaani yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

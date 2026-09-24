@@ -15,8 +15,36 @@
    "text": "Bees, ikees, bais...! Ab hum 50 tak ginenge. Dahai banane se ginti aasan ho jaati hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "30 + 5 = ?   (a) 25  (b) 35  (c) 45",
+     "a": "35"
+    },
+    {
+     "q": "Sabse bada number kaun hai?   (a) 28  (b) 41  (c) 39",
+     "a": "41"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Har baar 10 gin kar ek jhund bana lo. Teen jhund aur 4 alag ka matlab hai 34 - teen dahai aur chaar ikai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "40 me kitni dahaiyan hain?",
+     "a": ""
+    },
+    {
+     "q": "Sabse bada number kaun: 27, 43, 35?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "objects",
@@ -73,15 +101,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "29 ke baad kaun sa number aata hai?",
-    "40 me kitni dahaiyan hain?",
-    "Sabse bada number kaun: 27, 43, 35?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Bindi jhund",
@@ -105,29 +124,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "30 + 5 = ?",
-       "options": [
-        "25",
-        "35",
-        "45"
-       ],
-       "answer": 1
-      },
-      {
        "q": "49 ke baad kaun sa number aata hai?",
        "options": [
         "48",
         "50",
         "51"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Sabse bada number kaun hai?",
-       "options": [
-        "28",
-        "41",
-        "39"
        ],
        "answer": 1
       }
@@ -179,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "10 ka jhund banao to ginti aasan ho jaati hai. 34 ka matlab 3 dahai + 4 ikai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Kisi jagah ko dhoondhne ke liye hum disha (uttar, dakshin, purva, pashchim) aur naksha (map) ka istemaal karte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Naksha par uttar kis taraf hota hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Naksha par Uttar (North) upar hota hai. Compass ki madad se disha pata karte hain."
   },
@@ -27,8 +37,36 @@
    "text": "Prithvi par asthan batane ke liye akshansh (latitude) aur deshantar (longitude) ki jaali ka istemaal hota hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Vishuvat rekha ka akshansh kitna hai?   (a) 0°  (b) 90°  (c) 180°",
+     "a": "0°"
+    },
+    {
+     "q": "Deshantar kis rekha se ginte hain?   (a) prime meridian  (b) vishuvat  (c) tropic",
+     "a": "prime meridian"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Akshansh vishuvat rekha (Equator) se uttar-dakshin naapte hain; deshantar prime meridian (Greenwich) se purva-pashchim."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Akshansh aur deshantar me kya farak hai?",
+     "a": ""
+    },
+    {
+     "q": "Compass kis kaam aata hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -60,15 +98,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Naksha par uttar kis taraf hota hai?",
-    "Akshansh aur deshantar me kya farak hai?",
-    "Compass kis kaam aata hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "School map",
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Vishuvat rekha ka akshansh kitna hai?",
-       "options": [
-        "0°",
-        "90°",
-        "180°"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Naksha par upar kya hota hai?",
        "options": [
         "uttar",
         "dakshin",
         "purva"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Deshantar kis rekha se ginte hain?",
-       "options": [
-        "prime meridian",
-        "vishuvat",
-        "tropic"
        ],
        "answer": 0
       }
@@ -151,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Bina disha samjhe naksha padhna mushkil hota hai - pehle Uttar dhoondo."
   }
- ]
+ ],
+ "board_layer": true
 }

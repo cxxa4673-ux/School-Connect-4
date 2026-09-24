@@ -19,6 +19,16 @@
    "text": "HCF (Maha Samapvavartak) do ya zyada sankhyaon ka sabse bada saanjha gunankhand hota hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "HCF ka matlab kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "LCM (Laghutam Samapvavartya) sabse chhota saanjha gune hota hai."
   },
@@ -27,8 +37,36 @@
    "text": "Abhajya gunankhandan (prime factorisation) se dono nikalte hain: 24 = 2^3 x 3, 36 = 2^2 x 3^2."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "18 aur 24 ka HCF?   (a) 6  (b) 12  (c) 3",
+     "a": "6"
+    },
+    {
+     "q": "HCF x LCM = ?   (a) dono sankhyaon ka gunan  (b) jod  (c) farak",
+     "a": "dono sankhyaon ka gunan"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "HCF = saanjhe gunankhand ki sabse chhoti ghaat; LCM = saare gunankhand ki sabse badi ghaat."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "LCM ka matlab kya hai?",
+     "a": ""
+    },
+    {
+     "q": "12 aur 16 ka HCF batao.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -65,15 +103,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "HCF ka matlab kya hai?",
-    "LCM ka matlab kya hai?",
-    "12 aur 16 ka HCF batao."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Tile the floor",
@@ -98,29 +127,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "18 aur 24 ka HCF?",
-       "options": [
-        "6",
-        "12",
-        "3"
-       ],
-       "answer": 0
-      },
-      {
        "q": "9 aur 12 ka LCM?",
        "options": [
         "36",
         "24",
         "48"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "HCF x LCM = ?",
-       "options": [
-        "dono sankhyaon ka gunan",
-        "jod",
-        "farak"
        ],
        "answer": 0
       }
@@ -156,5 +167,6 @@
    "title": "Yaad rakho",
    "text": "Baantna = HCF, milna = LCM."
   }
- ]
+ ],
+ "board_layer": true
 }

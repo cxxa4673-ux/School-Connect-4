@@ -23,6 +23,16 @@
    "text": "Khel aur poshan (sports nutrition) - macro aur micro poshak tatva."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Warm-up kyun zaroori?",
+     "a": "Chot se bachav aur taiyari."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Yoga aur jeevan shaili - aasan aur unke labh."
   },
@@ -35,12 +45,32 @@
    "text": "Khel me mahilaayein (women in sports) - chunautiyaan aur avsar."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Khel me niyojan ke 4 kadam likho.",
+     "a": "Uddeshya, karyakram, karyanvayan, mulyankan."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bachchon ke liye khel - growth aur development."
   },
   {
    "type": "p",
    "text": "Parikshan aur maap (test & measurement) - fitness test."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Divyang bachchon ke liye 4 khel likho.",
+     "a": "Adapted khel aur inclusive practice."
+    }
+   ]
   },
   {
    "type": "p",
@@ -160,10 +190,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Warm-up kyun zaroori?",
-       "a": "Chot se bachav aur taiyari."
-      },
-      {
        "q": "Aahar me 3 poshak tatva likho.",
        "a": "Carbohydrate, protein, fat."
       },
@@ -176,14 +202,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Khel me niyojan ke 4 kadam likho.",
-       "a": "Uddeshya, karyakram, karyanvayan, mulyankan."
-      },
-      {
-       "q": "Divyang bachchon ke liye 4 khel likho.",
-       "a": "Adapted khel aur inclusive practice."
-      },
       {
        "q": "Injury ke 3 prakar aur unke ilaaj likho.",
        "a": "Sprain, strain, fracture."
@@ -207,5 +225,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: yoga ke aasan, nutrition aur injury - teenon board me poochhe jaate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

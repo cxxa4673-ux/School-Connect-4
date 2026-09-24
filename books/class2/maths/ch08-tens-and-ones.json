@@ -15,8 +15,36 @@
    "text": "Har number me dahai aur ikai hoti hai - jaise 34 me 3 dahai aur 4 ikai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "38 me kitni dahaiyan hain?   (a) 3  (b) 8  (c) 11",
+     "a": "3"
+    },
+    {
+     "q": "92 me ikai kaun si hai?   (a) 9  (b) 2  (c) 92",
+     "a": "2"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dahai ka matlab 10 ka jhund, ikai ka matlab ek-ek cheez. Isi se bade numbers samajh me aate hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "80 me kitni dahaiyan hain?",
+     "a": ""
+    },
+    {
+     "q": "5 dahai aur 6 ikai se kaun sa number banta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "objects",
@@ -74,15 +102,6 @@
    "caption": "Dahai me ginti: 10, 20, 30 ... 100."
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "43 me kitni ikaiyan hain?",
-    "80 me kitni dahaiyan hain?",
-    "5 dahai aur 6 ikai se kaun sa number banta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Dahai-ikai khel",
@@ -107,15 +126,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "38 me kitni dahaiyan hain?",
-       "options": [
-        "3",
-        "8",
-        "11"
-       ],
-       "answer": 0
-      },
-      {
        "q": "60 + 7 = ?",
        "options": [
         "67",
@@ -123,15 +133,6 @@
         "607"
        ],
        "answer": 0
-      },
-      {
-       "q": "92 me ikai kaun si hai?",
-       "options": [
-        "9",
-        "2",
-        "92"
-       ],
-       "answer": 1
       }
      ]
     },
@@ -174,5 +175,6 @@
    "title": "Yaad rakho",
    "text": "Dahai pehle, ikai baad me - jaise 34 = 3 (dahai) 4 (ikai)."
   }
- ]
+ ],
+ "board_layer": true
 }

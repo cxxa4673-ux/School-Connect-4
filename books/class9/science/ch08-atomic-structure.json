@@ -15,12 +15,30 @@
    "text": "Atom ke andar - electron, proton aur neutron."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega."
+  },
+  {
    "type": "p",
    "text": "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai."
   },
   {
    "type": "p",
    "text": "Atom ke andar: proton (dhan), neutron (udaseen) nucleus me aur electron (rin) bahar chakkar lagate hain."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Valence electron ka matlab kya hai?",
+     "a": "Sabse bahari kaksha ke electron."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Bohr ka model: electron nishchit kakshaon (shells) me chalte hain - K, L, M, N."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Isotope ke 3 upyog likho.",
+     "a": "Cancer ke ilaaj me (cobalt-60), carbon dating, aur nuclear fuel."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Valence electron sabse bahari kaksha ke electron hote hain - inhi se bond banta hai."
   },
   {
    "type": "p",
    "text": "Isotope: same proton, alag neutron (H, D, T); isobar: same dravyaman sankhya."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Sodium (11) ka electron distribution likho aur valence electron batao.",
+     "a": "2, 8, 1 -> valence electron 1."
+    }
+   ]
   },
   {
    "type": "p",
@@ -105,10 +143,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -159,49 +199,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Carbon (Z = 6), Oxygen (Z = 8) aur Sodium (Z = 11) ke electron distribution sheet par likho.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun noble gas abhikriya nahi karte? 3 line likho.",
+         "a": "Unki valence kaksha poori hoti hai - isliye sthir rehte hain.",
+         "marks": 2
+        },
+        {
+         "q": "Ek element me 17 proton aur 18 neutron hain. Parmanu sankhya aur dravyaman sankhya likho.",
+         "a": "Z = 17, A = 35.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Oxygen (Z = 8) ka distribution likho.",
-       "a": "2, 6."
-      },
-      {
-       "q": "Valence electron ka matlab kya hai?",
-       "a": "Sabse bahari kaksha ke electron."
+       "a": "2, 6.",
+       "marks": 2
       },
       {
        "q": "Ek isobar ka udaharan do.",
-       "a": "Argon-40 aur Calcium-40."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Argon-40 aur Calcium-40.",
+       "marks": 2
+      },
       {
        "q": "Bohr ka model 5 line me likho.",
-       "a": "Electron nucleus ke charon taraf nishchit kakshaon me chalte hain; har kaksha me nishchit sankhya."
-      },
-      {
-       "q": "Isotope ke 3 upyog likho.",
-       "a": "Cancer ke ilaaj me (cobalt-60), carbon dating, aur nuclear fuel."
-      },
-      {
-       "q": "Sodium (11) ka electron distribution likho aur valence electron batao.",
-       "a": "2, 8, 1 -> valence electron 1."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek element me 17 proton aur 18 neutron hain. Parmanu sankhya aur dravyaman sankhya likho.",
-       "a": "Z = 17, A = 35."
-      },
-      {
-       "q": "Kyun noble gas abhikriya nahi karte? 3 line likho.",
-       "a": "Unki valence kaksha poori hoti hai - isliye sthir rehte hain."
+       "a": "Electron nucleus ke charon taraf nishchit kakshaon me chalte hain; har kaksha me nishchit sankhya.",
+       "marks": 2
       }
      ]
     }
@@ -213,5 +253,6 @@
    "title": "Yaad rakho",
    "text": "Atom ka chhota pura structure - kakshaon me likhna seekho."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -23,6 +23,16 @@
    "text": "Vyaktitva (personality) - prakar aur mulyankan (tests)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek pro-social vyavhaar likho.",
+     "a": "Kisi ki madad karna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Buddhi aur uske prakar: linguistic, logical, musical, kinesthetic."
   },
@@ -35,12 +45,32 @@
    "text": "Mansik vikritiyan (disorders): anxiety, depression, schizophrenia."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Stress se nibhne ke 4 tarike likho.",
+     "a": "Vyayam, neend, doston se baat, samay prabandhan."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chikitsa (therapy): psychotherapy aur dawa."
   },
   {
    "type": "p",
    "text": "Samajik manovigyan (social psychology) - drishtikon (attitudes) aur bhedbhav."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Mansik swasthya ke 5 niyam likho.",
+     "a": "Neend, aahaar, vyayam, sambandh, saans."
+    }
+   ]
   },
   {
    "type": "p",
@@ -164,10 +194,6 @@
        "a": "Mann ka santulan."
       },
       {
-       "q": "Ek pro-social vyavhaar likho.",
-       "a": "Kisi ki madad karna."
-      },
-      {
        "q": "Counselling ka fayda likho.",
        "a": "Baat karke samasya hal karna."
       }
@@ -177,16 +203,8 @@
      "name": "C. Thode bade jawab",
      "items": [
       {
-       "q": "Stress se nibhne ke 4 tarike likho.",
-       "a": "Vyayam, neend, doston se baat, samay prabandhan."
-      },
-      {
        "q": "Mansik vikriti ke 3 udaharan likho.",
        "a": "Anxiety, depression, schizophrenia."
-      },
-      {
-       "q": "Mansik swasthya ke 5 niyam likho.",
-       "a": "Neend, aahaar, vyayam, sambandh, saans."
       }
      ]
     },
@@ -207,5 +225,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: stress aur therapy ke sawaal me example ke saath likho - poore marks."
   }
- ]
+ ],
+ "board_layer": true
 }

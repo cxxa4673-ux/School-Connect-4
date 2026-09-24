@@ -15,8 +15,36 @@
    "text": "Ek, do, teen... saat, aath, nau! Chalo chitron ko ginte hain aur numbers likhna seekhte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "5 ke baad kaun sa number aata hai?   (a) 4  (b) 6  (c) 7",
+     "a": "6"
+    },
+    {
+     "q": "Ek haath me kitni ungliyan hoti hain?   (a) 3  (b) 4  (c) 5",
+     "a": "5"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jab hum cheezein ginte hain to har cheez ke liye ek number likhte hain. Ginti hamesha 1 se shuru hoti hai. Dhyaan se dekho, phir bolo kitne?"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "7 se pehle kaun sa number aata hai?",
+     "a": ""
+    },
+    {
+     "q": "Tumhare ek haath me kitni ungliyan hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "objects",
@@ -36,15 +64,6 @@
    "to": 9,
    "step": 1,
    "caption": "Number line par har number apni jagah par khada hai. Saath wale number ko \"padosi number\" kehte hain."
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "4 ke baad kaun sa number aata hai?",
-    "7 se pehle kaun sa number aata hai?",
-    "Tumhare ek haath me kitni ungliyan hain?"
-   ]
   },
   {
    "type": "image",
@@ -77,15 +96,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "5 ke baad kaun sa number aata hai?",
-       "options": [
-        "4",
-        "6",
-        "7"
-       ],
-       "answer": 1
-      },
-      {
        "q": "Sabse chhota number kaun hai?",
        "options": [
         "1",
@@ -93,15 +103,6 @@
         "9"
        ],
        "answer": 1
-      },
-      {
-       "q": "Ek haath me kitni ungliyan hoti hain?",
-       "options": [
-        "3",
-        "4",
-        "5"
-       ],
-       "answer": 2
       }
      ]
     },
@@ -137,5 +138,6 @@
    "title": "Yaad rakho",
    "text": "Ginti hamesha 1 se shuru hoti hai. Har number ka ek aage aur ek peeche wala padosi hota hai."
   }
- ]
+ ],
+ "board_layer": true
 }

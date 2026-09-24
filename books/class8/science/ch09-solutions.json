@@ -19,6 +19,16 @@
    "text": "Solution = solute + solvent. Paani me cheeni ghuli to cheeni solute, paani solvent."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Saturated solution ka matlab kya hai?",
+     "a": "Jisme aur solute nahi ghul sakta."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jis padarth ki matra zyada wo solvent hota hai - aam bolchaal me paani sabse bada solvent hai."
   },
@@ -144,10 +154,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Saturated solution ka matlab kya hai?",
-       "a": "Jisme aur solute nahi ghul sakta."
-      },
-      {
        "q": "Ek ghol ka udaharan do.",
        "a": "Cheeni aur paani ka ghol."
       }
@@ -170,5 +176,6 @@
    "title": "Yaad rakho",
    "text": "Ghulne ki chamta taapman par nirbhar hai - garam paani zyada le sakta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

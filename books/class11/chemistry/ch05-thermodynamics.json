@@ -15,6 +15,14 @@
    "text": "Thermodynamics (Chemistry) - concept, formula aur board pattern me sawaal."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo."
+  },
+  {
    "type": "p",
    "text": "Rasayanik ooshma-gati vigyan: urja ka badlav rasayanik kriyaon me."
   },
@@ -25,6 +33,16 @@
   {
    "type": "p",
    "text": "Antarik urja (U) aur enthalpi (H = U + PV)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nikaay aur parivesh kya hai?",
+     "a": "System = padarth ka bhaag; baaki sab surroundings."
+    }
+   ]
   },
   {
    "type": "p",
@@ -39,6 +57,16 @@
    "text": "Vishesh ooshma aur mol ooshma; kalorimitri se maap."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Entropy badhne wale 2 udaharan.",
+     "a": "Barf ka pighalna; gas ka failna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Hess ka niyam: kul enthalpi badlav raaste par nirbhar nahi - path independent."
   },
@@ -49,6 +77,16 @@
   {
    "type": "p",
    "text": "Entropy (S): bekhoyi (disorder) ka maap - randomness badhne par delta S dhanatmak."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Sign convention samjhao (q aur w ke chinh).",
+     "a": "System par kaam +, system dwara -; ooshma nikalne par q - ."
+    }
+   ]
   },
   {
    "type": "p",
@@ -111,10 +149,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -165,45 +205,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Nikaay aur parivesh kya hai?",
-       "a": "System = padarth ka bhaag; baaki sab surroundings."
-      },
       {
        "q": "H = U + PV kyun likha jaata hai?",
-       "a": "Kyunki dabav-aayatan kaam alag karte hain."
+       "a": "Kyunki dabav-aayatan kaam alag karte hain.",
+       "marks": 2
       },
       {
-       "q": "Entropy badhne wale 2 udaharan.",
-       "a": "Barf ka pighalna; gas ka failna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Ek kriya me delta H = -50 kJ aur delta S = +100 J/K hai 300 K par - delta G nikaalo.",
-       "a": "delta G = -50000 - 300(100) = -80000 J = -80 kJ (sphoort)."
+       "a": "delta G = -50000 - 300(100) = -80000 J = -80 kJ (sphoort).",
+       "marks": 2
       },
       {
        "q": "Hess ke niyam ka ek udaharan likho.",
-       "a": "CO2 banne ka poora rasta - ek hi delta H."
+       "a": "CO2 banne ka poora rasta - ek hi delta H.",
+       "marks": 2
       },
       {
-       "q": "Sign convention samjhao (q aur w ke chinh).",
-       "a": "System par kaam +, system dwara -; ooshma nikalne par q - ."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Bhathi-kalap kriya ke 2 udaharan likho.",
-       "a": "Lakdi jalna, sans leshna (respiration)."
+       "a": "Lakdi jalna, sans leshna (respiration).",
+       "marks": 2
       }
      ]
     }
@@ -215,5 +239,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: delta G = delta H - T delta S ka use + sign convention - numerical me pakke."
   }
- ]
+ ],
+ "board_layer": true
 }

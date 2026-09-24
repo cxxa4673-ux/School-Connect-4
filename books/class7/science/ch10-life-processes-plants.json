@@ -19,6 +19,16 @@
    "text": "Prakaash-sanshleshan (photosynthesis): patte me chlorophyll, dhoop, paani aur carbon dioxide se glucose banta hai; oxygen bahar nikalta hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Photosynthesis ke liye kya chahiye?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vahan (transpiration): paudhe ke patton se paani bhaap bankar nikalta hai - isse paani ka kheenchav bana rehta hai."
   },
@@ -27,8 +37,36 @@
    "text": "Jal-parivahan (transport): jad paani aur khanij leti hai; zailm (xylem) upar pahunchata hai; phloem khana bantta hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Photosynthesis kahan hota hai?   (a) patte  (b) jad  (c) phool",
+     "a": "patte"
+    },
+    {
+     "q": "Pitcher plant kaisa paudha hai?   (a) keet-bhakshi  (b) parjeevi  (c) autotroph",
+     "a": "keet-bhakshi"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paudhon me poshan: autotroph (khud banana), parjeevi (jaise amarbel), keet-bhakshi (pitcher plant), mrit-bhakshi (mushroom)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Zailm aur phloem me kya farak hai?",
+     "a": ""
+    },
+    {
+     "q": "Amarbel kaise khana leta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -70,15 +108,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Photosynthesis ke liye kya chahiye?",
-    "Zailm aur phloem me kya farak hai?",
-    "Amarbel kaise khana leta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Starch test",
@@ -103,29 +132,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Photosynthesis kahan hota hai?",
-       "options": [
-        "patte",
-        "jad",
-        "phool"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Paani upar pahunchane wala hissa?",
        "options": [
         "zailm",
         "phloem",
         "chhaal"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Pitcher plant kaisa paudha hai?",
-       "options": [
-        "keet-bhakshi",
-        "parjeevi",
-        "autotroph"
        ],
        "answer": 0
       }
@@ -161,5 +172,6 @@
    "title": "Yaad rakho",
    "text": "Paudhe duniya ke asli khana-banane wale hain - unhe bachao."
   }
- ]
+ ],
+ "board_layer": true
 }

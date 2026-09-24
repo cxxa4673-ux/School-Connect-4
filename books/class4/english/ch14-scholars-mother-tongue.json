@@ -19,6 +19,16 @@
    "text": "A scholar was proud of his Sanskrit. He used big words for everything."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why could the thief not understand the scholar?",
+     "a": "He used difficult Sanskrit words."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One night a thief came into his house. The scholar shouted in Sanskrit, \"Who are you?\""
   },
@@ -104,10 +114,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why could the thief not understand the scholar?",
-       "a": "He used difficult Sanskrit words."
-      },
-      {
        "q": "What is the message?",
        "a": "Love your mother tongue and learn other languages too."
       }
@@ -130,5 +136,6 @@
    "title": "Yaad rakho",
    "text": "Matra bhasha apni hoti hai - usme garv karo."
   }
- ]
+ ],
+ "board_layer": true
 }

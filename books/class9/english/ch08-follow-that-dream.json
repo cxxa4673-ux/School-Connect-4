@@ -15,8 +15,26 @@
    "text": "Unit 8"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "p",
    "text": "Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Rakesh ka sapna kya tha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,40 @@
    "text": "Kuch log hansa karte - \"Tum nahi kar paoge.\" Usne kaha - \"Main koshish karta rahunga.\""
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Rakesh kya banna chahta tha?   (a) engineer  (b) daktar  (c) shikshak",
+     "a": "engineer"
+    },
+    {
+     "q": "Kavita ka saar?   (a) atm-vishwas  (b) paisa  (c) naseeb",
+     "a": "atm-vishwas"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chaar saal baad wo scholarship se college pahuncha - aur aage chalkar adhyapak bana."
   },
   {
    "type": "p",
    "text": "Usne seekha - sabse bada sahara apna vishwas hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Logon ne kya kaha?",
+     "a": ""
+    },
+    {
+     "q": "Kavita ka saar kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +114,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Rakesh ka sapna kya tha?",
-    "Logon ne kya kaha?",
-    "Kavita ka saar kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Goal card",
@@ -94,21 +131,14 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Rakesh kya banna chahta tha?",
-       "options": [
-        "engineer",
-        "daktar",
-        "shikshak"
-       ],
-       "answer": 0
-      },
       {
        "q": "Fees ke liye usne kya kiya?",
        "options": [
@@ -117,41 +147,48 @@
         "udhaar liya"
        ],
        "answer": 0
-      },
-      {
-       "q": "Kavita ka saar?",
-       "options": [
-        "atm-vishwas",
-        "paisa",
-        "naseeb"
-       ],
-       "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apna 1 mahine ka lakshya likho aur roz ka chhota kadam likho. 5 din tak follow karo aur likho kya hua.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Apni 8 line ki \"Khud par vishwas\" kavita likho.",
+         "a": "Apne shabdon me likho: Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya.",
+         "marks": 2
+        },
+        {
+         "q": "\"Girna bura nahi, uthna zaroori\" - 5 line likho.",
+         "a": "Apne shabdon me likho: Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "\"Perseverance\" ka matlab likho.",
-       "a": "Lagatar koshish, zidd."
+       "a": "Lagatar koshish, zidd.",
+       "marks": 2
       },
       {
        "q": "Rakesh aage adhyapak kaise bana?",
-       "a": "Mehnat aur padhai se."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "\"Girna bura nahi, uthna zaroori\" - 5 line likho.",
-       "a": "Apne shabdon me likho: Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
-      },
-      {
-       "q": "Apni 8 line ki \"Khud par vishwas\" kavita likho.",
-       "a": "Apne shabdon me likho: Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
+       "a": "Mehnat aur padhai se.",
+       "marks": 2
       }
      ]
     }
@@ -163,5 +200,6 @@
    "title": "Yaad rakho",
    "text": "Khud par vishwas - sabse bada sahara."
   }
- ]
+ ],
+ "board_layer": true
 }

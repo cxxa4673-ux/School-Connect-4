@@ -50,6 +50,16 @@
    "text": "1. Oval banao (machhli ka shareer)."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Machhli banane me kaun kaun se shape lagte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "2. Saamne chhota gol banao (aankh)."
   },
@@ -58,8 +68,36 @@
    "text": "3. Peeche triangle lagao (poonch)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Ghar ki chhat kis shape ki hoti hai?   (a) triangle  (b) circle  (c) square",
+     "a": "triangle"
+    },
+    {
+     "q": "Rang bharte samay andar bharo - bahar nahi. Kyun?   (a) taaki tasveer saaf lage  (b) taaki rang kam lage  (c) taaki jaldi ho",
+     "a": "taaki tasveer saaf lage"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "4. Upar-niche fins ke liye chhote triangle."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aas-paas ki ek cheez dekho aur batao usme kaun sa shape hai.",
+     "a": ""
+    },
+    {
+     "q": "Rang bharne me kya dhyaan rakhenge?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -75,15 +113,6 @@
     "Andar hi rang bharo - bahar nikal gaya to tasveer gandi lagegi.",
     "Halke rang pehle, gehra rang baad me.",
     "Ek hi taraf se rang bharo (upar se niche ya baayein se daayein)."
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Machhli banane me kaun kaun se shape lagte hain?",
-    "Aas-paas ki ek cheez dekho aur batao usme kaun sa shape hai.",
-    "Rang bharne me kya dhyaan rakhenge?"
    ]
   },
   {
@@ -111,29 +140,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Ghar ki chhat kis shape ki hoti hai?",
-       "options": [
-        "triangle",
-        "circle",
-        "square"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Sooraj ka shape?",
        "options": [
         "gol",
         "square",
         "triangle"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Rang bharte samay andar bharo - bahar nahi. Kyun?",
-       "options": [
-        "taaki tasveer saaf lage",
-        "taaki rang kam lage",
-        "taaki jaldi ho"
        ],
        "answer": 0
       }
@@ -169,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Rang bharna seekhne se pehle lines khoobsurat banao - aaram se, dheere."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,12 +19,50 @@
    "text": "Geometry me aakar banane ko construction kehte hain. Iske auzaar: scale (ruler), compass, protractor, pencil."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Compass kis kaam aata hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Compass se hum barabar doori wale bindu banate hain aur circle kheenchte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Trijya 4 cm ho to vyaas kitna?   (a) 8 cm  (b) 4 cm  (c) 2 cm",
+     "a": "8 cm"
+    },
+    {
+     "q": "Compass se kya banate hain?   (a) circle  (b) khana  (c) gaana",
+     "a": "circle"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Circle ka kendra (centre) wo bindu hota hai jahan compass ki sui gadi. Kendra se kinare tak ki doori \"trijya\" (radius) kehlati hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Trijya aur vyaas me kya rishta hai?",
+     "a": ""
+    },
+    {
+     "q": "Circle ka ghera kya kehlata hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -60,15 +98,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Compass kis kaam aata hai?",
-    "Trijya aur vyaas me kya rishta hai?",
-    "Circle ka ghera kya kehlata hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Circle art",
@@ -94,29 +123,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Trijya 4 cm ho to vyaas kitna?",
-       "options": [
-        "8 cm",
-        "4 cm",
-        "2 cm"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Circle ka ghera kya kehlata hai?",
        "options": [
         "paridhi",
         "kshetrafal",
         "trijya"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Compass se kya banate hain?",
-       "options": [
-        "circle",
-        "khana",
-        "gaana"
        ],
        "answer": 0
       }
@@ -152,5 +163,6 @@
    "title": "Yaad rakho",
    "text": "Construction me scale se naapna aur compass se ghumana - dono zaroori hai."
   }
- ]
+ ],
+ "board_layer": true
 }

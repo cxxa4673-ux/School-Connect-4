@@ -15,12 +15,30 @@
    "text": "Human Reproduction - board pattern: concept + diagram + short answer."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai."
+  },
+  {
    "type": "p",
    "text": "Manav prajanan - ling (sexual) vidhi se."
   },
   {
    "type": "p",
    "text": "Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens, shukra-granthi."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Menstrual cycle kya batata hai?",
+     "a": "Pregnancy ke liye taiyari."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Prakritik chakra (menstrual cycle) - 28 din; ovulation 14ve din ke aas-paas."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Lactation ka mahatva.",
+     "a": "Bachche ko poshan aur immunity."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Nishchechan (fertilisation) - dala me hota hai; zygote banta hai."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Garbh (placenta) - maa aur bachche ka jodne wala ang."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Placenta ki 3 bhumika likho.",
+     "a": "Poshan, gas exchange, waste nikalna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +201,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Menstrual cycle kya batata hai?",
-       "a": "Pregnancy ke liye taiyari."
-      },
       {
        "q": "Zygote aur embryo me farak.",
-       "a": "Zygote ek cell; embryo kai cell."
+       "a": "Zygote ek cell; embryo kai cell.",
+       "marks": 2
       },
-      {
-       "q": "Lactation ka mahatva.",
-       "a": "Bachche ko poshan aur immunity."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Human female reproductive system ke ang likho.",
-       "a": "Ovary, tube, uterus, cervix, vagina."
-      },
-      {
-       "q": "Placenta ki 3 bhumika likho.",
-       "a": "Poshan, gas exchange, waste nikalna."
+       "a": "Ovary, tube, uterus, cervix, vagina.",
+       "marks": 2
       },
       {
        "q": "Menstrual cycle ke 3 charan likho.",
-       "a": "Follicular, ovulation, luteal."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Follicular, ovulation, luteal.",
+       "marks": 2
+      },
       {
        "q": "Maa aur bacche ke rishte par 5 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +235,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: diagram aur hormone ka naam - dono likho, poore marks milenge."
   }
- ]
+ ],
+ "board_layer": true
 }

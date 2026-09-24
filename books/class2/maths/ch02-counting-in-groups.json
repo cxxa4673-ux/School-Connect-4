@@ -15,8 +15,36 @@
    "text": "Ek-ek ginti me time lagta hai. Jhund me ginti tez hoti hai - 2-2, 5-5, 10-10 karke gino!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "2-2 karke ginti me 8 ke baad kya aayega?   (a) 9  (b) 10  (c) 11",
+     "a": "10"
+    },
+    {
+     "q": "12 ko 3-3 ke jhund me baantein to kitne jhund?   (a) 3  (b) 4  (c) 6",
+     "a": "4"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jab cheezein bahut zyada hon, hum unko barabar jhund me baant kar ginte hain. Aise ginne se galti nahi hoti."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "5-5 karke 25 tak gino.",
+     "a": ""
+    },
+    {
+     "q": "3-3 karke 18 tak gino.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "objects",
@@ -72,15 +100,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "10 pencil ko 2-2 ke jhund me baanto - kitne jhund bane?",
-    "5-5 karke 25 tak gino.",
-    "3-3 karke 18 tak gino."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Jhund banao",
@@ -104,15 +123,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "2-2 karke ginti me 8 ke baad kya aayega?",
-       "options": [
-        "9",
-        "10",
-        "11"
-       ],
-       "answer": 1
-      },
-      {
        "q": "5-5 ke jhund me 4 jhund me kitne honge?",
        "options": [
         "9",
@@ -120,15 +130,6 @@
         "20"
        ],
        "answer": 2
-      },
-      {
-       "q": "12 ko 3-3 ke jhund me baantein to kitne jhund?",
-       "options": [
-        "3",
-        "4",
-        "6"
-       ],
-       "answer": 1
       }
      ]
     },
@@ -171,5 +172,6 @@
    "title": "Yaad rakho",
    "text": "Jhund me ginti tez aur sahi hoti hai - 2-2, 5-5, 10-10."
   }
- ]
+ ],
+ "board_layer": true
 }

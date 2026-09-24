@@ -19,6 +19,16 @@
    "text": "Kheti ki shuruaat Bharat me lagbhag 7000-9000 saal pehle hui - Mehrgarh (Balochistan) me gehun aur jau ugaaye gaye."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kheti ki shuruaat kitne saal pehle hui?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Fasal ka chunav mausam par nirbhar karta hai - kharif (monsoon), rabi (sardi), zaid (garmi)."
   },
@@ -27,12 +37,40 @@
    "text": "Sinchai ke tarike badle - kuan, nahar, talaab, aur aaj drip/trickle sinchai aur sprinkler."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kharif fasal kis mausam me hoti hai?   (a) monsoon  (b) sardi  (c) garmi",
+     "a": "monsoon"
+    },
+    {
+     "q": "Hari kranti kis kshetra me hui?   (a) kheti  (b) udhyog  (c) shiksha",
+     "a": "kheti"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Hari kranti (1960-70) me M.S. Swaminathan aur Norman Borlaug ki madad se gehun-chawal ki paidavar badhi."
   },
   {
    "type": "p",
    "text": "Aaj ke chunaute: kam zameen, zyada log, paani ki kami, mitti ka kharab hona aur jeev-vividhta ka nuksan."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kharif aur rabi fasal me kya farak hai?",
+     "a": ""
+    },
+    {
+     "q": "Hari kranti kya thi?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -69,15 +107,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kheti ki shuruaat kitne saal pehle hui?",
-    "Kharif aur rabi fasal me kya farak hai?",
-    "Hari kranti kya thi?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Crop calendar",
@@ -103,29 +132,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kharif fasal kis mausam me hoti hai?",
-       "options": [
-        "monsoon",
-        "sardi",
-        "garmi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Gehun kaun si fasal hai?",
        "options": [
         "rabi",
         "kharif",
         "zaid"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Hari kranti kis kshetra me hui?",
-       "options": [
-        "kheti",
-        "udhyog",
-        "shiksha"
        ],
        "answer": 0
       }
@@ -161,5 +172,6 @@
    "title": "Yaad rakho",
    "text": "Kheti hamari sabhyata ki jad hai - kisan ka samman karo."
   }
- ]
+ ],
+ "board_layer": true
 }

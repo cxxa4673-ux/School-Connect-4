@@ -23,6 +23,16 @@
    "text": "but it gives so much."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Muskurahat ka kharch kitna hota hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "It makes a sad face bright,"
   },
@@ -35,6 +45,20 @@
    "text": "Smile at your mother,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "A smile costs ___   (a) money  (b) nothing  (c) a coin",
+     "a": "nothing"
+    },
+    {
+     "q": "A smile never ___   (a) ends  (b) starts  (c) talks",
+     "a": "ends"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "smile at your friend,"
   },
@@ -43,17 +67,22 @@
    "text": "smile when you meet someone -"
   },
   {
-   "type": "p",
-   "text": "a smile never ends!"
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Muskurahat ka kharch kitna hota hai?",
-    "Muskurahat kis kaam aati hai?",
-    "Aaj tumne kisko muskura kar dekha?"
+    {
+     "q": "Muskurahat kis kaam aati hai?",
+     "a": ""
+    },
+    {
+     "q": "Aaj tumne kisko muskura kar dekha?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "a smile never ends!"
   },
   {
    "type": "box",
@@ -80,29 +109,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "A smile costs ___",
-       "options": [
-        "money",
-        "nothing",
-        "a coin"
-       ],
-       "answer": 1
-      },
-      {
        "q": "A smile makes a sad face ___",
        "options": [
         "bright",
         "angry",
         "wet"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "A smile never ___",
-       "options": [
-        "ends",
-        "starts",
-        "talks"
        ],
        "answer": 0
       }
@@ -138,5 +149,6 @@
    "title": "Yaad rakho",
    "text": "Muskurao - ye free hai aur sabko khushi deti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar."
   },
   {
    "type": "p",
    "text": "Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Resistance aur resilience me farak likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,40 @@
    "text": "Vijayanagar (Hampi) dakshin ka bada raajya - Krishnadevaraya ke raaj me kala aur vyapar."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Vijayanagar ka sheher kaunsa?   (a) Hampi  (b) Surat  (c) Agra",
+     "a": "Hampi"
+    },
+    {
+     "q": "Bhakti-Sufi ka sandesh?   (a) prem aur samanata  (b) yuddh  (c) kar",
+     "a": "prem aur samanata"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bhakti aur Sufi parampara: Kabir, Mirabai, Tulsidas, Guru Nanak, Khwaja Moinuddin Chishti - prem aur samanata."
   },
   {
    "type": "p",
    "text": "Kala aur sthapatya: mandir (gopuram, shikhara), kila (forts), miniature painting aur sangeet."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Vijayanagar ka prasiddh raja kaun tha?",
+     "a": ""
+    },
+    {
+     "q": "Bhakti aur Sufi ka sandesh kya tha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -86,15 +132,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Resistance aur resilience me farak likho.",
-    "Vijayanagar ka prasiddh raja kaun tha?",
-    "Bhakti aur Sufi ka sandesh kya tha?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Fort study",
@@ -113,36 +150,20 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Vijayanagar ka sheher kaunsa?",
-       "options": [
-        "Hampi",
-        "Surat",
-        "Agra"
-       ],
-       "answer": 0
-      },
       {
        "q": "Krishnadevaraya kis daur me?",
        "options": [
         "Vijayanagar",
         "Maurya",
         "Gupta"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bhakti-Sufi ka sandesh?",
-       "options": [
-        "prem aur samanata",
-        "yuddh",
-        "kar"
        ],
        "answer": 0
       },
@@ -158,28 +179,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Mansabdari kya thi?",
-       "a": "Mughal sainya/prashasan vyavastha."
-      },
-      {
-       "q": "Gopuram kis mandir me?",
-       "a": "Dravida mandir (dakshin Bharat)."
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Kisi ek kila (Chittorgarh, Golconda, Daulatabad, Mehrangarh) ka chitra dekho aur uske 5 bhaag likho (khai, burj, darwaza, bazaar, mandir/masjid).  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Is daur me sanskriti kaise phir se khadi hui - 5 line.",
+         "a": "Bhasha, kala, bhakti, vyapar - accept sensible.",
+         "marks": 2
+        },
+        {
+         "q": "1000-1700 ke 5 bade raajya likho aur unka ek-ek yogdaan.",
+         "a": "Apne shabdon me likho: Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar. Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "1000-1700 ke 5 bade raajya likho aur unka ek-ek yogdaan.",
-       "a": "Apne shabdon me likho: Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar. Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh."
+       "q": "Mansabdari kya thi?",
+       "a": "Mughal sainya/prashasan vyavastha.",
+       "marks": 2
       },
       {
-       "q": "Is daur me sanskriti kaise phir se khadi hui - 5 line.",
-       "a": "Bhasha, kala, bhakti, vyapar - accept sensible."
+       "q": "Gopuram kis mandir me?",
+       "a": "Dravida mandir (dakshin Bharat).",
+       "marks": 2
       }
      ]
     }
@@ -191,5 +228,6 @@
    "title": "Yaad rakho",
    "text": "Sangharsh ke baad hi sanskriti aur mazboot hoti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

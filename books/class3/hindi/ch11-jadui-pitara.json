@@ -27,6 +27,20 @@
    "text": "Kalpana (imagination) se nayi duniya banti hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Pitare me kya tha?",
+     "a": ""
+    },
+    {
+     "q": "Jadui cheez se kya karte?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Daan (share) karne me khushi."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Pitare me kya tha?",
-    "Jadui cheez se kya karte?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kalpana wale answers me naye vichaar likho."
   }
- ]
+ ],
+ "board_layer": true
 }

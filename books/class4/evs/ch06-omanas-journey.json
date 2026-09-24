@@ -15,6 +15,16 @@
    "text": "Omana pehli baar train me baithi - station, ticket, berth, sab naya!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Station par kaam karne wale do logon ke naam likho.",
+     "a": "Coolie aur ticket checker."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Omana apne maa-baap ke saath Kerala se Ahmedabad jaa rahi thi."
   },
@@ -96,10 +106,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Station par kaam karne wale do logon ke naam likho.",
-       "a": "Coolie aur ticket checker."
-      },
-      {
        "q": "Omana ne khidki se kya dekha?",
        "a": "Khet, gaadiyan aur nadi."
       }
@@ -122,5 +128,6 @@
    "title": "Yaad rakho",
    "text": "Safar me ticket aur samaan ka dhyaan rakho - aur maza bhi lo."
   }
- ]
+ ],
+ "board_layer": true
 }

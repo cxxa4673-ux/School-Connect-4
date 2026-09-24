@@ -19,6 +19,16 @@
    "text": "8ve se 18ve sadi tak Bharat me kaee rajvansh aaye - Rajput, Turk, Afghan, Mughal, Maratha."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sulh-i-kul ka matlab kya hai?",
+     "a": "Sab dharmon ke prati saman vyavhaar."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mahmud Ghazni (11ve sadi) ne 17 baar hamla kiya - loot aur mandir todna uska kaam tha."
   },
@@ -143,10 +153,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Sulh-i-kul ka matlab kya hai?",
-       "a": "Sab dharmon ke prati saman vyavhaar."
-      },
-      {
        "q": "Do rajvansh aur unka ek kaam likho.",
        "a": "Gulam vansh - Qutab Minar; Mughal - Taj Mahal."
       }
@@ -169,5 +175,6 @@
    "title": "Yaad rakho",
    "text": "Har yug nakshe badalta hai, par lok-jeevan chalta rehta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

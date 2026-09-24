@@ -19,6 +19,16 @@
    "text": "\"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh. Riti-riwaz aur andhvishwas ka virodh."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Riti-riwaz aur andhvishwas ka virodh."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh. Riti-riwaz aur andhvishwas ka virodh."
-      },
-      {
        "q": "Paath ka ek pramukh bindu likho.",
        "a": "Apne shabdon me likho: \"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh. Riti-riwaz aur andhvishwas ka virodh."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ka mool bhav ek line me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

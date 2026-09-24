@@ -19,12 +19,32 @@
    "text": "Haar me chhupi jeet ki kahani."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Lagan ka matlab likho.",
+     "a": "Poori nishtha se kaam."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Patra har baar asafal hota hai, par haar nahi maanta."
   },
   {
    "type": "p",
    "text": "Sahanshilta (patience) aur lagan (dedication)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kahani ka saar 6 line me likho.",
+     "a": "Saar: Haar me chhupi jeet ki kahani. Patra har baar asafal hota hai, par haar nahi maanta."
+    }
+   ]
   },
   {
    "type": "p",
@@ -120,10 +140,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Lagan ka matlab likho.",
-       "a": "Poori nishtha se kaam."
-      },
-      {
        "q": "Asafalta se kya seekha?",
        "a": "Phir se koshish karna."
       }
@@ -132,10 +148,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Kahani ka saar 6 line me likho.",
-       "a": "Saar: Haar me chhupi jeet ki kahani. Patra har baar asafal hota hai, par haar nahi maanta."
-      },
       {
        "q": "Apni ek asafalta aur usse mili seekh likho.",
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
@@ -159,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: prerna wali line likho - answer prabhavi lagega."
   }
- ]
+ ],
+ "board_layer": true
 }

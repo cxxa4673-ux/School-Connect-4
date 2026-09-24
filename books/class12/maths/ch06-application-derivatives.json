@@ -15,12 +15,30 @@
    "text": "Application of Derivatives - board pattern: formula + method + solved example."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi."
+  },
+  {
    "type": "p",
    "text": "Badhti (increasing) aur ghatti (decreasing) falan - dy/dx ka chinh."
   },
   {
    "type": "p",
    "text": "Sthaniya adhiktam (local maximum) aur nyuntam (minimum) - first derivative test."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Maxima ka matlab likho.",
+     "a": "Aas-paas ke mukable sabse bada maan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +117,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,45 +173,39 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Maxima ka matlab likho.",
-       "a": "Aas-paas ke mukable sabse bada maan."
-      },
-      {
        "q": "Ghatti falan ka test likho.",
-       "a": "f'(x) < 0."
+       "a": "f'(x) < 0.",
+       "marks": 2
       },
       {
        "q": "Approximation ka sutra likho.",
-       "a": "dy = f'(x) dx."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "dy = f'(x) dx.",
+       "marks": 2
+      },
       {
        "q": "y = x^3 - 3x ka maxima/minima dhoondho.",
-       "a": "x = 1 min, x = -1 max."
+       "a": "x = 1 min, x = -1 max.",
+       "marks": 2
       },
       {
        "q": "Ek 10 cm ka taar se sabse bada varg banao - side nikaalo.",
-       "a": "Side = 2.5 cm."
+       "a": "Side = 2.5 cm.",
+       "marks": 2
       },
       {
        "q": "V = (4/3) pi r^3 - dr/dt = 2 cm/s ho to dV/dt nikaalo.",
-       "a": "dV/dt = 4 pi r^2 x 2."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "dV/dt = 4 pi r^2 x 2.",
+       "marks": 2
+      },
       {
        "q": "Ek box ka sabse bada ayatan kaise banega - soch kar likho (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +217,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: maxima-minima aur rate of change ke word problems - har saal."
   }
- ]
+ ],
+ "board_layer": true
 }

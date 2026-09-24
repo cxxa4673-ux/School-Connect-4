@@ -19,12 +19,50 @@
    "text": "Jab koi aakar beech se baantne par dono taraf ek jaisa dikhe, to usme rekhik symmetry hoti hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Symmetry ki lakeer kya hoti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Symmetry ki lakeer (axis) wo lakeer hoti hai jis par aakar ko modne par dono hisse ek jaise ho jaate hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Square me kitni symmetry lakeerein?   (a) 4  (b) 2  (c) 1",
+     "a": "4"
+    },
+    {
+     "q": "Rect me kitni?   (a) 2  (b) 4  (c) 3",
+     "a": "2"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch aakar me ek se zyada symmetry lakeerein hoti hain - jaise circle me ank! (infinite) aur square me 4."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Square me kitni symmetry lakeerein hoti hain?",
+     "a": ""
+    },
+    {
+     "q": "Tumhare naam me kaun se akshar symmetric hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Symmetry ki lakeer kya hoti hai?",
-    "Square me kitni symmetry lakeerein hoti hain?",
-    "Tumhare naam me kaun se akshar symmetric hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Ink blot",
@@ -97,29 +126,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Square me kitni symmetry lakeerein?",
-       "options": [
-        "4",
-        "2",
-        "1"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Circle me kitni?",
        "options": [
         "ank! (infinite)",
         "4",
         "2"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Rect me kitni?",
-       "options": [
-        "2",
-        "4",
-        "3"
        ],
        "answer": 0
       }
@@ -155,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Symmetry dekhne ka test: modne par dono hisse ek jaise hone chahiye."
   }
- ]
+ ],
+ "board_layer": true
 }

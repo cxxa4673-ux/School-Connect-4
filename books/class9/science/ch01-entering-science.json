@@ -15,8 +15,26 @@
    "text": "Secondary science me swagat - ab hum kaise sochte hain, wahi seekhenge."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega."
+  },
+  {
    "type": "p",
    "text": "Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Theory kya hoti hai?",
+     "a": "Bahut baar test ki gayi explanation."
+    }
+   ]
   },
   {
    "type": "p",
@@ -25,6 +43,16 @@
   {
    "type": "p",
    "text": "Mapan (measurement) ke liye SI units aur yantra zaroori hain - scale, balance, thermometer, stopwatch."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kyun baar-baar test karna zaroori hai - 5 line likho.",
+     "a": "Isse nateeja pakka hota hai, galti pakdi jaati hai, aur doosre bhi jaanch sakte hain."
+    }
+   ]
   },
   {
    "type": "p",
@@ -118,10 +146,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -172,41 +202,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Theory kya hoti hai?",
-       "a": "Bahut baar test ki gayi explanation."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apni pencil, kitaab aur kamre ki lambai scale/tape se naapo aur SI unit me likho (m, cm, mm).  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Ek bachcha kehta hai \"ped raat me saans lete hain\". Isse kaise test karoge?",
+         "a": "Do paudhe - din aur raat me CO2/O2 naapo (ya patta test), baaki conditions same rakho.",
+         "marks": 2
+        },
+        {
+         "q": "Apna ek chhota experiment design karo: sawaal, hypothesis, tarika aur nateeja likho.",
+         "a": "Apne shabdon me likho: Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence). Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Kaun si rashi kilogram me naapte hain?",
-       "a": "Dravyaman."
+       "a": "Dravyaman.",
+       "marks": 2
       },
       {
        "q": "Variable kya hai?",
-       "a": "Wo cheez jo experiment me badalti hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Apna ek chhota experiment design karo: sawaal, hypothesis, tarika aur nateeja likho.",
-       "a": "Apne shabdon me likho: Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence). Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho."
-      },
-      {
-       "q": "Kyun baar-baar test karna zaroori hai - 5 line likho.",
-       "a": "Isse nateeja pakka hota hai, galti pakdi jaati hai, aur doosre bhi jaanch sakte hain."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek bachcha kehta hai \"ped raat me saans lete hain\". Isse kaise test karoge?",
-       "a": "Do paudhe - din aur raat me CO2/O2 naapo (ya patta test), baaki conditions same rakho."
+       "a": "Wo cheez jo experiment me badalti hai.",
+       "marks": 2
       }
      ]
     }
@@ -218,5 +251,6 @@
    "title": "Yaad rakho",
    "text": "Science ka tareeka: dekho - poochho - test karo - sabit karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,8 +15,26 @@
    "text": "Bindu, doori aur vibhajan - nakshe par ganit."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain."
+  },
+  {
    "type": "p",
    "text": "Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sidh karo ki A(1,7), B(4,2), C(-1,-1) se bana triangle samkon nahi hai.",
+     "a": "AB = sqrt34, BC = sqrt34, AC = sqrt68; AC^2 = AB^2 + BC^2 - samkon hai (waise hi))."
+    }
+   ]
   },
   {
    "type": "p",
@@ -25,6 +43,16 @@
   {
    "type": "p",
    "text": "Madhya bindu (midpoint): ((x1+x2)/2, (y1+y2)/2)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "A(2, 3), B(4, 1) ko 1:1 me milane wala bindu aur doori nikaalo.",
+     "a": "Madhya = (3, 2); AB = sqrt8 = 2sqrt2."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,10 +136,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -162,49 +192,54 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apne school ke class ke 4 kone ke nirdesh (coordinates) likho aur do kone ke beech doori nikaalo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Ek chaurahe se school 3 km north, 4 km east par hai. Seedhi doori kitni?",
+         "a": "5 km.",
+         "marks": 2
+        },
+        {
+         "q": "Ek virasat-sthal ke nakshe me mandir (1, 2), kuan (5, 6) aur bazaar (9, 10) hai. Kya tino ek hi rekha me hain?",
+         "a": "Haan - slopes saman (1) hain, isliye sath-rekhiya hain.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "(1,1) aur (4,5) ki doori.",
-       "a": "5 units."
+       "a": "5 units.",
+       "marks": 2
       },
       {
        "q": "(-1, 2) aur (3, 6) ka madhya bindu.",
-       "a": "(1, 4)."
+       "a": "(1, 4).",
+       "marks": 2
       },
       {
        "q": "y-aksh par bindu ka roop kya hai?",
-       "a": "(0, y)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Sidh karo ki A(1,7), B(4,2), C(-1,-1) se bana triangle samkon nahi hai.",
-       "a": "AB = sqrt34, BC = sqrt34, AC = sqrt68; AC^2 = AB^2 + BC^2 - samkon hai (waise hi))."
+       "a": "(0, y).",
+       "marks": 2
       },
       {
        "q": "Bindu P(2, -3) aur Q(10, y) ki doori 10 hai. y nikaalo.",
-       "a": "64 + (y+3)^2 = 100 -> (y+3)^2 = 36 -> y = 3 ya -9."
-      },
-      {
-       "q": "A(2, 3), B(4, 1) ko 1:1 me milane wala bindu aur doori nikaalo.",
-       "a": "Madhya = (3, 2); AB = sqrt8 = 2sqrt2."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek virasat-sthal ke nakshe me mandir (1, 2), kuan (5, 6) aur bazaar (9, 10) hai. Kya tino ek hi rekha me hain?",
-       "a": "Haan - slopes saman (1) hain, isliye sath-rekhiya hain."
-      },
-      {
-       "q": "Ek chaurahe se school 3 km north, 4 km east par hai. Seedhi doori kitni?",
-       "a": "5 km."
+       "a": "64 + (y+3)^2 = 100 -> (y+3)^2 = 36 -> y = 3 ya -9.",
+       "marks": 2
       }
      ]
     }
@@ -216,5 +251,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: doori ka answer hamesha simplified karo (sqrt25 = 5)."
   }
- ]
+ ],
+ "board_layer": true
 }

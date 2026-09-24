@@ -19,12 +19,32 @@
    "text": "One day a bubble, a straw and a shoe met by the river."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why was the shoe feeling sad?",
+     "a": "Because it fell in the water and was alone and wet."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"We are friends,\" said the bubble."
   },
   {
    "type": "p",
    "text": "\"Let us cross the river,\" said the shoe."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Write the names of the three friends.",
+     "a": "Bubble, straw and shoe."
+    }
+   ]
   },
   {
    "type": "p",
@@ -119,10 +139,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why was the shoe feeling sad?",
-       "a": "Because it fell in the water and was alone and wet."
-      },
-      {
        "q": "Is it good to laugh at a friend?",
        "a": "No, it makes the friend sad."
       }
@@ -131,10 +147,6 @@
     {
      "name": "C. Likho",
      "items": [
-      {
-       "q": "Write the names of the three friends.",
-       "a": "Bubble, straw and shoe."
-      },
       {
        "q": "Write one line: The shoe fell in the ___.",
        "a": "The shoe fell in the water."
@@ -149,5 +161,6 @@
    "title": "Yaad rakho",
    "text": "Dost ki madad karo, mat haso. Chhoti cheezein bhi kaam aati hain."
   }
- ]
+ ],
+ "board_layer": true
 }

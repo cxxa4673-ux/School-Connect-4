@@ -23,6 +23,16 @@
    "text": "Hatana (handpicking), chhalni (sieving), threshing, winnowing - anaj saaf karne ke tarike."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Filtration ka ek udaharan do.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sedimentation aur decantation: bhaari kan neeche baithte hain, upar ka saaf paani dhalta hai."
   },
@@ -35,12 +45,40 @@
    "text": "Evaporation: garam karke paani udao, namak bach jaata hai - namak banana."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Chai chhanna kaun sa tarika?   (a) filtration  (b) evaporation  (c) sieving",
+     "a": "filtration"
+    },
+    {
+     "q": "Chawal se kankar hatana?   (a) handpicking  (b) distillation  (c) condensation",
+     "a": "handpicking"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Condensation se paani wapas - distillation (jal-shodhan) me dono kaam hote hain."
   },
   {
    "type": "p",
    "text": "Kuch cheezein aapas me ghul jaati hain aur kuch nahi - isliye tarika chunna padta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sedimentation kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Namak paani se kaise nikalte hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -82,15 +120,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Filtration ka ek udaharan do.",
-    "Sedimentation kya hai?",
-    "Namak paani se kaise nikalte hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Clean water",
@@ -115,29 +144,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Chai chhanna kaun sa tarika?",
-       "options": [
-        "filtration",
-        "evaporation",
-        "sieving"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Namak banane ka tarika?",
        "options": [
         "evaporation",
         "filtration",
         "handpicking"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Chawal se kankar hatana?",
-       "options": [
-        "handpicking",
-        "distillation",
-        "condensation"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Sahi tarika chuno - mixture apne aap alag nahi hota."
   }
- ]
+ ],
+ "board_layer": true
 }

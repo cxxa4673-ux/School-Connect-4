@@ -27,6 +27,20 @@
    "text": "Vigyan (science) aur antariksh (space) ki jaankari."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chandrayaan kaun bhejta hai?",
+     "a": ""
+    },
+    {
+     "q": "Chaand par kya mila?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "ISRO ke vaigyanikon ka parishram."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Chandrayaan kaun bhejta hai?",
-    "Chaand par kya mila?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: vigyan ke naam aur saal yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

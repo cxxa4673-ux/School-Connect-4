@@ -15,8 +15,36 @@
    "text": "Lal, neela, lal, neela - agla kya? Pattern ki pehchaan hi akal hai!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1, 4, 7, 10, ___ - agla number?   (a) 11  (b) 12  (c) 13",
+     "a": "13"
+    },
+    {
+     "q": "Pattern me cheezein kaise chalti hain?   (a) random  (b) ek kram me  (c) ulti",
+     "a": "ek kram me"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pattern ka matlab hai koi cheez jo ek hi kram me dohrai jaati hai. Pattern rang, shape, akshar aur numbers me hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tumhare school ke gate par koi pattern hai? Batao.",
+     "a": ""
+    },
+    {
+     "q": "10, 20, 30, ___ - agla kya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "bullets",
@@ -38,15 +66,6 @@
    "type": "diagram",
    "name": "shapes_board",
    "caption": "Shapes ke pattern banao - circle, square, triangle, circle, square, triangle..."
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "2, 4, 6, 8, ___ - agla number kya hoga?",
-    "Tumhare school ke gate par koi pattern hai? Batao.",
-    "10, 20, 30, ___ - agla kya?"
-   ]
   },
   {
    "type": "box",
@@ -73,15 +92,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1, 4, 7, 10, ___ - agla number?",
-       "options": [
-        "11",
-        "12",
-        "13"
-       ],
-       "answer": 2
-      },
-      {
        "q": "A, B, C, A, B, C, ___ - agla?",
        "options": [
         "A",
@@ -89,15 +99,6 @@
         "D"
        ],
        "answer": 0
-      },
-      {
-       "q": "Pattern me cheezein kaise chalti hain?",
-       "options": [
-        "random",
-        "ek kram me",
-        "ulti"
-       ],
-       "answer": 1
       }
      ]
     },
@@ -140,5 +141,6 @@
    "title": "Yaad rakho",
    "text": "Pattern pehchaano to agla padhna aasan ho jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

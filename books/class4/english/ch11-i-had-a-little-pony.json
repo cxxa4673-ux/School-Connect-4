@@ -19,6 +19,16 @@
    "text": "I had a little pony,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did the child stop lending the pony?",
+     "a": "The lady treated him badly."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "his name was Dapple Grey;"
   },
@@ -121,10 +131,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did the child stop lending the pony?",
-       "a": "The lady treated him badly."
-      },
-      {
        "q": "How should we treat animals?",
        "a": "With kindness and care."
       }
@@ -147,5 +153,6 @@
    "title": "Yaad rakho",
    "text": "Janwaron ke saath pyaar se pesh aao."
   }
- ]
+ ],
+ "board_layer": true
 }

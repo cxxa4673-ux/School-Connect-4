@@ -19,6 +19,16 @@
    "text": "Ecosystem = jeev-jantu + paudhe + mitti + paani + hawa - sab milkar ek system."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Utpadak kise kehte hain?",
+     "a": "Jo apna khaana khud banaye - paudhe."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khadyashreni (food chain): ghaas -> hiran -> sher. Har kadam par oorja ghatti hai (10% niyam)."
   },
@@ -138,10 +148,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Utpadak kise kehte hain?",
-       "a": "Jo apna khaana khud banaye - paudhe."
-      },
-      {
        "q": "Ek food chain likho.",
        "a": "Ghaas -> tiddi -> chhipkali -> pakshi."
       }
@@ -164,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Santulan tootta hai to sab par asar padta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Kundaliya chhand - Giridhar Kaviray ka khaas andaaz."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Niti ka matlab likho.",
+     "a": "Sahi vyavhaar ki seekh."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kundaliya kundal (ring) jaise ghoom kar bandh hoti hai - pehli aur aakhri line same."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Niti ka matlab likho.",
-       "a": "Sahi vyavhaar ki seekh."
-      },
-      {
        "q": "Samay ka sadupyog kaise?",
        "a": "Kaam aaj hi karo."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kundaliya ka niyam yaad karo - dohrane wali line."
   }
- ]
+ ],
+ "board_layer": true
 }

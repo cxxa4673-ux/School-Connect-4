@@ -19,6 +19,16 @@
    "text": "Sunita ek divyang (differently-abled) bachchi - pahiya kursi (wheelchair) par."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Samvedansheelta ka matlab likho.",
+     "a": "Doosron ka dukh samajhna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Uska hosla (courage) aur padhai me aage badhna."
   },
@@ -134,10 +144,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Samvedansheelta ka matlab likho.",
-       "a": "Doosron ka dukh samajhna."
-      },
-      {
        "q": "School me divyang bachchon ke liye ek suvidha likho.",
        "a": "Ramp / elevator."
       }
@@ -173,5 +179,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: samvedansheel bhasha likho - answers me bhi samman dikhe."
   }
- ]
+ ],
+ "board_layer": true
 }

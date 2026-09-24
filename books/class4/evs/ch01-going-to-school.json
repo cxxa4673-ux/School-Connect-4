@@ -15,12 +15,50 @@
    "text": "Kisi bachche ko school jaane me 2 minute, kisi ko naav se, kisi ko pahadi raste se!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tum school kaise jaate ho?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Alag-alag jagahon ke bachche alag tarike se school pahunchte hain. Assam me kuch bachche naav (boat) se school jaate hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Assam ke kuch bachche school kaise jaate hain?   (a) naav se  (b) train se  (c) cycle se",
+     "a": "naav se"
+    },
+    {
+     "q": "School jaane ka sabse aam tarika?   (a) paidal  (b) hawai jahaz  (c) ship",
+     "a": "paidal"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ladakh me pahadi raaste aur patle pul hote hain. Kerala me kaayal (backwater) ke upar patla pul."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kisi ko school jaane me zyada waqt lagta hai - kyun?",
+     "a": ""
+    },
+    {
+     "q": "Naav se school jaana kaisa hoga?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tum school kaise jaate ho?",
-    "Kisi ko school jaane me zyada waqt lagta hai - kyun?",
-    "Naav se school jaana kaisa hoga?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "School ka rasta",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Assam ke kuch bachche school kaise jaate hain?",
-       "options": [
-        "naav se",
-        "train se",
-        "cycle se"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Ladakh me raste kaise hote hain?",
        "options": [
         "pahadi",
         "chikne",
         "samtal"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "School jaane ka sabse aam tarika?",
-       "options": [
-        "paidal",
-        "hawai jahaz",
-        "ship"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "School jaane ka raasta chahe mushkil ho - padhai se raasta aasan banta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

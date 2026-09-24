@@ -19,6 +19,16 @@
    "text": "Kuch cheezein baantne par badhti hain: beej bone par ek beej se sau daane, padhai baantne par gyaan badhta hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Distributive law likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Rasayanik abhikriya me bhi guna hota hai - cell ka baar-baar bantna (mitosis)."
   },
@@ -27,12 +37,40 @@
    "text": "Arthashastra me nivesh (investment) baant-baant kar badhta hai - chhoti bachat se bada fund."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "4 x (5 + 3) = ?   (a) 32  (b) 23  (c) 40",
+     "a": "32"
+    },
+    {
+     "q": "Chakravriddhi byaaj me paisa kaise badhta hai?   (a) tezi se  (b) dheere  (c) kam hota hai",
+     "a": "tezi se"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ganit me \"distributive law\": a x (b + c) = a x b + a x c - baantne ka niyam."
   },
   {
    "type": "p",
    "text": "Jaivik janan (reproduction) me ek jeev se kaee jeev bante hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Simple aur compound interest me kya farak hai?",
+     "a": ""
+    },
+    {
+     "q": "Ek beej se kitne daane ban sakte hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -69,15 +107,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Distributive law likho.",
-    "Simple aur compound interest me kya farak hai?",
-    "Ek beej se kitne daane ban sakte hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Multiplier effect",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "4 x (5 + 3) = ?",
-       "options": [
-        "32",
-        "23",
-        "40"
-       ],
-       "answer": 0
-      },
-      {
        "q": "SI 1000 par 10% 2 saal ka?",
        "options": [
         "200",
         "100",
         "210"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Chakravriddhi byaaj me paisa kaise badhta hai?",
-       "options": [
-        "tezi se",
-        "dheere",
-        "kam hota hai"
        ],
        "answer": 0
       }
@@ -160,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Baantne se badhne wali cheezein - beej, gyaan aur bachat."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Flamingo - Prose 6"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "Asokamitran ki Gemini Studios ke anubhav par rachna."
   },
   {
    "type": "p",
    "text": "Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Pancake ka upyog kyun?",
+     "a": "Chehre ka rang daalna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +117,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +173,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Pancake ka upyog kyun?",
-       "a": "Chehre ka rang daalna."
-      },
-      {
        "q": "Subbu kaisa insaan tha?",
-       "a": "Creative, milansaar, kushal."
+       "a": "Creative, milansaar, kushal.",
+       "marks": 2
       },
       {
        "q": "Lawley ka kissa likho.",
-       "a": "British, cricket ka shaukeen."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "British, cricket ka shaukeen.",
+       "marks": 2
+      },
       {
        "q": "Gemini Studios ke mahaul ka varnan likho (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "Humour ke 3 udaharan rachna se likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
+      },
       {
        "q": "Ek film ke peeche ka kaam likho (5 line) - kaun kaun kaam karta hai?",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +212,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: studio ka varnan aur Subbu ka charitran - 5 mark me."
   }
- ]
+ ],
+ "board_layer": true
 }

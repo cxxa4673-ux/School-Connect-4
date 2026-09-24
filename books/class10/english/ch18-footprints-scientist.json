@@ -15,12 +15,30 @@
    "text": "Footprints without Feet - 5 & 6"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "\"Footprints without Feet\" - ek scientist Griffin ne dawa se khud ko adrishya (invisible) kar liya."
   },
   {
    "type": "p",
    "text": "Wo London me bina kapdon ke ghoomta - logon ko sirf pairon ke nishaan (footprints) dikhte."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Griffin ne chori kyun ki?",
+     "a": "Bhoore (ang) dhaanpne ke liye."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Ant me wo pakda gaya - adrishya hone se bhi wo bacha nahi paaya."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Scientist banne ke liye kya chahiye?",
+     "a": "Curiosity, mehnat, sikhne ki chah."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sabak: shakti ka galat istemal apne hi liye khatra hota hai."
   },
   {
    "type": "p",
    "text": "\"The Making of a Scientist\" - Richard Ebright, ek bache ne titli (butterfly) ke collection se shuru kiya."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Apna ek sapna likho aur uske liye 3 kadam likho.",
+     "a": "ek udaharan ke saath."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +136,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,45 +192,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Griffin ne chori kyun ki?",
-       "a": "Bhoore (ang) dhaanpne ke liye."
-      },
       {
        "q": "Richard ki sabse badi khoj?",
-       "a": "mRNA ke kaam me yogdan."
+       "a": "mRNA ke kaam me yogdan.",
+       "marks": 2
       },
       {
-       "q": "Scientist banne ke liye kya chahiye?",
-       "a": "Curiosity, mehnat, sikhne ki chah."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Griffin ke galat kaam ka ant kaisa hua - 100 shabdon me likho.",
-       "a": "Pakda gaya; shakti ka galat istemal."
+       "a": "Pakda gaya; shakti ka galat istemal.",
+       "marks": 2
       },
       {
        "q": "Richard Ebright ke jeevan se kya seekh milti hai - 6 line.",
-       "a": "Chhote kaam se bada; curiosity aur mehnat."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Apna ek sapna likho aur uske liye 3 kadam likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Chhote kaam se bada; curiosity aur mehnat.",
+       "marks": 2
       },
       {
        "q": "Science hamare jeevan me kaise madad karti hai - 5 line.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -202,5 +226,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Griffin (galat istemal) vs Richard (sahi mehnat) - tulna wala point."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Yeh adhyay hamein duniya ke anokhe aashcharyon ki sair karata hai - jo prakriti aur manushya ne mil kar banaye."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek aashcharya ka naam aur desh likho.",
+     "a": "Machu Picchu - Peru."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Great Wall of China - 21,000 km lambi, pahadon par bani hui."
   },
@@ -145,10 +155,6 @@
       {
        "q": "\"Heritage\" ka matlab likho.",
        "a": "Virasat."
-      },
-      {
-       "q": "Ek aashcharya ka naam aur desh likho.",
-       "a": "Machu Picchu - Peru."
       }
      ]
     },
@@ -173,5 +179,6 @@
    "title": "Yaad rakho",
    "text": "Duniya ke aashcharya hamari virasat hain - bachao."
   }
- ]
+ ],
+ "board_layer": true
 }

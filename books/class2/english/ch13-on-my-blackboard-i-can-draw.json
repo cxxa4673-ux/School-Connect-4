@@ -19,6 +19,16 @@
    "text": "On my blackboard I can draw"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What two things in the sky does the child draw?",
+     "a": "The moon and a star."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "a house, a tree, a big cat’s paw."
   },
@@ -118,10 +128,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What two things in the sky does the child draw?",
-       "a": "The moon and a star."
-      },
-      {
        "q": "Write two things you can draw easily.",
        "a": "House and tree (accept any two)."
       }
@@ -144,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Drawing se haath saaf aur dimaag tez hota hai - roz thoda chitra banao."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Mathematical Reasoning - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Kathan (statement) wo vaakya hai jiske baare me satya ya asatya kaha ja sake."
   },
   {
    "type": "p",
    "text": "Sanyojak (connectives): \"aur\" (and), \"ya\" (or), \"nahi\" (not), \"yadi-tab\" (if-then), \"yadi aur keval yadi\"."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kaun sa vaakya statement nahi hai?",
+     "a": "\"Kripya baith jaiye\" - aadesh hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Viparyay (converse): p -> q ka converse q -> p."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "\"Yadi baarish hogi to fasal achhi hogi\" ka converse, inverse aur contrapositive likho.",
+     "a": "Converse: fasal achhi to baarish; inverse: baarish nahi to fasal achhi nahi; contrapositive: fasal achhi nahi to baarish nahi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vyutkram (inverse): ~p -> ~q; prativachak (contrapositive): ~q -> ~p."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Manav (validity) - kathan ke roop se nirnay, arth se nahi."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Truth table banao p  aur  q aur p  ya  q ke liye.",
+     "a": "Aur ka arth: p  aur  q."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,10 +146,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -162,41 +202,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Kaun sa vaakya statement nahi hai?",
-       "a": "\"Kripya baith jaiye\" - aadesh hai."
-      },
-      {
        "q": "Contrapositive likho p -> q ke liye.",
-       "a": "~q -> ~p."
+       "a": "~q -> ~p.",
+       "marks": 2
       },
       {
        "q": "Truth table ka upyog likho.",
-       "a": "Sanyukta kathan ka satya maan batana."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "\"Yadi baarish hogi to fasal achhi hogi\" ka converse, inverse aur contrapositive likho.",
-       "a": "Converse: fasal achhi to baarish; inverse: baarish nahi to fasal achhi nahi; contrapositive: fasal achhi nahi to baarish nahi."
+       "a": "Sanyukta kathan ka satya maan batana.",
+       "marks": 2
       },
       {
-       "q": "Truth table banao p  aur  q aur p  ya  q ke liye.",
-       "a": "Aur ka arth: p  aur  q."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Ek jhoota tarka (fallacy) ka udaharan do.",
-       "a": "\"Sabhi pakshi udte hain; penguin pakshi hai; penguin udta hai\" - fallacy."
+       "a": "\"Sabhi pakshi udte hain; penguin pakshi hai; penguin udta hai\" - fallacy.",
+       "marks": 2
       }
      ]
     }
@@ -208,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: converse, inverse, contrapositive - teenon likhna yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

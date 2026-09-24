@@ -15,8 +15,26 @@
    "text": "Vritt ka kshetrafal, chaap aur ttriya-khand."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain."
+  },
+  {
    "type": "p",
    "text": "Vritt ki paridhi = 2pir; kshetrafal = pir^2."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "21 cm trijya ka kshetrafal nikaalo.",
+     "a": "pir^2 = (22/7)x441 = 1386 cm^2."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "Vritt-khand (segment) ka area = ttriya-khand ka area - trikon ka area."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek vritt ka vyas 28 cm hai; 90° ttriya-khand ka area aur arc ki lambai nikaalo.",
+     "a": "r = 14; area = (1/4)(22/7)(196) = 154 cm^2; arc = 22 cm."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vritton ka mel (ring): bahar aur andar ke vritt ke kshetrafal ka antar = pi(R^2 - r^2)."
   },
   {
    "type": "p",
    "text": "Aam samasyaein: ghadi ki sui ka kshetrafal, clock face, khet ki gool (circular) bed, pizza slice jaise ttriya-khand."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek chakki (wheel) ka vyas 70 cm hai. 1 km chalne me kitne chakkar lagega?",
+     "a": "Paridhi = 220 cm = 2.2 m; 1000/2.2 lagbhag 455 chakkar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,10 +147,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -163,49 +203,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "21 cm trijya ka kshetrafal nikaalo.",
-       "a": "pir^2 = (22/7)x441 = 1386 cm^2."
-      },
-      {
        "q": "60° sector ka area (r = 7) nikaalo.",
-       "a": "(1/6) x 154 lagbhag 25.7 cm^2."
+       "a": "(1/6) x 154 lagbhag 25.7 cm^2.",
+       "marks": 2
       },
       {
        "q": "Arc ki lambai ka sutra likho.",
-       "a": "(theta/360) x 2pir."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ek vritt ka vyas 28 cm hai; 90° ttriya-khand ka area aur arc ki lambai nikaalo.",
-       "a": "r = 14; area = (1/4)(22/7)(196) = 154 cm^2; arc = 22 cm."
+       "a": "(theta/360) x 2pir.",
+       "marks": 2
       },
       {
        "q": "14 cm trijya ke vritt me 30° ka sector; kshetrafal nikaalo.",
-       "a": "(30/360)(22/7)(196) = 51.3 cm^2."
+       "a": "(30/360)(22/7)(196) = 51.3 cm^2.",
+       "marks": 2
       },
       {
        "q": "Ek ring ki bahari trijya 10 cm aur andar ki 6 cm - ring ka area?",
-       "a": "pi(100-36) = 64pi lagbhag 201 cm^2."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek chakki (wheel) ka vyas 70 cm hai. 1 km chalne me kitne chakkar lagega?",
-       "a": "Paridhi = 220 cm = 2.2 m; 1000/2.2 lagbhag 455 chakkar."
+       "a": "pi(100-36) = 64pi lagbhag 201 cm^2.",
+       "marks": 2
       },
       {
        "q": "Ek garden me 7 m trijya ka gool (circular) flower bed hai; 2 m chaurai ka rasta uske bahar. Rasta ka area nikaalo.",
-       "a": "pi(9^2 - 7^2) = pi x 32 lagbhag 100.5 m^2."
+       "a": "pi(9^2 - 7^2) = pi x 32 lagbhag 100.5 m^2.",
+       "marks": 2
       }
      ]
     }
@@ -217,5 +242,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: sector ke sawaal me theta/360 anupat likho - 1 mark ka shortcut."
   }
- ]
+ ],
+ "board_layer": true
 }

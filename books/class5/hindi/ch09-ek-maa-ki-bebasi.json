@@ -19,6 +19,16 @@
    "text": "Kavita me ek maa ki majboori (helplessness) ka chitr."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Maa kaisi sthiti me thi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Maa ki mamta (affection) aur uski chinta."
   },
@@ -31,12 +41,40 @@
    "text": "Samaj ko maa ki madad karni chahiye."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "\"Bebasi\" ka matlab?   (a) majboori  (b) khushi  (c) gussa",
+     "a": "majboori"
+    },
+    {
+     "q": "Kavita ka ras?   (a) karuna  (b) hasya  (c) veerta",
+     "a": "karuna"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bachche ka bhavishya (future) - maa ki chintaa."
   },
   {
    "type": "p",
    "text": "Kavita me karuna ras (compassion)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Mamta kaise dikhti hai?",
+     "a": ""
+    },
+    {
+     "q": "Samaj kya kar sakta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Maa kaisi sthiti me thi?",
-    "Mamta kaise dikhti hai?",
-    "Samaj kya kar sakta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Help mom",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "\"Bebasi\" ka matlab?",
-       "options": [
-        "majboori",
-        "khushi",
-        "gussa"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Maa ka pyaar kaisa?",
        "options": [
         "mamta bhara",
         "kam",
         "thanda"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kavita ka ras?",
-       "options": [
-        "karuna",
-        "hasya",
-        "veerta"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: bhaav (ras) ka naam likhna na bhoolo."
   }
- ]
+ ],
+ "board_layer": true
 }

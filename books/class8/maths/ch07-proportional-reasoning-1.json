@@ -19,6 +19,16 @@
    "text": "Anupat (ratio) do sankhyaon ka tulna hai: 3:4 matlab pehli teen, doosri chaar guna."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Anupat kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Samanupat (proportion) tab hoti hai jab do anupat barabar hon: 2:3 = 4:6."
   },
@@ -27,12 +37,40 @@
    "text": "Unitary method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "2:3 = 4:? me ? kya hoga?   (a) 6  (b) 5  (c) 8",
+     "a": "6"
+    },
+    {
+     "q": "40 ka 25%?   (a) 10  (b) 8  (c) 12",
+     "a": "10"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Seedha samanupat (direct proportion) me dono saath badhte hain; vyutkram (inverse) me ek badhe to doosra ghate."
   },
   {
    "type": "p",
    "text": "Speed, daam, nakshe ka paimana (scale) - sab samanupat par chalte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Direct aur inverse proportion me kya farak hai?",
+     "a": ""
+    },
+    {
+     "q": "25% ka matlab kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -64,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Anupat kya hai?",
-    "Direct aur inverse proportion me kya farak hai?",
-    "25% ka matlab kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Shop maths",
@@ -97,29 +126,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "2:3 = 4:? me ? kya hoga?",
-       "options": [
-        "6",
-        "5",
-        "8"
-       ],
-       "answer": 0
-      },
-      {
        "q": "8 pencil 32 rupaye to 5 pencil?",
        "options": [
         "20",
         "24",
         "16"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "40 ka 25%?",
-       "options": [
-        "10",
-        "8",
-        "12"
        ],
        "answer": 0
       }
@@ -155,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Pehle 1 ka maan nikaalo - phir sab aasan."
   }
- ]
+ ],
+ "board_layer": true
 }

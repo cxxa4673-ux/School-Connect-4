@@ -19,6 +19,16 @@
    "text": "Why does the sky so blue turn grey?"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Write any two questions from the poem.",
+     "a": "Any two lines from the poem."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Why does the night turn into day?"
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Write any two questions from the poem.",
-       "a": "Any two lines from the poem."
-      },
-      {
        "q": "Why is asking questions good?",
        "a": "It helps us understand things better."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Sawaal poochhne me sharm nahi - isi se seekhna hota hai."
   }
- ]
+ ],
+ "board_layer": true
 }

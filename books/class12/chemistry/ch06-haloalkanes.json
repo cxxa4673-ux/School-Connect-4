@@ -15,12 +15,30 @@
    "text": "Haloalkanes and Haloarenes - board pattern: concept + equation + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai."
+  },
+  {
    "type": "p",
    "text": "Haloalkane (alkyl halide) - R-X; haloarene - Ar-X."
   },
   {
    "type": "p",
    "text": "Nomenclature: chloroethane, 2-bromopropane, chlorobenzene."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Iodoform test kya batata hai?",
+     "a": "CH3CO- ya CH3CH(OH)- group."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Haloarene kam kriya-sheel kyun - resonance aur C-X bond ka dridhta."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Zaitsev niyam likho.",
+     "a": "Zyada substituted alkene banta hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kriyaayein: nucleophilic substitution, elimination, Grignard reagent ka banna."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Polyhalogen compounds: CHCl3 (chloroform), CHI3 (iodoform), CCl4, DDT, freons."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "DDT ka paryavaran par prabhav likho.",
+     "a": "Biomagnification, kilk (species) par asar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +201,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Iodoform test kya batata hai?",
-       "a": "CH3CO- ya CH3CH(OH)- group."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Dettol/chloroform jaisi 3 cheezein ghar me dhoondho jo halo compound ho sakti hain. 5 line.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Fridge/freon ka paryavaran par asar - 4 line.",
+         "a": "Ozone layer ka nuksaan.",
+         "marks": 2
+        },
+        {
+         "q": "Haloarene kam kriya-sheel kyun - 5 line likho.",
+         "a": "Resonance, C-X bond ka partial double character.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "R-X me X ka matlab likho.",
-       "a": "Halogen (Cl, Br, I)."
+       "a": "Halogen (Cl, Br, I).",
+       "marks": 2
       },
-      {
-       "q": "Zaitsev niyam likho.",
-       "a": "Zyada substituted alkene banta hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "SN1 aur SN2 ki karyavidhi samjhao (6 line).",
-       "a": "Carbocation ban-na vs ek saath attack."
-      },
-      {
-       "q": "Haloarene kam kriya-sheel kyun - 5 line likho.",
-       "a": "Resonance, C-X bond ka partial double character."
-      },
-      {
-       "q": "DDT ka paryavaran par prabhav likho.",
-       "a": "Biomagnification, kilk (species) par asar."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Fridge/freon ka paryavaran par asar - 4 line.",
-       "a": "Ozone layer ka nuksaan."
+       "a": "Carbocation ban-na vs ek saath attack.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +250,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: SN1/SN2 aur haloarene ki katai (reactivity) - dono board me."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Paath ka prashn - \"dashamah kah?\" (daswan kaun?)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Paath ka prashn - \"dashamah kah?\" (daswan kaun?). Ginti aur tark (logic) ka abhyas."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ginti aur tark (logic) ka abhyas."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Paath ka prashn - \"dashamah kah?\" (daswan kaun?). Ginti aur tark (logic) ka abhyas."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Paath ka prashn - \"dashamah kah?\" (daswan kaun?). Ginti aur tark (logic) ka abhyas."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: paheli ka uttar tark se nikaalo."
   }
- ]
+ ],
+ "board_layer": true
 }

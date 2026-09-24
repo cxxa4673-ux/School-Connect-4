@@ -19,6 +19,16 @@
    "text": "A circle, a circle,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Name three round things at home.",
+     "a": "Plate, clock, chapati (any three)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "a big round sun."
   },
@@ -122,10 +132,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Name three round things at home.",
-       "a": "Plate, clock, chapati (any three)."
-      },
-      {
        "q": "Is a book a circle?",
        "a": "No, a book is a rectangle."
       }
@@ -152,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Circle = gol, kona nahi. Sun, moon, ball, wheel - sab circle jaisa."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Mohan the milkman had a big cow called Lakshmi."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did the cow not move?",
+     "a": "She was thirsty and the noise scared her."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One day Lakshmi walked into the school gate and stopped near the playground."
   },
@@ -118,10 +128,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did the cow not move?",
-       "a": "She was thirsty and the noise scared her."
-      },
-      {
        "q": "What is the lesson of the story?",
        "a": "Kindness works better than shouting."
       }
@@ -144,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Janwar ki zarurat samjho - shor se kuch nahi hota."
   }
- ]
+ ],
+ "board_layer": true
 }

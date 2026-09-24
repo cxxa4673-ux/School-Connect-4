@@ -15,12 +15,30 @@
    "text": "Semiconductor Electronics - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator)."
   },
   {
    "type": "p",
    "text": "Intrinsic (shuddh) semiconductor: Si, Ge - khaali (holes) aur electron dono."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Logic gate ke 2 naam likho.",
+     "a": "AND, OR, NOT, NAND, NOR."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "P-N junction diode: ek disha me dhaara, doosri me nahi - rectifier."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Transistor amplifier kaise kaam karta hai - 5 line.",
+     "a": "Base par chhota signal, collector par bada."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Diode ke upyog: rectifier, LED, photodiode, solar cell."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Transistor (npn/pnP): do junction; ek chhota signal bada kar sakta hai (amplifier)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "AND aur OR gate ka truth table banao.",
+     "a": "Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator). Intrinsic (shuddh) semiconductor: Si, Ge - khaali (holes) aur electron dono."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +201,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Intrinsic semiconductor ka udaharan.",
-       "a": "Shuddh silicon, germanium."
+       "a": "Shuddh silicon, germanium.",
+       "marks": 2
       },
       {
        "q": "Solar cell kya banata hai?",
-       "a": "Roshni se bijli."
+       "a": "Roshni se bijli.",
+       "marks": 2
       },
-      {
-       "q": "Logic gate ke 2 naam likho.",
-       "a": "AND, OR, NOT, NAND, NOR."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "P-N junction diode ki karyavidhi samjhao (6 line).",
-       "a": "Forward bias me dhaara, reverse me nahi."
+       "a": "Forward bias me dhaara, reverse me nahi.",
+       "marks": 2
       },
-      {
-       "q": "Transistor amplifier kaise kaam karta hai - 5 line.",
-       "a": "Base par chhota signal, collector par bada."
-      },
-      {
-       "q": "AND aur OR gate ka truth table banao.",
-       "a": "Apne shabdon me likho: Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator). Intrinsic (shuddh) semiconductor: Si, Ge - khaali (holes) aur electron dono."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
       {
        "q": "Mobile me IC ka mole (role) likho - 4 line.",
-       "a": "Sabhi gatividhi chip par."
+       "a": "Sabhi gatividhi chip par.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +235,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: diode aur transistor ki karyavidhi + logic gate - board me zaroori."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,6 +15,16 @@
    "text": "Ek beej ki zubani - kisan ki mehnat ki kahani!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kisan ki 3 mehnatein likho.",
+     "a": "Mitti taiyar karna, bona, paani dena, nirai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek beej ka kehna hai: \"Main ek dibbe me band thi. Ek kisan ne mujhe kharida.\""
   },
@@ -96,10 +106,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Kisan ki 3 mehnatein likho.",
-       "a": "Mitti taiyar karna, bona, paani dena, nirai."
-      },
-      {
        "q": "Anaj ka daam kyun badhta-ghatta hai?",
        "a": "Fasal kam/zyada hone aur mandi ke hisaab se."
       }
@@ -122,5 +128,6 @@
    "title": "Yaad rakho",
    "text": "Ek roti ke peeche kisan ki mahino ki mehnat hoti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

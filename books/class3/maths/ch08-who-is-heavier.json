@@ -15,8 +15,36 @@
    "text": "Ek kilo loki ya ek kilo bhindi - dono bhaari, par ek kilo hi!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 kg me kitne gram hote hain?   (a) 100  (b) 500  (c) 1000",
+     "a": "1000"
+    },
+    {
+     "q": "Ek football ka bhaar lagbhag:   (a) 4 g  (b) 400 g  (c) 40 kg",
+     "a": "400 g"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Aam taur par chawal, aata aur sabzi kilogram (kg) me naapte hain; chhoti cheezein gram (g) me. 1 kg = 1000 g."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1 kg me kitne gram hote hain?",
+     "a": ""
+    },
+    {
+     "q": "Kya 1 kg rui aur 1 kg loha barabar bhaari hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -52,15 +80,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhara bag kitne kg ka hai? Bade se poochho.",
-    "1 kg me kitne gram hote hain?",
-    "Kya 1 kg rui aur 1 kg loha barabar bhaari hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Haath se taul",
@@ -85,15 +104,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 kg me kitne gram hote hain?",
-       "options": [
-        "100",
-        "500",
-        "1000"
-       ],
-       "answer": 2
-      },
-      {
        "q": "Sabzi kis me naapte hain?",
        "options": [
         "kg",
@@ -101,15 +111,6 @@
         "second"
        ],
        "answer": 0
-      },
-      {
-       "q": "Ek football ka bhaar lagbhag:",
-       "options": [
-        "4 g",
-        "400 g",
-        "40 kg"
-       ],
-       "answer": 1
       }
      ]
     },
@@ -152,5 +153,6 @@
    "title": "Yaad rakho",
    "text": "1 kg = 1000 g. Bhaar dekh kar, na ki size dekh kar andaaza lagao."
   }
- ]
+ ],
+ "board_layer": true
 }

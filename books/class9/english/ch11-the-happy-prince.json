@@ -15,12 +15,30 @@
    "text": "Unit 11"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "lead",
    "text": "Sone ki murti aur abe-le (swallow) ki dosti - Oscar Wilde."
   },
   {
    "type": "p",
    "text": "Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Murti kyun ro rahi thi?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,40 @@
    "text": "Murti apne gehne aur sona gareebon ko baant deti hai - murti ka roop phika pad jaata hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Happy Prince kya tha?   (a) murti  (b) aadmi  (c) pakshi",
+     "a": "murti"
+    },
+    {
+     "q": "Mool bhav?   (a) baantna  (b) jama karna  (c) dhan",
+     "a": "baantna"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Aakhir me dono ka balidan - aur \"sabse keemti cheez\" unka pyaar."
   },
   {
    "type": "p",
    "text": "Language focus: adjectives, similes, and story retelling."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Abe-le ne kya kiya?",
+     "a": ""
+    },
+    {
+     "q": "Kahani ka mool bhav kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -80,15 +126,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Murti kyun ro rahi thi?",
-    "Abe-le ne kya kiya?",
-    "Kahani ka mool bhav kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Give something",
@@ -107,21 +144,14 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Happy Prince kya tha?",
-       "options": [
-        "murti",
-        "aadmi",
-        "pakshi"
-       ],
-       "answer": 0
-      },
       {
        "q": "Abe-le ne kya kiya?",
        "options": [
@@ -130,41 +160,33 @@
         "so gaya"
        ],
        "answer": 0
-      },
-      {
-       "q": "Mool bhav?",
-       "options": [
-        "baantna",
-        "jama karna",
-        "dhan"
-       ],
-       "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "\"Kindness\" ka matlab likho.",
-       "a": "Daya, dayalu vyavhaar."
+       "a": "Daya, dayalu vyavhaar.",
+       "marks": 2
       },
       {
        "q": "Murti ne gareebon ki madad kaise ki?",
-       "a": "Apne sone aur gehne baant kar."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Apne sone aur gehne baant kar.",
+       "marks": 2
+      },
       {
        "q": "Kahani ka saar 8 line me likho.",
-       "a": "Saar: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai."
+       "a": "Saar: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai.",
+       "marks": 2
       },
       {
        "q": "\"Sachchi khushi baantne me hai\" - 5 line likho.",
-       "a": "Apne shabdon me likho: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai."
+       "a": "Apne shabdon me likho: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai.",
+       "marks": 2
       }
      ]
     }
@@ -176,5 +198,6 @@
    "title": "Yaad rakho",
    "text": "Dena chhota nahi karta - bada banata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

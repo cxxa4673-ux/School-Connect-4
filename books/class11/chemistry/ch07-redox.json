@@ -15,6 +15,14 @@
    "text": "Redox Reactions - concept, formula aur board pattern me sawaal."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo."
+  },
+  {
    "type": "p",
    "text": "Redox = redukshan (reduction) + oksidran (oxidation) - dono saath chalte hain."
   },
@@ -25,6 +33,16 @@
   {
    "type": "p",
    "text": "Redukshan: electron ka milna / oksidran sankhya ghatna / hydrogen badhna / oxygen ghatna."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Oxidation number ke 2 niyam likho.",
+     "a": "Free element 0; group 1 metals +1."
+    }
+   ]
   },
   {
    "type": "p",
@@ -39,6 +57,16 @@
    "text": "Santarpan (disproportionation): ek hi tatv ka oksidran aur apchayan - jaise H2O2 me."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "KMnO4 me Mn ki oksidran sankhya nikaalo.",
+     "a": "K +1, O -2 x 4 = -8; Mn +7."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Redox samikaran santulit karne ka aayanan-electron vidhi."
   },
@@ -49,6 +77,16 @@
   {
    "type": "p",
    "text": "Rozana ke udaharan: loha ka un (rusting), shvashan (respiration), dhatu ka nikala (extraction), aur photo."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Santarpan ka ek udaharan likho.",
+     "a": "2H2O2 -> 2H2O + O2."
+    }
+   ]
   },
   {
    "type": "p",
@@ -111,10 +149,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -165,45 +205,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Oxidation number ke 2 niyam likho.",
-       "a": "Free element 0; group 1 metals +1."
-      },
-      {
        "q": "Loha ka un (rusting) ka samikaran likho.",
-       "a": "4Fe + 3O2 -> 2Fe2O3."
+       "a": "4Fe + 3O2 -> 2Fe2O3.",
+       "marks": 2
       },
       {
        "q": "Redox ka ek rozana udaharan do.",
-       "a": "Shvashan (respiration)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "KMnO4 me Mn ki oksidran sankhya nikaalo.",
-       "a": "K +1, O -2 x 4 = -8; Mn +7."
+       "a": "Shvashan (respiration).",
+       "marks": 2
       },
       {
        "q": "Redox samikaran ko aayanan-electron vidhi se santulit karo (Fe2+ aur MnO4-).",
-       "a": "5Fe2+ + MnO4- + 8H+ -> 5Fe3+ + Mn2+ + 4H2O."
+       "a": "5Fe2+ + MnO4- + 8H+ -> 5Fe3+ + Mn2+ + 4H2O.",
+       "marks": 2
       },
       {
-       "q": "Santarpan ka ek udaharan likho.",
-       "a": "2H2O2 -> 2H2O + O2."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Photo (photography) me redox ka kaam likho - 4 line.",
-       "a": "AgBr ka apchayan - silver kaale bindu."
+       "a": "AgBr ka apchayan - silver kaale bindu.",
+       "marks": 2
       }
      ]
     }
@@ -215,5 +239,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: oxidation number ke rules + KMnO4/K2Cr2O7 wale samikaran - pakke."
   }
- ]
+ ],
+ "board_layer": true
 }

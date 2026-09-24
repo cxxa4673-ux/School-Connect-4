@@ -15,12 +15,30 @@
    "text": "Part B - Geography"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Sadaq, rail, hawai, jal aur pipeline - yeh arthavyavastha ki lifelines (jeevan rekhaayein) hain."
   },
   {
    "type": "p",
    "text": "Bharat me rail ka sabse bada network Asia me hai - 1853 me Mumbai se Thane tak pehli rail."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sadaq ke 2 fayde likho.",
+     "a": "Maal aur log pahunchte hain, rozgaar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,10 +127,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -154,28 +174,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Bandargah ke 2 naam likho.",
-       "a": "Kandla aur JNPT."
+       "a": "Kandla aur JNPT.",
+       "marks": 2
       },
       {
-       "q": "Sadaq ke 2 fayde likho.",
-       "a": "Maal aur log pahunchte hain, rozgaar."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Bharat ki lifelines ke 5 prakar likho aur kaam batao.",
-       "a": "Rail, road, port, airport, pipeline/telecom."
+       "a": "Rail, road, port, airport, pipeline/telecom.",
+       "marks": 2
       },
       {
        "q": "Paryatan se hamein kya fayde hain - 5 line.",
-       "a": "Rozgaar, paisa, sanskriti ka prachar, sanrakshan."
+       "a": "Rozgaar, paisa, sanskriti ka prachar, sanrakshan.",
+       "marks": 2
       }
      ]
     }
@@ -187,5 +203,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: transport ke prakar aur bandargah ke naam - 3 mark pakke."
   }
- ]
+ ],
+ "board_layer": true
 }

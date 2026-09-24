@@ -15,8 +15,26 @@
    "text": "sin, cos, tan - kon ka ganit."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain."
+  },
+  {
    "type": "p",
    "text": "Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A = lamb/aadhar."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sidh karo sin^2 A + cos^2 A = 1 (ek line me).",
+     "a": "Pythagoras pramey se lamb^2 + aadhar^2 = karn^2."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "Sarv-samikaein: sin^2 A + cos^2 A = 1; 1 + tan^2 A = sec^2 A; 1 + cot^2 A = cosec^2 A."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Agar sin A = 3/5 to cos A aur tan A nikaalo.",
+     "a": "cos A = 4/5; tan A = 3/4."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mahtav ke kone: 0°, 30°, 45°, 60°, 90° - inke maan table me yaad rakho."
   },
   {
    "type": "p",
    "text": "Kone ke saath maan ka badlav: 0° se 90° tak sin badhta hai aur cos ghatta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek 15 m lambi seedhi deewar se 60° ka kona banati hai. Deewar par seedhi kitni unchi hai?",
+     "a": "sin 60° = h/15 -> h = 15 x sqrt3/2 lagbhag 13 m."
+    }
+   ]
   },
   {
    "type": "p",
@@ -117,10 +155,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -171,53 +211,54 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ek protractor aur dhaage se unchaai naapne wala yantra banao. Apne school ke ped ki unchaai naapo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kya sin A + cos A kabhi 2 ho sakta hai? Kaaran likho.",
+         "a": "Nahi - sin^2 + cos^2 = 1 ke karan dono ek saath 1 nahi ho sakte.",
+         "marks": 2
+        },
+        {
+         "q": "30° aur 60° ke maan table se likho aur sin 30° + cos 60° nikaalo.",
+         "a": "sin 30° = 1/2, cos 60° = 1/2 -> 1.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "sin 45° ka maan likho.",
-       "a": "1/sqrt2."
+       "a": "1/sqrt2.",
+       "marks": 2
       },
       {
        "q": "cos 0° kitna hai?",
-       "a": "1."
-      },
-      {
-       "q": "Sidh karo sin^2 A + cos^2 A = 1 (ek line me).",
-       "a": "Pythagoras pramey se lamb^2 + aadhar^2 = karn^2."
+       "a": "1.",
+       "marks": 2
       },
       {
        "q": "sec A ko cos A se likho.",
-       "a": "sec A = 1/cos A."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "sec A = 1/cos A.",
+       "marks": 2
+      },
       {
        "q": "Sidh karo: (1 + tan^2 A) cos^2 A = 1.",
-       "a": "1 + tan^2 A = sec^2 A; sec^2 A x cos^2 A = 1."
-      },
-      {
-       "q": "Agar sin A = 3/5 to cos A aur tan A nikaalo.",
-       "a": "cos A = 4/5; tan A = 3/4."
-      },
-      {
-       "q": "30° aur 60° ke maan table se likho aur sin 30° + cos 60° nikaalo.",
-       "a": "sin 30° = 1/2, cos 60° = 1/2 -> 1."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek 15 m lambi seedhi deewar se 60° ka kona banati hai. Deewar par seedhi kitni unchi hai?",
-       "a": "sin 60° = h/15 -> h = 15 x sqrt3/2 lagbhag 13 m."
-      },
-      {
-       "q": "Kya sin A + cos A kabhi 2 ho sakta hai? Kaaran likho.",
-       "a": "Nahi - sin^2 + cos^2 = 1 ke karan dono ek saath 1 nahi ho sakte."
+       "a": "1 + tan^2 A = sec^2 A; sec^2 A x cos^2 A = 1.",
+       "marks": 2
       }
      ]
     }
@@ -229,5 +270,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: 0-30-45-60-90 ki table roz likho - 2 minute ka kaam, 3 mark ka faayda."
   }
- ]
+ ],
+ "board_layer": true
 }

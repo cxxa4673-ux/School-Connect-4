@@ -19,6 +19,16 @@
    "text": "Bank me log paisa jama (deposit) karte hain aur zarurat par nikalte hain. Bank us paise ka byaaj deti hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bank me paisa rakhne ka faayda kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bachat khate (savings account), chaalu khate (current account), FD aur RD jaise khate hote hain."
   },
@@ -27,12 +37,40 @@
    "text": "Bank karz (loan) bhi deti hai - kisan, dukan, ghar aur padhai ke liye. Karz par byaaj dena padta hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bank jama paise par kya deti hai?   (a) byaaj  (b) karz  (c) tax",
+     "a": "byaaj"
+    },
+    {
+     "q": "ATM kis liye hai?   (a) paisa nikalna  (b) khana  (c) kapde",
+     "a": "paisa nikalna"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat me bade bank: SBI, PNB, HDFC, ICICI. Reserve Bank of India (RBI) sab bankon ka prabandhan karti hai."
   },
   {
    "type": "p",
    "text": "Bank bina: post office, self-help group (SHG), microfinance aur UPI wallet bhi paisa sambhalte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Byaaj kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "RBI kya kaam karti hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bank me paisa rakhne ka faayda kya hai?",
-    "Byaaj kya hota hai?",
-    "RBI kya kaam karti hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My budget",
@@ -101,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bank jama paise par kya deti hai?",
-       "options": [
-        "byaaj",
-        "karz",
-        "tax"
-       ],
-       "answer": 0
-      },
-      {
        "q": "RBI ka kaam?",
        "options": [
         "bankon ka prabandhan",
         "khana banana",
         "school chalana"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "ATM kis liye hai?",
-       "options": [
-        "paisa nikalna",
-        "khana",
-        "kapde"
        ],
        "answer": 0
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Thoda-thoda bachao - bada fund banta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

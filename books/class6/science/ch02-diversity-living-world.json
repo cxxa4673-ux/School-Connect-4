@@ -19,6 +19,16 @@
    "text": "Is duniya me laakhon prakar ke jeev hain - chhote bacteria se lekar bade hathi tak."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Vividhta kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vividhta (diversity) ka matlab: alag-alag prakar ke jeev aur paudhe."
   },
@@ -31,12 +41,40 @@
    "text": "Jeevon ko do bade samooh me baantte hain: paudhe (plants) aur jantu (animals)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Oont kis habitat ka jeev?   (a) registan  (b) samundar  (c) jangal",
+     "a": "registan"
+    },
+    {
+     "q": "Vividhta ka matlab?   (a) alag prakar ke jeev  (b) ek jaisa jeev  (c) koi jeev nahi",
+     "a": "alag prakar ke jeev"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Har jeev apne aas-paas ke mahaul (habitat) me rehne ke liye dhal jaata hai - jaise oont registan me, machhli paani me."
   },
   {
    "type": "p",
    "text": "Thanda, garam, barsaat, pahad, samundar - har jagah juda jeev jeevan bitaata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Oont registan me kaise rehta hai?",
+     "a": ""
+    },
+    {
+     "q": "Ek habitat aur uske jeev ka naam likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -77,15 +115,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Vividhta kya hai?",
-    "Oont registan me kaise rehta hai?",
-    "Ek habitat aur uske jeev ka naam likho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Habitat hunt",
@@ -110,29 +139,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Oont kis habitat ka jeev?",
-       "options": [
-        "registan",
-        "samundar",
-        "jangal"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Machhli kis se saans leti hai?",
        "options": [
         "gill",
         "phephde",
         "twacha"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Vividhta ka matlab?",
-       "options": [
-        "alag prakar ke jeev",
-        "ek jaisa jeev",
-        "koi jeev nahi"
        ],
        "answer": 0
       }
@@ -168,5 +179,6 @@
    "title": "Yaad rakho",
    "text": "Har jeev ka apna ghar - habitat."
   }
- ]
+ ],
+ "board_layer": true
 }

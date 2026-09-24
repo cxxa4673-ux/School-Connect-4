@@ -19,6 +19,16 @@
    "text": "\"Seva hi paramah dharmah\" - seva sabse bada dharm."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Seva hi paramah dharmah\" - seva sabse bada dharm. Doosron ki madad karna hi sachchi pooja."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Doosron ki madad karna hi sachchi pooja."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Seva hi paramah dharmah\" - seva sabse bada dharm. Doosron ki madad karna hi sachchi pooja."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Seva hi paramah dharmah\" - seva sabse bada dharm. Doosron ki madad karna hi sachchi pooja."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: subhashit yaad karo aur uska bhav likho."
   }
- ]
+ ],
+ "board_layer": true
 }

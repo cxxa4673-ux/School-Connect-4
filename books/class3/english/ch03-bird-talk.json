@@ -19,6 +19,16 @@
    "text": "\"Think,\" said the robin, \"think,\" said the jay,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What do people do, according to the poem?",
+     "a": "They cry and fight."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "sitting in the garden and talking away."
   },
@@ -148,10 +158,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What do people do, according to the poem?",
-       "a": "They cry and fight."
-      },
-      {
        "q": "What would the poet do if he were a bird?",
        "a": "He would sing all day and never say a cross word."
       }
@@ -174,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Narmi se baat karo - pakshi bhi isi liye mazedaar lagte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

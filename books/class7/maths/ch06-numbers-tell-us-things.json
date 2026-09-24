@@ -19,12 +19,50 @@
    "text": "Data jama karne ke baad usse sawaalon ke jawaab milte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Mean kaise nikaalte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pictograph me chitra se sankhya dikhate hain; bar graph me patti ki unchai se."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "4, 6, 8, 10 ka mean?   (a) 7  (b) 6  (c) 8",
+     "a": "7"
+    },
+    {
+     "q": "Median nikaalne ke liye kya karte hain?   (a) aankdon ko kram me lagate hain  (b) jodte hain  (c) ginate hain",
+     "a": "aankdon ko kram me lagate hain"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mean (ausat) = saare aankdon ka jod / aankdon ki sankhya. Median = beech wala aankda. Mode = sabse zyada baar aane wala."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Median aur mode me kya farak hai?",
+     "a": ""
+    },
+    {
+     "q": "Bar graph me kya dikhate hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -61,15 +99,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Mean kaise nikaalte hain?",
-    "Median aur mode me kya farak hai?",
-    "Bar graph me kya dikhate hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Class survey",
@@ -94,29 +123,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "4, 6, 8, 10 ka mean?",
-       "options": [
-        "7",
-        "6",
-        "8"
-       ],
-       "answer": 0
-      },
-      {
        "q": "2, 3, 3, 5, 7 ka mode?",
        "options": [
         "3",
         "5",
         "4"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Median nikaalne ke liye kya karte hain?",
-       "options": [
-        "aankdon ko kram me lagate hain",
-        "jodte hain",
-        "ginate hain"
        ],
        "answer": 0
       }
@@ -152,5 +163,6 @@
    "title": "Yaad rakho",
    "text": "Data jhooth nahi bolta - par use sahi tarike se padho."
   }
- ]
+ ],
+ "board_layer": true
 }

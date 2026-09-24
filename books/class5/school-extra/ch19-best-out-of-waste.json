@@ -19,6 +19,16 @@
    "text": "Purani cheezein fenkne ke bajaye naya banao."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+     "a": "Ek zaroori shabd: best out of waste"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Plastic bottle se flower pot."
   },
@@ -117,10 +127,6 @@
       {
        "q": "Craft: Best out of Waste ke bare me ek line likho.",
        "a": "Purani cheezein fenkne ke bajaye naya banao"
-      },
-      {
-       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-       "a": "Ek zaroori shabd: best out of waste"
       }
      ]
     },
@@ -158,5 +164,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "board_layer": true
 }

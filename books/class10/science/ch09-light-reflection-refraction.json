@@ -15,12 +15,34 @@
    "text": "Prakash ka niyam, darpan ka jadu aur lens ka hisaab."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 3 - Natural Phenomena: 12 marks ka bhaag",
+   "marks": "1 MCQ/AR + ek 3-ank ka numerical + aksar case study (lens/mirror formula)",
+   "asked": "Mirror aur lens formula ke numerical, magnification, sign convention, refractive index, power of lens, ray diagram",
+   "tip": "Sign convention (-u, +v, +f) likhna kabhi na bhoolo - numerical me aadhe ank isi ek line se milte hain."
+  },
+  {
    "type": "p",
    "text": "Prakash seedhi line me chalta hai. Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me."
   },
   {
    "type": "p",
    "text": "Samtal darpan: pratibimb aabhasi (virtual), seedha, barabar; gol darpan avatal (concave) aur uttal (convex) hote hain."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Concave mirror ka focus aur pole ke beech object rakho to image kaisi banegi?",
+     "a": "Virtual, seedhi (erect) aur badi - isliye shaving mirror aur dentist ka mirror concave hota hai."
+    },
+    {
+     "q": "Refractive index zyada hone ka kya matlab hai?",
+     "a": "Medium optically denser hai - light usme dheere chalti hai aur zyada jhukti (bend) hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +55,20 @@
   {
    "type": "p",
    "text": "Refraction ke niyam (Snell): sin i / sin r = n (apvartanank) - n = c/v."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Convex lens ki power ka chinh (sign) kya hota hai aur kyun?",
+     "a": "Positive - convex lens converging hota hai aur uska focal length positive liya jaata hai (P = 1/f)."
+    },
+    {
+     "q": "Kya total internal reflection siraj (diamond) me hota hai?",
+     "a": "Haan - diamond ka critical angle chhota (~24.4 degree) hai, isliye light andar hi baari-baari reflected hoti hai aur chamak dikhti hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -113,108 +149,319 @@
    ]
   },
   {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Sign convention galat lagana - u hamesha negative, aur concave ke liye f negative.",
+    "Magnification me chinh bhoolna: m negative ka matlab image ulti (inverted) hai.",
+    "Concave mirror aur convex mirror ka upyog ulta likh dena (concave: shaving/dentist; convex: rear-view/security mirror).",
+    "Power of lens ki ikai na likhna - dioptre (D), aur f metre me lena.",
+    "Ray diagram me sahi path na banana - pole se jaane wali ray wahi se reflect hoti hai, centre of curvature se jaane wali wapas usi path par."
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Mirror formula: 1/v + 1/u = 1/f   (f = R/2)",
+    "Lens formula: 1/v - 1/u = 1/f",
+    "Magnification (mirror): m = -v/u  |  (lens): m = v/u",
+    "Power: P = 1/f (metre me), ikai dioptre (D)",
+    "Refractive index: n = c/v = sin i / sin r",
+    "Relative RI: n21 = n2/n1; 1/f = (n-1)(1/R1 - 1/R2)",
+    "Critical angle: sin C = 1/n"
+   ]
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Plane mirror",
+     "image virtual, seedhi, same size, lateral inversion"
+    ],
+    [
+     "Concave mirror",
+     "converging - use: shaving, dentist, headlight"
+    ],
+    [
+     "Convex mirror",
+     "diverging - use: rear-view, security; hamesha virtual-chhoti image"
+    ],
+    [
+     "Mirror formula",
+     "1/v + 1/u = 1/f"
+    ],
+    [
+     "Magnification",
+     "m = -v/u (mirror), m = v/u (lens)"
+    ],
+    [
+     "Refraction",
+     "light ka jhukna - ghanatva badalne par"
+    ],
+    [
+     "Refractive index",
+     "n = c/v; heera 2.42, kanch ~1.5, paani 1.33"
+    ],
+    [
+     "Convex lens",
+     "converging, P positive, camera/aankh me"
+    ],
+    [
+     "Concave lens",
+     "diverging, P negative, chashme me"
+    ],
+    [
+     "Lens formula",
+     "1/v - 1/u = 1/f; m = v/u"
+    ],
+    [
+     "Power",
+     "P = 1/f (D); contact lens ka power add hota hai (P1 + P2)"
+    ]
+   ]
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Ek concave mirror ki focal length 15 cm hai. Object 30 cm dur rakha hai. Image ki sthiti aur prakriti batao.",
+     "a": "u = -30, f = -15: 1/v = 1/f - 1/u = -1/15 + 1/30 = -1/30 -> v = -30 cm. m = -v/u = -1 - image same size, ulti, real, 30 cm par.",
+     "marks": 3
+    },
+    {
+     "q": "Ek convex lens ki power +2.5 D hai. Iski focal length batao aur iska upyog likho.",
+     "a": "f = 1/P = 1/2.5 = 0.4 m = 40 cm (positive - converging). Use: chhota magnifier / reading lens.",
+     "marks": 2
+    },
+    {
+     "q": "Siraj me total internal reflection kyun hota hai?",
+     "a": "Heere ka RI 2.4 hai isliye critical angle bahut chhota (~24 degree) hai - zyada tar kirnen andar hi reflect hoti hain aur chamak dikhti hai.",
+     "marks": 2
+    }
+   ]
+  },
+  {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
-       "q": "f = 10 cm to R?",
+       "q": "Vehicle ka rear-view mirror kaun sa hota hai?",
        "options": [
-        "20 cm",
-        "5 cm",
-        "10 cm"
+        "convex",
+        "concave",
+        "plane",
+        "cylindrical"
        ],
        "answer": 0
       },
       {
-       "q": "Lens ki kshamta ka unit?",
+       "q": "Lens ki power ki ikai?",
        "options": [
         "dioptre",
+        "metre",
         "newton",
-        "joule"
+        "candela"
        ],
        "answer": 0
       },
       {
-       "q": "n = c/v me n kya hai?",
+       "q": "Concave lens ki image hamesha?",
        "options": [
-        "apvartanank",
-        "vakrata",
-        "aavardhan"
+        "virtual aur chhoti",
+        "real aur badi",
+        "real aur chhoti",
+        "virtual aur badi"
        ],
        "answer": 0
       },
       {
-       "q": "Samtal darpan ka pratibimb?",
+       "q": "Heere ka RI lagbhag kitna hai?",
        "options": [
-        "virtual aur seedha",
-        "real",
-        "ulta"
+        "2.42",
+        "1.33",
+        "1.5",
+        "1.0"
        ],
        "answer": 0
       },
       {
-       "q": "Convex lens kis kaam aata hai?",
+       "q": "1/v - 1/u = 1/f kiska sutra hai?",
        "options": [
-        "praksh jama karna",
-        "phailana",
-        "rokna"
+        "lens",
+        "mirror",
+        "prism",
+        "power"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Magnification negative ka matlab?",
+       "options": [
+        "image ulti",
+        "image seedhi",
+        "image chhoti",
+        "image virtual"
        ],
        "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "A. Assertion-Reason",
+     "marks": 1,
+     "type": "ar",
      "items": [
       {
-       "q": "Darpan sutra likho.",
-       "a": "1/v + 1/u = 1/f."
+       "q": "A: Convex lens ka upyog camera me hota hai.",
+       "reason": "R: Convex lens real aur inverted image bana sakta hai jab object 2F se dur ho.",
+       "answer": 0,
+       "why": "Dono sahi hain aur yehi vyakhya hai."
       },
       {
-       "q": "Ek lens ki kshamta 2.5 D hai - f kitna?",
-       "a": "f = 1/2.5 = 0.4 m = 40 cm."
+       "q": "A: Plane mirror ki image ka size object ke barabar hota hai.",
+       "reason": "R: Plane mirror me magnification 1 hota hai, par lateral inversion hota hai.",
+       "answer": 0,
+       "why": "Dono sahi hain - aksh (size) same rehta hai, sirf left-right badal jaata hai."
       },
       {
-       "q": "Aavardhan ka formula likho.",
-       "a": "m = h'/h = -v/u (darpan ke liye)."
-      },
-      {
-       "q": "Refraction kya hai?",
-       "a": "Prakash ka ek madhyam se doosre me jaate waqt mudna."
+       "q": "A: Concave mirror hamesha chhoti image banata hai.",
+       "reason": "R: Object ki sthiti par image ka size nirbhar karta hai.",
+       "answer": 3,
+       "why": "Assertion galat hai - object focus ke paas ho to image badi hoti hai (shaving mirror)."
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek vastu avatal darpan se 20 cm door hai, f = 15 cm. Pratibimb ki sthiti aur aavardhan nikaalo.",
-       "a": "1/v = 1/f - 1/u = 1/15 - 1/(-20) = 7/60 -> v = 60/7 lagbhag 8.6 cm; m = -v/u = -(8.6)/(-20) = 0.43 (chhota, seedha)."
+       "q": "Focal length aur radius of curvature ka sambandh likho.",
+       "a": "f = R/2 (spherical mirror ke liye).",
+       "marks": 2
       },
       {
-       "q": "Convex lens f = 20 cm, vastu 30 cm door - pratibimb kahan?",
-       "a": "1/v = 1/f + 1/u = 1/20 + 1/(-30) = 1/60 -> v = 60 cm (doosri taraf, real)."
+       "q": "Aashut (refractive index) ki paribhasha likho.",
+       "a": "n = c/v - vaayu me light ki gati aur medium me gati ka anupat.",
+       "marks": 2
       },
       {
-       "q": "Uttal darpan ka use gaadi me kyun hota hai - 4 line likho.",
-       "a": "Chhota par chaude kshetra ka pratibimb dikhata hai, isliye peeche ka zyada hissa dikhta hai."
+       "q": "Ek lens ki power -1.5 D hai - ye kaun sa lens hai?",
+       "a": "Concave (diverging) lens - power negative hai.",
+       "marks": 2
+      },
+      {
+       "q": "Magnification 1 ka matlab kya hai?",
+       "a": "Image ka size object ke barabar hai (plane mirror me aisa hi hota hai).",
+       "marks": 2
+      },
+      {
+       "q": "Do upyog likho jinme convex mirror chuna jaata hai.",
+       "a": "Van ka rear-view mirror aur dukaan me security mirror - bada field of view milta hai.",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "D. Sochne wale sawaal",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek bachcha deewar par kaagaz par lens se dhoop jama karta hai. Kaagaz jal jaata hai - kaun sa lens aur kyun?",
-       "a": "Convex lens - praksh ek bindu par jama hota hai, garmi badhti hai."
+       "q": "Concave mirror se real, ulti aur same size ki image kab banti hai? Ray diagram likho.",
+       "a": "Jab object centre of curvature (2F) par ho - image bhi 2F par, same size, real aur ulti banti hai.",
+       "marks": 3
       },
       {
-       "q": "Kyun paani me rakhi chhadi modi hui dikhti hai?",
-       "a": "Refraction - paani aur hawa ka apvartanank alag hai."
+       "q": "(a) Mirror aur lens formula likho. (b) Sign convention samjhao.",
+       "a": "(a) 1/v + 1/u = 1/f (mirror), 1/v - 1/u = 1/f (lens). (b) Object ki taraf se doori negative, light ki dishaa ki taraf positive; concave mirror/concave lens ka f negative.",
+       "marks": 3
+      },
+      {
+       "q": "Ek 20 cm focal length ka convex lens use karke 30 cm dur rakhi mombatti ki image kahan banegi?",
+       "a": "u = -30, f = +20: 1/v = 1/f + 1/u = 1/20 - 1/30 = 1/60 -> v = 60 cm. Image 60 cm par, real, ulti (m = v/u = -2).",
+       "marks": 3
+      },
+      {
+       "q": "Siraj aur prism me prakash ke apvartan (dispersion) ka upyog samjhao.",
+       "a": "Prism safed light ko saat rangon me todta hai (VIBGYOR) - kyunki har rang ka RI alag hota hai; siraj me total internal reflection se chamak.",
+       "marks": 3
+      },
+      {
+       "q": "(a) Power kya hai? (b) Do lens 2 D aur 3 D ko jod diya gaya - kul power likho.",
+       "a": "(a) P = 1/f (dioptre) - converging power ka map. (b) P = 2 + 3 = 5 D (contact me rakhi lens ka power jodta hai).",
+       "marks": 3
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya",
+     "marks": 5,
+     "type": "qa",
+     "items": [
+      {
+       "q": "(a) Refraction ke niyam likho. (b) Kaun sa niyam refraction me nahi badalta? (c) Ek udaharan ke saath samjhao.",
+       "a": "(a) Aapatti kirna, apvartit kirna aur abhilamb ek hi tal me hote hain; sin i / sin r = constant (Snell ka niyam). (b) Aapatti kirna aur apvartit kirna ki sthiti ulti nahi hoti (aapatti kirna ki jagah badalne par apvartan bhi badalta hai). (c) Paani me doobi pencil modi hui dikhti hai.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Concave mirror ke saare 6 sthitiyon me image ka varnan karo. (b) Vyavharik do upyog likho.",
+       "a": "(a) 1) Anant par: real, ulti, bahut chhoti. 2) C se dur (ya bahar): real, ulti, chhoti. 3) C par: real, ulti, same. 4) C aur F ke beech: real, ulti, badi. 5) F par: koi image nahi. 6) F aur P ke beech: virtual, seedhi, badi. (b) Shaving mirror aur dentist ka mirror.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Lens formula se ek numerical hal karo (object 15 cm, f = 10 cm convex). (b) Image ki prakriti batao. (c) Magnification nikalo.",
+       "a": "(a) u = -15, f = 10: 1/v = 1/10 - 1/15 = 1/30 -> v = 30 cm. (b) v positive - real, ulti, badi image. (c) m = v/u = 30/(-15) = -2, isliye image double (2 guna) badi aur ulti.",
+       "marks": 5
+      }
+     ]
+    },
+    {
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case: Chashme ka number",
+       "passage": "Ravi ko dur ki cheezein dhundhli dikhti hain (myopia). Doctor ne uske chashme ka number -2.5 D likha. Uske papa ka number +1.5 D hai.",
+       "sub": [
+        {
+         "q": "(a) Ravi ko kaun sa lens chahiye?",
+         "a": "Concave (diverging) lens - power negative hai.",
+         "marks": 1
+        },
+        {
+         "q": "(b) Uske lens ki focal length nikalo.",
+         "a": "f = 1/P = 1/(-2.5) = -0.4 m = -40 cm.",
+         "marks": 1
+        },
+        {
+         "q": "(c) Papa ko kaun sa lens mila aur unki samasya kya hai?",
+         "a": "Convex (converging) lens - power +1.5 D; unhe paas ki cheezein dhundhli dikhti hain (hypermetropia).",
+         "marks": 1
+        },
+        {
+         "q": "(d) Ek line me likho ki number badhna kya batata hai.",
+         "a": "Zyada |f| chhota (power zyada) - means kamzori zyada hai aur lens zyada kam karta hai.",
+         "marks": 1
+        }
+       ],
+       "marks": 4
       }
      ]
     }
@@ -226,5 +473,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: numerical me sign (+/-) likhna mat bhoolo - warna poora answer galat."
   }
- ]
+ ],
+ "board_layer": true
 }

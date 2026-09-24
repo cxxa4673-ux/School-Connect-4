@@ -19,6 +19,16 @@
    "text": "Bhagdad (rush) - bheed me bhaag-daud."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Bhagdad (rush) - bheed me bhaag-daud. Bheed me savdhani (care) rakho."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bheed me savdhani (care) rakho."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Bhagdad (rush) - bheed me bhaag-daud. Bheed me savdhani (care) rakho."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Bhagdad (rush) - bheed me bhaag-daud. Bheed me savdhani (care) rakho."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: suraksha ke 3 niyam yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

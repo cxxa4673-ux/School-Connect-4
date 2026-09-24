@@ -15,8 +15,36 @@
    "text": "Nehle pe dehla? Nahi - pehle paani! Bina paani zindagi nahi."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Hum paani kahan se paate hain?   (a) nadi/talab  (b) hawa  (c) mitti",
+     "a": "nadi/talab"
+    },
+    {
+     "q": "Paani ka ek kaam batao:   (a) peena  (b) jalna  (c) udna",
+     "a": "peena"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paani nadi, talab, kuan, chashme aur baarish se milta hai. Hum paani peete hain, nahate hain, khana banate hain, kapde dhote hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Paani ke 5 kaam batao.",
+     "a": ""
+    },
+    {
+     "q": "Baarish ka paani kis kaam aata hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -52,15 +80,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ghar me paani kahan se aata hai?",
-    "Paani ke 5 kaam batao.",
-    "Baarish ka paani kis kaam aata hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Paani bachao",
@@ -86,29 +105,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Hum paani kahan se paate hain?",
-       "options": [
-        "nadi/talab",
-        "hawa",
-        "mitti"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Baraf pighal kar kya banti hai?",
        "options": [
         "paani",
         "ret",
         "dhuup"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Paani ka ek kaam batao:",
-       "options": [
-        "peena",
-        "jalna",
-        "udna"
        ],
        "answer": 0
       }
@@ -144,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Paani jeevan hai - bina zaroorat mat behta chhodo."
   }
- ]
+ ],
+ "board_layer": true
 }

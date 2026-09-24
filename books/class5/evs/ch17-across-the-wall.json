@@ -15,25 +15,54 @@
    "text": "Deewar ke us paar kya hai? Chalo dekhte hain!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Deewar ke us paar kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bachche deewar ke us paar dekhte hain - doosre ilaake ka mahaul, bhasha aur khana alag hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Deewar ke us paar logon ka khana kaisa hota hai?   (a) alag  (b) same  (c) kuch nahi",
+     "a": "alag"
+    },
+    {
+     "q": "Deewar kaisi deewar banati hai?   (a) soch ki  (b) patthar ki  (c) mitti ki",
+     "a": "soch ki"
+    }
+   ]
   },
   {
    "type": "p",
    "text": "Deewar ke aar-paar logon me baat-cheet zaroori hai - isi se dost bante hain aur jhagde kam hote hain."
   },
   {
-   "type": "p",
-   "text": "Deewar sirf farsh nahi banati - soch ki deewar bhi banati hai. Usse todna zaroori hai."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Deewar ke us paar kya hai?",
-    "Bhasha aur khana kaisa hota hai?",
-    "Do ilaakon me dost kaise bante hain?"
+    {
+     "q": "Bhasha aur khana kaisa hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Do ilaakon me dost kaise bante hain?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Deewar sirf farsh nahi banati - soch ki deewar bhi banati hai. Usse todna zaroori hai."
   },
   {
    "type": "box",
@@ -60,29 +89,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Deewar ke us paar logon ka khana kaisa hota hai?",
-       "options": [
-        "alag",
-        "same",
-        "kuch nahi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Dost banane ke liye kya zaroori hai?",
        "options": [
         "baat-cheet",
         "deewar",
         "chup rehna"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Deewar kaisi deewar banati hai?",
-       "options": [
-        "soch ki",
-        "patthar ki",
-        "mitti ki"
        ],
        "answer": 0
       }
@@ -118,5 +129,6 @@
    "title": "Yaad rakho",
    "text": "Alag rahna theek hai - par doori nahi."
   }
- ]
+ ],
+ "board_layer": true
 }

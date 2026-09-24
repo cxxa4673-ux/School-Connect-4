@@ -15,8 +15,36 @@
    "text": "Kis fal ko sabse zyada bachche pasand karte hain? Ginti karke pata karte hain!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Table me sabse zyada kitne bachche aam pasand karte hain?   (a) 3  (b) 4  (c) 6",
+     "a": "6"
+    },
+    {
+     "q": "Kela aur angoor milakar kitne bachche?   (a) 5  (b) 6  (c) 7",
+     "a": "5"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jab hum jaankari ikattha karte hain aur ginte hain, use data kehte hain. Ginti ke baad sabse zyada aur sabse kam saaf dikh jaata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sabse kam kitne bachche pasand karte hain?",
+     "a": ""
+    },
+    {
+     "q": "Aam aur seb milakar kitne bachche hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -54,15 +82,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sabse zyada bachche kaun sa fal pasand karte hain?",
-    "Sabse kam kitne bachche pasand karte hain?",
-    "Aam aur seb milakar kitne bachche hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Class ka survey",
@@ -92,29 +111,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Table me sabse zyada kitne bachche aam pasand karte hain?",
-       "options": [
-        "3",
-        "4",
-        "6"
-       ],
-       "answer": 2
-      },
-      {
        "q": "Sabse kam kaun sa fal hai?",
        "options": [
         "angoor",
         "kela",
         "seb"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kela aur angoor milakar kitne bachche?",
-       "options": [
-        "5",
-        "6",
-        "7"
        ],
        "answer": 0
       }
@@ -148,5 +149,6 @@
    "title": "Yaad rakho",
    "text": "Data = jaankari. Ginti karke hum sabse zyada aur sabse kam turant bata sakte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

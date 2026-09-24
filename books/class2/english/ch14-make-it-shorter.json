@@ -19,6 +19,16 @@
    "text": "Aman wrote a long story about his day. It filled two pages."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Write a short way: \"I went to the market with my mother.\"",
+     "a": "I went to the market."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "His teacher said, \"Tell me your day in five lines.\""
   },
@@ -121,10 +131,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Write a short way: \"I went to the market with my mother.\"",
-       "a": "I went to the market."
-      },
-      {
        "q": "Why is short writing useful?",
        "a": "It is easy to read and remember."
       }
@@ -147,5 +153,6 @@
    "title": "Yaad rakho",
    "text": "Chhota likho, par zaroori baat chhootne na do."
   }
- ]
+ ],
+ "board_layer": true
 }

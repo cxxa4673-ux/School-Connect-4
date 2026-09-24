@@ -19,6 +19,16 @@
    "text": "Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Adolescence kis umar me aata hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se badalna shuru karta hai."
   },
@@ -31,12 +41,40 @@
    "text": "Is samay poshan aur safai bahut zaroori hai: santulit khana, 8 ghante neend, roz nahi-na, aur saaf sharir."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Adolescence lagbhag kis umar me?   (a) 10-19 saal  (b) 5-8 saal  (c) 25-30 saal",
+     "a": "10-19 saal"
+    },
+    {
+     "q": "Neend kitne ghante chahiye?   (a) 8  (b) 4  (c) 12",
+     "a": "8"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mann bhi badalta hai - mood badalna, doston ka asar, nayi cheezein seekhne ka mann. Bade se baat karna chahiye."
   },
   {
    "type": "p",
    "text": "Nasha (tambaku, guthka, alcohol) sharir ko bahut nuksan pahunchata hai - isse door raho."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Is samay kaun kaun se badlav hote hain?",
+     "a": ""
+    },
+    {
+     "q": "Safai aur poshan kyun zaroori hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -73,15 +111,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Adolescence kis umar me aata hai?",
-    "Is samay kaun kaun se badlav hote hain?",
-    "Safai aur poshan kyun zaroori hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My health plan",
@@ -106,29 +135,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Adolescence lagbhag kis umar me?",
-       "options": [
-        "10-19 saal",
-        "5-8 saal",
-        "25-30 saal"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Ladkiyon me badlav kab shuru hote hain?",
        "options": [
         "10-12 saal",
         "15-17 saal",
         "20 saal"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Neend kitne ghante chahiye?",
-       "options": [
-        "8",
-        "4",
-        "12"
        ],
        "answer": 0
       }
@@ -164,5 +175,6 @@
    "title": "Yaad rakho",
    "text": "Bade hona normal hai - safai, poshan aur aaram ka dhyaan rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -25,6 +25,16 @@
    "text": "I am a happy child."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachcha subah kya karta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "I wake up with a smile."
   },
@@ -37,6 +47,20 @@
    "text": "I eat my bread and drink my milk."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The child wakes up with a ___   (a) smile  (b) book  (c) ball",
+     "a": "smile"
+    },
+    {
+     "q": "At night the child says good night to the ___   (a) sun  (b) moon  (c) dog",
+     "a": "moon"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Then I run to school with my little bag."
   },
@@ -45,17 +69,22 @@
    "text": "After school I play in the park."
   },
   {
-   "type": "p",
-   "text": "At night I say, \"Good night, moon!\""
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Bachcha subah kya karta hai?",
-    "Wo school kisse jaata hai?",
-    "Raat me wo kisse \"good night\" kehta hai?"
+    {
+     "q": "Wo school kisse jaata hai?",
+     "a": ""
+    },
+    {
+     "q": "Raat me wo kisse \"good night\" kehta hai?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "At night I say, \"Good night, moon!\""
   },
   {
    "type": "keywords",
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The child wakes up with a ___",
-       "options": [
-        "smile",
-        "book",
-        "ball"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The child goes to ___",
        "options": [
         "market",
         "school",
         "moon"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "At night the child says good night to the ___",
-       "options": [
-        "sun",
-        "moon",
-        "dog"
        ],
        "answer": 1
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Har subah muskurao - \"happy\" shabd ka matlab hai khush."
   }
- ]
+ ],
+ "board_layer": true
 }

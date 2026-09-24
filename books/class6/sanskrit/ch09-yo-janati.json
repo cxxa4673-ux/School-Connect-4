@@ -19,6 +19,16 @@
    "text": "\"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai. Gyaan (knowledge) se pandit banta hai, dhan se nahi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Gyaan (knowledge) se pandit banta hai, dhan se nahi."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai. Gyaan (knowledge) se pandit banta hai, dhan se nahi."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Yo janati sah panditah\" - jo jaanta hai wahi pandit hai. Gyaan (knowledge) se pandit banta hai, dhan se nahi."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kriya ke roop roz dohrao."
   }
- ]
+ ],
+ "board_layer": true
 }

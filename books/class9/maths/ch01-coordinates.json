@@ -15,8 +15,26 @@
    "text": "Nakshe par jagah dhoondhna - x, y aur quadrant."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai."
+  },
+  {
    "type": "p",
    "text": "Coordinate system me do akhsh (axes) hote hain - x-aksh (horizontal) aur y-aksh (vertical)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "(4, 0) kahan hai?",
+     "a": "x-aksh par (y = 0)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -25,6 +43,16 @@
   {
    "type": "p",
    "text": "Origin (0, 0) wahan hai jahan dono aksh milte hain; isse char quadrant bante hain."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Bindu P(x, y) dono akshon se barabar door hai aur (8, 6) se 10 unit door hai - P nikaalo.",
+     "a": "x = y maan kar: (x-8)^2 + (x-6)^2 = 100 -> x = 0 ya 14: P(0,0) ya P(14,14)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -121,10 +149,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -175,49 +205,54 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "(4, 0) kahan hai?",
-       "a": "x-aksh par (y = 0)."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apne ghar ko origin maan kar 5 jagahon ke coordinates likho (madhya vidyalaya, bazaar, aspatal) aur nakshe par plot karo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun GPS ko coordinates chahiye - 4 line likho.",
+         "a": "Har jagah ka nishchit pata dene ke liye - nakshe aur raaste batane me madad.",
+         "marks": 2
+        },
+        {
+         "q": "Ek khiladi 3 m north aur 4 m east chala. Prarambhik bindu se doori nikaalo.",
+         "a": "5 m.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "(-5, -5) ka quadrant likho.",
-       "a": "III."
+       "a": "III.",
+       "marks": 2
       },
       {
        "q": "(1, 2) aur (4, 6) ki doori?",
-       "a": "5 units."
+       "a": "5 units.",
+       "marks": 2
       },
       {
        "q": "(a, b) ka ordinate kaun?",
-       "a": "b."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "b.",
+       "marks": 2
+      },
       {
        "q": "Sidh karo ki (3, 4), (7, 4), (7, 8) ek samkon triangle banate hain.",
-       "a": "Side lengths: 4, 4, sqrt(32) - Pythagoras lagu hota hai."
-      },
-      {
-       "q": "Bindu P(x, y) dono akshon se barabar door hai aur (8, 6) se 10 unit door hai - P nikaalo.",
-       "a": "x = y maan kar: (x-8)^2 + (x-6)^2 = 100 -> x = 0 ya 14: P(0,0) ya P(14,14)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek khiladi 3 m north aur 4 m east chala. Prarambhik bindu se doori nikaalo.",
-       "a": "5 m."
-      },
-      {
-       "q": "Kyun GPS ko coordinates chahiye - 4 line likho.",
-       "a": "Har jagah ka nishchit pata dene ke liye - nakshe aur raaste batane me madad."
+       "a": "Side lengths: 4, 4, sqrt(32) - Pythagoras lagu hota hai.",
+       "marks": 2
       }
      ]
     }
@@ -229,5 +264,6 @@
    "title": "Yaad rakho",
    "text": "Coordinate = jagah ka pata (x, y)."
   }
- ]
+ ],
+ "board_layer": true
 }

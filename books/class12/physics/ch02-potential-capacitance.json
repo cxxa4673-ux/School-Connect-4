@@ -15,12 +15,30 @@
    "text": "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi."
   },
   {
    "type": "p",
    "text": "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Vibhav ka matlab likho.",
+     "a": "Ek unit dhanatmak aavesh ko lekar aane me kaam."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Capacitance C = Q/V; samantar plate ke liye C = epsilon0 A / d."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "12 V par 4 microF capacitor ki urja nikaalo.",
+     "a": "U = 1/2 x 4e-6 x 144 = 2.88 x 10^-4 J."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Shreni (series) aur samantar (parallel) sanyojan ke sutra."
   },
   {
    "type": "p",
    "text": "Dhaar kita (dielectric) ki bhumika - C badhta hai (K gunak se)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Dielectric ki bhumika samjhao (5 line).",
+     "a": "Kshetra kam karta hai, C badhta hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,45 +193,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Capacitance ka unit likho.",
-       "a": "Farad (F)."
-      },
-      {
-       "q": "Vibhav ka matlab likho.",
-       "a": "Ek unit dhanatmak aavesh ko lekar aane me kaam."
+       "a": "Farad (F).",
+       "marks": 2
       },
       {
        "q": "Dielectric ka ek udaharan.",
-       "a": "Kanch, abhrak (mica)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Kanch, abhrak (mica).",
+       "marks": 2
+      },
       {
        "q": "4 microF aur 6 microF shreni me ho to saman C nikaalo.",
-       "a": "1/C = 1/4 + 1/6 -> C = 2.4 microF."
+       "a": "1/C = 1/4 + 1/6 -> C = 2.4 microF.",
+       "marks": 2
       },
-      {
-       "q": "12 V par 4 microF capacitor ki urja nikaalo.",
-       "a": "U = 1/2 x 4e-6 x 144 = 2.88 x 10^-4 J."
-      },
-      {
-       "q": "Dielectric ki bhumika samjhao (5 line).",
-       "a": "Kshetra kam karta hai, C badhta hai."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
       {
        "q": "Kyun flash (bijli) gire to ped se door rehna chahiye - 4 line.",
-       "a": "Vibhav antar bahut bada hota hai."
+       "a": "Vibhav antar bahut bada hota hai.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +227,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: shreni-samantar ke sutra aur urja ka numerical - pakke karo."
   }
- ]
+ ],
+ "board_layer": true
 }

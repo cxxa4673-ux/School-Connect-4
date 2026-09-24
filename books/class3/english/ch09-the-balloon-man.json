@@ -19,6 +19,16 @@
    "text": "The balloon man comes down our street"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Name four colours of balloons in the poem.",
+     "a": "Red, yellow, green, blue."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "with balloons like candy sweet."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Name four colours of balloons in the poem.",
-       "a": "Red, yellow, green, blue."
-      },
-      {
        "q": "What do the balloons want to do?",
        "a": "They dance, pull and want to fly away."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Gubbare phoot jaate hain - kharidne me paisa aur samay soch samajh kar lagao."
   }
- ]
+ ],
+ "board_layer": true
 }

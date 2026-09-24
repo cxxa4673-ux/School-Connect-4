@@ -15,6 +15,16 @@
    "text": "Paani ki ek boond bhi keemti hai - isko bachana hamara kaam!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Paani bachane ke do tarike likho.",
+     "a": "Nal band, baalti se nahana."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Duniya me bahut paani hai, par peene layak paani bahut kam."
   },
@@ -100,10 +110,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Paani bachane ke do tarike likho.",
-       "a": "Nal band, baalti se nahana."
-      },
-      {
        "q": "Paani ganda karne se kya nuksan hota hai?",
        "a": "Bimariyan failti hain aur machhliyan marti hain."
       }
@@ -126,5 +132,6 @@
    "title": "Yaad rakho",
    "text": "Boond-boond se sagar banta hai - ek boond bhi mat barbaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

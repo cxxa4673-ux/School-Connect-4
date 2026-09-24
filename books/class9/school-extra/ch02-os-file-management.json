@@ -19,8 +19,28 @@
    "text": "OS user aur hardware ke beech setu (bridge) hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Operating System and File Management ke bare me ek line likho.",
+     "a": "OS user aur hardware ke beech setu (bridge) hai"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "File extension - .docx, .jpg, .mp3."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+     "a": "Vyavharik upay likho - 3-4 bindu."
+    }
+   ]
   },
   {
    "type": "p",
@@ -115,10 +135,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Operating System and File Management ke bare me ek line likho.",
-       "a": "OS user aur hardware ke beech setu (bridge) hai"
-      },
-      {
        "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
        "a": "Ek zaroori shabd: os"
       }
@@ -130,10 +146,6 @@
       {
        "q": "Operating System and File Management par 5 line likho - kya, kaise aur kyun.",
        "a": "Kaaran ke saath likho - 2-3 bindu do."
-      },
-      {
-       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
       }
      ]
     },
@@ -158,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,50 @@
    "text": "Tables seekho, aur cheezein sab me barabar baanto!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "4 x 5 kitna hota hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Guna (multiplication) baar-baar jodne ka aasan tarika hai: 4 x 3 = 4 + 4 + 4 = 12."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "6 x 3 = ?   (a) 18  (b) 9  (c) 21",
+     "a": "18"
+    },
+    {
+     "q": "7 x 2 = ?   (a) 14  (b) 12  (c) 9",
+     "a": "14"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Baantna (division) matlab barabar hisson me todna: 12 toffee 4 bachchon me = har ek ko 3."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "12 toffee 3 bachchon me kaise baantoge?",
+     "a": ""
+    },
+    {
+     "q": "Pahada seekhne se kya aasan hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -53,15 +91,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "4 x 5 kitna hota hai?",
-    "12 toffee 3 bachchon me kaise baantoge?",
-    "Pahada seekhne se kya aasan hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Share the beads",
@@ -86,29 +115,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "6 x 3 = ?",
-       "options": [
-        "18",
-        "9",
-        "21"
-       ],
-       "answer": 0
-      },
-      {
        "q": "20 / 4 = ?",
        "options": [
         "5",
         "4",
         "6"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "7 x 2 = ?",
-       "options": [
-        "14",
-        "12",
-        "9"
        ],
        "answer": 0
       }
@@ -144,5 +155,6 @@
    "title": "Yaad rakho",
    "text": "Guna aur baantna ek dusre ke ulte hain - dono se jawaab check karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,12 +19,50 @@
    "text": "Bhinn (fraction) ek poore ka hissa batati hai: 3/4 ka matlab 4 barabar hisson me se 3 hisse."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ansh aur har me kya farak hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ansh (numerator) upar likha jaata hai, har (denominator) neeche."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1/2 ke barabar bhinn kaun sa hai?   (a) 2/4  (b) 1/4  (c) 2/3",
+     "a": "2/4"
+    },
+    {
+     "q": "3/4 me ansh kya hai?   (a) 3  (b) 4  (c) 7",
+     "a": "3"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bhinn ke prakar: uchit bhinn (proper), visham bhinn (improper), mishrit bhinn (mixed) aur tulya bhinn (equivalent)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1/2 ke 3 tulya bhinn batao.",
+     "a": ""
+    },
+    {
+     "q": "Ek pizza ke 3/8 hisse ka matlab kya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -66,15 +104,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ansh aur har me kya farak hai?",
-    "1/2 ke 3 tulya bhinn batao.",
-    "Ek pizza ke 3/8 hisse ka matlab kya?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Fraction strips",
@@ -99,29 +128,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1/2 ke barabar bhinn kaun sa hai?",
-       "options": [
-        "2/4",
-        "1/4",
-        "2/3"
-       ],
-       "answer": 0
-      },
-      {
        "q": "7/4 kaisa bhinn hai?",
        "options": [
         "visham",
         "uchit",
         "mishrit"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "3/4 me ansh kya hai?",
-       "options": [
-        "3",
-        "4",
-        "7"
        ],
        "answer": 0
       }
@@ -157,5 +168,6 @@
    "title": "Yaad rakho",
    "text": "Same har ho to bada ansh = bada bhinn; same ansh ho to chhota har = bada bhinn."
   }
- ]
+ ],
+ "board_layer": true
 }

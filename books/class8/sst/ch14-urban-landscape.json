@@ -19,6 +19,16 @@
    "text": "Nagar (urban) wo jagah hai jahan zyada log, sadkein, dukaan, school, hospital aur kaam ke moka hote hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nagar kaise banta hai - 2 karan likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat me 2011 me 31% log shehron me rehte the; 40 bade sheher \"million-plus\" hain - Mumbai, Delhi, Kolkata, Chennai, Bengaluru."
   },
@@ -31,12 +41,40 @@
    "text": "Nagar ki vyavastha: nagar nigam/municipal corporation - pramukh aur sabhapati; paani, sadak, kachra, street light inka kaam."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "2011 me Bharat ki nagar aabadi?   (a) 31%  (b) 51%  (c) 20%",
+     "a": "31%"
+    },
+    {
+     "q": "Sheher ki badi samashya?   (a) bheed aur pradushan  (b) kheti  (c) jungle",
+     "a": "bheed aur pradushan"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sheher ki samasyaein: bheed, traffic, pradushan, slums (bastiyan), paani, kachra aur suraksha."
   },
   {
    "type": "p",
    "text": "Smart city aur metro rail jaise kadam aaj ke shehron me sudhaar laa rahe hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nagar nigam ke kaam kya hain?",
+     "a": ""
+    },
+    {
+     "q": "Sheher ki 3 samasyaein likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Nagar kaise banta hai - 2 karan likho.",
-    "Nagar nigam ke kaam kya hain?",
-    "Sheher ki 3 samasyaein likho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Sheher sketch",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "2011 me Bharat ki nagar aabadi?",
-       "options": [
-        "31%",
-        "51%",
-        "20%"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Nagar ka kaam kaun dekhta hai?",
        "options": [
         "Nagar nigam",
         "panchayat",
         "sansad"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Sheher ki badi samashya?",
-       "options": [
-        "bheed aur pradushan",
-        "kheti",
-        "jungle"
        ],
        "answer": 0
       }
@@ -163,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Sheher sabka - sab mil kar sudhaarein."
   }
- ]
+ ],
+ "board_layer": true
 }

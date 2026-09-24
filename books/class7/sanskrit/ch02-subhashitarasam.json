@@ -19,6 +19,16 @@
    "text": "\"Subhashitarasam\" - achhi baaton ka ras."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Subhashitarasam\" - achhi baaton ka ras. Subhashit chhote pad me badi seekh dete hain."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Subhashit chhote pad me badi seekh dete hain."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Subhashitarasam\" - achhi baaton ka ras. Subhashit chhote pad me badi seekh dete hain."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Subhashitarasam\" - achhi baaton ka ras. Subhashit chhote pad me badi seekh dete hain."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz ek subhashit likho - 1 mahine me 30 yaad."
   }
- ]
+ ],
+ "board_layer": true
 }

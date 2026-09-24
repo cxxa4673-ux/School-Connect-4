@@ -19,6 +19,16 @@
    "text": "My brother Ravi loves machines. One day our washing machine broke and mother was worried."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ravi ne kya banaya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ravi said, \"I will make a new one.\" He collected a cycle rim, a plastic drum, a rope and some pipes."
   },
@@ -31,6 +41,20 @@
    "text": "When you pedal, the drum spins. \"A cycle washing machine!\" he shouted."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Ravi made a ___ washing machine.   (a) cycle  (b) solar  (c) steam",
+     "a": "cycle"
+    },
+    {
+     "q": "He added a ___ to stop water splashing.   (a) lid  (b) fan  (c) tube",
+     "a": "lid"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "At first water flew everywhere. He tightened the drum, added a lid and a small outlet pipe."
   },
@@ -39,17 +63,22 @@
    "text": "By evening it worked - clothes were washed and mother laughed till she cried."
   },
   {
-   "type": "p",
-   "text": "Now the neighbours come to see \"Ravi's great invention\"."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Ravi ne kya banaya?",
-    "Pehla experiment me kya galat hua?",
-    "Ravi ne samasya kaise theek ki?"
+    {
+     "q": "Pehla experiment me kya galat hua?",
+     "a": ""
+    },
+    {
+     "q": "Ravi ne samasya kaise theek ki?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Now the neighbours come to see \"Ravi's great invention\"."
   },
   {
    "type": "box",
@@ -76,29 +105,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Ravi made a ___ washing machine.",
-       "options": [
-        "cycle",
-        "solar",
-        "steam"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The drum was fixed to the cycle ___",
        "options": [
         "rim",
         "seat",
         "handle"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "He added a ___ to stop water splashing.",
-       "options": [
-        "lid",
-        "fan",
-        "tube"
        ],
        "answer": 0
       }
@@ -134,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Samasya dekh kar idea banao - wahi invention hai."
   }
- ]
+ ],
+ "board_layer": true
 }

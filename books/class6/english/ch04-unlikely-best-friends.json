@@ -19,6 +19,16 @@
    "text": "Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek doosre se nafrat thi."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dono ek doosre se kyun nafrat karte the?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye."
   },
@@ -27,12 +37,40 @@
    "text": "Thand se bachne ke liye dono ek doosre ke paas baithe - aur baat karne lage."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kaun-kaun dushman the?   (a) kutta aur billi  (b) gaay aur bakri  (c) chidiya aur machhli",
+     "a": "kutta aur billi"
+    },
+    {
+     "q": "Sabak?   (a) mushkil me bane rishte pakke  (b) nafrat achhi  (c) akela raho",
+     "a": "mushkil me bane rishte pakke"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Subah hone par dono doston me badal gaye - ek doosre ke saath khaana baantne lage."
   },
   {
    "type": "p",
    "text": "Gaon walon ne dekha to hairan rah gaye - \"Ye dost kaise ban gaye?\""
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Baarish ne kya badla?",
+     "a": ""
+    },
+    {
+     "q": "Sabak kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Dono ek doosre se kyun nafrat karte the?",
-    "Baarish ne kya badla?",
-    "Sabak kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Friendship diary",
@@ -101,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kaun-kaun dushman the?",
-       "options": [
-        "kutta aur billi",
-        "gaay aur bakri",
-        "chidiya aur machhli"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Dono ek jagah kyun aaye?",
        "options": [
         "baarish",
         "khana",
         "khel"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Sabak?",
-       "options": [
-        "mushkil me bane rishte pakke",
-        "nafrat achhi",
-        "akela raho"
        ],
        "answer": 0
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Mushkil waqt ke saathi - asli dost."
   }
- ]
+ ],
+ "board_layer": true
 }

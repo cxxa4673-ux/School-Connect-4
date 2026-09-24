@@ -15,12 +15,30 @@
    "text": "Anukram aur shreni - agla number kaun?"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai."
+  },
+  {
    "type": "p",
    "text": "Anukram (sequence) sankhyaon ki suchi hai jisme kram (order) ka matlab hota hai."
   },
   {
    "type": "p",
    "text": "Samaan antar wali shreni = AP (arithmetic progression); jaise 3, 7, 11, 15 (d = 4)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kya 3, 6, 12 AP hai?",
+     "a": "Nahi - GP hai (r = 2)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "n pado ka jod: Sn = n/2 [2a + (n - 1)d] ya n/2 (a + l)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kitne pado ka jod 3 + 6 + 9 + ... = 45 hoga?",
+     "a": "3n(n+1)/2 = 45 -> n(n+1) = 30 -> n = 5."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Guna-antar (geometric progression, GP): har pad pichhle ko ek hi sankhya se guna karta hai - 2, 6, 18 (r = 3)."
   },
   {
    "type": "p",
    "text": "Varg sankhyaon ka anukram: 1, 4, 9, 16 - antar badalta hai (1, 3, 5, 7) - yeh AP nahi."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek cycle wala 1 km pehle din, 3 km doosre din, 5 km teesre din chalta hai. 10 din me kul?",
+     "a": "AP: a = 1, d = 2, n = 10; S10 = 10/2 (2 + 18) = 100 km."
+    }
+   ]
   },
   {
    "type": "p",
@@ -119,10 +157,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -173,49 +213,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ek parivar har mahine 100 rupaye se bachat shuru karta hai aur har mahine 50 badhata hai. 12 mahine me kul bachat nikaalo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun progreshn pattern samajhna kaam ka hai - 4 line likho.",
+         "a": "Bhavishyavani ke liye - bachat, fasal, aur population ka andaza.",
+         "marks": 2
+        },
+        {
+         "q": "Ek 4 m unchai ke bor (well) ke liye 10 paudhe lagane hain - 1 m ke antar par. Kul doori tay karo.",
+         "a": "0+1+...+9 = 45 m.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "AP 10, 20, 30 ka 5th pad?",
-       "a": "50."
+       "a": "50.",
+       "marks": 2
       },
       {
        "q": "1 + 3 + 5 + 7 + 9 ka jod?",
-       "a": "25."
+       "a": "25.",
+       "marks": 2
       },
-      {
-       "q": "Kya 3, 6, 12 AP hai?",
-       "a": "Nahi - GP hai (r = 2)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "AP 7, 11, 15, ... ka 15va pad aur 15 pado ka jod nikaalo.",
-       "a": "a15 = 7 + 14x4 = 63; S15 = 15/2 (7 + 63) = 525."
-      },
-      {
-       "q": "Kitne pado ka jod 3 + 6 + 9 + ... = 45 hoga?",
-       "a": "3n(n+1)/2 = 45 -> n(n+1) = 30 -> n = 5."
-      },
-      {
-       "q": "Ek 4 m unchai ke bor (well) ke liye 10 paudhe lagane hain - 1 m ke antar par. Kul doori tay karo.",
-       "a": "0+1+...+9 = 45 m."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek cycle wala 1 km pehle din, 3 km doosre din, 5 km teesre din chalta hai. 10 din me kul?",
-       "a": "AP: a = 1, d = 2, n = 10; S10 = 10/2 (2 + 18) = 100 km."
-      },
-      {
-       "q": "Kyun progreshn pattern samajhna kaam ka hai - 4 line likho.",
-       "a": "Bhavishyavani ke liye - bachat, fasal, aur population ka andaza."
+       "a": "a15 = 7 + 14x4 = 63; S15 = 15/2 (7 + 63) = 525.",
+       "marks": 2
       }
      ]
     }
@@ -227,5 +267,6 @@
    "title": "Yaad rakho",
    "text": "Pattern pehchaano - ganit khud jawaab de dega."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Antyakshari (aakhri akshar se naya shlok) khel ka paath."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Antyakshari (aakhri akshar se naya shlok) khel ka paath. Khel se shlok yaad hote hain aur maza aata hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khel se shlok yaad hote hain aur maza aata hai."
   },
@@ -126,10 +136,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Antyakshari (aakhri akshar se naya shlok) khel ka paath. Khel se shlok yaad hote hain aur maza aata hai."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Antyakshari (aakhri akshar se naya shlok) khel ka paath. Khel se shlok yaad hote hain aur maza aata hai."
       }
@@ -165,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: 5 shlok yaad karo - khel me kaam aayenge."
   }
- ]
+ ],
+ "board_layer": true
 }

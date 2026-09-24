@@ -15,12 +15,30 @@
    "text": "Footprints without Feet - 7 & 8"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "\"The Necklace\" - Matilda ek saadhaaran ladki thi par uski chah thi ki wo ameeri jiya (jeeye)."
   },
   {
    "type": "p",
    "text": "Usne apni dost se ek heera ka haar (necklace) udhaar liya - ek shaam ke liye."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Matilda ko kaise pata chala ki haar nakli tha?",
+     "a": "10 saal baad dost ne bataya."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Sabak: dikhaave (show off) ke pichhe ghar mein mann udaasi hoti hai; chhoti baat par bada nuksaan."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Dono kahaniyon ka saanjha sandesh - 6 line.",
+     "a": "Dikhawa aur dhokhe se bacho; sach samjho."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The Hack Driver - ek vakeel (lawyer) ko New Mullion jaana padta hai - ek sammon (summons) dene."
   },
   {
    "type": "p",
    "text": "Ek khushmizaj gaadi driver (hack driver) usse milta hai - wo usko naye dost jaisa lagta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Apni ek galti se seekha - 5 line likho.",
+     "a": "ek udaharan ke saath."
+    }
+   ]
   },
   {
    "type": "p",
@@ -102,10 +140,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -156,45 +196,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Matilda ko kaise pata chala ki haar nakli tha?",
-       "a": "10 saal baad dost ne bataya."
-      },
-      {
        "q": "Clerk kyun New Mullion gaya?",
-       "a": "Summons dene."
+       "a": "Summons dene.",
+       "marks": 2
       },
       {
        "q": "Achhi zindagi ka matlab?",
-       "a": "Santosh (contentment) se rehna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "\"The Necklace\" ka saar likho - 100 shabdon me.",
-       "a": "Dikhaava, karz, sach."
+       "a": "Santosh (contentment) se rehna.",
+       "marks": 2
       },
       {
-       "q": "Dono kahaniyon ka saanjha sandesh - 6 line.",
-       "a": "Dikhawa aur dhokhe se bacho; sach samjho."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Apni ek galti se seekha - 5 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "q": "\"The Necklace\" ka saar likho - 100 shabdon me.",
+       "a": "Dikhaava, karz, sach.",
+       "marks": 2
       },
       {
        "q": "Dost aur dhokhebaaz me farak kaise pehchaanein - 4 line.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -206,5 +230,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Matilda ka character aur moral - 5 mark ke liye."
   }
- ]
+ ],
+ "board_layer": true
 }

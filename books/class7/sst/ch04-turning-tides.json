@@ -19,12 +19,36 @@
    "text": "11th-12th shatabdi me Bharat me Chola saamrajya ka vistar, Chalukya-Chola sangharsh aur naye rajyavansh hue."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Rajendra Chola ne kahan tak safar kiya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chola raja Rajendra Chola ne samundar ke paar (Sri Lanka, Maldives) tak safar kiya."
   },
   {
    "type": "p",
    "text": "Is daur me mandir-nagar (temple towns) bade - mandir chhatra, vyapaar aur shram ka kendra bane."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Rajendra Chola kis rajvansh ka raja tha?   (a) Chola  (b) Pallav  (c) Mughal",
+     "a": "Chola"
+    },
+    {
+     "q": "Tarain ka yudh kis shatabdi me hua?   (a) 12th  (b) 9th  (c) 15th",
+     "a": "12th"
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,17 +59,22 @@
    "text": "Isi samay me Kaithal, Turko-Afghan prabhav ke sanket bhi dikhne lage - 1191, 1192 ke Tarain ke yudh is daur ke badlav ka hissa hain."
   },
   {
-   "type": "p",
-   "text": "Yeh samay udyog, vyapaar aur bhasha-sahitya (Tamil, Kannada, Telugu) ke vikas ka bhi tha."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Rajendra Chola ne kahan tak safar kiya?",
-    "Mandir-nagar kya hote the?",
-    "Chola bronze kala kaisi thi?"
+    {
+     "q": "Mandir-nagar kya hote the?",
+     "a": ""
+    },
+    {
+     "q": "Chola bronze kala kaisi thi?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Yeh samay udyog, vyapaar aur bhasha-sahitya (Tamil, Kannada, Telugu) ke vikas ka bhi tha."
   },
   {
    "type": "box",
@@ -72,29 +101,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Rajendra Chola kis rajvansh ka raja tha?",
-       "options": [
-        "Chola",
-        "Pallav",
-        "Mughal"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Chola bronze kis liye prasiddh hai?",
        "options": [
         "murtiyan",
         "kapde",
         "gehne"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Tarain ka yudh kis shatabdi me hua?",
-       "options": [
-        "12th",
-        "9th",
-        "15th"
        ],
        "answer": 0
       }
@@ -130,5 +141,6 @@
    "title": "Yaad rakho",
    "text": "Dakshin Bharat ne vyapaar aur kala me duniya ko joda."
   }
- ]
+ ],
+ "board_layer": true
 }

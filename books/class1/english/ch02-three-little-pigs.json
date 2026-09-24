@@ -23,6 +23,16 @@
    "text": "The first pig made a house of straw. It was quick and easy."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Pehle suar ne ghar kis cheez se banaya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The second pig made a house of sticks. It was strong."
   },
@@ -35,6 +45,20 @@
    "text": "One day a big wolf came. He huffed and he puffed."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "How many pigs were there?   (a) two  (b) three  (c) four",
+     "a": "three"
+    },
+    {
+     "q": "Who came one day?   (a) a wolf  (b) a cow  (c) a fox",
+     "a": "a wolf"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The straw house fell down. The stick house fell down."
   },
@@ -43,17 +67,22 @@
    "text": "But the brick house did not fall!"
   },
   {
-   "type": "p",
-   "text": "The three pigs stayed safe inside and laughed at the wolf."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Pehle suar ne ghar kis cheez se banaya?",
-    "Kaun sa ghar nahi gira?",
-    "Sabse mazboot ghar kaun sa tha?"
+    {
+     "q": "Kaun sa ghar nahi gira?",
+     "a": ""
+    },
+    {
+     "q": "Sabse mazboot ghar kaun sa tha?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "The three pigs stayed safe inside and laughed at the wolf."
   },
   {
    "type": "keywords",
@@ -92,15 +121,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "How many pigs were there?",
-       "options": [
-        "two",
-        "three",
-        "four"
-       ],
-       "answer": 1
-      },
-      {
        "q": "The third pig made a house of ___",
        "options": [
         "straw",
@@ -108,15 +128,6 @@
         "bricks"
        ],
        "answer": 2
-      },
-      {
-       "q": "Who came one day?",
-       "options": [
-        "a wolf",
-        "a cow",
-        "a fox"
-       ],
-       "answer": 0
       }
      ]
     },
@@ -158,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Strong ka matlab mazboot. Safety ke liye thoda extra kaam karna theek hai."
   }
- ]
+ ],
+ "board_layer": true
 }

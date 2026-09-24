@@ -23,6 +23,16 @@
    "text": "Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Fiscal deficit kya hai.",
+     "a": "Kul vyay minus kul aay (karz chhod kar)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paisa aur banking - Reserve Bank ke kaam, credit creation."
   },
@@ -35,12 +45,32 @@
    "text": "Rajkiya budget - aay, vyay, ghaate (deficit) ke prakar."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "GDP, GNP aur NNP me farak likho.",
+     "a": "GDP ka arth: desh me utpadan."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khuli arthavyavastha (open economy) - import, export, videshi veem (exchange rate)."
   },
   {
    "type": "p",
    "text": "Bharatiya arthik vikas - 1991 ka udarikaran (liberalisation)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "RBI ke 4 kaam likho.",
+     "a": "Note issue, bank ka bank, credit control, videshi veem."
+    }
+   ]
   },
   {
    "type": "p",
@@ -164,10 +194,6 @@
        "a": "Desh ki kul aay."
       },
       {
-       "q": "Fiscal deficit kya hai.",
-       "a": "Kul vyay minus kul aay (karz chhod kar)."
-      },
-      {
        "q": "Manav vikas ka ek sanket likho.",
        "a": "HDI - shiksha, swasthya, aay."
       }
@@ -176,14 +202,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "GDP, GNP aur NNP me farak likho.",
-       "a": "GDP ka arth: desh me utpadan."
-      },
-      {
-       "q": "RBI ke 4 kaam likho.",
-       "a": "Note issue, bank ka bank, credit control, videshi veem."
-      },
       {
        "q": "Bharat ke vikas ki 3 chunautiyan likho.",
        "a": "Gareebi, berozgari, pradushan."
@@ -207,5 +225,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: GDP aur budget ke numerical - definition ke saath likho."
   }
- ]
+ ],
+ "board_layer": true
 }

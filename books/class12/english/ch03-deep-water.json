@@ -15,12 +15,30 @@
    "text": "Flamingo - Prose 3"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "William Douglas ki aatmkatha (autobiography) ka ansh."
   },
   {
    "type": "p",
    "text": "Bachpan me samudra-tat par lehar ne use dabaya - darr baith gaya."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Practice ka mahatva likho.",
+     "a": "Darr ki jagah vehem (confidence) aata hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +121,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,41 +177,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Hydrophobia kya hai?",
-       "a": "Paani se darr."
-      },
-      {
-       "q": "Practice ka mahatva likho.",
-       "a": "Darr ki jagah vehem (confidence) aata hai."
+       "a": "Paani se darr.",
+       "marks": 2
       },
       {
        "q": "Lekhak ne Yosemite me kya mehsoos kiya?",
-       "a": "Paani ke paas jane se ghabrahat."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Paani ke paas jane se ghabrahat.",
+       "marks": 2
+      },
       {
        "q": "\"Darr ko haraane ke 3 tarike\" is kahani se likho.",
-       "a": "Face karo, seekho, practice karo."
+       "a": "Face karo, seekho, practice karo.",
+       "marks": 2
       },
       {
        "q": "Lekhak ke andar ke badlav ka varnan likho (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Apna ek darr likho aur usse ladne ka plan banao (5 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +216,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: fear-to-courage ka safar - 5 mark me poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

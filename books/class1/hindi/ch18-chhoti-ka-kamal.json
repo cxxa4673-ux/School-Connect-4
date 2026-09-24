@@ -19,6 +19,16 @@
    "text": "Chhoti (chhoti ladki) ka kamal (wonderful kaam)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Chhoti (chhoti ladki) ka kamal (wonderful kaam). Buddhi (cleverness) se problem hal."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Buddhi (cleverness) se problem hal."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Chhoti (chhoti ladki) ka kamal (wonderful kaam). Buddhi (cleverness) se problem hal."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Chhoti (chhoti ladki) ka kamal (wonderful kaam). Buddhi (cleverness) se problem hal."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: \"maine kiya\" wali line likho."
   }
- ]
+ ],
+ "board_layer": true
 }

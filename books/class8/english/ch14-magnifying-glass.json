@@ -19,12 +19,32 @@
    "text": "Aditi ko birthday par ek magnifying glass mila - tab se duniya usse badal gayi."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "\"Focus\" ka matlab likho.",
+     "a": "Ek jagah jama karna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Usne apni hatheli ki lakeerein dekhi, patte ki naas, titli ke pankh ke rang, aur chawal ke daane ki shakal."
   },
   {
    "type": "p",
    "text": "Jab usne kaagaz par dhoop me magnifying glass rakha, kaagaz jalne laga - \"Prakash ek jagah jama hota hai.\""
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Observation ke 4 fayde likho.",
+     "a": "Naya seekhna, detail, science, maza."
+    }
+   ]
   },
   {
    "type": "p",
@@ -137,10 +157,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "\"Focus\" ka matlab likho.",
-       "a": "Ek jagah jama karna."
-      },
-      {
        "q": "Ek cheez jo magnifying glass se dekh sakte hain.",
        "a": "Patte ki naas / hatheli ki lakeerein."
       }
@@ -149,10 +165,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Observation ke 4 fayde likho.",
-       "a": "Naya seekhna, detail, science, maza."
-      },
       {
        "q": "Apno 5 jagahon ki list banao jahan tum observe karna chahoge.",
        "a": "Apne shabdon me likho: Aditi ko birthday par ek magnifying glass mila - tab se duniya usse badal gayi. Usne apni hatheli ki lakeerein dekhi, patte ki naas, titli ke pankh ke rang, aur chawal ke daane ki shakal."
@@ -167,5 +179,6 @@
    "title": "Yaad rakho",
    "text": "Chhoti cheezein badi sach dikhati hain."
   }
- ]
+ ],
+ "board_layer": true
 }

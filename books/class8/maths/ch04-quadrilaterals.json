@@ -19,6 +19,16 @@
    "text": "Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Quadrilateral ke kono ka jod kitna?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite)."
   },
@@ -27,8 +37,36 @@
    "text": "Quadrilateral ke andar ke kono ka jod 360° hota hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Quadrilateral ke kono ka jod?   (a) 360°  (b) 180°  (c) 90°",
+     "a": "360°"
+    },
+    {
+     "q": "Trapejaaium me kitni bhujaayein samantar?   (a) ek jodi  (b) do jodi  (c) koi nahi",
+     "a": "ek jodi"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Parallelogram me aamne-saamne ki bhujaayein barabar aur samantar hoti hain; aamne-saamne ke kone barabar."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Square aur rhombus me kya farak hai?",
+     "a": ""
+    },
+    {
+     "q": "Parallelogram ki khaas baat kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Quadrilateral ke kono ka jod kitna?",
-    "Square aur rhombus me kya farak hai?",
-    "Parallelogram ki khaas baat kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Shape sort",
@@ -101,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Quadrilateral ke kono ka jod?",
-       "options": [
-        "360°",
-        "180°",
-        "90°"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Rhombus me kya barabar hota hai?",
        "options": [
         "bhujaayein",
         "kone",
         "karn"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Trapejaaium me kitni bhujaayein samantar?",
-       "options": [
-        "ek jodi",
-        "do jodi",
-        "koi nahi"
        ],
        "answer": 0
       }
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Quadrilateral ke kono ka jod hamesha 360° - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

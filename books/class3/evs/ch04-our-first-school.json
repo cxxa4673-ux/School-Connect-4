@@ -15,6 +15,16 @@
    "text": "Pehla school ghar hai, pehle teacher maa-baap hain!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Do kaam batao jo tum ghar me karte ho.",
+     "a": "Kapde teh karna; bartan sajane me madad."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ghar me hum chalna, bolna, khana aur adab seekhte hain. Parivaar ke bade log humare pehle teacher hote hain."
   },
@@ -84,10 +94,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Do kaam batao jo tum ghar me karte ho.",
-       "a": "Kapde teh karna; bartan sajane me madad."
-      },
-      {
        "q": "Ghar ke kaun kaun tumhare teacher hain?",
        "a": "Maa, papa, dadi, bhai-behen."
       }
@@ -110,5 +116,6 @@
    "title": "Yaad rakho",
    "text": "Ghar ki baatein aur adab zindagi bhar kaam aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

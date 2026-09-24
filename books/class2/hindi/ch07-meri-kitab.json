@@ -19,8 +19,28 @@
    "text": "Kitab (book) - hamari dost aur gyaan ka srot."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Padhne ki aadat kaise banti hai?",
+     "a": "Roz thoda padhne se."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kitab padhne se nayi baatein seekhte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kavita ka saar 3 line me likho.",
+     "a": "Saar: Kitab (book) - hamari dost aur gyaan ka srot. Kitab padhne se nayi baatein seekhte hain."
+    }
+   ]
   },
   {
    "type": "p",
@@ -121,10 +141,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Padhne ki aadat kaise banti hai?",
-       "a": "Roz thoda padhne se."
-      },
-      {
        "q": "Ek kitab ka naam likho.",
        "a": "Kitab ka arth: book."
       }
@@ -136,10 +152,6 @@
       {
        "q": "Kitab par 4 line likho.",
        "a": "Kaaran ke saath likho - 2-3 bindu do."
-      },
-      {
-       "q": "Kavita ka saar 3 line me likho.",
-       "a": "Saar: Kitab (book) - hamari dost aur gyaan ka srot. Kitab padhne se nayi baatein seekhte hain."
       }
      ]
     },
@@ -160,5 +172,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute kitab padho."
   }
- ]
+ ],
+ "board_layer": true
 }

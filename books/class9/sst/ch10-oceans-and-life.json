@@ -15,6 +15,14 @@
    "text": "Samundar - duniya ka sabse bada jeevan kendra!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Prithvi ki 71% satah samundar hai; Panch mahasagar: Pacific (sabse bada), Atlantic, Indian, Arctic, Southern."
   },
@@ -23,12 +31,32 @@
    "text": "Samudra ki gehrai me alag-alag kshetra: shelf, slope, abyssal plain aur trench (sabse gehra)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Salinity kya hai?",
+     "a": "Paani me namak ki matra."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Samudra ka taapman upar garam aur neeche thanda; lavaniya (salinity) alag-alag hoti hai."
   },
   {
    "type": "p",
    "text": "Samundar se milta hai: machhli, namak, khanij, oil, aur oxygen."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Samudra ke mahatva ke 5 point likho.",
+     "a": "Machhli, namak, khanij, mausam, oxygen."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +131,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -148,28 +178,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Salinity kya hai?",
-       "a": "Paani me namak ki matra."
-      },
       {
        "q": "Samudri dhaarayein kya karti hain?",
-       "a": "Mausam aur taapman ko prabhavit karti hain."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Samudra ke mahatva ke 5 point likho.",
-       "a": "Machhli, namak, khanij, mausam, oxygen."
+       "a": "Mausam aur taapman ko prabhavit karti hain.",
+       "marks": 2
       },
       {
        "q": "Samudra bachane ke 5 tarike likho.",
-       "a": "Plastic kam, sahi machhli, saafai, sanrakshit chetre, pradushan rokna."
+       "a": "Plastic kam, sahi machhli, saafai, sanrakshit chetre, pradushan rokna.",
+       "marks": 2
       }
      ]
     }
@@ -181,5 +202,6 @@
    "title": "Yaad rakho",
    "text": "Samundar jeevan ka srot hai - saaf rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

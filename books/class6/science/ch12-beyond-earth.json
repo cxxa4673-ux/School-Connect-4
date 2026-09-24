@@ -23,6 +23,16 @@
    "text": "Saur mandal ke 8 grah: Budh, Shukra, Prithvi, Mangal, Guru, Shani, Arun, Varun."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Suraj kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chand prithvi ka upgrah (satellite) hai; suraj ke charon taraf 7-8 grah aur unke upgrah hain."
   },
@@ -35,12 +45,40 @@
    "text": "Antariksh mejh (space) me astronauts jaate hain - ISS me research hoti hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Suraj kya hai?   (a) tara  (b) grah  (c) upgrah",
+     "a": "tara"
+    },
+    {
+     "q": "Sabse bada grah?   (a) Guru  (b) Mangal  (c) Budh",
+     "a": "Guru"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat ke mission: Chandrayaan-3 (2023, chand par utra), Mangalyaan (Mangal), Aditya-L1 (suraj), Gaganyaan."
   },
   {
    "type": "p",
    "text": "Sooraj se hamein praksh aur oorja milti hai; chaand se tides banti hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Saur mandal me kitne grah hain?",
+     "a": ""
+    },
+    {
+     "q": "Chandrayaan-3 kis liye bheja gaya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -76,15 +114,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Suraj kya hai?",
-    "Saur mandal me kitne grah hain?",
-    "Chandrayaan-3 kis liye bheja gaya?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Solar system model",
@@ -110,29 +139,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Suraj kya hai?",
-       "options": [
-        "tara",
-        "grah",
-        "upgrah"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Prithvi ke upgrah kitne?",
        "options": [
         "1",
         "2",
         "8"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Sabse bada grah?",
-       "options": [
-        "Guru",
-        "Mangal",
-        "Budh"
        ],
        "answer": 0
       }
@@ -168,5 +179,6 @@
    "title": "Yaad rakho",
    "text": "Hum saur mandal ka ek chhota hissa hain - khoj abhi shuru hui hai."
   }
- ]
+ ],
+ "board_layer": true
 }

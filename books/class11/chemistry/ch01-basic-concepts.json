@@ -15,6 +15,14 @@
    "text": "Some Basic Concepts of Chemistry - concept, formula aur board pattern me sawaal."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo."
+  },
+  {
    "type": "p",
    "text": "Rasayan vigyan (chemistry) padarth (matter) ke gun, banaavat aur badlav ka adhyayan hai."
   },
@@ -25,6 +33,16 @@
   {
    "type": "p",
    "text": "Tatv (element), yogik (compound) aur mishran (mixture) me farak - yogik nishchit anupat (fixed ratio) me judta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Tatv aur yogik me farak likho.",
+     "a": "Tatv ek prakar ka paramanu; yogik do ya adhik tatv nishchit anupat me."
+    }
+   ]
   },
   {
    "type": "p",
@@ -39,6 +57,16 @@
    "text": "Mol: 6.022 x 10^23 (Avogadro sankhya) kan (particles) ka samooh - mol bhaar (molar mass) g/mol me."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Dalton ka siddhant likho.",
+     "a": "Padarth chhote avibhajya kanon se bana hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mol ganit: mole = diya gaya bhaar / mol bhaar = kan / Avogadro sankhya = aayatan/22.4 L (STP)."
   },
@@ -49,6 +77,16 @@
   {
    "type": "p",
    "text": "Moolanupat (empirical) sutra - sabse saral anupat; anupatak (molecular) sutra - asli anupat (n x empirical)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Molarity ka sutra likho aur 0.5 mol NaCl ko 250 mL me ghoulne par molarity nikaalo.",
+     "a": "M = 0.5/0.25 = 2 M."
+    }
+   ]
   },
   {
    "type": "p",
@@ -111,10 +149,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -165,45 +205,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Tatv aur yogik me farak likho.",
-       "a": "Tatv ek prakar ka paramanu; yogik do ya adhik tatv nishchit anupat me."
-      },
       {
        "q": "Empirical sutra kya hai?",
-       "a": "Sabse saral poorn sankhya anupat."
+       "a": "Sabse saral poorn sankhya anupat.",
+       "marks": 2
       },
       {
-       "q": "Dalton ka siddhant likho.",
-       "a": "Padarth chhote avibhajya kanon se bana hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "18 g paani me kitne mol aur kitne anu hote hain?",
-       "a": "1 mol = 6.022 x 10^23 anu."
+       "a": "1 mol = 6.022 x 10^23 anu.",
+       "marks": 2
       },
       {
        "q": "Ek yogik me C 40%, H 6.7%, O 53.3% hai - empirical sutra nikaalo.",
-       "a": "Mole anupat 1:2:1 -> CH2O."
+       "a": "Mole anupat 1:2:1 -> CH2O.",
+       "marks": 2
       },
       {
-       "q": "Molarity ka sutra likho aur 0.5 mol NaCl ko 250 mL me ghoulne par molarity nikaalo.",
-       "a": "M = 0.5/0.25 = 2 M."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Rasayan vigyan ke 4 upyog likho (dawa, kheti, plastic, saaf paani).",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -215,5 +239,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: mole, molarity aur empirical sutra ke numerical - Class 11 ka aadhar."
   }
- ]
+ ],
+ "board_layer": true
 }

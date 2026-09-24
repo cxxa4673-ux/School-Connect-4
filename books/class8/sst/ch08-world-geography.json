@@ -19,6 +19,16 @@
    "text": "Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Bharat ke samudri padosi kaun hain?",
+     "a": "Sri Lanka aur Maldives."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern."
   },
@@ -138,10 +148,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Bharat ke samudri padosi kaun hain?",
-       "a": "Sri Lanka aur Maldives."
-      },
-      {
        "q": "Mausam aur jalvayu me kya farak hai?",
        "a": "Mausam roz badalta hai, jalvayu lambhe samay ka average."
       }
@@ -164,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Naksha padhna seekho - duniya samajhna aasan ho jaayega."
   }
- ]
+ ],
+ "board_layer": true
 }

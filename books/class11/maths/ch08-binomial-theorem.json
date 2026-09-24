@@ -15,12 +15,30 @@
    "text": "Binomial Theorem - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Dvipad (binomial) pramey: (a + b)^n ka vistar n + 1 padon me hota hai."
   },
   {
    "type": "p",
    "text": "Saamaanya pad (general term): T(r+1) = nCr a^(n-r) b^r."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Binomiy pramey likho.",
+     "a": "(a + b)^n = Sum nCr a^(n-r) b^r."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +121,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +177,39 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Binomiy pramey likho.",
-       "a": "(a + b)^n = Sum nCr a^(n-r) b^r."
-      },
-      {
        "q": "nC2 ka maan n = 6 ke liye?",
-       "a": "15."
+       "a": "15.",
+       "marks": 2
       },
       {
        "q": "Do madhya pad kab hote hain?",
-       "a": "Jab n visham ho."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Jab n visham ho.",
+       "marks": 2
+      },
       {
        "q": "(2x + 3)^4 ka vistar likho.",
-       "a": "16x^4 + 96x^3 + 216x^2 + 216x + 81."
+       "a": "16x^4 + 96x^3 + 216x^2 + 216x + 81.",
+       "marks": 2
       },
       {
        "q": "(1 + x)^10 me x^6 ka gunank nikaalo.",
-       "a": "10C6 = 210."
+       "a": "10C6 = 210.",
+       "marks": 2
       },
       {
        "q": "Siddh karo nC0 + nC1 + ... + nCn = 2^n.",
-       "a": "a = b = 1 rakh kar."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "a = b = 1 rakh kar.",
+       "marks": 2
+      },
       {
        "q": "(1.01)^5 ka lagbhag maan nikaalo binomiy pramey se.",
-       "a": "lagbhag 1.051."
+       "a": "lagbhag 1.051.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +221,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: general term T(r+1) aur madhya pad - dono ke sawaal aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

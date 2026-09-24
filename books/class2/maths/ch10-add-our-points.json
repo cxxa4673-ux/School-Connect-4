@@ -15,8 +15,36 @@
    "text": "Khel me point jodte hain! Do anka wale numbers ko jodna seekho."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "27 + 15 = ?   (a) 32  (b) 42  (c) 52",
+     "a": "42"
+    },
+    {
+     "q": "Carry kab karte hain?   (a) jab ikai 9 se zyada ho  (b) jab dahai kam ho  (c) kabhi nahi",
+     "a": "jab ikai 9 se zyada ho"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bade numbers jodne ke liye dahai alag aur ikai alag jodo. Ikai ka jawaab 9 se bada ho to 10 aage le jaao (carry)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Carry kab lagta hai?",
+     "a": ""
+    },
+    {
+     "q": "45 + 38 me pehle kya jodein?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "h2",
@@ -40,15 +68,6 @@
     "27 + 15: 7 + 5 = 12 -> 2 likho, 1 carry; 2 + 1 + 1 = 4 -> 42",
     "36 + 28 = 64",
     "49 + 25 = 74"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "24 + 13 kitna hoga?",
-    "Carry kab lagta hai?",
-    "45 + 38 me pehle kya jodein?"
    ]
   },
   {
@@ -76,29 +95,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "27 + 15 = ?",
-       "options": [
-        "32",
-        "42",
-        "52"
-       ],
-       "answer": 1
-      },
-      {
        "q": "43 + 26 = ?",
        "options": [
         "69",
         "59",
         "79"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Carry kab karte hain?",
-       "options": [
-        "jab ikai 9 se zyada ho",
-        "jab dahai kam ho",
-        "kabhi nahi"
        ],
        "answer": 0
       }
@@ -147,5 +148,6 @@
    "title": "Yaad rakho",
    "text": "Pehle ikai jodo, phir dahai - carry bhoolna nahi."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Electric Charges and Fields - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Do prakar ke aavesh (charges): dhanatmak aur rinatmak; samnaam (like) pratikarshit, vipreet aakarshit."
   },
   {
    "type": "p",
    "text": "Coulomb ka niyam: F = k q1 q2 / r^2; k = 9 x 10^9 N m^2/C^2."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Epsilon0 ka maan likho.",
+     "a": "8.85 x 10^-12 C^2/N m^2."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,10 +122,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -158,45 +178,39 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Aavesh ke gun likho.",
-       "a": "Sanrakshan, addition, quantization."
+       "a": "Sanrakshan, addition, quantization.",
+       "marks": 2
       },
       {
        "q": "E aur V me sambandh likho.",
-       "a": "E = -dV/dr."
+       "a": "E = -dV/dr.",
+       "marks": 2
       },
       {
-       "q": "Epsilon0 ka maan likho.",
-       "a": "8.85 x 10^-12 C^2/N m^2."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Do 2 microC aavesh 30 cm door hain - bal nikaalo (k = 9 x 10^9).",
-       "a": "F = 9e9 x 4e-12 / 0.09 = 0.4 N."
+       "a": "F = 9e9 x 4e-12 / 0.09 = 0.4 N.",
+       "marks": 2
       },
       {
        "q": "Gauss niyam se anant chapati ka kshetra nikaalo.",
-       "a": "E = sigma/2epsilon0."
+       "a": "E = sigma/2epsilon0.",
+       "marks": 2
       },
       {
        "q": "Dipole ke akshiya bindu par E ka sutra likho.",
-       "a": "E = 2kp/r^3."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "E = 2kp/r^3.",
+       "marks": 2
+      },
       {
        "q": "Ek gubbaare ko ragad kar baalon se chipkao - kyun? 4 line.",
-       "a": "Static aaveshan (charging by friction)."
+       "a": "Static aaveshan (charging by friction).",
+       "marks": 2
       }
      ]
     }
@@ -208,5 +222,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Coulomb, Gauss aur dipole ke sutra - teenon numerical me aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

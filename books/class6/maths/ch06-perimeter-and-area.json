@@ -19,12 +19,50 @@
    "text": "Kisi aakar ke chaaron taraf ka ghera uski perimeter (parimap) kehlata hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Perimeter ka formula batao.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Andar ghere hue sthaan ko area (kshetrafal) kehte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "5 cm bhuja ke square ka area?   (a) 25 sq cm  (b) 20 sq cm  (c) 10 sq cm",
+     "a": "25 sq cm"
+    },
+    {
+     "q": "Area kis me naapte hain?   (a) square units  (b) cm  (c) kg",
+     "a": "square units"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Rectangle: perimeter = 2 x (lambai + chaurai), area = lambai x chaurai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Area kis unit me naapte hain?",
+     "a": ""
+    },
+    {
+     "q": "5 cm bhuja ke square ka area?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -61,15 +99,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Perimeter ka formula batao.",
-    "Area kis unit me naapte hain?",
-    "5 cm bhuja ke square ka area?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Measure my room",
@@ -94,29 +123,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "5 cm bhuja ke square ka area?",
-       "options": [
-        "25 sq cm",
-        "20 sq cm",
-        "10 sq cm"
-       ],
-       "answer": 0
-      },
-      {
        "q": "8 x 3 cm rectangle ka perimeter?",
        "options": [
         "22 cm",
         "24 cm",
         "11 cm"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Area kis me naapte hain?",
-       "options": [
-        "square units",
-        "cm",
-        "kg"
        ],
        "answer": 0
       }
@@ -152,5 +163,6 @@
    "title": "Yaad rakho",
    "text": "Perimeter = ghere ki lambai, Area = andar ki jagah."
   }
- ]
+ ],
+ "board_layer": true
 }

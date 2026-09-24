@@ -19,6 +19,16 @@
    "text": "Tenzing Norgay was born in a mountain village near Everest. He carried loads for climbers as a boy."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why was teamwork important on Everest?",
+     "a": "They shared oxygen and helped each other climb step by step."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "He trained for years - climbing, carrying, and learning to read the mountain's weather."
   },
@@ -108,10 +118,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why was teamwork important on Everest?",
-       "a": "They shared oxygen and helped each other climb step by step."
-      },
-      {
        "q": "What did Tenzing do after climbing?",
        "a": "Started a mountaineering institute."
       }
@@ -134,5 +140,6 @@
    "title": "Yaad rakho",
    "text": "Badi choti bade kadam nahi, lagatar kadam maangti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

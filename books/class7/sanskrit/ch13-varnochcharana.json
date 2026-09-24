@@ -19,6 +19,16 @@
    "text": "Svar (vowels) aur vyanjan (consonants)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Svar (vowels) aur vyanjan (consonants). Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Svar (vowels) aur vyanjan (consonants). Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Svar (vowels) aur vyanjan (consonants). Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 5 minute uchcharan abhyas karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -23,6 +23,16 @@
    "text": "you always take such care."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachcha dadi se kya kehta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "You put me on a stool in front,"
   },
@@ -35,6 +45,20 @@
    "text": "You untangle every knot,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The child sits on a ___   (a) stool  (b) chair  (c) bed",
+     "a": "stool"
+    },
+    {
+     "q": "Granny calls the child ___   (a) my little tot  (b) my dear  (c) my doll",
+     "a": "my little tot"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "you smile and say, \"You are my little tot.\""
   },
@@ -43,17 +67,22 @@
    "text": "Thank you, Granny, for all you do -"
   },
   {
-   "type": "p",
-   "text": "no one combs my hair like you!"
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Bachcha dadi se kya kehta hai?",
-    "Dadi kaise comb karti hai?",
-    "Dadi use kya kehti hai?"
+    {
+     "q": "Dadi kaise comb karti hai?",
+     "a": ""
+    },
+    {
+     "q": "Dadi use kya kehti hai?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "no one combs my hair like you!"
   },
   {
    "type": "box",
@@ -80,29 +109,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The child sits on a ___",
-       "options": [
-        "stool",
-        "chair",
-        "bed"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Granny combs the hair from ___",
        "options": [
         "back to front",
         "top to bottom",
         "left to right"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Granny calls the child ___",
-       "options": [
-        "my little tot",
-        "my dear",
-        "my doll"
        ],
        "answer": 0
       }
@@ -138,5 +149,6 @@
    "title": "Yaad rakho",
    "text": "Bade logon ki madad lo aur unko thank you bolo - ye unka pyaar hai."
   }
- ]
+ ],
+ "board_layer": true
 }

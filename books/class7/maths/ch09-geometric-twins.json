@@ -19,12 +19,50 @@
    "text": "Do aakar congruent hote hain jab unka aakar aur naap dono barabar ho (bilkul ek jaise)."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Congruent aur similar me kya farak hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Similar aakar me aakar ek jaisa hota hai par naap alag - jaise bade aur chhote triangle ki shakal same."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Congruent aakar me kya barabar hota hai?   (a) aakar aur naap  (b) sirf aakar  (c) sirf rang",
+     "a": "aakar aur naap"
+    },
+    {
+     "q": "Similar triangles me bhujaon ka ___ barabar hota hai.   (a) anupat  (b) jod  (c) gunan",
+     "a": "anupat"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Congruence ke niyam: SSS, SAS, ASA, RHS."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "SSS ka poora matlab kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Do similar triangles ki bhujaon ka rishta kya hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -60,15 +98,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Congruent aur similar me kya farak hai?",
-    "SSS ka poora matlab kya hai?",
-    "Do similar triangles ki bhujaon ka rishta kya hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Twin hunt",
@@ -93,29 +122,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Congruent aakar me kya barabar hota hai?",
-       "options": [
-        "aakar aur naap",
-        "sirf aakar",
-        "sirf rang"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Do bhuja aur beech ka kona - kaun sa niyam?",
        "options": [
         "SAS",
         "SSS",
         "ASA"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Similar triangles me bhujaon ka ___ barabar hota hai.",
-       "options": [
-        "anupat",
-        "jod",
-        "gunan"
        ],
        "answer": 0
       }
@@ -151,5 +162,6 @@
    "title": "Yaad rakho",
    "text": "Congruent = bilkul same; similar = shakal same, naap alag."
   }
- ]
+ ],
+ "board_layer": true
 }

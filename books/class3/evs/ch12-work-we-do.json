@@ -15,6 +15,16 @@
    "text": "Doctor, driver, dhobi, mali - sab kaam zaroori hai!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Do kaam batao jo tum ghar me karte ho.",
+     "a": "Jhadu lagana, kapde teh karna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Har kaam ki apni ahmiyat hai. Badhai (carpenter) kursi banata hai, dhobi kapde dhota hai, mali paudhon ko paani deta hai, doctor bimaron ko theek karta hai."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Do kaam batao jo tum ghar me karte ho.",
-       "a": "Jhadu lagana, kapde teh karna."
-      },
-      {
        "q": "Mali kya karta hai?",
        "a": "Paudhon ko paani deta hai aur unki dekhbhal karta hai."
       }
@@ -150,5 +156,6 @@
    "title": "Yaad rakho",
    "text": "Har kaam ka samman karo - chhota-bada kuch nahi hota."
   }
- ]
+ ],
+ "board_layer": true
 }

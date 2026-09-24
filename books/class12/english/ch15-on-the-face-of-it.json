@@ -15,12 +15,30 @@
    "text": "Vistas - 6"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "Susan Hill ka natak - Derry (chehre par nishan) aur Mr. Lamb (aka pair)."
   },
   {
    "type": "p",
    "text": "Derry society se door - log usse dar kar door rehte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Derry society se door kyun?",
+     "a": "Log usse alag samajhte hain."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +113,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +169,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Derry society se door kyun?",
-       "a": "Log usse alag samajhte hain."
-      },
-      {
        "q": "Mr. Lamb ka charitran likho.",
-       "a": "Sakaratmak, samvedanshil, himmat wala."
+       "a": "Sakaratmak, samvedanshil, himmat wala.",
+       "marks": 2
       },
       {
        "q": "Natak ka ant kaisa?",
-       "a": "Lamb ki maut, Derry ka badlav."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Lamb ki maut, Derry ka badlav.",
+       "marks": 2
+      },
       {
        "q": "\"Bahar se nahi, andar se dekho\" - samjhao (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "Samaj ko divyangon ke prati kaisa hona chahiye?",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Ek divyang vyakti ki sachchi kahani likho (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +208,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Derry ka badlav aur Mr. Lamb ka sandesh - 5 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

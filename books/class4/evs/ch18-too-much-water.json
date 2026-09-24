@@ -15,6 +15,16 @@
    "text": "Kahin zyada paani, kahin kam - paani ka sahi hisaab zaroori hai!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Paani bachane ke do tarike likho.",
+     "a": "Tap band rakhna; baalti me nahana."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch jagah saal bhar paani nahi milta, kuch jagah baarish se sab doob jaata hai."
   },
@@ -117,10 +127,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Paani bachane ke do tarike likho.",
-       "a": "Tap band rakhna; baalti me nahana."
-      },
-      {
        "q": "Baadh me kya dhyaan rakhna chahiye?",
        "a": "Saaf paani peena, safai rakhna."
       }
@@ -143,5 +149,6 @@
    "title": "Yaad rakho",
    "text": "Paani bachao aur saaf rakho - dono zaroori hain."
   }
- ]
+ ],
+ "board_layer": true
 }

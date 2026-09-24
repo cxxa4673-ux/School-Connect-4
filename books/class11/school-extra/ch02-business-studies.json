@@ -23,6 +23,16 @@
    "text": "Vyapar ke uddeshya: laabh, grahak santushti, samajik seva."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Vyapar aur vyavsay me farak.",
+     "a": "Vyapar - kharid-bikri; vyavsay - bada daayra."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vyavsayik sangathan (forms): sole proprietorship, partnership, HUF, company, cooperative."
   },
@@ -33,6 +43,16 @@
   {
    "type": "p",
    "text": "Sanyukt (partnership) - do ya zyada sajhedar (partners), deeds."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Sole proprietorship ke 3 fayde aur nuksaan likho.",
+     "a": "Sole ka arth: ek maalik, aseem dayitva."
+    }
+   ]
   },
   {
    "type": "p",
@@ -160,10 +180,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Vyapar aur vyavsay me farak.",
-       "a": "Vyapar - kharid-bikri; vyavsay - bada daayra."
-      },
-      {
        "q": "Fayda aur laabh me farak likho.",
        "a": "Faayda samajik; laabh paisa."
       },
@@ -176,10 +192,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Sole proprietorship ke 3 fayde aur nuksaan likho.",
-       "a": "Sole ka arth: ek maalik, aseem dayitva."
-      },
       {
        "q": "Company ke 4 gun likho.",
        "a": "Alag vyakti, limited dayitva, transferable shares, perpetual."
@@ -207,5 +219,6 @@
    "title": "Yaad rakho",
    "text": "Exam tip: sangathan ke roop ka comparison table - har saal poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

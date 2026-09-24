@@ -15,6 +15,16 @@
    "text": "Sab ke ghar alag hote hain - baraf ka ghar, patton ka ghar, tairta ghar!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Do jagahon ke naam likho aur wahan ke ghar ka khaas baat batao.",
+     "a": "Kashmir - igloo; Kerala - khaprail ki chhat."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kashmir me baraf ke ghar (igloo), Assam me bamboo aur mitti ka ghar, Kerala me khaprail ki chhat wala ghar, Rajasthan me kachche ghar - mausam ke hisaab se ghar banate hain."
   },
@@ -125,10 +135,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Do jagahon ke naam likho aur wahan ke ghar ka khaas baat batao.",
-       "a": "Kashmir - igloo; Kerala - khaprail ki chhat."
-      },
-      {
        "q": "Tumhare ghar me khidki kyun hoti hai?",
        "a": "Hawa aur roshni aane ke liye."
       }
@@ -151,5 +157,6 @@
    "title": "Yaad rakho",
    "text": "Har jagah ka ghar wahan ke mausam ke hisaab se banta hai - soch samajh kar banaya gaya hai."
   }
- ]
+ ],
+ "board_layer": true
 }

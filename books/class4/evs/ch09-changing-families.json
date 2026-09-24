@@ -15,20 +15,49 @@
    "text": "Kuch ghar chhote ho jaate hain, kuch me naye log aate hain - parivaar badalte hain!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tumhare parivaar me kitne log hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch parivaar me nana-nani rehte hain, kuch me mama-mami. Kabhi naya sadasya aata hai (chhota bhai-behen)."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Parivaar me kabhi kabhi naye log ___   (a) aate hain  (b) nahi aate  (c) gayab ho jaate hain",
+     "a": "aate hain"
+    },
+    {
+     "q": "Parivaar ka matlab?   (a) pyar se rehne wale log  (b) sirf kamre  (c) dost",
+     "a": "pyar se rehne wale log"
+    }
+   ]
   },
   {
    "type": "p",
    "text": "Kabhi parivaar ka koi sadasya doosre shehar kaam ke liye chala jaata hai. Aise badlav har parivaar me hote hain."
   },
   {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Tumhare parivaar me kitne log hain?",
-    "Kya tumhare parivaar me koi badlav hua?",
-    "Naya bhai-bahen aane par kaisa lagta hai?"
+    {
+     "q": "Kya tumhare parivaar me koi badlav hua?",
+     "a": ""
+    },
+    {
+     "q": "Naya bhai-bahen aane par kaisa lagta hai?",
+     "a": ""
+    }
    ]
   },
   {
@@ -56,29 +85,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Parivaar me kabhi kabhi naye log ___",
-       "options": [
-        "aate hain",
-        "nahi aate",
-        "gayab ho jaate hain"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Koi shehar kaam ke liye kyun jaata hai?",
        "options": [
         "paisa kamane ke liye",
         "khel ke liye",
         "khaana banane ke liye"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Parivaar ka matlab?",
-       "options": [
-        "pyar se rehne wale log",
-        "sirf kamre",
-        "dost"
        ],
        "answer": 0
       }
@@ -114,5 +125,6 @@
    "title": "Yaad rakho",
    "text": "Parivaar badalta rehta hai - pyar sabko jodta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

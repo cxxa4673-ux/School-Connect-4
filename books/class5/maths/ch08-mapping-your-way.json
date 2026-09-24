@@ -15,12 +15,50 @@
    "text": "Naksha sabse aasan raasta dikhaata hai!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Naksha me upar kaun si disha hoti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Naksha (map) chhoti shakal me bada ilaaka dikhata hai. Isliye naap ka paimana (scale) likha hota hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Naksha me uttar kis taraf?   (a) upar  (b) neeche  (c) daayein",
+     "a": "upar"
+    },
+    {
+     "q": "Naksha kis cheez ka hota hai?   (a) chhota roop me pura ilaaka  (b) sirf ghar  (c) sirf sadak",
+     "a": "chhota roop me pura ilaaka"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Naksha me Uttar (North) upar, Dakshin neeche, Pashchim baayein aur Purva daayein hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Paimana kya batata hai?",
+     "a": ""
+    },
+    {
+     "q": "School aur mandi ke beech raste ka naksha kaise banega?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -52,15 +90,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Naksha me upar kaun si disha hoti hai?",
-    "Paimana kya batata hai?",
-    "School aur mandi ke beech raste ka naksha kaise banega?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My map",
@@ -85,29 +114,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Naksha me uttar kis taraf?",
-       "options": [
-        "upar",
-        "neeche",
-        "daayein"
-       ],
-       "answer": 0
-      },
-      {
        "q": "1 cm = 10 m hai. 4 cm = ?",
        "options": [
         "40 m",
         "14 m",
         "4 m"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Naksha kis cheez ka hota hai?",
-       "options": [
-        "chhota roop me pura ilaaka",
-        "sirf ghar",
-        "sirf sadak"
        ],
        "answer": 0
       }
@@ -143,5 +154,6 @@
    "title": "Yaad rakho",
    "text": "Bina puche nikalne se pehle naksha dekho."
   }
- ]
+ ],
+ "board_layer": true
 }

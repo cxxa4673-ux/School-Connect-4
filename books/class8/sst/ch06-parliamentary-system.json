@@ -19,6 +19,16 @@
    "text": "Loktantra me kanoon banane wali sanstha vidhayika (legislature) hai - Bharat me Sansad."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sansad ke do sadan kaun-kaun hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sansad ke do sadan: Lok Sabha (lower house - janta se chune) aur Rajya Sabha (upper house - state vidhayakon se chune)."
   },
@@ -31,12 +41,40 @@
    "text": "Bharat me sansadiya shasan hai - PM aur mantri Lok Sabha/Vidhan Sabha ke sadasy hote hain aur vidhayika ke prati jawabdeh hote hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Lok Sabha ke sadan ko kya kehte hain?   (a) lower house  (b) upper house  (c) court",
+     "a": "lower house"
+    },
+    {
+     "q": "Bill ko kanoon banne ke liye kis ki anumati chahiye?   (a) rashtrapati  (b) PM  (c) sarpanch",
+     "a": "rashtrapati"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kanoon kaise banta hai: bill laya jaata hai -> dono sadan me charcha aur mat -> rashtrapati ki anumati -> adhiniyam."
   },
   {
    "type": "p",
    "text": "Vipaksh (opposition) sarkar se sawaal poochta hai - yeh loktantra ki achhi nishani hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Karyapalika ka kaam kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Bill kaise kanoon banta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -73,15 +111,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sansad ke do sadan kaun-kaun hain?",
-    "Karyapalika ka kaam kya hai?",
-    "Bill kaise kanoon banta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Class Sansad",
@@ -107,29 +136,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Lok Sabha ke sadan ko kya kehte hain?",
-       "options": [
-        "lower house",
-        "upper house",
-        "court"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kanoon lagu kaun karta hai?",
        "options": [
         "karyapalika",
         "vidhayika",
         "nyaypalika"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bill ko kanoon banne ke liye kis ki anumati chahiye?",
-       "options": [
-        "rashtrapati",
-        "PM",
-        "sarpanch"
        ],
        "answer": 0
       }
@@ -165,5 +176,6 @@
    "title": "Yaad rakho",
    "text": "Vidhayika kanoon banati hai, karyapalika chalti hai - dono kaam milkar."
   }
- ]
+ ],
+ "board_layer": true
 }

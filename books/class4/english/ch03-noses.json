@@ -19,6 +19,16 @@
    "text": "I know a busy little nose"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Name two things the nose smells.",
+     "a": "Dal and rose / rain and clothes."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "that never stops and always goes."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Name two things the nose smells.",
-       "a": "Dal and rose / rain and clothes."
-      },
-      {
        "q": "Which sense organ is the nose?",
        "a": "The organ of smell."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Naak saaf rakho - rumal se saaf karo."
   }
- ]
+ ],
+ "board_layer": true
 }

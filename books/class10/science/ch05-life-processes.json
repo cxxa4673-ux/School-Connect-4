@@ -15,12 +15,34 @@
    "text": "Khaana, saans, khoon aur safai - jeevan ke 4 kaam."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "Sabse zyada poochha jaane wala jeev-vigyan adhyay - 1 MCQ/AR + ek 3-ank + aksar ek 5-ank ka sawaal",
+   "asked": "Photosynthesis ka samikaran, saans aur pachan ke enzyme, dil ki 4 kaksh, nephron, transport in plants, stomata",
+   "tip": "Diagram ke saath likho - dil, nephron aur stomata ka naama-nishan (labelling) se poore ank milte hain."
+  },
+  {
    "type": "p",
    "text": "Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai."
   },
   {
    "type": "p",
    "text": "Photosynthesis: 6CO2 + 6H2O -> (sunlight, chlorophyll) C6H12O6 + 6O2."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Stomata kya hai aur unka khulna-band hona kya control karta hai?",
+     "a": "Patti par chhote chhidra (stomata) gas ke adan-pradan ke liye hote hain. Guard cells paani se bharne par khulte hain, sookhne par band hote hain."
+    },
+    {
+     "q": "Chlorophyll ke bina photosynthesis ho sakta hai?",
+     "a": "Nahi - chlorophyll light energy ko absorb kar ke use chemical energy me badalta hai; isliye bina chlorophyll ke khana nahi ban sakta (variegated leaf ka starch test yahi dikhata hai)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +55,20 @@
   {
    "type": "p",
    "text": "Parivahan (transport): manav me hriday (4 chamber), dhamniyan (artery), shiraayein (vein), keashikaayein (capillaries); paudhe me xylem (paani) aur phloem (khana)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Arteries aur veins me kya farak hai?",
+     "a": "Arteries dil se khoon le jaate hain, thick elastic wall, valve nahi (pulmonary artery chor). Veins dil ki taraf laate hain, patli wall, valves hote hain."
+    },
+    {
+     "q": "Kya paudhon me bhi excretion hota hai? Kaise?",
+     "a": "Haan - extra paani transpiration se, aur resin/gum/latex ki tarah chhod diya jaata hai; patti girakar bhi paudha kachra hataata hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,108 +144,326 @@
    ]
   },
   {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Photosynthesis ka samikaran likhne me light aur chlorophyll ki jagah nahi dena.",
+    "Aerobic aur anaerobic respiration ke product mila dena: aerobic - CO2 + H2O + 38 ATP, anaerobic - ethanol/lactic acid + 2 ATP.",
+    "Dil ke chaar kaksh ke naam aur unka khoon ka rasta theek na likhna (left ventricle sabse moty wall - kyunki poore sharir me khoon bhejna hai).",
+    "Nephron ke hisson me dialyseed (glomelus + Bowman capsule) ka zikr na karna.",
+    "Paudhon me translocation aur transpiration ko ek hi maan lena: translocation khana le jaata hai (phloem), transpiration paani bhaap bankar nikalta hai (xylem)."
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Photosynthesis: 6CO2 + 6H2O --sunlight/chlorophyll--> C6H12O6 + 6O2",
+    "Aerobic respiration: C6H12O6 + 6O2 -> 6CO2 + 6H2O + energy (38 ATP)",
+    "Anaerobic (yeast): C6H12O6 -> 2C2H5OH + 2CO2 + energy (2 ATP)",
+    "Anaerobic (muscle): C6H12O6 -> 2C3H6O3 (lactic acid) + energy",
+    "Xylem: paani aur minerals (sirf ek taraf); Phloem: khana (dono taraf)",
+    "Khoon ka pH ~7.4, WBC = defence, platelet = clot"
+   ]
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Autotrophic",
+     "khud khana banane wale - hara paudha"
+    ],
+    [
+     "Heterotrophic",
+     "doosron par nirbhar - ameba, mushroom, janvar"
+    ],
+    [
+     "Holozoic",
+     "poora khana nigalna - ameba (pseudopodia)"
+    ],
+    [
+     "Saprophytic",
+     "sade-galey padarth par - mushroom, yeast"
+    ],
+    [
+     "Parasitic",
+     "doosre se khana - cuscuta, tapeworm"
+    ],
+    [
+     "Stomata",
+     "patti par gas exchange, guard cells se control"
+    ],
+    [
+     "Digestion",
+     "muh - amylase, pet - HCl + pepsin, chhoti aant - bile + trypsin + lipase"
+    ],
+    [
+     "Villi",
+     "chhoti aant ki bhit par chhote ungli jaisi - absorption badhata hai"
+    ],
+    [
+     "Respiration",
+     "mitochondria me; aerobic 38 ATP, anaerobic 2 ATP"
+    ],
+    [
+     "Transport (plant)",
+     "xylem - paani; phloem - khana"
+    ],
+    [
+     "Human heart",
+     "4 kaksh - 2 atria, 2 ventricle; valve blood ka backflow rokta hai"
+    ],
+    [
+     "Excretion",
+     "nephron kidney ki ikai - muth (urea, salts, extra paani)"
+    ],
+    [
+     "Dialyseed",
+     "glomelus + Bowman capsule - chhanne wala hissa"
+    ]
+   ]
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Photosynthesis ke liye zaroori cheezein likho. (b) Samikaran likho.",
+     "a": "(a) CO2, paani, chlorophyll, sunlight aur ubhar (taapman). (b) 6CO2 + 6H2O --sunlight/chlorophyll--> C6H12O6 + 6O2.",
+     "marks": 3
+    },
+    {
+     "q": "Insaan ke dil ka varnan karo: kaksh, valve aur double circulation.",
+     "a": "4 kaksh (2 atrium, 2 ventricle); valve backflow rokte hain; khoon do baar dil se guzarta hai (pulmonary + systemic) - isse oxygen ka efficient transport hota hai.",
+     "marks": 3
+    },
+    {
+     "q": "Villi kya hote hain? Unka kaam likho.",
+     "a": "Chhoti aant ki bhit ki ungli-numa protrusions; surface area badhakar ghule hue poshak tatvon ka absorption fast karte hain.",
+     "marks": 2
+    }
+   ]
+  },
+  {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
-       "q": "Photosynthesis kis ang me?",
+       "q": "Photosynthesis me kaun si gas nikaliti hai?",
        "options": [
-        "chloroplast",
-        "mitochondria",
-        "nucleus"
+        "oxygen",
+        "carbon dioxide",
+        "nitrogen",
+        "hydrogen"
        ],
        "answer": 0
       },
       {
-       "q": "Anaerobic shwasan se muscles me kya banta hai?",
+       "q": "Bile kahan banta hai?",
        "options": [
-        "lactic acid",
-        "glucose",
-        "urea"
+        "yakrit (liver)",
+        "pancreas",
+        "pet",
+        "chhoti aant"
        ],
        "answer": 0
       },
       {
-       "q": "Khoon ka pH lagbhag?",
+       "q": "Anaerobic respiration me kitni ATP milti hai?",
        "options": [
-        "7.4",
-        "5.5",
-        "9"
+        "2",
+        "38",
+        "18",
+        "4"
        ],
        "answer": 0
       },
       {
-       "q": "Paani ka parivahan paudhe me?",
+       "q": "Dil ka sabse moty kaksh kaun sa hai?",
+       "options": [
+        "left ventricle",
+        "right ventricle",
+        "left atrium",
+        "right atrium"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nephron kis ang me hota hai?",
+       "options": [
+        "kidney",
+        "yakrit",
+        "phephde",
+        "pet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paudhon me paani ka transport kaun karta hai?",
        "options": [
         "xylem",
         "phloem",
-        "stomata"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Urine kis ang me banta hai?",
-       "options": [
-        "gurda",
-        "yakeet",
-        "hriday"
+        "stomata",
+        "cambium"
        ],
        "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "A. Assertion-Reason",
+     "marks": 1,
+     "type": "ar",
      "items": [
       {
-       "q": "Khaana pachne me HCl ka kaam likho.",
-       "a": "Amashaya me protein todne me madad aur keedu maarna."
+       "q": "A: Amoeba apna khana pseudopodia se leti hai.",
+       "reason": "R: Pseudopodia phaila kar khana gher leta hai (holozoic nutrition).",
+       "answer": 0,
+       "why": "Dono sahi hain aur yahi vyakhya hai."
       },
       {
-       "q": "Xylem aur phloem me farak likho.",
-       "a": "Xylem paani, phloem khana le jaata hai."
+       "q": "A: Anaerobic respiration me energy kam milti hai.",
+       "reason": "R: Glucose poora oxidise nahi hota, isliye 2 ATP hi banti hai.",
+       "answer": 0,
+       "why": "Dono sahi hain aur sahi jodi hai."
       },
       {
-       "q": "Hriday ke 4 chamber ke naam likho.",
-       "a": "Right atrium, right ventricle, left atrium, left ventricle."
-      },
-      {
-       "q": "Stomata ka kaam kya hai?",
-       "a": "Gas exchange aur transpiration."
+       "q": "A: Veins me valves hote hain.",
+       "reason": "R: Valve khoon ka backflow rokta hai kyunki vein me pressure kam hota hai.",
+       "answer": 0,
+       "why": "Dono sahi hain - yahi valve ka kaam hai."
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Manav pachan tantra ke 5 ang likho aur har ek ka kaam batao.",
-       "a": "Munh - amylase; amashaya - HCl/pepsin; chhoti aant - avshoshan; badi aant - jal; gudda - metabolic."
+       "q": "Stomata ka ek kaam likho.",
+       "a": "Gas ka adan-pradan (CO2 lena, O2 chhodna) aur transpiration.",
+       "marks": 2
       },
       {
-       "q": "Shwasan ke 3 tarah aur unke parinam likho (energy ke saath).",
-       "a": "Aerobic - CO2+H2O+zyada energy; anaerobic - lactic acid/ethanol+kam energy."
+       "q": "Anaerobic respiration ka ek udaharan likho.",
+       "a": "Yeast me: C6H12O6 -> 2C2H5OH + 2CO2; muscle me lactic acid.",
+       "marks": 2
       },
       {
-       "q": "Khoon ke 3 kaam likho aur uske 3 components likho.",
-       "a": "Kaam: O2, khana, kachra le jaana. Components: plasma, RBC, WBC, platelets."
+       "q": "Xylem aur phloem ka ek-ek kaam likho.",
+       "a": "Xylem - paani aur mineral; phloem - khana (sucrose) translocation.",
+       "marks": 2
+      },
+      {
+       "q": "Khoon ke do kaam likho.",
+       "a": "Oxygen/poshan pahunchana aur sankraman se bachana (WBC) + clot (platelets).",
+       "marks": 2
+      },
+      {
+       "q": "Transpiration kya hai?",
+       "a": "Patti ke stomata se paani ka bhaap ban kar nikalna - isse paani ka khinchna (pull) upar hota hai.",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "D. Sochne wale sawaal",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek khiladi daud lagata hai. Uske muscles me kaun sa process ho sakta hai aur kyun thakan lagti hai?",
-       "a": "Anaerobic respiration - lactic acid jama hone se thakan."
+       "q": "Ameba me pachan (digestion) kaise hota hai? Samjhao.",
+       "a": "Amoeba pseudopodia se khana gher leti hai (food vacuole), usme digestive juice nikalti hai - khana ghulta hai, absorbed hota hai aur bacha hua bahar nikal jaata hai (egestion).",
+       "marks": 3
       },
       {
-       "q": "Paudhe me paani upar kaise jaata hai - 4 line likho.",
-       "a": "Transpiration pull + xylem tubes + root pressure."
+       "q": "Human heart me double circulation kyun zaroori hai? Do kaaran likho.",
+       "a": "1. Oxygen-rich aur oxygen-poor khoon alag rehte hain, isliye poore sharir ko saaf oxygen milti hai. 2. Bhaap (birds/mammals) ki body garam rehne deta hai kyunki energy zyada milti hai.",
+       "marks": 3
+      },
+      {
+       "q": "Paudhon me khana (translocation) kaise hota hai? Samjhao.",
+       "a": "Patti me bane glucose ko sucrose me badal kar phloem ke through paudhe ke har bhaag tak pahuncha jaata hai; is transport ko translocation kehte hain (osmosis aur pressure se).",
+       "marks": 3
+      },
+      {
+       "q": "(a) Aerobic aur anaerobic respiration me 3 antar likho. (b) Human muscle me lactic acid kyun banta hai?",
+       "a": "(a) Oxygen ki zaroorat, product (CO2+H2O vs ethanol/lactic acid), ATP (38 vs 2). (b) Zyada daudne par muscle ko oxygen kam milti hai - isliye anaerobically lactic acid banta hai, jo cramp deta hai.",
+       "marks": 3
+      },
+      {
+       "q": "Nephron ka naam-nishan ke saath varnan karo.",
+       "a": "Glomelus (khoon ki kapilaron ka guchha) + Bowman capsule = dialyseed; uske baad proximal tubule, loop of Henle, distal tubule aur collecting duct - chhanna aur reabsorption.",
+       "marks": 3
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya",
+     "marks": 5,
+     "type": "qa",
+     "items": [
+      {
+       "q": "(a) Photosynthesis aur respiration me 4 antar likho. (b) Dono ke samikaran likho. (c) Ye dono ek saath kaise chalta hai?",
+       "a": "(a) Photosynthesis: light chahiye, khana banta hai, O2 nikalti hai, din me; Respiration: light nahi chahiye, khana tootta hai, CO2 nikalti hai, din-rat. (b) 6CO2 + 6H2O -> C6H12O6 + 6O2; C6H12O6 + 6O2 -> 6CO2 + 6H2O + energy. (c) Carbon cycle me aise hi energy aur padarth ka chakr chalta rehta hai.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Insaan ke pachan tantra ka safar muh se guru aant tak likho. (b) Har hisse me kaun sa enzyme kaam karta hai? (c) Chhoti aant me absorption kaise hota hai?",
+       "a": "(a) Muh -> grasnali -> pet -> chhoti aant -> guru aant. (b) Muh: salivary amylase (starch), pet: HCl + pepsin (protein), chhoti aant: bile (fats ka emulsification), trypsin, lipase. (c) Villi ki surface area se ghule hue padarth khoon me jaate hain.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Dil ka chitra banao aur kaksh ke naam likho. (b) Valve ka kaam likho. (c) Oxygen ka rasta dil-lungs-dil likh kar samjhao.",
+       "a": "(a) 4 kaksh - 2 atria upar, 2 ventricle neeche. (b) Backflow rokna. (c) Right atrium -> right ventricle -> pulmonary artery -> phephde -> pulmonary vein -> left atrium -> left ventricle -> aorta -> sharir (double circulation).",
+       "marks": 5
+      }
+     ]
+    },
+    {
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case: Daudne ke baad cramp",
+       "passage": "Ravi ne 800 metre ki daud lagi. Daudne ke dauraan uski saans tez hui, pasina aaya aur daudne ke baad uske pairon me cramp ho gaya. Doctor ne kaha ki uski muscle me ek padarth bana tha.",
+       "sub": [
+        {
+         "q": "(a) Daudne ke time heart rate kyun badhta hai?",
+         "a": "Muscle ko zyada oxygen aur glucose chahiye - isliye heart khoon ko tez bhejta hai.",
+         "marks": 1
+        },
+        {
+         "q": "(b) Cramp ka rasayanik kaaran likho.",
+         "a": "Anaerobic respiration se lactic acid banta hai: C6H12O6 -> 2C3H6O3.",
+         "marks": 1
+        },
+        {
+         "q": "(c) Pasina kyun aata hai? Iska ek labh likho.",
+         "a": "Body ko thanda rakhta hai (evaporation se heat kam hoti hai) - thermoregulation.",
+         "marks": 1
+        },
+        {
+         "q": "(d) Aerobic respiration me kitni ATP banti hai aur kahan?",
+         "a": "38 ATP, mitochondria me - isliye mitochondria ko power-house kehte hain.",
+         "marks": 1
+        }
+       ],
+       "marks": 4
       }
      ]
     }
@@ -221,5 +475,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: har process ka diagram banao - label ke mark alag hote hain."
   }
- ]
+ ],
+ "board_layer": true
 }

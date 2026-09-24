@@ -15,12 +15,30 @@
    "text": "Part C - Democratic Politics"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Federalism me satta do ya zyada sthar par bantii hai - kendra aur rajya."
   },
   {
    "type": "p",
    "text": "Bharat me teen list: Union List (defence, foreign), State List (police, kheti), Concurrent List (shiksha, jangal)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kyun 1956 me rajya banaye gaye?",
+     "a": "Bhasha ke aadhar par."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +121,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -148,28 +168,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Union list ka ek vishay likho.",
-       "a": "Defence ya currency."
+       "a": "Defence ya currency.",
+       "marks": 2
       },
       {
-       "q": "Kyun 1956 me rajya banaye gaye?",
-       "a": "Bhasha ke aadhar par."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Federalism ke 4 gun likho.",
-       "a": "Satta baantna, vividhta ko samman, vikas, ekta."
+       "a": "Satta baantna, vividhta ko samman, vikas, ekta.",
+       "marks": 2
       },
       {
        "q": "Panchayat raaj ke fayde 5 line me likho.",
-       "a": "Gaon ki zaroorat, local faisla, mahila bhaagidari, vikas."
+       "a": "Gaon ki zaroorat, local faisla, mahila bhaagidari, vikas.",
+       "marks": 2
       }
      ]
     }
@@ -181,5 +197,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: teen list (Union/State/Concurrent) ki table yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

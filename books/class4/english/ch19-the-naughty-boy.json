@@ -23,6 +23,16 @@
    "text": "he went to Norway;"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ladka kahan gaya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "he found the streets narrow"
   },
@@ -35,12 +45,40 @@
    "text": "The trees were tall and thin,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The naughty boy went to ___   (a) Norway  (b) Nepal  (c) Nagpur",
+     "a": "Norway"
+    },
+    {
+     "q": "He skated on the ___   (a) ice  (b) grass  (c) sand",
+     "a": "ice"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "the snow was thick and white;"
   },
   {
    "type": "p",
    "text": "he skated on the ice"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Wahan usne kya-kya dekha?",
+     "a": ""
+    },
+    {
+     "q": "Usne kaun si baat notice ki?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -53,15 +91,6 @@
     "narrow - tang",
     "skate - barf par chalna",
     "thick - moti"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ladka kahan gaya?",
-    "Wahan usne kya-kya dekha?",
-    "Usne kaun si baat notice ki?"
    ]
   },
   {
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The naughty boy went to ___",
-       "options": [
-        "Norway",
-        "Nepal",
-        "Nagpur"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The streets there were ___",
        "options": [
         "narrow",
         "wide",
         "dusty"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "He skated on the ___",
-       "options": [
-        "ice",
-        "grass",
-        "sand"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Har jagah ke log aur reet alag hoti hai - sabki apni khaas baat hoti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

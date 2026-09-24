@@ -15,6 +15,14 @@
    "text": "Daam kaise banta hai - manga aur purti ka khel!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai."
   },
@@ -23,12 +31,32 @@
    "text": "Manga badhne par daam badhta hai; purti badhne par daam ghatta hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Supply ka matlab?",
+     "a": "Bazaar me kitna maal hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Santulan daam (equilibrium price): jahan manga = purti."
   },
   {
    "type": "p",
    "text": "Badlav ke kaarak: aay, ruchi, mausam, tech, kar, aur aas-paas ke bazaar."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek udaharan se samjhao ki manga-purti se daam kaise badalta hai.",
+     "a": "Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai. Manga badhne par daam badhta hai; purti badhne par daam ghatta hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +131,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -148,28 +178,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Supply ka matlab?",
-       "a": "Bazaar me kitna maal hai."
-      },
       {
        "q": "Mausam daam par kaise asar dalta hai?",
-       "a": "Fasal kharab ho to purti kam, daam badhe."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ek udaharan se samjhao ki manga-purti se daam kaise badalta hai.",
-       "a": "Apne shabdon me likho: Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai. Manga badhne par daam badhta hai; purti badhne par daam ghatta hai."
+       "a": "Fasal kharab ho to purti kam, daam badhe.",
+       "marks": 2
       },
       {
        "q": "Upbhokta ke 4 adhikaar likho.",
-       "a": "Sahi jaankari, surakshit vastu, shikayat, chunav."
+       "a": "Sahi jaankari, surakshit vastu, shikayat, chunav.",
+       "marks": 2
       }
      ]
     }
@@ -181,5 +202,6 @@
    "title": "Yaad rakho",
    "text": "Daam hi bazaar ki bhasha hai - manga-purti se banti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

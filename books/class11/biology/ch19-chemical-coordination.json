@@ -15,12 +15,30 @@
    "text": "Chemical Coordination and Integration - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain."
   },
   {
    "type": "p",
    "text": "Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Hormone ki 2 visheshtayein likho.",
+     "a": "Khun me jaate hain; kam matra me kaam."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Parathyroid: calcium ka santulan; adrenal: emergency (adrenalin) - \"fight or flight\"."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Mukhya antahsravai granthiyan aur unke hormon likho (6 line).",
+     "a": "Pituitary, thyroid, parathyroid, adrenal, pancreas, testis/ovary."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pancreas: insulin (sugar kam) aur glucagon (sugar badh)."
   },
   {
    "type": "p",
    "text": "Testis (testosterone) aur ovary (estrogen, progesterone) - janan aur gun."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Hormone ki kami se hone wale 4 rog likho.",
+     "a": "Diabetes, goitre, dwarfism, anaemia (kuch)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -105,10 +143,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -159,41 +199,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Hormone ki 2 visheshtayein likho.",
-       "a": "Khun me jaate hain; kam matra me kaam."
-      },
-      {
        "q": "Growth hormone kis se?",
-       "a": "Pituitary se."
+       "a": "Pituitary se.",
+       "marks": 2
       },
       {
        "q": "Testosterone ka kaam likho.",
-       "a": "Purush ke janan gun aur manspeshi vriddhi."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Mukhya antahsravai granthiyan aur unke hormon likho (6 line).",
-       "a": "Pituitary, thyroid, parathyroid, adrenal, pancreas, testis/ovary."
+       "a": "Purush ke janan gun aur manspeshi vriddhi.",
+       "marks": 2
       },
       {
-       "q": "Hormone ki kami se hone wale 4 rog likho.",
-       "a": "Diabetes, goitre, dwarfism, anaemia (kuch)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Stress ke samay sharir me kya hota hai - 5 line likho.",
-       "a": "Adrenalin se dhadkan aur shaans tez."
+       "a": "Adrenalin se dhadkan aur shaans tez.",
+       "marks": 2
       }
      ]
     }
@@ -205,5 +228,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: granthi-hormon-rog ki table - board me har saal."
   }
- ]
+ ],
+ "board_layer": true
 }

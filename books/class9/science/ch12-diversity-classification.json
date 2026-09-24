@@ -15,12 +15,30 @@
    "text": "Duniya ke jeevon ka parichay - vargikaran ke kanoon."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega."
+  },
+  {
    "type": "p",
    "text": "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain."
   },
   {
    "type": "p",
    "text": "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Vargikaran ke 3 fayde likho.",
+     "a": "Padhna aasan, tulna aasan, samajh aasan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Paanch kingdom (Whittaker): Monera, Protista, Fungi, Plantae, Animalia."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Bharat ki jeev vividhta ke 5 karan likho.",
+     "a": "Alag jalvayu, pahad-maidan-samundar, jungle, nadiyaan, sanrakshit chetre."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paanch rajya ke udaharan: bacteria (Monera), Amoeba (Protista), mushroom (Fungi), paudhe (Plantae), jantu (Animalia)."
   },
   {
    "type": "p",
    "text": "Kul naamon ka tarika: do-naam paddhati (binomial nomenclature) - Homo sapiens, Mangifera indica."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Jeev vividhta bachane ke 5 tarike likho.",
+     "a": "Sanrakshit chetre, ped lagana, shikar par rok, prachar, pradushan kam."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,10 +147,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -163,49 +203,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Vargikaran ke 3 fayde likho.",
-       "a": "Padhna aasan, tulna aasan, samajh aasan."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apne aas-paas 20 jeev (paudhe aur jantu) ki list banao aur unhe kingdom ke hisaab se alag karo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun vargikaran ke bina jeev vigyan padhna mushkil hai - 4 line likho.",
+         "a": "Laakhon prajatiyaan hain; naam aur gun ke hisaab se baant kar padhna aasan hota hai.",
+         "marks": 2
+        },
+        {
+         "q": "Ek jeev 2 naam se jaana jaata hai - \"Mangifera indica\". Kaun sa jeev?",
+         "a": "Aam (mango).",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Ek Protista ka udaharan do.",
-       "a": "Amoeba ya Euglena."
+       "a": "Amoeba ya Euglena.",
+       "marks": 2
       },
       {
        "q": "Binomial nomenclature ke do naam likho.",
-       "a": "Genus aur species."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Genus aur species.",
+       "marks": 2
+      },
       {
        "q": "Paanch kingdom likho aur ek-ek udaharan do.",
-       "a": "Monera - bacteria; Protista - Amoeba; Fungi - mushroom; Plantae - neem; Animalia - manav."
-      },
-      {
-       "q": "Bharat ki jeev vividhta ke 5 karan likho.",
-       "a": "Alag jalvayu, pahad-maidan-samundar, jungle, nadiyaan, sanrakshit chetre."
-      },
-      {
-       "q": "Jeev vividhta bachane ke 5 tarike likho.",
-       "a": "Sanrakshit chetre, ped lagana, shikar par rok, prachar, pradushan kam."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek jeev 2 naam se jaana jaata hai - \"Mangifera indica\". Kaun sa jeev?",
-       "a": "Aam (mango)."
-      },
-      {
-       "q": "Kyun vargikaran ke bina jeev vigyan padhna mushkil hai - 4 line likho.",
-       "a": "Laakhon prajatiyaan hain; naam aur gun ke hisaab se baant kar padhna aasan hota hai."
+       "a": "Monera - bacteria; Protista - Amoeba; Fungi - mushroom; Plantae - neem; Animalia - manav.",
+       "marks": 2
       }
      ]
     }
@@ -217,5 +257,6 @@
    "title": "Yaad rakho",
    "text": "Vividhta hi zindagi ki khoobsurti hai - bachao."
   }
- ]
+ ],
+ "board_layer": true
 }

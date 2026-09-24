@@ -19,6 +19,16 @@
    "text": "Haridwar - Ganga tat par basa teerth sthal."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Haridwar - Ganga tat par basa teerth sthal. Har ki Pauri, Ganga aarti aur snan ka mahatva."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Har ki Pauri, Ganga aarti aur snan ka mahatva."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Haridwar - Ganga tat par basa teerth sthal. Har ki Pauri, Ganga aarti aur snan ka mahatva."
-      },
-      {
        "q": "Paath ka ek pramukh bindu likho.",
        "a": "Apne shabdon me likho: Haridwar - Ganga tat par basa teerth sthal. Har ki Pauri, Ganga aarti aur snan ka mahatva."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: patra me sthaan, samay aur anubhav likho."
   }
- ]
+ ],
+ "board_layer": true
 }

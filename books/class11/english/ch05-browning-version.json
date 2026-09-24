@@ -15,6 +15,14 @@
    "text": "Hornbill - Play"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr. Crocker-Harris ki kahani."
   },
@@ -23,12 +31,32 @@
    "text": "Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Crocker-Harris kis school me?",
+     "a": "Ek English public school me."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Unka health kharab hai aur wo school chhod rahe hain."
   },
   {
    "type": "p",
    "text": "Vidyarthi Taplow unke baare me bura bolta hai - unki copy kharab likhne ki baat."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Taplow ke gift ka mahatva samjhao.",
+     "a": "Chhota tohfa bada bhaav."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +123,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +179,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Crocker-Harris kis school me?",
-       "a": "Ek English public school me."
-      },
-      {
        "q": "Taplow kis class me?",
-       "a": "Lower fifth me."
+       "a": "Lower fifth me.",
+       "marks": 2
       },
       {
        "q": "Mrs. Harris ka naam?",
-       "a": "Millie."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Crocker-Harris ka charitran 100 shabdon me likho.",
-       "a": "Sakht, imaandar, akela, samman ki chah."
+       "a": "Millie.",
+       "marks": 2
       },
       {
-       "q": "Taplow ke gift ka mahatva samjhao.",
-       "a": "Chhota tohfa bada bhaav."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "q": "Crocker-Harris ka charitran 100 shabdon me likho.",
+       "a": "Sakht, imaandar, akela, samman ki chah.",
+       "marks": 2
+      },
       {
        "q": "Ek achhe adhyaapak ke 5 gun likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +213,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Crocker-Harris ka charitran aur Taplow ka bhaav - 5 mark me."
   }
- ]
+ ],
+ "board_layer": true
 }

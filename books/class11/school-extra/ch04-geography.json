@@ -23,6 +23,16 @@
    "text": "Bhaugolik (physical) bhugol: bhoomi, jal, vaayu, jeev."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Geography ka matlab likho.",
+     "a": "Dharti ka varnan - bhoomi ke aadhar par."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat ka bhaugolik svaroop - parvat, maidan, pathar, tat, dwarip (island)."
   },
@@ -33,6 +43,16 @@
   {
    "type": "p",
    "text": "Prakritik vanaspati (natural vegetation) aur vanya jeev."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Scale kya hai?",
+     "a": "Naqshe par doori ka anupat."
+    }
+   ]
   },
   {
    "type": "p",
@@ -160,16 +180,8 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Geography ka matlab likho.",
-       "a": "Dharti ka varnan - bhoomi ke aadhar par."
-      },
-      {
        "q": "Ppathar kya hai?",
        "a": "Pathar wala uncha ilaaka (plateau)."
-      },
-      {
-       "q": "Scale kya hai?",
-       "a": "Naqshe par doori ka anupat."
       }
      ]
     },
@@ -207,5 +219,6 @@
    "title": "Yaad rakho",
    "text": "Exam tip: map-based sawaal me spelling aur location - dono sahi likho."
   }
- ]
+ ],
+ "board_layer": true
 }

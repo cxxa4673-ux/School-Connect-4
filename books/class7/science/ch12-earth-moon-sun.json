@@ -19,6 +19,16 @@
    "text": "Prithvi apni dhuri (axis) par ghoomti hai - 24 ghante me ek chakkar. Isse din aur raat hote hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Saur-mandla ke 8 grahon ke naam likho.",
+     "a": "Budh, Shukla, Prithvi, Mangal, Brihaspati, Shani, Arun, Varun."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Prithvi sooraj ke chaaron taraf ghoomti hai - 365¼ din me ek chakkar. Isse saal banta hai."
   },
@@ -135,10 +145,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Saur-mandla ke 8 grahon ke naam likho.",
-       "a": "Budh, Shukla, Prithvi, Mangal, Brihaspati, Shani, Arun, Varun."
-      },
-      {
        "q": "Chandra-gahan me chaand kaisa dikhta hai?",
        "a": "Laal ya kaala (dharti ki chhaya me)."
       }
@@ -161,5 +167,6 @@
    "title": "Yaad rakho",
    "text": "Prithvi ghoomti hai - isliye samay chalta dikhta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

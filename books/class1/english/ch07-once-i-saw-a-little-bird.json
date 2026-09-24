@@ -23,6 +23,16 @@
    "text": "come hop, hop, hop."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chidiya kaise aayi - chal kar ya phudak kar?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "So I called out, \"Little bird,"
   },
@@ -35,12 +45,40 @@
    "text": "I was going to the window"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The bird came ___   (a) hop, hop, hop  (b) swim, swim  (c) run, run",
+     "a": "hop, hop, hop"
+    },
+    {
+     "q": "The bird shook his ___   (a) tail  (b) book  (c) hand",
+     "a": "tail"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "to say, \"How do you do?\""
   },
   {
    "type": "p",
    "text": "But the little bird shook his tail"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachcha chidiya se kya kehna chaahta tha?",
+     "a": ""
+    },
+    {
+     "q": "Chidiya kyun udh gayi?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -51,15 +89,6 @@
    "path": "books/assets/illus/an-parrot-peacock.jpg",
    "caption": "Tota aur mor - rangeen pakshi.",
    "frac": 0.86
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Chidiya kaise aayi - chal kar ya phudak kar?",
-    "Bachcha chidiya se kya kehna chaahta tha?",
-    "Chidiya kyun udh gayi?"
-   ]
   },
   {
    "type": "keywords",
@@ -97,15 +126,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The bird came ___",
-       "options": [
-        "hop, hop, hop",
-        "swim, swim",
-        "run, run"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The child was going to the ___",
        "options": [
         "door",
@@ -113,15 +133,6 @@
         "well"
        ],
        "answer": 1
-      },
-      {
-       "q": "The bird shook his ___",
-       "options": [
-        "tail",
-        "book",
-        "hand"
-       ],
-       "answer": 0
       }
      ]
     },
@@ -159,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Chidiya ko pinjre me na rakho - udhne do, kyunki udna hi uska kaam hai."
   }
- ]
+ ],
+ "board_layer": true
 }

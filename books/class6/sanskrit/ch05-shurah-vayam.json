@@ -19,6 +19,16 @@
    "text": "\"Shurah vayam dhirah vayam\" - hum shurveer hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Shurah vayam dhirah vayam\" - hum shurveer hain. Sanskrit ka shlok - atm-vishwas ka sandesh."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sanskrit ka shlok - atm-vishwas ka sandesh."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Shurah vayam dhirah vayam\" - hum shurveer hain. Sanskrit ka shlok - atm-vishwas ka sandesh."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Shurah vayam dhirah vayam\" - hum shurveer hain. Sanskrit ka shlok - atm-vishwas ka sandesh."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: shlok 5 baar zor se padho - yaad ho jayega."
   }
- ]
+ ],
+ "board_layer": true
 }

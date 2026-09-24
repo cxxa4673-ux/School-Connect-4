@@ -15,12 +15,30 @@
    "text": "Unit 12"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "lead",
    "text": "Toofan ke baad ki report - Harsh Mander."
   },
   {
    "type": "p",
    "text": "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Toofan ne kya nuksaan kiya?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,40 @@
    "text": "Wo bachchon ke liye ashray (shelter) aur bhojan ka prabandh karta hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Ersama me kya aaya?   (a) toofan  (b) bhookamp  (c) baadh",
+     "a": "toofan"
+    },
+    {
+     "q": "Aapda me sabse zaroori?   (a) sahas aur sahyog  (b) paise  (c) khel",
+     "a": "sahas aur sahyog"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mool bhav: aapda me sahas, sahyog aur netritva (leadership) sabse zaroori."
   },
   {
    "type": "p",
    "text": "Language focus: report writing, past tense narration, emergency vocabulary."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ladke ne kaise madad ki?",
+     "a": ""
+    },
+    {
+     "q": "Aapda me hum kya kar sakte hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -80,15 +126,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Toofan ne kya nuksaan kiya?",
-    "Ladke ne kaise madad ki?",
-    "Aapda me hum kya kar sakte hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Emergency plan",
@@ -107,21 +144,14 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Ersama me kya aaya?",
-       "options": [
-        "toofan",
-        "bhookamp",
-        "baadh"
-       ],
-       "answer": 0
-      },
       {
        "q": "Ladke ne kya kiya?",
        "options": [
@@ -130,41 +160,33 @@
         "so gaya"
        ],
        "answer": 0
-      },
-      {
-       "q": "Aapda me sabse zaroori?",
-       "options": [
-        "sahas aur sahyog",
-        "paise",
-        "khel"
-       ],
-       "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "\"Shelter\" ka matlab likho.",
-       "a": "Panaah, ashray."
+       "a": "Panaah, ashray.",
+       "marks": 2
       },
       {
        "q": "Relief camp kya hota hai?",
-       "a": "Aapda me madad aur rahne ka prabandh."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Aapda me madad aur rahne ka prabandh.",
+       "marks": 2
+      },
       {
        "q": "Toofan ke baad ke drishya ka varnan 8 line me likho.",
-       "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai."
+       "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai.",
+       "marks": 2
       },
       {
        "q": "Aapda prabandhan ke 5 kadam likho.",
-       "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai."
+       "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai.",
+       "marks": 2
       }
      ]
     }
@@ -176,5 +198,6 @@
    "title": "Yaad rakho",
    "text": "Aapda me ghabrana nahi - plan, sahyog aur sahas."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Kavita me prashn (questions) hain - kaun kya karta hai?"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kavita me kaun-kaun se kaam likhe hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Prashn poochhna seekhne ka pehla kadam hai."
   },
@@ -31,12 +41,40 @@
    "text": "Kaam chhota ya bada nahi hota - sab zaroori hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kavita ka vishay?   (a) kaam aur shram  (b) khel  (c) gaadi",
+     "a": "kaam aur shram"
+    },
+    {
+     "q": "Bade kaam aur chhote kaam?   (a) sab zaroori  (b) chhota bekaar  (c) bada bekaar",
+     "a": "sab zaroori"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Shram ka samman karna chahiye."
   },
   {
    "type": "p",
    "text": "Jigyasa (curiosity) se gyaan badhta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Shram ka samman kyun?",
+     "a": ""
+    },
+    {
+     "q": "Prashn poochhna kaisa lagta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kavita me kaun-kaun se kaam likhe hain?",
-    "Shram ka samman kyun?",
-    "Prashn poochhna kaisa lagta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Who does what?",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kavita ka vishay?",
-       "options": [
-        "kaam aur shram",
-        "khel",
-        "gaadi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Prashn poochhne se?",
        "options": [
         "gyaan badhta",
         "sharm",
         "kuch nahi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bade kaam aur chhote kaam?",
-       "options": [
-        "sab zaroori",
-        "chhota bekaar",
-        "bada bekaar"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: prashn wale kavita bolo aur uttar dhundo - dono seekhoge."
   }
- ]
+ ],
+ "board_layer": true
 }

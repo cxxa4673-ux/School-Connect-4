@@ -15,12 +15,30 @@
    "text": "Gravitation - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2."
   },
   {
    "type": "p",
    "text": "Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Unchai par g kyun ghatta hai?",
+     "a": "Doori r badhne se."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Kepler ke 3 niyam: (1) orbits elliptic, (2) barabar samay me barabar kshetrafal, (3) T^2 ~ a^3."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Dharti par palan veg ka sutra se maan nikaalo (M = 6 x 10^24 kg, R = 6.4 x 10^6 m).",
+     "a": "v = 11.2 km/s (lagbhag)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Palan (escape) veg v_e = sqrt(2GM/R) = 11.2 km/s dharti ke liye."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Upgrah ki ku (total) urja rinatmak (negative) hoti hai - isi liye bandha rehta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Upgrah ke upyog 5 likho.",
+     "a": "Mausam, GPS, TV, internet, vaigyanik adhyayan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -113,10 +151,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -167,45 +207,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Gravitation bal kaisa bal hai?",
-       "a": "Aakarshan (attractive)."
-      },
-      {
-       "q": "Unchai par g kyun ghatta hai?",
-       "a": "Doori r badhne se."
+       "a": "Aakarshan (attractive).",
+       "marks": 2
       },
       {
        "q": "Upgrah ki kul urja rinatmak kyun?",
-       "a": "Bandha rehne ke liye."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Dharti par palan veg ka sutra se maan nikaalo (M = 6 x 10^24 kg, R = 6.4 x 10^6 m).",
-       "a": "v = 11.2 km/s (lagbhag)."
+       "a": "Bandha rehne ke liye.",
+       "marks": 2
       },
       {
        "q": "Kepler ke doosre niyam se samjhao ki upgrah ki chaal badalti kyun hai.",
-       "a": "Kendra ke paas tez, door dheemi."
+       "a": "Kendra ke paas tez, door dheemi.",
+       "marks": 2
       },
       {
-       "q": "Upgrah ke upyog 5 likho.",
-       "a": "Mausam, GPS, TV, internet, vaigyanik adhyayan."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Chand par hamara bhaar kam kyun hota hai - 4 line likho.",
-       "a": "g kam hai, mass wahi."
+       "a": "g kam hai, mass wahi.",
+       "marks": 2
       }
      ]
     }
@@ -217,5 +241,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: g ka maan, palan veg aur Kepler ke niyam - sabse zyada poochhe jaate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,8 +15,26 @@
    "text": "Bal, jadatva aur Newton ke teen niyam."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega."
+  },
+  {
    "type": "p",
    "text": "Bal (force) dhakka ya khinchav hai - unit newton (N)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Rocket kyun upar jaata hai?",
+     "a": "Gas neeche ki taraf nikalta hai - pratikriya me rocket upar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "Newton ka doosra niyam: F = ma - bal se tvaran paida hota hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Newton ke 3 niyam udaharan ke saath likho.",
+     "a": "Jadatva (rukna/mudna), F = ma (geeda), action-reaction (nauka/rocket)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Newton ka teesra niyam: har kriya ki barabar aur viprit pratikriya hoti hai."
   },
   {
    "type": "p",
    "text": "Bal ke prakar: santulit (net bal 0) aur asantulit (net bal != 0)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek bachcha deewar par zor lagata hai par hilta nahi. Kya bal laga? Haan/na aur kaaran.",
+     "a": "Haan bal laga, par deewar ka pratikriya bal bhi lagta hai - net bal 0."
+    }
+   ]
   },
   {
    "type": "p",
@@ -110,10 +148,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -164,49 +204,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ek glass ke oopar card aur uspar sikka rakho. Card ko tez jhatke se kheencho - sikka glass me gir jayega. Kyun?  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun helmet pehanna zaroori hai? Newton ke niyam se samjhao.",
+         "a": "Achanak rukne par jadatva se sir aage jhukta hai; helmet samay badhakar bal kam karta hai.",
+         "marks": 2
+        },
+        {
+         "q": "Sanveg aur bal ka sambandh likho aur udaharan do.",
+         "a": "F = (mv - mu)/t; cricket me ball ko rokna - sanveg badla.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "5 kg vastu par 20 N bal - tvaran?",
-       "a": "4 m/s^2."
-      },
-      {
-       "q": "Rocket kyun upar jaata hai?",
-       "a": "Gas neeche ki taraf nikalta hai - pratikriya me rocket upar."
+       "a": "4 m/s^2.",
+       "marks": 2
       },
       {
        "q": "Santulit bal ka udaharan do.",
-       "a": "Rassi kheench (tug of war) barabar - koi nahi hila."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Newton ke 3 niyam udaharan ke saath likho.",
-       "a": "Jadatva (rukna/mudna), F = ma (geeda), action-reaction (nauka/rocket)."
+       "a": "Rassi kheench (tug of war) barabar - koi nahi hila.",
+       "marks": 2
       },
       {
        "q": "Ek 1000 kg ki gadi 2 m/s^2 se tvarit karne ke liye kitna bal chahiye?",
-       "a": "F = ma = 2000 N."
-      },
-      {
-       "q": "Sanveg aur bal ka sambandh likho aur udaharan do.",
-       "a": "F = (mv - mu)/t; cricket me ball ko rokna - sanveg badla."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek bachcha deewar par zor lagata hai par hilta nahi. Kya bal laga? Haan/na aur kaaran.",
-       "a": "Haan bal laga, par deewar ka pratikriya bal bhi lagta hai - net bal 0."
-      },
-      {
-       "q": "Kyun helmet pehanna zaroori hai? Newton ke niyam se samjhao.",
-       "a": "Achanak rukne par jadatva se sir aage jhukta hai; helmet samay badhakar bal kam karta hai."
+       "a": "F = ma = 2000 N.",
+       "marks": 2
       }
      ]
     }
@@ -218,5 +258,6 @@
    "title": "Yaad rakho",
    "text": "Newton ke 3 niyam - gati ke teen stambh."
   }
- ]
+ ],
+ "board_layer": true
 }

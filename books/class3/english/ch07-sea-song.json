@@ -23,6 +23,16 @@
    "text": "and heard the sea sing more and more."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bachche ne kinare par kya paya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"Come,\" said the shell, \"come and see"
   },
@@ -35,6 +45,20 @@
    "text": "The waves roll in, the waves roll out,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The child found a ___ on the shore.   (a) shell  (b) boat  (c) fish",
+     "a": "shell"
+    },
+    {
+     "q": "The waves roll ___   (a) in and out  (b) up only  (c) never",
+     "a": "in and out"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "they clap and hiss and swirl about."
   },
@@ -43,17 +67,22 @@
    "text": "I put the shell close to my ear -"
   },
   {
-   "type": "p",
-   "text": "the sea is singing, soft and clear."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Bachche ne kinare par kya paya?",
-    "Shell ke andar kaisi awaaz aayi?",
-    "Lehrein kya karti hain?"
+    {
+     "q": "Shell ke andar kaisi awaaz aayi?",
+     "a": ""
+    },
+    {
+     "q": "Lehrein kya karti hain?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "the sea is singing, soft and clear."
   },
   {
    "type": "box",
@@ -81,29 +110,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The child found a ___ on the shore.",
-       "options": [
-        "shell",
-        "boat",
-        "fish"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The sea is ___ in the poem.",
        "options": [
         "singing",
         "sleeping",
         "crying"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The waves roll ___",
-       "options": [
-        "in and out",
-        "up only",
-        "never"
        ],
        "answer": 0
       }
@@ -139,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Samundar ki dahad suno - kudrat ke gaane har jagah hain."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Sanskrit me ginti - ekah, dvau, trayah, chatvarah..."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Sanskrit me ginti - ekah, dvau, trayah, chatvarah... 1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
   },
@@ -128,10 +138,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Sanskrit me ginti - ekah, dvau, trayah, chatvarah... 1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Sanskrit me ginti - ekah, dvau, trayah, chatvarah... 1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
       }
@@ -167,5 +173,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 1 se 10 tak Sanskrit ginti bolo."
   }
- ]
+ ],
+ "board_layer": true
 }

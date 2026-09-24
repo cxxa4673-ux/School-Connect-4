@@ -19,6 +19,16 @@
    "text": "On Monday the teacher said, \"Today we will talk about our school garden. What should we grow?\""
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What did the teacher want to talk about?",
+     "a": "What to grow in the school garden."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ravi shouted, \"Flowers!\" before anyone else could speak."
   },
@@ -133,10 +143,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What did the teacher want to talk about?",
-       "a": "What to grow in the school garden."
-      },
-      {
        "q": "Why is listening important?",
        "a": "It shows respect and brings better ideas."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Bolo bhi, suno bhi - tabhi baat aage badhti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

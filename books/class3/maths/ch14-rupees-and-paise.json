@@ -15,8 +15,36 @@
    "text": "Dukan me rate dekho, paise gino, khul kar bacha lo - paisa sambhalna bhi ganit hai!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 rupaya = ___ paise   (a) 10  (b) 50  (c) 100",
+     "a": "100"
+    },
+    {
+     "q": "Rs 100 - Rs 65 = ?   (a) Rs 35  (b) Rs 45  (c) Rs 55",
+     "a": "Rs 35"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1 rupaya = 100 paise. Bil banane ke liye daam jodo, aur paise dene par kitna bacha - ghatao."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Rs 100 ka note diya, Rs 65 ka saman - kitna bachega?",
+     "a": ""
+    },
+    {
+     "q": "Rs 10.50 me kitne paise (50 paise) hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -54,15 +82,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Rs 20 me kitne Rs 5 ke pencil?",
-    "Rs 100 ka note diya, Rs 65 ka saman - kitna bachega?",
-    "Rs 10.50 me kitne paise (50 paise) hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Apni dukan",
@@ -88,15 +107,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 rupaya = ___ paise",
-       "options": [
-        "10",
-        "50",
-        "100"
-       ],
-       "answer": 2
-      },
-      {
        "q": "3 pencil Rs 5 ke - kul?",
        "options": [
         "Rs 10",
@@ -104,15 +114,6 @@
         "Rs 20"
        ],
        "answer": 1
-      },
-      {
-       "q": "Rs 100 - Rs 65 = ?",
-       "options": [
-        "Rs 35",
-        "Rs 45",
-        "Rs 55"
-       ],
-       "answer": 0
       }
      ]
     },
@@ -155,5 +156,6 @@
    "title": "Yaad rakho",
    "text": "Bil banao, total jodo aur baaki check karo - paisa sambhalna seekho."
   }
- ]
+ ],
+ "board_layer": true
 }

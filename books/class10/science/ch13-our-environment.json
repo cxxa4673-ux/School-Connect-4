@@ -15,6 +15,14 @@
    "text": "Paryavaran ka hisaab - kachra, ozon aur santulan."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 5 - Natural Resources: 5-6 marks ka bhaag",
+   "marks": "Aam taur par 1 MCQ + ek 2-3-ank ka sawaal (khadya shrinkhla, ozon ki parat)",
+   "asked": "Khadya shrankhla aur uske samanantar niveh, 10% niyam, biodegradable/non-biodegradable, ozon ki parat aur uske chhed ka kaaran",
+   "tip": "Khadya shrankhla me energy ke 10% niyam ka zikr mat bhoolo - ye ek line ank dengi."
+  },
+  {
    "type": "p",
    "text": "Paryavaran ke ghatak: jeevit (biotic) aur nirjeev (abiotic - hawa, paani, mitti, taapman)."
   },
@@ -25,6 +33,20 @@
   {
    "type": "p",
    "text": "Oorja ka 10% niyam: har level par oorja ka lagbhag 10% hi aage jaata hai; isliye chain chhoti hoti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek khadya shrankhla ke kitne sadasya ho sakte hain - kyun?",
+     "a": "Aam taur par 4-5 - kyunki har step par ~90% energy kharch ho jaati hai, isliye aakhir me itni energy bachti nahi ki ek aur level chal sake."
+    },
+    {
+     "q": "Biodegradable aur non-biodegradable me kya farak hai?",
+     "a": "Biodegradable ko microorganisms tod dete hain (kagaz, sabzi ka chhilka); non-biodegradable nahi tootte (plastic, DDT) - isliye pradushan badhata hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,104 +130,314 @@
    ]
   },
   {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Khadya shrankhla me energy ke 10% niyam likhna bhool jaana.",
+    "Samanantar (parallel) shrankhla ka matlab galat likhna: ye wahi producer hote hain jinke aage do ya zyada shrankhlayein chalti hain.",
+    "Ozon ki parat ka chhed sun (CFC) se hota hai - \"sabse bada karak CO2\" likhna galat hai (wo greenhouse gas hai).",
+    "Paryavaran (environment) ko sirf \"ped-paudhe\" likhna - isme jeevit aur nirjeev dono hote hain.",
+    "Waste ke prakar likhne me ek hi udaharan do baar dena."
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Khadya shrankhla: utpadak -> prathmik bhokta -> dvitiyak -> tritiyak",
+    "Energy ka 10% niyam - har step par sirf 10% energy aage jaati hai",
+    "Biodegradable: kagaz, khaady apashisht, kapas; Non-biodegradable: plastic, DDT, glass",
+    "Ozon (O3) parat 15-35 km upar - UV kirano se bachaati hai",
+    "CFC (refrigerator/aerosol) + UV -> ozon ka vibhajan",
+    "Greenhouse gases: CO2, CH4, N2O, water vapour"
+   ]
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Ecosystem",
+     "jeevit (plants/animals) + nirjeev (hawa, paani) ka aapsi talluk"
+    ],
+    [
+     "Utpadak",
+     "hara paudha - khana banata hai"
+    ],
+    [
+     "Bhokta",
+     "khaane wala - herbivore/carnivore/omnivore"
+    ],
+    [
+     "Viyojk (decomposer)",
+     "bacteria, fungi - sade padarth ko mitti banate hain"
+    ],
+    [
+     "Khadya shrankhla",
+     "khana aur energy ka rasta - sada, samanantar bhi ho sakti hai"
+    ],
+    [
+     "Trophic level",
+     "har kadam me ~90% energy loss"
+    ],
+    [
+     "Biological magnification",
+     "pradushak ke jeevon me badhte concentration (DDT, Hg, pesticides)"
+    ],
+    [
+     "Ozon ki parat",
+     "O3, 15-35 km, UV ko rokti hai"
+    ],
+    [
+     "Ozon hole",
+     "CFC aur halogen se - Antarctica par sabse zyada"
+    ],
+    [
+     "Kachre ka prabandhan",
+     "3R - Reduce, Reuse, Recycle"
+    ]
+   ]
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Khadya shrankhla kya hai? (b) Ghaas -> hirn -> sher ka energy flow tay karo.",
+     "a": "(a) Jeevon ki shrankhla jisme khana aur energy ek se doosre tak jaate hain. (b) Ghaas (utpadak) -> hirn (prathmik) -> sher (dvitiyak) - har step par ~10% energy.",
+     "marks": 3
+    },
+    {
+     "q": "Ozon ki parat ka mahatva likho aur uska chhed ka do kaaran likho.",
+     "a": "UV kirano ko rokti hai (cancer, fasalon, aankh ko bachaati hai); kaaran: CFC release (fridge, AC, aerosol) aur halogenated compounds.",
+     "marks": 3
+    },
+    {
+     "q": "Biodegradable aur non-biodegradable me 3 antar likho.",
+     "a": "Tootne ki kshamata, microorganism ka asar, pradushan me yogdan - kagaz vs plastic aur DDT ke udaharan se.",
+     "marks": 3
+    }
+   ]
+  },
+  {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
-       "q": "Oorja ka kitna hissa aage jaata hai?",
+       "q": "Khadya shrankhla ka pehla sadasya?",
+       "options": [
+        "utpadak (paudha)",
+        "shikari",
+        "viyojk",
+        "carnivore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Har trophic level me kitni energy aage jaati hai?",
        "options": [
         "10%",
         "50%",
+        "90%",
         "100%"
        ],
        "answer": 0
       },
       {
-       "q": "Ozone parat humein kis se bachaati hai?",
+       "q": "Ozon ki parat kaun si kirano ko rokti hai?",
        "options": [
-        "UV kirne",
-        "barish",
-        "hawa"
+        "UV",
+        "infrared",
+        "X-ray",
+        "radio"
        ],
        "answer": 0
       },
       {
-       "q": "CFC kaise pahunchta hai?",
+       "q": "Ozon ka chhed kis gas se hota hai?",
        "options": [
-        "fridge/AC se",
-        "ped se",
-        "mitti se"
+        "CFC",
+        "CO2",
+        "O2",
+        "N2"
        ],
        "answer": 0
       },
       {
-       "q": "Plastic kaisa kachra?",
+       "q": "Ye kaun non-biodegradable hai?",
        "options": [
-        "non-biodegradable",
-        "biodegradable",
-        "koi nahi"
+        "plastic",
+        "kagaz",
+        "sabzi ka chhilka",
+        "kapas"
        ],
        "answer": 0
       },
       {
-       "q": "Utpadak kaun?",
+       "q": "Biological magnification kis me hoti hai?",
        "options": [
-        "ghaas",
-        "sher",
-        "bakri"
+        "DDT/pesticide",
+        "paani",
+        "hawa",
+        "mitti"
        ],
        "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "A. Assertion-Reason",
+     "marks": 1,
+     "type": "ar",
      "items": [
       {
-       "q": "Ek food chain likho.",
-       "a": "Ghaas -> tiddi -> mendhak -> saanp."
+       "q": "A: Khadya shrankhla me 4 se zyada sadasya kam milte hain.",
+       "reason": "R: Har level par lagbhag 90% energy kharch ho jaati hai, isliye energy bachti nahi.",
+       "answer": 0,
+       "why": "Dono sahi hain aur sahi vyakhya hai."
       },
       {
-       "q": "3R ka matlab kya hai?",
-       "a": "Reduce, Reuse, Recycle."
+       "q": "A: Ozon ki parat UV kirano se bachaati hai.",
+       "reason": "R: Ozon (O3) UV ko absorb kar leta hai aur O2 me toot jaata hai.",
+       "answer": 0,
+       "why": "Dono sahi hain aur yehi kaam hai."
       },
       {
-       "q": "Greenhouse gas ke 2 naam likho.",
-       "a": "CO2 aur methane."
+       "q": "A: DDT ka concentration shrankhla me badhta jaata hai.",
+       "reason": "R: DDT non-biodegradable hai isliye ye sharir me jama hota rehta hai.",
+       "answer": 0,
+       "why": "Dono sahi hain - isi ko biological magnification kehte hain."
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Ozone parat ka ksharan kaise hota hai - 5 line likho aur bachav batao.",
-       "a": "CFC UV se tootkar chlorine deta hai jo ozone todta hai; AC/fridge ka purana gas safely dispose karo."
+       "q": "Samanantar khadya shrankhla ka ek udaharan likho.",
+       "a": "Ghaas -> gaay aur ghaas -> bakri - dono ek hi utpadak se.",
+       "marks": 2
       },
       {
-       "q": "Kachra prabandhan ke 5 tarike likho.",
-       "a": "Alag karna, compost, recycle, plastic kam, kachra jalaana nahi."
+       "q": "Ek biodegradable aur ek non-biodegradable padarth likho.",
+       "a": "Biodegradable: kagaz; non-biodegradable: plastic.",
+       "marks": 2
       },
       {
-       "q": "Food chain me oorja kam kyun hoti hai - 5 line likho.",
-       "a": "Har level par oorja shwasan, garmi aur kachra me nikal jaati hai - 10% niyam."
+       "q": "Viyojk (decomposer) ka ek kaam likho.",
+       "a": "Sade-galey padarth ko tod kar mitti me poshan wapas karna.",
+       "marks": 2
+      },
+      {
+       "q": "Ozon ki parat ki motai kitni hai?",
+       "a": "Lagbhag 15-35 km upar (stratosphere me).",
+       "marks": 2
+      },
+      {
+       "q": "Zameen par kachra kam karne ka ek upay likho.",
+       "a": "3R ka palan - reduce, reuse, recycle; alag-alag dabba istemal karna.",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "D. Sochne wale sawaal",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek talab me machhliyaan mari aur paani sukh gaya. Food chain par kya asar hoga - 4 line likho.",
-       "a": "Chain tootegi - keede badhenge, pakshi chale jaayenge, santulan bigdega."
+       "q": "(a) Khadya shrankhla ka chitra banayein. (b) Energy ke 10% niyam se samjhao ki shikar ki sankhya kam kyun hoti hai.",
+       "a": "(a) Utpadak -> prathmik -> dvitiyak -> tritiyak. (b) Har step par ~90% energy kharch hoti hai, isliye top-level ke jeev (shikari) kam sankhya me hote hain - warna khana kam pad jaayega.",
+       "marks": 3
       },
       {
-       "q": "Tumhare school me plastic kam karne ke 3 kadam likho.",
-       "a": "Steel bottle, kapde ka thaila, kagaz ka lifafa."
+       "q": "(a) Ozon ki parat kya hai? (b) Uska mahatva likho. (c) Uske khatre ka kaaran likho.",
+       "a": "(a) 15-35 km upar O3 ki parat. (b) UV kirano ko rok kar log, fasalein aur samudri jeevon ko bachaati hai. (c) CFC (refrigerator, AC, aerosol) - UV se toot kar chlorin mukta karta hai.",
+       "marks": 3
+      },
+      {
+       "q": "Pradushan (pollution) ke teen prakar likho aur har ek ka ek kaaran likho.",
+       "a": "Vaayu (vehicles, factory), jal (sewage, industrial waste), mitti (plastic, pesticide), sath hi dhwani pradushan.",
+       "marks": 3
+      },
+      {
+       "q": "Waste management ke 3R samjhao ek-ek udaharan se.",
+       "a": "Reduce - kam istemal (plastic bag ke bajay kapde ka thaila); Reuse - dobara istemal (plastic ka dabba); Recycle - naya banane ke liye bhejna (kagaz, kanch, dhatu).",
+       "marks": 3
+      },
+      {
+       "q": "Khadya shrankhla me manushya ka sthan kya hai aur iska kya asar hota hai?",
+       "a": "Manushya omnivore hai - kai trophic level par aata hai (sabzi + gosht). Isliye uska prabhav bahut zyada hai; agar manushya khatam ho jaaye to shrankhla bikhar jaayegi.",
+       "marks": 3
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya",
+     "marks": 5,
+     "type": "qa",
+     "items": [
+      {
+       "q": "(a) Ecosystem kya hai? (b) Iske jeevit aur nirjeev bhaag likho. (c) Khadya shrankhla aur uske samanantar rup ka varnan karo.",
+       "a": "(a) Jeevit aur nirjeev ka aapsi talluk ka kshetra. (b) Jeevit: paudhe, jaanvar, microorganism; nirjeev: hawa, paani, mitti, suraj ki roshni. (c) Utpadak -> bhokta -> viyojk; ek hi utpadak se kai shrankhlayein bhi ban sakti hain (samanantar).",
+       "marks": 5
+      },
+      {
+       "q": "(a) Ozon ki parat ke khatre ka kaaran samjhao. (b) Uska prabhav likho. (c) Bachav ke do upay likho.",
+       "a": "(a) CFC aur halogen gas UV se toot kar ozon ko tod dete hain. (b) UV badhti hai - twacha ka cancer, cataract, fasalon aur plankton par bura asar. (c) CFC-mukt fridge/aerosol istemal karo, Montreal Protocol ka palan karo.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Kachre ke prabandhan ke 4 tarike likho. (b) Plastic ka kam istemal kyun zaroori hai? (c) Ek vyakti kya kar sakta hai - teen bindu likho.",
+       "a": "(a) 3R + compost/landfill/incineration. (b) Non-biodegradable hai, mitti aur jal pradushan karta hai aur jaanvaron ko maar deta hai. (c) Kapde ka thaila, alag-alag kachra, plastic ke bajay steel/kach kaistamal.",
+       "marks": 5
+      }
+     ]
+    },
+    {
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case: Talab aur gaon ka kachra",
+       "passage": "Ek gaon ke talab me log kachra daalne lage. Kuch saal baad machhliyan kam hone lagi aur paani me gandh aane lagi. Gaon ke bachchon ne talab ke kinare plastic ki thailiyan aur khaane ke chhilke dekhe.",
+       "sub": [
+        {
+         "q": "(a) Khaane ke chhilke kis prakar ka kachra hai?",
+         "a": "Biodegradable - microorganisms tode dete hain aur mitti me poshan ban jaata hai.",
+         "marks": 1
+        },
+        {
+         "q": "(b) Plastic se machhliyan kyun kam hui?",
+         "a": "Plastic non-biodegradable hai - paani me oxygen kam hoti hai aur machhliyan plastic kha kar mar jaati hain; yahi biological magnification ka kaaran bhi hai.",
+         "marks": 1
+        },
+        {
+         "q": "(c) Paani ki gandh ka kya kaaran hai?",
+         "a": "Sade kachre ke viyojan se gandhi gas (H2S) banti hai aur oxygen kam hoti hai.",
+         "marks": 1
+        },
+        {
+         "q": "(d) Gaon ko ek surakshit tarika batao.",
+         "a": "Gedda (pit) compost banao aur jalao nahi; plastic ke liye alag sangrah aur recycling; talab ke kinare shramdaan se safai.",
+         "marks": 1
+        }
+       ],
+       "marks": 4
       }
      ]
     }
@@ -217,5 +449,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: 10% niyam aur ozone ke sawaal har saal aate hain - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

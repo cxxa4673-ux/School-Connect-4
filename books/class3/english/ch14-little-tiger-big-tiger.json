@@ -23,6 +23,16 @@
    "text": "Every evening his mother taught him to walk quietly."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tiger ki maa ne use kya sikhaya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"Sound is your enemy,\" she said. \"Step like a leaf.\""
   },
@@ -35,6 +45,20 @@
    "text": "One night he saw a deer drinking water."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The little tiger learnt to walk ___   (a) quietly  (b) loudly  (c) fast",
+     "a": "quietly"
+    },
+    {
+     "q": "He taught the same step to his ___   (a) sister  (b) father  (c) friend",
+     "a": "sister"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "He walked slowly, slowly - and then he tasted his first hunt."
   },
@@ -43,17 +67,22 @@
    "text": "His mother was proud. \"Now you know the first rule of the forest,\" she said."
   },
   {
-   "type": "p",
-   "text": "The next morning, the little tiger taught his own little sister the same step."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Tiger ki maa ne use kya sikhaya?",
-    "Chhote tiger ne practice kaise ki?",
-    "Agli subah usne kya kiya?"
+    {
+     "q": "Chhote tiger ne practice kaise ki?",
+     "a": ""
+    },
+    {
+     "q": "Agli subah usne kya kiya?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "The next morning, the little tiger taught his own little sister the same step."
   },
   {
    "type": "box",
@@ -81,29 +110,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The little tiger learnt to walk ___",
-       "options": [
-        "quietly",
-        "loudly",
-        "fast"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Who was proud of the little tiger?",
        "options": [
         "his mother",
         "the deer",
         "the forest"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "He taught the same step to his ___",
-       "options": [
-        "sister",
-        "father",
-        "friend"
        ],
        "answer": 0
       }
@@ -139,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Practice se koi bhi hunar aata hai - roz thoda abhyas karo."
   }
- ]
+ ],
+ "board_layer": true
 }

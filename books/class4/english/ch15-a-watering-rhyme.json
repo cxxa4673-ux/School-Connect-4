@@ -19,6 +19,16 @@
    "text": "Water the flowers, water the trees,"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Paudhon ko paani kab dena chahiye?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "water the plants in the morning breeze."
   },
@@ -27,12 +37,40 @@
    "text": "Little by little, not too much,"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "We should water plants ___   (a) little by little  (b) all at once  (c) once a month",
+     "a": "little by little"
+    },
+    {
+     "q": "Plants stay green if we care for them ___   (a) every day  (b) never  (c) once a year",
+     "a": "every day"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "the roots like the water's gentle touch."
   },
   {
    "type": "p",
    "text": "If you care for them every day,"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Zyada paani dene se kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Tum ghar me kaun se paudhon ko paani dete ho?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -45,15 +83,6 @@
     "roots - jaadein",
     "gentle - narm",
     "fresh - taaza"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Paudhon ko paani kab dena chahiye?",
-    "Zyada paani dene se kya hota hai?",
-    "Tum ghar me kaun se paudhon ko paani dete ho?"
    ]
   },
   {
@@ -81,29 +110,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "We should water plants ___",
-       "options": [
-        "little by little",
-        "all at once",
-        "once a month"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The ___ like the water's gentle touch.",
        "options": [
         "roots",
         "flowers",
         "birds"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Plants stay green if we care for them ___",
-       "options": [
-        "every day",
-        "never",
-        "once a year"
        ],
        "answer": 0
       }
@@ -139,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Paudhon ki dekhbhal roz karo - paani aur pyaar dono."
   }
- ]
+ ],
+ "board_layer": true
 }

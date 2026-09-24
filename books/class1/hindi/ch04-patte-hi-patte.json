@@ -19,6 +19,16 @@
    "text": "Ped par tarah-tarah ke patte (leaves)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Ped par tarah-tarah ke patte (leaves). Patte hare (green) - kuch peele bhi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Patte hare (green) - kuch peele bhi."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Ped par tarah-tarah ke patte (leaves). Patte hare (green) - kuch peele bhi."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Ped par tarah-tarah ke patte (leaves). Patte hare (green) - kuch peele bhi."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: patte chhu kar dekho - chehra aankh se dekho."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi (goldilocks zone)."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Prithvi par jeevan kyun hai? (2 karan likho)",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vayumandal (atmosphere) ki parat: troposphere, stratosphere, mesosphere, thermosphere, exosphere."
   },
@@ -31,12 +41,40 @@
    "text": "Paani hi jeevan ka aadhar hai - 71% prithvi par paani, par meetha paani sirf 3%."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Prithvi suraj se kaun se sthan par?   (a) teesre  (b) pehle  (c) doosre",
+     "a": "teesre"
+    },
+    {
+     "q": "Prithvi ka tilt kitna?   (a) 23.5°  (b) 45°  (c) 90°",
+     "a": "23.5°"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Greenhouse gases (CO2, methane) prithvi ko garam rakhte hain - par zyada hone se global warming."
   },
   {
    "type": "p",
    "text": "Prithvi ka jhukkar (tilt) 23.5° hai - isi se mausam aur ritu badalte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ozone parat ka kaam kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Greenhouse effect kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Prithvi par jeevan kyun hai? (2 karan likho)",
-    "Ozone parat ka kaam kya hai?",
-    "Greenhouse effect kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Water audit",
@@ -106,29 +135,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Prithvi suraj se kaun se sthan par?",
-       "options": [
-        "teesre",
-        "pehle",
-        "doosre"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Ozone parat kis parat me hai?",
        "options": [
         "stratosphere",
         "troposphere",
         "mesosphere"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Prithvi ka tilt kitna?",
-       "options": [
-        "23.5°",
-        "45°",
-        "90°"
        ],
        "answer": 0
       }
@@ -164,5 +175,6 @@
    "title": "Yaad rakho",
    "text": "Prithvi ek hi hai - ise sambhal kar rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

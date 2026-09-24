@@ -15,8 +15,26 @@
    "text": "Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai."
+  },
+  {
    "type": "p",
    "text": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
+    }
+   ]
   },
   {
    "type": "p",
@@ -86,10 +104,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -113,37 +133,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
-      },
       {
        "q": "Paath ka ek pramukh bindu likho.",
-       "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Apne shabdon me likho: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya.",
+       "marks": 2
+      },
       {
        "q": "Paath ka saar 6-8 line me likho.",
-       "a": "Saar: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya."
+       "a": "Saar: Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya.",
+       "marks": 2
       },
       {
        "q": "Ise aaj ke samaj se jodo (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Is vishay par apna anubhav ya vichaar likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -155,5 +167,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ka samay (time) pehchan kar likho."
   }
- ]
+ ],
+ "board_layer": true
 }

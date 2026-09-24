@@ -15,6 +15,16 @@
    "text": "Petrol khatam ho gaya to? Socho - gaadiyan, karkhane, bijli!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Renewable energy ke 2 udaharan do.",
+     "a": "Solar aur wind (hawa)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Petrol, diesel, koyla aur gas - inhe jeevashm eendhan (fossil fuels) kehte hain. Ye zameen ke andar se nikalte hain."
   },
@@ -121,10 +131,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Renewable energy ke 2 udaharan do.",
-       "a": "Solar aur wind (hawa)."
-      },
-      {
        "q": "Eendhan bachane ka ek tarika batao.",
        "a": "Cycle se jaana, bijli band rakhna."
       }
@@ -147,5 +153,6 @@
    "title": "Yaad rakho",
    "text": "Eendhan bachao - warna aane wale ke paas kuch nahi bachega."
   }
- ]
+ ],
+ "board_layer": true
 }

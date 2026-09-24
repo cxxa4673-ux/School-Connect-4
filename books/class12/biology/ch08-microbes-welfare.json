@@ -15,12 +15,30 @@
    "text": "Microbes in Human Welfare - board pattern: concept + diagram + short answer."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai."
+  },
+  {
    "type": "p",
    "text": "Sukshmjeev (microbes) - dhoomrapaan (invisible) par bahut upyogi."
   },
   {
    "type": "p",
    "text": "Ghar me: dahi, achaar, idli, dosa, cheese, bread - microbes se."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sewage treatment ke 2 charan likho.",
+     "a": "Primary (physical) aur secondary (biological)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Biogas (gobar gas) - Methanogens se."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Mycorrhiza kya hai?",
+     "a": "Fungus aur paudhe ka sahayogi sambandh."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Biocontrol - keede ka dushman jeev (ladybird, Bacillus thuringiensis)."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Mushroom aur spirulina - poshak khana."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Bio-khaad ke fayde likho (4 line).",
+     "a": "Chemical khaad kam, mitti swasth."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +201,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Sewage treatment ke 2 charan likho.",
-       "a": "Primary (physical) aur secondary (biological)."
-      },
       {
        "q": "Biocontrol ka udaharan.",
-       "a": "Ladybird se aphid control."
+       "a": "Ladybird se aphid control.",
+       "marks": 2
       },
       {
-       "q": "Mycorrhiza kya hai?",
-       "a": "Fungus aur paudhe ka sahayogi sambandh."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Sukshmjeevon ke 4 upyog likho (ghar aur udyog).",
-       "a": "Apne shabdon me likho: Sukshmjeev (microbes) - dhoomrapaan (invisible) par bahut upyogi. Ghar me: dahi, achaar, idli, dosa, cheese, bread - microbes se."
+       "a": "Apne shabdon me likho: Sukshmjeev (microbes) - dhoomrapaan (invisible) par bahut upyogi. Ghar me: dahi, achaar, idli, dosa, cheese, bread - microbes se.",
+       "marks": 2
       },
       {
        "q": "Biogas banne ki prakriya likho (5 line).",
-       "a": "Anaerobic fermentation se methane."
+       "a": "Anaerobic fermentation se methane.",
+       "marks": 2
       },
       {
-       "q": "Bio-khaad ke fayde likho (4 line).",
-       "a": "Chemical khaad kam, mitti swasth."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Ghar me dahi jamane ka tarika likho (5 line).",
-       "a": "Warm milk + starter culture."
+       "a": "Warm milk + starter culture.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +235,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: microbe-utpad ki jodi yaad rakho - table me likhna sabse aasan."
   }
- ]
+ ],
+ "board_layer": true
 }

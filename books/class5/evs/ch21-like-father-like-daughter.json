@@ -19,25 +19,54 @@
    "text": "Rajasthan ke ek gaon me Laxmi rehti thi. Uske papa kheti karte the."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Laxmi ke papa kya kaam karte the?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Laxmi unke saath khet jaa kar paani deti aur pashu charane le jaati."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Laxmi ke papa kya karte the?   (a) kheti  (b) dukan  (c) school",
+     "a": "kheti"
+    },
+    {
+     "q": "Gaon ki soch kaise badli?   (a) Laxmi ke kaam se  (b) toofan se  (c) bazaar se",
+     "a": "Laxmi ke kaam se"
+    }
+   ]
   },
   {
    "type": "p",
    "text": "Gaon me kaha jaata tha ki ladkiyan kheti nahi kar sakti. Par Laxmi ne mushkil kaam seekh liya."
   },
   {
-   "type": "p",
-   "text": "Ek din camp me usne kaha, \"Main kheti kar sakti hoon.\" Ab wo khud fasal ugati hai aur doosri ladkiyon ko bhi sikhati hai."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Laxmi ke papa kya kaam karte the?",
-    "Laxmi ne kya-kya seekha?",
-    "Gaon ki soch kaise badli?"
+    {
+     "q": "Laxmi ne kya-kya seekha?",
+     "a": ""
+    },
+    {
+     "q": "Gaon ki soch kaise badli?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Ek din camp me usne kaha, \"Main kheti kar sakti hoon.\" Ab wo khud fasal ugati hai aur doosri ladkiyon ko bhi sikhati hai."
   },
   {
    "type": "box",
@@ -64,29 +93,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Laxmi ke papa kya karte the?",
-       "options": [
-        "kheti",
-        "dukan",
-        "school"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Laxmi ne kya seekha?",
        "options": [
         "kheti ka kaam",
         "gaana",
         "dance"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Gaon ki soch kaise badli?",
-       "options": [
-        "Laxmi ke kaam se",
-        "toofan se",
-        "bazaar se"
        ],
        "answer": 0
       }
@@ -122,5 +133,6 @@
    "title": "Yaad rakho",
    "text": "Ladka-ladki ka farak kaam me nahi hota."
   }
- ]
+ ],
+ "board_layer": true
 }

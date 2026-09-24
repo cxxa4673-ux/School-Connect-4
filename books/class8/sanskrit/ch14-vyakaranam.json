@@ -19,6 +19,16 @@
    "text": "Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah). Svar sandhi, vyanjan sandhi, visarg sandhi."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Svar sandhi, vyanjan sandhi, visarg sandhi."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah). Svar sandhi, vyanjan sandhi, visarg sandhi."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Sandhi - do shabd milkar ek (vidya + alayah = vidyalayah). Svar sandhi, vyanjan sandhi, visarg sandhi."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 5 sandhi likh kar vichchhed karo."
   }
- ]
+ ],
+ "board_layer": true
 }

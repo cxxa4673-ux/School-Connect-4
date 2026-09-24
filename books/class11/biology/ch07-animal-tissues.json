@@ -15,6 +15,14 @@
    "text": "Structural Organisation in Animals - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous)."
   },
@@ -23,12 +31,32 @@
    "text": "Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Striated muscle ka ek gun likho.",
+     "a": "Ichchha se chalta hai (voluntary)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sanyojak uttak: kasth (bone), upastiy (cartilage), rakt (blood), vasa (adipose)."
   },
   {
    "type": "p",
    "text": "Manspeshi uttak: rekhadar (striated), chikna (smooth), hriday (cardiac)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Jaanwaron ke 4 uttak aur unka kaam likho.",
+     "a": "Epithelial, connective, muscular, nervous."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +127,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +183,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Epithelial uttak ka kaam likho.",
-       "a": "Raksha, shoshan, sraav."
-      },
-      {
-       "q": "Striated muscle ka ek gun likho.",
-       "a": "Ichchha se chalta hai (voluntary)."
+       "a": "Raksha, shoshan, sraav.",
+       "marks": 2
       },
       {
        "q": "Kainchua kheti me kaise madad karta hai?",
-       "a": "Mitti ko urod (porous) aur upjaoo banata hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Jaanwaron ke 4 uttak aur unka kaam likho.",
-       "a": "Epithelial, connective, muscular, nervous."
+       "a": "Mitti ko urod (porous) aur upjaoo banata hai.",
+       "marks": 2
       },
       {
        "q": "Kainchua ka shaaririk varnan 6 line me likho.",
-       "a": "Segments, clitellum, setae."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Segments, clitellum, setae.",
+       "marks": 2
+      },
       {
        "q": "Manav shareer ke 5 tantra likho aur kaam batao.",
-       "a": "Pachan, shaans, hriday-vahika, tantrika, asthi."
+       "a": "Pachan, shaans, hriday-vahika, tantrika, asthi.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +217,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: chaar uttak + unke udaharan - sabse zyada poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

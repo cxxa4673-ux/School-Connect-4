@@ -27,6 +27,20 @@
    "text": "Ginti (counting) ka mazedaar abhyas."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Manushya ke kitne pair?",
+     "a": ""
+    },
+    {
+     "q": "Makdi ke kitne pair?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pair (jodi) ka matlab - do cheezein saath."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Manushya ke kitne pair?",
-    "Makdi ke kitne pair?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: ginti likh kar abhyas karo."
   }
- ]
+ ],
+ "board_layer": true
 }

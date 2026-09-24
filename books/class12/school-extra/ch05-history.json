@@ -23,6 +23,16 @@
    "text": "Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mauryan raajya ki 2 visheshata.",
+     "a": "Kendra-shashan, adhyaksh praja ki suraksha."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mauryan aur Gupta kaal - shasan, kanoon aur sanskriti."
   },
@@ -166,10 +176,6 @@
       {
        "q": "Akbar ki niti ka ek udaharan.",
        "a": "Sulah-kul aur mansabdari."
-      },
-      {
-       "q": "Mauryan raajya ki 2 visheshata.",
-       "a": "Kendra-shashan, adhyaksh praja ki suraksha."
       }
      ]
     },
@@ -207,5 +213,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: ghatna ke saath saal (date) likho - itihaas me dates ke marks hote hain."
   }
- ]
+ ],
+ "board_layer": true
 }

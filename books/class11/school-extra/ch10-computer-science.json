@@ -23,6 +23,16 @@
    "text": "Software: system (OS) aur application (MS Word, browser)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Variable kya hai?",
+     "a": "Naam wali jagah (memory) jisme value rehti hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Python ke mul (basics): variable, data type, input/output."
   },
@@ -33,6 +43,16 @@
   {
    "type": "p",
    "text": "Control: if-else, loop (for, while)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Python me 1 se 10 tak ka sum nikaalne ka program likho.",
+     "a": "for/while loop se sum."
+    }
+   ]
   },
   {
    "type": "p",
@@ -164,10 +184,6 @@
        "a": "System aur application."
       },
       {
-       "q": "Variable kya hai?",
-       "a": "Naam wali jagah (memory) jisme value rehti hai."
-      },
-      {
        "q": "LAN aur WAN me farak.",
        "a": "Chhota kshetra vs bada kshetra."
       }
@@ -176,10 +192,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Python me 1 se 10 tak ka sum nikaalne ka program likho.",
-       "a": "for/while loop se sum."
-      },
       {
        "q": "Input aur output ka udaharan likho.",
        "a": "input() aur print()."
@@ -207,5 +219,6 @@
    "title": "Yaad rakho",
    "text": "Exam tip: program likhne ke baad output bhi likho - warna marks kat te hain."
   }
- ]
+ ],
+ "board_layer": true
 }

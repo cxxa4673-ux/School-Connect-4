@@ -15,6 +15,14 @@
    "text": "Part B - Geography"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal)."
   },
@@ -23,12 +31,32 @@
    "text": "Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Open cast mining kya hai?",
+     "a": "Upar ki mitti hata kar khanij nikalna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khanij ka nikalna: khula (open cast), surang (shaft) aur drilling - har tarika alag."
   },
   {
    "type": "p",
    "text": "Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Khanij bachane ke 5 tarike likho.",
+     "a": "Dobara use (recycle), bachat, alternative, kanoon, jaagrukta."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -154,28 +184,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Open cast mining kya hai?",
-       "a": "Upar ki mitti hata kar khanij nikalna."
-      },
       {
        "q": "Biogas kya hai?",
-       "a": "Gobar/kaachre se bani gas."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Khanij bachane ke 5 tarike likho.",
-       "a": "Dobara use (recycle), bachat, alternative, kanoon, jaagrukta."
+       "a": "Gobar/kaachre se bani gas.",
+       "marks": 2
       },
       {
        "q": "Naye urja srot kyun zaroori hain - 5 line.",
-       "a": "Parmpragat srot khatm hone wale aur pradushit hain."
+       "a": "Parmpragat srot khatm hone wale aur pradushit hain.",
+       "marks": 2
       }
      ]
     }
@@ -187,5 +208,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: khanij ke naam + urja ke srot - table banake yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Statistics - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Aankde (data) ka sankalan aur vargikaran (grouping) - varg (class) aur aavritti (frequency)."
   },
   {
    "type": "p",
    "text": "Madhya (mean) = sum f x / sum f."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Median ka matlab likho.",
+     "a": "Aankdon ke beech ka maan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Prasar (range) = adhiktam - nyuntam maan."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Aankde 4, 6, 8, 10, 12 ka mean, variance aur SD nikaalo.",
+     "a": "Mean 8; variance 8; SD = 2.83."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Madhya vichalan (mean deviation) = sum |x - mean| / n."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Chaal gunank (coefficient of variation) = (SD / mean) x 100 - tulna ke liye."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Vargit aankdon me mean nikaalne ka tarika likho.",
+     "a": "Mid-value x frequency ka jod / kul frequency."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +201,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Median ka matlab likho.",
-       "a": "Aankdon ke beech ka maan."
-      },
-      {
        "q": "Aankde 5, 5, 6, 7, 9 ka mode?",
-       "a": "5."
+       "a": "5.",
+       "marks": 2
       },
       {
        "q": "Variance ka unit?",
-       "a": "Aankdon ke unit ka varg."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Aankde 4, 6, 8, 10, 12 ka mean, variance aur SD nikaalo.",
-       "a": "Mean 8; variance 8; SD = 2.83."
+       "a": "Aankdon ke unit ka varg.",
+       "marks": 2
       },
       {
        "q": "Do class ke score ka CV nikaal kar batao kiska falg (spread) zyada hai.",
-       "a": "CV = SD/mean x 100 se tulna."
+       "a": "CV = SD/mean x 100 se tulna.",
+       "marks": 2
       },
       {
-       "q": "Vargit aankdon me mean nikaalne ka tarika likho.",
-       "a": "Mid-value x frequency ka jod / kul frequency."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Apni class ke 10 doston ki unchai naapo aur mean, median nikaalo.",
-       "a": "Mean ka arth: sum f x / sum f."
+       "a": "Mean ka arth: sum f x / sum f.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +235,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: mean, variance, SD, CV - chaaron ke sutra ek saath yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -23,6 +23,16 @@
    "text": "Noun (sangya): naam - jaise Rama, jaipur, kitaab, himmat."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Noun ke 3 udaharan likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pronoun (sarvanam): naam ki jagah - he, she, it, they, we."
   },
@@ -35,12 +45,40 @@
    "text": "Adjective (visheshan): gun batata hai - brave, green, three."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "\"She\" kya hai?   (a) pronoun  (b) noun  (c) verb",
+     "a": "pronoun"
+    },
+    {
+     "q": "Kal (yesterday) kaun sa time?   (a) past  (b) present  (c) future",
+     "a": "past"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Tense (samay): present (vah padhta hai), past (usne padha), future (woh padhega)."
   },
   {
    "type": "p",
    "text": "Punctuation: capital letter, full stop, comma, question mark aur apostrophe - inhe sahi lagao."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Verb kya batata hai?",
+     "a": ""
+    },
+    {
+     "q": "Sentence ka kram kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -84,15 +122,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Noun ke 3 udaharan likho.",
-    "Verb kya batata hai?",
-    "Sentence ka kram kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Grammar in story",
@@ -118,29 +147,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "\"She\" kya hai?",
-       "options": [
-        "pronoun",
-        "noun",
-        "verb"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Padhna kya hai?",
        "options": [
         "verb",
         "noun",
         "adjective"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kal (yesterday) kaun sa time?",
-       "options": [
-        "past",
-        "present",
-        "future"
        ],
        "answer": 0
       },
@@ -202,5 +213,6 @@
    "title": "Yaad rakho",
    "text": "Grammar practice se aata hai - roz likho."
   }
- ]
+ ],
+ "board_layer": true
 }

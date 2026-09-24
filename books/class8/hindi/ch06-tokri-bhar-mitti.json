@@ -19,6 +19,16 @@
    "text": "Ek tokri bhar mitti ki kahani - mehnat aur dhairya."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Ek tokri bhar mitti ki kahani - mehnat aur dhairya. Bade kaam chhote-chhote prayason se bante hain."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bade kaam chhote-chhote prayason se bante hain."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Ek tokri bhar mitti ki kahani - mehnat aur dhairya. Bade kaam chhote-chhote prayason se bante hain."
-      },
-      {
        "q": "Paath ka ek pramukh bindu likho.",
        "a": "Apne shabdon me likho: Ek tokri bhar mitti ki kahani - mehnat aur dhairya. Bade kaam chhote-chhote prayason se bante hain."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: seekh ek line me likho - saaf dikhega."
   }
- ]
+ ],
+ "board_layer": true
 }

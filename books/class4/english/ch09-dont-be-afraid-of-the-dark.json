@@ -19,6 +19,16 @@
    "text": "Do not fear the dark, my dear,"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Raat me aasmaan par kya dikhta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "the moon and stars are always near."
   },
@@ -27,12 +37,40 @@
    "text": "The little lamp beside your bed"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "In the dark, the ___ and stars are near.   (a) moon  (b) sun  (c) rain",
+     "a": "moon"
+    },
+    {
+     "q": "After night comes the ___   (a) morning  (b) winter  (c) rain",
+     "a": "morning"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "will shine like sunshine on your head."
   },
   {
    "type": "p",
    "text": "Close your eyes and count to ten -"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Andhere se darna kyun nahi chahiye?",
+     "a": ""
+    },
+    {
+     "q": "Raat me tum kya karte ho?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -45,15 +83,6 @@
     "lamp - chhoti batti",
     "near - paas",
     "morning - subah"
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Raat me aasmaan par kya dikhta hai?",
-    "Andhere se darna kyun nahi chahiye?",
-    "Raat me tum kya karte ho?"
    ]
   },
   {
@@ -81,29 +110,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "In the dark, the ___ and stars are near.",
-       "options": [
-        "moon",
-        "sun",
-        "rain"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The child has a little ___ near the bed.",
        "options": [
         "lamp",
         "kite",
         "cat"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "After night comes the ___",
-       "options": [
-        "morning",
-        "winter",
-        "rain"
        ],
        "answer": 0
       }
@@ -139,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Andhera sirf roshni ki kami hai - darr ki cheez nahi."
   }
- ]
+ ],
+ "board_layer": true
 }

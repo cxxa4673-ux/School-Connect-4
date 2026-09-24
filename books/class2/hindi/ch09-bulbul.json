@@ -27,6 +27,20 @@
    "text": "Pakshi subah gaana shuru karte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bulbul ka geet kaisa?",
+     "a": ""
+    },
+    {
+     "q": "Pakshiyon ki madad kaise karein?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pakshiyon ko dana aur paani dena."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bulbul ka geet kaisa?",
-    "Pakshiyon ki madad kaise karein?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: pakshiyon ke naam yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

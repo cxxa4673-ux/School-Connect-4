@@ -19,6 +19,16 @@
    "text": "Fasal (crop) ke katne par manaye jaane wale tyohaar."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Fasal katne ka tyohaar kya dikhata hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Baisakhi (Punjab), Pongal (Tamil Nadu), Bihu (Assam), Onam (Kerala)."
   },
@@ -31,12 +41,40 @@
    "text": "Tyohaar se ekta (unity) - poora desh milta hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Baisakhi kis rajya ka?   (a) Punjab  (b) Kerala  (c) Assam",
+     "a": "Punjab"
+    },
+    {
+     "q": "Tyohaar se kya badhta hai?   (a) ekta  (b) jhagda  (c) bhookh",
+     "a": "ekta"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Fasal ke saath mausam (weather) ka sambandh."
   },
   {
    "type": "p",
    "text": "Anna (food) ka samman aur tyohaar ka mahatva."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "4 tyohaar aur rajya likho.",
+     "a": ""
+    },
+    {
+     "q": "Kisan ka mahatva?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Fasal katne ka tyohaar kya dikhata hai?",
-    "4 tyohaar aur rajya likho.",
-    "Kisan ka mahatva?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Harvest list",
@@ -106,29 +135,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Baisakhi kis rajya ka?",
-       "options": [
-        "Punjab",
-        "Kerala",
-        "Assam"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Onam kis rajya me?",
        "options": [
         "Kerala",
         "Bihar",
         "Gujarat"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Tyohaar se kya badhta hai?",
-       "options": [
-        "ekta",
-        "jhagda",
-        "bhookh"
        ],
        "answer": 0
       }
@@ -177,5 +188,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: tyohaar-rajya ki jodi yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

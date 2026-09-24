@@ -15,12 +15,30 @@
    "text": "Awaaz ka safar - tarang, aavritti aur pratidhwani."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega."
+  },
+  {
    "type": "p",
    "text": "Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi."
   },
   {
    "type": "p",
    "text": "Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Decibel kis liye?",
+     "a": "Awaaz ki tezai naapne ke liye."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Sound ki chaal hawa me ~343 m/s, paani me ~1500 m/s, loha me ~5000 m/s."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek vyakti 1.5 s baad echo sunta hai. Doori nikaalo (v = 343 m/s).",
+     "a": "d = 343 x 1.5 / 2 lagbhag 257 m."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pratidhwani (echo): sound ko ja kar wapas aane me 0.1 s se zyada lage - isliye 17 m se zyada doori chahiye."
   },
   {
    "type": "p",
    "text": "Awaaz ke gun: uchchata (pitch - aavritti se), pravartan (loudness - aamplitude se), gunvatta (timbre)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek school me 100 dB ka shor hai. Kya yeh surakshit hai? Kaaran likho.",
+     "a": "Nahi - 80 dB se zyada shor kaan ki sunne ki shakti kam kar deta hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,10 +147,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -163,49 +203,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Kisi khali kamre ya pahadi ke paas taali baja kar pratidhwani suno. Samay naap kar doori nikaalo (d = v x t / 2).  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun ultrasonic se saafai hoti hai? 4 line likho.",
+         "a": "Ultrasonic tarang geeli gandagi ko hila kar alag kar deti hai - jaise jewellery cleaning.",
+         "marks": 2
+        },
+        {
+         "q": "Sonar kaise kaam karta hai - 5 line likho.",
+         "a": "Ultrasound bhejte hain, pratidhwani ka samay naapte hain, d = vt/2 se gehrai.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Sound ki chaal sabse tez kis me?",
-       "a": "Thos (loha) me."
+       "a": "Thos (loha) me.",
+       "marks": 2
       },
       {
        "q": "Echo ke liye kam se kam doori?",
-       "a": "17 m (approx)."
+       "a": "17 m (approx).",
+       "marks": 2
       },
-      {
-       "q": "Decibel kis liye?",
-       "a": "Awaaz ki tezai naapne ke liye."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Sound ki 4 khaas baatein likho.",
-       "a": "Mechanical wave, madhyam chahiye, 343 m/s hawa me, 20-20000 Hz shruti."
-      },
-      {
-       "q": "Ek vyakti 1.5 s baad echo sunta hai. Doori nikaalo (v = 343 m/s).",
-       "a": "d = 343 x 1.5 / 2 lagbhag 257 m."
-      },
-      {
-       "q": "Sonar kaise kaam karta hai - 5 line likho.",
-       "a": "Ultrasound bhejte hain, pratidhwani ka samay naapte hain, d = vt/2 se gehrai."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek school me 100 dB ka shor hai. Kya yeh surakshit hai? Kaaran likho.",
-       "a": "Nahi - 80 dB se zyada shor kaan ki sunne ki shakti kam kar deta hai."
-      },
-      {
-       "q": "Kyun ultrasonic se saafai hoti hai? 4 line likho.",
-       "a": "Ultrasonic tarang geeli gandagi ko hila kar alag kar deti hai - jaise jewellery cleaning."
+       "a": "Mechanical wave, madhyam chahiye, 343 m/s hawa me, 20-20000 Hz shruti.",
+       "marks": 2
       }
      ]
     }
@@ -217,5 +257,6 @@
    "title": "Yaad rakho",
    "text": "Sound ke liye madhyam zaroori hai - nirvayat me khamoshi."
   }
- ]
+ ],
+ "board_layer": true
 }

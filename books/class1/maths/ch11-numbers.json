@@ -15,8 +15,36 @@
    "text": "Chalisa, pachaas, saath... ab hum 50 se 100 tak pahunchenge. Bade numbers bhi aasan lagenge!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "99 ke baad kaun sa number aata hai?   (a) 98  (b) 100  (c) 101",
+     "a": "100"
+    },
+    {
+     "q": "70 me kaun sa anka ikai ka hai?   (a) 7  (b) 0  (c) 10",
+     "a": "0"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "50 ke baad bhi ginti isi tarah chalti hai - 10-10 ke jhund banate jao. 5 jhund aur 6 alag ka matlab 56. Saikda 100 hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "75 me kitni dahaiyan hain?",
+     "a": ""
+    },
+    {
+     "q": "Sabse bada do anka wala number kaun hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "objects",
@@ -74,15 +102,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "99 ke baad kaun sa number aata hai?",
-    "75 me kitni dahaiyan hain?",
-    "Sabse bada do anka wala number kaun hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Sau tak ginti",
@@ -107,15 +126,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "99 ke baad kaun sa number aata hai?",
-       "options": [
-        "98",
-        "100",
-        "101"
-       ],
-       "answer": 1
-      },
-      {
        "q": "100 me kitne anka hote hain?",
        "options": [
         "1",
@@ -123,15 +133,6 @@
         "3"
        ],
        "answer": 2
-      },
-      {
-       "q": "70 me kaun sa anka ikai ka hai?",
-       "options": [
-        "7",
-        "0",
-        "10"
-       ],
-       "answer": 1
       }
      ]
     },
@@ -181,5 +182,6 @@
    "title": "Yaad rakho",
    "text": "100 = 10 dahaiyan. 99 sau se ek kam hai. Do anka wale numbers me dahai aur ikai hoti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "The Living World - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Jeev (living) aur nirjeev (non-living) me farak: vriddhi, janan, upachar, uttejya-anukriya."
   },
   {
    "type": "p",
    "text": "Jeevon ka vargikaran (classification) - aakar, sanrachna aur vansh (evolution) ke aadhar par."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Jeev ke lakshan likho.",
+     "a": "Janan, vriddhi, upachar, uttejya-anukriya."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "DVinary naamkaran (binomial nomenclature): Genus + species - jaise Homo sapiens."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Vargikaran ki saato ikaiyaan kram se likho (udaharan ke saath).",
+     "a": "Species, genus, family, order, class, phylum, kingdom."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Taksonomi (taxonomy) aur sistmatik (systematics) me farak - ek pehchaan, doosra vansh ke saath."
   },
   {
    "type": "p",
    "text": "Sangrah (herbarium), sangrahalay (museum), jeevashm (zoological park) aur kunji (key) - adhyayan ke sadhan."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Biodiversity ka mahatva 5 line me likho.",
+     "a": "Paryavaran santulan, dawa, kheti."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +133,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +189,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Jeev ke lakshan likho.",
-       "a": "Janan, vriddhi, upachar, uttejya-anukriya."
-      },
-      {
        "q": "DVinary naamkaran ke niyam likho.",
-       "a": "Genus bada, species chhota; italic."
+       "a": "Genus bada, species chhota; italic.",
+       "marks": 2
       },
       {
        "q": "Kunji (key) ka upyog?",
-       "a": "Jaati pehchaanna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Vargikaran ki saato ikaiyaan kram se likho (udaharan ke saath).",
-       "a": "Species, genus, family, order, class, phylum, kingdom."
+       "a": "Jaati pehchaanna.",
+       "marks": 2
       },
       {
-       "q": "Biodiversity ka mahatva 5 line me likho.",
-       "a": "Paryavaran santulan, dawa, kheti."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Apne kshetra ke 5 podhe/pakshi ke naam likho (sathhiya aur English).",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: vargikaran ki ikaiyaan kram me - yaad rakho, bahut poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,6 +15,16 @@
    "text": "Alag-alag bhasha, khana, kapde aur tyohaar - par ek rashtra!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Vividhta me ekta ka matlab kya?",
+     "a": "Alag hote hue bhi ek desh ke nagrik hona."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat me 22 se zyada bhashayein aur sainkdon boliyan hain. Har rajya ka khana, kapda aur tyohaar alag hai."
   },
@@ -125,10 +135,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Vividhta me ekta ka matlab kya?",
-       "a": "Alag hote hue bhi ek desh ke nagrik hona."
-      },
-      {
        "q": "Do tyohaar likho jo sab milkar manate hain.",
        "a": "Diwali, Eid, Christmas (koi bhi do)."
       }
@@ -151,5 +157,6 @@
    "title": "Yaad rakho",
    "text": "Alag-alag phoolon ka ek hi bagicha - yahi Bharat hai."
   }
- ]
+ ],
+ "board_layer": true
 }

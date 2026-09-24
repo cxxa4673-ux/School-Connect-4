@@ -19,6 +19,16 @@
    "text": "Parivaar ke prakar: ekal (nuclear - maa-baap-bachche) aur sanyukt (joint - dada-dadi, chacha-chachi ke saath)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sanyukt parivaar me kaun-kaun rehte hain?",
+     "a": "Dada-dadi, maa-papa, chacha-chachi, bachche."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Parivaar me hum bhasha, aadar, sahajog aur parampara seekhte hain."
   },
@@ -125,10 +135,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Sanyukt parivaar me kaun-kaun rehte hain?",
-       "a": "Dada-dadi, maa-papa, chacha-chachi, bachche."
-      },
-      {
        "q": "Samuday me kaise madad milti hai?",
        "a": "Padosi, panchayat aur swayansevak mil kar madad karte hain."
       }
@@ -151,5 +157,6 @@
    "title": "Yaad rakho",
    "text": "Parivaar aur samuday - dono se hum seekhte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

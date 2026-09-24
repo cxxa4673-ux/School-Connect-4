@@ -15,12 +15,30 @@
    "text": "Biomolecules - board pattern: concept + equation + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai."
+  },
+  {
    "type": "p",
    "text": "Biomolecules - carbohydrates, proteins, enzymes, vitamins, nucleic acids."
   },
   {
    "type": "p",
    "text": "Carbohydrates: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Peptide bond kya hai?",
+     "a": "Do amino acid ke beech -CO-NH- bond."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Amino acid - zwitter ion aur peptide bond."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "DNA aur RNA me 4 farak likho.",
+     "a": "Sugar, base, chain, kaam."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Enzymes - biological catalyst; khaas (specific) aur lock-key model."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Nucleic acid: DNA aur RNA - nucleotide (base + sugar + phosphate)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Vitamin ki kami wali 5 bimariyaan likho.",
+     "a": "Beriberi, scurvy, ricket, raatandh, aur rakta-srav."
+    }
+   ]
   },
   {
    "type": "p",
@@ -111,10 +149,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -165,45 +205,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Peptide bond kya hai?",
-       "a": "Do amino acid ke beech -CO-NH- bond."
-      },
-      {
        "q": "Zwitter ion kya hai?",
-       "a": "Dono + aur - aavesh wala ion."
+       "a": "Dono + aur - aavesh wala ion.",
+       "marks": 2
       },
       {
        "q": "DNA ka double helix kis ne diya?",
-       "a": "Watson aur Crick."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "DNA aur RNA me 4 farak likho.",
-       "a": "Sugar, base, chain, kaam."
-      },
-      {
-       "q": "Vitamin ki kami wali 5 bimariyaan likho.",
-       "a": "Beriberi, scurvy, ricket, raatandh, aur rakta-srav."
+       "a": "Watson aur Crick.",
+       "marks": 2
       },
       {
        "q": "Santulit aahaar ke 5 hisse likho.",
-       "a": "Carbohydrate, protein, fat, vitamin, mineral."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Carbohydrate, protein, fat, vitamin, mineral.",
+       "marks": 2
+      },
       {
        "q": "Apne ek din ka aahaar likho - kya santulit hai? 5 line.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       }
      ]
     }
@@ -215,5 +239,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: vitamin ki kami wali bimariyaan aur DNA/RNA - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

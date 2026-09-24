@@ -15,12 +15,30 @@
    "text": "Unit 10"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "lead",
    "text": "Murkhon ka rajya - ek mazedaar lok-katha."
   },
   {
    "type": "p",
    "text": "Ek rajya me raja aur uske mantri murkh the - unke ajeeb aadesh chalte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Rajya ka niyam kyun ajeeb tha?",
+     "a": "Kaam ke samay ka ulta tha."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +125,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -143,28 +163,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "\"Fool\" ka matlab likho.",
-       "a": "Murkh."
+       "a": "Murkh.",
+       "marks": 2
       },
       {
-       "q": "Rajya ka niyam kyun ajeeb tha?",
-       "a": "Kaam ke samay ka ulta tha."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Guru aur chele ka samvaad likho (6 line, direct speech me).",
-       "a": "guru ka arth: adhyapak."
+       "a": "guru ka arth: adhyapak.",
+       "marks": 2
       },
       {
        "q": "Murkh raja ki nishaniyan likho (4 line).",
-       "a": "Apne shabdon me likho: Ek rajya me raja aur uske mantri murkh the - unke ajeeb aadesh chalte hain. Raja ne aadesh diya: din me sab soyein aur raat me kaam karein."
+       "a": "Apne shabdon me likho: Ek rajya me raja aur uske mantri murkh the - unke ajeeb aadesh chalte hain. Raja ne aadesh diya: din me sab soyein aur raat me kaam karein.",
+       "marks": 2
       }
      ]
     }
@@ -176,5 +192,6 @@
    "title": "Yaad rakho",
    "text": "Buddhi aur sabra - do sabse bade hathiyar."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -27,6 +27,20 @@
    "text": "Milkaskar kaam karne se jeet milti hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Rassakashi me kaun jeeta?",
+     "a": ""
+    },
+    {
+     "q": "Ekta se kya hota hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khel me niyam aur safai (fair play)."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Rassakashi me kaun jeeta?",
-    "Ekta se kya hota hai?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: khel wale answers me niyam likho."
   }
- ]
+ ],
+ "board_layer": true
 }

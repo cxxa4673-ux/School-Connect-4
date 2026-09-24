@@ -15,12 +15,30 @@
    "text": "Hornbill - Poems"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "\"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain."
   },
   {
    "type": "p",
    "text": "\"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "\"A Photograph\" me kavi kya yaad karti hain?",
+     "a": "Apni maa aur samudra-tat ki chhuttiyan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "\"Childhood\" (Markus Natten): bachpan kab gaya - kya 11 saal ya 12 saal par?"
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Barish ka kaam kya hai?",
+     "a": "Dharti ko jeevan dena, aur punah aana."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"Father to Son\" (Elizabeth Jennings): pita aur putra ke beech doori aur samajhne ki koshish."
   },
   {
    "type": "p",
    "text": "Sab kavitaon me bhaav (emotion), chitr (imagery) aur pratik (symbol) hain."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Kisi ek kavita ka saar 100 shabdon me likho.",
+     "a": "Vyavharik upay likho - 3-4 bindu."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,41 +197,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "\"A Photograph\" me kavi kya yaad karti hain?",
-       "a": "Apni maa aur samudra-tat ki chhuttiyan."
-      },
       {
        "q": "Goldfinch ka aana kis baat ka pratik?",
-       "a": "Jeevan aur khushi ka."
-      },
-      {
-       "q": "Barish ka kaam kya hai?",
-       "a": "Dharti ko jeevan dena, aur punah aana."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Kisi ek kavita ka saar 100 shabdon me likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Jeevan aur khushi ka.",
+       "marks": 2
       },
       {
        "q": "Kavitaon me pratik (symbol) ka mahatva likho.",
-       "a": "Chhote chinh me bade bhaav."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Chhote chinh me bade bhaav.",
+       "marks": 2
+      },
       {
        "q": "Apni ek 4-line kavita likho (bachpan ya pita par).",
-       "a": "Apne shabdon me likho: \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain. \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket."
+       "a": "Apne shabdon me likho: \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain. \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +226,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: paanch poems ke kavi aur mool bhav - table bana kar yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

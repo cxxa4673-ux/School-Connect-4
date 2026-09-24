@@ -15,12 +15,30 @@
    "text": "Human Health and Disease - board pattern: concept + diagram + short answer."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai."
+  },
+  {
    "type": "p",
    "text": "Swasthya - shaaririk aur mansik santulan."
   },
   {
    "type": "p",
    "text": "Rog ke prakar: sankramak (infectious) aur asankramak."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Antibody kya hai?",
+     "a": "Protein jo antigen se ladta hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Rog pratirodhak (immunity) - janmaj (innate) aur arjit (acquired)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "AIDS ke 3 bachav ke upay likho.",
+     "a": "Safe practices, sanitized needles, screening."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +135,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +191,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Antibody kya hai?",
-       "a": "Protein jo antigen se ladta hai."
-      },
-      {
        "q": "Innate immunity kya hai?",
-       "a": "Janm se mili suraksha."
+       "a": "Janm se mili suraksha.",
+       "marks": 2
       },
       {
        "q": "Swachhata se kaunse rog rukte hain?",
-       "a": "Typhoid, diarrhoea, trachoma."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Immunity ke prakar aur unke 3 udaharan likho.",
-       "a": "Innate, acquired (active/passive)."
+       "a": "Typhoid, diarrhoea, trachoma.",
+       "marks": 2
       },
       {
-       "q": "AIDS ke 3 bachav ke upay likho.",
-       "a": "Safe practices, sanitized needles, screening."
+       "q": "Immunity ke prakar aur unke 3 udaharan likho.",
+       "a": "Innate, acquired (active/passive).",
+       "marks": 2
       },
       {
        "q": "Cancer ke 3 kaaran likho.",
-       "a": "Carcinogens, radiation, genetic."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Carcinogens, radiation, genetic.",
+       "marks": 2
+      },
       {
        "q": "Ek swasthya-sankalp likho (5 line) - kya karoge aur kya nahi?",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +230,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: rog-kaaran ki table aur immunity - dono yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

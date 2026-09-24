@@ -19,6 +19,16 @@
    "text": "Ila Sachani ka janm Gujarat ke Surendranagar me hua - woh paon se kaam karne wali kalaakaar hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ila kahan ki thi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Haath se kaam na kar sakne par bhi usne maa se paon se kadhai (embroidery) karna seekha."
   },
@@ -31,12 +41,40 @@
    "text": "Uske kaam Gujarat aur videsh me bikne laga; usne kaee mahilaon ko rozgaar diya."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Ila kis rajya ki?   (a) Gujarat  (b) Punjab  (c) Kerala",
+     "a": "Gujarat"
+    },
+    {
+     "q": "Unka kehna tha?   (a) hausla kam nahi  (b) kaam mushkil  (c) kuch nahi",
+     "a": "hausla kam nahi"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Unhe Rashtrapati se samman mila - himmat ka samman."
   },
   {
    "type": "p",
    "text": "Unka kehna: \"Kami sharir me thi, hausle me nahi.\""
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Unhone kaam kaise seekha?",
+     "a": ""
+    },
+    {
+     "q": "Unka kehna kya tha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ila kahan ki thi?",
-    "Unhone kaam kaise seekha?",
-    "Unka kehna kya tha?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Craft time",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Ila kis rajya ki?",
-       "options": [
-        "Gujarat",
-        "Punjab",
-        "Kerala"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Unhone kaam kis se kiya?",
        "options": [
         "paon se",
         "haath se",
         "danton se"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Unka kehna tha?",
-       "options": [
-        "hausla kam nahi",
-        "kaam mushkil",
-        "kuch nahi"
        ],
        "answer": 0
       }
@@ -163,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Sharir ki kami hausle ko kam nahi kar sakti."
   }
- ]
+ ],
+ "board_layer": true
 }

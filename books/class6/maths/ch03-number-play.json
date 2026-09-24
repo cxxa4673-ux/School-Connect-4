@@ -15,12 +15,50 @@
    "text": "Sankhyaon ke khel - jod, ghatav, guna aur tark!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Palindrom number kya hota hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sankhyaon ko alag-alag tarike se khela ja sakta hai - digit ka jod, palindrom, magic square."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "121 kaisa number hai?   (a) palindrom  (b) prime  (c) odd",
+     "a": "palindrom"
+    },
+    {
+     "q": "99 + 99 = ?   (a) 198  (b) 189  (c) 199",
+     "a": "198"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Palindrom wahi number hota hai jo ulta padhne par bhi wahi rehta hai - jaise 121, 3443."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "29 + 92 = 121 - ye palindrom hai?",
+     "a": ""
+    },
+    {
+     "q": "Magic square me kaun sa jod barabar hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -57,15 +95,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Palindrom number kya hota hai?",
-    "29 + 92 = 121 - ye palindrom hai?",
-    "Magic square me kaun sa jod barabar hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Palindrome hunt",
@@ -90,29 +119,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "121 kaisa number hai?",
-       "options": [
-        "palindrom",
-        "prime",
-        "odd"
-       ],
-       "answer": 0
-      },
-      {
        "q": "38 + 83 = ?",
        "options": [
         "121",
         "111",
         "131"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "99 + 99 = ?",
-       "options": [
-        "198",
-        "189",
-        "199"
        ],
        "answer": 0
       }
@@ -148,5 +159,6 @@
    "title": "Yaad rakho",
    "text": "Sankhyaon se khelna seekho - maths mazedaar ban jaati hai."
   }
- ]
+ ],
+ "board_layer": true
 }

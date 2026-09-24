@@ -15,12 +15,34 @@
    "text": "Taar ke aas-paas magnet - motor se generator tak."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 4 - Effects of Current: 13 marks ka bhaag",
+   "marks": "1-2 sawaal: 1 MCQ + 2 ya 3-ank (right-hand thumb rule, AC/DC, fuse, electromagnetic induction) + case study",
+   "asked": "Magnetic field lines ke gun, right-hand thumb rule, Fleming ka left-hand rule, solenoid/electromagnet, AC aur DC ka farak, domestic circuit",
+   "tip": "Diagram ke saath rule ka naam likho - rule ke naam ke bina jawab adhoora hota hai."
+  },
+  {
    "type": "p",
    "text": "Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract)."
   },
   {
    "type": "p",
    "text": "Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se chumbkiya kshetra banta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Magnetic field lines ek doosre ko kaat sakti hain?",
+     "a": "Nahi - kyunki ek bindu par do dishayein nahi ho sakti. Field lines closed loop banati hain aur north se nikal kar south me jaati hain (bahar)."
+    },
+    {
+     "q": "Ek seedhi taar ke chaaron taraf magnetic field kaise badalta hai?",
+     "a": "Taar ke paas zyada strong (lines ghani) aur dur jaate-jaate kamzor hota jaata hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +55,20 @@
   {
    "type": "p",
    "text": "Bal ki disha: Fleming ka left-hand rule (motor ke liye); vidyut chumbkiya preran (EM induction): chalne wala chumbak current paida karta hai - Fleming ka right-hand rule (generator)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Electromagnet aur permanent magnet me kya farak hai?",
+     "a": "Electromagnet ka magnet sirf jab tak current behti hai; permanent magnet hamesha magnet rehta hai aur uski dhruv (poles) badli nahi ja sakti."
+    },
+    {
+     "q": "Ghar me earth wire ka kya kaam hai?",
+     "a": "Risav (leak) hone par current seedha zameen me chala jaata hai, isliye bijli ka jhatka nahi lagta - ye suraksha ke liye zaroori hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,104 +144,327 @@
    ]
   },
   {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Fleming ka left-hand rule (motor) aur right-hand rule (generator) ulta likh dena.",
+    "Magnetic field ka SI ikai tesla likhna bhool jaana, aur field lines ko seedhi lines batana.",
+    "AC aur DC ka farak: AC me dish badalti hai (50 Hz India me), DC ek hi disha.",
+    "Domestic circuit me fuse, live, neutral aur earth ka kaam mila dena.",
+    "Solenoid ke andar field ek jaisa (uniform) hota hai - ye point likhna bhool jaana."
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Right-hand thumb rule: taar me current ki disha thumb, field lines ungliyon ki taraf",
+    "Fleming ka left-hand rule: motor me (thumb = force, forefinger = field, middle = current)",
+    "Fleming ka right-hand rule: generator me",
+    "Magnetic field (taar): B = mu0.I / (2.pi.r)",
+    "Solenoid ke andar: field uniform, chumbak jaisa",
+    "India me AC: 220 V, 50 Hz",
+    "Domestic circuit: live (laal), neutral (kaala), earth (hara)"
+   ]
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Magnet",
+     "freedom me uttar-dakshin rukh karta hai; dhruv (poles) alag nahi hote"
+    ],
+    [
+     "Field lines",
+     "closed loop, ghani lines = zyada field"
+    ],
+    [
+     "Taar me current",
+     "uske chaaron taraf magnetic field (Oersted)"
+    ],
+    [
+     "Right-hand thumb rule",
+     "current ki disha se field ki disha"
+    ],
+    [
+     "Solenoid",
+     "andar uniform field; bahar chumbak jaisa"
+    ],
+    [
+     "Electromagnet",
+     "soft iron + solenoid; current se magnet"
+    ],
+    [
+     "Force",
+     "current-carrying conductor par field me force (Fleming left-hand)"
+    ],
+    [
+     "Electric motor",
+     "bijli se gati (mechanical energy)"
+    ],
+    [
+     "Generator",
+     "gati se bijli (electromagnetic induction)"
+    ],
+    [
+     "AC",
+     "disha badalti hai - 50 Hz India"
+    ],
+    [
+     "DC",
+     "ek disha - battery, cell"
+    ],
+    [
+     "Domestic circuit",
+     "parallel; fuse live wire me; earth safety"
+    ],
+    [
+     "Short circuit",
+     "live aur neutral ka seedha mel - bahut zyada current"
+    ]
+   ]
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Electric motor aur generator me 2 antar likho. (b) Har ek me kaun sa rule lagta hai?",
+     "a": "(a) Motor bijli se gati deta hai; generator gati se bijli banata hai. (b) Motor - Fleming ka left-hand rule; generator - right-hand rule.",
+     "marks": 3
+    },
+    {
+     "q": "Magnetic field lines ke do gun likho.",
+     "a": "1. Ye closed loop banati hain (bahar N se S). 2. Do field lines ek doosre ko nahi kaatti (zyada ghanatva = zyada field).",
+     "marks": 2
+    },
+    {
+     "q": "(a) Short circuit kya hai? (b) Iske do kaaran likho.",
+     "a": "(a) Live aur neutral ka seedha sampark - resistance kam hone se current bahut zyada. (b) Insulation toot na, paani ka sampark, purane taar.",
+     "marks": 2
+    }
+   ]
+  },
+  {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
-       "q": "Current wale taar ke paas compass sui?",
+       "q": "Solenoid ke andar magnetic field kaisa hota hai?",
        "options": [
-        "mudti hai",
-        "kuch nahi hota",
-        "gir jaati hai"
+        "ek jaisa (uniform)",
+        "zero",
+        "ghata-badhta",
+        "sirf bahar"
        ],
        "answer": 0
       },
       {
-       "q": "Motor kis niyam par?",
-       "options": [
-        "left-hand rule",
-        "right-hand rule",
-        "Ohm"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bharat me AC ki aavritti?",
+       "q": "India me AC ki aavriti (frequency)?",
        "options": [
         "50 Hz",
         "60 Hz",
-        "100 Hz"
+        "100 Hz",
+        "25 Hz"
        ],
        "answer": 0
       },
       {
-       "q": "Induced current kab banta hai?",
+       "q": "Electric motor me kaun sa rule lagta hai?",
        "options": [
-        "chumbkiya kshetra badalne par",
-        "rokne par",
-        "garmi par"
+        "Fleming ka left-hand",
+        "Fleming ka right-hand",
+        "right-hand thumb",
+        "Ampere ka rule"
        ],
        "answer": 0
       },
       {
-       "q": "Fuse kis liye?",
+       "q": "Ghar ke circuit me earth wire ka rang?",
        "options": [
-        "suraksha",
-        "garmi",
-        "awaaz"
+        "hara",
+        "laal",
+        "kaala",
+        "peela"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Electromagnetic induction kisne khoja?",
+       "options": [
+        "Faraday",
+        "Newton",
+        "Ohm",
+        "Ampere"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fuse ghar me kahan jodta hai?",
+       "options": [
+        "live wire me",
+        "neutral me",
+        "earth me",
+        "dono me"
        ],
        "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "A. Assertion-Reason",
+     "marks": 1,
+     "type": "ar",
      "items": [
       {
-       "q": "Chumbak ke 2 gun likho.",
-       "a": "North-south me rukna; dhruv ka niyam."
+       "q": "A: Solenoid ke andar magnetic field ek jaisa hota hai.",
+       "reason": "R: Solenoid ke andar field lines samaananter aur barabar doori par hoti hain.",
+       "answer": 0,
+       "why": "Dono sahi hain aur sahi vyakhya hai."
       },
       {
-       "q": "Solenoid kya hai?",
-       "a": "Bahut se turns ka coil jo chumbak ki tarah kaam karta hai."
+       "q": "A: Electric generator mechanical energy ko electrical energy me badalta hai.",
+       "reason": "R: Isme coil ko magnetic field me ghumaate hain - electromagnetic induction hota hai.",
+       "answer": 0,
+       "why": "Dono sahi hain - yehi induction ka siddhant hai."
       },
       {
-       "q": "Fleming ka left-hand rule kis liye?",
-       "a": "Motor me bal ki disha ke liye."
+       "q": "A: Magnetic field lines ek doosre ko kaat sakti hain.",
+       "reason": "R: Field lines uttar se dakshin ki taraf nikal kar jaati hain.",
+       "answer": 3,
+       "why": "Assertion galat hai - ek bindu par ek hi disha ho sakti hai, isliye field lines kabhi nahi katti."
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Vidyut motor kaise kaam karta hai - 5 line likho (energy badlav ke saath).",
-       "a": "Current + magnet -> bal -> coil ghoomti hai; electrical energy se mechanical energy."
+       "q": "Oersted ki khoj ek line me likho.",
+       "a": "Current-carrying taar ke paas compass ki sui deflect hoti hai - taar ke chaaron taraf magnetic field hota hai.",
+       "marks": 2
       },
       {
-       "q": "EM induction kya hai? Fleming ke right-hand rule ko samjhao.",
-       "a": "Chumbak aur coil ke beech relative gati se current paida hota hai; rule se current ki disha pata karte hain."
+       "q": "AC aur DC me ek-ek udaharan do.",
+       "a": "AC - ghar ki bijli (220 V, 50 Hz); DC - battery/cell, solar cell.",
+       "marks": 2
       },
       {
-       "q": "Bijli se bachne ke 5 niyam likho.",
-       "a": "MCB/fuse, earthing, sookhe haath, kharab taar theek karna, bade se madad."
+       "q": "Electromagnet aur permanent magnet me ek antar likho.",
+       "a": "Electromagnet ka magnet hona current par nirbhar hai; permanent magnet hamesha magnet rehta hai.",
+       "marks": 2
+      },
+      {
+       "q": "Right-hand thumb rule kab istemal hota hai?",
+       "a": "Seedhi current-carrying taar ke chaaron taraf magnetic field ki disha jaan-ne ke liye.",
+       "marks": 2
+      },
+      {
+       "q": "Short circuit se bachav ka ek upay likho.",
+       "a": "Fuse/MCB lagana aur taaron ki insulation ki jaanch karte rehna.",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "D. Sochne wale sawaal",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek generator ko tez ghumaya jaata hai - induced current par kya asar hoga? 3 line likho.",
-       "a": "Turns/ghoomne ki gati badhne se induced current badh jaayega (aur aavritti badhegi)."
+       "q": "(a) Magnetic field lines ke 3 gun likho. (b) Field lines ki ghanatva kya batati hai?",
+       "a": "(a) Closed loop, N se S bahar, ek doosre ko nahi kaatti. (b) Ghani lines = strong field.",
+       "marks": 3
       },
       {
-       "q": "Kyun gharelu wiring me earthing zaroori hai?",
-       "a": "Kharab insulation par current zameen me chala jaata hai, shock se bachav hota hai."
+       "q": "(a) Fleming ka left-hand rule likho. (b) Iska upyog ek udaharan se samjhao.",
+       "a": "(a) Anguthe (thumb) = force, tarjani = field, madhyama = current. (b) Electric motor me coil par lagne wale force ki disha jaan-ne ke liye.",
+       "marks": 3
+      },
+      {
+       "q": "(a) Domestic circuit ka chitra/ varnan karo. (b) Fuse, live aur earth wire ka kaam likho.",
+       "a": "(a) Parallel circuit, live-neutral-earth. (b) Fuse: zyada current par circuit todna; live: bijli laana; earth: leak current ko zameen me bhej kar jhatke se bachana.",
+       "marks": 3
+      },
+      {
+       "q": "(a) AC aur DC me 3 antar likho. (b) India me ghar ki bijli AC me kyun di jaati hai?",
+       "a": "(a) Dish (direction), frequency, transmission. (b) AC ka voltage transformer se aasaani se badal sakta hai - isliye lambi doori tak bhejna sasta padta hai.",
+       "marks": 3
+      },
+      {
+       "q": "Electromagnetic induction kya hai? Ek udaharan do.",
+       "a": "Jab coil aur magnetic field ke beech relative gati hoti hai to coil me current (EMF) paida hota hai - generator isi par chalta hai.",
+       "marks": 3
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya",
+     "marks": 5,
+     "type": "qa",
+     "items": [
+      {
+       "q": "(a) Magnetic field kya hai? (b) Taar ke chaaron taraf field kaise nikalta hai? (c) Right-hand thumb rule se samjhao. (d) Field lines ke 2 gun likho.",
+       "a": "(a) Chumbakiya padarth ke aas-paas ka kshetra jahan force mehsoos hota hai. (b) Taar ke chaaron or chakkar (circle) banata hai. (c) Anguthe se current aur ungliyan field ki disha batati hain. (d) Closed loop, katti nahi.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Electric motor ka siddhant likho. (b) Uske bhaag likho. (c) Motor aur generator me 2 antar likho.",
+       "a": "(a) Current-carrying conductor par magnetic field me force lagta hai (Fleming left-hand). (b) Armature, permanent magnet, brushes, split-ring (commutator), battery. (c) Motor bijli se chalta hai; generator chalne se bijli banata hai.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Ghar ke vidyut paripath (domestic circuit) ka varnan karo. (b) Fuse, MCB aur earthing ka kaam likho. (c) Short circuit aur overloading me farak likho.",
+       "a": "(a) Live, neutral, earth ke saath parallel connections aur switch live me. (b) Fuse/MCB: safety; earthing: leak current ko zameen me. (c) Short circuit: live-neutral ka seedha mel; overloading: bahut se appliances se zyada current.",
+       "marks": 5
+      }
+     ]
+    },
+    {
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case: Bijli ka khatra",
+       "passage": "Ek ghar me purani wiring thi. Ek din iron chalate waqt socket se chingari nikli aur fuse ud gaya. Pita-ji ne bataya ki ye short circuit tha aur earth wire thik nahi thi.",
+       "sub": [
+        {
+         "q": "(a) Short circuit kya hota hai?",
+         "a": "Live aur neutral ka seedha sampark - resistance bahut kam, current bahut zyada.",
+         "marks": 1
+        },
+        {
+         "q": "(b) Fuse ud kar kya bachaaya?",
+         "a": "Aag aur appliance ko jalne se - circuit tootne par current ruk gayi.",
+         "marks": 1
+        },
+        {
+         "q": "(c) Earth wire ka kya kaam hota hai?",
+         "a": "Risav current ko zameen me bhejta hai isliye dhate ke shari me jhatka nahi lagta.",
+         "marks": 1
+        },
+        {
+         "q": "(d) Ghar me ek aur suraksha ka upay likho.",
+         "a": "MCB lagana, ISI-marked appliances, sookhe haath se plug na chhoona - insulation check karte rehna.",
+         "marks": 1
+        }
+       ],
+       "marks": 4
       }
      ]
     }
@@ -217,5 +476,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: motor aur generator ke diagram + niyam - 5 mark ka pakka sawaal."
   }
- ]
+ ],
+ "board_layer": true
 }

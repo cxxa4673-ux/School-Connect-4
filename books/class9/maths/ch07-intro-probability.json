@@ -15,8 +15,26 @@
    "text": "Sambhavna - kitne chances? Ganit se jaancho."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai."
+  },
+  {
    "type": "p",
    "text": "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Do sikke ke kul parinaam likho.",
+     "a": "4 (HH, HT, TH, TT)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -25,6 +43,16 @@
   {
    "type": "p",
    "text": "Range: 0 <= P(E) <= 1. P(E) = 0 matlab asambhav, P(E) = 1 matlab nishchit."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Experimental aur theoretical probability me 4 farak likho.",
+     "a": "Prayogatmak - asli ginti se; theoretical - soch se (assumption par)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +126,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,49 +182,54 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Do sikke ke kul parinaam likho.",
-       "a": "4 (HH, HT, TH, TT)."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ek paasa 50 baar uchhaalo aur har number ki baar likho. Experimental probability nikaalo aur 1/6 se tulo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Mausam vibhag 70% barish batata hai - iska matlab kya hai?",
+         "a": "70% chance barish hone ka (ya 100 me 70 baar aisa hua).",
+         "marks": 2
+        },
+        {
+         "q": "Ek factory ke 500 bulb me 25 kharab nikle. Kharab bulb ki sambhavna nikaalo.",
+         "a": "25/500 = 1/20.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Dice par 7 ki sambhavna?",
-       "a": "0 (asambhav)."
+       "a": "0 (asambhav).",
+       "marks": 2
       },
       {
        "q": "Ek thaili me 3 laal aur 2 neeli gend - P(laal)?",
-       "a": "3/5."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "3/5.",
+       "marks": 2
+      },
       {
        "q": "Ek thaili me 5 laal, 4 neeli aur 1 hari gend hai - har rang ki sambhavna nikaalo.",
-       "a": "P(laal) = 1/2, P(neeli) = 2/5, P(hari) = 1/10."
+       "a": "P(laal) = 1/2, P(neeli) = 2/5, P(hari) = 1/10.",
+       "marks": 2
       },
       {
        "q": "Do sikke uchhaalne par kam se kam ek head ki sambhavna?",
-       "a": "3/4."
-      },
-      {
-       "q": "Experimental aur theoretical probability me 4 farak likho.",
-       "a": "Prayogatmak - asli ginti se; theoretical - soch se (assumption par)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek factory ke 500 bulb me 25 kharab nikle. Kharab bulb ki sambhavna nikaalo.",
-       "a": "25/500 = 1/20."
-      },
-      {
-       "q": "Mausam vibhag 70% barish batata hai - iska matlab kya hai?",
-       "a": "70% chance barish hone ka (ya 100 me 70 baar aisa hua)."
+       "a": "3/4.",
+       "marks": 2
       }
      ]
     }
@@ -206,5 +241,6 @@
    "title": "Yaad rakho",
    "text": "Probability 0 se 1 ke beech - chance ki bhasha."
   }
- ]
+ ],
+ "board_layer": true
 }

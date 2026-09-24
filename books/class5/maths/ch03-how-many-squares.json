@@ -15,12 +15,50 @@
    "text": "Kitne square bhare jaate hain - area ginne ka aasan tarika!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Rectangle ka area kaise nikalte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kisi cheez ki jitni jagah wo ghere hue hai, use area kehte hain. Chaaron taraf ka ghera perimeter kehlata hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "3 cm x 5 cm rectangle ka area?   (a) 15 sq cm  (b) 8 sq cm  (c) 10 sq cm",
+     "a": "15 sq cm"
+    },
+    {
+     "q": "Area kis unit me naapte hain?   (a) square units  (b) cm  (c) kilo",
+     "a": "square units"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Agar chhote square ki har bhuja 1 cm ho, to us square ka area 1 sq cm hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Square ka area kaise nikalte hain?",
+     "a": ""
+    },
+    {
+     "q": "Area aur perimeter me kya farak hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -52,15 +90,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Rectangle ka area kaise nikalte hain?",
-    "Square ka area kaise nikalte hain?",
-    "Area aur perimeter me kya farak hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Squares count",
@@ -85,29 +114,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "3 cm x 5 cm rectangle ka area?",
-       "options": [
-        "15 sq cm",
-        "8 sq cm",
-        "10 sq cm"
-       ],
-       "answer": 0
-      },
-      {
        "q": "4 cm bhuja ke square ka area?",
        "options": [
         "16 sq cm",
         "8 sq cm",
         "12 sq cm"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Area kis unit me naapte hain?",
-       "options": [
-        "square units",
-        "cm",
-        "kilo"
        ],
        "answer": 0
       }
@@ -143,5 +154,6 @@
    "title": "Yaad rakho",
    "text": "Area = lambai x chaurai."
   }
- ]
+ ],
+ "board_layer": true
 }

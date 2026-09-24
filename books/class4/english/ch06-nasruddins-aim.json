@@ -19,6 +19,16 @@
    "text": "Nasruddin Hodja was a clever and funny man."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What did the boy ask?",
+     "a": "How Nasruddin aimed so well."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One day he went to a shooting match. Everybody had to hit a target with an arrow."
   },
@@ -100,10 +110,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What did the boy ask?",
-       "a": "How Nasruddin aimed so well."
-      },
-      {
        "q": "What is his advice?",
        "a": "Aim first, then let the arrow go."
       }
@@ -126,5 +132,6 @@
    "title": "Yaad rakho",
    "text": "Kaam se pehle sochna - phir mehnat karna."
   }
- ]
+ ],
+ "board_layer": true
 }

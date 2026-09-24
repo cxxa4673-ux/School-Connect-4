@@ -19,6 +19,16 @@
    "text": "There is a boy in our class called Imran. He walks with a stick."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What wrong things did some children say?",
+     "a": "That Imran cannot run or play."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Some children said, \"He cannot run.\" Some said, \"He cannot play.\""
   },
@@ -109,10 +119,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What wrong things did some children say?",
-       "a": "That Imran cannot run or play."
-      },
-      {
        "q": "What did the class learn?",
        "a": "That Imran notices things others miss."
       }
@@ -135,5 +141,6 @@
    "title": "Yaad rakho",
    "text": "Har insaan me koi khaas baat hoti hai - sabko saath lo."
   }
- ]
+ ],
+ "board_layer": true
 }

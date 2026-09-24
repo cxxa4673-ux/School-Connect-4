@@ -15,12 +15,50 @@
    "text": "Ghar ki har cheez kahin se aayi hai - sabun, kapda, chai!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ghar me kaun si cheezein bahar se aati hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chai ki patti Assam se aati hai, cheeni Uttar Pradesh se, namak Gujarat se."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Cheeni aam taur par kahan se aati hai?   (a) UP/Maharashtra  (b) Kerala  (c) Assam",
+     "a": "UP/Maharashtra"
+    },
+    {
+     "q": "Ghar ka samaan humein kisse jodta hai?   (a) duniya ke ilaakon se  (b) sirf padosi se  (c) kisi se nahi",
+     "a": "duniya ke ilaakon se"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ghar ke samaan se pata chalta hai ki hum duniya ke kaee ilaakon se jude hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tumhare ilaake me kya banta hai?",
+     "a": ""
+    },
+    {
+     "q": "Videsh se kaun si cheezein aati hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ghar me kaun si cheezein bahar se aati hain?",
-    "Tumhare ilaake me kya banta hai?",
-    "Videsh se kaun si cheezein aati hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Made in",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Cheeni aam taur par kahan se aati hai?",
-       "options": [
-        "UP/Maharashtra",
-        "Kerala",
-        "Assam"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Namak kis rajya me banta hai (sabse zyada)?",
        "options": [
         "Gujarat",
         "Punjab",
         "Kerala"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ghar ka samaan humein kisse jodta hai?",
-       "options": [
-        "duniya ke ilaakon se",
-        "sirf padosi se",
-        "kisi se nahi"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Ghar ki har cheez ke peeche kaee haath hote hain."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,6 +15,16 @@
    "text": "Mitti me panje chhod kar chalo - dekho kaun ka panja hai!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nishaan banane ke liye kya chahiye?",
+     "a": "Kagaz, rang ya syahi aur cheez."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Har cheez ka apna nishaan (footprint) hota hai. Gol cheez ka nishaan gol, kone wali cheez ka nishaan kone wala."
   },
@@ -129,10 +139,6 @@
       {
        "q": "Do cheezein jinka nishaan gol hai.",
        "a": "Gend aur thali."
-      },
-      {
-       "q": "Nishaan banane ke liye kya chahiye?",
-       "a": "Kagaz, rang ya syahi aur cheez."
       }
      ]
     },
@@ -162,5 +168,6 @@
    "title": "Yaad rakho",
    "text": "Nishaan dekh kar cheez ka shape pata chalta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

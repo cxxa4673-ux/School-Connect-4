@@ -15,6 +15,16 @@
    "text": "Seedhi line, tedhi line, gol line - har jagah lines hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek gol line wali cheez batao.",
+     "a": "Ghadi / balti ka kinara."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Seedhi line (straight) sabse chhoti doori hoti hai. Gol aur tedhi lines mudi hui hoti hain."
   },
@@ -99,10 +109,6 @@
       {
        "q": "Do cheezein jinki lines seedhi hain.",
        "a": "Kitaab aur darwaza."
-      },
-      {
-       "q": "Ek gol line wali cheez batao.",
-       "a": "Ghadi / balti ka kinara."
       }
      ]
     },
@@ -132,5 +138,6 @@
    "title": "Yaad rakho",
    "text": "Seedhi line sabse chhoti doori hoti hai - isliye naqsha aur drawing me use hoti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

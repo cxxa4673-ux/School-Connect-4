@@ -15,12 +15,30 @@
    "text": "Alternating Current - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Pravartti (alternating) dhaara ka maan aur disha samay ke saath badalti hai - I = I0 sin(omega t)."
   },
   {
    "type": "p",
    "text": "Rms maan: I_rms = I0 / sqrt2; V_rms = V0 / sqrt2."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "AC aur DC me farak likho.",
+     "a": "Disha badalna aur nahi badalna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Kalaantar (phase) aur kalak (phase diagram) ka mahatva."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Shakti gunank 1 kab?",
+     "a": "Pure resistive circuit me (phi = 0)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Anunad (resonance) par XL = XC aur Z kam se kam - anunad aavritti."
   },
   {
    "type": "p",
    "text": "Shakti: P = V_rms I_rms cos phi; shakti gunank (power factor) cos phi."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Long distance transmission me high voltage kyun?",
+     "a": "Hani I^2 R kam hoti hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "AC aur DC me farak likho.",
-       "a": "Disha badalna aur nahi badalna."
-      },
       {
        "q": "Transformer kis liye?",
-       "a": "Voltage badhna ya ghatana."
+       "a": "Voltage badhna ya ghatana.",
+       "marks": 2
       },
       {
-       "q": "Shakti gunank 1 kab?",
-       "a": "Pure resistive circuit me (phi = 0)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "220 V rms ka shikhar (peak) maan nikaalo.",
-       "a": "V0 = 220 sqrt2 = 311 V."
+       "a": "V0 = 220 sqrt2 = 311 V.",
+       "marks": 2
       },
       {
        "q": "R = 30 ohm, XL = 40 ohm ho to Z aur phase nikaalo.",
-       "a": "Z = 50 ohm; tan phi = 4/3."
+       "a": "Z = 50 ohm; tan phi = 4/3.",
+       "marks": 2
       },
       {
-       "q": "Long distance transmission me high voltage kyun?",
-       "a": "Hani I^2 R kam hoti hai."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Ghar ke AC ke 220 V ka matlab kya hai - 4 line likho.",
-       "a": "Rms maan; peak 311 V."
+       "a": "Rms maan; peak 311 V.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: rms, impedance aur resonance - teenon numerical me aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

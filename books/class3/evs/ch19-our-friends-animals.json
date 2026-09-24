@@ -15,8 +15,36 @@
    "text": "Machhli, kutta, billi, gaay - sab humare dost! Unki madad aur dekhbhal karo."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Doodh kaun deti hai?   (a) gaay  (b) kutta  (c) billi",
+     "a": "gaay"
+    },
+    {
+     "q": "Janwaron ke saath kaisa rawayya?   (a) pyaar bhara  (b) marta  (c) chilla kar",
+     "a": "pyaar bhara"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Janwar humare kaam aate hain - gaay doodh deti hai, kutta ghar ki rakhwali karta hai, machhli gale ka paani saaf rakhti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Janwar humari kaise madad karte hai?",
+     "a": ""
+    },
+    {
+     "q": "Janwaron ke saath kaisa rawayya karna chahiye?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -54,15 +82,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhare ghar me kaun sa janwar hai?",
-    "Janwar humari kaise madad karte hai?",
-    "Janwaron ke saath kaisa rawayya karna chahiye?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Pyaar ka din",
@@ -87,29 +106,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Doodh kaun deti hai?",
-       "options": [
-        "gaay",
-        "kutta",
-        "billi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Ghar ki rakhwali kaun karta hai?",
        "options": [
         "kutta",
         "gaay",
         "machhli"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Janwaron ke saath kaisa rawayya?",
-       "options": [
-        "pyaar bhara",
-        "marta",
-        "chilla kar"
        ],
        "answer": 0
       }
@@ -145,5 +146,6 @@
    "title": "Yaad rakho",
    "text": "Janwar bol nahi sakte - unki dekhbhal humari zimmedari hai."
   }
- ]
+ ],
+ "board_layer": true
 }

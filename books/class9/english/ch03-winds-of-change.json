@@ -15,8 +15,26 @@
    "text": "Unit 3"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "p",
    "text": "Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Jal sanchay ka ek tarika likho.",
+     "a": "Gaddhe khodna / chhote bandh."
+    }
+   ]
   },
   {
    "type": "p",
@@ -25,6 +43,16 @@
   {
    "type": "p",
    "text": "Gaon walon ne gaddhe khode, chhote bandh banaye, aur mitti ki upjaoo shakti badhai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "\"Chhote kadam se bada badlav\" - apne anubhav se 6 line likho.",
+     "a": "Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi. Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\""
+    }
+   ]
   },
   {
    "type": "p",
@@ -94,10 +122,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -130,28 +160,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Jal sanchay ka ek tarika likho.",
-       "a": "Gaddhe khodna / chhote bandh."
-      },
       {
        "q": "\"Canvas of soil\" ka matlab kya hai?",
-       "a": "Mitti ko kala ke roop me dekhna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "\"Chhote kadam se bada badlav\" - apne anubhav se 6 line likho.",
-       "a": "Apne shabdon me likho: Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi. Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\""
+       "a": "Mitti ko kala ke roop me dekhna.",
+       "marks": 2
       },
       {
        "q": "Mitti bachane ke 5 tarike likho.",
-       "a": "Ped lagana, jal sanchay, organic khaad, plag (mulch), jhooth (crop rotation)."
+       "a": "Ped lagana, jal sanchay, organic khaad, plag (mulch), jhooth (crop rotation).",
+       "marks": 2
       }
      ]
     }
@@ -163,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Chhoti koshish se bada badlav aata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

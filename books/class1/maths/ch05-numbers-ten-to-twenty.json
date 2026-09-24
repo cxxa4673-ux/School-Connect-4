@@ -15,8 +15,36 @@
    "text": "Dono haath ki ungliyan milakar das. Uske baad ginti aage badhti hai - gyarah, barah, terah!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "10 + 4 = ?   (a) 13  (b) 14  (c) 15",
+     "a": "14"
+    },
+    {
+     "q": "20 me kitni dahaiyan hain?   (a) 1  (b) 2  (c) 0",
+     "a": "2"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "10 ek \"dahai\" (tens) hai. 10 ke baad wale numbers me ek dahai aur kuch ikaiyan hoti hain. Jaise 13 = 10 + 3 (ek dahai, teen ikai)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "19 ke baad kaun sa number aata hai?",
+     "a": ""
+    },
+    {
+     "q": "10 + 7 kitna hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "objects",
@@ -73,15 +101,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "12 me kitni dahaiyan aur kitni ikaiyan hain?",
-    "19 ke baad kaun sa number aata hai?",
-    "10 + 7 kitna hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Bundle banao",
@@ -104,29 +123,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "10 + 4 = ?",
-       "options": [
-        "13",
-        "14",
-        "15"
-       ],
-       "answer": 1
-      },
-      {
        "q": "18 me kitni ikaiyan hain?",
        "options": [
         "1",
         "8",
         "18"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "20 me kitni dahaiyan hain?",
-       "options": [
-        "1",
-        "2",
-        "0"
        ],
        "answer": 1
       }
@@ -178,5 +179,6 @@
    "title": "Yaad rakho",
    "text": "Har number me dahai aur ikai hoti hai. 10 ke baad 11, 12, 13... isi tarah ginti badhti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

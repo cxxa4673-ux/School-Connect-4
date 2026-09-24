@@ -15,12 +15,50 @@
    "text": "Metre, centimetre aur kilometre - lambai naapne ke teen dost!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tumhare kamre ki lambai kitni hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chhoti cheezein cm me, kamre aur rasti metre me, door ke sheher kilometre me naapte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 m = kitne cm?   (a) 100  (b) 10  (c) 1000",
+     "a": "100"
+    },
+    {
+     "q": "Pencil ki lambai kis me naapenge?   (a) cm  (b) km  (c) m",
+     "a": "cm"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1 metre = 100 cm. 1 kilometre = 1000 metre."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1 m me kitne cm hote hain?",
+     "a": ""
+    },
+    {
+     "q": "School se ghar kitna door hai - kaise naapoge?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -59,15 +97,6 @@
    "caption": "0 se 100 cm - har chhota hissa 10 cm ka hai."
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhare kamre ki lambai kitni hai?",
-    "1 m me kitne cm hote hain?",
-    "School se ghar kitna door hai - kaise naapoge?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Body ruler",
@@ -92,29 +121,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 m = kitne cm?",
-       "options": [
-        "100",
-        "10",
-        "1000"
-       ],
-       "answer": 0
-      },
-      {
        "q": "1 km = kitne m?",
        "options": [
         "1000",
         "100",
         "10"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Pencil ki lambai kis me naapenge?",
-       "options": [
-        "cm",
-        "km",
-        "m"
        ],
        "answer": 0
       }
@@ -150,5 +161,6 @@
    "title": "Yaad rakho",
    "text": "Naapne se pehle socho - chhoti cheez cm me, lambi m/km me."
   }
- ]
+ ],
+ "board_layer": true
 }

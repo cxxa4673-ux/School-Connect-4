@@ -19,6 +19,16 @@
    "text": "\"Pushp ki Abhilasha\" (Makhanlal Chaturvedi) - phool ki ichchha."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Phool kya chahta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Phool veer ke mastak par chadhna chahta hai, maala ban kar nahi."
   },
@@ -33,6 +43,20 @@
   {
    "type": "p",
    "text": "Anupras aur chitran ka saundarya."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "\"Ek daud aisi bhi\" ka aashay?",
+     "a": ""
+    },
+    {
+     "q": "Tyag ka mahatva?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -57,15 +81,6 @@
    "widths": [
     220,
     263
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Phool kya chahta hai?",
-    "\"Ek daud aisi bhi\" ka aashay?",
-    "Tyag ka mahatva?"
    ]
   },
   {
@@ -155,5 +170,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: rachna ka naam aur lekhak saath yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

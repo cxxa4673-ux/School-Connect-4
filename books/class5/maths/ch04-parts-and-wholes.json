@@ -15,12 +15,50 @@
    "text": "Ek roti 4 hisson me - tumhe kitna hissa mila?"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aadha roti kaise likhenge?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jab ek cheez ko barabar hisson me baantte hain, to har hissa ek bhinn (fraction) kahlata hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Aadha ko kaise likhte hain?   (a) 1/2  (b) 2/1  (c) 1/4",
+     "a": "1/2"
+    },
+    {
+     "q": "1/2 aur 1/4 me kaun bada?   (a) 1/2  (b) 1/4  (c) barabar",
+     "a": "1/2"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek roti ke 4 barabar hisse - har hissa 1/4. Do hisse liye to 2/4 = 1/2."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1/2 aur 2/4 - kaun bada hai?",
+     "a": ""
+    },
+    {
+     "q": "Tumhare ghar me cheezein kaise baanti jaati hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -62,15 +100,6 @@
    "caption": "Ek seb ke 4 barabar tukde - har tukda 1/4 hai."
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Aadha roti kaise likhenge?",
-    "1/2 aur 2/4 - kaun bada hai?",
-    "Tumhare ghar me cheezein kaise baanti jaati hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Paper fractions",
@@ -95,29 +124,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Aadha ko kaise likhte hain?",
-       "options": [
-        "1/2",
-        "2/1",
-        "1/4"
-       ],
-       "answer": 0
-      },
-      {
        "q": "1/4 ko kya kehte hain?",
        "options": [
         "chauthai",
         "aadha",
         "tihai"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "1/2 aur 1/4 me kaun bada?",
-       "options": [
-        "1/2",
-        "1/4",
-        "barabar"
        ],
        "answer": 0
       }
@@ -153,5 +164,6 @@
    "title": "Yaad rakho",
    "text": "Bhinn me neeche wala number jitna bada, hissa utna chhota."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,50 @@
    "text": "Pochampalli - Telangana ka kapda jise log haath se bunate hain!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Pochampalli kis rajya me hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pochampalli Telangana ka ek gaon hai jahan log ek khaas kapda bunate hain - ikat pattern wala."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Pochampalli kis rajya me hai?   (a) Telangana  (b) Gujarat  (c) Bihar",
+     "a": "Telangana"
+    },
+    {
+     "q": "Is kaam me kaun lagta hai?   (a) poora parivaar  (b) sirf ek aadmi  (c) sirf bachche",
+     "a": "poora parivaar"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pehle dhaage ko gaddi me baandh kar rangte hain. Jahan baandha hota hai wahan rang nahi chadhta."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kapde me pattern kaise banta hai?",
+     "a": ""
+    },
+    {
+     "q": "Is kaam me kaun-kaun lagta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Pochampalli kis rajya me hai?",
-    "Kapde me pattern kaise banta hai?",
-    "Is kaam me kaun-kaun lagta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Haath se bunai",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Pochampalli kis rajya me hai?",
-       "options": [
-        "Telangana",
-        "Gujarat",
-        "Bihar"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Pattern kaise banta hai?",
        "options": [
         "dhaage ko baandh kar rangne se",
         "machine se",
         "chhapai se"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Is kaam me kaun lagta hai?",
-       "options": [
-        "poora parivaar",
-        "sirf ek aadmi",
-        "sirf bachche"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Haath se bani cheezon ka mol zyada hota hai - unki kadar karo."
   }
- ]
+ ],
+ "board_layer": true
 }

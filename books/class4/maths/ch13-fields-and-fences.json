@@ -15,12 +15,50 @@
    "text": "Khet ka ghera kitna lamba - aur andar kitni jagah?"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Perimeter ka matlab kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khet ke chaaron taraf ka ghera (fence) banane ke liye humein lambai chahiye - ise perimeter kehte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "6 m x 4 m khet ka area?   (a) 24 sq m  (b) 20 sq m  (c) 10 sq m",
+     "a": "24 sq m"
+    },
+    {
+     "q": "Fence lagane ke liye kya chahiye?   (a) perimeter  (b) area  (c) wazan",
+     "a": "perimeter"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khet ke andar ki jagah ko area kehte hain - lambai x chaurai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Area kaise nikalte hain?",
+     "a": ""
+    },
+    {
+     "q": "Fence lagane ke liye kya naapna padega?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -53,15 +91,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Perimeter ka matlab kya hai?",
-    "Area kaise nikalte hain?",
-    "Fence lagane ke liye kya naapna padega?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Fence maths",
@@ -86,29 +115,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "6 m x 4 m khet ka area?",
-       "options": [
-        "24 sq m",
-        "20 sq m",
-        "10 sq m"
-       ],
-       "answer": 0
-      },
-      {
        "q": "6 m x 4 m khet ka perimeter?",
        "options": [
         "20 m",
         "24 m",
         "12 m"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Fence lagane ke liye kya chahiye?",
-       "options": [
-        "perimeter",
-        "area",
-        "wazan"
        ],
        "answer": 0
       }
@@ -144,5 +155,6 @@
    "title": "Yaad rakho",
    "text": "Fence ke liye perimeter, fasal boane ke liye area."
   }
- ]
+ ],
+ "board_layer": true
 }

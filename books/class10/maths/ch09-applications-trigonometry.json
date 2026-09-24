@@ -15,8 +15,26 @@
    "text": "Unchaai aur doori - trigonometri ka asli kaam."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain."
+  },
+  {
    "type": "p",
    "text": "Unchaai-drishti kon (angle of elevation): neeche se upar dekhne ka kona."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ped 10 m uncha; suraj 30° par - chhaya kitni?",
+     "a": "tan 30° = 10/x -> x = 10sqrt3 lagbhag 17.3 m."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "Har samasya me ek samkon triangle banao - lamb (height), aadhar (distance), aur karn (line of sight)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek 1.5 m lamba ladka 30 m door khade minar ko 60° par dekhta hai. Minar ki unchaai nikaalo.",
+     "a": "tan 60° = h/30 -> h = 30sqrt3 lagbhag 52 m; kul = 53.5 m."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sutra chuno: tan se unchaai-doori, sin/cos se karn (seedhi/ladder)."
   },
   {
    "type": "p",
    "text": "Aam samasyaein: minar ki unchaai, ped ki chhaya, seedhi, hawa mein udta patang, aur nadi ki chaurai."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek nadi ke kinare se doosre kinare par khade ped ka unchaai kon 45° hai; doori 40 m - nadi ki chaurai?",
+     "a": "tan 45° = h/40 -> h = 40 m (aur chaurai 40 m)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -104,10 +142,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -158,49 +198,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Ped 10 m uncha; suraj 30° par - chhaya kitni?",
-       "a": "tan 30° = 10/x -> x = 10sqrt3 lagbhag 17.3 m."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ped se 20 m door khade ho kar unchaai kon naapo (protractor se). tan se ped ki unchaai nikaalo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun trigonometri ke bina nakshe/unchaai naapna mushkil hota? 4 line likho.",
+         "a": "Kyunki seedha naapna sambhav nahi hota - kone se ganit se nikaalte hain.",
+         "marks": 2
+        },
+        {
+         "q": "Ek helicopter 300 m unchaai par hai; pilot ko jameen par ek sthan 30° depression par dikhta hai. Doori nikaalo.",
+         "a": "tan 30° = 300/x -> x = 300sqrt3 lagbhag 519 m.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Kya elevation 90° ho sakta hai?",
-       "a": "Haan - seedha upar dekhne par."
+       "a": "Haan - seedha upar dekhne par.",
+       "marks": 2
       },
       {
        "q": "Hawa mein udte patang ka sutra banane ke liye kaun sa sutra?",
-       "a": "sin kon = unchaai/karn."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ek 1.5 m lamba ladka 30 m door khade minar ko 60° par dekhta hai. Minar ki unchaai nikaalo.",
-       "a": "tan 60° = h/30 -> h = 30sqrt3 lagbhag 52 m; kul = 53.5 m."
+       "a": "sin kon = unchaai/karn.",
+       "marks": 2
       },
       {
        "q": "Do khambhe 20 m aur 35 m unche hain. Ek hi rekha me, unke bech ki doori 10 m - kone nikaalo.",
-       "a": "tan kon = 15/10 = 1.5 -> kon lagbhag 56°."
-      },
-      {
-       "q": "Ek nadi ke kinare se doosre kinare par khade ped ka unchaai kon 45° hai; doori 40 m - nadi ki chaurai?",
-       "a": "tan 45° = h/40 -> h = 40 m (aur chaurai 40 m)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek helicopter 300 m unchaai par hai; pilot ko jameen par ek sthan 30° depression par dikhta hai. Doori nikaalo.",
-       "a": "tan 30° = 300/x -> x = 300sqrt3 lagbhag 519 m."
-      },
-      {
-       "q": "Kyun trigonometri ke bina nakshe/unchaai naapna mushkil hota? 4 line likho.",
-       "a": "Kyunki seedha naapna sambhav nahi hota - kone se ganit se nikaalte hain."
+       "a": "tan kon = 15/10 = 1.5 -> kon lagbhag 56°.",
+       "marks": 2
       }
      ]
     }
@@ -212,5 +252,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: pehle diagram, phir sutra - 90% galtiyaan diagram galat banane se hoti hain."
   }
- ]
+ ],
+ "board_layer": true
 }

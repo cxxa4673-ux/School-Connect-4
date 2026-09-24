@@ -19,12 +19,32 @@
    "text": "Shabdarupa - balaka, balikah, phalam ke roop."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Shabdarupa - balaka, balikah, phalam ke roop. Dhaturupa - path (padhna), kri (karna), gam (jaana)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dhaturupa - path (padhna), kri (karna), gam (jaana)."
   },
   {
    "type": "p",
    "text": "Vibhakti - prathama se saptami."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Paath ka saar 6 line me likho.",
+     "a": "Saar: Shabdarupa - balaka, balikah, phalam ke roop. Dhaturupa - path (padhna), kri (karna), gam (jaana)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -120,10 +140,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Shabdarupa - balaka, balikah, phalam ke roop. Dhaturupa - path (padhna), kri (karna), gam (jaana)."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "kri ka arth: karomi - main karta hoon."
       }
@@ -132,10 +148,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Paath ka saar 6 line me likho.",
-       "a": "Saar: Shabdarupa - balaka, balikah, phalam ke roop. Dhaturupa - path (padhna), kri (karna), gam (jaana)."
-      },
       {
        "q": "5 shabd arth ke saath likho.",
        "a": "Apne shabdon me likho: Shabdarupa - balaka, balikah, phalam ke roop. Dhaturupa - path (padhna), kri (karna), gam (jaana)."
@@ -159,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz ek dhatu ke 3 roop likho."
   }
- ]
+ ],
+ "board_layer": true
 }

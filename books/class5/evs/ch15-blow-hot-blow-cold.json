@@ -15,20 +15,49 @@
    "text": "Haath par phoonk maaro - garam lagta hai. Chhata se phoonk maaro - thanda!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Haath par phoonk kaisi lagti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Muh se hawa nikaalne par wo garam hoti hai, par jeebh ke paas se jaldi nikalne par thandi."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Matke ka paani thanda kyun?   (a) bhaap banti rehti hai  (b) mitti thandi hai  (c) paani kam",
+     "a": "bhaap banti rehti hai"
+    },
+    {
+     "q": "Garam paani se ___ banti hai.   (a) bhaap  (b) barf  (c) tel",
+     "a": "bhaap"
+    }
+   ]
   },
   {
    "type": "p",
    "text": "Paani bhaap (steam) ban kar uth jaata hai - isse thanda hone ka kaam hota hai, jaise matke me paani thanda rehta hai."
   },
   {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Haath par phoonk kaisi lagti hai?",
-    "Matke ka paani thanda kyun hota hai?",
-    "Garam-thanda kis tarah mehsoos hota hai?"
+    {
+     "q": "Matke ka paani thanda kyun hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Garam-thanda kis tarah mehsoos hota hai?",
+     "a": ""
+    }
    ]
   },
   {
@@ -56,29 +85,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Matke ka paani thanda kyun?",
-       "options": [
-        "bhaap banti rehti hai",
-        "mitti thandi hai",
-        "paani kam"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Muh se hawa nikaalne par haath par kaisa lagta hai?",
        "options": [
         "garam",
         "thanda",
         "kuch nahi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Garam paani se ___ banti hai.",
-       "options": [
-        "bhaap",
-        "barf",
-        "tel"
        ],
        "answer": 0
       }
@@ -114,5 +125,6 @@
    "title": "Yaad rakho",
    "text": "Hawa aur bhaap - dono thanda-garam ka khel karte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

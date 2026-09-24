@@ -19,6 +19,16 @@
    "text": "Mittu was a green parrot. He loved mangoes."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What did Mittu say to the monkey?",
+     "a": "He said, \"Look at that big red banana!\""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One day he saw a big yellow mango on a tree."
   },
@@ -129,10 +139,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What did Mittu say to the monkey?",
-       "a": "He said, \"Look at that big red banana!\""
-      },
-      {
        "q": "Was Mittu clever? How do you know?",
        "a": "Yes, he used an idea to get the mango."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Akal bade kaam aati hai; ladai se kuch nahi milta."
   }
- ]
+ ],
+ "board_layer": true
 }

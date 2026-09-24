@@ -23,6 +23,16 @@
    "text": "sailing soft and slow."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Safed badal aasman me kaise chalte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Grey clouds with a big loud drum"
   },
@@ -35,6 +45,20 @@
    "text": "Down comes the happy rain"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "White clouds sail in the ___   (a) sea  (b) sky  (c) room",
+     "a": "sky"
+    },
+    {
+     "q": "Who hide when it rains?   (a) birds  (b) clouds  (c) trees",
+     "a": "birds"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "on the roofs and trees."
   },
@@ -43,17 +67,22 @@
    "text": "Birds hide, flowers drink,"
   },
   {
-   "type": "p",
-   "text": "and cool blows the breeze."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Safed badal aasman me kaise chalte hain?",
-    "Kaale badal kiski khabar dete hain?",
-    "Baarish kis-kis par girti hai?"
+    {
+     "q": "Kaale badal kiski khabar dete hain?",
+     "a": ""
+    },
+    {
+     "q": "Baarish kis-kis par girti hai?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "and cool blows the breeze."
   },
   {
    "type": "keywords",
@@ -94,29 +123,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "White clouds sail in the ___",
-       "options": [
-        "sea",
-        "sky",
-        "room"
-       ],
-       "answer": 1
-      },
-      {
        "q": "Grey clouds tell us that ___ will come.",
        "options": [
         "rain",
         "milk",
         "sand"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Who hide when it rains?",
-       "options": [
-        "birds",
-        "clouds",
-        "trees"
        ],
        "answer": 0
       }
@@ -156,5 +167,6 @@
    "title": "Yaad rakho",
    "text": "Baarish me bheegne se bacha karo - thandi lag jaati hai."
   }
- ]
+ ],
+ "board_layer": true
 }

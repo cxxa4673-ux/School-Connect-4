@@ -27,6 +27,20 @@
    "text": "Chidiya ka mehnat - chonch se tinke uthana."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Baya ka ghoensla kaisa hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Ghoensla banane me kya lagta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pakshiyon ka ghar aur hamari zimmedari."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Baya ka ghoensla kaisa hota hai?",
-    "Ghoensla banane me kya lagta hai?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: pakshiyon ke naam aur unke ghar likho."
   }
- ]
+ ],
+ "board_layer": true
 }

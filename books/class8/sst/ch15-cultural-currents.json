@@ -19,6 +19,16 @@
    "text": "13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bhakti andolan kya tha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise lok-bhashaayein ubhri."
   },
@@ -31,12 +41,40 @@
    "text": "Sufi anhdolan: Khwaja Moinuddin Chishti, Baba Farid, Amir Khusrau - prem aur insaniyat ki baatein."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Ramcharitmanas kisne likhi?   (a) Tulsidas  (b) Kabir  (c) Mirabai",
+     "a": "Tulsidas"
+    },
+    {
+     "q": "Bhakti andolan me bhasha kaisi thi?   (a) lok-bhasha  (b) sanskrit  (c) farsi",
+     "a": "lok-bhasha"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Saahitya: Tulsidas ki Ramcharitmanas, Surdas ka Sur Sagar, Mirabai ke pad, Tukaram ke abhang."
   },
   {
    "type": "p",
    "text": "Kala-sangeet: Kathak, Odissi jaise nritya; Dhrupad, Khayal jaise sangeet; miniature painting; sanjhi bhasha ka vikas (Urdu)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kabir ki kavita ka khaas vishay kya tha?",
+     "a": ""
+    },
+    {
+     "q": "Saanjhi sanskriti ka matlab kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -78,15 +116,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bhakti andolan kya tha?",
-    "Kabir ki kavita ka khaas vishay kya tha?",
-    "Saanjhi sanskriti ka matlab kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Bhakti songs",
@@ -111,29 +140,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Ramcharitmanas kisne likhi?",
-       "options": [
-        "Tulsidas",
-        "Kabir",
-        "Mirabai"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Amir Khusrau kis kritya ke liye prasiddh?",
        "options": [
         "sangeet aur kavita",
         "kheti",
         "yuddh"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bhakti andolan me bhasha kaisi thi?",
-       "options": [
-        "lok-bhasha",
-        "sanskrit",
-        "farsi"
        ],
        "answer": 0
       }
@@ -169,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Saanjhi sanskriti hi Bharat ki asli pehchaan hai."
   }
- ]
+ ],
+ "board_layer": true
 }

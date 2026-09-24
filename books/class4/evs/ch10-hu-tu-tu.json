@@ -15,12 +15,50 @@
    "text": "Kabaddi! Ek shaan - aur awaaz \"hu-tu-tu\"!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kabaddi me khiladi kya kehta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kabaddi ek bharatiya khel hai. Ek khiladi saans rok kar doosri team ke ghere me jaata hai aur \"kabaddi-kabaddi\" kehta hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kabaddi me ek team me kitne khiladi?   (a) 7  (b) 5  (c) 11",
+     "a": "7"
+    },
+    {
+     "q": "Kabaddi khel me kya chahiye?   (a) saans aur taakat  (b) bat  (c) net",
+     "a": "saans aur taakat"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Agar wo khiladi wapas apni line par aa jaata hai aur kisi ko chhu leta hai, to team ko point milta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Point kaise milta hai?",
+     "a": ""
+    },
+    {
+     "q": "Is khel me kya-kya chahiye?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -52,15 +90,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Kabaddi me khiladi kya kehta hai?",
-    "Point kaise milta hai?",
-    "Is khel me kya-kya chahiye?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Kabaddi khelo",
@@ -85,29 +114,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kabaddi me ek team me kitne khiladi?",
-       "options": [
-        "7",
-        "5",
-        "11"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kabaddi me khiladi kya kehta hai?",
        "options": [
         "hu-tu-tu",
         "goal",
         "sixer"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Kabaddi khel me kya chahiye?",
-       "options": [
-        "saans aur taakat",
-        "bat",
-        "net"
        ],
        "answer": 0
       }
@@ -143,5 +154,6 @@
    "title": "Yaad rakho",
    "text": "Khel me taakat ke saath akal bhi chahiye."
   }
- ]
+ ],
+ "board_layer": true
 }

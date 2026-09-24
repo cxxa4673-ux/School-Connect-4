@@ -15,12 +15,30 @@
    "text": "Flamingo - Prose 8"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "A.R. Barton ki kahani - Sophie ki sapno ki duniya."
   },
   {
    "type": "p",
    "text": "Sophie ek ladki - Danny Casey (football star) ke sapne dekhti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sophie ka sapna kya tha?",
+     "a": "Danny Casey se milna."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Geoff baahar kabhi nahi gaya - Sophie usse bhi jhoot bolti hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Geoff ki visheshata?",
+     "a": "Shaant, kam bolne wala."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Danny Casey ke saath jheel par milne ka kalpna (fantasy) - ant me akela."
   },
   {
    "type": "p",
    "text": "Sophie ka joote (dhaatu ka paisa) ke sapne - real life ki majboori."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Sophie ka charitran likho (100 shabd).",
+     "a": "Sapno me rehne wali, kalpna shil."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +193,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Sophie ka sapna kya tha?",
-       "a": "Danny Casey se milna."
-      },
       {
        "q": "Jansie kaisi thi?",
-       "a": "Vyavharik aur asliyat pasand."
-      },
-      {
-       "q": "Geoff ki visheshata?",
-       "a": "Shaant, kam bolne wala."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Sophie ka charitran likho (100 shabd).",
-       "a": "Sapno me rehne wali, kalpna shil."
+       "a": "Vyavharik aur asliyat pasand.",
+       "marks": 2
       },
       {
        "q": "Sapne aur asliyat ka takraav samjhao.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Apna ek bada sapna likho - usse kaise paoge? 5 line.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +222,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Sophie ka charitran aur fantasy ka vishleshan - 5 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

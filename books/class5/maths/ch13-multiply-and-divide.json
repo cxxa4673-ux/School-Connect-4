@@ -15,12 +15,50 @@
    "text": "Guna aur bhaag ke shortcut - bade number bhi aasan!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "25 x 12 ka aasan tarika batao.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Guna karne ke liye number ko toda ja sakta hai: 25 x 12 = 25 x 10 + 25 x 2 = 250 + 50 = 300."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "99 x 6 = ?   (a) 594  (b) 606  (c) 5940",
+     "a": "594"
+    },
+    {
+     "q": "17 x 3 = 51, to 51 / 3 = ?   (a) 17  (b) 3  (c) 51",
+     "a": "17"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bhaag me baar-baar ghatana nahi karna - table ya todne ka tarika use karo."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bhaag me shesh kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "99 x 7 jaldi kaise nikaloge?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -62,15 +100,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "25 x 12 ka aasan tarika batao.",
-    "Bhaag me shesh kya hota hai?",
-    "99 x 7 jaldi kaise nikaloge?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Quick maths",
@@ -95,29 +124,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "99 x 6 = ?",
-       "options": [
-        "594",
-        "606",
-        "5940"
-       ],
-       "answer": 0
-      },
-      {
        "q": "150 / 5 = ?",
        "options": [
         "30",
         "25",
         "35"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "17 x 3 = 51, to 51 / 3 = ?",
-       "options": [
-        "17",
-        "3",
-        "51"
        ],
        "answer": 0
       }
@@ -153,5 +164,6 @@
    "title": "Yaad rakho",
    "text": "Guna ka ulta bhaag hai - jawaab check kar sakte ho."
   }
- ]
+ ],
+ "board_layer": true
 }

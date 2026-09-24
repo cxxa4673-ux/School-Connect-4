@@ -15,12 +15,30 @@
    "text": "Morphology of Flowering Plants - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Morphology ka matlab bahari aakar aur uske bhaag."
   },
   {
    "type": "p",
    "text": "Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Stambh jad ka udaharan do.",
+     "a": "Banyan (bargad) ki jad."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Patra (leaf): pattra-dand (petiole), blade, shirika (venation) - jalmagg (reticulate) aur samantr (parallel)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Phool ke chaar chakra aur unka kaam likho.",
+     "a": "Calyx - raksha; corolla - aakarshan; androecium - nar; gynoecium - maada."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Phool (flower) ke chaar chakra: bahiryad (calyx), dal (corolla), pumang (androecium), mool-ya (gynoecium)."
   },
   {
    "type": "p",
    "text": "Phool ka aadhar par vargikaran - purn (complete), apurn, eklingi (unisexual) aur ubhaylingi."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Podh ke khane wale 5 bhaag likho (udaharan ke saath).",
+     "a": "Jad - gaajar; tana - aloo; patta - palak; phool - gobhi; phal - seb."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,41 +197,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Stambh jad ka udaharan do.",
-       "a": "Banyan (bargad) ki jad."
-      },
-      {
        "q": "Ubhaylingi phool kya hai?",
-       "a": "Jisme pumang aur mool-ya dono hon."
+       "a": "Jisme pumang aur mool-ya dono hon.",
+       "marks": 2
       },
       {
        "q": "Sookhe phal ka udaharan do.",
-       "a": "Mungfali, badam."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Phool ke chaar chakra aur unka kaam likho.",
-       "a": "Calyx - raksha; corolla - aakarshan; androecium - nar; gynoecium - maada."
+       "a": "Mungfali, badam.",
+       "marks": 2
       },
       {
-       "q": "Podh ke khane wale 5 bhaag likho (udaharan ke saath).",
-       "a": "Jad - gaajar; tana - aloo; patta - palak; phool - gobhi; phal - seb."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Apne bagiche ke podhe ka ek patta le kar shirika (venation) dekho.",
-       "a": "Apne shabdon me likho: Morphology ka matlab bahari aakar aur uske bhaag. Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad."
+       "a": "Apne shabdon me likho: Morphology ka matlab bahari aakar aur uske bhaag. Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +226,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: jad, tana, patra, phool ke udaharan - table bana kar yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

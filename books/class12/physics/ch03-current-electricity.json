@@ -15,12 +15,30 @@
    "text": "Current Electricity - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta."
   },
   {
    "type": "p",
    "text": "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Drift veg kya hai?",
+     "a": "Electron ka ausat veg jisse dhaara banti hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Kirchhoff ke niyam: sanrakshan (junction) aur volta chakra (loop) - kramsh."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "3 ohm aur 6 ohm samantar me ho to saman R nikaalo.",
+     "a": "1/R = 1/3 + 1/6 -> R = 2 ohm."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +135,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +191,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Drift veg kya hai?",
-       "a": "Electron ka ausat veg jisse dhaara banti hai."
-      },
-      {
        "q": "Fuse kyun lagta hai?",
-       "a": "Adhik dhaara par pighal kar circuit tod de."
+       "a": "Adhik dhaara par pighal kar circuit tod de.",
+       "marks": 2
       },
       {
        "q": "R ka unit aur symbol likho.",
-       "a": "Ohm (omega)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "3 ohm aur 6 ohm samantar me ho to saman R nikaalo.",
-       "a": "1/R = 1/3 + 1/6 -> R = 2 ohm."
+       "a": "Ohm (omega).",
+       "marks": 2
       },
       {
        "q": "Ek bulb 100 W, 220 V par chalta hai - dhaara nikaalo.",
-       "a": "I = P/V = 0.45 A."
+       "a": "I = P/V = 0.45 A.",
+       "marks": 2
       },
       {
        "q": "Wheatstone seet ka santulan ka niyam likho aur ek udaharan do.",
-       "a": "P/Q = R/S."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "P/Q = R/S.",
+       "marks": 2
+      },
       {
        "q": "Ghar ke bijli bill ka 1 mahine ka hisaab likho (unit x rate).",
-       "a": "Apne shabdon me likho: Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta. Ohm ka niyam: V = IR (sthir taap par); R = rho L / A."
+       "a": "Apne shabdon me likho: Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta. Ohm ka niyam: V = IR (sthir taap par); R = rho L / A.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +230,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Ohm niyam, R ke sanyojan aur shakti ke numerical - har saal."
   }
- ]
+ ],
+ "board_layer": true
 }

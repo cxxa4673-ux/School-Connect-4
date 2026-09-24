@@ -15,12 +15,50 @@
    "text": "Kitab ki kil aur ghadi ki suiyan - dono me angle banta hai!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Blackboard ka kona kitne degree ka hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Do lakeerein ek jagah milti hain to banta hai kona (angle). Kone ko degree me naapte hain."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Square ke ek kone ka angle?   (a) 90 degree  (b) 60 degree  (c) 180 degree",
+     "a": "90 degree"
+    },
+    {
+     "q": "Ek pura chakkar kitne degree ka?   (a) 360  (b) 180  (c) 90",
+     "a": "360"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Square ke chaaron kone 90 degree ke hote hain. Triangle ke teenon kone milakar 180 degree hote hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ghadi ki suiyan 12 aur 3 par ho to kitne degree ka kona?",
+     "a": ""
+    },
+    {
+     "q": "Kone naapne ka auzaar kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "diagram",
@@ -58,15 +96,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Blackboard ka kona kitne degree ka hai?",
-    "Ghadi ki suiyan 12 aur 3 par ho to kitne degree ka kona?",
-    "Kone naapne ka auzaar kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Angle hunt",
@@ -91,29 +120,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Square ke ek kone ka angle?",
-       "options": [
-        "90 degree",
-        "60 degree",
-        "180 degree"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Triangle ke teenon kone milakar?",
        "options": [
         "180 degree",
         "90 degree",
         "360 degree"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ek pura chakkar kitne degree ka?",
-       "options": [
-        "360",
-        "180",
-        "90"
        ],
        "answer": 0
       }
@@ -149,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Kona naapne ke liye kagaz ki do pattiyan chipka kar \"angle tester\" banao."
   }
- ]
+ ],
+ "board_layer": true
 }

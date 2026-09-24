@@ -19,6 +19,16 @@
    "text": "Digital Bharat - yug ka parivartan (change)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Digital Bharat - yug ka parivartan (change). Internet, mobile aur computer se badlav."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Internet, mobile aur computer se badlav."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Digital Bharat - yug ka parivartan (change). Internet, mobile aur computer se badlav."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Digital Bharat - yug ka parivartan (change). Internet, mobile aur computer se badlav."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: naye shabd (taknik) Sanskrit me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

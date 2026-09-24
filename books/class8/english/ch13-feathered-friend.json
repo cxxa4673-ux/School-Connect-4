@@ -19,6 +19,16 @@
    "text": "Class 6B me ek tota (parrot) aake baith gaya - bachchon ne use \"Mitthu\" naam diya."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Pakshiyon ko pinjre me rakhna achha kyun nahi?",
+     "a": "Wo azaadi me khush rehte hain."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mitthu kuch bolta tha - \"Doodh piyo, padho, khelo.\" Bachche usse roz baatein karte."
   },
@@ -137,10 +147,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Pakshiyon ko pinjre me rakhna achha kyun nahi?",
-       "a": "Wo azaadi me khush rehte hain."
-      },
-      {
        "q": "Ek pakshi ka naam likho jo ghar ke paas dikhta hai.",
        "a": "Kauwa / gauraiya / kabootar."
       }
@@ -167,5 +173,6 @@
    "title": "Yaad rakho",
    "text": "Azaadi har jeev ka adhikaar hai."
   }
- ]
+ ],
+ "board_layer": true
 }

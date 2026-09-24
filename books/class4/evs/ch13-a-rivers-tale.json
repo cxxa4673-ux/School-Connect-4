@@ -15,12 +15,50 @@
    "text": "Ek nadi ki kahani - pahad se sagar tak!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nadi paani kahan se laati hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Nadi pahad se nikal kar maidan me aati hai, gaon-shehar se guzarti hai aur samundar me milti hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Nadi kis cheez me milti hai?   (a) samundar  (b) pahad  (c) khet",
+     "a": "samundar"
+    },
+    {
+     "q": "Nadi gandi kyun hoti hai?   (a) kachra aur ganda paani  (b) baarish  (c) machhli",
+     "a": "kachra aur ganda paani"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Nadi ka paani kheton ko sinchai deta hai aur peene ka paani deta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nadi se humein kya milta hai?",
+     "a": ""
+    },
+    {
+     "q": "Nadi gandi kyun hoti hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Nadi paani kahan se laati hai?",
-    "Nadi se humein kya milta hai?",
-    "Nadi gandi kyun hoti hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Nadi safai",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Nadi kis cheez me milti hai?",
-       "options": [
-        "samundar",
-        "pahad",
-        "khet"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Nadi se kisaan ko kya milta hai?",
        "options": [
         "sinchai",
         "bijli",
         "gaadi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Nadi gandi kyun hoti hai?",
-       "options": [
-        "kachra aur ganda paani",
-        "baarish",
-        "machhli"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Nadi jeevan deti hai - usme kachra mat daalo."
   }
- ]
+ ],
+ "board_layer": true
 }

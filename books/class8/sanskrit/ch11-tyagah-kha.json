@@ -19,6 +19,16 @@
    "text": "Kahani ka doosra bhaag - tyag ka phal."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Kahani ka doosra bhaag - tyag ka phal. Tyag karne wale ko aage labh (benefit) milta hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Tyag karne wale ko aage labh (benefit) milta hai."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Kahani ka doosra bhaag - tyag ka phal. Tyag karne wale ko aage labh (benefit) milta hai."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Kahani ka doosra bhaag - tyag ka phal. Tyag karne wale ko aage labh (benefit) milta hai."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: patra ka charitra 5 line me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

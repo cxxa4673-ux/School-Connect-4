@@ -15,8 +15,26 @@
    "text": "Kan, mol aur santulan - rasayan ka ganit."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega."
+  },
+  {
    "type": "p",
    "text": "Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Na atom (Z = 11) aur Cl (Z = 17) ke aavesh batao aur formula likho.",
+     "a": "Na+ aur Cl- -> NaCl."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "Mol: 6.022 x 10^23 kan (Avogadro sankhya) - ek mol = gram me dravyaman sankhya."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Rasayanik sutra banane ke 3 step likho (molecular compound).",
+     "a": "Symbol, valency, phir cross-over se formula."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mol sankhya = diya hua dravyaman / molar dravyaman."
   },
   {
    "type": "p",
    "text": "Molar dravyaman = sabhi parmanuon ka dravyaman jod (unit g/mol)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek dukaan 2 kg namak becha. Kitne mol NaCl?",
+     "a": "2000/58.5 lagbhag 34.2 mol."
+    }
+   ]
   },
   {
    "type": "p",
@@ -115,10 +153,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -169,49 +209,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Ek mol oxygen me kitne molecule?",
-       "a": "6.022 x 10^23."
+       "a": "6.022 x 10^23.",
+       "marks": 2
       },
       {
        "q": "44 g CO2 me mol?",
-       "a": "1 mol."
+       "a": "1 mol.",
+       "marks": 2
       },
       {
        "q": "Molar mass ka unit?",
-       "a": "g/mol."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Na atom (Z = 11) aur Cl (Z = 17) ke aavesh batao aur formula likho.",
-       "a": "Na+ aur Cl- -> NaCl."
+       "a": "g/mol.",
+       "marks": 2
       },
       {
        "q": "36 g paani me mol aur molecule nikaalo.",
-       "a": "2 mol; 1.2044 x 10^24 molecules."
-      },
-      {
-       "q": "Rasayanik sutra banane ke 3 step likho (molecular compound).",
-       "a": "Symbol, valency, phir cross-over se formula."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek dukaan 2 kg namak becha. Kitne mol NaCl?",
-       "a": "2000/58.5 lagbhag 34.2 mol."
+       "a": "2 mol; 1.2044 x 10^24 molecules.",
+       "marks": 2
       },
       {
        "q": "Kyun mol concept zaroori hai - 4 line likho.",
-       "a": "Jab itne chhote kan hote hain to ginti mushkil hai; mol se ginti aur dravyaman jodna aasan hota hai."
+       "a": "Jab itne chhote kan hote hain to ginti mushkil hai; mol se ginti aur dravyaman jodna aasan hota hai.",
+       "marks": 2
       }
      ]
     }
@@ -223,5 +248,6 @@
    "title": "Yaad rakho",
    "text": "Mol concept - chemistry ka sabse bada shortcut."
   }
- ]
+ ],
+ "board_layer": true
 }

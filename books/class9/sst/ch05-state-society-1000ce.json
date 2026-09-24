@@ -15,12 +15,30 @@
    "text": "Rajya, dharm aur samaj - Janpada se Rajputon tak!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai."
+  },
+  {
    "type": "p",
    "text": "6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali."
   },
   {
    "type": "p",
    "text": "Maurya samrajya (321 BCE) - Chandragupta Maurya, Chanakya (Kautilya) aur Arthashastra; Ashoka ka dhamma."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Maurya samrajya ke 2 shasak likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,40 @@
    "text": "Dakshin Bharat me Chola, Pallava, Chalukya - mandir kala aur samudri vyapar."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Arthashastra kisne likhi?   (a) Kautilya  (b) Ashoka  (c) Kalidasa",
+     "a": "Kautilya"
+    },
+    {
+     "q": "Nalanda kya tha?   (a) vishwavidyalaya  (b) kila  (c) bandargah",
+     "a": "vishwavidyalaya"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Rajput raajvansh (8ve-12ve sadi) - kila, samanta (feudal) vyavastha aur kala."
   },
   {
    "type": "p",
    "text": "Samaj me varna vyavastha thi; vyapari, kisan, shilpi aur shudra - sab apne kaam me lage the."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Ashoka ka dhamma kya tha?",
+     "a": ""
+    },
+    {
+     "q": "Nalanda ka mahatva kya tha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -82,15 +128,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Maurya samrajya ke 2 shasak likho.",
-    "Ashoka ka dhamma kya tha?",
-    "Nalanda ka mahatva kya tha?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Edict reading",
@@ -109,36 +146,20 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Arthashastra kisne likhi?",
-       "options": [
-        "Kautilya",
-        "Ashoka",
-        "Kalidasa"
-       ],
-       "answer": 0
-      },
       {
        "q": "Swarn yug kis daur ka?",
        "options": [
         "Gupta",
         "Maurya",
         "Rajput"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Nalanda kya tha?",
-       "options": [
-        "vishwavidyalaya",
-        "kila",
-        "bandargah"
        ],
        "answer": 0
       },
@@ -154,28 +175,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Ashoka ke stambh par kya likha hai?",
-       "a": "Shilalekh/dhamma ke sandesh."
-      },
-      {
-       "q": "Rajaraja Chola ne kya banwaya?",
-       "a": "Brihadeeswarar mandir, Thanjavur."
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ashoka ke ek shilalekh ka saral matlab likho (jaise \"sab jeevon par daya\"). Kaun sa sandesh aaj bhi kaam ka hai?  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Prachin Bharat me samaj ke 4 samooh likho aur unke kaam.",
+         "a": "Brahmin, kshatriya, vaishya, shudra - kaam ke saath.",
+         "marks": 2
+        },
+        {
+         "q": "Maurya aur Gupta daur ke 4-4 yogdaan likho.",
+         "a": "Maurya ka arth: Chandragupta, Ashoka.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Maurya aur Gupta daur ke 4-4 yogdaan likho.",
-       "a": "Maurya ka arth: Chandragupta, Ashoka."
+       "q": "Ashoka ke stambh par kya likha hai?",
+       "a": "Shilalekh/dhamma ke sandesh.",
+       "marks": 2
       },
       {
-       "q": "Prachin Bharat me samaj ke 4 samooh likho aur unke kaam.",
-       "a": "Brahmin, kshatriya, vaishya, shudra - kaam ke saath."
+       "q": "Rajaraja Chola ne kya banwaya?",
+       "a": "Brihadeeswarar mandir, Thanjavur.",
+       "marks": 2
       }
      ]
     }
@@ -187,5 +224,6 @@
    "title": "Yaad rakho",
    "text": "Rajya badalte rahe, parampara chalti rahi."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Footprints without Feet - 3 & 4"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "\"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha."
   },
   {
    "type": "p",
    "text": "Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ausable ne kaise jeeta?",
+     "a": "Apni buddhi aur shanti se."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +116,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,45 +172,39 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Ausable ne kaise jeeta?",
-       "a": "Apni buddhi aur shanti se."
-      },
-      {
        "q": "Horace ka sapna?",
-       "a": "Kitaabein kharidna - bina chori kiye."
+       "a": "Kitaabein kharidna - bina chori kiye.",
+       "marks": 2
       },
       {
        "q": "\"A Question of Trust\" me kaun dhokha deta hai?",
-       "a": "Grihani (police chief)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Grihani (police chief).",
+       "marks": 2
+      },
       {
        "q": "Ausable ke charitran ke gun likho - 100 shabdon me.",
-       "a": "Shant, buddhiman, mazedaar."
+       "a": "Shant, buddhiman, mazedaar.",
+       "marks": 2
       },
       {
        "q": "Horace ki kahani ka saar likho.",
-       "a": "Saar: \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha. Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Saar: \"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha. Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta.",
+       "marks": 2
+      },
       {
        "q": "\"Crime ka anjaam bura hota hai\" - 5 line.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "Suspense kya hai? Dono kahaniyon me kaise bana?",
-       "a": "Rahasya banaana."
+       "a": "Rahasya banaana.",
+       "marks": 2
       }
      ]
     }
@@ -202,5 +216,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Ausable ki buddhi aur Horace ka ant - dono kahaniyon ke point."
   }
- ]
+ ],
+ "board_layer": true
 }

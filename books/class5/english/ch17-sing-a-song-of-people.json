@@ -19,6 +19,16 @@
    "text": "Sing a song of people, walking fast or slow,"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Where do people travel according to the poem?",
+     "a": "Buses, subway, air, bicycle."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "people who ride in buses, people down below."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Where do people travel according to the poem?",
-       "a": "Buses, subway, air, bicycle."
-      },
-      {
        "q": "What does the poem tell us about people?",
        "a": "Everyone is different and has a story."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Har kaam karne wale ka apna mahatva hai."
   }
- ]
+ ],
+ "board_layer": true
 }

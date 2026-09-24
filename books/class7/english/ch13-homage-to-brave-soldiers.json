@@ -19,6 +19,16 @@
    "text": "Every year on 26 January and 15 August we remember the soldiers who guard our country."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What qualities do soldiers show?",
+     "a": "Bravery, discipline and duty."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Soldiers serve in heat, snow, desert and swamp - far from their families for months."
   },
@@ -137,10 +147,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What qualities do soldiers show?",
-       "a": "Bravery, discipline and duty."
-      },
-      {
        "q": "How can students honour soldiers?",
        "a": "By respecting the flag, being honest and helping families."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Jaan laga kar desh bachate hain - unhe kabhi mat bhoolo."
   }
- ]
+ ],
+ "board_layer": true
 }

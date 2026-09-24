@@ -19,6 +19,16 @@
    "text": "\"Prithivyam trini ratnani\" - prithvi par teen ratna."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Prithivyam trini ratnani\" - prithvi par teen ratna. Ratna - jal, anna aur subhashit (kehte hain)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ratna - jal, anna aur subhashit (kehte hain)."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Prithivyam trini ratnani\" - prithvi par teen ratna. Ratna - jal, anna aur subhashit (kehte hain)."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Prithivyam trini ratnani\" - prithvi par teen ratna. Ratna - jal, anna aur subhashit (kehte hain)."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: shlok ke saath arth likho - dono yaad rahega."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Be careful what you say or do"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why is the monkey sad?",
+     "a": "It misses its family."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "when you visit the animals at the zoo."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why is the monkey sad?",
-       "a": "It misses its family."
-      },
-      {
        "q": "Write one zoo rule.",
        "a": "Do not tease the animals."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Janwar humare dost hain - unse pyaar aur adab se baat karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Judicial review kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein."
   },
@@ -31,12 +41,40 @@
    "text": "Adalat ke kaam: vivad suljhana, mool adhikaaron ki raksha, kanoon ko samvidhan ke anukul batana."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sabse badi adalat?   (a) Supreme Court  (b) High Court  (c) Lok Adalat",
+     "a": "Supreme Court"
+    },
+    {
+     "q": "Judicial review kaun karta hai?   (a) adalat  (b) sansad  (c) police",
+     "a": "adalat"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Judicial review: koi kanoon samvidhan ke viruddh ho to adalat usse radh (cancel) kar sakti hai."
   },
   {
    "type": "p",
    "text": "PIL (janhit yachika) se aam nagrik bhi adalat ka darwaza khatkha sakta hai - jaise pradushan ya sadak ka case."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "PIL kya hoti hai?",
+     "a": ""
+    },
+    {
+     "q": "Adalat ko nishpaksh kyun hona chahiye?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -78,15 +116,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Judicial review kya hai?",
-    "PIL kya hoti hai?",
-    "Adalat ko nishpaksh kyun hona chahiye?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Mock court",
@@ -111,29 +140,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Sabse badi adalat?",
-       "options": [
-        "Supreme Court",
-        "High Court",
-        "Lok Adalat"
-       ],
-       "answer": 0
-      },
-      {
        "q": "PIL ka matlab?",
        "options": [
         "janhit yachika",
         "niji mukadma",
         "police case"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Judicial review kaun karta hai?",
-       "options": [
-        "adalat",
-        "sansad",
-        "police"
        ],
        "answer": 0
       }
@@ -169,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Insaaf ke bina loktantra adhura hai."
   }
- ]
+ ],
+ "board_layer": true
 }

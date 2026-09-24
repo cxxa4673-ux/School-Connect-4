@@ -15,12 +15,30 @@
    "text": "Sequences and Series - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Anukram (sequence) sankhyaon ka kram hai; shreni (series) unka jod hai."
   },
   {
    "type": "p",
    "text": "Samantar shreni (AP): a, a + d, a + 2d, ...; nth pad an = a + (n - 1)d."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "1 + 3 + 5 + ... + 19 ka jod?",
+     "a": "10 visham sankhyaon ka jod = 100."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "GP ka jod: Sn = a(r^n - 1)/(r - 1), r != 1 ke liye."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Infinite GP 8 + 4 + 2 + ... ka jod nikaalo.",
+     "a": "a = 8, r = 1/2 -> 16."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Anant (infinite) GP ka jod: S = a/(1 - r) jab |r| < 1."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Samantar (harmonic) shreni: jinke vyutkram AP me hote hain."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Kis AP me 3rd pad 7 aur 7th pad 19 hai - AP nikaalo.",
+     "a": "d = 3, a = 1 -> 1, 4, 7, ..."
+    }
+   ]
   },
   {
    "type": "p",
@@ -108,10 +146,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -162,45 +202,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apni bachat ka AP banao (pehla mahina 200, har mahine 50 badhao) - 6 mahine ka jod nikaalo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Ek parivar har mahine 500 rupaye bachata hai aur har mahine 100 badhata hai - 12 mahine ka jod?",
+         "a": "AP: 600 + 700 + ... + 1700 = 13800.",
+         "marks": 2
+        },
+        {
+         "q": "AP 5, 9, 13, ... ka 20va pad aur 20 padon ka jod nikaalo.",
+         "a": "a20 = 5 + 19 x 4 = 81; S20 = 20/2 (5 + 81) = 860.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "AP ka ausat ka sambandh likho.",
-       "a": "2b = a + c."
+       "a": "2b = a + c.",
+       "marks": 2
       },
       {
        "q": "GP ke 4th pad ka sutra likho.",
-       "a": "ar^3."
-      },
-      {
-       "q": "1 + 3 + 5 + ... + 19 ka jod?",
-       "a": "10 visham sankhyaon ka jod = 100."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "AP 5, 9, 13, ... ka 20va pad aur 20 padon ka jod nikaalo.",
-       "a": "a20 = 5 + 19 x 4 = 81; S20 = 20/2 (5 + 81) = 860."
-      },
-      {
-       "q": "Infinite GP 8 + 4 + 2 + ... ka jod nikaalo.",
-       "a": "a = 8, r = 1/2 -> 16."
-      },
-      {
-       "q": "Kis AP me 3rd pad 7 aur 7th pad 19 hai - AP nikaalo.",
-       "a": "d = 3, a = 1 -> 1, 4, 7, ..."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek parivar har mahine 500 rupaye bachata hai aur har mahine 100 badhata hai - 12 mahine ka jod?",
-       "a": "AP: 600 + 700 + ... + 1700 = 13800."
+       "a": "ar^3.",
+       "marks": 2
       }
      ]
     }
@@ -212,5 +251,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: AP-GP ke sutra + infinite GP ki shart |r| < 1 - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

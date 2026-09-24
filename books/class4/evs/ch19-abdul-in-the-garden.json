@@ -15,6 +15,16 @@
    "text": "Abdul ne bagiche me dekha - paudhe kaise ugte hain!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Paudhe ko kya-kya chahiye?",
+     "a": "Paani, dhoop, hawa, mitti."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Abdul ne dekha ki neem ke ped ke niche kuch paudhe ug nahi rahe the."
   },
@@ -127,10 +137,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Paudhe ko kya-kya chahiye?",
-       "a": "Paani, dhoop, hawa, mitti."
-      },
-      {
        "q": "Ghar me kaun sa paudha chhaya me rakhte hain?",
        "a": "Tulsi / money plant."
       }
@@ -153,5 +159,6 @@
    "title": "Yaad rakho",
    "text": "Paudhe ki dekhbhal dhyaan se - paani aur dhoop ka sahi hisaab."
   }
- ]
+ ],
+ "board_layer": true
 }

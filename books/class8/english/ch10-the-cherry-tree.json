@@ -19,6 +19,16 @@
    "text": "Rakesh ke ghar ke aangan me ek chhoti cherry ki guthli (seed) giri thi - usne use hata diya."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Rakesh paudhe ko kata kyun nahi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch din baad wahan ek chhota paudha nikla - titli (butterfly) uspar baithi, aur usne use hataane ka irada badal diya."
   },
@@ -31,12 +41,40 @@
    "text": "Rakesh roz paani deta, kanta (thorns) hataata, aur uske paas apne school ki baatein karta."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kis paudhe ki baat hai?   (a) cherry  (b) aam  (c) neem",
+     "a": "cherry"
+    },
+    {
+     "q": "Agle saal kya hua?   (a) phool khile  (b) ped sookha  (c) kuch nahi",
+     "a": "phool khile"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sardi me patte qurbaan (giri) hue; Rakesh roya. Baap ne kaha - \"Yeh marna nahi, aaram hai.\""
   },
   {
    "type": "p",
    "text": "Agle saal phool phoote - gulabi-gulabi. Rakesh ne kaha - \"Yeh phool meri mehnat ka sabse acha inaam hai.\""
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sardi me patte kyun gire?",
+     "a": ""
+    },
+    {
+     "q": "Rakesh ne phool ko kya kaha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Rakesh paudhe ko kata kyun nahi?",
-    "Sardi me patte kyun gire?",
-    "Rakesh ne phool ko kya kaha?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Plant a seed",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kis paudhe ki baat hai?",
-       "options": [
-        "cherry",
-        "aam",
-        "neem"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Sardi me patte kyun gire?",
        "options": [
         "aaram ke liye",
         "bimari se",
         "kisi ne tode"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Agle saal kya hua?",
-       "options": [
-        "phool khile",
-        "ped sookha",
-        "kuch nahi"
        ],
        "answer": 0
       }
@@ -167,5 +178,6 @@
    "title": "Yaad rakho",
    "text": "Sabr aur seva se hi paudha bada hota hai."
   }
- ]
+ ],
+ "board_layer": true
 }

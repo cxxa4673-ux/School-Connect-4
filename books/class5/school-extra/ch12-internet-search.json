@@ -19,6 +19,16 @@
    "text": "Search engine me sahi shabd likho."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+     "a": "Ek zaroori shabd: search"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chhote aur saaf sawaal se achha result milta hai."
   },
@@ -117,10 +127,6 @@
       {
        "q": "Internet Search Skills ke bare me ek line likho.",
        "a": "Search engine me sahi shabd likho"
-      },
-      {
-       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
-       "a": "Ek zaroori shabd: search"
       }
      ]
     },
@@ -158,5 +164,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "board_layer": true
 }

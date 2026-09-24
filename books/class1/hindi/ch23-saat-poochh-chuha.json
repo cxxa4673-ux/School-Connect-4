@@ -19,6 +19,16 @@
    "text": "Saat poochh (seven tails) wale chuhe ki mazedaar kahani."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Saat poochh (seven tails) wale chuhe ki mazedaar kahani. Ek chuha jise saat poochh hui - sab hairan (surprised)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek chuha jise saat poochh hui - sab hairan (surprised)."
   },
@@ -121,10 +131,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Saat poochh (seven tails) wale chuhe ki mazedaar kahani. Ek chuha jise saat poochh hui - sab hairan (surprised)."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Saat poochh (seven tails) wale chuhe ki mazedaar kahani. Ek chuha jise saat poochh hui - sab hairan (surprised)."
       }
@@ -160,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ka hasya wala hissa zor se padho."
   }
- ]
+ ],
+ "board_layer": true
 }

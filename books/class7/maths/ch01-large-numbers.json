@@ -19,12 +19,50 @@
    "text": "Bharat ki jansankhya 140 crore se zyada hai. Aise bade numbers ko padhne ke liye sthaan-man (place value) samajhna zaroori hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1 crore me kitne lakh hote hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharatiya paddhati: hazaar, lakh, crore, arab, kharab. Antarrashtriya paddhati: thousand, million, billion."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 crore me kitne lakh?   (a) 100  (b) 10  (c) 1000",
+     "a": "100"
+    },
+    {
+     "q": "7,45,23,600 me hazaar ka sthaan kaun sa ankh hai?   (a) 3  (b) 6  (c) 4",
+     "a": "3"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1 lakh = 1,00,000; 1 crore = 1,00,00,000; 1 arab = 100 crore."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Antarrashtriya paddhati me 10 million kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Bharat ki jansankhya lagbhag kitni hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -66,15 +104,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "1 crore me kitne lakh hote hain?",
-    "Antarrashtriya paddhati me 10 million kya hai?",
-    "Bharat ki jansankhya lagbhag kitni hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Big number hunt",
@@ -99,29 +128,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 crore me kitne lakh?",
-       "options": [
-        "100",
-        "10",
-        "1000"
-       ],
-       "answer": 0
-      },
-      {
        "q": "1 arab = kitne crore?",
        "options": [
         "100",
         "10",
         "1000"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "7,45,23,600 me hazaar ka sthaan kaun sa ankh hai?",
-       "options": [
-        "3",
-        "6",
-        "4"
        ],
        "answer": 0
       }
@@ -157,5 +168,6 @@
    "title": "Yaad rakho",
    "text": "Comma laga kar padhna seekho - bade number aasan ho jaate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

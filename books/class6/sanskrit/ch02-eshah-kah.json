@@ -19,6 +19,16 @@
    "text": "\"Eshah kah?\" - ye kaun? (pullng - masculine)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Eshah kah?\" - ye kaun? (pullng - masculine). \"Esha ka?\" - ye kaun? (stri-ling - feminine)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"Esha ka?\" - ye kaun? (stri-ling - feminine)."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Eshah kah?\" - ye kaun? (pullng - masculine). \"Esha ka?\" - ye kaun? (stri-ling - feminine)."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Eshah kah?\" - ye kaun? (pullng - masculine). \"Esha ka?\" - ye kaun? (stri-ling - feminine)."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: ling ke hisaab se shabd jodo - galti kam hogi."
   }
- ]
+ ],
+ "board_layer": true
 }

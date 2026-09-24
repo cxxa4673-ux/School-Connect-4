@@ -15,12 +15,30 @@
    "text": "Aldehydes, Ketones and Carboxylic Acids - board pattern: concept + equation + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai."
+  },
+  {
    "type": "p",
    "text": "Carbonyl group (C=O) - aldehyde me ek taraf H, ketone me dono taraf R."
   },
   {
    "type": "p",
    "text": "Nomenclature: methanal (formaldehyde), ethanal, propanone (acetone), ethanoic acid."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ester ki khushbu ka udaharan.",
+     "a": "Banana, pineapple (fruit ester)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Aldehyde aur ketone me farak ke test: Tollens, Fehling, Benedict, aur iodoform."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Aldol condensation ka samikaran likho.",
+     "a": "2 CH3CHO -> CH3CH(OH)CH2CHO."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +135,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +191,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Ester ki khushbu ka udaharan.",
-       "a": "Banana, pineapple (fruit ester)."
-      },
-      {
        "q": "Fehling solution ka rang?",
-       "a": "Neela; aldehyde se laal."
+       "a": "Neela; aldehyde se laal.",
+       "marks": 2
       },
       {
        "q": "Carboxylic acid acidic kyun?",
-       "a": "Resonance-stabilised carboxylate ion."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Tollens aur Fehling test me farak likho (5 line).",
-       "a": "Reagent, sensitivity, product."
+       "a": "Resonance-stabilised carboxylate ion.",
+       "marks": 2
       },
       {
-       "q": "Aldol condensation ka samikaran likho.",
-       "a": "2 CH3CHO -> CH3CH(OH)CH2CHO."
+       "q": "Tollens aur Fehling test me farak likho (5 line).",
+       "a": "Reagent, sensitivity, product.",
+       "marks": 2
       },
       {
        "q": "Carboxylic acid ke 3 upyog likho.",
-       "a": "Vinegar, ester, dawa."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Vinegar, ester, dawa.",
+       "marks": 2
+      },
       {
        "q": "Ghar me vinegar aur imli ka kaam likho - 4 line.",
-       "a": "Acid ka swad aur preservation."
+       "a": "Acid ka swad aur preservation.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +230,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Tollens/Fehling/iodoform tests aur aldol - board me zaroori."
   }
- ]
+ ],
+ "board_layer": true
 }

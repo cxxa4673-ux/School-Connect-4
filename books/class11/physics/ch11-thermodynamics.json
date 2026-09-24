@@ -15,12 +15,30 @@
    "text": "Thermodynamics - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh."
   },
   {
    "type": "p",
    "text": "Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Doosra niyam kya kehta hai?",
+     "a": "Ooshma khud se thande se garam nahi ja sakti."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Kaam delta W = P delta V - gas failne par dhanatmak."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Usma engine ka kaam kya hai?",
+     "a": "Ooshma ko kaam me badalna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Doosra niyam: ooshma khud se thande se garam nahi jaati (Clausius); engine ki kshamta 100% nahi ho sakti."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Carnot chakra (cycle) - sabse achha sambhavit engine; Kelvin scale isi par."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Samshiti aur rudhoshma me 4 farak likho.",
+     "a": "Taap, ooshma, P V sambandh, kaam."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,41 +201,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Doosra niyam kya kehta hai?",
-       "a": "Ooshma khud se thande se garam nahi ja sakti."
-      },
       {
        "q": "Internal energy kya hai?",
-       "a": "Andar ki kinetik + sthitij urja ka sum."
+       "a": "Andar ki kinetik + sthitij urja ka sum.",
+       "marks": 2
       },
-      {
-       "q": "Usma engine ka kaam kya hai?",
-       "a": "Ooshma ko kaam me badalna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Ek engine 500 K aur 300 K ke beech chalta hai - Carnot kshamta nikaalo.",
-       "a": "eta = 1 - 300/500 = 0.4 (40%)."
+       "a": "eta = 1 - 300/500 = 0.4 (40%).",
+       "marks": 2
       },
       {
-       "q": "Samshiti aur rudhoshma me 4 farak likho.",
-       "a": "Taap, ooshma, P V sambandh, kaam."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Fridge doosre niyam ka ullanghan nahi karta - kyun? 4 line.",
-       "a": "Bahar se kaam lagta hai (bijli)."
+       "a": "Bahar se kaam lagta hai (bijli).",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +230,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: pehla niyam + Carnot kshamta ka numerical - har saal aata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,6 +15,14 @@
    "text": "Vistas - 1"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "Jack Finney ki kahani - Grand Central Station ka \"teesra star\" (third level)."
   },
@@ -23,12 +31,32 @@
    "text": "Charley ko teesre star par 1894 ki duniya milti hai - purani America."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kalpna (fantasy) aur asliyat me farak likho.",
+     "a": "Vyavharik upay likho - 3-4 bindu."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Wahan se usne gaadi (currency) badal kar tikat khareedi."
   },
   {
    "type": "p",
    "text": "Sam (dost) ne kaha - teesra star sirf kalpna hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kahani fantasy kyun hai - samjhao.",
+     "a": "Samay ki yatra sambhav nahi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +123,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +179,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Charley ka kaam kya tha?",
-       "a": "Businessman (vyapari)."
+       "a": "Businessman (vyapari).",
+       "marks": 2
       },
       {
        "q": "Louisa kaun thi?",
-       "a": "Charley ki patni."
+       "a": "Charley ki patni.",
+       "marks": 2
       },
-      {
-       "q": "Kalpna (fantasy) aur asliyat me farak likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Teisre star ka varnan likho (100 shabd).",
-       "a": "1894 ka mahaul, purani cheezein."
+       "a": "1894 ka mahaul, purani cheezein.",
+       "marks": 2
       },
       {
-       "q": "Kahani fantasy kyun hai - samjhao.",
-       "a": "Samay ki yatra sambhav nahi."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Agar tum 100 saal peeche ja sakte to kya dekhoge - 5 line.",
-       "a": "Apne shabdon me likho: Jack Finney ki kahani - Grand Central Station ka \"teesra star\" (third level). Charley ko teesre star par 1894 ki duniya milti hai - purani America."
+       "a": "Apne shabdon me likho: Jack Finney ki kahani - Grand Central Station ka \"teesra star\" (third level). Charley ko teesre star par 1894 ki duniya milti hai - purani America.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +213,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: third level ka varnan aur fantasy ka vishleshan - 5 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

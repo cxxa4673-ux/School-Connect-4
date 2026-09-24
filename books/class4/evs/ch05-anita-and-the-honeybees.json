@@ -15,12 +15,50 @@
    "text": "Anita ne 5 madhumakkhi ke dabbe se shuru kiya - aur shahad ka dhandha bana!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Anita ne kitne bee boxes se shuru kiya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Anita aathvi class me padhti thi. Usne madhumakkhi palne ka kaam seekha."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Shahad kis se banta hai?   (a) phool ke ras se  (b) paani se  (c) mitti se",
+     "a": "phool ke ras se"
+    },
+    {
+     "q": "Madhumakkhiyan kya karti hain?   (a) parag (pollination)  (b) khaana pakana  (c) kapde silna",
+     "a": "parag (pollination)"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Usne 5 madhumakkhi ke dabbe (bee boxes) se shuru kiya. Madhumakkhiyan phoolon se ras leti hain aur shahad banati hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Shahad kaise banta hai?",
+     "a": ""
+    },
+    {
+     "q": "Madhumakkhiyan se humein kya milta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -52,15 +90,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Anita ne kitne bee boxes se shuru kiya?",
-    "Shahad kaise banta hai?",
-    "Madhumakkhiyan se humein kya milta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Bee watch",
@@ -85,29 +114,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Shahad kis se banta hai?",
-       "options": [
-        "phool ke ras se",
-        "paani se",
-        "mitti se"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Anita ne kitne bee boxes se shuru kiya?",
        "options": [
         "5",
         "2",
         "10"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Madhumakkhiyan kya karti hain?",
-       "options": [
-        "parag (pollination)",
-        "khaana pakana",
-        "kapde silna"
        ],
        "answer": 0
       }
@@ -143,5 +154,6 @@
    "title": "Yaad rakho",
    "text": "Chhoti shuruat se bada kaam banta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

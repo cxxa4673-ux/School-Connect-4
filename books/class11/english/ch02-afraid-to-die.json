@@ -15,12 +15,30 @@
    "text": "Hornbill - Prose 2"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the."
   },
   {
    "type": "p",
    "text": "Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "\"We are not afraid to die\" ka matlab?",
+     "a": "Maut se darr nahi jab sab saath hain."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Naveek (navigator) Larry aur engineer Herb ne jahaaz ko bachaya."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Toofan ke samay ki ghatna 100 shabdon me likho.",
+     "a": "Toofan ka arth: pariksha."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bachche Sue aur Jonathan ne bhi madad ki - bachche kuchh nahi darr te the."
   },
   {
    "type": "p",
    "text": "Aakhir me Woollard island mila - zameen dekh kar sab ro pade."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Teamwork ka mahatva is kahani se samjhao.",
+     "a": "Larry, Herb, parivar - sab mile."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +133,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +189,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Lekhak ka sapna kya tha?",
-       "a": "Apne parivar ke saath samudri yatra."
-      },
-      {
-       "q": "\"We are not afraid to die\" ka matlab?",
-       "a": "Maut se darr nahi jab sab saath hain."
+       "a": "Apne parivar ke saath samudri yatra.",
+       "marks": 2
       },
       {
        "q": "Bachchon ne himmat kaise dikhayi?",
-       "a": "Darte nahi the, madad karte rahe."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Toofan ke samay ki ghatna 100 shabdon me likho.",
-       "a": "Toofan ka arth: pariksha."
+       "a": "Darte nahi the, madad karte rahe.",
+       "marks": 2
       },
       {
-       "q": "Teamwork ka mahatva is kahani se samjhao.",
-       "a": "Larry, Herb, parivar - sab mile."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Ek adventure trip ka plan banao (5 line) - kya seekhoge?",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: parivar ki himmat aur teamwork - 3-5 mark ke answer me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

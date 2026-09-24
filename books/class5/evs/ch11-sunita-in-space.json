@@ -19,25 +19,54 @@
    "text": "Sunita Williams ek bharatiya-americani astronaut hain. Unhone International Space Station (ISS) par kaam kiya."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sunita space me kitne din rahi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Space me wazan nahi hota - sab kuch tairta hai. Paani gola ban kar hawa me latakta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sunita Williams kis jagah kaam karti hain?   (a) space station  (b) school  (c) hospital",
+     "a": "space station"
+    },
+    {
+     "q": "Space me ___ nahi hota.   (a) wazan  (b) hawa  (c) dhoop",
+     "a": "wazan"
+    }
+   ]
   },
   {
    "type": "p",
    "text": "Space station se dharti neeli aur sundar dikhti hai. Wahan se sheher nahi, sirf badal, samundar aur pahad dikhte hain."
   },
   {
-   "type": "p",
-   "text": "Sunita ne bachchon ko kaha: \"Padho, mehnat karo, aur bade sapne dekho.\""
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Sunita space me kitne din rahi?",
-    "Space me paani kaisa dikhta hai?",
-    "Dharti wahan se kaisi dikhti hai?"
+    {
+     "q": "Space me paani kaisa dikhta hai?",
+     "a": ""
+    },
+    {
+     "q": "Dharti wahan se kaisi dikhti hai?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Sunita ne bachchon ko kaha: \"Padho, mehnat karo, aur bade sapne dekho.\""
   },
   {
    "type": "box",
@@ -64,29 +93,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Sunita Williams kis jagah kaam karti hain?",
-       "options": [
-        "space station",
-        "school",
-        "hospital"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Space me paani ka shape?",
        "options": [
         "gola",
         "dabba",
         "patthar"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Space me ___ nahi hota.",
-       "options": [
-        "wazan",
-        "hawa",
-        "dhoop"
        ],
        "answer": 0
       }
@@ -122,5 +133,6 @@
    "title": "Yaad rakho",
    "text": "Vigyan se sapne poore hote hain - padhai par dhyan do."
   }
- ]
+ ],
+ "board_layer": true
 }

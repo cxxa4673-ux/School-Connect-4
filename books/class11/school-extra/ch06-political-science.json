@@ -23,6 +23,16 @@
    "text": "Bharat ka samvidhan (constitution) - 1950 me lagu."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Loktantra ka matlab likho.",
+     "a": "Janta ka, janta ke liye shasan."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Samvidhan sabha aur Dr. B.R. Ambedkar ka yogdan."
   },
@@ -35,12 +45,32 @@
    "text": "Loktantra (democracy) - janta ka shasan, chunav aur samanata."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ambedkar ko samvidhan ka nirmata kyun kehte hain?",
+     "a": "Draft committee ke adhyaksh."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Rajya ke ang: vidhayika, karyapalika, nyaypalika."
   },
   {
    "type": "p",
    "text": "Sanghvad (federalism) - kendra aur rajya ka sambandh."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Mool adhikaron ki 6 suchi likho.",
+     "a": "Samanata, swatantrata, shoshan ke viruddh, dharm, sanskriti-shiksha, samvidhan upchar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -160,26 +190,14 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Loktantra ka matlab likho.",
-       "a": "Janta ka, janta ke liye shasan."
-      },
-      {
        "q": "Mool kartavya ka ek udaharan.",
        "a": "Samvidhan ka palan, rashtriya nishan ka samman."
-      },
-      {
-       "q": "Ambedkar ko samvidhan ka nirmata kyun kehte hain?",
-       "a": "Draft committee ke adhyaksh."
       }
      ]
     },
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Mool adhikaron ki 6 suchi likho.",
-       "a": "Samanata, swatantrata, shoshan ke viruddh, dharm, sanskriti-shiksha, samvidhan upchar."
-      },
       {
        "q": "Sanghvad ke fayde aur chunauti likho (5 line).",
        "a": "Kaaran ke saath likho - 2-3 bindu do."
@@ -207,5 +225,6 @@
    "title": "Yaad rakho",
    "text": "Exam tip: adhikar, kartavya aur samvidhan ke anuchchhed - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

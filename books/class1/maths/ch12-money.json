@@ -15,8 +15,36 @@
    "text": "Ek rupaye ka sikka, das rupaye ka note. Paise se hum cheezein kharidte hain. Chalo paise ke saath khelte hain!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "5 + 5 kitne rupaye hote hain?   (a) Rs 5  (b) Rs 10  (c) Rs 20",
+     "a": "Rs 10"
+    },
+    {
+     "q": "Ek pencil Rs 2 ki hai, do pencil kitne ki?   (a) Rs 2  (b) Rs 4  (c) Rs 6",
+     "a": "Rs 4"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bharat me paise ko rupaya kehte hain. Chhote paise sikke hote hain (1, 2, 5, 10) aur bade paise note hote hain (10, 20, 50, 100)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Do sikke milakar 10 rupaye kaise banoge?",
+     "a": ""
+    },
+    {
+     "q": "Ghar me kaun sabse zyada kharch karta hai? Poochho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -67,15 +95,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Ek copy 10 rupaye ki hai. Tumhare paas 5 + 5 rupaye hain - kaafi hai?",
-    "Do sikke milakar 10 rupaye kaise banoge?",
-    "Ghar me kaun sabse zyada kharch karta hai? Poochho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Dukan ka khel",
@@ -100,15 +119,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "5 + 5 kitne rupaye hote hain?",
-       "options": [
-        "Rs 5",
-        "Rs 10",
-        "Rs 20"
-       ],
-       "answer": 1
-      },
-      {
        "q": "Sabse bada note kaun sa hai?",
        "options": [
         "Rs 10",
@@ -116,15 +126,6 @@
         "Rs 100"
        ],
        "answer": 2
-      },
-      {
-       "q": "Ek pencil Rs 2 ki hai, do pencil kitne ki?",
-       "options": [
-        "Rs 2",
-        "Rs 4",
-        "Rs 6"
-       ],
-       "answer": 1
       }
      ]
     },
@@ -170,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Paisa gino aur likho. Kharidne se pehle dekho ki paise kaafi hain ya nahi. Bachat karna achhi aadat hai."
   }
- ]
+ ],
+ "board_layer": true
 }

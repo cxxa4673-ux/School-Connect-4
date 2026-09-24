@@ -15,6 +15,16 @@
    "text": "Gend gol hai, wo luddhakti hai. Pencil lambi hai, wo luddhakti nahi. Chalo dekhein kaun si cheezein luddhakti hain aur kaun si nahi."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Gol cheezein kyun luddhakti hain?",
+     "a": "Kyunki unka koi kona nahi hota."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Gol cheezein luddhakti hain kyunki unka koi kona nahi hota. Jis cheez me kona hota hai, wo ruk jaati hai - jaise kitaab, box, carrom board."
   },
@@ -137,10 +147,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Gol cheezein kyun luddhakti hain?",
-       "a": "Kyunki unka koi kona nahi hota."
-      },
-      {
        "q": "Do kone wali cheezein batao.",
        "a": "Kitaab aur box."
       }
@@ -172,5 +178,6 @@
    "title": "Yaad rakho",
    "text": "Kona wali cheez rukti hai, gol cheez ludhakti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

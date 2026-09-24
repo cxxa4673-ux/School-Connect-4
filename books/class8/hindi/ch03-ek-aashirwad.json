@@ -19,6 +19,16 @@
    "text": "Aashirwad (blessing) ki shakti ki kavita."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Aashirwad (blessing) ki shakti ki kavita. Bado ka aashirwad aur uska prabhav."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bado ka aashirwad aur uska prabhav."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Aashirwad (blessing) ki shakti ki kavita. Bado ka aashirwad aur uska prabhav."
-      },
-      {
        "q": "Paath ka ek pramukh bindu likho.",
        "a": "Apne shabdon me likho: Aashirwad (blessing) ki shakti ki kavita. Bado ka aashirwad aur uska prabhav."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: naitik (moral) wale answers me udaharan do."
   }
- ]
+ ],
+ "board_layer": true
 }

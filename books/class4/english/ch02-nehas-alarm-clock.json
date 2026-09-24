@@ -19,6 +19,16 @@
    "text": "Neha had a small clock. Every night she set it for six o'clock."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why was the school gate closed?",
+     "a": "Because Neha reached school late."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One morning she was very sleepy. She put the clock under her pillow and slept on."
   },
@@ -133,10 +143,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why was the school gate closed?",
-       "a": "Because Neha reached school late."
-      },
-      {
        "q": "What did Neha decide?",
        "a": "To keep the clock on the table and never hide it."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Samay ka palan karo - samay ke saath chalo."
   }
- ]
+ ],
+ "board_layer": true
 }

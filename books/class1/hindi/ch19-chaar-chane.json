@@ -19,6 +19,16 @@
    "text": "Chaar chane (chickpeas) ki ginti aur khel."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Chaar chane (chickpeas) ki ginti aur khel. Ginti (counting) 1 se 10 tak."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ginti (counting) 1 se 10 tak."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Chaar chane (chickpeas) ki ginti aur khel. Ginti (counting) 1 se 10 tak."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Chaar chane (chickpeas) ki ginti aur khel. Ginti (counting) 1 se 10 tak."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: ginti roz 10 tak bolo."
   }
- ]
+ ],
+ "board_layer": true
 }

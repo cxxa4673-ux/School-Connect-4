@@ -15,6 +15,16 @@
    "text": "Pahad par chadhna - rassi, helmet aur himmat ke saath!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mountaineer kya-kya pehenta hai?",
+     "a": "Garm kapde, helmet, mote jute."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Pahad chadhne wale team me chalte hain, ek dusre se rassi se bandhe hue."
   },
@@ -92,10 +102,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Mountaineer kya-kya pehenta hai?",
-       "a": "Garm kapde, helmet, mote jute."
-      },
-      {
        "q": "Pahad par kya-kya milta hai?",
        "a": "Barf, patthar, thandi hawa."
       }
@@ -118,5 +124,6 @@
    "title": "Yaad rakho",
    "text": "Mushkil kaam team ke saath aur taiyari se hota hai."
   }
- ]
+ ],
+ "board_layer": true
 }

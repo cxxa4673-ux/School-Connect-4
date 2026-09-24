@@ -19,12 +19,32 @@
    "text": "Patra likhne ka format - aupcharik aur anaupcharik."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Aupcharik patra kya hai?",
+     "a": "Adhikari ko likha patra."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Anuchchhed - bhumika, vishay, upasanghar."
   },
   {
    "type": "p",
    "text": "Kahani lekhan - patra, ghatna, ant aur seekh."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek patra likho (8 line).",
+     "a": "Patra ka arth: pata, sambodhan, vishay."
+    }
+   ]
   },
   {
    "type": "p",
@@ -120,10 +140,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Aupcharik patra kya hai?",
-       "a": "Adhikari ko likha patra."
-      },
-      {
        "q": "Anuchchhed ka matlab likho.",
        "a": "Ek vishay par gaddyaansh."
       }
@@ -132,10 +148,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Ek patra likho (8 line).",
-       "a": "Patra ka arth: pata, sambodhan, vishay."
-      },
       {
        "q": "\"Paryavaran ki raksha\" par 8 line ka anuchchhed likho.",
        "a": "Anuchchhed ka arth: bhumika, vishay, ant."
@@ -159,5 +171,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: patra ke hisse aur format yaad karo - poore marks."
   }
- ]
+ ],
+ "board_layer": true
 }

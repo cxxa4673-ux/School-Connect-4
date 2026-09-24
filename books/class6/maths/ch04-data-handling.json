@@ -15,6 +15,16 @@
    "text": "Data ko jama karo, table banao, grap se sach dikhao!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Table aur graph me kya farak hai?",
+     "a": "Table me number, graph me shakal me dikhate hain."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Data matlab jama ki hui jaankari - jaise class ke bachchon ki height, pasandida khel, mausam."
   },
@@ -131,10 +141,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Table aur graph me kya farak hai?",
-       "a": "Table me number, graph me shakal me dikhate hain."
-      },
-      {
        "q": "Pictograph me kya use karte hain?",
        "a": "Chitra/symbol se sankhya dikhate hain."
       }
@@ -157,5 +163,6 @@
    "title": "Yaad rakho",
    "text": "Data bolta hai - graph se sach turant dikh jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

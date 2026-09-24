@@ -15,12 +15,30 @@
    "text": "Conic Sections - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Shanku (cone) ko kaatne se vritt (circle), paravalay (parabola), deerghavritt (ellipse) aur atiparavalay (hyperbola) bante hain."
   },
   {
    "type": "p",
    "text": "Vritt: (x - h)^2 + (y - k)^2 = r^2; kendra (h, k), trijya r."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Vritt ka samikaran likho (kendra h, k).",
+     "a": "(x - h)^2 + (y - k)^2 = r^2."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Atiparavalay: x^2/a^2 - y^2/b^2 = 1; e > 1."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Vritt x^2 + y^2 - 4x - 6y + 9 = 0 ka kendra aur trijya nikaalo.",
+     "a": "(x - 2)^2 + (y - 3)^2 = 4 -> kendra (2, 3), r = 2."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Niyantrika (directrix) aur nabhilamb (focus) se conic ki paribhasha."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Nabhilamb (latus rectum) ki lambai 2b^2/a (deerghavritt) aur 4a (paravalay)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Deerghavritt x^2/25 + y^2/9 = 1 ka e nikaalo.",
+     "a": "e = sqrt(1 - 9/25) = 4/5."
+    }
+   ]
   },
   {
    "type": "p",
@@ -113,10 +151,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -167,45 +207,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Vritt ka samikaran likho (kendra h, k).",
-       "a": "(x - h)^2 + (y - k)^2 = r^2."
-      },
-      {
        "q": "Paravalay ka nabhilamb likho.",
-       "a": "4a."
+       "a": "4a.",
+       "marks": 2
       },
       {
        "q": "Conic ke 4 prakar likho.",
-       "a": "Circle, parabola, ellipse, hyperbola."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Vritt x^2 + y^2 - 4x - 6y + 9 = 0 ka kendra aur trijya nikaalo.",
-       "a": "(x - 2)^2 + (y - 3)^2 = 4 -> kendra (2, 3), r = 2."
+       "a": "Circle, parabola, ellipse, hyperbola.",
+       "marks": 2
       },
       {
        "q": "Paravalay y^2 = 16x ka focus aur nabhilamb nikaalo.",
-       "a": "a = 4, focus (4, 0), latus rectum 16."
+       "a": "a = 4, focus (4, 0), latus rectum 16.",
+       "marks": 2
       },
       {
-       "q": "Deerghavritt x^2/25 + y^2/9 = 1 ka e nikaalo.",
-       "a": "e = sqrt(1 - 9/25) = 4/5."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Conic sections ka real-life udaharan do.",
-       "a": "Upgrah ki kaksha (ellipse), car headlight (parabola)."
+       "a": "Upgrah ki kaksha (ellipse), car headlight (parabola).",
+       "marks": 2
       }
      ]
     }
@@ -217,5 +241,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: chaar conic ke samikaran + eccentricity - table bana kar yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

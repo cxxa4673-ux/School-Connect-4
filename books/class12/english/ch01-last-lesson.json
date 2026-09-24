@@ -15,12 +15,30 @@
    "text": "Flamingo - Prose 1"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza."
   },
   {
    "type": "p",
    "text": "Franz school jaate hue darta hai - M. Hamel ne participle ke bare me poochha tha."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "M. Hamel kaisa adhyaapak tha?",
+     "a": "Sakht par samarpit (dedicated)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Franz ko apni laparwahi (carelessness) par pachhtava hota hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "\"Bhasha azaadi ki kunji\" ka matlab?",
+     "a": "Bhasha bachao to pehchaan bachegi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +127,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +183,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "M. Hamel kaisa adhyaapak tha?",
-       "a": "Sakht par samarpit (dedicated)."
-      },
       {
        "q": "Franz ne discipline ke bare me kya seekha?",
-       "a": "Apni bhasha aur padhai ka mahatva."
+       "a": "Apni bhasha aur padhai ka mahatva.",
+       "marks": 2
       },
       {
-       "q": "\"Bhasha azaadi ki kunji\" ka matlab?",
-       "a": "Bhasha bachao to pehchaan bachegi."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Franz ke pachtave ka varnan likho (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "M. Hamel ke aakhri paath ka sandesh likho.",
-       "a": "Bhasha aur desh se pyaar."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Bhasha aur desh se pyaar.",
+       "marks": 2
+      },
       {
        "q": "Apni maatrubhasha me 3 kahavatein likho.",
-       "a": "Apne kshetra ka udaharan likho."
+       "a": "Apne kshetra ka udaharan likho.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +217,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Franz aur M. Hamel ka charitran - 5-6 mark me poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

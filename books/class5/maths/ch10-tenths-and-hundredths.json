@@ -15,12 +15,50 @@
    "text": "Ek rupaye me 100 paise - dashamlav (decimal) ka jaadu!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "0.5 ka matlab kitne paise?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1 rupaya = 100 paise, isliye 50 paise = 0.50 rupaye."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "0.25 = kitne paise?   (a) 25  (b) 250  (c) 2.5",
+     "a": "25"
+    },
+    {
+     "q": "75 cm ko metre me likho.   (a) 0.75 m  (b) 7.5 m  (c) 75 m",
+     "a": "0.75 m"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1 metre = 100 cm, isliye 25 cm = 0.25 m."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "2.75 rupaye me kitne paise hain?",
+     "a": ""
+    },
+    {
+     "q": "50 cm ko metre me kaise likhenge?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -70,15 +108,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "0.5 ka matlab kitne paise?",
-    "2.75 rupaye me kitne paise hain?",
-    "50 cm ko metre me kaise likhenge?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Price list",
@@ -103,29 +132,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "0.25 = kitne paise?",
-       "options": [
-        "25",
-        "250",
-        "2.5"
-       ],
-       "answer": 0
-      },
-      {
        "q": "1.50 + 2.50 = ?",
        "options": [
         "4.00",
         "3.50",
         "4.50"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "75 cm ko metre me likho.",
-       "options": [
-        "0.75 m",
-        "7.5 m",
-        "75 m"
        ],
        "answer": 0
       }
@@ -161,5 +172,6 @@
    "title": "Yaad rakho",
    "text": "Dashamlav me bindu ke baad ki jagah ginti se aati hai - tenth, hundredth."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "The writer imagines: if she got only three days to see the world, what would she look at?"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "What does the writer mean by \"three days to see\"?",
+     "a": "She imagines the value of sight if it were limited."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "On the first day she would look at the faces of her family and friends - their smiles and kindness."
   },
@@ -108,10 +118,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "What does the writer mean by \"three days to see\"?",
-       "a": "She imagines the value of sight if it were limited."
-      },
-      {
        "q": "Why should we value our senses?",
        "a": "They let us enjoy and understand the world every moment."
       }
@@ -134,5 +140,6 @@
    "title": "Yaad rakho",
    "text": "Jo tumhare paas hai, use dhyan se dekho - wahi daulat hai."
   }
- ]
+ ],
+ "board_layer": true
 }

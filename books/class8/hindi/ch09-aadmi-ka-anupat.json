@@ -19,6 +19,16 @@
    "text": "Manav ke gun aur unka anupat (proportion)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Manav ke gun aur unka anupat (proportion). Buddhi aur hriday (heart) ka santulan."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Buddhi aur hriday (heart) ka santulan."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Manav ke gun aur unka anupat (proportion). Buddhi aur hriday (heart) ka santulan."
-      },
-      {
        "q": "Paath ka ek pramukh bindu likho.",
        "a": "Apne shabdon me likho: Manav ke gun aur unka anupat (proportion). Buddhi aur hriday (heart) ka santulan."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ke bhav ko saaf shabdon me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

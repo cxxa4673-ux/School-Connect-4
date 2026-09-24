@@ -19,6 +19,16 @@
    "text": "Bharat ki sabse puraani nagar-sabhyata Sindhu Ghati (Harappa) sabhyata thi - lagbhag 2500 BC."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sindhu ghati ki sabhyata kab thi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Iski bade sheher: Harappa, Mohenjodaro, Kalibangan, Dholavira, Lothal."
   },
@@ -27,8 +37,36 @@
    "text": "Yahan pucca ghar, pakki sadkein, naali (drainage), sarvajanik snan-ghar (Great Bath) aur anaj ke godaam the."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Sindhu ghati sabhyata ki bade sheher kaunsa tha?   (a) Mohenjodaro  (b) Delhi  (c) Pataliputra",
+     "a": "Mohenjodaro"
+    },
+    {
+     "q": "Harappan lipi padhi jaa saki?   (a) nahi  (b) haan  (c) thodi",
+     "a": "nahi"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Log mitti ke bartan, kapde, gehne aur dhaatu ke auzaar banate the. Vyapaar samundar ke raaste se bhi hota tha."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Harappan sheheron ki 3 khaas baatein likho.",
+     "a": ""
+    },
+    {
+     "q": "Lothal kis liye mashhoor tha?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -38,15 +76,6 @@
    "type": "diagram",
    "name": "shapes_board",
    "caption": "Harappan nagar-plans: seedhi sadkein, naaliyan aur pakke ghar."
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Sindhu ghati ki sabhyata kab thi?",
-    "Harappan sheheron ki 3 khaas baatein likho.",
-    "Lothal kis liye mashhoor tha?"
-   ]
   },
   {
    "type": "box",
@@ -73,29 +102,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Sindhu ghati sabhyata ki bade sheher kaunsa tha?",
-       "options": [
-        "Mohenjodaro",
-        "Delhi",
-        "Pataliputra"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Lothal kya tha?",
        "options": [
         "bandargah",
         "mandir",
         "kila"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Harappan lipi padhi jaa saki?",
-       "options": [
-        "nahi",
-        "haan",
-        "thodi"
        ],
        "answer": 0
       }
@@ -131,5 +142,6 @@
    "title": "Yaad rakho",
    "text": "Nagar yojana Hamare desh ki sabse purani shaan hai."
   }
- ]
+ ],
+ "board_layer": true
 }

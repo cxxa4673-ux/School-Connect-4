@@ -19,6 +19,16 @@
    "text": "Bishan ek sahasik (brave) ladka - dileri (courage) dikhata hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bishan ne kya kiya?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kisi ki jaan bachane ke liye aage aata hai."
   },
@@ -31,12 +41,40 @@
    "text": "Bina soch na vichar kood-padna theek nahi - soch samajh kar."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Bishan kaisa ladka?   (a) diler  (b) darpok  (c) aalsi",
+     "a": "diler"
+    },
+    {
+     "q": "Dileri ka matlab?   (a) himmat  (b) darr  (c) neend",
+     "a": "himmat"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sahasik kaam ka samman hota hai."
   },
   {
    "type": "p",
    "text": "Aapda (disaster) me madad karna."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dileri ke saath samajhdari kyun?",
+     "a": ""
+    },
+    {
+     "q": "Kahani ki seekh?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bishan ne kya kiya?",
-    "Dileri ke saath samajhdari kyun?",
-    "Kahani ki seekh?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "First aid steps",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Bishan kaisa ladka?",
-       "options": [
-        "diler",
-        "darpok",
-        "aalsi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Aapda me kya karna?",
        "options": [
         "madad",
         "bhaagna",
         "dekhna"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Dileri ka matlab?",
-       "options": [
-        "himmat",
-        "darr",
-        "neend"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ke josh (action) wale hisse dhyaan se padho."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Sonu was clever but spoke quickly. One day his friend Meena lost her new notebook."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did Meena cry?",
+     "a": "Sonu blamed her rudely for losing the notebook."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"You always lose things!\" said Sonu. Meena began to cry."
   },
@@ -129,10 +139,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did Meena cry?",
-       "a": "Sonu blamed her rudely for losing the notebook."
-      },
-      {
        "q": "What did Sonu learn?",
        "a": "To speak kindly and helpfully."
       }
@@ -155,5 +161,6 @@
    "title": "Yaad rakho",
    "text": "Sach bolo - par pyaar se."
   }
- ]
+ ],
+ "board_layer": true
 }

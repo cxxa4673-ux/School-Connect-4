@@ -15,12 +15,30 @@
    "text": "Vistas - 2"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "Kalki ki vyang (satire) kahani - Pratibandapuram ka Maharaja."
   },
   {
    "type": "p",
    "text": "Janm ke samay jyotishi (astrologer) ne kaha - maut tiger se hogi."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Vyang kya hai?",
+     "a": "Hasi ke saath sudhaar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +113,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -149,41 +169,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Vyang kya hai?",
-       "a": "Hasi ke saath sudhaar."
-      },
-      {
        "q": "Irony ka udaharan do.",
-       "a": "Tiger se bachne wale ki maut tiger ke naam se."
+       "a": "Tiger se bachne wale ki maut tiger ke naam se.",
+       "marks": 2
       },
       {
        "q": "Jyotishi ka vyavhaar kaisa?",
-       "a": "Darr aur chatur."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Darr aur chatur.",
+       "marks": 2
+      },
       {
        "q": "\"The Tiger King\" ki vyang (satire) samjhao (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "Shakta aur niyati ka khel likho.",
-       "a": "Bhagya se bacha nahi ja sakta."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Bhagya se bacha nahi ja sakta.",
+       "marks": 2
+      },
       {
        "q": "Chidiyaghar (zoo) jaakar tiger ka ek varnan likho (5 line).",
-       "a": "Apne aas-paas dekh kar likho."
+       "a": "Apne aas-paas dekh kar likho.",
+       "marks": 2
       }
      ]
     }
@@ -195,5 +208,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: satire aur irony ke udaharan - 5 mark me poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

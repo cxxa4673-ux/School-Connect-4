@@ -19,6 +19,16 @@
    "text": "A little fish lived in a big blue sea. She was called Minty."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why was Minty scared?",
+     "a": "Because she could not find her home."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One day she swam away from her mother to see a bright coral."
   },
@@ -123,10 +133,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why was Minty scared?",
-       "a": "Because she could not find her home."
-      },
-      {
        "q": "What promise did Minty make?",
        "a": "Never to swim away alone again."
       }
@@ -149,5 +155,6 @@
    "title": "Yaad rakho",
    "text": "Bade ke paas rehna surakshit hai - akela ghoomna theek nahi."
   }
- ]
+ ],
+ "board_layer": true
 }

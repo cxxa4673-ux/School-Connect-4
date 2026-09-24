@@ -15,12 +15,30 @@
    "text": "First Flight - Poems"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "\"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain."
   },
   {
    "type": "p",
    "text": "Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Fog kaise aata hai?",
+     "a": "Billi ki tarah - chupke se."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "\"Fog\" - Carl Sandburg: kavita bahut chhoti hai, dhoondh (fog) ko billi (cat) se tulna ki gayi hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Metaphor aur simile me farak?",
+     "a": "Simile me \"like/as\"; metaphor me seedha tulna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dhoondh bilkul billi ki tarah aata hai - chupke, baithta hai, paas dekhta hai, phir chala jaata hai."
   },
   {
    "type": "p",
    "text": "Dono kavitaon me imagery (chitra) ka jaadu - metaphor se cheez jeevan milti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "\"The Trees\" ka bhavarth 100 shabdon me likho.",
+     "a": "Ped ka bandhan, azaadi ki chah, nayi pattiyan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +136,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,45 +192,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Fog kaise aata hai?",
-       "a": "Billi ki tarah - chupke se."
-      },
-      {
-       "q": "\"The Trees\" ka sandesh?",
-       "a": "Azaadi ki chah aur sangharsh."
-      },
-      {
-       "q": "Metaphor aur simile me farak?",
-       "a": "Simile me \"like/as\"; metaphor me seedha tulna."
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Ek cheez ko kisi jaanwar se tulna karo (jaise: dhoop = billi, baarish = tabla). 5 line likho.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kisi ek cheez ko insaan jaisa likho - 3 line.",
+         "a": "Apne shabdon me likho: \"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain. Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna.",
+         "marks": 2
+        },
+        {
+         "q": "Apne aas-paas ki dhoondh (kohere) ka varnan 4 line me likho.",
+         "a": "Vyavharik upay likho - 3-4 bindu.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "\"The Trees\" ka bhavarth 100 shabdon me likho.",
-       "a": "Ped ka bandhan, azaadi ki chah, nayi pattiyan."
+       "q": "\"The Trees\" ka sandesh?",
+       "a": "Azaadi ki chah aur sangharsh.",
+       "marks": 2
       },
       {
        "q": "\"Fog\" chhoti kavita hai par jaadu hai - 6 line likho.",
-       "a": "Metaphor aur imagery."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Apne aas-paas ki dhoondh (kohere) ka varnan 4 line me likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      },
-      {
-       "q": "Kisi ek cheez ko insaan jaisa likho - 3 line.",
-       "a": "Apne shabdon me likho: \"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain. Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna."
+       "a": "Metaphor aur imagery.",
+       "marks": 2
       }
      ]
     }
@@ -202,5 +241,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: alankar ke naam (metaphor/personification) likhna na bhoolo."
   }
- ]
+ ],
+ "board_layer": true
 }

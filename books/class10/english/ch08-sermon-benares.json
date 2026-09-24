@@ -15,12 +15,30 @@
    "text": "First Flight - Prose 8"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam."
   },
   {
    "type": "p",
    "text": "Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Siddharth ne ghar kyun chhoda?",
+     "a": "Dukh ka kaaran jaanne ke liye."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Unhone samjha - dukh (suffering) jeevan ka hissa hai; uski jad ichha (desire) hai."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Buddha ke updesh ka saar 100 shabdon me likho.",
+     "a": "Dukh, ichha, karuna, shanti."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kisa Gautami apne mare hue bete ko lekar unke paas aayi - usne kaha, \"Wo ghar dhoondho jahan koi nahi mara ho.\""
   },
   {
    "type": "p",
    "text": "Kisa ko samajh aaya - mrityu sabke liye hai; dukh se bacha nahi ja sakta."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "\"Mrityu sabke liye hai\" - is par 6 line likho.",
+     "a": "Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam. Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Siddharth ne ghar kyun chhoda?",
-       "a": "Dukh ka kaaran jaanne ke liye."
-      },
-      {
        "q": "\"Sermon\" ka matlab?",
-       "a": "Updesh / pravachan."
+       "a": "Updesh / pravachan.",
+       "marks": 2
       },
       {
        "q": "Kisa Gautami ne kya kiya?",
-       "a": "Bete ke ilaaj ke liye madad maangi; phir sach samjha."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Buddha ke updesh ka saar 100 shabdon me likho.",
-       "a": "Dukh, ichha, karuna, shanti."
+       "a": "Bete ke ilaaj ke liye madad maangi; phir sach samjha.",
+       "marks": 2
       },
       {
-       "q": "\"Mrityu sabke liye hai\" - is par 6 line likho.",
-       "a": "Apne shabdon me likho: Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam. Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Kisi ek tyohaar ka mahatva likho (Buddha Purnima).",
-       "a": "Apne shabdon me likho: Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam. Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye."
+       "a": "Apne shabdon me likho: Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam. Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye.",
+       "marks": 2
       },
       {
        "q": "Mann ki shanti ke 3 tarike likho.",
-       "a": "Dhyaan, sabra, madad karna."
+       "a": "Dhyaan, sabra, madad karna.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Buddha ke updesh aur Kisa Gautami ki kahani - dono likho."
   }
- ]
+ ],
+ "board_layer": true
 }

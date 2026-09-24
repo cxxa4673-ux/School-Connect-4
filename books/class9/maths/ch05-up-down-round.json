@@ -15,6 +15,14 @@
    "text": "Chalna, mudna aur symmetric - transformations aur circles."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai."
+  },
+  {
    "type": "p",
    "text": "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai."
   },
@@ -23,12 +31,32 @@
    "text": "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Vritt ke 5 bhaag likho aur unka kaam batao.",
+     "a": "Kendra, trijya, vyas, jya, tangent."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Rotation ke kendra aur kona (angle) nikaalna - 90, 180, 270, 360 degrees."
   },
   {
    "type": "p",
    "text": "Symmetric (symmetry) - jal rekha (mirror line) par aakar ek jaisa dikhta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek pahiye ka vyas 42 cm hai. 1 km me kitne chakkar?",
+     "a": "Paridhi = 132 cm = 1.32 m; 1000/1.32 lagbhag 758 chakkar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -109,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -163,45 +193,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apne ghar ke 10 samaan me jal-symmetry dhoondho (butterfly, darpan, kitab). Har ek me kitni jal rekha hai?  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Darpan me likha shabd palta kyun dikhta hai - 4 line likho.",
+         "a": "Reflection me bayen aur daayen badal jaate hain.",
+         "marks": 2
+        },
+        {
+         "q": "Ek aakar banao jisme rotation symmetry 4 ho. Kaun sa aakar hai?",
+         "a": "Square (ya swastik jaisa aakar).",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Ek samkon chaturbhuj ki kitni jal rekha?",
-       "a": "2 (square ke)."
+       "a": "2 (square ke).",
+       "marks": 2
       },
       {
        "q": "r = 7 cm to kshetrafal?",
-       "a": "154 cm^2."
+       "a": "154 cm^2.",
+       "marks": 2
       },
       {
        "q": "Ek udaharan jal symmetry ka.",
-       "a": "Butterfly, kitab, darpan."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Vritt ke 5 bhaag likho aur unka kaam batao.",
-       "a": "Kendra, trijya, vyas, jya, tangent."
-      },
-      {
-       "q": "Ek aakar banao jisme rotation symmetry 4 ho. Kaun sa aakar hai?",
-       "a": "Square (ya swastik jaisa aakar)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek pahiye ka vyas 42 cm hai. 1 km me kitne chakkar?",
-       "a": "Paridhi = 132 cm = 1.32 m; 1000/1.32 lagbhag 758 chakkar."
-      },
-      {
-       "q": "Darpan me likha shabd palta kyun dikhta hai - 4 line likho.",
-       "a": "Reflection me bayen aur daayen badal jaate hain."
+       "a": "Butterfly, kitab, darpan.",
+       "marks": 2
       }
      ]
     }
@@ -213,5 +247,6 @@
    "title": "Yaad rakho",
    "text": "Har hilna, mudna aur palatna - geometry hai."
   }
- ]
+ ],
+ "board_layer": true
 }

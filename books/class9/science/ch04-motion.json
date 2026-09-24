@@ -15,8 +15,26 @@
    "text": "Gati, chaal aur dravya - motion ka hisaab."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega."
+  },
+  {
    "type": "p",
    "text": "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan gati bhi hoti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kya chaal shunya ho par veg nahi? ",
+     "a": "Haan - jab cheez ghoom kar wapas aa jaaye."
+    }
+   ]
   },
   {
    "type": "p",
@@ -27,12 +45,32 @@
    "text": "Chaal (speed) = doori/samay; veg (velocity) = visthapan/samay (disha ke saath)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek pathar 5 s me gire (g = 10 m/s^2). Kitni doori aur antim veg?",
+     "a": "s = (1/2)(10)(25) = 125 m; v = 50 m/s."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Tvaran (acceleration) = veg me badlav/samay - unit m/s^2."
   },
   {
    "type": "p",
    "text": "Samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ek bachcha 300 m east, phir 400 m north chala. Doori aur visthapan nikaalo.",
+     "a": "Doori = 700 m; visthapan = sqrt(300^2+400^2) = 500 m (north-east)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -115,10 +153,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -169,49 +209,49 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "School jaane wale raste ki doori aur visthapan likho. Ghar se school ka samay naapo aur chaal nikaalo.  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Kyun graaf banana aasan hai - 4 line likho.",
+         "a": "Graaf se pattern dikhta hai aur ganit se nateeja nikalna aasan hota hai.",
+         "marks": 2
+        },
+        {
+         "q": "Samaan gati aur visham gati me 4 farak likho.",
+         "a": "Samaan: barabar antar samay me barabar doori, seedhi line graaf; visham: alag doori.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "10 s me 100 m chalne wali chaal?",
-       "a": "10 m/s."
-      },
-      {
-       "q": "Kya chaal shunya ho par veg nahi? ",
-       "a": "Haan - jab cheez ghoom kar wapas aa jaaye."
+       "a": "10 m/s.",
+       "marks": 2
       },
       {
        "q": "Ek car ki chaal 36 km/h - m/s me?",
-       "a": "10 m/s."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "10 m/s.",
+       "marks": 2
+      },
       {
        "q": "Ek gadi 72 km/h se 5 s me rukti hai. Tvaran aur doori nikaalo.",
-       "a": "u = 20 m/s, v = 0, t = 5; a = -4 m/s^2; s = 20x5 - (1/2)(4)(25) = 50 m."
-      },
-      {
-       "q": "Ek pathar 5 s me gire (g = 10 m/s^2). Kitni doori aur antim veg?",
-       "a": "s = (1/2)(10)(25) = 125 m; v = 50 m/s."
-      },
-      {
-       "q": "Samaan gati aur visham gati me 4 farak likho.",
-       "a": "Samaan: barabar antar samay me barabar doori, seedhi line graaf; visham: alag doori."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Ek bachcha 300 m east, phir 400 m north chala. Doori aur visthapan nikaalo.",
-       "a": "Doori = 700 m; visthapan = sqrt(300^2+400^2) = 500 m (north-east)."
-      },
-      {
-       "q": "Kyun graaf banana aasan hai - 4 line likho.",
-       "a": "Graaf se pattern dikhta hai aur ganit se nateeja nikalna aasan hota hai."
+       "a": "u = 20 m/s, v = 0, t = 5; a = -4 m/s^2; s = 20x5 - (1/2)(4)(25) = 50 m.",
+       "marks": 2
       }
      ]
     }
@@ -223,5 +263,6 @@
    "title": "Yaad rakho",
    "text": "Numerical me pehle diya hua likho - aadha answer wahin mil jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

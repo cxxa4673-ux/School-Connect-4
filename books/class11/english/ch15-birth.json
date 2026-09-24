@@ -15,6 +15,14 @@
    "text": "Snapshots - 6"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain."
+  },
+  {
    "type": "p",
    "text": "A.J. Cronin ki kahani - Dr. Andrew Manson ek naye daktar hain."
   },
@@ -23,12 +31,32 @@
    "text": "Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Stillborn ka matlab?",
+     "a": "Paida hone se pehle mara hua."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bachcha mara pada (stillborn) tha - koi umeed nahi thi."
   },
   {
    "type": "p",
    "text": "Dr. Manson ne himmat nahi hari - CPR jaisi koshish ki (paani aur thand)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Dr. Manson ka charitran 100 shabdon me likho.",
+     "a": "Mehnati, samvedanshil, himmat wala."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +127,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +183,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Stillborn ka matlab?",
-       "a": "Paida hone se pehle mara hua."
-      },
-      {
        "q": "Doctor ne kaise bachaya?",
-       "a": "Thanda paani aur koshish se saans laayi."
+       "a": "Thanda paani aur koshish se saans laayi.",
+       "marks": 2
       },
       {
        "q": "Doctor ki duty kya hai?",
-       "a": "Hamesha prayas karna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Dr. Manson ka charitran 100 shabdon me likho.",
-       "a": "Mehnati, samvedanshil, himmat wala."
+       "a": "Hamesha prayas karna.",
+       "marks": 2
       },
       {
        "q": "\"Har jeevan anmol hai\" - 6 line likho.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Kisi daktar ya nurse ki madad ka anubhav likho (5 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +217,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Dr. Manson ki himmat aur ant ka chamatkar - 5 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

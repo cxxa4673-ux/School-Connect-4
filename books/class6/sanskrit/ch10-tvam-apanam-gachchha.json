@@ -19,6 +19,16 @@
    "text": "\"Tvam apanam gachchha\" - tum dukaan par jaao."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Tvam apanam gachchha\" - tum dukaan par jaao. Aapana (dukaan) me kya-kya milta hai?"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Aapana (dukaan) me kya-kya milta hai?"
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Tvam apanam gachchha\" - tum dukaan par jaao. Aapana (dukaan) me kya-kya milta hai?"
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Tvam apanam gachchha\" - tum dukaan par jaao. Aapana (dukaan) me kya-kya milta hai?"
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: samvad jodi me bol kar abhyas karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,8 +15,36 @@
    "text": "Chaar jodi moze me kitne moze? 2 x 4 = 8. Guna seekho!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "2 x 7 = ?   (a) 12  (b) 14  (c) 16",
+     "a": "14"
+    },
+    {
+     "q": "3 x 4 ka matlab?   (a) 3 + 4  (b) 4 + 4 + 4  (c) 3 + 3",
+     "a": "4 + 4 + 4"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Guna baar-baar jodne ka chhota tarika hai. 2 + 2 + 2 = 6 aur 2 x 3 = 6 - dono ka jawaab ek hi."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "5 x 4 kitna hai?",
+     "a": ""
+    },
+    {
+     "q": "Kya 3 x 2 aur 2 x 3 ka jawaab same hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "objects",
@@ -78,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "2 x 6 kitna hai?",
-    "5 x 4 kitna hai?",
-    "Kya 3 x 2 aur 2 x 3 ka jawaab same hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Table clap",
@@ -111,29 +130,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "2 x 7 = ?",
-       "options": [
-        "12",
-        "14",
-        "16"
-       ],
-       "answer": 1
-      },
-      {
        "q": "5 x 3 = ?",
        "options": [
         "8",
         "15",
         "20"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "3 x 4 ka matlab?",
-       "options": [
-        "3 + 4",
-        "4 + 4 + 4",
-        "3 + 3"
        ],
        "answer": 1
       }
@@ -182,5 +183,6 @@
    "title": "Yaad rakho",
    "text": "Guna = baar-baar jodna. Table yaad ho to ganit aasan."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -23,6 +23,16 @@
    "text": "Ghalna (melting): thos se dravia - barf 0 °C par pighalti hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Paani ki teen avastha likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vashpeekaran (evaporation): dravia se gas - chhote kan hawa me ud jaate hain; kapde sukhna isi se."
   },
@@ -35,12 +45,40 @@
    "text": "Sankshepan (freezing): dravia se thos - freezer me paani barf ban jaata hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Barf pighalne ka taapman?   (a) 0 °C  (b) 100 °C  (c) 37 °C",
+     "a": "0 °C"
+    },
+    {
+     "q": "Badal banna kis se?   (a) sandran  (b) pighalna  (c) jalna",
+     "a": "sandran"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Water cycle: samundar se bhaap, badal, barish, nadi, phir samundar - yehi chakra chalta rehta hai."
   },
   {
    "type": "p",
    "text": "Vaspeekaran garmi aur hawa se tez hota hai - isliye dhoop me kapde jaldi sookhte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Vashpeekaran kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Botal ke bahar boondein kyun aati hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -82,15 +120,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Paani ki teen avastha likho.",
-    "Vashpeekaran kya hai?",
-    "Botal ke bahar boondein kyun aati hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Water cycle model",
@@ -115,29 +144,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Barf pighalne ka taapman?",
-       "options": [
-        "0 °C",
-        "100 °C",
-        "37 °C"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kapde sukhna kis process se?",
        "options": [
         "vashpeekaran",
         "sandran",
         "sankshepan"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Badal banna kis se?",
-       "options": [
-        "sandran",
-        "pighalna",
-        "jalna"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Paani ka safar kabhi rukta nahi - water cycle."
   }
- ]
+ ],
+ "board_layer": true
 }

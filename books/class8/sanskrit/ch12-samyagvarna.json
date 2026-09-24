@@ -19,6 +19,16 @@
    "text": "\"Samyagvarnaprayogena\" - varnon ke sahi prayog se."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Samyagvarnaprayogena\" - varnon ke sahi prayog se. Sahi uchcharan se arth saaf hota hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sahi uchcharan se arth saaf hota hai."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Samyagvarnaprayogena\" - varnon ke sahi prayog se. Sahi uchcharan se arth saaf hota hai."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Samyagvarnaprayogena\" - varnon ke sahi prayog se. Sahi uchcharan se arth saaf hota hai."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 shabd sahi uchcharan ke saath bolo."
   }
- ]
+ ],
+ "board_layer": true
 }

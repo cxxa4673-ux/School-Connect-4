@@ -15,6 +15,14 @@
    "text": "Part B - Geography"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Paani jeevan hai - kheti, peene aur udyog ke liye zaroori."
   },
@@ -23,12 +31,32 @@
    "text": "Bharat me paani ke srot: nadi, jhilein, bhoomigat jal (ground water) aur barish."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sinchai kyun zaroori hai?",
+     "a": "Fasal ke liye paani."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Multipurpose projects: Bhakra Nangal, Hirakud, Damodar Valley - bijli, sinchai aur flood control."
   },
   {
    "type": "p",
    "text": "Dam ke nuksaan bhi hote hain - visthapan (displacement), mitti ksharan aur nadi kae poora nahi rehna."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Multipurpose project ke fayde aur nuksaan likho (5 line).",
+     "a": "Bijli-sinchai-flood control; visthapan, mitti ksharan."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +131,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -148,28 +178,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Sinchai kyun zaroori hai?",
-       "a": "Fasal ke liye paani."
-      },
       {
        "q": "Ek purana jal sanchay tarika likho.",
-       "a": "Tanka, khadin, ya ohran."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Multipurpose project ke fayde aur nuksaan likho (5 line).",
-       "a": "Bijli-sinchai-flood control; visthapan, mitti ksharan."
+       "a": "Tanka, khadin, ya ohran.",
+       "marks": 2
       },
       {
        "q": "Jal sanrakshan ke 5 tarike likho.",
-       "a": "Chhat jal, talab, drip sinchai, leak theek, reuse."
+       "a": "Chhat jal, talab, drip sinchai, leak theek, reuse.",
+       "marks": 2
       }
      ]
     }
@@ -181,5 +202,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: dam ke fayde-nuksaan wala sawaal board me aam hai."
   }
- ]
+ ],
+ "board_layer": true
 }

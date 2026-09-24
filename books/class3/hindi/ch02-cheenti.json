@@ -27,6 +27,20 @@
    "text": "Dana (grain) uthana - shram (labour) ki mahima."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Cheenti kaisi hoti hai?",
+     "a": ""
+    },
+    {
+     "q": "Cheenti se kya seekha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chhoti cheenti badi seekh deti hai."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Cheenti kaisi hoti hai?",
-    "Cheenti se kya seekha?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita zor se padho - lay yaad rahegi."
   }
- ]
+ ],
+ "board_layer": true
 }

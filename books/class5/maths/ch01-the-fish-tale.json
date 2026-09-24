@@ -15,12 +15,50 @@
    "text": "Machhli wale bazaar me kitna bada hisaab chalta hai - wazan, keemat, raftaar!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1 kg machhli 120 rupaye ho to 3 kg ka kitna?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Machhli mandi me machhli kilo ke hisaab se bikti hai. Ek kilo machhli ka daam 120 rupaye ho to 5 kg ke 600 rupaye."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 kg = kitne gram?   (a) 1000 g  (b) 100 g  (c) 10 g",
+     "a": "1000 g"
+    },
+    {
+     "q": "Whale kitni lambi hoti hai?   (a) 30 m  (b) 3 m  (c) 50 cm",
+     "a": "30 m"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Machhliyan alag-alag aakaar ki hoti hain - chhoti sardine 10 cm, badi whale 30 metre tak!"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sabse lambi machhli kaun hai?",
+     "a": ""
+    },
+    {
+     "q": "Machhli wale log boat par kitne din rehte hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -66,15 +104,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "1 kg machhli 120 rupaye ho to 3 kg ka kitna?",
-    "Sabse lambi machhli kaun hai?",
-    "Machhli wale log boat par kitne din rehte hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Fish market maths",
@@ -99,29 +128,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 kg = kitne gram?",
-       "options": [
-        "1000 g",
-        "100 g",
-        "10 g"
-       ],
-       "answer": 0
-      },
-      {
        "q": "5 kg machhli 120 rupaye prati kg par?",
        "options": [
         "600",
         "500",
         "620"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Whale kitni lambi hoti hai?",
-       "options": [
-        "30 m",
-        "3 m",
-        "50 cm"
        ],
        "answer": 0
       }
@@ -157,5 +168,6 @@
    "title": "Yaad rakho",
    "text": "Kilo, gram aur daam ka rishta yaad rakho: 1 kg = 1000 g."
   }
- ]
+ ],
+ "board_layer": true
 }

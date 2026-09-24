@@ -19,6 +19,16 @@
    "text": "Chumbak lohe ko khinchta hai; do chumbak saman dhruv vikarshit (repel) aur viprit dhruv aakarshit (attract) karte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chumbak ke do dhruv kaun?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chumbak ke do dhruv hote hain: uttar (N) aur dakshin (S). Swatantra latka chumbak hamesha N-S me rukta hai."
   },
@@ -31,12 +41,40 @@
    "text": "Chumbak ko loha, cobalt, nickel khinchta hai; lakdi, plastic, kagaz nahi khinchte."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Chumbak kis ko khinchta hai?   (a) loha  (b) lakdi  (c) plastic",
+     "a": "loha"
+    },
+    {
+     "q": "Disha batane wala chumbak?   (a) compass  (b) tara  (c) ghadi",
+     "a": "compass"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chumbak ke aas-paas ka kshetra - lohe ke burade se banaya ja sakta hai (kshetra ki lines)."
   },
   {
    "type": "p",
    "text": "Chumbak ke prakar: prakritik (lodestone) aur banaye hue (bar, horse-shoe, disc)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Compass ka kaam kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Samam dhruv par kya hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -77,15 +115,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Chumbak ke do dhruv kaun?",
-    "Compass ka kaam kya hai?",
-    "Samam dhruv par kya hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Magnet walk",
@@ -111,29 +140,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Chumbak kis ko khinchta hai?",
-       "options": [
-        "loha",
-        "lakdi",
-        "plastic"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Chumbak ke dhruv?",
        "options": [
         "2",
         "3",
         "1"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Disha batane wala chumbak?",
-       "options": [
-        "compass",
-        "tara",
-        "ghadi"
        ],
        "answer": 0
       }
@@ -169,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Chumbak hamesha uttar-dakshin dikhata hai - compass ka raaz."
   }
- ]
+ ],
+ "board_layer": true
 }

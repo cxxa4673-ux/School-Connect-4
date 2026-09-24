@@ -15,12 +15,30 @@
    "text": "Motion in a Straight Line - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle."
   },
   {
    "type": "p",
    "text": "Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Visthapan 0 ho sakta hai jab duri na ho?",
+     "a": "Nahi - duri 0 ho to visthapan bhi 0."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Tvaran (acceleration) = veg me badlav / samay. Yadi veg ghat rahi ho to tvaran rit (opposite) me hota hai (retardation)."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek car 20 m/s se chalti hai aur 5 s me ruk jaati hai - mandan nikaalo.",
+     "a": "a = (0 - 20)/5 = -4 m/s^2 (mandan 4 m/s^2)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +131,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,41 +187,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Visthapan 0 ho sakta hai jab duri na ho?",
-       "a": "Nahi - duri 0 ho to visthapan bhi 0."
-      },
-      {
        "q": "Ausat veg ka sutra likho.",
-       "a": "Visthapan / samay."
+       "a": "Visthapan / samay.",
+       "marks": 2
       },
       {
        "q": "Retardation kya hai?",
-       "a": "Veg ka ghatna - tvaran rit me."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ek car 20 m/s se chalti hai aur 5 s me ruk jaati hai - mandan nikaalo.",
-       "a": "a = (0 - 20)/5 = -4 m/s^2 (mandan 4 m/s^2)."
+       "a": "Veg ka ghatna - tvaran rit me.",
+       "marks": 2
       },
       {
        "q": "Ek gend 20 m/s se upar uchhaali gayi - kitni unchai tak jaayegi? (g = 10 m/s^2)",
-       "a": "h = u^2/2g = 400/20 = 20 m."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "h = u^2/2g = 400/20 = 20 m.",
+       "marks": 2
+      },
       {
        "q": "Car ka veg-samay graaf banao jisme 0-5 s tvaran aur 5-10 s sthir veg ho.",
-       "a": "Apne shabdon me likho: Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle. Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)."
+       "a": "Apne shabdon me likho: Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle. Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector).",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +221,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: teen samikaran (v, s, v^2) aur graaf ki dhalan - har numerical me kaam aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

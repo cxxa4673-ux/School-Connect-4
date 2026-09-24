@@ -23,6 +23,16 @@
    "text": "Jungle hamein lakdi, phal, dawa, oxygen aur jeevon ka ghar dete hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Khanij ke 3 naam likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khanij (minerals): loha, taamba, koyal, abhrak - zameen ke andar milte hain."
   },
@@ -35,12 +45,40 @@
    "text": "Ye srot anant nahi hain - kuch khatam ho jaate hain (koyal, petroleum)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Koyal kaisa srot?   (a) anavikarniya  (b) navikarniya  (c) koi nahi",
+     "a": "anavikarniya"
+    },
+    {
+     "q": "3R me pehla R?   (a) Reduce  (b) Reuse  (c) Recycle",
+     "a": "Reduce"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bachat ke tarike: 3R, jal sanchay, bijli bachat, ped lagana."
   },
   {
    "type": "p",
    "text": "Bharat me koyal, loha aur abhrak bahut milta hai - isliye yeh hamare liye keemti hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Navikarniya aur anavikarniya me farak likho.",
+     "a": ""
+    },
+    {
+     "q": "Jal sanchay kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -82,15 +120,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Khanij ke 3 naam likho.",
-    "Navikarniya aur anavikarniya me farak likho.",
-    "Jal sanchay kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Treasure hunt",
@@ -115,29 +144,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Koyal kaisa srot?",
-       "options": [
-        "anavikarniya",
-        "navikarniya",
-        "koi nahi"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Dhoop ka upyog?",
        "options": [
         "bijli, pakana",
         "khaana khana",
         "safai"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "3R me pehla R?",
-       "options": [
-        "Reduce",
-        "Reuse",
-        "Recycle"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Prakriti ka khazana anant nahi - sambhal kar use karo."
   }
- ]
+ ],
+ "board_layer": true
 }

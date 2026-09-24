@@ -23,6 +23,16 @@
    "text": "Class 11 me \"Themes in World History\" - duniya ka itihaas."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sabhyata aur sanskriti me farak.",
+     "a": "Sabhyata - vyavastha; sanskriti - reet."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Praacheen sabhyataayein: Mesopotamia, Egypt, Indus, China."
   },
@@ -33,6 +43,16 @@
   {
    "type": "p",
    "text": "Islam ka uday aur madhyakaal (medieval) duniya."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Praacheen sabhyata ke 4 udaharan likho.",
+     "a": "Mesopotamia, Egypt, Indus, China."
+    }
+   ]
   },
   {
    "type": "p",
@@ -160,10 +180,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Sabhyata aur sanskriti me farak.",
-       "a": "Sabhyata - vyavastha; sanskriti - reet."
-      },
-      {
        "q": "Islam ka uday kab?",
        "a": "7vi sadi me Arabia me."
       },
@@ -176,10 +192,6 @@
     {
      "name": "C. Thode bade jawab",
      "items": [
-      {
-       "q": "Praacheen sabhyata ke 4 udaharan likho.",
-       "a": "Mesopotamia, Egypt, Indus, China."
-      },
       {
        "q": "Punarjagaran ka mahatva likho (5 line).",
        "a": "Vigyan, kala, soch ki azaadi."
@@ -207,5 +219,6 @@
    "title": "Yaad rakho",
    "text": "Exam tip: kaal (dates) yaad rakho aur ghatna ka kaaran-natija likho."
   }
- ]
+ ],
+ "board_layer": true
 }

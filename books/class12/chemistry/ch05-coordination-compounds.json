@@ -15,12 +15,30 @@
    "text": "Coordination Compounds - board pattern: concept + equation + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai."
+  },
+  {
    "type": "p",
    "text": "Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas."
   },
   {
    "type": "p",
    "text": "Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA)."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sanyojan sankhya kya hai?",
+     "a": "Kendra ke aas ligand ki sankhya."
+    }
+   ]
   },
   {
    "type": "p",
@@ -33,6 +51,16 @@
   {
    "type": "p",
    "text": "Nomenclature (naamkaran) ke niyam - ligand pehle, phir metal, oxidation Roman me."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Cis-trans isomerism ka udaharan do.",
+     "a": "[Pt(NH3)2Cl2] cis aur trans."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +135,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +191,34 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Sanyojan sankhya kya hai?",
-       "a": "Kendra ke aas ligand ki sankhya."
-      },
-      {
        "q": "Chlorophyll me kaun sa metal?",
-       "a": "Magnesium (Mg)."
+       "a": "Magnesium (Mg).",
+       "marks": 2
       },
       {
        "q": "CFT ka matlab likho.",
-       "a": "Crystal field theory - d-orbital ka vibhajan."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "[Fe(CN)6]^4- ka IUPAC naam likho.",
-       "a": "Hexacyanoferrate(II)."
+       "a": "Crystal field theory - d-orbital ka vibhajan.",
+       "marks": 2
       },
       {
-       "q": "Cis-trans isomerism ka udaharan do.",
-       "a": "[Pt(NH3)2Cl2] cis aur trans."
+       "q": "[Fe(CN)6]^4- ka IUPAC naam likho.",
+       "a": "Hexacyanoferrate(II).",
+       "marks": 2
       },
       {
        "q": "Coordination compound ke 3 upyog likho.",
-       "a": "Dawa, hard water test, metal extraction."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Dawa, hard water test, metal extraction.",
+       "marks": 2
+      },
       {
        "q": "Vitamin B12 me kaun sa metal - dhoondho aur likho (3 line).",
-       "a": "Cobalt (Co)."
+       "a": "Cobalt (Co).",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +230,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: IUPAC naamkaran aur CFT - dono board me mahatvapurn hain."
   }
- ]
+ ],
+ "board_layer": true
 }

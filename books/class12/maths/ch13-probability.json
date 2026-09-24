@@ -15,12 +15,30 @@
    "text": "Probability - board pattern: formula + method + solved example."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi."
+  },
+  {
    "type": "p",
    "text": "Prayikta (probability) - kisi ghatna ke hone ka bharosa."
   },
   {
    "type": "p",
    "text": "Conditional probability: P(A|B) = P(A  N  B) / P(B)."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Conditional probability kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -39,12 +57,40 @@
    "text": "Aasthik (random) chal aur uski prayikta bantaran (distribution)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Independent hone par?   (a) P(A N B) = P(A)P(B)  (b) P(A) + P(B)  (c) P(A)/P(B)",
+     "a": "P(A N B) = P(A)P(B)"
+    },
+    {
+     "q": "Mean ka sutra?   (a) Sum x P(x)  (b) Sum P(x)  (c) n p q",
+     "a": "Sum x P(x)"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Mean (expected value) = Sum x P(x); variance = Sum x^2 P(x) - mean^2."
   },
   {
    "type": "p",
    "text": "Bernoulli trials aur binomial distribution."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bayes theorem kab use karein?",
+     "a": ""
+    },
+    {
+     "q": "Binomial ka sutra?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -84,15 +130,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Conditional probability kya hai?",
-    "Bayes theorem kab use karein?",
-    "Binomial ka sutra?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Probability game",
@@ -107,36 +144,20 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Independent hone par?",
-       "options": [
-        "P(A N B) = P(A)P(B)",
-        "P(A) + P(B)",
-        "P(A)/P(B)"
-       ],
-       "answer": 0
-      },
       {
        "q": "Binomial me?",
        "options": [
         "nCr p^r q^(n-r)",
         "nCr",
         "p q"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Mean ka sutra?",
-       "options": [
-        "Sum x P(x)",
-        "Sum P(x)",
-        "n p q"
        ],
        "answer": 0
       },
@@ -161,45 +182,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Total probability ka sutra likho.",
-       "a": "P(A) = Sum P(Bi) P(A|Bi)."
+       "a": "P(A) = Sum P(Bi) P(A|Bi).",
+       "marks": 2
       },
       {
        "q": "Variance kya batata hai?",
-       "a": "Bantaran ka phailaav."
+       "a": "Bantaran ka phailaav.",
+       "marks": 2
       },
       {
        "q": "Bernoulli trial kya hai?",
-       "a": "Sirf do parinaam - safal ya asafal."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Sirf do parinaam - safal ya asafal.",
+       "marks": 2
+      },
       {
        "q": "Ek thaili me 3 laal, 2 neeli gend - laal nikalne ki prayikta?",
-       "a": "3/5."
+       "a": "3/5.",
+       "marks": 2
       },
       {
        "q": "Do sikke uchhale - dono head aane ki prayikta?",
-       "a": "1/4."
+       "a": "1/4.",
+       "marks": 2
       },
       {
        "q": "Binomial: n = 5, p = 1/2 - P(X = 3) nikaalo.",
-       "a": "10/32 = 5/16."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "10/32 = 5/16.",
+       "marks": 2
+      },
       {
        "q": "Mausam ka anumaan (70% barish) ka matlab samjhao - 4 line.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Bayes theorem aur binomial distribution - board me poochha jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

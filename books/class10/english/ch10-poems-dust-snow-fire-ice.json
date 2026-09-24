@@ -15,12 +15,30 @@
    "text": "First Flight - Poems"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "\"Dust of Snow\" - Robert Frost: ek kaale ped (hemlock) se barf ke kan gire aur kauve ne udaan bhari."
   },
   {
    "type": "p",
    "text": "Is chhoti si ghatna ne kavi ka din badal diya - udaasi door ho gayi."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "\"Dust of Snow\" ka sandesh?",
+     "a": "Chhoti baat se mann badal jaata hai."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "\"Fire and Ice\" - Robert Frost: duniya ka ant aag (ichha, gussa) se ya barf (nafrat, thandak) se hoga."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kavi \"fire\" kyun chunta hai?",
+     "a": "Kyuki ichha aur gussa tez phailta hai."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kavi kehte hain - \"main ichha ke paksh me hoon\" par nafrat bhi utni hi khatarnak hai."
   },
   {
    "type": "p",
    "text": "Dono kavitaayein chhoti hain par gehri - rhyme aur symbol ka achha udaharan."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Apni ek 4-line kavita likho - kisi ek chhoti cheez par.",
+     "a": "\"Dust of Snow\" - Robert Frost: ek kaale ped (hemlock) se barf ke kan gire aur kauve ne udaan bhari. Is chhoti si ghatna ne kavi ka din badal diya - udaasi door ho gayi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -98,10 +136,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -152,45 +192,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "\"Dust of Snow\" ka sandesh?",
-       "a": "Chhoti baat se mann badal jaata hai."
-      },
       {
        "q": "Poems ki rhyme scheme?",
-       "a": "Dono me abab / aba chhoti rhyme."
+       "a": "Dono me abab / aba chhoti rhyme.",
+       "marks": 2
       },
       {
-       "q": "Kavi \"fire\" kyun chunta hai?",
-       "a": "Kyuki ichha aur gussa tez phailta hai."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "\"Fire and Ice\" ka saar 100 shabdon me likho.",
-       "a": "Ichha aur nafrat - duniya ka vinash."
+       "a": "Ichha aur nafrat - duniya ka vinash.",
+       "marks": 2
       },
       {
        "q": "Symbol ka istemal kavitaon me kyun hota hai - 6 line.",
-       "a": "Chhote chinh me bade vichaar."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Apni ek 4-line kavita likho - kisi ek chhoti cheez par.",
-       "a": "Apne shabdon me likho: \"Dust of Snow\" - Robert Frost: ek kaale ped (hemlock) se barf ke kan gire aur kauve ne udaan bhari. Is chhoti si ghatna ne kavi ka din badal diya - udaasi door ho gayi."
+       "a": "Chhote chinh me bade vichaar.",
+       "marks": 2
       },
       {
        "q": "\"Dust of Snow\" me imagery ki 2 line likho.",
-       "a": "Kaala kauva, barf ka dust."
+       "a": "Kaala kauva, barf ka dust.",
+       "marks": 2
       }
      ]
     }
@@ -202,5 +226,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: symbols (aag/barf/kaala kauva) aur message - yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

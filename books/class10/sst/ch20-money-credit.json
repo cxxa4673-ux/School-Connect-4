@@ -15,6 +15,14 @@
    "text": "Part D - Economics"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Paisa (money) khareedne ka madhyam hai - barter (vaastu vinimay) ki samasya door karta hai."
   },
@@ -23,12 +31,32 @@
    "text": "Paisa ke prakar: sikke, note, aur bank deposit (cheque/UPI se bheja ja sakta hai)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Barter kya hai?",
+     "a": "Vaastu ke badle vaastu."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Bank khata (account) se paisa jama (deposit) hota hai aur loan (credit) milta hai."
   },
   {
    "type": "p",
    "text": "Credit (karz) se aay badhti hai - par karz ke jaal me phasna bhi aasan hai."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Formal aur informal karz ke 4 farak likho.",
+     "a": "Byaaj, kanoon, suraksha, sharton."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +127,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -144,28 +174,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Barter kya hai?",
-       "a": "Vaastu ke badle vaastu."
-      },
       {
        "q": "UPI kya karta hai?",
-       "a": "Mobile se paisa bhejna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Formal aur informal karz ke 4 farak likho.",
-       "a": "Byaaj, kanoon, suraksha, sharton."
+       "a": "Mobile se paisa bhejna.",
+       "marks": 2
       },
       {
        "q": "Credit ki zaroorat aur khatra - 6 line.",
-       "a": "Beej-mashin ke liye zaroori, par karz jaal khatarnak."
+       "a": "Beej-mashin ke liye zaroori, par karz jaal khatarnak.",
+       "marks": 2
       }
      ]
     }
@@ -177,5 +198,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: formal-informal karz ki tulna - 5 mark me aa sakta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

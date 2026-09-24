@@ -19,6 +19,16 @@
    "text": "Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Balanced diet kya hota hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Santulit aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye."
   },
@@ -31,12 +41,40 @@
    "text": "Defficiency bimariyan: vitamin A ki kami se raat me nahi dikhta, C se sarkari, D se haddi kamzor, iron se khoon ki kami, iodine se ghengha."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Raat me dhundhla dikhna kis ki kami se?   (a) Vitamin A  (b) Vitamin C  (c) Iron",
+     "a": "Vitamin A"
+    },
+    {
+     "q": "Ek healthy aadat?   (a) roz khelna  (b) der tak mobile  (c) zunk food",
+     "a": "roz khelna"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Healthy rehne ke liye: roz khelo, 8 ghante sowo, safai rakho, hare sabzi-phal khao."
   },
   {
    "type": "p",
    "text": "Mann ki sehat bhi zaroori - doston se baat karo, khush raho, tension share karo."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Vitamin C ki kami se kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Mann ki sehat kaise rakhni chahiye?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -78,15 +116,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Balanced diet kya hota hai?",
-    "Vitamin C ki kami se kya hota hai?",
-    "Mann ki sehat kaise rakhni chahiye?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My thali",
@@ -111,29 +140,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Raat me dhundhla dikhna kis ki kami se?",
-       "options": [
-        "Vitamin A",
-        "Vitamin C",
-        "Iron"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Haddi mazboot karne ke liye?",
        "options": [
         "Vitamin D + calcium",
         "cheeni",
         "namak"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ek healthy aadat?",
-       "options": [
-        "roz khelna",
-        "der tak mobile",
-        "zunk food"
        ],
        "answer": 0
       }
@@ -169,5 +180,6 @@
    "title": "Yaad rakho",
    "text": "Sehat sabse badi daulat hai - aaj se dhyan do."
   }
- ]
+ ],
+ "board_layer": true
 }

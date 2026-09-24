@@ -15,6 +15,14 @@
    "text": "Cell: The Unit of Life - NCERT base, apni writing, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain."
+  },
+  {
    "type": "p",
    "text": "Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi."
   },
@@ -23,12 +31,32 @@
    "text": "Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Koshika siddhant likho.",
+     "a": "Sab jeev koshikaon se bane; nayi koshika purani se."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Prokaryotic koshika: kendrak nahi, koshikapatal (membrane) hai; ribosome 70S."
   },
   {
    "type": "p",
    "text": "Eukaryotic koshika: kendra (nucleus), membraned organelles."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Plant aur animal cell me 5 farak likho.",
+     "a": "Cell wall, plastid, vacuole, centriole, shape."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +127,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,41 +183,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Koshika siddhant likho.",
-       "a": "Sab jeev koshikaon se bane; nayi koshika purani se."
-      },
-      {
        "q": "Fluid mosaic model kya hai?",
-       "a": "Koshikapatal lipid aur protein ka taran-saral dhacha."
+       "a": "Koshikapatal lipid aur protein ka taran-saral dhacha.",
+       "marks": 2
       },
       {
        "q": "Plastid ke prakar likho.",
-       "a": "Chloroplast, chromoplast, leucoplast."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Plant aur animal cell me 5 farak likho.",
-       "a": "Cell wall, plastid, vacuole, centriole, shape."
+       "a": "Chloroplast, chromoplast, leucoplast.",
+       "marks": 2
       },
       {
        "q": "Koshika ke organelles aur unka kaam likho (6 line).",
-       "a": "Apne shabdon me likho: Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi. Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Apne shabdon me likho: Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi. Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain.",
+       "marks": 2
+      },
       {
        "q": "Ek plant cell ka diagram banao aur 5 bhaag label karo.",
-       "a": "Apne shabdon me likho: Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi. Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain."
+       "a": "Apne shabdon me likho: Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi. Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +217,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: organelles ke kaam aur plant-animal cell farak - dono zaroori."
   }
- ]
+ ],
+ "board_layer": true
 }

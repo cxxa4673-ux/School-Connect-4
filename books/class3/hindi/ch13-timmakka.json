@@ -27,6 +27,20 @@
    "text": "Paryavaran ke liye unka yogdan."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Timmakka ne kya kiya?",
+     "a": ""
+    },
+    {
+     "q": "Unhe kya naam mila?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ek vyakti bhi badlav la sakta hai."
   },
@@ -57,14 +71,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Timmakka ne kya kiya?",
-    "Unhe kya naam mila?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: prerna wale logon ke naam yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

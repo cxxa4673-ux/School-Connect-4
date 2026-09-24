@@ -19,12 +19,50 @@
    "text": "Integers me poorna sankhyayein, unke negative aur zero shaamil hain: ..., -3, -2, -1, 0, 1, 2, 3, ..."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "(-5) + 3 kitna hoga?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Jod ke niyam: same sign wale jodo aur sign rakho; alag sign wale ghatavo aur bade ka sign rakho."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "(-6) + (-4) = ?   (a) -10  (b) 2  (c) -2",
+     "a": "-10"
+    },
+    {
+     "q": "(-3) x (-7) = ?   (a) 21  (b) -21  (c) 10",
+     "a": "21"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ghatav = ulta sankhya ka jod: 5 - (-3) = 5 + 3 = 8."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "5 - (-2) kitna hoga?",
+     "a": ""
+    },
+    {
+     "q": "Do negative numbers ka gunan kaisa hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -73,15 +111,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "(-5) + 3 kitna hoga?",
-    "5 - (-2) kitna hoga?",
-    "Do negative numbers ka gunan kaisa hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Integer ladder",
@@ -106,29 +135,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "(-6) + (-4) = ?",
-       "options": [
-        "-10",
-        "2",
-        "-2"
-       ],
-       "answer": 0
-      },
-      {
        "q": "8 - (-5) = ?",
        "options": [
         "13",
         "3",
         "-13"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "(-3) x (-7) = ?",
-       "options": [
-        "21",
-        "-21",
-        "10"
        ],
        "answer": 0
       }
@@ -164,5 +175,6 @@
    "title": "Yaad rakho",
    "text": "Do minus milkar plus ban jaate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

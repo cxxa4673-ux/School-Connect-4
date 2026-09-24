@@ -19,6 +19,16 @@
    "text": "\"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye. Gita me karm (action) ka updesh - nishkam karm."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Gita me karm (action) ka updesh - nishkam karm."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye. Gita me karm (action) ka updesh - nishkam karm."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Gita sugita kartavya\" - Gita achhi tarah gaani chahiye. Gita me karm (action) ka updesh - nishkam karm."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: Gita ka ek shlok yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

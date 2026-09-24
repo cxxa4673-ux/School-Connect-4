@@ -19,6 +19,16 @@
    "text": "Teen vidwan (buddhiman) ka safar aur unki soch."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Lokkatha kya hai?",
+     "a": "Janta ki purani kahani."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Buddhi se badi samasya hal hoti hai."
   },
@@ -120,10 +130,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Lokkatha kya hai?",
-       "a": "Janta ki purani kahani."
-      },
-      {
        "q": "Vinamrata kyun zaroori?",
        "a": "Aham nahi badhta."
       }
@@ -159,5 +165,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: hasya wale hisse yaad karke likho - answers me maza aayega."
   }
- ]
+ ],
+ "board_layer": true
 }

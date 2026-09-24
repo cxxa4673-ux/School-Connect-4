@@ -19,6 +19,16 @@
    "text": "Early in the morning, the road was cool and quiet."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "When was the road quiet?",
+     "a": "Early in the morning and at night."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Then came the milkman on his cycle - tring tring!"
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "When was the road quiet?",
-       "a": "Early in the morning and at night."
-      },
-      {
        "q": "Write two vehicles from the story.",
        "a": "Bus and auto (also car, cycle)."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Sadak sabki hai - safai rakho, niyam maano."
   }
- ]
+ ],
+ "board_layer": true
 }

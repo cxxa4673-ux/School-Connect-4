@@ -27,6 +27,20 @@
    "text": "Ped ka bachpan (paudha) aur badhna."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aam ka ped kya deta hai?",
+     "a": ""
+    },
+    {
+     "q": "Ped bachane ke liye kya karein?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ped katne se sabko nuksaan."
   },
@@ -63,14 +77,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Aam ka ped kya deta hai?",
-    "Ped bachane ke liye kya karein?"
    ]
   },
   {
@@ -160,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: ped ke hisso ke naam likho (jadi, tana, patti)."
   }
- ]
+ ],
+ "board_layer": true
 }

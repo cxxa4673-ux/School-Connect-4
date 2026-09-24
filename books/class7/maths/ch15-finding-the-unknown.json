@@ -19,12 +19,50 @@
    "text": "Samikaran me barabar chinh (=) ke dono taraf barabar maan hota hai: x + 5 = 12."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Samikaran me dono taraf barabar kyun rakhte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Samikaran hal karte samay dono taraf ek hi sankriya karo - tabhi barabari bani rehti hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "x + 9 = 15 me x?   (a) 6  (b) 24  (c) 9",
+     "a": "6"
+    },
+    {
+     "q": "x/3 = 7 me x?   (a) 21  (b) 10  (c) 3",
+     "a": "21"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "x + 5 = 12 -> x = 12 - 5 = 7. 3x = 21 -> x = 21 ÷ 3 = 7."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "x/4 = 5 me x kya hoga?",
+     "a": ""
+    },
+    {
+     "q": "\"5 zyada 3x = 20\" ko samikaran me likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -66,15 +104,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Samikaran me dono taraf barabar kyun rakhte hain?",
-    "x/4 = 5 me x kya hoga?",
-    "\"5 zyada 3x = 20\" ko samikaran me likho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Equation puzzle",
@@ -99,29 +128,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "x + 9 = 15 me x?",
-       "options": [
-        "6",
-        "24",
-        "9"
-       ],
-       "answer": 0
-      },
-      {
        "q": "4x = 32 me x?",
        "options": [
         "8",
         "28",
         "4"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "x/3 = 7 me x?",
-       "options": [
-        "21",
-        "10",
-        "3"
        ],
        "answer": 0
       }
@@ -157,5 +168,6 @@
    "title": "Yaad rakho",
    "text": "Dono taraf same kaam karo - samikaran santulan me rehta hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Probability - concept, formula aur solved examples ke saath."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain."
+  },
+  {
    "type": "p",
    "text": "Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh."
   },
   {
    "type": "p",
    "text": "Ghatna (event) nirupan sthal ka upasamooh hoti hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mutually exclusive ka udaharan do.",
+     "a": "Ek sikka - head aur tail saath nahi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Samooh-sambandhi (set-theoretic) snkriya: A  U  B (kam se kam ek) aur A  N  B (dono)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek dabba me 4 laal, 5 neeli, 6 hari gend hai - har rang ki sambhavna likho.",
+     "a": "P(laal) = 4/15, P(neeli) = 5/15, P(hari) = 6/15."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "P(A  U  B) = P(A) + P(B) - P(A  N  B)."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Svatantra (independent) ghatnayein: P(A  N  B) = P(A) x P(B)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "P(A) = 0.4, P(B) = 0.5, P(A  N  B) = 0.2 ho to P(A  U  B)?",
+     "a": "0.4 + 0.5 - 0.2 = 0.7."
+    }
+   ]
   },
   {
    "type": "p",
@@ -107,10 +145,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -161,45 +201,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "P(E) + P(not E) = ?",
-       "a": "1."
+       "a": "1.",
+       "marks": 2
       },
       {
        "q": "Ek thaili me 3 laal 2 hari gend hai - P(laal)?",
-       "a": "3/5."
+       "a": "3/5.",
+       "marks": 2
       },
-      {
-       "q": "Mutually exclusive ka udaharan do.",
-       "a": "Ek sikka - head aur tail saath nahi."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Do paase uchhaalne par jod 7 aane ki sambhavna nikaalo.",
-       "a": "6 anukool parinaam / 36 = 1/6."
+       "a": "6 anukool parinaam / 36 = 1/6.",
+       "marks": 2
       },
-      {
-       "q": "Ek dabba me 4 laal, 5 neeli, 6 hari gend hai - har rang ki sambhavna likho.",
-       "a": "P(laal) = 4/15, P(neeli) = 5/15, P(hari) = 6/15."
-      },
-      {
-       "q": "P(A) = 0.4, P(B) = 0.5, P(A  N  B) = 0.2 ho to P(A  U  B)?",
-       "a": "0.4 + 0.5 - 0.2 = 0.7."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
       {
        "q": "Apni class ke 20 bachchon me se 8 footballer, 12 cricketer hain - kisi ek ko chunne ki sambhavna?",
-       "a": "Apne shabdon me likho: Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh. Ghatna (event) nirupan sthal ka upasamooh hoti hai."
+       "a": "Apne shabdon me likho: Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh. Ghatna (event) nirupan sthal ka upasamooh hoti hai.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +235,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: P(A  U  B) aur independent ghatnayein - dono ke numerical zaroori."
   }
- ]
+ ],
+ "board_layer": true
 }

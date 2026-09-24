@@ -19,6 +19,16 @@
    "text": "Kisi sankhya ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Varg aur ghan me kya farak hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ghan (cube) usko do baar khud se guna karne par: 3 ka ghan 27."
   },
@@ -27,12 +37,40 @@
    "text": "Varg-mool (square root) nikaalne par wahi sankhya milti hai jiska varg diya ho. 144 ka varg-mool 12, kyunki 12 x 12 = 144."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "13 ka varg?   (a) 169  (b) 139  (c) 196",
+     "a": "169"
+    },
+    {
+     "q": "225 ka varg-mool = ?   (a) 15  (b) 25  (c) 12",
+     "a": "15"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Ghan-mool (cube root) nikaalne par wahi sankhya milti hai jiska ghan diya ho. 64 ka ghan-mool 4, kyunki 4 x 4 x 4 = 64."
   },
   {
    "type": "p",
    "text": "Perfect square ke gun: unke ant me 0, 1, 4, 5, 6 ya 9 hota hai; negative sankhya ka varg-mool asli sankhya me nahi hota."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "169 ka varg-mool kitna hoga?",
+     "a": ""
+    },
+    {
+     "q": "Kya 1 ke alawa kisi number ka ant 2, 3, 7, 8 par perfect square hota hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -74,15 +112,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Varg aur ghan me kya farak hai?",
-    "169 ka varg-mool kitna hoga?",
-    "Kya 1 ke alawa kisi number ka ant 2, 3, 7, 8 par perfect square hota hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Square hunt",
@@ -107,29 +136,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "13 ka varg?",
-       "options": [
-        "169",
-        "139",
-        "196"
-       ],
-       "answer": 0
-      },
-      {
        "q": "125 ka ghan-mool = ?",
        "options": [
         "5",
         "25",
         "15"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "225 ka varg-mool = ?",
-       "options": [
-        "15",
-        "25",
-        "12"
        ],
        "answer": 0
       }
@@ -165,5 +176,6 @@
    "title": "Yaad rakho",
    "text": "Varg = sankhya x sankhya; ghan = sankhya x sankhya x sankhya."
   }
- ]
+ ],
+ "board_layer": true
 }

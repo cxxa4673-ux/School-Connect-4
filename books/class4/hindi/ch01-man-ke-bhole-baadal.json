@@ -19,6 +19,16 @@
    "text": "Kavita me kavi baadalon se baat karta hai - jaise wo dost hon."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Baadal kis tarah rang badalte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Baadal mausam ke saath rang badalte hain - safed, kaale, nile."
   },
@@ -31,12 +41,40 @@
    "text": "Bachche baadalon me aakaar (shapes) dekhte hain - haathi, ghoda, pahad."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Baadal kaisa rang dikhate hain?   (a) safed aur kaale  (b) sirf laal  (c) sirf peela",
+     "a": "safed aur kaale"
+    },
+    {
+     "q": "Baadal baras kar kya karte hain?   (a) dharti hariyali  (b) mitti sookhi  (c) kuch nahi",
+     "a": "dharti hariyali"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kavi kehta hai baadal \"bhole-bhale\" hain - kisi ka bura nahi chahte."
   },
   {
    "type": "p",
    "text": "Prakriti ke saath pyaar aur kalpana (imagination) ka sandesh."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Baadalon me tumne kya-kya aakaar dekhe?",
+     "a": ""
+    },
+    {
+     "q": "Kavita ka mool bhav?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Baadal kis tarah rang badalte hain?",
-    "Baadalon me tumne kya-kya aakaar dekhe?",
-    "Kavita ka mool bhav?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Cloud watch",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Baadal kaisa rang dikhate hain?",
-       "options": [
-        "safed aur kaale",
-        "sirf laal",
-        "sirf peela"
-       ],
-       "answer": 0
-      },
-      {
        "q": "\"Bhole-bhale\" ka matlab?",
        "options": [
         "saral aur masoom",
         "tez",
         "bura"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Baadal baras kar kya karte hain?",
-       "options": [
-        "dharti hariyali",
-        "mitti sookhi",
-        "kuch nahi"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita zor se padho - tukkant (rhyme) sun kar yaad rehti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

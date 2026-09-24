@@ -15,12 +15,30 @@
    "text": "Nuclei - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Kendra (nucleus) = proton + neutron; tvaran kramank (atomic number) Z aur dravya sankhya (mass) A."
   },
   {
    "type": "p",
    "text": "Kendra ki trijya R = R0 A^(1/3); R0 = 1.2 x 10^-15 m."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Mass defect kya hai?",
+     "a": "Dravya aur kendra ke bhaar ka antar."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Vibhajan (fission): bhaari kendra toot-ta hai; urja nikalta hai (U-235)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Radiation se bachav ke 2 tarike.",
+     "a": "Seesa (lead) ki dhaal, doori aur samay kam."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Sanlagan (fusion): halke kendra judte hain (sooraj me hydrogen fusion)."
   },
   {
    "type": "p",
    "text": "Radio-aktiv (radioactive) kshaya ka niyam: N = N0 e^(-lambda t); ardha-ayush (half life)."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Aadha-ayush 5 saal ho to 20 saal me kitna bachega?",
+     "a": "20/5 = 4 half lives -> N0/16."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Mass defect kya hai?",
-       "a": "Dravya aur kendra ke bhaar ka antar."
-      },
       {
        "q": "Carbon dating kya batati hai?",
-       "a": "Puraane jeevon ki umar."
+       "a": "Puraane jeevon ki umar.",
+       "marks": 2
       },
-      {
-       "q": "Radiation se bachav ke 2 tarike.",
-       "a": "Seesa (lead) ki dhaal, doori aur samay kam."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "8 MeV par nucleon bandhan urja ka matlab samjhao.",
-       "a": "Nucleon nikalne ke liye 8 MeV chahiye."
-      },
-      {
-       "q": "Aadha-ayush 5 saal ho to 20 saal me kitna bachega?",
-       "a": "20/5 = 4 half lives -> N0/16."
+       "a": "Nucleon nikalne ke liye 8 MeV chahiye.",
+       "marks": 2
       },
       {
        "q": "Nuclear reactor ke 3 mukhya bhaag likho.",
-       "a": "Fuel, moderator, control rod."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Fuel, moderator, control rod.",
+       "marks": 2
+      },
       {
        "q": "Nuclear energy ke fayde aur nuksaan likho (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: half life aur bandhan urja ke numerical - pakke karo."
   }
- ]
+ ],
+ "board_layer": true
 }

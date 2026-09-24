@@ -19,6 +19,16 @@
    "text": "Daan (donation) aur hisaab (accounts) ka kissa."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sahi daan kaisa hota hai?",
+     "a": "Sahi samay aur jagah par."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Daan karne se bhi samajhdari (wisdom) chahiye."
   },
@@ -134,10 +144,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Sahi daan kaisa hota hai?",
-       "a": "Sahi samay aur jagah par."
-      },
-      {
        "q": "Hisaab rakhna kyun zaroori?",
        "a": "Paisa pata rahe."
       }
@@ -173,5 +179,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ke patra ke sahi-gal comfortable kaam pe focus karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Rani Abbakka ruled the small coastal kingdom of Ullal near Mangaluru in the 16th century."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did Abbakka fight the Portuguese?",
+     "a": "They wanted to control the spice trade and force rulers to obey."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The Portuguese traders wanted to control the spice trade and forced other rulers to pay them."
   },
@@ -108,10 +118,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did Abbakka fight the Portuguese?",
-       "a": "They wanted to control the spice trade and force rulers to obey."
-      },
-      {
        "q": "Who helped her?",
        "a": "Fisherfolk, farmers and warriors of her land."
       }
@@ -134,5 +140,6 @@
    "title": "Yaad rakho",
    "text": "Sahi baat ke liye ladna - sach ki jeet hoti hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,50 @@
    "text": "Aine ke saamne haath hilao - ulta dikhta hai! Symmetry ka jaadu!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Symmetry ki lakeer kya hoti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch cheezein beech se baantne par dono taraf ek jaisi dikhti hain - jaise titli, chehra, kitab. Aise cheezon me symmetari hoti hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Titli me kya hoti hai?   (a) symmetry  (b) angle  (c) weight",
+     "a": "symmetry"
+    },
+    {
+     "q": "Symmetry ki lakeer cheez ko kitne hisson me baantti hai?   (a) 2 barabar  (b) 3 hisson  (c) 4 hisson",
+     "a": "2 barabar"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch cheezein ghumane par bhi wahi dikhti hain - jaise fan ki pankh, pinwheel."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Tumhare naam ke kaun se akshar aine me same dikhte hain?",
+     "a": ""
+    },
+    {
+     "q": "Rangoli me symmetry kahan dikhti hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "diagram",
@@ -33,15 +71,6 @@
     "Aadha akshar likh kar aine me dekho - pura akshar ban jaata hai.",
     "Aina me cheez ulti dikhti hai - \"b\" ka \"d\" ban jaata hai.",
     "Rangoli, jaali aur kapde ke design me symmetry hoti hai."
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Symmetry ki lakeer kya hoti hai?",
-    "Tumhare naam ke kaun se akshar aine me same dikhte hain?",
-    "Rangoli me symmetry kahan dikhti hai?"
    ]
   },
   {
@@ -69,29 +98,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Titli me kya hoti hai?",
-       "options": [
-        "symmetry",
-        "angle",
-        "weight"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Aine me \"b\" kaisa dikhta hai?",
        "options": [
         "d jaisa",
         "same",
         "p jaisa"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Symmetry ki lakeer cheez ko kitne hisson me baantti hai?",
-       "options": [
-        "2 barabar",
-        "3 hisson",
-        "4 hisson"
        ],
        "answer": 0
       }
@@ -127,5 +138,6 @@
    "title": "Yaad rakho",
    "text": "Symmetry dekhne ke liye aina ya beech ki lakeer kaam aati hai."
   }
- ]
+ ],
+ "board_layer": true
 }

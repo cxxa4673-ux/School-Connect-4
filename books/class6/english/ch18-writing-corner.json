@@ -23,6 +23,16 @@
    "text": "Letter (patra) ke bhaag: sender ka address, date, salutation (Dear...), body, closing (Yours sincerely) aur naam."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Letter ke 4 bhaag likho.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Anopcharik patra (dost ko) aur aupcharik patra (principal/adhikari ko) me farak hota hai."
   },
@@ -35,12 +45,40 @@
    "text": "Story writing: shuruaat, ghatna, charam (climax) aur ant - inhe sahi kram me likho."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Letter me sabse pehle kya?   (a) address  (b) body  (c) closing",
+     "a": "address"
+    },
+    {
+     "q": "Notice me kya zaroori?   (a) date aur event  (b) kahani  (c) kavita",
+     "a": "date aur event"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Notice (soochna): school ki soochna short me - date, event, naama."
   },
   {
    "type": "p",
    "text": "Paragraph writing: ek vishay par 5-8 line, pehle mukhya vichar phir karan."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Diary likhne ka fayda kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Kahani ke 3 bhaag likho.",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -80,15 +118,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Letter ke 4 bhaag likho.",
-    "Diary likhne ka fayda kya hai?",
-    "Kahani ke 3 bhaag likho."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Write today",
@@ -114,29 +143,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Letter me sabse pehle kya?",
-       "options": [
-        "address",
-        "body",
-        "closing"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kahani ka beech ka bhaag?",
        "options": [
         "charam (climax)",
         "shuruaat",
         "ant"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Notice me kya zaroori?",
-       "options": [
-        "date aur event",
-        "kahani",
-        "kavita"
        ],
        "answer": 0
       }
@@ -176,5 +187,6 @@
    "title": "Yaad rakho",
    "text": "Roz likho - likhna sabse achhi aadat hai."
   }
- ]
+ ],
+ "board_layer": true
 }

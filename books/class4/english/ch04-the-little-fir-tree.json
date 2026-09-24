@@ -19,12 +19,36 @@
    "text": "A little fir tree grew in a forest. It wished to be as tall as the big trees."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Fir tree kya chahta tha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "In winter, a family took the small tree home for the festival."
   },
   {
    "type": "p",
    "text": "They hung lights and paper stars on it. Children danced around it and sang."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The little fir tree wished to be ___   (a) tall  (b) short  (c) green",
+     "a": "tall"
+    },
+    {
+     "q": "In the end the tree learnt to be ___   (a) happy as it was  (b) tall  (c) sad",
+     "a": "happy as it was"
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,17 +59,22 @@
    "text": "After the festival it was planted back in the forest."
   },
   {
-   "type": "p",
-   "text": "\"Small is beautiful too,\" said the little tree and smiled."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Fir tree kya chahta tha?",
-    "Usse tyohaar par kahan le gaye?",
-    "Ant me usne kya seekha?"
+    {
+     "q": "Usse tyohaar par kahan le gaye?",
+     "a": ""
+    },
+    {
+     "q": "Ant me usne kya seekha?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "\"Small is beautiful too,\" said the little tree and smiled."
   },
   {
    "type": "box",
@@ -72,29 +101,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The little fir tree wished to be ___",
-       "options": [
-        "tall",
-        "short",
-        "green"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The tree was decorated with ___",
        "options": [
         "lights and stars",
         "fruits",
         "books"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "In the end the tree learnt to be ___",
-       "options": [
-        "happy as it was",
-        "tall",
-        "sad"
        ],
        "answer": 0
       }
@@ -130,5 +141,6 @@
    "title": "Yaad rakho",
    "text": "Jo tum ho usme khush raho."
   }
- ]
+ ],
+ "board_layer": true
 }

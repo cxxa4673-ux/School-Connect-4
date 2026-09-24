@@ -19,6 +19,16 @@
    "text": "Alice was sitting under a tree when a white rabbit ran past her, looking at a watch."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Alice kis ke peeche gayi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "\"Oh dear! I am late!\" said the rabbit and jumped into a hole."
   },
@@ -31,6 +41,20 @@
    "text": "She landed in a long hall with many doors and found a tiny golden key."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The white rabbit was worried because he was ___   (a) late  (b) hungry  (c) cold",
+     "a": "late"
+    },
+    {
+     "q": "The cake made Alice ___   (a) tall  (b) small  (c) sleepy",
+     "a": "tall"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "She drank from a bottle marked \"DRINK ME\" and became very small."
   },
@@ -39,17 +63,22 @@
    "text": "Then she ate a cake and grew tall!"
   },
   {
-   "type": "p",
-   "text": "\"Curiouser and curiouser!\" said Alice and went on to see more."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Alice kis ke peeche gayi?",
-    "Usne kya-kya dekha?",
-    "Khidki se neeche girne ka ehsaas kaisa hoga?"
+    {
+     "q": "Usne kya-kya dekha?",
+     "a": ""
+    },
+    {
+     "q": "Khidki se neeche girne ka ehsaas kaisa hoga?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "\"Curiouser and curiouser!\" said Alice and went on to see more."
   },
   {
    "type": "box",
@@ -76,29 +105,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The white rabbit was worried because he was ___",
-       "options": [
-        "late",
-        "hungry",
-        "cold"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Alice found a tiny ___ key",
        "options": [
         "golden",
         "iron",
         "wooden"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The cake made Alice ___",
-       "options": [
-        "tall",
-        "small",
-        "sleepy"
        ],
        "answer": 0
       }
@@ -134,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Curiosity se nayi cheezein seekhne ko milti hain."
   }
- ]
+ ],
+ "board_layer": true
 }

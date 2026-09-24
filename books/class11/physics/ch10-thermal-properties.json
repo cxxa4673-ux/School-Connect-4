@@ -15,6 +15,14 @@
    "text": "Thermal Properties of Matter - concept + numerical, board pattern me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain."
+  },
+  {
    "type": "p",
    "text": "Taap (temperature) aur ooshma (heat) alag hain - taap kinetik urja ka maap, ooshma urja ka."
   },
@@ -25,6 +33,16 @@
   {
    "type": "p",
    "text": "Praman (thermal expansion): lambai L = L0(1 + alpha delta T); aayatan V = V0(1 + gamma delta T); gamma = 3 alpha."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Anomalous vistar kya hai?",
+     "a": "Pani 4°C par sabse ghana."
+    }
+   ]
   },
   {
    "type": "p",
@@ -39,6 +57,16 @@
    "text": "Pani ka specific heat sabse zyada - isliye gaadi ka radiator me paani."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Bhautik (black body) kya hai?",
+     "a": "Jo poori ooshma sookh le."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Galti (change of state): pighalna (latent heat of fusion) aur ubalna (latent heat of vaporisation)."
   },
@@ -49,6 +77,16 @@
   {
    "type": "p",
    "text": "Ooshma sanchalan (conduction, convection, radiation): conduction thos me, convection drav me, radiation bina maddhyam."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Ooshma sanchalan ke 3 tarike likho aur ek-ek udaharan do.",
+     "a": "Conduction - loha; convection - hawa; radiation - sooraj."
+    }
+   ]
   },
   {
    "type": "p",
@@ -111,10 +149,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -165,41 +205,24 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Anomalous vistar kya hai?",
-       "a": "Pani 4°C par sabse ghana."
-      },
       {
        "q": "Baf se jalan kyun zyada?",
-       "a": "Latent ooshma chhupi hoti hai."
+       "a": "Latent ooshma chhupi hoti hai.",
+       "marks": 2
       },
-      {
-       "q": "Bhautik (black body) kya hai?",
-       "a": "Jo poori ooshma sookh le."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "2 kg paani ko 20°C se 80°C karne me kitni ooshma chahiye (s = 4200 J/kg°C)?",
-       "a": "Q = 2 x 4200 x 60 = 504000 J."
+       "a": "Q = 2 x 4200 x 60 = 504000 J.",
+       "marks": 2
       },
       {
-       "q": "Ooshma sanchalan ke 3 tarike likho aur ek-ek udaharan do.",
-       "a": "Conduction - loha; convection - hawa; radiation - sooraj."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Sardi me ooni kapde garmi kyun rakhte hain - 4 line likho.",
-       "a": "Hawa ko phansa kar conduction rokta hai."
+       "a": "Hawa ko phansa kar conduction rokta hai.",
+       "marks": 2
       }
      ]
     }
@@ -211,5 +234,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Q = ms delta T aur Q = mL ke numerical + taap badalna - pakke."
   }
- ]
+ ],
+ "board_layer": true
 }

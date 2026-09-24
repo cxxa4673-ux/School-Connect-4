@@ -19,6 +19,16 @@
    "text": "Chidiya ka jeevan aur uski swatantrata."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Chidiya kaise rehti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chidiya ka ghoensla, dana aur udaan."
   },
@@ -33,6 +43,20 @@
   {
    "type": "p",
    "text": "Upma aur punarukti (repetition) ka prayog."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Pinjre me kaisa lagta hai?",
+     "a": ""
+    },
+    {
+     "q": "Kavita ka sandesh?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -61,15 +85,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Chidiya kaise rehti hai?",
-    "Pinjre me kaisa lagta hai?",
-    "Kavita ka sandesh?"
    ]
   },
   {
@@ -159,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita me dohraye gaye shabd pehchan kar likho."
   }
- ]
+ ],
+ "board_layer": true
 }

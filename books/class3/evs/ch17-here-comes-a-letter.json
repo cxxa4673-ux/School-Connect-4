@@ -15,6 +15,16 @@
    "text": "Chitthi aayi! Postman ne diya - kaun-kaun se haath se guzri?"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Chitthi ka ek kadam likho.",
+     "a": "Postbox me daalna / postman ka ghar pahunchana."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chitthi (letter) likhne ke baad postbox me daali jaati hai. Post office me chhaant lagti hai, phir gaadi, train ya hawai jahaz se doosre sheher jaati hai. Wahan postman use ghar tak pahunchata hai."
   },
@@ -92,10 +102,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Chitthi ka ek kadam likho.",
-       "a": "Postbox me daalna / postman ka ghar pahunchana."
-      },
-      {
        "q": "Aaj hum jaldi sandesh kaise bhejte hain?",
        "a": "Mobile phone / email se."
       }
@@ -118,5 +124,6 @@
    "title": "Yaad rakho",
    "text": "Chitthi likhna ek achhi aadat hai - kisi ko khush karne ka sabse pyaara tarika."
   }
- ]
+ ],
+ "board_layer": true
 }

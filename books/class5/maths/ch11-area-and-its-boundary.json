@@ -15,12 +15,50 @@
    "text": "Khet ka ghera kitna lamba aur andar kitni jagah - dono alag sawaal!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Perimeter aur area ka farak batao.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kisi shape ke chaaron taraf ka ghera uski perimeter kehlati hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "8 m x 5 m ka area?   (a) 40 sq m  (b) 26 sq m  (c) 13 sq m",
+     "a": "40 sq m"
+    },
+    {
+     "q": "Perimeter kis cheez ka naap hai?   (a) ghere ki lambai  (b) andar ki jagah  (c) wazan",
+     "a": "ghere ki lambai"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Uske andar jitni jagah ghere hue hai, wo uski area kehlati hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "5 m x 4 m khet ka area kitna?",
+     "a": ""
+    },
+    {
+     "q": "Ek hi area ke do alag rectangle ban sakte hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -57,15 +95,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Perimeter aur area ka farak batao.",
-    "5 m x 4 m khet ka area kitna?",
-    "Ek hi area ke do alag rectangle ban sakte hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My field",
@@ -90,29 +119,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "8 m x 5 m ka area?",
-       "options": [
-        "40 sq m",
-        "26 sq m",
-        "13 sq m"
-       ],
-       "answer": 0
-      },
-      {
        "q": "8 m x 5 m ki perimeter?",
        "options": [
         "26 m",
         "40 m",
         "13 m"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Perimeter kis cheez ka naap hai?",
-       "options": [
-        "ghere ki lambai",
-        "andar ki jagah",
-        "wazan"
        ],
        "answer": 0
       }
@@ -148,5 +159,6 @@
    "title": "Yaad rakho",
    "text": "Fencing ke liye perimeter, boane ke liye area."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -23,6 +23,16 @@
    "text": "Mann ke star: chetna (conscious), avchetna (subconscious)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sensation aur perception me farak.",
+     "a": "Kaan-aankh se aana vs matlab samajhna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Manovigyan ki vidhiyaan: observation, experiment, case study, survey."
   },
@@ -33,6 +43,16 @@
   {
    "type": "p",
    "text": "Buddhi (intelligence) - IQ aur uski maap."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Stress ke 4 lakshan likho.",
+     "a": "Neend, chinta, gussa, bhookh."
+    }
+   ]
   },
   {
    "type": "p",
@@ -160,10 +180,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Sensation aur perception me farak.",
-       "a": "Kaan-aankh se aana vs matlab samajhna."
-      },
-      {
        "q": "Personality ka matlab likho.",
        "a": "Vyakti ki khaas visheshataaon ka samuh."
       },
@@ -183,10 +199,6 @@
       {
        "q": "Memory badhane ke 3 upay likho.",
        "a": "Revision, grouping, sleep."
-      },
-      {
-       "q": "Stress ke 4 lakshan likho.",
-       "a": "Neend, chinta, gussa, bhookh."
       }
      ]
     },
@@ -207,5 +219,6 @@
    "title": "Yaad rakho",
    "text": "Exam tip: definition + udaharan - dono likho; manovigyan me example ke marks hain."
   }
- ]
+ ],
+ "board_layer": true
 }

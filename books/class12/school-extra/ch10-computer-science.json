@@ -23,6 +23,16 @@
    "text": "File handling - text file kholna, padhna, likhna."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Function kyun likhte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Data structures: list, tuple, dictionary aur unke methods."
   },
@@ -39,12 +49,40 @@
    "text": "Joins aur aggregate functions (SUM, AVG, COUNT)."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Function banane ke liye?   (a) def  (b) print  (c) for",
+     "a": "def"
+    },
+    {
+     "q": "Stack ka kaam?   (a) LIFO  (b) FIFO  (c) random",
+     "a": "LIFO"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Computer networks: protocol, IP address, topologies."
   },
   {
    "type": "p",
    "text": "Data communication: bandwidth, switching, aur modem."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "SQL me SELECT ka kaam?",
+     "a": ""
+    },
+    {
+     "q": "Stack aur queue me farak?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -80,15 +118,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Function kyun likhte hain?",
-    "SQL me SELECT ka kaam?",
-    "Stack aur queue me farak?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Mini program",
@@ -110,29 +139,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Function banane ke liye?",
-       "options": [
-        "def",
-        "print",
-        "for"
-       ],
-       "answer": 0
-      },
-      {
        "q": "SQL me data nikalne ke liye?",
        "options": [
         "SELECT",
         "DELETE",
         "DROP"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Stack ka kaam?",
-       "options": [
-        "LIFO",
-        "FIFO",
-        "random"
        ],
        "answer": 0
       },
@@ -207,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: program aur SQL query likhne ke baad output likho - warna marks kat te hain."
   }
- ]
+ ],
+ "board_layer": true
 }

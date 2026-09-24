@@ -15,12 +15,30 @@
    "text": "First Flight - Prose 7"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi."
   },
   {
    "type": "p",
    "text": "Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Valli ne apna plan kaise banaya?",
+     "a": "Paise jama, samay tay, bus ka rasta jaan liya."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Ek budhi aurat ne usse \"Madam\" kaha - Valli ko bura laga."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Valli ki sabse badi seekh?",
+     "a": "Duniya dekhne ki khushi aur dukh dono."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Wapas aate hue dekha - ek gauv (cow) bus ke aage aakar mar gaya. Uska mann udaas ho gaya."
   },
   {
    "type": "p",
    "text": "Valli ghar pahunchi aur maa ko kuchh nahi bataya."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "\"Bachche ki pehli azaadi\" par 6 line likho.",
+     "a": "Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
+    }
+   ]
   },
   {
    "type": "p",
@@ -102,10 +140,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -156,45 +196,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Valli ne apna plan kaise banaya?",
-       "a": "Paise jama, samay tay, bus ka rasta jaan liya."
-      },
       {
        "q": "Conductor ne kya kaha?",
-       "a": "Ticket diya aur madad ki."
+       "a": "Ticket diya aur madad ki.",
+       "marks": 2
       },
-      {
-       "q": "Valli ki sabse badi seekh?",
-       "a": "Duniya dekhne ki khushi aur dukh dono."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Valli ka charitran 100 shabdon me likho.",
-       "a": "Sirf (clever), himmat waali, curious, sensitive."
+       "a": "Sirf (clever), himmat waali, curious, sensitive.",
+       "marks": 2
       },
       {
-       "q": "\"Bachche ki pehli azaadi\" par 6 line likho.",
-       "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Bachche ko akela safar karne dena chahiye ya nahi - 5 line.",
-       "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
+       "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi.",
+       "marks": 2
       },
       {
        "q": "Curiosity kya hai? Ek udaharan do.",
-       "a": "Nayi cheez jaanne ki chah."
+       "a": "Nayi cheez jaanne ki chah.",
+       "marks": 2
       }
      ]
     }
@@ -206,5 +230,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Valli ke charitran ke gun likhna na bhoolo."
   }
- ]
+ ],
+ "board_layer": true
 }

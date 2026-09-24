@@ -19,6 +19,16 @@
    "text": "Himalaya par chadhne ka safar - chunauti (challenge) aur sahas."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Himalaya par chadhna kaisa lagta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Unchai (height), thand aur kam oxygen."
   },
@@ -31,12 +41,40 @@
    "text": "Pahadi log aur unki mehnat - sherpa."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Himalaya kaisa hai?   (a) uncha aur thanda  (b) chhota  (c) garm",
+     "a": "uncha aur thanda"
+    },
+    {
+     "q": "Teamwork se kya milta hai?   (a) safalta  (b) jhagda  (c) darr",
+     "a": "safalta"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Prakriti ka saundarya aur uski savdhani."
   },
   {
    "type": "p",
    "text": "Asafalta se bhi seekh - phir se koshish."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Teamwork ka mahatva?",
+     "a": ""
+    },
+    {
+     "q": "Asafalta se kya seekh?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -68,15 +106,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Himalaya par chadhna kaisa lagta hai?",
-    "Teamwork ka mahatva?",
-    "Asafalta se kya seekh?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Goal climb",
@@ -102,29 +131,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Himalaya kaisa hai?",
-       "options": [
-        "uncha aur thanda",
-        "chhota",
-        "garm"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Unchai par kya hota hai?",
        "options": [
         "oxygen kam",
         "chai zyada",
         "kuch nahi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Teamwork se kya milta hai?",
-       "options": [
-        "safalta",
-        "jhagda",
-        "darr"
        ],
        "answer": 0
       }
@@ -173,5 +184,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: yatra-vritant me sthaan, samay aur anubhav likho."
   }
- ]
+ ],
+ "board_layer": true
 }

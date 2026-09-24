@@ -15,12 +15,30 @@
    "text": "First Flight - Prose 2"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain."
+  },
+  {
    "type": "p",
    "text": "10 May 1994 - Nelson Mandela ne South Africa ke pehle loktantrik (democratic) rashtrapati ke roop me shapath li."
   },
   {
    "type": "p",
    "text": "Samaroh me duniya ke 140 deshon ke neta aaye - \"rainbow gathering\" ban gayi."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Rainbow gathering kya thi?",
+     "a": "Duniya bhar ke netaon ka samaroh."
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,32 @@
    "text": "Jail me bhi usne virodh kiya - par apne logo ke saath samman se pesh aaya."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Sahsi ka Mandela ka matlab?",
+     "a": "Jeet ke liye darr ka samna karna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Usne kaha - \"Freedom is indivisible\" - kisi ki azaadi chhinna to sabki azaadi khatre me hai."
   },
   {
    "type": "p",
    "text": "Apartheid (rang-bhed) kanoon ne kala logon ko adhikar se vaanchit rakha."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Kisi ek azaadi sipahi ka naam likho aur unka yogdan batao.",
+     "a": "Mahatma Gandhi, Subhash Chandra Bose, Bhagat Singh (India); Martin Luther King (USA)."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
      "items": [
       {
-       "q": "Rainbow gathering kya thi?",
-       "a": "Duniya bhar ke netaon ka samaroh."
-      },
+       "type": "case",
+       "title": "Case adharit prashn",
+       "passage": "Apni 5 azaadiyan likho (padhna, khelna, bolna) aur batao - kya sab bachchon ko yeh milti hain?  (Yeh ansh is adhyay se liya gaya hai.)",
+       "sub": [
+        {
+         "q": "Loktantra me \"deshbhakti (patriotism)\" kya hai?",
+         "a": "Nafrat me kuchh nahi likha; desh ke saare logon ka vikas.",
+         "marks": 2
+        },
+        {
+         "q": "\"Freedom is indivisible\" par anuchhed likho.",
+         "a": "Sabki azaadi judi hai; ek ki azaadi chhinni to sabki chhinni.",
+         "marks": 2
+        }
+       ],
+       "marks": 4
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
+     "items": [
       {
        "q": "Mandela ki do sabse badi adhikar cheezein?",
-       "a": "Parivar aur desh ke log."
+       "a": "Parivar aur desh ke log.",
+       "marks": 2
       },
-      {
-       "q": "Sahsi ka Mandela ka matlab?",
-       "a": "Jeet ke liye darr ka samna karna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Mandela ke jeevan se seekh li gayi 3 baatein likho - 100 shabdon me.",
-       "a": "Samman, samanata, sahasi virodh."
-      },
-      {
-       "q": "\"Freedom is indivisible\" par anuchhed likho.",
-       "a": "Sabki azaadi judi hai; ek ki azaadi chhinni to sabki chhinni."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
-       "q": "Kisi ek azaadi sipahi ka naam likho aur unka yogdan batao.",
-       "a": "Mahatma Gandhi, Subhash Chandra Bose, Bhagat Singh (India); Martin Luther King (USA)."
-      },
-      {
-       "q": "Loktantra me \"deshbhakti (patriotism)\" kya hai?",
-       "a": "Nafrat me kuchh nahi likha; desh ke saare logon ka vikas."
+       "a": "Samman, samanata, sahasi virodh.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +246,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: long walk to freedom ka mool bhav = equality aur samman."
   }
- ]
+ ],
+ "board_layer": true
 }

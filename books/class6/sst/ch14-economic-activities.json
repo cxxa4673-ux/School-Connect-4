@@ -19,6 +19,16 @@
    "text": "Arthik gatividhiyan wo kaam hain jinse paisa kamaya jaata hai. Ye 3 kshetron me baanti jaati hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Arthik gatividhi kya hoti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Prathamik (primary): kheti, machhli-pakad, khanan, pashupalan - seedha prakriti se."
   },
@@ -27,8 +37,36 @@
    "text": "Dvitiyak (secondary): karkhane me kapda, biscuit, gaadi banana - bani cheez banane wala."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Kheti kis kshetra me aati hai?   (a) prathamik  (b) dvitiyak  (c) tritiyak",
+     "a": "prathamik"
+    },
+    {
+     "q": "Bank kis kshetra me aata hai?   (a) tritiyak  (b) prathamik  (c) dvitiyak",
+     "a": "tritiyak"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Tritiyak (tertiary): dukan, bank, school, hospital, transport, IT - sewa dene wala."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Teen kshetron ke naam likho.",
+     "a": ""
+    },
+    {
+     "q": "Shehar me kaun se kaam zyada hote hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -65,15 +103,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Arthik gatividhi kya hoti hai?",
-    "Teen kshetron ke naam likho.",
-    "Shehar me kaun se kaam zyada hote hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Local economy",
@@ -98,29 +127,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Kheti kis kshetra me aati hai?",
-       "options": [
-        "prathamik",
-        "dvitiyak",
-        "tritiyak"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Karkhane ka kaam kaun sa kshetra?",
        "options": [
         "dvitiyak",
         "prathamik",
         "tritiyak"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bank kis kshetra me aata hai?",
-       "options": [
-        "tritiyak",
-        "prathamik",
-        "dvitiyak"
        ],
        "answer": 0
       }
@@ -156,5 +167,6 @@
    "title": "Yaad rakho",
    "text": "Kheti, karkhane aur sewa - teenon milkar desh chalate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

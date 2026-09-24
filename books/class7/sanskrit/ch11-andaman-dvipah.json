@@ -19,6 +19,16 @@
    "text": "Andaman-Nikobar dweep - sundar aur ramniya."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Andaman-Nikobar dweep - sundar aur ramniya. Dweep par samudra, jangal aur jeev."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dweep par samudra, jangal aur jeev."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Andaman-Nikobar dweep - sundar aur ramniya. Dweep par samudra, jangal aur jeev."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Andaman-Nikobar dweep - sundar aur ramniya. Dweep par samudra, jangal aur jeev."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: bhoogol ke shabd Sanskrit me yaad karo."
   }
- ]
+ ],
+ "board_layer": true
 }

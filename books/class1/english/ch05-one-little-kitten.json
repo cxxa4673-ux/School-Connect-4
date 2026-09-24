@@ -19,12 +19,36 @@
    "text": "One little kitten, one little ball."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Paancch kittens ke paas kitne caps hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Two little kittens, two little cots."
   },
   {
    "type": "p",
    "text": "Three little kittens, three little caps."
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "How many little cots are there?   (a) one  (b) two  (c) five",
+     "a": "two"
+    },
+    {
+     "q": "How many kittens are there in the last line?   (a) four  (b) five  (c) three",
+     "a": "five"
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,17 +59,22 @@
    "text": "Five little kittens, five little mice!"
   },
   {
-   "type": "p",
-   "text": "Run, little mouse, run very fast!"
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Paancch kittens ke paas kitne caps hain?",
-    "Kittens kaun si cheez chaahte hain?",
-    "Chuha kyun bhaaga?"
+    {
+     "q": "Kittens kaun si cheez chaahte hain?",
+     "a": ""
+    },
+    {
+     "q": "Chuha kyun bhaaga?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "Run, little mouse, run very fast!"
   },
   {
    "type": "keywords",
@@ -83,15 +112,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "How many little cots are there?",
-       "options": [
-        "one",
-        "two",
-        "five"
-       ],
-       "answer": 1
-      },
-      {
        "q": "The kittens want to catch the ___",
        "options": [
         "mouse",
@@ -99,15 +119,6 @@
         "fish"
        ],
        "answer": 0
-      },
-      {
-       "q": "How many kittens are there in the last line?",
-       "options": [
-        "four",
-        "five",
-        "three"
-       ],
-       "answer": 1
       }
      ]
     },
@@ -145,5 +156,6 @@
    "title": "Yaad rakho",
    "text": "1 to 5 ginti shabdon me: one, two, three, four, five."
   }
- ]
+ ],
+ "board_layer": true
 }

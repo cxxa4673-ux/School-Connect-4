@@ -15,6 +15,14 @@
    "text": "Part D - Economics"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo."
+  },
+  {
    "type": "p",
    "text": "Globalisation matlab deshon ke beech vyapar aur nivesh ka judna - duniya ek bazaar ban gayi."
   },
@@ -23,12 +31,32 @@
    "text": "MNC (multinational corporation) apna kaam kaee deshon me failati hai - sasta shram aur bazaar dhoondhkar."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek MNC ka naam likho.",
+     "a": "Coca-Cola, Toyota, Infosys (bharatiya bhi)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "1991 me Bharat ne udarikaran (LPG - liberalisation, privatisation, globalisation) apnaya."
   },
   {
    "type": "p",
    "text": "Fayde: nayi technology, sasta saamaan, naye rozgaar, aur videshi nivesh."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Globalisation ke 3 fayde aur 3 nuksaan likho.",
+     "a": "Nuksaan ka arth: chhote udyog band, asuraksha."
+    }
+   ]
   },
   {
    "type": "p",
@@ -95,10 +123,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -140,28 +170,19 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Ek MNC ka naam likho.",
-       "a": "Coca-Cola, Toyota, Infosys (bharatiya bhi)."
-      },
       {
        "q": "Local udyog ko kya khatra hai?",
-       "a": "Videshi saste maal se muqabla."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Globalisation ke 3 fayde aur 3 nuksaan likho.",
-       "a": "Nuksaan ka arth: chhote udyog band, asuraksha."
+       "a": "Videshi saste maal se muqabla.",
+       "marks": 2
       },
       {
        "q": "Bharat ko globalisation se kaise faayda uthana chahiye - 5 line.",
-       "a": "Skill, technology, export, local brand, mazdoor suraksha."
+       "a": "Skill, technology, export, local brand, mazdoor suraksha.",
+       "marks": 2
       }
      ]
     }
@@ -173,5 +194,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: globalisation ke fayde-nuksaan wala sawaal board me aata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

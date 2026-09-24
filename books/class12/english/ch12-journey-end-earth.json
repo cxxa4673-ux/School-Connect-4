@@ -15,12 +15,30 @@
    "text": "Vistas - 3"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye."
+  },
+  {
    "type": "p",
    "text": "Tishani Doshi ki Antarctica yatra ka varnan."
   },
   {
    "type": "p",
    "text": "Antarctica - dharti ka sabse thanda, sukha aur hawadar (windy) mahadeep."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Antarctica kaisa mahadeep hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,40 @@
    "text": "Antarctica paryavaran parivartan ka sanket (indicator) hai."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Lekhika kaun?   (a) Tishani Doshi  (b) Kamala Das  (c) Rich",
+     "a": "Tishani Doshi"
+    },
+    {
+     "q": "Yatra kitne hafte?   (a) 3  (b) 1  (c) 6",
+     "a": "3"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Global warming aur ice pighalne ka khatra."
   },
   {
    "type": "p",
    "text": "Hum Antarctica se kya seekh sakte hain - santulan."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Gondwana kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Paryavaran ka sandesh kya hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -76,15 +122,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Antarctica kaisa mahadeep hai?",
-    "Gondwana kya hai?",
-    "Paryavaran ka sandesh kya hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Carbon diary",
@@ -99,36 +136,20 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Lekhika kaun?",
-       "options": [
-        "Tishani Doshi",
-        "Kamala Das",
-        "Rich"
-       ],
-       "answer": 0
-      },
       {
        "q": "Antarctica ka mahatva?",
        "options": [
         "paryavaran indicator",
         "vyapar",
         "yuddh"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Yatra kitne hafte?",
-       "options": [
-        "3",
-        "1",
-        "6"
        ],
        "answer": 0
       },
@@ -153,41 +174,39 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Antarctica ki 3 visheshata likho.",
-       "a": "Thanda, sukha, hawadar."
+       "a": "Thanda, sukha, hawadar.",
+       "marks": 2
       },
       {
        "q": "Gondwana ka kya matlab?",
-       "a": "Ek purana mahadeep."
+       "a": "Ek purana mahadeep.",
+       "marks": 2
       },
       {
        "q": "Hum kya seekhein?",
-       "a": "Santulan aur sanrakshan."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Santulan aur sanrakshan.",
+       "marks": 2
+      },
       {
        "q": "Lekhika ki yatra ka varnan likho (100 shabd).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
       },
       {
        "q": "Global warming ke 3 prabhav likho.",
-       "a": "Ice melt, samudra level, jeev khatra."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Ice melt, samudra level, jeev khatra.",
+       "marks": 2
+      },
       {
        "q": "Paryavaran ke liye apne 3 kadam likho (5 line).",
-       "a": "Vyavharik upay likho - 3-4 bindu."
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
       }
      ]
     }
@@ -199,5 +218,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Antarctica ka mahatva aur paryavaran ka sandesh - 5 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

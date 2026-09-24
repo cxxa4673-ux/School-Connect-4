@@ -19,6 +19,16 @@
    "text": "Mr Phileas Fogg made a bet with his friends: he said he could travel around the world in eighty days."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Who travelled with Fogg?",
+     "a": "His servant Passepartout, and later Aouda."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "He took only a small bag and his servant, Passepartout."
   },
@@ -108,10 +118,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Who travelled with Fogg?",
-       "a": "His servant Passepartout, and later Aouda."
-      },
-      {
        "q": "How did travelling east help Fogg?",
        "a": "He gained a day because of time differences."
       }
@@ -134,5 +140,6 @@
    "title": "Yaad rakho",
    "text": "Duniya badi hai - ghoomne ke liye taiyari aur himmat chahiye."
   }
- ]
+ ],
+ "board_layer": true
 }

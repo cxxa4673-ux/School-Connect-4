@@ -19,12 +19,32 @@
    "text": "Kavita paani (water) ko pukarti hai - paani re paani."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Rainwater harvesting kya hai?",
+     "a": "Barish ka paani jama karna."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Paani ki upyogita: peena, kheti, safai, bijli."
   },
   {
    "type": "p",
    "text": "Paani ki kami (scarcity) aur jal sanrakshan."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Kavita ka saar 5 line me likho.",
+     "a": "Saar: Kavita paani (water) ko pukarti hai - paani re paani. Paani ki upyogita: peena, kheti, safai, bijli."
+    }
+   ]
   },
   {
    "type": "p",
@@ -136,10 +156,6 @@
       {
        "q": "Jal sanrakshan ka matlab likho.",
        "a": "Paani bachana."
-      },
-      {
-       "q": "Rainwater harvesting kya hai?",
-       "a": "Barish ka paani jama karna."
       }
      ]
     },
@@ -149,10 +165,6 @@
       {
        "q": "Paani bachane ke 5 upay likho.",
        "a": "Apne shabdon me likho: Kavita paani (water) ko pukarti hai - paani re paani. Paani ki upyogita: peena, kheti, safai, bijli."
-      },
-      {
-       "q": "Kavita ka saar 5 line me likho.",
-       "a": "Saar: Kavita paani (water) ko pukarti hai - paani re paani. Paani ki upyogita: peena, kheti, safai, bijli."
       }
      ]
     },
@@ -173,5 +185,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: sanket-waakya (slogan) likhna aasan marks hai."
   }
- ]
+ ],
+ "board_layer": true
 }

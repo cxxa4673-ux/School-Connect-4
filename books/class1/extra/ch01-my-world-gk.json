@@ -15,6 +15,20 @@
    "text": "Chalo apni duniya ke baare me jaanen - rang, janwar, mausam aur mere desh!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Sardi me tum kya pehente ho?",
+     "a": ""
+    },
+    {
+     "q": "Tiranga me kitne rang hote hain - naam batao.",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "h2",
    "text": "Rang pehchaano (Colours)"
   },
@@ -107,15 +121,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhara pasandida rang kaunsa hai? Kyun?",
-    "Sardi me tum kya pehente ho?",
-    "Tiranga me kitne rang hote hain - naam batao."
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Colour hunt",
@@ -140,29 +145,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Rashtriya pakshi kaunsa hai?",
-       "options": [
-        "mor",
-        "kabutar",
-        "tota"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Gaay ki awaaz kaisi hoti hai?",
        "options": [
         "moo-moo",
         "bhow-bhow",
         "meow"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Sardi me hum kya pehente hain?",
-       "options": [
-        "sweater",
-        "chhata",
-        "topi school"
        ],
        "answer": 0
       },
@@ -207,5 +194,6 @@
    "title": "Yaad rakho",
    "text": "Mere desh ka naam Bharat hai, aur hum sab iski izzat karte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

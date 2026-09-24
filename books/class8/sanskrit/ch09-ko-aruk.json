@@ -19,6 +19,16 @@
    "text": "\"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn)"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "\"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn) Swasthya ke liye santulit aahar aur dincharya."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Swasthya ke liye santulit aahar aur dincharya."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: \"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn) Swasthya ke liye santulit aahar aur dincharya."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: \"Ko aruk?\" - kaun bimari se mukta hai? (Ayurveda ka prashn) Swasthya ke liye santulit aahar aur dincharya."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: swasthya ke 5 niyam Sanskrit me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

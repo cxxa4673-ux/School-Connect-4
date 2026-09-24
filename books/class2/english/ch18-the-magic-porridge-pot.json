@@ -23,6 +23,16 @@
    "text": "\"Say, 'Cook, little pot, cook!' and it will make porridge,\" she said."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Jaadu ka katora kya banata tha?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "The girl took the pot home. The family ate happily every day."
   },
@@ -35,6 +45,20 @@
    "text": "The pot cooked and cooked, but the mother did not know how to stop it!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The pot made ___   (a) porridge  (b) rice  (c) roti",
+     "a": "porridge"
+    },
+    {
+     "q": "Who forgot to stop the pot?   (a) the girl  (b) the mother  (c) the old woman",
+     "a": "the mother"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Porridge filled the kitchen, the room, the street and the whole village."
   },
@@ -43,17 +67,22 @@
    "text": "The girl ran back and said, \"Stop, little pot, stop!\""
   },
   {
-   "type": "p",
-   "text": "The pot stopped. Everyone ate porridge and laughed. The girl learnt to teach others the magic words."
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Jaadu ka katora kya banata tha?",
-    "Maa ko kya nahi aata tha?",
-    "Gaanv me kya-kya hua?"
+    {
+     "q": "Maa ko kya nahi aata tha?",
+     "a": ""
+    },
+    {
+     "q": "Gaanv me kya-kya hua?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "The pot stopped. Everyone ate porridge and laughed. The girl learnt to teach others the magic words."
   },
   {
    "type": "box",
@@ -81,15 +110,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The pot made ___",
-       "options": [
-        "porridge",
-        "rice",
-        "roti"
-       ],
-       "answer": 0
-      },
-      {
        "q": "What were the magic words to stop the pot?",
        "options": [
         "Stop, little pot, stop!",
@@ -97,15 +117,6 @@
         "Cook now!"
        ],
        "answer": 0
-      },
-      {
-       "q": "Who forgot to stop the pot?",
-       "options": [
-        "the girl",
-        "the mother",
-        "the old woman"
-       ],
-       "answer": 1
       }
      ]
     },
@@ -139,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Chhoti galti se bada gadbad ho sakta hai - dhyaan se kaam karo."
   }
- ]
+ ],
+ "board_layer": true
 }

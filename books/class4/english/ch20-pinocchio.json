@@ -19,6 +19,16 @@
    "text": "A woodcarver named Geppetto made a puppet of wood and called him Pinocchio."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Why did the fairy help Pinocchio?",
+     "a": "Because he was brave and kind."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "That night a fairy gave the puppet life. \"Be good,\" she said, \"and one day you will be a real boy.\""
   },
@@ -104,10 +114,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Why did the fairy help Pinocchio?",
-       "a": "Because he was brave and kind."
-      },
-      {
        "q": "What happened when he lied?",
        "a": "His nose grew longer."
       }
@@ -130,5 +136,6 @@
    "title": "Yaad rakho",
    "text": "Sach bolne se sab tum par bharosa karte hain."
   }
- ]
+ ],
+ "board_layer": true
 }

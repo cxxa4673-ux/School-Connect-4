@@ -19,6 +19,16 @@
    "text": "Area matlab kisi aakar ke andar ki jagah, square unit me naapte hain."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Circle ka area kaise nikaalte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Aayat (rectangle) ka area = lambai x chaurai; varg (square) ka = bhuja x bhuja."
   },
@@ -31,12 +41,40 @@
    "text": "Samantar chaturbhuj (parallelogram) ka area = aadhaar x unchai; trapejaaium ka = 1/2 x (a+b) x h."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "12 cm x 5 cm aayat ka area?   (a) 60 sq cm  (b) 34 sq cm  (c) 17 sq cm",
+     "a": "60 sq cm"
+    },
+    {
+     "q": "Triangle ka area - aadhaar 10, unchai 6?   (a) 30 sq cm  (b) 60 sq cm  (c) 16 sq cm",
+     "a": "30 sq cm"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Vritt (circle) ka area = pi x r^2; paridhi (circumference) = 2pi r (pi lagbhag 3.14 ya 22/7)."
   },
   {
    "type": "p",
    "text": "Ghan (cube) ka aayatan = bhuja^3; dhanakaar (cuboid) ka = l x b x h."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Triangle ka area ka formula likho.",
+     "a": ""
+    },
+    {
+     "q": "1 m^2 me kitne cm^2 hote hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -76,15 +114,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Circle ka area kaise nikaalte hain?",
-    "Triangle ka area ka formula likho.",
-    "1 m^2 me kitne cm^2 hote hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Tile calculation",
@@ -109,29 +138,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "12 cm x 5 cm aayat ka area?",
-       "options": [
-        "60 sq cm",
-        "34 sq cm",
-        "17 sq cm"
-       ],
-       "answer": 0
-      },
-      {
        "q": "7 cm trijya ke vritt ka paridhi (pi  = 22/7)?",
        "options": [
         "44 cm",
         "154 cm",
         "22 cm"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Triangle ka area - aadhaar 10, unchai 6?",
-       "options": [
-        "30 sq cm",
-        "60 sq cm",
-        "16 sq cm"
        ],
        "answer": 0
       }
@@ -167,5 +178,6 @@
    "title": "Yaad rakho",
    "text": "Area = andar ki jagah; perimeter = ghere ki lambai."
   }
- ]
+ ],
+ "board_layer": true
 }

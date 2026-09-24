@@ -19,6 +19,16 @@
    "text": "Lalu aur Pilu - do mitra (friends)."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Lalu aur Pilu - do mitra (friends). Dono mil kar khelte aur seekhte hain."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Dono mil kar khelte aur seekhte hain."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Lalu aur Pilu - do mitra (friends). Dono mil kar khelte aur seekhte hain."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Lalu aur Pilu - do mitra (friends). Dono mil kar khelte aur seekhte hain."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: \"dost\" par 2 line likho."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Yoga shabd Sanskrit ke \"yuj\" se aaya hai - matlab judna; sharir, saans aur mann ka judna."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Yoga shabd ka matlab kya hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Yoga ke 3 mukhya ang: aasan (postures), pranayam (saans ka niyantran) aur dhyan (meditation)."
   },
@@ -31,12 +41,40 @@
    "text": "Pranayam se saans aur dhyan ki ekagrata badhti hai - anulom-vilom, kapalbhati."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Yoga ka matlab?   (a) judna  (b) daudna  (c) koodna",
+     "a": "judna"
+    },
+    {
+     "q": "Yoga diwas?   (a) 21 June  (b) 5 June  (c) 1 May",
+     "a": "21 June"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "21 June ko antarrashtriya yoga diwas manaya jaata hai - 2015 se."
   },
   {
    "type": "p",
    "text": "Yoga se tanav (stress) kam hota hai, neend achhi hoti hai aur padhai me dhyan badhta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Pranayam ke 2 udaharan do.",
+     "a": ""
+    },
+    {
+     "q": "Yoga diwas kab manate hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -73,15 +111,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Yoga shabd ka matlab kya hai?",
-    "Pranayam ke 2 udaharan do.",
-    "Yoga diwas kab manate hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Yoga log",
@@ -106,29 +135,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Yoga ka matlab?",
-       "options": [
-        "judna",
-        "daudna",
-        "koodna"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Anulom-vilom kya hai?",
        "options": [
         "pranayam",
         "aasan",
         "dhyan"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Yoga diwas?",
-       "options": [
-        "21 June",
-        "5 June",
-        "1 May"
        ],
        "answer": 0
       }
@@ -164,5 +175,6 @@
    "title": "Yaad rakho",
    "text": "Yoga roz karo - sharir aur mann dono swasth."
   }
- ]
+ ],
+ "board_layer": true
 }

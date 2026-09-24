@@ -15,6 +15,16 @@
    "text": "Ek mahine me kitne kaam - tyohaar, mehmaan, safai!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Do kaam likho jo tum ghar me karte ho.",
+     "a": "Kapde teh karna; jhadu lagane me madad."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch mahine ghar me bahut busy hote hain - safai, rangai, khana banane ki taiyari."
   },
@@ -121,10 +131,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Do kaam likho jo tum ghar me karte ho.",
-       "a": "Kapde teh karna; jhadu lagane me madad."
-      },
-      {
        "q": "Milkar kaam karne se kya hota hai?",
        "a": "Kaam jaldi hota hai aur maza aata hai."
       }
@@ -147,5 +153,6 @@
    "title": "Yaad rakho",
    "text": "Ghar ka kaam sabka hai - milkar karo."
   }
- ]
+ ],
+ "board_layer": true
 }

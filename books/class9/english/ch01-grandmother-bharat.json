@@ -15,8 +15,26 @@
    "text": "Unit 1"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai."
+  },
+  {
    "type": "p",
    "text": "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dadi ko kya mushkil thi?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -31,12 +49,40 @@
    "text": "Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se shabd, shabd se vaakya."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Dadi kis cheez ko padhna chahti thi?   (a) weekly patrika  (b) kitaab  (c) akhbaar",
+     "a": "weekly patrika"
+    },
+    {
+     "q": "Kaveri ne kya seekha?   (a) padhna azaadi hai  (b) paisa  (c) kaam",
+     "a": "padhna azaadi hai"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Kuch mahine me Dadi apni patrika khud padhne lagi. Uski aankhon me aansu the."
   },
   {
    "type": "p",
    "text": "Kaveri ne seekha - padhna sirf kitaab nahi, azaadi hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kaveri ne kya kiya?",
+     "a": ""
+    },
+    {
+     "q": "Aapka koi padhne me madad karta hai?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +118,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Dadi ko kya mushkil thi?",
-    "Kaveri ne kya kiya?",
-    "Aapka koi padhne me madad karta hai?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Teach someone",
@@ -98,21 +135,14 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
-      {
-       "q": "Dadi kis cheez ko padhna chahti thi?",
-       "options": [
-        "weekly patrika",
-        "kitaab",
-        "akhbaar"
-       ],
-       "answer": 0
-      },
       {
        "q": "Kaveri ne kya kiya?",
        "options": [
@@ -121,41 +151,33 @@
         "kuch nahi"
        ],
        "answer": 0
-      },
-      {
-       "q": "Kaveri ne kya seekha?",
-       "options": [
-        "padhna azaadi hai",
-        "paisa",
-        "kaam"
-       ],
-       "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "\"Determination\" ka matlab likho.",
-       "a": "Sankalp, thaan lena."
+       "a": "Sankalp, thaan lena.",
+       "marks": 2
       },
       {
        "q": "Poem \"Bharat Our Land\" ka vishay kya hai?",
-       "a": "Bharat ki prakriti aur mitti ka prem."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Bharat ki prakriti aur mitti ka prem.",
+       "marks": 2
+      },
       {
        "q": "Dadi aur Kaveri ke rishte ka varnan 6 line me likho.",
-       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti.",
+       "marks": 2
       },
       {
        "q": "Apni 8 line ki \"Mera Bharat\" kavita likho.",
-       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti.",
+       "marks": 2
       }
      ]
     }
@@ -167,5 +189,6 @@
    "title": "Yaad rakho",
    "text": "Padhna sikhaana - sabse bada tohfa."
   }
- ]
+ ],
+ "board_layer": true
 }

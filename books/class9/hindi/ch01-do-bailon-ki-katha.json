@@ -15,8 +15,26 @@
    "text": "Do Bailon ki Katha (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai."
+  },
+  {
    "type": "p",
    "text": "Premchand ki kahani - do bail Hira aur Moti."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Premchand ki kahani - do bail Hira aur Moti. Bailon ki dosti aur azaadi ki chah."
+    }
+   ]
   },
   {
    "type": "p",
@@ -94,10 +112,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -121,37 +141,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Premchand ki kahani - do bail Hira aur Moti. Bailon ki dosti aur azaadi ki chah."
-      },
       {
        "q": "Paath ka ek pramukh bindu likho.",
-       "a": "Apne shabdon me likho: Premchand ki kahani - do bail Hira aur Moti. Bailon ki dosti aur azaadi ki chah."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
+       "a": "Apne shabdon me likho: Premchand ki kahani - do bail Hira aur Moti. Bailon ki dosti aur azaadi ki chah.",
+       "marks": 2
+      },
       {
        "q": "Paath ka saar 6-8 line me likho.",
-       "a": "Saar: Premchand ki kahani - do bail Hira aur Moti. Bailon ki dosti aur azaadi ki chah."
+       "a": "Saar: Premchand ki kahani - do bail Hira aur Moti. Bailon ki dosti aur azaadi ki chah.",
+       "marks": 2
       },
       {
        "q": "Ise aaj ke samaj se jodo (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
       {
        "q": "Is vishay par apna anubhav ya vichaar likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
       }
      ]
     }
@@ -163,5 +175,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: patra ki bhaavna (emotion) likhna na bhoolo."
   }
- ]
+ ],
+ "board_layer": true
 }

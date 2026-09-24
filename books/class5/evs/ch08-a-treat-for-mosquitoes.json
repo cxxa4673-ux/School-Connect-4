@@ -15,12 +15,50 @@
    "text": "Machhardani ke liye \"treat\" - ruka hua paani!"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Machhar ande kahan dete hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Machhar ruke hue paani me ande dete hain - purana tyre, ghamela, cooler, tanki."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Machhar ande kahan dete hain?   (a) ruke paani me  (b) sookhi mitti me  (c) hawa me",
+     "a": "ruke paani me"
+    },
+    {
+     "q": "Dengue ka machhar kab kaatta hai?   (a) din me  (b) sirf raat me  (c) kabhi nahi",
+     "a": "din me"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Machhar ke kaatne se malaria, dengue aur chikungunya failte hain."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Malaria kis se hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Machhar se bachne ke tarike kya hain?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -56,15 +94,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Machhar ande kahan dete hain?",
-    "Malaria kis se hota hai?",
-    "Machhar se bachne ke tarike kya hain?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Mosquito hunt",
@@ -89,29 +118,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Machhar ande kahan dete hain?",
-       "options": [
-        "ruke paani me",
-        "sookhi mitti me",
-        "hawa me"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Malaria kis se failta hai?",
        "options": [
         "machhar",
         "makhi",
         "cheenti"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Dengue ka machhar kab kaatta hai?",
-       "options": [
-        "din me",
-        "sirf raat me",
-        "kabhi nahi"
        ],
        "answer": 0
       }
@@ -147,5 +158,6 @@
    "title": "Yaad rakho",
    "text": "Ruka paani = machhar ka ghar. Har hafte paani khaali karo."
   }
- ]
+ ],
+ "board_layer": true
 }

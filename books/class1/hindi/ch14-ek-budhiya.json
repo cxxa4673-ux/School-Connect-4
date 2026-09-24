@@ -19,6 +19,16 @@
    "text": "Ek budhiya (old woman) ki kahani."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Nam likh kar likho.",
+     "a": "Ek budhiya (old woman) ki kahani. Budhiya ka kaam aur uski samajhdari."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Budhiya ka kaam aur uski samajhdari."
   },
@@ -115,10 +125,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Nam likh kar likho.",
-       "a": "Apne shabdon me likho: Ek budhiya (old woman) ki kahani. Budhiya ka kaam aur uski samajhdari."
-      },
-      {
        "q": "Ek vaakya apne shabdon me likho.",
        "a": "Apne shabdon me likho: Ek budhiya (old woman) ki kahani. Budhiya ka kaam aur uski samajhdari."
       }
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: ghar ke bado ke naam likho."
   }
- ]
+ ],
+ "board_layer": true
 }

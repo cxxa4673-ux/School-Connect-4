@@ -19,6 +19,16 @@
    "text": "Hiawatha was a little child"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Where did Hiawatha live?",
+     "a": "In a forest with tall pine trees."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "who lived where tall pine-trees smiled."
   },
@@ -113,10 +123,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Where did Hiawatha live?",
-       "a": "In a forest with tall pine trees."
-      },
-      {
        "q": "What does the poem teach us?",
        "a": "To love trees and animals."
       }
@@ -139,5 +145,6 @@
    "title": "Yaad rakho",
    "text": "Ped aur janwar humare padosi hain - unse pyaar karo."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -27,6 +27,20 @@
    "text": "Kaam chhota-bada nahi hota."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Apna kaam khud karna kyun zaroori?",
+     "a": ""
+    },
+    {
+     "q": "Kaam ka samman kaise karein?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Shram (labour) ka samman."
   },
@@ -57,14 +71,6 @@
    "widths": [
     160,
     323
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Apna kaam khud karna kyun zaroori?",
-    "Kaam ka samman kaise karein?"
    ]
   },
   {
@@ -154,5 +160,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz ek naya kaam khud karo."
   }
- ]
+ ],
+ "board_layer": true
 }

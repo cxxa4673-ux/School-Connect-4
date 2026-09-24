@@ -23,6 +23,16 @@
    "text": "the sun, the moon, the tall green tree."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Aankhon se hum kya karte hain?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "I am lucky, I can hear"
   },
@@ -35,12 +45,40 @@
    "text": "I am lucky, I can run"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "We see with our ___   (a) ears  (b) eyes  (c) nose",
+     "a": "eyes"
+    },
+    {
+     "q": "The poem thanks for the ___   (a) family  (b) car  (c) mobile",
+     "a": "family"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "and play with friends in the sun."
   },
   {
    "type": "p",
    "text": "Thank you, God, for all I have -"
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Kaano se kya karte hain?",
+     "a": ""
+    },
+    {
+     "q": "Tum kis cheez ke liye thankful ho?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -84,15 +122,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Aankhon se hum kya karte hain?",
-    "Kaano se kya karte hain?",
-    "Tum kis cheez ke liye thankful ho?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Thank you note",
@@ -118,29 +147,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "We see with our ___",
-       "options": [
-        "ears",
-        "eyes",
-        "nose"
-       ],
-       "answer": 1
-      },
-      {
        "q": "We hear with our ___",
        "options": [
         "ears",
         "eyes",
         "hands"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The poem thanks for the ___",
-       "options": [
-        "family",
-        "car",
-        "mobile"
        ],
        "answer": 0
       }
@@ -176,5 +187,6 @@
    "title": "Yaad rakho",
    "text": "Jo humare paas hai uske liye shukriya kehna - yahi khushi hai."
   }
- ]
+ ],
+ "board_layer": true
 }

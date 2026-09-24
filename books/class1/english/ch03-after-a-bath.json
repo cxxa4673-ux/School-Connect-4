@@ -19,12 +19,36 @@
    "text": "After a bath I try and try"
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Nahane ke baad kaun kaun se ang geela rehta hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "to wipe my body dry."
   },
   {
    "type": "p",
    "text": "My head is wet, my toes are wet,"
+  },
+  {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "The child is ___ after a bath.   (a) wet  (b) dry  (c) sleepy",
+     "a": "wet"
+    },
+    {
+     "q": "The opposite of wet is ___   (a) dry  (b) cold  (c) clean",
+     "a": "dry"
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,17 +59,22 @@
    "text": "I shake my hands, I shake my toes!"
   },
   {
-   "type": "p",
-   "text": "And then I say, \"Look, now I am dry!\""
-  },
-  {
-   "type": "qbox",
+   "type": "intext",
    "title": "Socho aur batao",
    "items": [
-    "Nahane ke baad kaun kaun se ang geela rehta hai?",
-    "\"Dry\" ka matlab kya hai?",
-    "Bachcha apne haath kaise sukhaata hai?"
+    {
+     "q": "\"Dry\" ka matlab kya hai?",
+     "a": ""
+    },
+    {
+     "q": "Bachcha apne haath kaise sukhaata hai?",
+     "a": ""
+    }
    ]
+  },
+  {
+   "type": "p",
+   "text": "And then I say, \"Look, now I am dry!\""
   },
   {
    "type": "keywords",
@@ -83,15 +112,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "The child is ___ after a bath.",
-       "options": [
-        "wet",
-        "dry",
-        "sleepy"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The child shakes his ___",
        "options": [
         "bag",
@@ -99,15 +119,6 @@
         "book"
        ],
        "answer": 1
-      },
-      {
-       "q": "The opposite of wet is ___",
-       "options": [
-        "dry",
-        "cold",
-        "clean"
-       ],
-       "answer": 0
       }
      ]
     },
@@ -145,5 +156,6 @@
    "title": "Yaad rakho",
    "text": "Roj nahana aur shareer sookha karna acchi aadat hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Kahani: lomdi aur angoor (draksha-phalam) ka paath."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Ek shabd ka arth likho.",
+     "a": "Kahani: lomdi aur angoor (draksha-phalam) ka paath. Lomdi angoor na pa saki to boli - khatte hain."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Lomdi angoor na pa saki to boli - khatte hain."
   },
@@ -124,10 +134,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Ek shabd ka arth likho.",
-       "a": "Apne shabdon me likho: Kahani: lomdi aur angoor (draksha-phalam) ka paath. Lomdi angoor na pa saki to boli - khatte hain."
-      },
-      {
        "q": "Ek vakya Sanskrit me likho.",
        "a": "Apne shabdon me likho: Kahani: lomdi aur angoor (draksha-phalam) ka paath. Lomdi angoor na pa saki to boli - khatte hain."
       }
@@ -163,5 +169,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kahani ka ant apne shabdon me likho."
   }
- ]
+ ],
+ "board_layer": true
 }

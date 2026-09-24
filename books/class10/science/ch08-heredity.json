@@ -15,12 +15,34 @@
    "text": "Mendel ke matar se DNA tak - gun kaise milte hain."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "1-2 sawaal: 1 MCQ/AR + ek 3-ank ka genetic cross ka sawaal",
+   "asked": "Mendel ke niyam, monohybrid/dihybrid cross ka Punnett square, dominant-recessive, sex determination, acquired vs inherited traits",
+   "tip": "Punnett square ke bina uttar adhoora maana jaata hai - hamesha table banao aur phenotypic ratio likho."
+  },
+  {
    "type": "p",
    "text": "Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through."
   },
   {
    "type": "p",
    "text": "DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh deta hai."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "F1 generation me sirf lambe paudhe milte hain - chhote kahan gaye?",
+     "a": "Chhota gun (recessive) chhup jaata hai par poori tarah gayab nahi hota - F2 me 25% paudhe phir chhote milte hain (3:1 ratio)."
+    },
+    {
+     "q": "Mendel ne matar (pea) ko kyun chuna?",
+     "a": "Matar me saaf-vipaksh gun (lamba/chhota, peela/hara) hote hain, apni hi dhoom se paraganit ho jaati hai aur kam samay me peedhi mil jaati hai - isliye ganit ke niyam saaf dikhte hain."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,104 +121,322 @@
    ]
   },
   {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Gametes ki sankhya galat likhna - Tt se do gamete (T aur t) bante hain, aadhe-aadhe.",
+    "Monohybrid aur dihybrid ka ratio mila dena: mono 3:1 (phenotypic), dihybrid 9:3:3:1.",
+    "Galati: \"chhota paudha F1 me nahi dikha, isliye gaya ho gaya\" - recessive gun sirf chhupa hota hai.",
+    "Acquired trait ko inherited batana (jaise weight, warna - ye lifetime me badalte hain isliye santan me nahi jaate).",
+    "Sex determination me XX (female) aur XY (male) ulta likh dena; ladka/ladki ka faisla pita ke sperm (X ya Y) se hota hai."
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Monohybrid: TT x tt -> F1 sab Tt; F2 = 3 lamba : 1 chhota (1 TT : 2 Tt : 1 tt)",
+    "Dihybrid: RRYY x rryy -> F1 sab RrYy; F2 = 9:3:3:1",
+    "Genotype vs phenotype: Tt = hetero (phenotype lamba), tt = homo recessive",
+    "Test cross: Tt x tt -> 1 lamba : 1 chhota (1:1)",
+    "Sex: mother XX, father XY -> 50% ladka, 50% ladki",
+    "Mendel ke niyam: dominance ka niyam, segregation ka niyam, independent assortment"
+   ]
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Variation",
+     "same prajati me antar - sexual reproduction se"
+    ],
+    [
+     "Acquired trait",
+     "lifetime me mila - santan me nahi (weight, khoon)"
+    ],
+    [
+     "Inherited trait",
+     "DNA me - santan me jaata hai (aankh ka rang)"
+    ],
+    [
+     "Dominant",
+     "jo dikhta hai - T (lamba)"
+    ],
+    [
+     "Recessive",
+     "jo chhup jaata hai - t (chhota)"
+    ],
+    [
+     "F1",
+     "pehli peedhi - sab hybrid (Tt)"
+    ],
+    [
+     "F2",
+     "F1 x F1 se - 3:1 (phenotypic), 1:2:1 (genotypic)"
+    ],
+    [
+     "Punnett square",
+     "gametes ko table me rakhna"
+    ],
+    [
+     "Mendel",
+     "matar ke paudhon par 7 saal ka prayog"
+    ],
+    [
+     "Dihybrid ratio",
+     "9:3:3:1 (free combinations)"
+    ],
+    [
+     "Sex determination",
+     "XX maa, XY pita; pita ka sperm ladka/ladki tay karta hai"
+    ],
+    [
+     "Genetic drift",
+     "chhoti aabadi me random badlav (selection se nahi)"
+    ]
+   ]
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "TT (lamba) x tt (chhota) ka cross karo: (a) F1 ka genotype (b) F2 ka ratio",
+     "a": "(a) Sab Tt (lamba). (b) F2 me 3 lamba : 1 chhota, genotype 1 TT : 2 Tt : 1 tt.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Kya acquired trait santan me jaate hain? (b) Kaaran likho.",
+     "a": "(a) Nahi. (b) Ye sharir ki cells/vartav me hote hain, DNA me nahi - isliye gametes se aage nahi jaate (jaise jaise muscular body ya weight kam karna).",
+     "marks": 2
+    },
+    {
+     "q": "Punnett square banakar batao ki RrYy x RrYy se kaun se ratio milte hain.",
+     "a": "9 (round-yellow) : 3 (round-green) : 3 (wrinkled-yellow) : 1 (wrinkled-green).",
+     "marks": 3
+    }
+   ]
+  },
+  {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
-       "q": "Mendel ne kis paudhe par kaam kiya?",
+       "q": "Mendel ne kis paudhe par prayog kiya?",
        "options": [
         "matar",
-        "gehoon",
-        "chawal"
+        "makka",
+        "gehun",
+        "dhan"
        ],
        "answer": 0
       },
       {
-       "q": "Dihybrid ka F2 anupat?",
+       "q": "F2 ki monohybrid phenotypic ratio?",
        "options": [
-        "9:3:3:1",
         "3:1",
-        "1:1"
+        "1:1",
+        "9:3:3:1",
+        "1:2:1"
        ],
        "answer": 0
       },
       {
-       "q": "Ladke ka chromosome?",
-       "options": [
-        "XY",
-        "XX",
-        "YY"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Tt kya dikhata hai?",
+       "q": "Tt ka genotype kaise kehlata hai?",
        "options": [
         "heterozygous",
         "homozygous",
-        "gene nahi"
+        "pure",
+        "dominant homozygous"
        ],
        "answer": 0
       },
       {
-       "q": "DNA ka pura naam?",
+       "q": "Insaan me ladka ka chromosome pair?",
        "options": [
-        "deoxyribonucleic acid",
-        "dinucleic acid",
-        "ribonucleic acid"
+        "XY",
+        "XX",
+        "YY",
+        "XO"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khoon ka group kaun sa trait hai?",
+       "options": [
+        "inherited",
+        "acquired",
+        "environmental",
+        "none"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dihybrid cross ka ratio?",
+       "options": [
+        "9:3:3:1",
+        "3:1",
+        "1:1",
+        "9:7"
        ],
        "answer": 0
       }
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "A. Assertion-Reason",
+     "marks": 1,
+     "type": "ar",
      "items": [
       {
-       "q": "Monohybrid cross ka F1 anupat likho.",
-       "a": "Sab heterozygous (Tt)."
+       "q": "A: Santan me maa-baap dono ke gun aate hain.",
+       "reason": "R: Sexual reproduction me do gametes milte hain isliye DNA dono se aata hai.",
+       "answer": 0,
+       "why": "Dono sahi hain aur sahi jodi hai."
       },
       {
-       "q": "Gene kya karta hai?",
-       "a": "Ek gun ka nirdesh deta hai."
+       "q": "A: Chhota gun F1 me dikhta nahi.",
+       "reason": "R: Recessive gun dominant ke saath chhupa rehta hai par nasht nahi hota.",
+       "answer": 0,
+       "why": "Dono sahi hain aur yehi vyakhya hai."
       },
       {
-       "q": "Phenotype aur genotype me farak likho.",
-       "a": "Phenotype dikhta hai; genotype akshar me likha jaata hai."
+       "q": "A: Ladka ya ladki hone ka faisla maa par nirbhar karta hai.",
+       "reason": "R: Maa XX deti hai isliye wo ladka/ladki tay karti hai.",
+       "answer": 3,
+       "why": "Assertion galat hai - faisla pita ke sperm (X ya Y) se hota hai."
       }
      ]
     },
     {
-     "name": "C. Thode bade jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
-       "q": "Monohybrid cross ka punnett square banao - TT x tt se F2 tak.",
-       "a": "F1 sab Tt; F1 x F1 me TT, Tt, Tt, tt -> 3 lambe : 1 chhota."
+       "q": "Dominant aur recessive gun me farak likho.",
+       "a": "Dominant (T) dikhta hai; recessive (t) chhup jaata hai par carrier ban jaata hai.",
+       "marks": 2
       },
       {
-       "q": "Mendel ke 2 niyam likho aur samjhao.",
-       "a": "Dominance (F1 me dominant dikhta hai) aur segregation (alleles alag hote hain)."
+       "q": "Acquired trait ka ek udaharan likho.",
+       "a": "Khoon (blood) - sirf jeevan bhar ke liye milta hai, santan me nahi jaata.",
+       "marks": 2
       },
       {
-       "q": "Ling nirdharan kaise hota hai - 5 line likho.",
-       "a": "Maa XX, pita XY; pita ka X ya Y sperm hi santaan ka ling tay karta hai."
+       "q": "Test cross ka ek udaharan likho.",
+       "a": "Tt x tt -> 1 lamba : 1 chhota (50-50).",
+       "marks": 2
+      },
+      {
+       "q": "Genotype aur phenotype me antar likho.",
+       "a": "Genotype = genes ka jod (Tt); phenotype = dikhne wala gun (lamba).",
+       "marks": 2
+      },
+      {
+       "q": "Mendel ka segregation ka niyam ek line me likho.",
+       "a": "Do alleles gametes me alag-alag jaate hain - ek gamete me ek hi allele.",
+       "marks": 2
       }
      ]
     },
     {
-     "name": "D. Sochne wale sawaal",
+     "name": "C. Laghu uttariya",
+     "marks": 3,
+     "type": "qa",
      "items": [
       {
-       "q": "Ek parivar me maa-baap dono ki aankhen kaali hain, par beta ki neeli. Kaise sambhav hai? 4 line likho.",
-       "a": "Dono maa-baap recessive allele ke carrier (kaale - neeli) ho sakte hain, isliye neeli aankh aa gayi."
+       "q": "TT x tt ka monohybrid cross Punnett square se samjhao (F1 aur F2 ke saath).",
+       "a": "F1: sab Tt (lamba). F2: Tt x Tt -> TT, Tt, Tt, tt = 3 lamba : 1 chhota; genotypic 1:2:1.",
+       "marks": 3
       },
       {
-       "q": "Kyun Mendel ke matar ke results itne saaf the? 3 line likho.",
-       "a": "Matar me gun saaf-saaf alag dikhte hain aur self-pollination aasan hai."
+       "q": "(a) Acquired aur inherited trait me 3 antar likho. (b) Har ek ka ek udaharan do.",
+       "a": "(a) Acquired: jeevan me mila, DNA me nahi, santan me nahi; inherited: janm se, DNA me, santan me. (b) Khoon/skill vs aankh ka rang/kancha.",
+       "marks": 3
+      },
+      {
+       "q": "Insaan me sex determination kaise hota hai? Chitra/table se samjhao.",
+       "a": "Maa XX, pita XY - gametes X (maa) aur X ya Y (pita): X + X = ladki, X + Y = ladka. Isliye pita ka sperm faisla karta hai.",
+       "marks": 3
+      },
+      {
+       "q": "(a) Heredity kya hai? (b) Variation kyun zaroori hai?",
+       "a": "(a) Maa-baap ke gun santan me aana. (b) Variation se prajati badalte vatavaran me zinda reh paati hai (evolution), warna sab ek bimari se khatam ho jaate.",
+       "marks": 3
+      },
+      {
+       "q": "Ek dihybrid cross ka Punnett square banao aur ratio likho.",
+       "a": "16 squares, gametes RY, Ry, rY, ry - result 9:3:3:1 (round-yellow, round-green, wrinkled-yellow, wrinkled-green).",
+       "marks": 3
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya",
+     "marks": 5,
+     "type": "qa",
+     "items": [
+      {
+       "q": "(a) Mendel ke teen niyam likho. (b) Har ek ko ek line me samjhao.",
+       "a": "(a) Dominance ka niyam - F1 me sirf dominant gun dikhta hai; Segregation ka niyam - alleles gametes me alag ho jaate hain; Independent assortment - do gunon ke alleles azaad-saa milte hain. (b) Yehi 3:1 aur 9:3:3:1 ratio deti hain.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Monohybrid aur dihybrid cross me farak likho. (b) Har ek ka ratio likho. (c) Dihybrid cross se Mendel ne kya seekha?",
+       "a": "(a) Monohybrid: ek gun; dihybrid: do gun. (b) 3:1 aur 9:3:3:1. (c) Gun ek doosre se azaad milte hain (independent assortment) - isliye chaar combinations bante hain.",
+       "marks": 5
+      },
+      {
+       "q": "(a) Sex determination ka mechanism samjhao. (b) Kya ye faisla social ya biological hai? (c) Iska ek samajik sandesh likho.",
+       "a": "(a) XX/XY system - pita ka sperm (X ya Y) tay karta hai. (b) Poori tarah biological. (c) Isliye ladka-ladki hone ka dosh maa par lagana vigyan-virodhi hai - ye sikhana chahiye.",
+       "marks": 5
+      }
+     ]
+    },
+    {
+     "name": "E. Case / source adharit prashn",
+     "marks": 4,
+     "type": "case",
+     "items": [
+      {
+       "type": "case",
+       "title": "Case: Kanchan ka parivaar",
+       "passage": "Kanchan aur uske pati dono ki aankhein kali (brown) hain. Unki beti Kirti ki aankhein bhi kali hain, par unke bete Kabir ki aankhein neeli (blue) hain - jo unke parivaar me kisi ko nahi thi.",
+       "sub": [
+        {
+         "q": "(a) Kali aankh aur neeli aankh me kaun dominant hai?",
+         "a": "Kali (brown) dominant hai - isliye Kabir me neeli aankh recessive ke roop me chhupi hui thi.",
+         "marks": 1
+        },
+        {
+         "q": "(b) Kabir ka genotype kaise likhoge?",
+         "a": "Dono alleles recessive - bb (jabki maa-baap Bb hain).",
+         "marks": 1
+        },
+        {
+         "q": "(c) Kya Kabir ne ye gun kisi se paaya - kaise?",
+         "a": "Haan - maa-baap dono Bb (carrier) the, isliye 25% chance se dono ne b pass kiya.",
+         "marks": 1
+        },
+        {
+         "q": "(d) Ek aur gun likho jo isi tarah chhup kar aa sakta hai.",
+         "a": "Attached earlobe, language roll na kar pana, ya haemophilia jaise rog.",
+         "marks": 1
+        }
+       ],
+       "marks": 4
       }
      ]
     }
@@ -208,5 +448,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Punnett square banane ki aadat daalo - 3 mark yahin se aate hain."
   }
- ]
+ ],
+ "board_layer": true
 }

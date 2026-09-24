@@ -19,6 +19,16 @@
    "text": "Force matlab dhakka ya khinchav jo cheez ko hilata, rokta, modta ya aakar badalta hai."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Friction kam karne ka ek tarika likho.",
+     "a": "Tel ya grease lagana."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Contact force: muscular, friction, normal - jab cheezein chhooti hain."
   },
@@ -144,10 +154,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Friction kam karne ka ek tarika likho.",
-       "a": "Tel ya grease lagana."
-      },
-      {
        "q": "Contact aur non-contact force me ek farak likho.",
        "a": "Contact me chhoote hain, non-contact me nahi."
       }
@@ -170,5 +176,6 @@
    "title": "Yaad rakho",
    "text": "Force sab jagah hai - chalo pehchaanein."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,12 +15,30 @@
    "text": "Evolution - board pattern: concept + diagram + short answer."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai."
+  },
+  {
    "type": "p",
    "text": "Vikasvad (evolution) - jeevon me samay ke saath badlav."
   },
   {
    "type": "p",
    "text": "Charles Darwin - prakrutik vran (natural selection) ka siddhant; HMS Beagle ki yatra."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Fossil kya batate hain?",
+     "a": "Purane jeevon ka dhanch aur samay."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,6 +53,16 @@
    "text": "Homologous ang - ek purvaj se alag kaam (haath, wing)."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Hardy-Weinberg ka 1 gun likho.",
+     "a": "Bina kriya ke gene frequency sthir."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Analogous ang - alag purvaj se same kaam (pakshi ki wing, keede ki wing)."
   },
@@ -45,6 +73,16 @@
   {
    "type": "p",
    "text": "Manav ka vikas (human evolution) - Ramapithecus, Australopithecus, Homo."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Homologous aur analogous me 4 farak likho.",
+     "a": "Dhanch vs kaam, purvaj."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Fossil kya batate hain?",
-       "a": "Purane jeevon ka dhanch aur samay."
-      },
       {
        "q": "Lamarck ka siddhant kya tha?",
-       "a": "Upyog-apyog aur arjit gun."
+       "a": "Upyog-apyog aur arjit gun.",
+       "marks": 2
       },
       {
-       "q": "Hardy-Weinberg ka 1 gun likho.",
-       "a": "Bina kriya ke gene frequency sthir."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
        "q": "Darwin ke prakrutik vran ka siddhant samjhao (6 line).",
-       "a": "Apne shabdon me likho: Vikasvad (evolution) - jeevon me samay ke saath badlav. Charles Darwin - prakrutik vran (natural selection) ka siddhant; HMS Beagle ki yatra."
+       "a": "Apne shabdon me likho: Vikasvad (evolution) - jeevon me samay ke saath badlav. Charles Darwin - prakrutik vran (natural selection) ka siddhant; HMS Beagle ki yatra.",
+       "marks": 2
       },
       {
        "q": "Manav vikas ka kram likho.",
-       "a": "Ramapithecus -> Australopithecus -> Homo."
+       "a": "Ramapithecus -> Australopithecus -> Homo.",
+       "marks": 2
       },
       {
-       "q": "Homologous aur analogous me 4 farak likho.",
-       "a": "Dhanch vs kaam, purvaj."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Ek jaanvar ka anukulan (adaptation) likho (5 line).",
-       "a": "Oont ka registan, machhli ka gill."
+       "a": "Oont ka registan, machhli ka gill.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: Darwin vs Lamarck aur homologous/analogous - 3-5 mark."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -19,6 +19,16 @@
    "text": "Robinson Crusoe was alone on an island after his ship was lost."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Who did Crusoe see on the beach?",
+     "a": "No one - only a footprint."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "He built a small hut, kept goats and grew a little corn."
   },
@@ -104,10 +114,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Who did Crusoe see on the beach?",
-       "a": "No one - only a footprint."
-      },
-      {
        "q": "What did he decide?",
        "a": "To be careful but brave, and not hide forever."
       }
@@ -130,5 +136,6 @@
    "title": "Yaad rakho",
    "text": "Darr lage to saans lo, socho, aur himmat se aage badho."
   }
- ]
+ ],
+ "board_layer": true
 }

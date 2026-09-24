@@ -23,6 +23,16 @@
    "text": "\"Up in the sky so blue and wide,\nMy paper kite begins to glide.\""
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Patang kaise udti hai?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Patang hawa me udti hai - dhaage ke saath, par azaad si."
   },
@@ -35,12 +45,40 @@
    "text": "Hawa tez ho to patang aur upar - dhaaga tootne par patang azaad."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Patang kis me udti hai?   (a) hawa  (b) paani  (c) mitti",
+     "a": "hawa"
+    },
+    {
+     "q": "Manjha kyun khatarnak hai?   (a) pakshiyon ko chot  (b) hawa  (c) dhaaga kamzor",
+     "a": "pakshiyon ko chot"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Uttarayan (Makar Sankranti) me poore Bharat me patangbaazi hoti hai."
   },
   {
    "type": "p",
    "text": "Kavita ka saar: sapne jaise patang - dhaaga mehnat ka rakhna zaroori hai."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Dhaaga tootne par kya hota hai?",
+     "a": ""
+    },
+    {
+     "q": "Manjha dhaaga kyun nahi use karna chahiye?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -76,15 +114,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Patang kaise udti hai?",
-    "Dhaaga tootne par kya hota hai?",
-    "Manjha dhaaga kyun nahi use karna chahiye?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Make a kite",
@@ -109,29 +138,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Patang kis me udti hai?",
-       "options": [
-        "hawa",
-        "paani",
-        "mitti"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Kavita me aakash ka rang?",
        "options": [
         "neela",
         "hara",
         "laal"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Manjha kyun khatarnak hai?",
-       "options": [
-        "pakshiyon ko chot",
-        "hawa",
-        "dhaaga kamzor"
        ],
        "answer": 0
       }
@@ -167,5 +178,6 @@
    "title": "Yaad rakho",
    "text": "Sapne udao, par dhaaga (mehnat) mazboot rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

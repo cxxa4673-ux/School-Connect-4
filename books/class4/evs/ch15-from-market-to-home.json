@@ -15,6 +15,16 @@
    "text": "Sabzi mandi se ghar tak - kitne haath lagte hain!"
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Sabzi ghar tak pahunchne ke kadam likho.",
+     "a": "Kisan -> mandi -> hawker -> ghar."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Subah 4 baje kisan sabzi mandi laata hai. Wahan aadhati daam tay karte hain."
   },
@@ -100,10 +110,6 @@
      "name": "B. Chhote jawab",
      "items": [
       {
-       "q": "Sabzi ghar tak pahunchne ke kadam likho.",
-       "a": "Kisan -> mandi -> hawker -> ghar."
-      },
-      {
        "q": "Sabzi taaza rakhne ke do tarike batao.",
        "a": "Fridge me rakhna; sookha kar ke rakhna."
       }
@@ -126,5 +132,6 @@
    "title": "Yaad rakho",
    "text": "Sabzi barbaad mat karo - usme kisan ki mehnat hai."
   }
- ]
+ ],
+ "board_layer": true
 }

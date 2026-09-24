@@ -15,6 +15,14 @@
    "text": "Sarvalikaran (identities) - hisaab ka shortcut."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai."
+  },
+  {
    "type": "p",
    "text": "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai."
   },
@@ -23,12 +31,32 @@
    "text": "(a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2."
   },
   {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "27a^3 + 8 ka factor (shortcut).",
+     "a": "(3a + 2)(9a^2 - 6a + 4)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "(a + b)(a - b) = a^2 - b^2."
   },
   {
    "type": "p",
    "text": "(x + a)(x + b) = x^2 + (a + b)x + ab."
+  },
+  {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "x + 1/x = 5 ho to x^2 + 1/x^2 nikaalo.",
+     "a": "(x + 1/x)^2 = 25 -> x^2 + 1/x^2 = 23."
+    }
+   ]
   },
   {
    "type": "p",
@@ -112,10 +140,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -166,53 +196,44 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "(a + 4)^2 ka vistar likho.",
-       "a": "a^2 + 8a + 16."
+       "a": "a^2 + 8a + 16.",
+       "marks": 2
       },
       {
        "q": "x^2 - 25 ka gunankhand.",
-       "a": "(x + 5)(x - 5)."
+       "a": "(x + 5)(x - 5).",
+       "marks": 2
       },
       {
        "q": "102 x 98 nikaalo.",
-       "a": "9996."
+       "a": "9996.",
+       "marks": 2
       },
-      {
-       "q": "27a^3 + 8 ka factor (shortcut).",
-       "a": "(3a + 2)(9a^2 - 6a + 4)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
       {
        "q": "Sidh karo (a + b)^2 - (a - b)^2 = 4ab.",
-       "a": "Vistar ghatane par 4ab."
-      },
-      {
-       "q": "x + 1/x = 5 ho to x^2 + 1/x^2 nikaalo.",
-       "a": "(x + 1/x)^2 = 25 -> x^2 + 1/x^2 = 23."
+       "a": "Vistar ghatane par 4ab.",
+       "marks": 2
       },
       {
        "q": "Factorise: x^2 + 7x + 12.",
-       "a": "(x + 3)(x + 4)."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "(x + 3)(x + 4).",
+       "marks": 2
+      },
       {
        "q": "Ek square ka kshetrafal (x + 3)^2 hai. Uska parimap likho.",
-       "a": "Side = x + 3; parimap = 4(x + 3)."
+       "a": "Side = x + 3; parimap = 4(x + 3).",
+       "marks": 2
       },
       {
        "q": "Identity se 1.02^2 nikaalo.",
-       "a": "1.0404."
+       "a": "1.0404.",
+       "marks": 2
       }
      ]
     }
@@ -224,5 +245,6 @@
    "title": "Yaad rakho",
    "text": "Identities yaad rakho - ganit aadha aasan ho jaata hai."
   }
- ]
+ ],
+ "board_layer": true
 }

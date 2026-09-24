@@ -27,6 +27,20 @@
    "text": "Gend udti hai - bhalu daudta hai."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Bhalu ne kya khela?",
+     "a": ""
+    },
+    {
+     "q": "Khel kaisa laga?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Khel me hasi aur maza."
   },
@@ -63,14 +77,6 @@
    "widths": [
     150,
     333
-   ]
-  },
-  {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Bhalu ne kya khela?",
-    "Khel kaisa laga?"
    ]
   },
   {
@@ -160,5 +166,6 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: khel wali kavita zor se padho."
   }
- ]
+ ],
+ "board_layer": true
 }

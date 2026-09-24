@@ -15,12 +15,30 @@
    "text": "Amines - board pattern: concept + equation + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai."
+  },
+  {
    "type": "p",
    "text": "Amine - nitrogen wala organic base; R-NH2 (primary), R2NH (secondary), R3N (tertiary)."
   },
   {
    "type": "p",
    "text": "Nomenclature: methanamine, N-methylmethanamine, aniline."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Amine ka naamkaran ka niyam likho.",
+     "a": "Parent + -amine; N- substituent."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Kriyaayein: diazonium salt ka banna aur uske upyog."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Nylon me amine ka yogdan.",
+     "a": "Amide bond (peptide jaisa)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Carbylamine test (isonitrile) - primary amine ke liye khaas."
   },
   {
    "type": "p",
    "text": "Hinsberg reagent aur nitrous acid test se amine pehchaan."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "Amine ki basic ksarakta ka kram samjhao (5 line).",
+     "a": "Aliphatic > aromatic; resonance se aromatic kam basic."
+    }
+   ]
   },
   {
    "type": "p",
@@ -99,10 +137,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -153,45 +193,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
-      {
-       "q": "Amine ka naamkaran ka niyam likho.",
-       "a": "Parent + -amine; N- substituent."
-      },
       {
        "q": "Nitrous acid test ka kaam.",
-       "a": "Primary amine se N2 gas."
-      },
-      {
-       "q": "Nylon me amine ka yogdan.",
-       "a": "Amide bond (peptide jaisa)."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Amine ki basic ksarakta ka kram samjhao (5 line).",
-       "a": "Aliphatic > aromatic; resonance se aromatic kam basic."
+       "a": "Primary amine se N2 gas.",
+       "marks": 2
       },
       {
        "q": "Diazonium salt ke 3 upyog likho.",
-       "a": "Azo-dye, phenol, Sandmeyer."
+       "a": "Azo-dye, phenol, Sandmeyer.",
+       "marks": 2
       },
       {
        "q": "Primary amine ke 3 test likho.",
-       "a": "Carbylamine, nitrous acid, Hinsberg."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
+       "a": "Carbylamine, nitrous acid, Hinsberg.",
+       "marks": 2
+      },
       {
        "q": "Ek natural dye ka naam likho - 3 line.",
-       "a": "Indigo, henna."
+       "a": "Indigo, henna.",
+       "marks": 2
       }
      ]
     }
@@ -203,5 +227,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: basic ksarakta ka kram aur amine ke tests - dono yaad rakho."
   }
- ]
+ ],
+ "board_layer": true
 }

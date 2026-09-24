@@ -19,6 +19,16 @@
    "text": "Haldi was a little goat. She loved to run and jump."
   },
   {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Haldi kaun thi?",
+     "a": ""
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "One day she saw a big green field. She ran into it."
   },
@@ -31,12 +41,40 @@
    "text": "She drank some water and looked at the sky."
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "Haldi was a little ___   (a) goat  (b) cow  (c) dog",
+     "a": "goat"
+    },
+    {
+     "q": "Who called Haldi?   (a) her mother  (b) her friend  (c) her teacher",
+     "a": "her mother"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Then she heard a sound: \"Meh-meh!\" It was her mother."
   },
   {
    "type": "p",
    "text": "Haldi ran back fast and sat near her mother."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "Haldi ne khet me kya dekha?",
+     "a": ""
+    },
+    {
+     "q": "Haldi ghar kaise wapas aayi?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "p",
@@ -72,15 +110,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Haldi kaun thi?",
-    "Haldi ne khet me kya dekha?",
-    "Haldi ghar kaise wapas aayi?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "My adventure",
@@ -105,29 +134,11 @@
      "type": "mcq",
      "items": [
       {
-       "q": "Haldi was a little ___",
-       "options": [
-        "goat",
-        "cow",
-        "dog"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Haldi saw ___ in the field.",
        "options": [
         "butterflies",
         "cars",
         "trains"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Who called Haldi?",
-       "options": [
-        "her mother",
-        "her friend",
-        "her teacher"
        ],
        "answer": 0
       }
@@ -163,5 +174,6 @@
    "title": "Yaad rakho",
    "text": "Ghoomna achha hai, par bade ke paas rehna zaroori hai."
   }
- ]
+ ],
+ "board_layer": true
 }

@@ -15,8 +15,36 @@
    "text": "Ek metre ka faata uthao - kamre se darwaze tak, sab naapo!"
   },
   {
+   "type": "intext",
+   "title": "Turant parakho (MCQ)",
+   "items": [
+    {
+     "q": "1 metre me kitne cm hote hain?   (a) 10  (b) 100  (c) 1000",
+     "a": "100"
+    },
+    {
+     "q": "Delhi se Mumbai ki doori kis me?   (a) cm  (b) km  (c) mm",
+     "a": "km"
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Chhote naap ke liye centimetre (cm), bade ke liye metre (m) aur kilometre (km) use hota hai. 1 m = 100 cm, 1 km = 1000 m."
+  },
+  {
+   "type": "intext",
+   "title": "Socho aur batao",
+   "items": [
+    {
+     "q": "1 metre me kitne cm hote hain?",
+     "a": ""
+    },
+    {
+     "q": "Sabse lamba naap kaun sa hai - km ya cm?",
+     "a": ""
+    }
+   ]
   },
   {
    "type": "table",
@@ -48,15 +76,6 @@
    ]
   },
   {
-   "type": "qbox",
-   "title": "Socho aur batao",
-   "items": [
-    "Tumhari height kitni hai? Poochho aur likho.",
-    "1 metre me kitne cm hote hain?",
-    "Sabse lamba naap kaun sa hai - km ya cm?"
-   ]
-  },
-  {
    "type": "box",
    "kind": "activity",
    "title": "Faata banao",
@@ -82,15 +101,6 @@
      "type": "mcq",
      "items": [
       {
-       "q": "1 metre me kitne cm hote hain?",
-       "options": [
-        "10",
-        "100",
-        "1000"
-       ],
-       "answer": 1
-      },
-      {
        "q": "Pencil kis naap me maapte hain?",
        "options": [
         "cm",
@@ -98,15 +108,6 @@
         "metre"
        ],
        "answer": 0
-      },
-      {
-       "q": "Delhi se Mumbai ki doori kis me?",
-       "options": [
-        "cm",
-        "km",
-        "mm"
-       ],
-       "answer": 1
       }
      ]
     },
@@ -149,5 +150,6 @@
    "title": "Yaad rakho",
    "text": "Chhoti cheez cm me, badi km me - 1 m = 100 cm."
   }
- ]
+ ],
+ "board_layer": true
 }

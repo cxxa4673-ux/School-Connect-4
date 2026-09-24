@@ -15,12 +15,30 @@
    "text": "Ray Optics and Optical Instruments - board pattern: concept + formula + numerical."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai."
+  },
+  {
    "type": "p",
    "text": "Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r."
   },
   {
    "type": "p",
    "text": "Gol darpan: avatal (concave) aur uttal (convex); f = R/2."
+  },
+  {
+   "type": "intext",
+   "title": "Bich me socho",
+   "items": [
+    {
+     "q": "Kritik kon kya hai?",
+     "a": "Wo kona jahan refracted ray 90° par chali jaaye."
+    }
+   ]
   },
   {
    "type": "p",
@@ -35,12 +53,32 @@
    "text": "Kritik kon (critical angle) aur pura antarik paravartan (TIR) - optic fibre me."
   },
   {
+   "type": "intext",
+   "title": "Yahan ruk kar socho",
+   "items": [
+    {
+     "q": "Ek vastu avatal darpan se 20 cm door hai, f = 15 cm - pratibimb (image) nikaalo.",
+     "a": "1/v = 1/15 - 1/20 = 1/60 -> v = 60 cm (vishal, ulta)."
+    }
+   ]
+  },
+  {
    "type": "p",
    "text": "Lens sutra: 1/v - 1/u = 1/f; len ka power P = 1/f (dioptre)."
   },
   {
    "type": "p",
    "text": "Sanyukt (combination) lens ka power jodta hai; prism se dispersion."
+  },
+  {
+   "type": "intext",
+   "title": "Aage badhne se pehle",
+   "items": [
+    {
+     "q": "TIR ke 2 upyog likho.",
+     "a": "Optic fibre, diamond ka chamak."
+    }
+   ]
   },
   {
    "type": "p",
@@ -103,10 +141,12 @@
   },
   {
    "type": "exercise",
-   "title": "Abhyas",
+   "title": "Abhyas (board pattern)",
+   "board": true,
    "sections": [
     {
-     "name": "A. Sahi option chuno",
+     "name": "A. Vastunishth prashn (MCQ)",
+     "marks": 1,
      "type": "mcq",
      "items": [
       {
@@ -157,45 +197,29 @@
      ]
     },
     {
-     "name": "B. Chhote jawab",
+     "name": "B. Ati laghu uttariya",
+     "marks": 2,
+     "type": "qa",
      "items": [
       {
        "q": "Myopia ka ilaaj likho.",
-       "a": "Avatal lens (concave)."
-      },
-      {
-       "q": "Kritik kon kya hai?",
-       "a": "Wo kona jahan refracted ray 90° par chali jaaye."
+       "a": "Avatal lens (concave).",
+       "marks": 2
       },
       {
        "q": "Microscope aur telescope me farak.",
-       "a": "Paas ki cheez aur door ki cheez dekhna."
-      }
-     ]
-    },
-    {
-     "name": "C. Thode bade jawab",
-     "items": [
-      {
-       "q": "Ek vastu avatal darpan se 20 cm door hai, f = 15 cm - pratibimb (image) nikaalo.",
-       "a": "1/v = 1/15 - 1/20 = 1/60 -> v = 60 cm (vishal, ulta)."
+       "a": "Paas ki cheez aur door ki cheez dekhna.",
+       "marks": 2
       },
       {
        "q": "Lens ka power 2 dioptre hai to f nikaalo.",
-       "a": "f = 0.5 m = 50 cm."
+       "a": "f = 0.5 m = 50 cm.",
+       "marks": 2
       },
       {
-       "q": "TIR ke 2 upyog likho.",
-       "a": "Optic fibre, diamond ka chamak."
-      }
-     ]
-    },
-    {
-     "name": "D. Sochne wale sawaal",
-     "items": [
-      {
        "q": "Ek glass me pencil daalo - kya dikhta hai? 4 line likho.",
-       "a": "Apvartan ke karan modan."
+       "a": "Apvartan ke karan modan.",
+       "marks": 2
       }
      ]
     }
@@ -207,5 +231,6 @@
    "title": "Yaad rakho",
    "text": "Board tip: darpan-lens sutra aur myopia/hypermetropia - numerical me pakke."
   }
- ]
+ ],
+ "board_layer": true
 }
