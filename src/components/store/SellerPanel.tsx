@@ -8,12 +8,12 @@ import {
   fetchOrders,
   fetchPayouts,
   fetchReviews,
-  loadOrders,
+  loadAllOrders,
   loadPayouts,
   loadReviews,
   payoutSummary,
   ratingForItem,
-  saveOrders,
+  saveDeviceOrders,
   savePayouts,
   sellerOrders,
   updateOrderStatus,
@@ -49,7 +49,9 @@ export const SellerPanel: React.FC = () => {
   const sellerId = currentUser?.id || '';
   const now = new Date().toISOString();
 
-  const [orders, setOrders] = useState<StoreOrder[]>(() => loadOrders('seller'));
+  // Device par likhe saare orders (local/demo mode) — cloud aa jaye to wahi
+  // upar likh deta hai. sellerOrders() apni books ke orders chhaant leta hai.
+  const [orders, setOrders] = useState<StoreOrder[]>(() => loadAllOrders());
   const [reviews, setReviews] = useState(() => loadReviews('seller'));
   const [refreshed, setRefreshed] = useState(false);
   const [notice, setNotice] = useState('');
@@ -150,10 +152,13 @@ export const SellerPanel: React.FC = () => {
   const markPaid = (order: StoreOrder) => {
     const next = updateOrderStatus(orders, order.id, 'paid', now, { gateway: 'manual' });
     setOrders(next);
-    // Local cache + server endpoint (cloud write server par hota hai, kyunki
-    // seller apne buyer ke order ko RLS ke through update nahi kar sakta).
-    saveOrders('seller', next, { cloud: false });
-    void fetch('/api/store/orders/mark-paid', {
+    // Device log + server endpoint. Cloud write server par hota hai, kyunki
+    // seller apne buyer ke order ko RLS ke through update nahi kar sakta; device
+    // log update hone se usi device par student ki list bhi turant badal jati hai.
+    saveDeviceOrders(next);
+    // Server route: /api/payments/store/orders/mark-paid (router '/api/payments'
+    // ke andar '/store/orders/mark-paid' hai) — yahi buyer-ko-access deta hai.
+    void fetch('/api/payments/store/orders/mark-paid', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ orderId: order.id, gateway: 'manual' }),

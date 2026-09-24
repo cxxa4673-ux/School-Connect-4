@@ -172,7 +172,7 @@ describe('Seller panel', () => {
     } as never;
     state.marketplaceItems = [book({ id: 'mine', authorId: 'tea-1', price: '₹299' })];
     localStorage.setItem(
-      'sc_store_orders_v1_seller',
+      'sc_store_orders_v1_all',
       JSON.stringify([
         {
           id: 'o1',
@@ -207,7 +207,7 @@ describe('Seller panel', () => {
       role: 'teacher',
     } as never;
     localStorage.setItem(
-      'sc_store_orders_v1_seller',
+      'sc_store_orders_v1_all',
       JSON.stringify([
         {
           id: 'o2',
@@ -230,7 +230,7 @@ describe('Seller panel', () => {
     render(<SellerPanel />);
     fireEvent.click(screen.getByRole('button', { name: 'Payment received' }));
     await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
-    const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_seller') || '[]');
+    const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
     expect(saved[0].status).toBe('paid');
   });
 });
@@ -309,7 +309,7 @@ describe('Payout — kamai claim karna', () => {
 
   beforeEach(() => {
     state.currentUser = { ...state.currentUser, id: 'tea-1', name: 'Ravi Sir', role: 'teacher' } as never;
-    localStorage.setItem('sc_store_orders_v1_seller', JSON.stringify([paidOrder('o1', 'bk-1')]));
+    localStorage.setItem('sc_store_orders_v1_all', JSON.stringify([paidOrder('o1', 'bk-1')]));
   });
 
   it('claim karne layak rakam dikhti hai aur payout maangne par record banta hai', async () => {

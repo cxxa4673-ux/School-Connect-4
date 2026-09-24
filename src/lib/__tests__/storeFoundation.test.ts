@@ -1,6 +1,11 @@
 /** @vitest-environment jsdom */
 import { describe, expect, it, beforeEach } from 'vitest';
 import {
+  loadAllOrders,
+  loadOrders,
+  saveDeviceOrders,
+  saveOrders,
+  updateOrderStatus,
   buildOrder,
   buildPayout,
   buildReview,
@@ -269,5 +274,58 @@ describe('gateway registry — koi bhi gateway kabhi bhi', () => {
       sellerId: 'tea-1',
     });
     expect(res.settled).toBe(false);
+  });
+});
+
+describe('device order log — buyer aur seller ek doosre ko dekhte hain', () => {
+  const mk = (patch: Partial<StoreOrder>): StoreOrder => ({
+    ...order({}),
+    ...patch,
+  });
+
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('order device log me jata hai, aur buyer/seller dono ke load me aata hai', () => {
+    const o1 = mk({ id: 'o1', buyerId: 'stu-1', sellerId: 'tea-1', status: 'pending' });
+    saveOrders('stu-1', [o1]);
+
+    expect(loadAllOrders().map((o) => o.id)).toEqual(['o1']);
+    expect(loadOrders('stu-1').map((o) => o.id)).toEqual(['o1']);
+    // Seller khud buyer nahi hai — phir bhi usko device log se order milta hai.
+    expect(loadOrders('tea-1')).toEqual([]);
+    expect(sellerOrders(loadAllOrders(), 'tea-1').map((o) => o.id)).toEqual(['o1']);
+  });
+
+  it('seller paid mark kare to buyer ki list me naya status dikhta hai', () => {
+    const pending = mk({ id: 'o1', buyerId: 'stu-1', sellerId: 'tea-1', status: 'pending' });
+    saveOrders('stu-1', [pending]);
+
+    const paid = updateOrderStatus(loadAllOrders(), 'o1', 'paid', '2026-09-25T00:00:00.000Z');
+    saveDeviceOrders(paid);
+
+    const buyerSees = loadOrders('stu-1');
+    expect(buyerSees).toHaveLength(1);
+    expect(buyerSees[0].status).toBe('paid');
+    expect(entitledItemIds(buyerSees)).toEqual(['book-1']);
+  });
+
+  it('purani copy naye status ko override nahi karti (updatedAt jeetta hai)', () => {
+    const fresh = mk({
+      id: 'o1',
+      buyerId: 'stu-1',
+      status: 'paid',
+      updatedAt: '2026-09-26T00:00:00.000Z',
+    });
+    saveOrders('stu-1', [fresh]);
+    const stale = mk({
+      id: 'o1',
+      buyerId: 'stu-1',
+      status: 'pending',
+      updatedAt: '2026-09-24T00:00:00.000Z',
+    });
+    saveDeviceOrders([stale]);
+    expect(loadOrders('stu-1')[0].status).toBe('paid');
   });
 });

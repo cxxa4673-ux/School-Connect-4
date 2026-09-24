@@ -20,6 +20,16 @@ import { getActiveGateway } from './payments';
  */
 
 const orderKey = (uid: string) => `sc_store_orders_v1_${uid}`;
+/**
+ * Device-level order log.
+ *
+ * Supabase mode me seller apne orders cloud se padhta hai (RLS). Local/demo
+ * mode me koi server nahi hota — agar order sirf buyer ki key me likha jaye to
+ * seller panel hamesha khali dikhta hai aur "Payment received" ka koi rasta hi
+ * nahi bachta. Isliye har order ek shared log me bhi jata hai, aur dono taraf
+ * (buyer + seller) wahi log padhte hain.
+ */
+const ALL_ORDERS_KEY = 'sc_store_orders_v1_all';
 const reviewKey = (uid: string) => `sc_store_reviews_v1_${uid}`;
 const payoutKey = (uid: string) => `sc_store_payouts_v1_${uid}`;
 
@@ -47,13 +57,65 @@ const writeCache = <T>(key: string, uid: string, rows: T[]): void => {
 
 /* ------------------------------------------------------------------ orders */
 
-export const loadOrders = (uid: string): StoreOrder[] => readCache(orderKey(uid), uid);
+/** Is device par likhe gaye saare orders (buyer aur seller dono ke liye). */
+export const loadAllOrders = (): StoreOrder[] => {
+  try {
+    const raw = localStorage.getItem(ALL_ORDERS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as StoreOrder[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+/**
+ * Ek hi order ki do copies ho sakti hain (buyer ki cache + device log). Jeetne
+ * wali **jo baad me update hui** wo hai (`updatedAt`), warna aakhri copy — warna
+ * purana 'pending' naya 'paid' ko dhak deta hai aur student ko access nahi milta.
+ */
+const mergeOrders = (a: StoreOrder[], b: StoreOrder[]): StoreOrder[] => {
+  const byId = new Map<string, StoreOrder>();
+  for (const o of [...a, ...b]) {
+    const prev = byId.get(o.id);
+    if (!prev) {
+      byId.set(o.id, o);
+      continue;
+    }
+    const prevAt = String(prev.updatedAt || prev.createdAt || '');
+    const nextAt = String(o.updatedAt || o.createdAt || '');
+    // Barabar waqt par PEHLI copy jeetati hai (caller jo upar rakhta hai wahi).
+    byId.set(o.id, nextAt > prevAt ? { ...prev, ...o } : prev);
+  }
+  return [...byId.values()];
+};
+
+/** Device log me orders likho (seller ke status-update ke liye). */
+export const saveDeviceOrders = (rows: StoreOrder[]): void => persistAllOrders(rows);
+
+const persistAllOrders = (rows: StoreOrder[]): void => {
+  try {
+    localStorage.setItem(ALL_ORDERS_KEY, JSON.stringify(mergeOrders(loadAllOrders(), rows)));
+  } catch {
+    /* storage full/private — cloud hi source of truth rahega */
+  }
+};
+
+/**
+ * Apne orders: buyer ke apne (per-uid cache) + device log jisme wo buyer hai
+ * (isi se seller ka "paid" mark karte hi buyer ki list apne aap update hoti hai).
+ */
+export const loadOrders = (uid: string): StoreOrder[] =>
+  mergeOrders(
+    readCache<StoreOrder>(orderKey(uid), uid),
+    loadAllOrders().filter((o) => o.buyerId === uid),
+  );
 
 /**
  * Order list save karo. Cloud write me sirf **apne** (buyer) orders jate hain —
  * RLS insert sirf buyer ko deta hai, aur seller ke order uske buyer ne banaye
  * hote hain. Seller ki taraf ka status change server endpoint se hota hai
- * (`/api/store/orders/mark-paid`), isliye `cloud: false` pass hota hai.
+ * (`/api/payments/store/orders/mark-paid`), isliye `cloud: false` pass hota hai.
  */
 export const saveOrders = (
   uid: string,
@@ -61,6 +123,8 @@ export const saveOrders = (
   opts: { cloud?: boolean } = {},
 ): void => {
   writeCache(orderKey(uid), uid, rows);
+  // Device log har baar update hota hai (seller panel isi se chalta hai).
+  persistAllOrders(rows);
   if (opts.cloud === false) return;
   const mine = rows.filter((o) => o.buyerId === uid);
   if (mine.length === 0) return;
