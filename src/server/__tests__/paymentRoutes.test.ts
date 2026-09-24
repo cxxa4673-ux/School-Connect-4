@@ -1,0 +1,233 @@
+/**
+ * Book Store ke payment endpoints — gateway-agnostic hone chahiye:
+ * keys na ho to saaf message, keys ho to Razorpay order + HMAC verify.
+ *
+ * Router ko directly test kiya gaya hai (live server nahi), kyunki yahan
+ * jo cheez regress nahi honi chahiye wo routing/wiring hai: auth guard,
+ * rate limiter, paise ka validation aur signature check.
+ */
+import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
+import express from 'express';
+import http from 'node:http';
+import crypto from 'node:crypto';
+import { createPaymentRouter } from '../paymentRoutes';
+
+const noopAuth = (_req: unknown, _res: unknown, next: () => void) => next();
+const noopLimiter = (_req: unknown, _res: unknown, next: () => void) => next();
+
+const startServer = (env: (n: string) => string, fetchImpl?: typeof fetch) =>
+  new Promise<{ server: http.Server; base: string }>((resolve) => {
+    const app = express();
+    app.use(express.json());
+    app.use(
+      '/api/payments',
+      createPaymentRouter({ requireAuth: noopAuth, limiter: noopLimiter, env, fetchImpl }),
+    );
+    const server = app.listen(0, '127.0.0.1', () => {
+      const addr = server.address() as { port: number };
+      resolve({ server, base: `http://127.0.0.1:${addr.port}/api/payments` });
+    });
+  });
+
+const post = async (url: string, body: unknown) => {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+};
+
+let serverWithoutKeys: http.Server;
+let baseWithoutKeys = '';
+let serverWithKeys: http.Server;
+let baseWithKeys = '';
+/** Razorpay ki jagah ye chalega — global fetch chhua bhi nahi jata. */
+let upstream: ReturnType<typeof vi.fn>;
+
+const KEY_ID = 'rzp_test_keyid';
+const KEY_SECRET = 'test_secret_value';
+
+beforeAll(async () => {
+  const noKeys = await startServer(() => '');
+  serverWithoutKeys = noKeys.server;
+  baseWithoutKeys = noKeys.base;
+  upstream = vi.fn();
+  const withKeys = await startServer(
+    (n) => (n === 'RAZORPAY_KEY_ID' ? KEY_ID : n === 'RAZORPAY_KEY_SECRET' ? KEY_SECRET : ''),
+    upstream as unknown as typeof fetch,
+  );
+  serverWithKeys = withKeys.server;
+  baseWithKeys = withKeys.base;
+});
+
+beforeEach(() => {
+  // Har test apne upstream calls khud dekhta hai — purane calls leak na ho.
+  upstream?.mockClear();
+});
+
+afterAll(() => {
+  serverWithoutKeys?.close();
+  serverWithKeys?.close();
+});
+
+describe('GET /status — kaunsa gateway live hai (koi secret leak nahi)', () => {
+  it('keys ke bina manual active, razorpay not configured', async () => {
+    const res = await fetch(`${baseWithoutKeys}/status`);
+    const body = (await res.json()) as {
+      active: string;
+      gateways: { id: string; configured: boolean; publicKey?: string }[];
+    };
+    expect(res.status).toBe(200);
+    expect(body.active).toBe('manual');
+    const rz = body.gateways.find((g) => g.id === 'razorpay');
+    expect(rz?.configured).toBe(false);
+    expect(rz?.publicKey).toBeUndefined();
+  });
+
+  it('keys ke saath razorpay active aur sirf public key bahar aati hai', async () => {
+    const body = (await (await fetch(`${baseWithKeys}/status`)).json()) as {
+      active: string;
+      gateways: { id: string; configured: boolean; publicKey?: string }[];
+    };
+    expect(body.active).toBe('razorpay');
+    const rz = body.gateways.find((g) => g.id === 'razorpay');
+    expect(rz?.publicKey).toBe(KEY_ID);
+    // Secret kabhi jawab me nahi hota.
+    expect(JSON.stringify(body)).not.toContain(KEY_SECRET);
+  });
+});
+
+describe('POST /razorpay/order — paid book ka gateway order', () => {
+  it('keys na hone par 501 + saaf message (store chalta rehta hai)', async () => {
+    const res = await post(`${baseWithoutKeys}/razorpay/order`, {
+      amountPaise: 29900,
+      orderId: 'ord_1',
+    });
+    expect(res.status).toBe(501);
+    expect(res.body.error).toBe('gateway_not_configured');
+    expect(String(res.body.message)).toMatch(/RAZORPAY_KEY_ID|manual/i);
+  });
+
+  it('galat amount reject hota hai (paise integer hi chalte hain)', async () => {
+    for (const bad of [0, -5, 'abc', null, 1e12]) {
+      const res = await post(`${baseWithKeys}/razorpay/order`, {
+        amountPaise: bad,
+        orderId: 'ord_1',
+      });
+      expect(res.status, `amount ${String(bad)} reject hona chahiye`).toBe(400);
+      expect(res.body.error).toBe('invalid_amount');
+    }
+  });
+
+  it('Razorpay se aaya order hi client ko milta hai (secret browser me nahi jata)', async () => {
+    upstream.mockResolvedValue(
+      new Response(JSON.stringify({ id: 'order_ABC', amount: 29900, currency: 'INR' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    {
+      const res = await post(`${baseWithKeys}/razorpay/order`, {
+        amountPaise: 29900,
+        currency: 'inr',
+        orderId: 'ord_1',
+        itemTitle: 'Organic Chemistry Deep Dive',
+        buyerId: 'stu-1',
+        sellerId: 'tea-1',
+      });
+      expect(res.status).toBe(200);
+      expect(res.body.id).toBe('order_ABC');
+      expect(res.body.keyId).toBe(KEY_ID);
+
+      // Upstream call me Basic auth + paise me amount gaya, aur body me secret nahi.
+      const [url, init] = upstream.mock.calls[0] as [string, RequestInit];
+      expect(url).toBe('https://api.razorpay.com/v1/orders');
+      const auth = String((init.headers as Record<string, string>).Authorization);
+      expect(auth).toBe(`Basic ${Buffer.from(`${KEY_ID}:${KEY_SECRET}`).toString('base64')}`);
+      expect(init.body).toContain('"amount":29900');
+      expect(init.body).toContain('"currency":"INR"');
+      expect(String(res.body)).not.toContain(KEY_SECRET);
+    }
+  });
+
+  it('Razorpay ka error client tak saaf pahunchta hai', async () => {
+    upstream.mockResolvedValue(
+      new Response(JSON.stringify({ error: { description: 'Bad credentials' } }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    const res = await post(`${baseWithKeys}/razorpay/order`, { amountPaise: 1000 });
+    expect(res.status).toBe(502);
+    expect(res.body.error).toBe('gateway_error');
+    expect(res.body.message).toBe('Bad credentials');
+  });
+});
+
+describe('POST /razorpay/verify — signature check', () => {
+  const sign = (orderId: string, paymentId: string) =>
+    crypto.createHmac('sha256', KEY_SECRET).update(`${orderId}|${paymentId}`).digest('hex');
+
+  it('sahi signature par ok', async () => {
+    const paymentId = 'pay_123';
+    const res = await post(`${baseWithKeys}/razorpay/verify`, {
+      razorpay_order_id: 'order_ABC',
+      razorpay_payment_id: paymentId,
+      razorpay_signature: sign('order_ABC', paymentId),
+    });
+    expect(res.status).toBe(200);
+    expect(res.body.ok).toBe(true);
+    expect(res.body.paymentId).toBe(paymentId);
+  });
+
+  it('galat signature par 400 (koi paid mark nahi hoga)', async () => {
+    const res = await post(`${baseWithKeys}/razorpay/verify`, {
+      razorpay_order_id: 'order_ABC',
+      razorpay_payment_id: 'pay_123',
+      razorpay_signature: 'deadbeef',
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('signature_mismatch');
+  });
+
+  it('adhure fields par 400', async () => {
+    const res = await post(`${baseWithKeys}/razorpay/verify`, { razorpay_payment_id: 'pay_1' });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('missing_signature_fields');
+  });
+
+  it('keys na hone par 501', async () => {
+    const res = await post(`${baseWithoutKeys}/razorpay/verify`, {
+      razorpay_order_id: 'o',
+      razorpay_payment_id: 'p',
+      razorpay_signature: 's',
+    });
+    expect(res.status).toBe(501);
+  });
+});
+
+describe('POST /razorpay/refund', () => {
+  it('invalid refund request reject hota hai', async () => {
+    const res = await post(`${baseWithKeys}/razorpay/refund`, { paymentId: '', amountPaise: 0 });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('invalid_refund_request');
+  });
+
+  it('refund gateway se ho kar aata hai', async () => {
+    upstream.mockResolvedValue(
+      new Response(JSON.stringify({ id: 'rfnd_1', status: 'processed' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    const res = await post(`${baseWithKeys}/razorpay/refund`, {
+      paymentId: 'pay_123',
+      amountPaise: 29900,
+    });
+    expect(res.status).toBe(200);
+    expect(res.body.refundId).toBe('rfnd_1');
+    const [url] = upstream.mock.calls[0] as [string];
+    expect(url).toBe('https://api.razorpay.com/v1/payments/pay_123/refund');
+  });
+});

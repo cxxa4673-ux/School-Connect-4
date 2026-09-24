@@ -47,6 +47,10 @@ export const TABLE_MAP = {
   friends: 'study_friends',
   studyGroups: 'study_groups',
   forumThreads: 'forum_threads',
+  // Book Store (2026-09-24): orders → entitlement → reviews → seller payouts.
+  storeOrders: 'store_orders',
+  storeReviews: 'store_reviews',
+  storePayouts: 'store_payouts',
 } as const;
 
 /**
@@ -276,6 +280,19 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'id', 'userId', 'title', 'body', 'category', 'tags', 'authorName',
     'authorRole', 'authorAvatar', 'createdAt', 'upvotes', 'views', 'isPinned',
     'isResolved', 'replies',
+  ],
+
+  storeOrders: [
+    'id', 'itemId', 'itemTitle', 'buyerId', 'buyerName', 'sellerId',
+    'amountPaise', 'currency', 'status', 'gateway', 'gatewayOrderId',
+    'gatewayPaymentId', 'platformFeePaise', 'sellerEarningPaise',
+    'createdAt', 'updatedAt',
+  ],
+  storeReviews: [
+    'id', 'itemId', 'orderId', 'userId', 'userName', 'rating', 'text', 'createdAt',
+  ],
+  storePayouts: [
+    'id', 'sellerId', 'amountPaise', 'status', 'periodFrom', 'periodTo', 'createdAt',
   ],
 };
 

@@ -1008,6 +1008,19 @@ CREATE TABLE IF NOT EXISTS marketplace_items (
   url text
 );
 
+-- Library (2026-09-24): class -> subject -> chapter browse + school scoping.
+-- Purani rows chalti rahengi (sab nullable, default global audience).
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS subject text;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS description text;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS topics jsonb;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS sections jsonb;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS is_bundled boolean DEFAULT false;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS class_level text;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS chapter text;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS chapter_number integer;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS audience text DEFAULT 'global';
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS school_id text;
+
 ALTER TABLE marketplace_items ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "mi_select_auth" ON marketplace_items;
@@ -5652,3 +5665,116 @@ ALTER TABLE public.preparation_records
 ALTER TABLE public.preparation_records
   ADD CONSTRAINT preparation_records_kind_check
   CHECK (kind IN ('practice','stages','collection','template','reading','goal','session','reset','note'));
+
+-- ============================================================================
+-- BOOK STORE (2026-09-24) — koi bhi teacher/admin apni book bech sake
+-- ============================================================================
+-- Design: paisa hamesha integer "paise" me (₹299 = 29900). Order → entitlement
+-- (student ko access) → review (sirf kharidne wala rating de sakta hai) →
+-- payout (seller ki earning, platform commission ke baad).
+--
+-- Gateway abhi manual/offline hai (UPI/cash par seller panel se "Payment
+-- received" mark). Jab Razorpay/Stripe add hoga to sirf `gateway`/
+-- `gateway_order_id`/`gateway_payment_id` bharne honge — table same rahegi.
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS store_orders (
+  id text PRIMARY KEY,
+  item_id text NOT NULL,
+  item_title text DEFAULT '',
+  buyer_id text NOT NULL,
+  buyer_name text DEFAULT '',
+  seller_id text NOT NULL,
+  amount_paise integer NOT NULL DEFAULT 0,
+  currency text DEFAULT 'INR',
+  status text NOT NULL DEFAULT 'pending',
+  gateway text DEFAULT 'manual',
+  gateway_order_id text,
+  gateway_payment_id text,
+  platform_fee_paise integer NOT NULL DEFAULT 0,
+  seller_earning_paise integer NOT NULL DEFAULT 0,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
+
+-- Purane projects par bhi columns add ho jayein (idempotent).
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS item_title text DEFAULT '';
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS buyer_name text DEFAULT '';
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS currency text DEFAULT 'INR';
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS status text DEFAULT 'pending';
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS gateway text DEFAULT 'manual';
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS gateway_order_id text;
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS gateway_payment_id text;
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS platform_fee_paise integer DEFAULT 0;
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS seller_earning_paise integer DEFAULT 0;
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS updated_at timestamptz DEFAULT now();
+
+CREATE INDEX IF NOT EXISTS store_orders_buyer_idx ON store_orders (buyer_id);
+CREATE INDEX IF NOT EXISTS store_orders_seller_idx ON store_orders (seller_id);
+CREATE INDEX IF NOT EXISTS store_orders_item_idx ON store_orders (item_id);
+
+CREATE TABLE IF NOT EXISTS store_reviews (
+  id text PRIMARY KEY,
+  item_id text NOT NULL,
+  order_id text NOT NULL,
+  user_id text NOT NULL,
+  user_name text DEFAULT '',
+  rating integer NOT NULL DEFAULT 5,
+  text text,
+  created_at timestamptz DEFAULT now()
+);
+
+ALTER TABLE store_reviews ADD COLUMN IF NOT EXISTS user_name text DEFAULT '';
+ALTER TABLE store_reviews ADD COLUMN IF NOT EXISTS text text;
+
+CREATE INDEX IF NOT EXISTS store_reviews_item_idx ON store_reviews (item_id);
+
+CREATE TABLE IF NOT EXISTS store_payouts (
+  id text PRIMARY KEY,
+  seller_id text NOT NULL,
+  amount_paise integer NOT NULL DEFAULT 0,
+  status text NOT NULL DEFAULT 'pending',
+  period_from timestamptz,
+  period_to timestamptz,
+  created_at timestamptz DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS store_payouts_seller_idx ON store_payouts (seller_id);
+
+ALTER TABLE store_orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE store_reviews ENABLE ROW LEVEL SECURITY;
+ALTER TABLE store_payouts ENABLE ROW LEVEL SECURITY;
+
+-- Orders: sirf apne (buyer) ya apni bikri (seller) dikhte hain.
+DROP POLICY IF EXISTS "so_select_own" ON store_orders;
+CREATE POLICY "so_select_own" ON store_orders FOR SELECT
+  TO authenticated USING (buyer_id = auth.uid()::text OR seller_id = auth.uid()::text);
+
+DROP POLICY IF EXISTS "so_insert_buyer" ON store_orders;
+CREATE POLICY "so_insert_buyer" ON store_orders FOR INSERT
+  TO authenticated WITH CHECK (buyer_id = auth.uid()::text);
+
+-- Status update dono kar sakte hain: buyer (payment confirm) aur seller (offline settle).
+DROP POLICY IF EXISTS "so_update_parties" ON store_orders;
+CREATE POLICY "so_update_parties" ON store_orders FOR UPDATE
+  TO authenticated USING (buyer_id = auth.uid()::text OR seller_id = auth.uid()::text)
+  WITH CHECK (buyer_id = auth.uid()::text OR seller_id = auth.uid()::text);
+
+-- Reviews: sab padh sakte hain (store par rating dikhti hai), likhne wala
+-- sirf apne order par — app us se pehle paid order check karti hai.
+DROP POLICY IF EXISTS "sr_select_all" ON store_reviews;
+CREATE POLICY "sr_select_all" ON store_reviews FOR SELECT
+  TO authenticated USING (true);
+
+DROP POLICY IF EXISTS "sr_insert_own" ON store_reviews;
+CREATE POLICY "sr_insert_own" ON store_reviews FOR INSERT
+  TO authenticated WITH CHECK (user_id = auth.uid()::text);
+
+-- Payouts: seller apna record dekh sakta hai; banata admin/payout process hai.
+DROP POLICY IF EXISTS "sp_select_own" ON store_payouts;
+CREATE POLICY "sp_select_own" ON store_payouts FOR SELECT
+  TO authenticated USING (seller_id = auth.uid()::text);
+
+DROP POLICY IF EXISTS "sp_insert_own" ON store_payouts;
+CREATE POLICY "sp_insert_own" ON store_payouts FOR INSERT
+  TO authenticated WITH CHECK (seller_id = auth.uid()::text);

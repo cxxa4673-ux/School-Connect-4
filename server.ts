@@ -38,6 +38,7 @@ import {
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { extractGenerateLinkTokenHash, isDuplicateEmailError } from './src/server/supabaseMint';
+import { createPaymentRouter } from './src/server/paymentRoutes';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
@@ -729,6 +730,12 @@ const testStartLimiter = makeLimiter(
   60 * 1000,
   20,
   'Too many test starts from this address. Please wait a minute and try again.'
+);
+const storePayLimiter = makeLimiter(
+  'rl:store-pay',
+  60 * 1000,
+  20,
+  'Too many payment requests. Please wait a minute and retry.',
 );
 const downloadLimiter = makeLimiter(
   'rl:download',
@@ -1973,6 +1980,20 @@ const ncertBookLimiter = makeLimiter(
   60,
   'Too many book requests. Please wait a minute and retry.',
 );
+/**
+ * Book Store payments — gateway-agnostic. Aaj manual/offline chal raha hai;
+ * RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET env daalte hi wahi live ho jayega
+ * (checkout, signature verify, refund — sab server side taiyar hai).
+ */
+app.use(
+  '/api/payments',
+  createPaymentRouter({
+    requireAuth: requireAppAuth as unknown as (req: Request, res: Response, next: NextFunction) => void,
+    limiter: storePayLimiter,
+    env: envValue,
+  }),
+);
+
 app.get('/api/ncert/book', ncertBookLimiter, async (req: Request, res: Response) => {
   const src = typeof req.query.src === 'string' ? req.query.src : '';
   let url: URL;

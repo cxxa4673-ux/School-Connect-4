@@ -29,16 +29,18 @@ export const ChapterLibraryStrip: React.FC<{
   const { currentUser, marketplaceItems, setCurrentView } = useApp();
 
   const items = useMemo(() => {
-    const authored = new Set(marketplaceItems.map((i) => i.id));
+    // Defensive: context kabhi aadha mock ho (tests) — tab bhi page crash na ho.
+    const authoredItems = Array.isArray(marketplaceItems) ? marketplaceItems : [];
+    const authored = new Set(authoredItems.map((i) => i.id));
     return [
       ...STUDY_REPOSITORY_ITEMS.filter((i) => !authored.has(i.id)),
-      ...marketplaceItems,
+      ...authoredItems,
     ];
   }, [marketplaceItems]);
 
   const forChapter = useMemo(() => {
     const key = chapter.trim().toLowerCase();
-    return visibleLibraryItems(items, currentUser).filter(
+    return visibleLibraryItems(items, currentUser || {}).filter(
       (i) => i.subject === subject && (i.chapter || '').trim().toLowerCase() === key,
     );
   }, [items, currentUser, subject, chapter]);
