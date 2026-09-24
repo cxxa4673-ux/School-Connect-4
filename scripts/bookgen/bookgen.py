@@ -602,9 +602,12 @@ class Book:
         self.y += 10
 
     # ---------- whole chapter ----------
+    EXTRA = {}                       # filled by build_book with the school-book blocks
+
     def render(self, blocks):
         for block in blocks:
             kind = block.get('type')
+
             if kind == 'pagebreak':
                 self.new_page()
             elif kind == 'h1':

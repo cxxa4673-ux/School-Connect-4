@@ -321,6 +321,24 @@ FIX.update({
 })
 
 
+FIX.update({'saath': 'साथ', 'key': 'कुंजी', 'keys': 'कुंजियाँ', 'door': 'दरवाज़ा',
+            'baitho': 'बैठो', 'rakho': 'रखो', 'karo': 'करो'})
+
+
+FIX.update({'pariksha': 'परीक्षा', 'phooldei': 'फूलदेई', 'nirala': 'निराला', 'utsah': 'उत्साह',
+            'parv': 'पर्व', 'chaand': 'चाँद', 'chala': 'चला', 'kahani': 'कहानी', 'kavita': 'कविता'})
+
+
+FIX.update({'rimjhim': 'रिमझिम', 'inspired': 'प्रेरित', 'elective': 'ऐच्छिक', 'electives': 'ऐच्छिक विषय',
+            'compilation': 'संकलन', 'deepakam': 'दीपकम', 'malhar': 'मल्हार', 'kshitij': 'क्षितिज',
+            'kritika': 'कृतिका', 'veena': 'वीणा', 'paath': 'पाठ', 'pathan': 'पठन',
+            'vishayon': 'विषयों', 'shabdon': 'शब्दों', 'sujhav': 'सुझाव', 'kada': 'कदम'})
+
+
+FIX.update({'pe': 'शारीरिक शिक्षा', 'ikaiyan': 'इकाइयाँ', 'ikaiya': 'इकाई', 'kada': 'कदम',
+            'information technology': 'सूचना तकनीक', 'art education': 'कला शिक्षा'})
+
+
 def apply_fix(word, lang='hi'):
     """-> the curated Devanagari spelling, or None if we have no opinion."""
     key = str(word).lower().strip('’\'"“”')

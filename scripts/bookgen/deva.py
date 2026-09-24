@@ -44,11 +44,17 @@ except Exception:                                     # pragma: no cover
 try:
     from deva_english import EN_HI, EN_KEEP, en_to_deva
     from deva_fixups import FIX as CURATED          # hand-checked spellings
+    from deva_titles import EN_TITLE as _EN_TITLE_RAW, title_key
+    EN_TITLE = {title_key(k): v for k, v in _EN_TITLE_RAW.items()}   # whole English phrases
 except Exception:                                     # pragma: no cover
     EN_HI, EN_KEEP = {}, set()
+    EN_TITLE = {}
 
     def en_to_deva(word):
         return word
+
+    def title_key(text):
+        return str(text).lower()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -450,6 +456,34 @@ CANON = {'excel': 'Excel', 'windows': 'Windows', 'powerpoint': 'PowerPoint', 'go
 DROP_WORDS = {'the'}
 
 
+# grammar words: a heading that contains only English + these is still English
+EN_STOP = {'a', 'an', 'the', 'of', 'in', 'on', 'at', 'to', 'and', 'or', 'is', 'are',
+           'its', 'it', 'my', 'our', 'your', 'their', 'this', 'that', 'we', 'us',
+           'they', 'he', 'she', 'you', 'as', 'be', 'by', 'for', 'with', 'no', 'so',
+           'do', 'up', 'if', 'not', 'from', 'into', 'about'}
+
+
+def _strict_english(text):
+    """True when the whole string is English (no roman-Hindi word in it), so a
+    word-by-word conversion would produce nonsense like 'रंग आस-पास उस'."""
+    if any('\u0900' <= ch <= '\u097f' for ch in text):
+        return False
+    words = _WORD_RE.findall(str(text))
+    if len(words) < 2:
+        return False
+    englishish = 0
+    for w in words:
+        k = w.lower()
+        english = k in EN_HI or k in EN_KEEP or k in EN_STOP or _en_ok(k)
+        if english:
+            englishish += 1
+            continue
+        if k in DICT or k in READINGS['hi'] or k in CURATED or k in HINDI_HINT:
+            return False                          # a roman-Hindi word is present
+        return False
+    return englishish == len(words)
+
+
 def _hi_score(word):
     """How likely is this Devanagari spelling to be a real printed word?"""
     z = _zipf()
@@ -484,6 +518,8 @@ def convert_word_hi(word, lang='hi'):
     table = DICT_SA if lang == 'sa' else DICT
     if key in table:
         return table[key]
+    if raw.isupper() and key.isalpha() and (key in EN_KEEP or key in CANON):
+        return CANON.get(key, raw)                     # IT, GK, PDF - acronym first
     if key in EN_HI:
         return EN_HI[key]
     if key in READINGS[lang]:
@@ -634,9 +670,17 @@ def to_deva(text, lang='hi', danda=True, protect_english=True, mode='para'):
     if not any(c.isalpha() for c in text):
         return text
     if mode == 'full':
+        phr = EN_TITLE.get(title_key(text))
+        if phr:
+            return phr
+        if PHRASES and text.strip().lower() in PHRASES:
+            return PHRASES[text.strip().lower()]     # a known whole phrase
+        if _strict_english(text):
+            return text                              # never word-by-word English
         text = _drop_meaning_glosses(text, lang)
         text = re.sub(r'\b(\d+)(st|nd|rd|th)\b', r'\1वाँ', text, flags=re.I)
         text = re.sub(r'\b(\d+)\s?v[ie]\b', r'\1वीं', text)          # 7vi sadi -> 7वीं सदी
+        text = re.sub(r'\s*&\s*', ' और ', text)                       # Health & PE -> और
     segments = []
     if PHRASES:
         pattern = '|'.join(re.escape(k) for k in sorted(PHRASES, key=len, reverse=True))

@@ -33,8 +33,15 @@ import bookgen
 from bookgen import (ACCENT, CONTENT_W, INK, MARGIN_BOTTOM, MARGIN_TOP, MARGIN_X,
                      MUTED, PAGE_H, PAGE_W, RULE, Book, PDF, draw_cover, num, text_width, wrap)
 
-# extra box styles used by school books
+# extra box styles used by school books + the board-exam layer
 bookgen.BOX_STYLES.update({
+    'board': {'fill': (0.94, 0.95, 1.0), 'stroke': (0.22, 0.28, 0.62), 'title': (0.13, 0.17, 0.45)},
+    'intext': {'fill': (0.95, 0.98, 1.0), 'stroke': (0.16, 0.45, 0.68), 'title': (0.08, 0.28, 0.46)},
+    'pyq': {'fill': (1.0, 0.97, 0.90), 'stroke': (0.80, 0.52, 0.10), 'title': (0.52, 0.33, 0.02)},
+    'mistake': {'fill': (1.0, 0.95, 0.95), 'stroke': (0.78, 0.24, 0.22), 'title': (0.58, 0.13, 0.12)},
+    'formula': {'fill': (0.94, 0.98, 0.97), 'stroke': (0.10, 0.48, 0.44), 'title': (0.04, 0.30, 0.28)},
+    'revision': {'fill': (0.96, 0.98, 0.93), 'stroke': (0.42, 0.58, 0.18), 'title': (0.25, 0.36, 0.08)},
+    'case': {'fill': (0.97, 0.96, 0.99), 'stroke': (0.44, 0.32, 0.66), 'title': (0.28, 0.19, 0.52)},
     'question': {'fill': (0.95, 0.94, 1.0), 'stroke': (0.42, 0.31, 0.78), 'title': (0.28, 0.19, 0.58)},
     'keywords': {'fill': (0.94, 0.97, 1.0), 'stroke': (0.20, 0.52, 0.72), 'title': (0.10, 0.33, 0.50)},
     'remember': {'fill': (0.96, 0.98, 0.93), 'stroke': (0.45, 0.62, 0.20), 'title': (0.28, 0.40, 0.10)},
@@ -43,20 +50,201 @@ bookgen.BOX_STYLES.update({
 
 SHAPES = ('ball', 'apple', 'star', 'flower', 'kite', 'leaf', 'pencil', 'mango')
 
+# Subject-wise accent colour: a real school book changes its colour by subject,
+# and it helps the reader tell one book from another.  Kept muted (not "colourful").
+SUBJECT_ACCENTS = {
+    'science': (0.11, 0.42, 0.36), 'physics': (0.12, 0.34, 0.52),
+    'chemistry': (0.52, 0.24, 0.36), 'biology': (0.16, 0.42, 0.22),
+    'mathematics': (0.16, 0.36, 0.60), 'maths': (0.16, 0.36, 0.60),
+    'social science': (0.48, 0.30, 0.16), 'sst': (0.48, 0.30, 0.16),
+    'geography': (0.14, 0.40, 0.44), 'history': (0.46, 0.26, 0.14),
+    'economics': (0.40, 0.36, 0.12), 'english': (0.36, 0.24, 0.50),
+    'hindi': (0.52, 0.18, 0.20), 'sanskrit': (0.44, 0.30, 0.10),
+    'evs': (0.18, 0.44, 0.32), 'computer': (0.20, 0.32, 0.46),
+    'school subjects': (0.28, 0.30, 0.44), 'fun & skills': (0.44, 0.24, 0.40),
+}
+
+
+def set_accent(subject):
+    """Pick the book's accent colour from its subject (falls back to the default)."""
+    global ACCENT
+    sub = str(subject or '').strip().lower()
+    # longest (most specific) key first: 'Social Science' must not match 'science'
+    for key in sorted(SUBJECT_ACCENTS, key=len, reverse=True):
+        if key in sub:
+            ACCENT = SUBJECT_ACCENTS[key]
+            return ACCENT
+    return ACCENT
+
 # --- UI strings (the bits that live in code, not in the chapter JSON) --------
 # The Devanagari driver fills this in so a Hindi book says "पाठ 3" and
 # "अभ्यास" instead of "Chapter 3" / "Abhyas".
 UI = {}
+
+# CBSE prints the same four assertion-reason options in every paper
+AR_OPTIONS = [
+    'Dono assertion aur reason sahi hain, aur reason assertion ki sahi vyakhya hai.',
+    'Dono sahi hain, par reason assertion ki sahi vyakhya nahi hai.',
+    'Assertion sahi hai, par reason galat hai.',
+    'Assertion galat hai, par reason sahi hai.',
+]
 
 
 def t(s):
     return UI.get(s, s)
 
 
+def mark_words(n):
+    """(2 marks) / (1 mark) - a printed book spells it out."""
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        return str(n)
+    unit_word = t('marks')
+    if unit_word == 'marks':            # English UI
+        return '%d %s' % (n, 'mark' if n == 1 else 'marks')
+    return '%d %s' % (n, unit_word)
+
+
 class SchoolBook(Book):
     """Book + the block types a real school textbook uses."""
 
     # ---------- extra blocks ----------
+
+    # ---------- board-exam blocks (classes 9-12) ----------
+    def board_focus(self, block):
+        """What the chapter is worth in the board paper, and how it is asked."""
+        rows = []
+        if block.get('unit'):
+            rows.append(('Unit / kshetra', block['unit']))
+        if block.get('marks'):
+            rows.append(('Ank (weightage)', block['marks']))
+        if block.get('asked'):
+            rows.append(('Paper me kaise aata hai', block['asked']))
+        if block.get('tip'):
+            rows.append(('Tip', block['tip']))
+        self.box('board', block.get('title', 'Board ki nazar me'), '', items=['%s: %s' % r for r in rows])
+
+    def in_text(self, block):
+        """In-text questions, answered where they are asked - as a real book box.
+
+        NCERT prints these in the middle of the prose in a ruled box; keeping
+        them boxed (in the book's subject colour) also makes them easy to find
+        while revising.
+        """
+        items = block.get('items', [])
+        pad = 11
+        size = self.body_size - 0.6
+        inner = CONTENT_W - 2 * pad
+        q_lines, a_lines = [], []
+        for it in items:
+            q_lines.append(wrap('%s. %s' % (t('Prashn'), it.get('q', '')), size, 'TB', inner - 16))
+            a_lines.append(wrap(t('Uttar') + ': ' + str(it.get('a', '')), size - 0.4, 'TI', inner - 20)
+                               if it.get('a') else [])
+        height = pad + 16
+        for q, a in zip(q_lines, a_lines):
+            height += len(q) * (size + 4.2) + len(a) * (size + 3.4) + 7
+        height += pad - 4
+        if height > PAGE_H - MARGIN_TOP - MARGIN_BOTTOM - 20:
+            self._in_text_plain(block)              # too tall for one page: no box
+            return
+        self.need(height + 10)
+        top = self.y
+        tint = tuple(min(1.0, c + (1 - c) * 0.90) for c in ACCENT)
+        self.pdf.round_rect(MARGIN_X, top, CONTENT_W, height, 7, fill=tint, stroke=ACCENT, line=0.9)
+        self.pdf.rect(MARGIN_X, top, 3.6, height, fill=ACCENT)
+        self.y = top + pad + 9
+        self.pdf.text(MARGIN_X + pad, self.y, 10.4, 'HB', block.get('title', 'Paath ke beech sawaal').upper(), ACCENT)
+        self.y += 15
+        for q, a in zip(q_lines, a_lines):
+            for line in q:
+                self.pdf.text(MARGIN_X + pad + 3, self.y, size, 'TB', line, INK)
+                self.y += size + 4.2
+            for line in a:
+                self.pdf.text(MARGIN_X + pad + 13, self.y, size - 0.4, 'TI', line, MUTED)
+                self.y += size + 3.4
+            self.y += 7
+        self.y = top + height + 12
+
+    def _in_text_plain(self, block):
+        """Fallback for an over-long group: heading + questions, no box."""
+        self.heading(block.get('title', 'Paath ke beech sawaal'), 3)
+        size = self.body_size - 0.6
+        for it in block.get('items', []):
+            self.need(30)
+            for line in wrap('%s. %s' % (t('Prashn'), it.get('q', '')), size, 'TB', CONTENT_W):
+                self.pdf.text(MARGIN_X, self.y, size, 'TB', line, INK)
+                self.y += size + 4
+            if it.get('a'):
+                for line in wrap(t('Uttar') + ': ' + str(it['a']), size - 0.4, 'TI', CONTENT_W - 12):
+                    self.pdf.text(MARGIN_X + 12, self.y, size - 0.4, 'TI', line, MUTED)
+                    self.y += size + 3.4
+            self.y += 5
+
+    def pyq_block(self, block):
+        self.heading(block.get('title', 'Board me aise poochha jaata hai'), 3)
+        size = self.body_size - 0.6
+        for i, it in enumerate(block.get('items', []), 1):
+            tag = ' [%s]' % mark_words(it.get('marks', 1))
+            self.need(30)
+            for line in wrap('%s. %s%s' % (t('Prashn'), it.get('q', ''), tag), size, 'TB', CONTENT_W):
+                self.pdf.text(MARGIN_X, self.y, size, 'TB', line, INK)
+                self.y += size + 4
+            if it.get('a'):
+                for line in wrap(t('Uttar') + ': ' + str(it['a']), size - 0.4, 'TI', CONTENT_W - 12):
+                    self.pdf.text(MARGIN_X + 12, self.y, size - 0.4, 'TI', line, MUTED)
+                    self.y += size + 3.4
+            self.y += 5
+
+    def mistakes_block(self, block):
+        self.box('mistake', block.get('title', 'Yahan galti hoti hai'), '', items=block.get('items'))
+
+    def formula_block(self, block):
+        self.box('formula', block.get('title', 'Yaad rakhne wale sutra'), '', items=block.get('items'))
+
+    def revision_block(self, block):
+        """'Ek nazar me' - a compact revision table before the exam."""
+        self.heading(block.get('title', 'Ek nazar me'), 3)
+        rows = block.get('rows', [])
+        head = block.get('head') or ['Bindu', 'Yaad rakhne wali baat']
+        self.table(head, rows, block.get('widths'))
+
+    def case_block(self, block):
+        """A case/source-based question (board Section E)."""
+        self.box('case', '%s (%s)' % (block.get('title', t('Case adharit prashn')),
+                                      mark_words(block.get('marks', 4))), block.get('passage', ''))
+        size = self.body_size - 0.6
+        for i, sub in enumerate(block.get('sub', []), 1):
+            label = '(%s) %s  [%s]' % ('abc'[i - 1] if i <= 3 else str(i), sub.get('q', ''),
+                                       mark_words(sub.get('marks', 1)))
+            self.need(26)
+            for line in wrap(label, size, 'TB', CONTENT_W):
+                self.pdf.text(MARGIN_X, self.y, size, 'TB', line, INK)
+                self.y += size + 4
+            self.y += 2
+        self.y += 4
+
+    def assertion_items(self, items):
+        """Assertion-Reason: printed with the four standard board options."""
+        size = self.body_size - 0.6
+        for i, it in enumerate(items, 1):
+            self.need(58)
+            for line in wrap('%s%d. %s' % (t('Prashn'), i, it.get('q', '')), size, 'TB', CONTENT_W):
+                self.pdf.text(MARGIN_X, self.y, size, 'TB', line, INK)
+                self.y += size + 4
+            for label, text in (('Assertion (A)', it.get('q', '')), ('Reason (R)', it.get('reason', ''))):
+                if not text:
+                    continue
+                for line in wrap('%s: %s' % (label, text), size - 0.4, 'T', CONTENT_W - 12):
+                    self.pdf.text(MARGIN_X + 12, self.y, size - 0.4, 'T', line, INK)
+                    self.y += size + 3.4
+            for j, opt in enumerate(UI.get('ar_options') or AR_OPTIONS):
+                for line in wrap('(%s) %s' % ('abcd'[j], opt), size - 0.6, 'T', CONTENT_W - 24):
+                    self.pdf.text(MARGIN_X + 24, self.y, size - 0.6, 'T', line, MUTED)
+                    self.y += size + 3
+            self.y += 6
+
+
     def question_box(self, block):
         self.box('question', block.get('title', 'Socho aur batao'), block.get('text', ''), items=block.get('items'))
 
@@ -103,11 +291,27 @@ class SchoolBook(Book):
             return
         for section in block.get('sections', []):
             if section.get('name'):
-                self.heading(section['name'], 3)
+                name = section['name']
+                if section.get('marks'):
+                    name = '%s  (%s)' % (name, mark_words(section['marks']))
+                self.heading(name, 3)
             if section.get('type') == 'mcq':
                 self.mcq_block(section.get('items', []))
+            elif section.get('type') == 'ar':
+                self.assertion_items(section.get('items', []))
+            elif section.get('type') == 'case':
+                for c in section.get('items', []):
+                    self.case_block(c)
             else:
-                self.bullets([self._qt(i) for i in section.get('items', [])], numbered=True, size=self.body_size - 1.0)
+                size = self.body_size - 1.0
+                for i, item in enumerate(section.get('items', []), 1):
+                    marks = item.get('marks') if isinstance(item, dict) else None
+                    tag = '  [%s]' % mark_words(marks) if marks else ''
+                    for line in wrap('%d. %s%s' % (i, self._qt(item), tag), size, 'TB', CONTENT_W - 14):
+                        self.need(18)
+                        self.pdf.text(MARGIN_X + 14, self.y, size, 'TB', line, INK)
+                        self.y += size + 4.4
+                    self.y += 4
 
     def collect_answers(self, chapter):
         """Every question that carries its own answer lands in the chapter answer key."""
@@ -127,7 +331,14 @@ class SchoolBook(Book):
                         if isinstance(idx, int) and 0 <= idx < len(opts):
                             out.append('%s%d. (%s) %s' % (letter, qi, 'abcd'[idx], str(opts[idx])[:70]))
                     elif item.get('a'):
-                        out.append('%s%d. %s' % (letter, qi, str(item['a'])))
+                        mark = item.get('marks')
+                        tag = ' (%s)' % mark if mark else ''
+                        out.append('%s%d.%s %s' % (letter, qi, tag, str(item['a'])))
+                    if item.get('sub'):                      # case-based question
+                        for k, sub in enumerate(item['sub'], 1):
+                            if sub.get('a'):
+                                out.append('%s%d(%s) (%s) %s' % (letter, qi, 'abc'[k - 1] if k <= 3 else k,
+                                                                 sub.get('marks', 1), sub['a']))
         return out
 
     def objects(self, block):
@@ -249,7 +460,11 @@ class SchoolBook(Book):
 
     # ---------- dispatch ----------
     EXTRA = {'qbox': 'question_box', 'keywords': 'word_bank', 'exercise': 'exercise',
-             'objects': 'objects', 'numberline': 'number_line', 'clock': 'clock'}
+             'objects': 'objects', 'numberline': 'number_line', 'clock': 'clock',
+             # board-exam layer (classes 9-12)
+             'boardfocus': 'board_focus', 'intext': 'in_text', 'pyq': 'pyq_block',
+             'mistakes': 'mistakes_block', 'formula': 'formula_block',
+             'revision': 'revision_block', 'case': 'case_block'}
 
     def render_block(self, block):
         kind = block.get('type')
@@ -379,8 +594,10 @@ LAST_BOOK = None          # the book object of the last build (for QA)
 
 
 def _build(manifest, out_path, page_map=None):
-    global LAST_BOOK
     manifest = json.load(open(manifest))
+    set_accent(manifest.get('book', {}).get('subject', ''))
+    bookgen.ACCENT = ACCENT
+    global LAST_BOOK
     meta = dict(manifest['book'])
     meta.setdefault('bookTitle', '%s %s' % (meta.get('classLabel', ''), meta.get('subject', '')))
     meta.setdefault('series', 'School-Connect Books')

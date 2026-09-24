@@ -24,6 +24,7 @@ Usage
 """
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -51,6 +52,7 @@ SKIP_KEYS = {'type', 'kind', 'shape', 'level', 'slug', 'answer', 'from', 'to', '
 # code-side strings that need a Devanagari edition too
 UI_HI = {
     'Chapter %s': 'पाठ %s',
+    'marks': 'अंक',
     'Jawab - Answer key': 'उत्तर - उत्तर कुंजी',
     'Index / Contents': 'अनुक्रमणिका',
     'How to use this book': 'इस पुस्तक का उपयोग कैसे करें',
@@ -97,6 +99,22 @@ FULL_MODE = ('hi', 'sa')
 
 
 SECTION_LETTERS = 'कखगघङचछज'
+
+
+BRACKET = re.compile(r'\s*[\(\[]([^()\[\]]+)[\)\]]\s*$')
+
+
+def _dedupe_title(ch):
+    """'लेखाशास्त्र (लेखाशास्त्र)' -> 'लेखाशास्त्र'."""
+    t = ch.get('chapterTitle')
+    if not isinstance(t, str):
+        return ch
+    m = BRACKET.search(t)
+    if m:
+        main = t[:m.start()].strip()
+        if main and main.split(':')[-1].strip() == m.group(1).strip():
+            ch['chapterTitle'] = main
+    return ch
 
 
 def _prune_tables(ch, lang):
@@ -148,6 +166,7 @@ def convert_chapter(ch, lang):
     if lang in FULL_MODE:
         _fix_section_names(out, lang)
         _prune_tables(out, lang)
+        _dedupe_title(out)
     return out
 
 

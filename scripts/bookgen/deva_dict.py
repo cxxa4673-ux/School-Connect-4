@@ -1030,3 +1030,7 @@ PHRASES.update({
     'food chain': 'खाद्य-शृंखला', 'life cycle': 'जीवन-चक्र', 'first aid': 'प्राथमिक उपचार',
     'computer lab': 'कंप्यूटर कक्ष', 'science lab': 'विज्ञान प्रयोगशाला', 'library book': 'पुस्तकालय पुस्तक',
 })
+
+PHRASES.update({
+    'se door raho': 'से दूर रहो', 'se door': 'से दूर', 'door raho': 'दूर रहो',
+})
