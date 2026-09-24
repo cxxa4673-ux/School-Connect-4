@@ -15,16 +15,6 @@
    "text": "Accountancy (Lekhashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: accountancy (lekhashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan."
   },
@@ -41,16 +31,6 @@
    "text": "Lekha vidhi (double entry): har vyavhar ke do paksh - debit aur credit."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: accountancy (lekhashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Lekha-pustika (books): journal, ledger, trial balance."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Bharat me accounting ke niyam - ICAI aur accounting standards."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Double entry system kya hai?",
-    "Journal aur ledger me farak?",
-    "Trial balance ka fayda?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Double entry system kya hai?",
+    "Journal aur ledger me farak?",
+    "Trial balance ka fayda?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Pocket cash book",
@@ -123,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Capital",
-     "vyapari ka paisa"
-    ],
-    [
-     "Debit",
-     "jo aata hai (dr.)"
-    ],
-    [
-     "Credit",
-     "jo jaata hai (cr.)"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan.\nKaaran (R): Exam me entry likhna aur balance milana - sabse zyada marks.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai.\nKaaran (R): Class 11 me important: journal, ledger, trial balance, banks, aur rectification.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Basic shabdaavali: capital, drawings, assets, liabilities, revenue, expense.\nKaaran (R): Lekha vidhi (double entry): har vyavhar ke do paksh - debit aur credit.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Asset aur liability me farak.",
@@ -223,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Capital - vyapari ka paisa; Debit - jo aata hai (dr.); Credit - jo jaata hai (cr.)",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Capital ka matlab kya hai?",
-         "a": "vyapari ka paisa"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Debit ka matlab kya hai?",
-         "a": "jo aata hai (dr.)"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne ek hafte ke kharch ka cash book banao (5 line).",
-       "a": "Apne shabdon me likho: Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan. Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Rupaye 50,000 se vyapar shuru - journal entry likho.",
@@ -277,8 +233,44 @@
        "a": "Arithmetic check, ledger accuracy, statement base."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Accountancy (Lekhashastra)",
+       "passage": "Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan. Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat me accounting ke niyam - ICAI aur accounting standards.",
+         "a": "Bharat me accounting ke niyam - ICAI aur accounting standards."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Capital ke liye kya diya gaya hai?",
+         "a": "vyapari ka paisa"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ek hafte ke kharch ka cash book banao (5 line).",
+       "a": "Apne shabdon me likho: Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan. Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

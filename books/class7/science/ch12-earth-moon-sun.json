@@ -15,12 +15,54 @@
    "text": "Din-raat, mahine aur saal - teen aakashiya jismo ka khel!"
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-night-owl.jpg",
+   "caption": "Ullu raat ko jaagta hai - chanda aur taaron ke beech.",
+   "frac": 0.74
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chaand prithvi ke ________ taraf 27.3 din me ghoomta hai.",
+     "a": "chaaron"
+    },
+    {
+     "q": "Table dekhkar batao: Sooraj-gahan ka kaun beech me kya hai?",
+     "a": "chaand"
+    },
+    {
+     "q": "Sahi ya galat batao: Saur-mandla ke 8 grah sooraj ke chaaron taraf ghoomte hain - Budh, Shukra, Prithvi, Mangal, Brihaspati, Shani, Arun (Uranus), Varun (Neptune).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Prithvi apni dhuri (axis) par ghoomti hai - 24 ghante me ek chakkar. Isse din aur raat hote hain."
   },
   {
    "type": "p",
    "text": "Prithvi sooraj ke chaaron taraf ghoomti hai - 365¼ din me ek chakkar. Isse saal banta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chaand ka apna roshni nahi - wo sooraj ki roshni palat kar ________ hai.",
+     "a": "dikhata"
+    },
+    {
+     "q": "Sahi ya galat batao: Sooraj-gahan (solar eclipse) me chaand sooraj aur prithvi ke beech aa jaata hai; chandra-gahan me prithvi beech me.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -37,12 +79,6 @@
   {
    "type": "p",
    "text": "Saur-mandla ke 8 grah sooraj ke chaaron taraf ghoomte hain - Budh, Shukra, Prithvi, Mangal, Brihaspati, Shani, Arun (Uranus), Varun (Neptune)."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-night-owl.jpg",
-   "caption": "Ullu raat ko jaagta hai - chanda aur taaron ke beech.",
-   "frac": 0.74
   },
   {
    "type": "table",
@@ -133,6 +169,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Saur-mandla ke 8 grahon ke naam likho.",
@@ -146,6 +183,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Din-raat aur saal kaise bante hain - 5 line me likho.",

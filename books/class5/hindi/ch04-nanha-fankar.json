@@ -15,6 +15,22 @@
    "text": "Nanha Fankar (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nanha ________ (chhota kalakar) apni kala dikhata hai.",
+     "a": "fankar"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka bhav: hausla aur kala ka samman.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Nanha fankar (chhota kalakar) apni kala dikhata hai."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Aatm-vishwas (self-confidence) ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ umar me bada kaam - mehnat se.",
+     "a": "Chhoti"
+    },
+    {
+     "q": "Sahi ya galat batao: Kala se khushi aur pehchaan milti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Aatm-vishwas ka matlab likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek chhote kalakar ki kahani likho (5 line).",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apni koi ek kala dikhao (gaana, naach, chitr) - likho kaisa laga.",

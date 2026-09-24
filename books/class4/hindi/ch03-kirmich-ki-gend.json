@@ -15,6 +15,22 @@
    "text": "Kirmich ki Gend (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kirmich (school) me ________ ne gend kho di - phir nayi gend bana li.",
+     "a": "bachchon"
+    },
+    {
+     "q": "Sahi ya galat batao: Atm-nirbhar (self-reliant) hone ki seekh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kirmich (school) me bachchon ne gend kho di - phir nayi gend bana li."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Khel me vyavastha (system) aur sahyog (cooperation) ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Purani gend kachre me se nahi mili, to ________ ne khud banayi.",
+     "a": "bachchon"
+    },
+    {
+     "q": "Sahi ya galat batao: Nuksaan (loss) ke baad haar na maanna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sahyog ka matlab likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bachchon ne gend kaise banayi - 5 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Purani cheez se ek naya khel ka saamaan banao (maata-pita ki madad se).",

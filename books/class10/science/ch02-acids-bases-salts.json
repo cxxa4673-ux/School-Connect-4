@@ -15,24 +15,33 @@
    "text": "Khatta, kadwa aur pH - rasayan ka rozana kaam."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 1 - Chemical Substances (Nature and Behaviour): 25 marks ka bhaag",
+   "marks": "Har saal 2-3 sawaal (1 ank MCQ/AR + 2 ya 3 ank) aur ek case study",
+   "asked": "pH ka mahatva, indikator, neutralisation, baking soda/washing soda/plaster of paris ke formula aur upyog, chlor-alkali process",
+   "tip": "pH ka number aur uske rozmarra ke udaharan (dant, acid rain, pet) yaad rakho - is ek topic se har saal sawaal aata hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, assertion-reason, pH questions, salt ke naam-upyog, case study ke prashn aate hain.",
-    "Zaroori: pH ka matlab aur rozana jeevan me istemaal, mahatvapurn salt (baking soda, washing soda, POP), udasinikaran abhikriya, water of crystallisation",
-    "Board me marks: 7-8"
+    {
+     "q": "Khaali sthaan bharo: Aml (acid) ________ hota hai aur neele lakmus ko laal karta hai; kshaar (base) kadwa aur laal lakmus ko neela karta hai.",
+     "a": "khatta"
+    },
+    {
+     "q": "Table dekhkar batao: Bleaching powder ka formula kya hai?",
+     "a": "CaOCl2"
+    },
+    {
+     "q": "Sahi ya galat batao: Garam karne par ye paani nikal jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "lines": [
-    [
-     "Unit",
-     "Unit I - Chemical Substances: Nature and Behaviour"
-    ],
-    [
-     "Marks in paper",
-     "7-8"
-    ]
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -49,11 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Aml aur kshaar me do antar likho.",
-    "Ghar me milne wale prakritik indicators ke naam batao."
-   ]
+    {
+     "q": "Khaali sthaan bharo: Indicators: lakmus, methyl orange, ________; prakritik indicators - haldi, litmus (lichen se), gulab ki pankhuri.",
+     "a": "phenolphthalein"
+    },
+    {
+     "q": "Sahi ya galat batao: Water of crystallisation: salt ke formula me juda hua nishchit jal anu - jaise CuSO4.5H2O (neela).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -66,15 +82,6 @@
   {
    "type": "p",
    "text": "Mahatav ke salt: bleaching powder (CaOCl2), baking soda (NaHCO3), washing soda (Na2CO3.10H2O), plaster of Paris (CaSO4.1/2H2O), common salt (NaCl)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Tumhare pet me acid zyada ban jaaye to kya karoge?",
-    "Kapde par aml gir jaaye to turant kya karna chahiye?"
-   ]
   },
   {
    "type": "p",
@@ -142,60 +149,118 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "mistake",
+   "type": "mistakes",
    "title": "Yahan galti hoti hai",
    "items": [
-    "pH aur pOH ko mix karna - pH + pOH = 14 yaad rakho.",
-    "Plaster of Paris ka formula CaSO4.2H2O likh dena - sahi hai CaSO4.1/2H2O (hemihydrate).",
-    "Weak aur strong acid ko dilute/concentrated se mix karna - ye alag baatein hain."
-   ]
+    "Acid ko paani me daalne ke bajay paani ko acid me daalna - bhautik suraksha ka usool bhoolna mat: ACID ko paani me, hamesha.",
+    "pH paper ko ghol me doobana - use ghol par sirf sehlana chahiye (contamination se galat rang).",
+    "Baking soda aur washing soda ke formula aage-peeche likh dena: baking soda NaHCO3, washing soda Na2CO3.10H2O.",
+    "Plaster of Paris ko do-baari giroh kar likh dena: aadha paani (CaSO4.1/2H2O), poora paani CaSO4.2H2O hone se POP jam jaata hai.",
+    "Plaster of paris aur cement ke upyog mila dena."
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formulae aur definitions",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "HCl(aq) -> H+(aq) + Cl-(aq)   (acid sirf jal me)",
+    "NaOH(aq) -> Na+(aq) + OH-(aq)   (base)",
+    "NaOH + HCl -> NaCl + H2O   (neutralisation)",
+    "Baking soda: NaHCO3  |  Washing soda: Na2CO3.10H2O",
+    "Bleaching powder: Ca(OCl)Cl  |  POP: CaSO4.1/2H2O",
+    "Chlor-alkali: 2NaCl(aq) + 2H2O(l) --bijli--> 2NaOH(aq) + Cl2(g) + H2(g)",
+    "pH: 7 neutral, 7 se kam acid, 7 se zyada base"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Strong acid",
+     "HCl, H2SO4, HNO3 - paani me poora ionise"
+    ],
+    [
+     "Weak acid",
+     "CH3COOH, H2CO3 - halka ionise"
+    ],
+    [
+     "Indicators",
+     "litmus, methyl orange, phenolphthalein"
+    ],
+    [
+     "Olfactory indicator",
+     "vanaspati tel se bane - pyaz ki gandh wale indikator"
+    ],
+    [
+     "pH ka matlab",
+     "H+ ion ki sadrata ka map - pH paper / universal indikator"
+    ],
+    [
+     "pH 7 se kam",
+     "Neem, sirka, doodhiya dahi, tamatar, Coca-Cola"
+    ],
+    [
+     "pH 7 se zyada",
+     "sabun, soap, baking soda, milk of magnesia"
+    ],
+    [
+     "Dant ka kyadnapn",
+     "pH 5.5 se kam par enamel corrode; toothpast halka basic (pH ~8)"
+    ],
     [
      "Baking soda",
-     "NaHCO3 - cake, antacid, soda-acid fire extinguisher"
+     "NaHCO3 - sodhe ki tarah, antacid, CO2 ke liye"
     ],
     [
      "Washing soda",
-     "Na2CO3.10H2O - safai, glass, paani ki kathorta hatana"
+     "Na2CO3.10H2O - kapda dhone, kanch saaf, paani ki kathorta hatana"
+    ],
+    [
+     "POP",
+     "CaSO4.1/2H2O - plaster, tooti haddi jodna, khilone"
     ],
     [
      "Bleaching powder",
-     "CaOCl2 - paani saaf, kapda safed"
-    ],
-    [
-     "Plaster of Paris",
-     "CaSO4.1/2H2O - tootey haddi ka plaster, khilone"
-    ],
-    [
-     "pH range",
-     "0-14: 7 se kam amliya, 7 udaseen, 7 se zyada kshareeya"
-    ],
-    [
-     "Water of crystallisation",
-     "CuSO4.5H2O neela - garam karne par safed ho jaata hai"
+     "Ca(OCl)Cl - paani saaf karne, kapde safed karne, oxidising agent"
     ]
-   ]
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Salt ke naam ke saath uska formula likho - 'washing soda (Na2CO3.10H2O)' - aise likhne par poore ankh milte hain."
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Ek namak X, jo ek strong acid aur strong base se bana hai, paani me ghul kar pH 7 deta hai. X ka naam batao aur samikaran likho.",
+     "a": "NaCl (2 marks); NaOH + HCl -> NaCl + H2O. Kyunki dono strong hain, ghol neutral hai.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Plaster of Paris ka formula likho. (b) Ek upyog likho. (c) Isse paani ke sampark me kyun nahi rakhte?",
+     "a": "(a) CaSO4.1/2H2O. (b) Tooti haddi par plaster / khilone / sajjan. (c) Paani milne par CaSO4.2H2O banata hai aur jam jaata hai.",
+     "marks": 2
+    },
+    {
+     "q": "Neem ke ras ka pH 2 hai. Iska matlab samjhao aur batao is ghol me pheynolphthein ka rang kya hoga.",
+     "a": "pH 2 means strong acidic - H+ ion bahut zyada. Phenolphthalein rangheen rehta hai (base me pink hota hai).",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -246,85 +311,50 @@
      ]
     },
     {
-     "name": "Section B. Assertion-Reason",
-     "marks": "1",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
      "type": "ar",
      "items": [
       {
-       "q": "Assertion (A): Neela lakmus amliya ghol me laal ho jaata hai.   Reason (R): Aml (acid) hydrogen ion (H+) deta hai jo lakmus ka rang badal deta hai.",
+       "q": "Abhikathan (A): Aml (acid) khatta hota hai aur neele lakmus ko laal karta hai; kshaar (base) kadwa aur laal lakmus ko neela karta hai.\nKaaran (R): Garam karne par ye paani nikal jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
-        "Dono galat hain"
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Assertion (A): Baking soda ka formula NaHCO3 hai aur ye cake ko foolata hai.   Reason (R): Garne par NaHCO3 se CO2 gas nikalti hai jo aate ko foola deti hai.",
+       "q": "Abhikathan (A): Indicators: lakmus, methyl orange, phenolphthalein; prakritik indicators - haldi, litmus (lichen se), gulab ki pankhuri.\nKaaran (R): Water of crystallisation: salt ke formula me juda hua nishchit jal anu - jaise CuSO4.5H2O (neela).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
-        "Dono galat hain"
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Assertion (A): Washing soda ka rasayanik naam sodium carbonate decahydrate hai.   Reason (R): Washing soda ka formula Na2CO3.10H2O hai.",
+       "q": "Abhikathan (A): pH 0-14: 7 se kam amliya, 7 udaseen, 7 se zyada kshareeya.\nKaaran (R): pH ka istemaal - mitti, pet, dant, jale hue sthal.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
        "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
-        "Dono galat hain"
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
-      },
-      {
-       "q": "Assertion (A): pH 7 se kam hona kshareeya ghol ka lakshan hai.   Reason (R): pH 7 se kam hona amliya ghol ka lakshan hai aur pH 7 se zyada kshareeya ka.",
-       "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
-        "A sahi hai, R galat hai",
-        "Dono galat hain"
-       ],
-       "answer": 2
-      }
-     ],
-     "instruction": "Dono kathan padho aur sahi vikalp chuno."
-    },
-    {
-     "name": "Section C. Bahut chhote uttar",
-     "marks": "1",
-     "items": [
-      {
-       "q": "Udaseen (neutral) ghol ka pH kitna hota hai?",
-       "a": "7."
-      },
-      {
-       "q": "Plaster of Paris ka formula likho.",
-       "a": "CaSO4.1/2H2O (calcium sulphate hemihydrate)."
-      },
-      {
-       "q": "Ek prakritik indicator ka naam likho.",
-       "a": "Haladi (turmeric) ya litmus (lichen se)."
+       "answer": 1,
+       "type": "ar"
       }
      ]
     },
     {
-     "name": "Section D. Sankhyatmak prashn",
-     "marks": "2-3",
-     "items": [
-      {
-       "q": "Ek ghol ka pH 4 hai. Iska [H+] ka maan kitna hoga aur ghol amliya hai ya kshareeya?",
-       "a": "pH = 4 matlab [H+] = 10^-4 mol/L; pH 7 se kam hai, isliye amliya."
-      }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
-    },
-    {
-     "name": "Section E. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Neutralisation abhikriya ka ek samikaran likho.",
@@ -345,88 +375,9 @@
      ]
     },
     {
-     "name": "Section F. Laghu uttariya prashn",
-     "marks": "3",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
-      {
-       "q": "Amasay me HCl zyada ban jaaye to kya hota hai aur antacid kaise kaam karta hai?",
-       "a": "Acid ki jalan (acidity) hoti hai; antacid ek kshaar hai (jaise Mg(OH)2) jo HCl ko udaseen kar deta hai: Mg(OH)2 + 2HCl -> MgCl2 + 2H2O."
-      },
-      {
-       "q": "Bleaching powder ke do upyog likho aur uske formula me maujud tatva batao.",
-       "a": "Paani saaf karna, kapde ko safed karna. Formula CaOCl2 - calcium, oxygen aur chlorine."
-      },
-      {
-       "q": "Prakritik indicator banane ki vidhi likho (haladi ya gulab ki pankhuri ke saath).",
-       "a": "Haladi ko pee kar paste banaao, kapde par lagao aur us par kshaar ki boond daalo - rang laal ho jaata hai."
-      }
-     ]
-    },
-    {
-     "name": "Section G. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Ek kisan apni mitti ka pH check karvaata hai; report me pH 5.2 likha hai. Kheti ke liye aadarsh pH 6.5 se 7.5 ke beech hota hai. Kisan mitti me chuna (lime, CaO/Ca(OH)2) milata hai.",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Mitti ka pH kis prakar ki hai?",
-         "a": "Amliya (acidic), kyunki pH 5.2 < 7."
-        },
-        {
-         "label": "(b)",
-         "q": "Chuna milane se pH par kya asar padega?",
-         "a": "Chuna kshaar hai, isliye pH badhega aur mitti udaseen ke paas aayegi."
-        },
-        {
-         "label": "(c)",
-         "q": "Mitti ka pH kam hone par paudhon ko kya dikkat hoti hai?",
-         "a": "Paudhe poshak tatva theek se nahi le paate aur upaj ghat jaati hai."
-        },
-        {
-         "label": "(d)",
-         "q": "Plant me pH ka istemaal ek aur jagah likho.",
-         "a": "Amashaya me HCl ki jaanch, ya dant ka pH 5.5 se kam na hone dena."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section H. Prayog / practical adharit prashn",
-     "marks": "2-3",
-     "items": [
-      {
-       "q": "Amliya ghol me phenolphthalein milane par rang kaisa hota hai aur udasinikaran ke baad kya hota hai?",
-       "a": "Bina rang; kshaar milane par gulaabi, phir udasinikaran ke baad rang halka pad jaata hai."
-      }
-     ]
-    },
-    {
-     "name": "Section I. Kaushal (competency) adharit prashn",
-     "marks": "4",
-     "items": [
-      {
-       "q": "Dant ka pH 5.5 se kam hone par dant kharab hone lagte hain. Toothpaste kaise madad karta hai?",
-       "a": "Toothpaste kshaareeya hai - ye acid ko udaseen karke pH 5.5 se upar le aata hai."
-      },
-      {
-       "q": "Sirka aur baking soda milane par jhaag kyun aati hai?",
-       "a": "CH3COOH + NaHCO3 -> sodium acetate + H2O + CO2 - CO2 gas ke bubbles jhaag deti hai."
-      }
-     ]
-    },
-    {
-     "name": "Section J. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Aml, kshaar aur salt me kya farak hai - udaharan ke saath likho.",
-       "a": "Acid H+ deta hai (HCl), base OH- deta hai (NaOH), salt acid-base ki abhikriya se banta hai (NaCl)."
-      },
       {
        "q": "Baking soda ke 4 upyog likho aur uska banne ka samikaran likho.",
        "a": "Cake me, antacid, fire extinguisher, safai. NaCl + NH3 + CO2 + H2O -> NH4Cl + NaHCO3."
@@ -436,8 +387,58 @@
        "a": "Salt ke formula me juda nishchit jal anu. CuSO4.5H2O garam karne par 5 H2O nikalte hain aur safed ban jaata hai."
       }
      ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Aml, kshaar aur salt me kya farak hai - udaharan ke saath likho.",
+       "a": "Acid H+ deta hai (HCl), base OH- deta hai (NaOH), salt acid-base ki abhikriya se banta hai (NaCl)."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Acids, Bases and Salts",
+       "passage": "Aml (acid) khatta hota hai aur neele lakmus ko laal karta hai; kshaar (base) kadwa aur laal lakmus ko neela karta hai. Indicators: lakmus, methyl orange, phenolphthalein; prakritik indicators - haldi, litmus (lichen se), gulab ki pankhuri.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Garam karne par ye paani nikal jaata hai.",
+         "a": "Garam karne par ye paani nikal jaata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Bleaching powder ke liye kya diya gaya hai?",
+         "a": "CaOCl2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek kisan apni mitti ka pH check karta hai - 5.2. Kaun sa padarth daale? Kaaran batao.",
+       "a": "Chuna (CaO/Ca(OH)2) - mitti amliya hai, ise udasin karne ke liye kshaar chahiye."
+      },
+      {
+       "q": "Pet me acidity ke liye ghar me kya upay karoge?",
+       "a": "Antacid (milk of magnesia), thanda doodh, aur zyada mirch-tel se bachav."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

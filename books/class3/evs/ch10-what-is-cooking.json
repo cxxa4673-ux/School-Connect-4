@@ -118,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Talne me kya chahiye?",
@@ -131,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne pasandeeda khaane ka tarika 4 line me likho.",

@@ -15,12 +15,44 @@
    "text": "Ek aadmi 20 saal ki neend soya - aur jaag kar dekha duniya badal gayi!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rip Van Winkle lived in a small ________ near the hills.",
+     "a": "village"
+    },
+    {
+     "q": "Sahi ya galat batao: \"You have slept for twenty years!\" she said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Rip Van Winkle lived in a small village near the hills. He was kind but never worked at home."
   },
   {
    "type": "p",
    "text": "One afternoon he walked into the hills with his dog and met strange old men playing nine-pins."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He was kind but never ________ at home.",
+     "a": "worked"
+    },
+    {
+     "q": "Sahi ya galat batao: The houses had changed and people wore different clothes.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -102,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why was Rip a favourite in the village?",
@@ -115,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "If you slept for 20 years, what would you like to see changed for the better? 4 lines.",

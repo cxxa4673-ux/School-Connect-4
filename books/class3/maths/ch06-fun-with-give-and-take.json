@@ -90,6 +90,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "480 - 156 = ___",
@@ -107,6 +108,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dukan me 550 pencil thi. 275 bik gayi, phir 100 aayi. Ab kitni hain?",
@@ -116,6 +118,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aisa sawaal banao jiska jawaab 150 ho.",

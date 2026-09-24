@@ -19,6 +19,22 @@
    "text": "Good morning, sky, so blue and high,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Good ________, sky, so blue and high,",
+     "a": "morning"
+    },
+    {
+     "q": "Sahi ya galat batao: can make a heavy day feel light.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "good morning, sun, that climbs the sky."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "good morning, birds, the sweetest seen."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: good ________, sun, that climbs the sky.",
+     "a": "morning"
+    },
+    {
+     "q": "Sahi ya galat batao: A morning wish, so small and bright,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -124,6 +156,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who does the child wish after mother and father?",
@@ -137,6 +170,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write four lines of your own morning greeting.",

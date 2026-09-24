@@ -19,6 +19,22 @@
    "text": "I fold a sheet and make a boat,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: I fold a sheet and make a ________,",
+     "a": "boat"
+    },
+    {
+     "q": "Sahi ya galat batao: For every stream, for every dream,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "and send it down the street;"
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "with paper flags so neat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: it sails through ________, brave and small,",
+     "a": "puddles"
+    },
+    {
+     "q": "Sahi ya galat batao: Come rain, come wind - it may go down,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What does the child do with the paper boat?",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about something you make with paper.",

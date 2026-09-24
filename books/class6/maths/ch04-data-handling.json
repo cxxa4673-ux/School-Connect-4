@@ -11,12 +11,48 @@
  "chapterTitle": "Data Handling and Presentation",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Data matlab jama ki hui jaankari - jaise class ke bachchon ki height, ________ khel, mausam.",
+     "a": "pasandida"
+    },
+    {
+     "q": "Table dekhkar batao: Garmi ka bachche kya hai?",
+     "a": "12"
+    },
+    {
+     "q": "Sahi ya galat batao: Bar graph me har bar ki unchai sankhya batati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Data ko jama karo, table banao, grap se sach dikhao!"
   },
   {
    "type": "p",
    "text": "Data matlab jama ki hui jaankari - jaise class ke bachchon ki height, pasandida khel, mausam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Tally marks se ginti aasan hoti hai: 4 ________ aur 5th tirchi (iiii/).",
+     "a": "lakeerein"
+    },
+    {
+     "q": "Sahi ya galat batao: Data ko dikhane ke tarike: table, pictograph (chitra se), bar graph, line graph.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -129,6 +165,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Table aur graph me kya farak hai?",
@@ -142,6 +179,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni class ke 15 bachchon se pasandida phal poochho aur bar graph banao.",

@@ -15,14 +15,33 @@
    "text": "Kan, mol aur santulan - rasayan ka ganit."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, mol, Avogadro sankhya, molar mass, santulan",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Padarth kan se bana hai; atom, ________ aur ion kan ke prakar hain.",
+     "a": "molecule"
+    },
+    {
+     "q": "Avogadro sankhya kya hai? Apne shabdon me likho.",
+     "a": "Mol: 6.022 x 10^23 kan (Avogadro sankhya) - ek mol = gram me dravyaman sankhya."
+    },
+    {
+     "q": "Table dekhkar batao: Paani ka formula kya hai?",
+     "a": "H2O"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, mol, Avogadro sankhya, molar mass, santulan",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Rasayanik samikaran me santulan zaroori hai - dravyaman ________ niyam.",
+     "a": "sanrakshan"
+    },
+    {
+     "q": "Sahi ya galat batao: Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,16 +82,6 @@
   {
    "type": "p",
    "text": "Rasayanik sutra: aavesh aur dravyaman ko mila kar formula banao (jaise Al2O3)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Avogadro sankhya kitni hai?",
-    "Mol kaise nikaalte hain?",
-    "Dravyaman sanrakshan niyam likho."
-   ]
   },
   {
    "type": "p",
@@ -118,6 +133,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Avogadro sankhya kitni hai?",
+    "Mol kaise nikaalte hain?",
+    "Dravyaman sanrakshan niyam likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Molar mass",
@@ -135,42 +159,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formulae aur definitions",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Paani",
-     "H2O"
-    ],
-    [
-     "Carbon dioxide",
-     "CO2"
-    ],
-    [
-     "Namak",
-     "NaCl"
-    ],
-    [
-     "Oxygen",
-     "O2"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -221,35 +214,54 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek mol oxygen me kitne molecule?",
-       "a": "6.022 x 10^23."
+       "q": "Abhikathan (A): Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain.\nKaaran (R): Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "44 g CO2 me mol?",
-       "a": "1 mol."
+       "q": "Abhikathan (A): Mol sankhya = diya hua dravyaman / molar dravyaman.\nKaaran (R): Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Molar mass ka unit?",
-       "a": "g/mol."
+       "q": "Abhikathan (A): Rasayanik samikaran me santulan zaroori hai - dravyaman sanrakshan niyam.\nKaaran (R): Mol: 6.022 x 10^23 kan (Avogadro sankhya) - ek mol = gram me dravyaman sankhya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ek mol oxygen me kitne molecule?",
        "a": "6.022 x 10^23."
-      },
-      {
-       "q": "44 g CO2 me mol?",
-       "a": "1 mol."
       },
       {
        "q": "Molar mass ka unit?",
@@ -258,50 +270,18 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Padarth: Paani - H2O; Carbon dioxide - CO2; Namak - NaCl; Oxygen - O2",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Paani ka formula kya hai?",
-         "a": "H2O"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Carbon dioxide ka formula kya hai?",
-         "a": "CO2"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Padarth ke aadhaar par padarth aur formula ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek dukaan 2 kg namak becha. Kitne mol NaCl?",
-       "a": "2000/58.5 lagbhag 34.2 mol."
-      },
-      {
-       "q": "Kyun mol concept zaroori hai - 4 line likho.",
-       "a": "Jab itne chhote kan hote hain to ginti mushkil hai; mol se ginti aur dravyaman jodna aasan hota hai."
+       "q": "44 g CO2 me mol?",
+       "a": "1 mol."
       }
      ]
     },
     {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Na atom (Z = 11) aur Cl (Z = 17) ke aavesh batao aur formula likho.",
@@ -316,8 +296,52 @@
        "a": "Symbol, valency, phir cross-over se formula."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Atomic Foundation of Matter",
+       "passage": "Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain. Rasayanik samikaran me santulan zaroori hai - dravyaman sanrakshan niyam.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"santulan\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya.",
+         "a": "Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Paani ke liye kya diya gaya hai?",
+         "a": "H2O"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek dukaan 2 kg namak becha. Kitne mol NaCl?",
+       "a": "2000/58.5 lagbhag 34.2 mol."
+      },
+      {
+       "q": "Kyun mol concept zaroori hai - 4 line likho.",
+       "a": "Jab itne chhote kan hote hain to ginti mushkil hai; mol se ginti aur dravyaman jodna aasan hota hai."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

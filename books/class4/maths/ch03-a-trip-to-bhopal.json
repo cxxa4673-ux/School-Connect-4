@@ -11,8 +11,44 @@
  "chapterTitle": "A Trip to Bhopal",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek school ke ________ Bhopal ghaye.",
+     "a": "bachche"
+    },
+    {
+     "q": "Table dekhkar batao: Ek ticket ka kitna kya hai?",
+     "a": "20 rupaye"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhopal me unhe Sanchi, Bhojpur, Van Vihar aur taiyari (boat) dekhne gaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "School trip! Bus, ticket, khana, samay - poora hisaab!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bus me 52 ________ aur 4 teacher the.",
+     "a": "bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Ticket ka hisaab, khane ka hisaab, aur samay ka hisaab - sab sochna padta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "56 logon ke liye 7 boat kyun?",
@@ -132,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Class trip me 100 bachche aur 5 teacher hain. Har bus me 35 log aate hain. Kitni bus chahiye?",

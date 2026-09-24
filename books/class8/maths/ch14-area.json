@@ -15,6 +15,26 @@
    "text": "Farsh, khet aur deewar - kshetrafal nikaalna!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Area ________ kisi aakar ke andar ki jagah, square unit me naapte hain.",
+     "a": "matlab"
+    },
+    {
+     "q": "Table dekhkar batao: Aayat ka area ka sutra kya hai?",
+     "a": "l x b"
+    },
+    {
+     "q": "Sahi ya galat batao: Area ka istemaal: farsh par tiles, deewar par paint, khet me beej.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Area matlab kisi aakar ke andar ki jagah, square unit me naapte hain."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Triangle ka area = 1/2 x aadhaar x unchai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka area = 1/2 x aadhaar x unchai.",
+     "a": "Triangle"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghan (cube) ka aayatan = bhuja^3; dhanakaar (cuboid) ka = l x b x h.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -139,6 +175,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "5 cm bhuja ke varg ka area?",
@@ -152,6 +189,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek khet 30 m x 20 m hai. Usme 2 m x 2 m ki tiles lagani hai - kitni tiles chahiye?",

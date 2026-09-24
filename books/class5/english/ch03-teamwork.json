@@ -15,12 +15,44 @@
    "text": "Ek tili aasan se tooti - par 10 tiliyan ek saath nahi tootengi!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ten little sticks in a ________ tight,",
+     "a": "bundle"
+    },
+    {
+     "q": "Sahi ya galat batao: I need my friends and they need you!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ten little sticks in a bundle tight,"
   },
   {
    "type": "p",
    "text": "no one can break them with all his might."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One ________ stick is weak and thin,",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: So be the bundle, strong and true -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What happens to one stick?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about a time you and your friends worked together.",

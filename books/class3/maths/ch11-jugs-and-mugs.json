@@ -115,6 +115,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3 litre me kitne ml?",
@@ -128,6 +129,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek balti me 10 litre paani hai. 4 litre use ho gaya. Kitna bacha?",
@@ -137,6 +139,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek din me tum kitna paani peete ho? Litre me likho.",

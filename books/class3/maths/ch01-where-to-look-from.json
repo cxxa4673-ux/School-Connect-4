@@ -123,6 +123,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek chapati ka top view batao.",
@@ -136,6 +137,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne school bag ka front view aur top view likho.",
@@ -145,6 +147,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek aisi cheez batao jiska top view circle ho par front view rectangle.",

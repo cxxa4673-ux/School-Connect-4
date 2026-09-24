@@ -11,12 +11,44 @@
  "chapterTitle": "Finding the Unknown",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me barabar chinh (=) ke dono taraf barabar maan hota hai: x + 5 = 12.",
+     "a": "Samikaran"
+    },
+    {
+     "q": "Table dekhkar batao: x + 5 = 12 ka hal kya hai?",
+     "a": "x = 7"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd-samasya ko samikaran me badlo: \"ek sankhya me 4 jodne par 15 aata hai\" -> x + 4 = 15 -> x = 11.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Samikaran (equation) - chhupi hui sankhya dhoondhna!"
   },
   {
    "type": "p",
    "text": "Samikaran me barabar chinh (=) ke dono taraf barabar maan hota hai: x + 5 = 12."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ hal karte samay dono taraf ek hi sankriya karo - tabhi barabari bani rehti hai.",
+     "a": "Samikaran"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -129,6 +161,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2x + 5 = 17 me x batao.",
@@ -142,6 +175,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek maa ki umar beti se 25 saal zyada hai. Beti 12 saal ki hai to maa ki umar samikaran se nikaalo.",

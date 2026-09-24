@@ -15,12 +15,40 @@
    "text": "Dashamah Kah? (Puzzle) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Manya (kehta hai), ganayati (ginta hai), ________ (sochta hai).",
+     "a": "vicharati"
+    },
+    {
+     "q": "Sahi ya galat batao: Paheliyan soch ko tej karti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Paath ka prashn - \"dashamah kah?\" (daswan kaun?)."
   },
   {
    "type": "p",
    "text": "Ginti aur tark (logic) ka abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Ginti aur tark (logic) ka abhyas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +146,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -131,6 +160,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -144,6 +174,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

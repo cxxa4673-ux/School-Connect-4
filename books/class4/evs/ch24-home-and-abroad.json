@@ -11,8 +11,36 @@
  "chapterTitle": "Home and Abroad",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ammu didi ________ chali gayi thi.",
+     "a": "videsh"
+    },
+    {
+     "q": "Sahi ya galat batao: Wahan baraf padti hai, isliye log mote kapde pehente hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ek chitthi videsh se - nayi jagah, naye log, alag khaana!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Usne khat likha: wahan log alag kapde ________ hain aur alag bhasha bolte hain.",
+     "a": "pehente"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -90,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein likho jo videsh me alag hain.",
@@ -103,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tum kisi doosre desh jaao to tum kya khaoge? 3 line likho.",

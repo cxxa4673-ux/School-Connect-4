@@ -1,273 +1,337 @@
 {
- "book": {
-  "series": "School-Connect Books",
-  "classLabel": "Class 10",
-  "subject": "Social Science",
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 10",
+    "subject": "Social Science",
+    "chapterNo": 2,
+    "chapterTitle": "Nationalism in India",
+    "level": "senior"
+  },
   "chapterNo": 2,
   "chapterTitle": "Nationalism in India",
-  "level": "senior"
- },
- "chapterNo": 2,
- "chapterTitle": "Nationalism in India",
- "blocks": [
-  {
-   "type": "lead",
-   "text": "Part A - History"
-  },
-  {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Asahyog, satyagrah, swadeshi, Quit India",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Bharat me rashtravad angrezi mirchi se badha - 1919 Rowlatt Act aur Jallianwala Bagh hatyakand ne desh ko hila diya."
-  },
-  {
-   "type": "p",
-   "text": "1920 me Asahyog andolan - Gandhi ji ne angrezi school-kal, adalat aur titl chhodo (boycott) ki baat kahi."
-  },
-  {
-   "type": "p",
-   "text": "1921-22 me andolan - charkha, khadi aur swadeshi ka prateek ban gaya."
-  },
-  {
-   "type": "p",
-   "text": "1930 Dandi yatra se namak kanoon toda - \"Namak satyagrah\"."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Asahyog, satyagrah, swadeshi, Quit India",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "1931 Gandhi-Irwin samjhauta; 1935 ka Government of India Act."
-  },
-  {
-   "type": "p",
-   "text": "1942 Quit India - \"Karo ya maro\"; 1947 azaadi (aur batwara)."
-  },
-  {
-   "type": "p",
-   "text": "Dalit, Muslim, mahila aur kisan andolan - sab rashtriya aandolan ka hissa bane."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Rowlatt Act kya tha?",
-    "Dandi yatra ka kya mahatva tha?",
-    "Quit India andolan ka naara kya tha?"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Rashtravad ke prateek: \"Vande Mataram\", Bharat Mata ki chhavi aur jhanda."
-  },
-  {
-   "type": "table",
-   "head": [
-    "Varsh",
-    "Ghatna",
-    "Neta"
-   ],
-   "rows": [
-    [
-     "1919",
-     "Jallianwala Bagh",
-     "Gandhi, Nehru"
-    ],
-    [
-     "1920-22",
-     "Asahyog",
-     "Gandhi"
-    ],
-    [
-     "1930",
-     "Dandi yatra",
-     "Gandhi"
-    ],
-    [
-     "1942",
-     "Quit India",
-     "Gandhi, Patel"
-    ]
-   ],
-   "widths": [
-    120,
-    180,
-    173
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "activity",
-   "title": "Timeline",
-   "text": "1919 se 1947 tak 8 ghatnayein timeline par lagao aur unke beech ka sambandh 5 line me likho."
-  },
-  {
-   "type": "keywords",
-   "title": "Naye shabd",
-   "items": [
-    "Asahyog",
-    "satyagrah",
-    "swadeshi",
-    "Quit India",
-    "batwara"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "1919",
-     "Jallianwala Bagh"
-    ],
-    [
-     "1920-22",
-     "Asahyog"
-    ],
-    [
-     "1930",
-     "Dandi yatra"
-    ],
-    [
-     "1942",
-     "Quit India"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
-   "type": "exercise",
-   "title": "Abhyas - board pattern",
-   "sections": [
+  "blocks": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
-     "type": "mcq",
-     "items": [
-      {
-       "q": "Jallianwala Bagh kis saal?",
-       "options": [
-        "1919",
-        "1930",
-        "1942"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Dandi yatra kis liye?",
-       "options": [
-        "namak kanoon",
-        "jagir",
-        "kar"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Quit India ka naara?",
-       "options": [
-        "Karo ya maro",
-        "Vande Mataram",
-        "Jai Hind"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Asahyog andolan kab shuru?",
-       "options": [
-        "1920",
-        "1935",
-        "1885"
-       ],
-       "answer": 0
-      }
-     ]
+      "type": "lead",
+      "text": "Part A - History"
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
-     "items": [
-      {
-       "q": "Khadi ka mahatva likho.",
-       "a": "Swadeshi aur garib ko rozgaar."
-      },
-      {
-       "q": "Bhagat Singh ne kya kiya?",
-       "a": "Angrezi hukumat ke khilaaf sangharsh."
-      }
-     ]
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks board paper + 20 internal",
+      "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+      "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+      "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+      "tag": "board-extra"
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Varsh: 1919 - Jallianwala Bagh; 1920-22 - Asahyog; 1930 - Dandi yatra; 1942 - Quit India",
-       "parts": [
+      "type": "p",
+      "text": "Bharat me rashtravad angrezi mirchi se badha - 1919 Rowlatt Act aur Jallianwala Bagh hatyakand ne desh ko hila diya."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
         {
-         "label": "(a)",
-         "q": "Table ke anusaar 1919 ka ghatna kya hai?",
-         "a": "Jallianwala Bagh"
+          "q": "Khaali sthaan bharo: Bharat me rashtravad angrezi mirchi se badha - 1919 Rowlatt Act aur ________ Bagh hatyakand ne desh ko hila diya.",
+          "a": "Jallianwala"
         },
         {
-         "label": "(b)",
-         "q": "Table ke anusaar 1920-22 ka ghatna kya hai?",
-         "a": "Asahyog"
+          "q": "Table dekhkar batao: 1919 ka ghatna kya hai?",
+          "a": "Jallianwala Bagh"
         },
         {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Varsh ke aadhaar par varsh aur ghatna ka sambandh samajh aata hai."
+          "q": "Sahi ya galat batao: Rashtravad ke prateek: \"Vande Mataram\", Bharat Mata ki chhavi aur jhanda.",
+          "a": "Sahi - ye baat paath me likhi hai."
         }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+      ],
+      "tag": "intext-mined"
     },
     {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Asahyog andolan ka pura varnan 6 line me likho.",
-       "a": "Boycott, charkha, prachar, logon ki bhaagidari."
-      },
-      {
-       "q": "1942 ke andolan ka mahatva likho.",
-       "a": "\"Karo ya maro\" ka sandesh aur azaadi ki tez chal."
-      }
-     ]
+      "type": "p",
+      "text": "1920 me Asahyog andolan - Gandhi ji ne angrezi school-kal, adalat aur titl chhodo (boycott) ki baat kahi."
+    },
+    {
+      "type": "p",
+      "text": "1921-22 me andolan - charkha, khadi aur swadeshi ka prateek ban gaya."
+    },
+    {
+      "type": "p",
+      "text": "1930 Dandi yatra se namak kanoon toda - \"Namak satyagrah\"."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: 1920 me ________ andolan - Gandhi ji ne angrezi school-kal, adalat aur titl chhodo (boycott) ki baat kahi.",
+          "a": "Asahyog"
+        },
+        {
+          "q": "Sahi ya galat batao: Dalit, Muslim, mahila aur kisan andolan - sab rashtriya aandolan ka hissa bane.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "1931 Gandhi-Irwin samjhauta; 1935 ka Government of India Act."
+    },
+    {
+      "type": "p",
+      "text": "1942 Quit India - \"Karo ya maro\"; 1947 azaadi (aur batwara)."
+    },
+    {
+      "type": "p",
+      "text": "Dalit, Muslim, mahila aur kisan andolan - sab rashtriya aandolan ka hissa bane."
+    },
+    {
+      "type": "p",
+      "text": "Rashtravad ke prateek: \"Vande Mataram\", Bharat Mata ki chhavi aur jhanda."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Varsh",
+        "Ghatna",
+        "Neta"
+      ],
+      "rows": [
+        [
+          "1919",
+          "Jallianwala Bagh",
+          "Gandhi, Nehru"
+        ],
+        [
+          "1920-22",
+          "Asahyog",
+          "Gandhi"
+        ],
+        [
+          "1930",
+          "Dandi yatra",
+          "Gandhi"
+        ],
+        [
+          "1942",
+          "Quit India",
+          "Gandhi, Patel"
+        ]
+      ],
+      "widths": [
+        120,
+        180,
+        173
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Rowlatt Act kya tha?",
+        "Dandi yatra ka kya mahatva tha?",
+        "Quit India andolan ka naara kya tha?"
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Timeline",
+      "text": "1919 se 1947 tak 8 ghatnayein timeline par lagao aur unke beech ka sambandh 5 line me likho."
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "Asahyog",
+        "satyagrah",
+        "swadeshi",
+        "Quit India",
+        "batwara"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Jallianwala Bagh kis saal?",
+              "options": [
+                "1919",
+                "1930",
+                "1942"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Dandi yatra kis liye?",
+              "options": [
+                "namak kanoon",
+                "jagir",
+                "kar"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Quit India ka naara?",
+              "options": [
+                "Karo ya maro",
+                "Vande Mataram",
+                "Jai Hind"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Asahyog andolan kab shuru?",
+              "options": [
+                "1920",
+                "1935",
+                "1885"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Bharat me rashtravad angrezi mirchi se badha - 1919 Rowlatt Act aur Jallianwala Bagh hatyakand ne desh ko hila diya.\nKaaran (R): Dalit, Muslim, mahila aur kisan andolan - sab rashtriya aandolan ka hissa bane.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): 1920 me Asahyog andolan - Gandhi ji ne angrezi school-kal, adalat aur titl chhodo (boycott) ki baat kahi.\nKaaran (R): Rashtravad ke prateek: \"Vande Mataram\", Bharat Mata ki chhavi aur jhanda.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): 1921-22 me andolan - charkha, khadi aur swadeshi ka prateek ban gaya.\nKaaran (R): 1930 Dandi yatra se namak kanoon toda - \"Namak satyagrah\".",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Khadi ka mahatva likho.",
+              "a": "Swadeshi aur garib ko rozgaar."
+            },
+            {
+              "q": "Bhagat Singh ne kya kiya?",
+              "a": "Angrezi hukumat ke khilaaf sangharsh."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Asahyog andolan ka pura varnan 6 line me likho.",
+              "a": "Boycott, charkha, prachar, logon ki bhaagidari."
+            },
+            {
+              "q": "1942 ke andolan ka mahatva likho.",
+              "a": "\"Karo ya maro\" ka sandesh aur azaadi ki tez chal."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Nationalism in India",
+              "passage": "Bharat me rashtravad angrezi mirchi se badha - 1919 Rowlatt Act aur Jallianwala Bagh hatyakand ne desh ko hila diya. 1920 me Asahyog andolan - Gandhi ji ne angrezi school-kal, adalat aur titl chhodo (boycott) ki baat kahi.",
+              "parts": [
+                {
+                  "q": "Passage me aaye \"Asahyog\" shabd ka arth apne shabdon me likho.",
+                  "a": "Paath me likha hai: Bharat me rashtravad angrezi mirchi se badha - 1919 Rowlatt Act aur Jallianwala Bagh hatyakand ne desh ko hila diya."
+                },
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Rashtravad ke prateek: \"Vande Mataram\", Bharat Mata ki chhavi aur jhanda.",
+                  "a": "Rashtravad ke prateek: \"Vande Mataram\", Bharat Mata ki chhavi aur jhanda."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: 1919 ke liye kya diya gaya hai?",
+                  "a": "Jallianwala Bagh"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (Bharat ka outline naksha): (i) 1917 ka Champaran satyagrah ka raajya; (ii) 1930 me Namak Satyagrah ki shuruat ka sthaan.",
+              "a": "(i) Bihar - Champaran (ii) Gujarat - Dandi",
+              "marks": 2,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) 1919 ka Jallianwala Bagh hatyakand; (ii) 1920 ka Congress adhiveshan ka shahar; (iii) 1929 ka Congress adhiveshan jahan Purna Swaraj ki maang rakhhi gayi.",
+              "a": "(i) Amritsar, Punjab (ii) Nagpur, Maharashtra (iii) Lahore, Punjab (ab Pakistan)",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) 1918 ka Ahmedabad mill mazdoor satyagrah; (ii) 1917 ka Kheda satyagrah; (iii) 1922 ka Chauri Chaura kand.",
+              "a": "(i) Ahmedabad, Gujarat (ii) Kheda, Gujarat (iii) Chauri Chaura, Uttar Pradesh",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 8
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Board tip: 1919-1947 ki timeline banao - itihaas ke 5 mark yahin se aate hain."
     }
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: 1919-1947 ki timeline banao - itihaas ke 5 mark yahin se aate hain."
-  }
- ]
+  ]
 }

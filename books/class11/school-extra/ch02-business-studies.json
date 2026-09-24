@@ -15,16 +15,6 @@
    "text": "Business Studies - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: business studies",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Vyapar (business) - vastu aur seva ka utpadan aur vitaran."
   },
@@ -41,16 +31,6 @@
    "text": "Sole proprietor ka fayda-nuksaan - akele faisla, par aseem (unlimited) dayitva."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: business studies",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Sanyukt (partnership) - do ya zyada sajhedar (partners), deeds."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Vyavasayik paryavaran (business environment) - aarthik, samajik, kanooni."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Vyapar ka uddeshya kya hai?",
-    "Company aur partnership me farak?",
-    "Social responsibility kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vyapar ka uddeshya kya hai?",
+    "Company aur partnership me farak?",
+    "Social responsibility kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Business idea",
@@ -123,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Sole",
-     "ek maalik, aseem dayitva"
-    ],
-    [
-     "Partnership",
-     "sajhedari"
-    ],
-    [
-     "Company",
-     "limited dayitva"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Vyavsayik sangathan (forms): sole proprietorship, partnership, HUF, company, cooperative.\nKaaran (R): Sole proprietor ka fayda-nuksaan - akele faisla, par aseem (unlimited) dayitva.",
+       "a": "a - Paath kehta hai: Sole proprietor ka fayda-nuksaan - akele faisla, par aseem (unlimited) dayitva.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vyapar (business) - vastu aur seva ka utpadan aur vitaran.\nKaaran (R): Samajik uttardayitva (social responsibility) - paryavaran aur samaj.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vyapar ke uddeshya: laabh, grahak santushti, samajik seva.\nKaaran (R): Vyavsayik sangathan (forms): sole proprietorship, partnership, HUF, company, cooperative.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Vyapar aur vyavsay me farak.",
@@ -223,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Roop: Sole - ek maalik, aseem dayitva; Partnership - sajhedari; Company - limited dayitva",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Sole ka khaas baat kya hai?",
-         "a": "ek maalik, aseem dayitva"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Partnership ka khaas baat kya hai?",
-         "a": "sajhedari"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Roop ke aadhaar par roop aur khaas baat ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek chhote vyapar ka idea likho (5 line) - kaunsa roop chunoge?",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Sole proprietorship ke 3 fayde aur nuksaan likho.",
@@ -277,8 +233,44 @@
        "a": "Paryavaran, karyakarta, samuday."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Business Studies",
+       "passage": "Vyapar (business) - vastu aur seva ka utpadan aur vitaran. Vyapar ke uddeshya: laabh, grahak santushti, samajik seva.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vyavasayik paryavaran (business environment) - aarthik, samajik, kanooni.",
+         "a": "Vyavasayik paryavaran (business environment) - aarthik, samajik, kanooni."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sole ke liye kya diya gaya hai?",
+         "a": "ek maalik, aseem dayitva"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek chhote vyapar ka idea likho (5 line) - kaunsa roop chunoge?",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

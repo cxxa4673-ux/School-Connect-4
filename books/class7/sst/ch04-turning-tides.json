@@ -15,12 +15,44 @@
    "text": "Naye rajyavansh aur naye muhavare - 11th-12th shatabdi!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 11th-12th shatabdi me Bharat me ________ saamrajya ka vistar, Chalukya-Chola sangharsh aur naye rajyavansh hue.",
+     "a": "Chola"
+    },
+    {
+     "q": "Sahi ya galat batao: Yeh samay udyog, vyapaar aur bhasha-sahitya (Tamil, Kannada, Telugu) ke vikas ka bhi tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "11th-12th shatabdi me Bharat me Chola saamrajya ka vistar, Chalukya-Chola sangharsh aur naye rajyavansh hue."
   },
   {
    "type": "p",
    "text": "Chola raja Rajendra Chola ne samundar ke paar (Sri Lanka, Maldives) tak safar kiya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ raja Rajendra Chola ne samundar ke paar (Sri Lanka, Maldives) tak safar kiya.",
+     "a": "Chola"
+    },
+    {
+     "q": "Sahi ya galat batao: Isi samay me Kaithal, Turko-Afghan prabhav ke sanket bhi dikhne lage - 1191, 1192 ke Tarain ke yudh is daur ke badlav ka hissa hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -102,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mandir-nagar kya hote the?",
@@ -115,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Nadi aur samundar sabhyata ko jodte the\" - 4 line likho.",

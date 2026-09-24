@@ -15,6 +15,26 @@
    "text": "Garam-kadwa naapna - thermometer ka kaam!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me paara (mercury) ya alcohol hota hai jo garam hone par badhta hai - isse padha jaata hai.",
+     "a": "Thermometer"
+    },
+    {
+     "q": "thermometer kya hai? Apne shabdon me likho.",
+     "a": "Clinical thermometer 35 °C se 42 °C tak ka hota hai - insaan ka sharir 37 °C ke aas-paas rehta hai."
+    },
+    {
+     "q": "Table dekhkar batao: Barf ghalna ka taapman (approx) kya hai?",
+     "a": "0 °C"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Taapman (temperature) batata hai ki cheez kitni garam ya thandi hai - unit degree Celsius (°C)."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Clinical thermometer 35 °C se 42 °C tak ka hota hai - insaan ka sharir 37 °C ke aas-paas rehta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bukhar (fever) matlab sharir ka ________ 37 °C se zyada - usi se bimari ka pata chalta hai.",
+     "a": "taapman"
+    },
+    {
+     "q": "Sahi ya galat batao: Same taapman wale padarth me garmi ka ahesaas alag ho sakta hai - isliye thermometer sach batata hai, haath nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bukhar ka matlab kya hai?",
@@ -148,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Thermometer ka chitra banao aur use karne ke 4 niyam likho.",

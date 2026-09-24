@@ -1,0 +1,1184 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Science",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "tagline": "Board exam ke liye - NCERT 10 Science ke 13 adhyayon par apni writing, solved examples aur board tips ke saath",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Bahuvikalpiya prashn (MCQ)",
+    "16",
+    "1",
+    "16"
+   ],
+   "rows": [
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "4",
+     "1",
+     "4"
+    ],
+    [
+     "B",
+     "Laghu uttariya",
+     "6",
+     "2",
+     "12"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "E",
+     "Strotaadharit (case-based) prashn",
+     "3",
+     "4",
+     "12"
+    ],
+    [
+     "",
+     "Kul",
+     "39",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "Is paper me 39 prashn hote hain aur khand vishay ke hisaab se bante hain - Khand A jeev vigyan (Biology), Khand B rasayan (Chemistry), Khand C bhauthik (Physics). Har khand me MCQ aur assertion-reason wale prashn aate hain, aur kuch prashnon me andar hi vikalp (internal choice) milta hai - sirf ek karna hota hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ohm ka niyam?",
+       "options": [
+        "V = IR",
+        "V = I/R",
+        "I = VR"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse jyada kriyashil dhatu?",
+       "options": [
+        "K",
+        "Au",
+        "Cu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Current wale taar ke paas compass sui?",
+       "options": [
+        "mudti hai",
+        "kuch nahi hota",
+        "gir jaati hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amoeba kis se badhta hai?",
+       "options": [
+        "binary fission",
+        "budding",
+        "spore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neele lakmus ko laal karta hai?",
+       "options": [
+        "acid",
+        "base",
+        "salt"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Photosynthesis kis ang me?",
+       "options": [
+        "chloroplast",
+        "mitochondria",
+        "nucleus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Oorja ka kitna hissa aage jaata hai?",
+       "options": [
+        "10%",
+        "50%",
+        "100%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CaCO3 ko garam karne par kya banta hai?",
+       "options": [
+        "CaO + CO2",
+        "Ca + CO2",
+        "Ca(OH)2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mendel ne kis paudhe par kaam kiya?",
+       "options": [
+        "matar",
+        "gehoon",
+        "chawal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Signal lene wala bhaag?",
+       "options": [
+        "dendrite",
+        "axon",
+        "myelin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "f = 10 cm to R?",
+       "options": [
+        "20 cm",
+        "5 cm",
+        "10 cm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Carbon ki valence?",
+       "options": [
+        "4",
+        "2",
+        "3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Myopia me kaun sa lens?",
+       "options": [
+        "concave",
+        "convex",
+        "bifocal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Series me current?",
+       "options": [
+        "same",
+        "bat jaata hai",
+        "zero"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P = ?",
+       "options": [
+        "VI",
+        "V/I",
+        "I/V"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 unit = ?",
+       "options": [
+        "3.6 x 10^6 J",
+        "1000 J",
+        "1 J"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ohm ka niyam: V = I x R (samyog taapman par) - V in volt, I in ampere, R in ohm.\nKaaran (R): Bijli ka bill unit me hota hai: 1 unit (kWh) = 1 kW x 1 ghanta = 3.6 x 10^6 J.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar.\nKaaran (R): Dhatukarma: ayask ka sadhan (concentration), bhoona (roasting) ya jalaana (calcination), apchayan (reduction), shuddhikaran (electrolysis).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract).\nKaaran (R): Vidyut chumbkiya preran hi generator, transformer aur induction stove ka aadhar hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se).\nKaaran (R): Yeh chapter \"reproductive health\" ka bhi hai - safai, sahi jaankari aur samman.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Vidyut shakti kya hai?",
+       "a": "Oorja ke khapat ki dar - watt me."
+      },
+      {
+       "q": "Kriyashilta shreni kya batati hai?",
+       "a": "Dhatuon ki abhikriya karne ki chamta ka kram."
+      },
+      {
+       "q": "Solenoid kya hai?",
+       "a": "Bahut se turns ka coil jo chumbak ki tarah kaam karta hai."
+      },
+      {
+       "q": "Zygote se kya banta hai?",
+       "a": "Embryo."
+      },
+      {
+       "q": "Neutralisation abhikriya ka ek samikaran likho.",
+       "a": "NaOH + HCl -> NaCl + H2O"
+      },
+      {
+       "q": "Khaana pachne me HCl ka kaam likho.",
+       "a": "Amashaya me protein todne me madad aur keedu maarna."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do 4 ohm ka shreni pratirodh kya hoga?",
+       "a": "8 ohm."
+      },
+      {
+       "q": "Roasting aur calcination me farak likho.",
+       "a": "Roasting sulfide ayask me hawa ke saath; calcination carbonate ayask me bina hawa."
+      },
+      {
+       "q": "Fleming ka left-hand rule kis liye?",
+       "a": "Motor me bal ki disha ke liye."
+      },
+      {
+       "q": "Vegetative propagation ke 2 udaharan likho.",
+       "a": "Potato, sugarcane."
+      },
+      {
+       "q": "pH scale ki range likho.",
+       "a": "0 se 14."
+      },
+      {
+       "q": "Xylem aur phloem me farak likho.",
+       "a": "Xylem paani, phloem khana le jaata hai."
+      },
+      {
+       "q": "Ek food chain likho.",
+       "a": "Ghaas -> tiddi -> mendhak -> saanp."
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek circuit me 3 ohm, 4 ohm aur 5 ohm shreni me hain aur 12 V battery lagi hai. Current nikaalo.",
+       "a": "R = 12 ohm; I = V/R = 1 A."
+      },
+      {
+       "q": "Dhatu abhikriya ke 3 samikaran likho (paani, oxygen, acid ke saath).",
+       "a": "4Na + O2 -> 2Na2O; 2Na + 2H2O -> 2NaOH + H2; Zn + 2HCl -> ZnCl2 + H2."
+      },
+      {
+       "q": "EM induction kya hai? Fleming ke right-hand rule ko samjhao.",
+       "a": "Chumbak aur coil ke beech relative gati se current paida hota hai; rule se current ki disha pata karte hain."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Electricity",
+       "passage": "Vidyut aavesh (charge) ka unit coulomb (C); current (I) = charge/samay - unit ampere (A). Ohm ka niyam: V = I x R (samyog taapman par) - V in volt, I in ampere, R in ohm.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"current\" shabd ka arth apne shabdon me likho.",
+         "a": "Vidyut aavesh (charge) ka unit coulomb (C); current (I) = charge/samay - unit ampere (A)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bijli ka bill unit me hota hai: 1 unit (kWh) = 1 kW x 1 ghanta = 3.6 x 10^6 J.",
+         "a": "Bijli ka bill unit me hota hai: 1 unit (kWh) = 1 kW x 1 ghanta = 3.6 x 10^6 J."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Shreni ke liye kya diya gaya hai?",
+         "a": "R = R1 + R2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Metals and Non-metals",
+       "passage": "Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar. Adhatu: chamak bhinn, bhaurbhur (brittle), taap-bijli ke kuch Galat, apwaad - carbon ke allotrope graphite bijli ka suvaahak.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"dhatu\" shabd ka arth apne shabdon me likho.",
+         "a": "Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Dhatu me milaakar mishradhatu (alloy) banate hain - steel (Fe+C), brass (Cu+Zn), bronze (C",
+         "a": "Dhatu me milaakar mishradhatu (alloy) banate hain - steel (Fe+C), brass (Cu+Zn), bronze (Cu+Sn), solder (Pb+Sn) - mazboot aur jang se bachav."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sona/Platinum ke liye kya diya gaya hai?",
+         "a": "nahi"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Magnetic Effects of Electric Current",
+       "passage": "Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract). Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se chumbkiya kshetra banta hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"chumbkiya kshetra\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vidyut chumbkiya preran hi generator, transformer aur induction stove ka aadhar hai.",
+         "a": "Vidyut chumbkiya preran hi generator, transformer aur induction stove ka aadhar hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Motor ke liye kya diya gaya hai?",
+         "a": "Fleming ka left-hand"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) V = IR   [1]",
+    "Q2. (a) K   [1]",
+    "Q3. (a) mudti hai   [1]",
+    "Q4. (a) binary fission   [1]",
+    "Q5. (a) acid   [1]",
+    "Q6. (a) chloroplast   [1]",
+    "Q7. (a) 10%   [1]",
+    "Q8. (a) CaO + CO2   [1]",
+    "Q9. (a) matar   [1]",
+    "Q10. (a) dendrite   [1]",
+    "Q11. (a) 20 cm   [1]",
+    "Q12. (a) 4   [1]",
+    "Q13. (a) concave   [1]",
+    "Q14. (a) same   [1]",
+    "Q15. (a) VI   [1]",
+    "Q16. (a) 3.6 x 10^6 J   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q17. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q18. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q21. Oorja ke khapat ki dar - watt me.   [2]",
+    "Q22. Dhatuon ki abhikriya karne ki chamta ka kram.   [2]",
+    "Q23. Bahut se turns ka coil jo chumbak ki tarah kaam karta hai.   [2]",
+    "Q24. Embryo.   [2]",
+    "Q25. NaOH + HCl -> NaCl + H2O   [2]",
+    "Q26. Amashaya me protein todne me madad aur keedu maarna.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q27. 8 ohm.   [3]",
+    "Q28. Roasting sulfide ayask me hawa ke saath; calcination carbonate ayask me bina hawa.   [3]",
+    "Q29. Motor me bal ki disha ke liye.   [3]",
+    "Q30. Potato, sugarcane.   [3]",
+    "Q31. 0 se 14.   [3]",
+    "Q32. Xylem paani, phloem khana le jaata hai.   [3]",
+    "Q33. Ghaas -> tiddi -> mendhak -> saanp.   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q34. R = 12 ohm; I = V/R = 1 A.   [5]",
+    "Q35. 4Na + O2 -> 2Na2O; 2Na + 2H2O -> 2NaOH + H2; Zn + 2HCl -> ZnCl2 + H2.   [5]",
+    "Q36. Chumbak aur coil ke beech relative gati se current paida hota hai; rule se current ki disha pata karte hain.   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q37. Aadhaar paath: Electricity",
+    "    - Vidyut aavesh (charge) ka unit coulomb (C); current (I) = charge/samay - unit ampere (A).  [1]",
+    "    - Bijli ka bill unit me hota hai: 1 unit (kWh) = 1 kW x 1 ghanta = 3.6 x 10^6 J.  [1]",
+    "    - R = R1 + R2  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q38. Aadhaar paath: Metals and Non-metals",
+    "    - Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar.  [1]",
+    "    - Dhatu me milaakar mishradhatu (alloy) banate hain - steel (Fe+C), brass (Cu+Zn), bronze (Cu+Sn), solder (Pb+Sn) - mazboo  [1]",
+    "    - nahi  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q39. Aadhaar paath: Magnetic Effects of Electric Current",
+    "    - Paath me likha hai: Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dh  [1]",
+    "    - Vidyut chumbkiya preran hi generator, transformer aur induction stove ka aadhar hai.  [1]",
+    "    - Fleming ka left-hand  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Photosynthesis kis ang me?",
+       "options": [
+        "chloroplast",
+        "mitochondria",
+        "nucleus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse jyada kriyashil dhatu?",
+       "options": [
+        "K",
+        "Au",
+        "Cu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "f = 10 cm to R?",
+       "options": [
+        "20 cm",
+        "5 cm",
+        "10 cm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CaCO3 ko garam karne par kya banta hai?",
+       "options": [
+        "CaO + CO2",
+        "Ca + CO2",
+        "Ca(OH)2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Myopia me kaun sa lens?",
+       "options": [
+        "concave",
+        "convex",
+        "bifocal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Signal lene wala bhaag?",
+       "options": [
+        "dendrite",
+        "axon",
+        "myelin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neele lakmus ko laal karta hai?",
+       "options": [
+        "acid",
+        "base",
+        "salt"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Carbon ki valence?",
+       "options": [
+        "4",
+        "2",
+        "3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Current wale taar ke paas compass sui?",
+       "options": [
+        "mudti hai",
+        "kuch nahi hota",
+        "gir jaati hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mendel ne kis paudhe par kaam kiya?",
+       "options": [
+        "matar",
+        "gehoon",
+        "chawal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ohm ka niyam?",
+       "options": [
+        "V = IR",
+        "V = I/R",
+        "I = VR"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amoeba kis se badhta hai?",
+       "options": [
+        "binary fission",
+        "budding",
+        "spore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Oorja ka kitna hissa aage jaata hai?",
+       "options": [
+        "10%",
+        "50%",
+        "100%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anaerobic shwasan se muscles me kya banta hai?",
+       "options": [
+        "lactic acid",
+        "glucose",
+        "urea"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khoon ka pH lagbhag?",
+       "options": [
+        "7.4",
+        "5.5",
+        "9"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paani ka parivahan paudhe me?",
+       "options": [
+        "xylem",
+        "phloem",
+        "stomata"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Utsarjan (excretion): gurda (nephron) khoon se urine banate hain; paudhe me gutation aur patton ka girna.\nKaaran (R): Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai.",
+       "a": "a - Paath kehta hai: Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar.\nKaaran (R): Dhatukarma: ayask ka sadhan (concentration), bhoona (roasting) ya jalaana (calcination), apchayan (reduction), shuddhikaran (electrolysis).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Prakash seedhi line me chalta hai.\nKaaran (R): Chinh sanket (sign convention): doori darpan/lens ke pole se naapi jaati hai; aapatti kiran ki taraf ki doori negative.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Equation likhne ke liye reactant (baai taraf) aur product (daai taraf) likhte hain; aar (arrow) ka matlab \"ban gaya\".\nKaaran (R): Balancing zaroori hai - dravyaman sanrakshan niyam (mass conservation) ke karan dono taraf har tatva ke parmaanu barabar hone chahiye.",
+       "a": "a - Paath kehta hai: Balancing zaroori hai - dravyaman sanrakshan niyam (mass conservation) ke karan dono taraf har tatva ke parmaanu barabar hone chahiye.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Khaana pachne me HCl ka kaam likho.",
+       "a": "Amashaya me protein todne me madad aur keedu maarna."
+      },
+      {
+       "q": "Kriyashilta shreni kya batati hai?",
+       "a": "Dhatuon ki abhikriya karne ki chamta ka kram."
+      },
+      {
+       "q": "Darpan sutra likho.",
+       "a": "1/v + 1/u = 1/f."
+      },
+      {
+       "q": "Ushmakshepi aur utkraman abhikriya me farak likho.",
+       "a": "Endothermic heat leti hai, exothermic heat deti hai."
+      },
+      {
+       "q": "Aankh me pratibimb kahan banta hai?",
+       "a": "Retina par."
+      },
+      {
+       "q": "Goitre ka karan rokne ke liye kya khayein?",
+       "a": "Iodine wala namak."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Xylem aur phloem me farak likho.",
+       "a": "Xylem paani, phloem khana le jaata hai."
+      },
+      {
+       "q": "Roasting aur calcination me farak likho.",
+       "a": "Roasting sulfide ayask me hawa ke saath; calcination carbonate ayask me bina hawa."
+      },
+      {
+       "q": "Aavardhan ka formula likho.",
+       "a": "m = h'/h = -v/u (darpan ke liye)."
+      },
+      {
+       "q": "Sanyojan abhikriya ka ek udaharan do.",
+       "a": "2Mg + O2 -> 2MgO"
+      },
+      {
+       "q": "Tyndall effect ka ek udaharan likho.",
+       "a": "Dhoop me dhool ka raasta dikhna."
+      },
+      {
+       "q": "Ek hormone aur uska kaam likho.",
+       "a": "Adrenaline - emergency me dil ki dhadkan badhata hai."
+      },
+      {
+       "q": "Neutralisation abhikriya ka ek samikaran likho.",
+       "a": "NaOH + HCl -> NaCl + H2O"
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Manav pachan tantra ke 5 ang likho aur har ek ka kaam batao.",
+       "a": "Munh - amylase; amashaya - HCl/pepsin; chhoti aant - avshoshan; badi aant - jal; gudda - metabolic."
+      },
+      {
+       "q": "Dhatu abhikriya ke 3 samikaran likho (paani, oxygen, acid ke saath).",
+       "a": "4Na + O2 -> 2Na2O; 2Na + 2H2O -> 2NaOH + H2; Zn + 2HCl -> ZnCl2 + H2."
+      },
+      {
+       "q": "Ek vastu avatal darpan se 20 cm door hai, f = 15 cm. Pratibimb ki sthiti aur aavardhan nikaalo.",
+       "a": "1/v = 1/f - 1/u = 1/15 - 1/(-20) = 7/60 -> v = 60/7 lagbhag 8.6 cm; m = -v/u = -(8.6)/(-20) = 0.43 (chhota, seedha)."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Life Processes",
+       "passage": "Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai. Manav pachan tantra: munh (amylase), amashaya (HCl, pepsin), chhoti aant (vilai), badi aant (jal avshoshan).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combinatio",
+         "a": "Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pachan ke liye kya diya gaya hai?",
+         "a": "amashaya, aant"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Metals and Non-metals",
+       "passage": "Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar. Adhatu: chamak bhinn, bhaurbhur (brittle), taap-bijli ke kuch Galat, apwaad - carbon ke allotrope graphite bijli ka suvaahak.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"dhatu\" shabd ka arth apne shabdon me likho.",
+         "a": "Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Dhatu me milaakar mishradhatu (alloy) banate hain - steel (Fe+C), brass (Cu+Zn), bronze (C",
+         "a": "Dhatu me milaakar mishradhatu (alloy) banate hain - steel (Fe+C), brass (Cu+Zn), bronze (Cu+Sn), solder (Pb+Sn) - mazboot aur jang se bachav."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sona/Platinum ke liye kya diya gaya hai?",
+         "a": "nahi"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Light - Reflection and Refraction",
+       "passage": "Prakash seedhi line me chalta hai. Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"reflection\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Prakash seedhi line me chalta hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Chinh sanket (sign convention): doori darpan/lens ke pole se naapi jaati hai; aapatti kira",
+         "a": "Chinh sanket (sign convention): doori darpan/lens ke pole se naapi jaati hai; aapatti kiran ki taraf ki doori negative."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Avatal darpan ke liye kya diya gaya hai?",
+         "a": "f negative"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) chloroplast   [1]",
+    "Q2. (a) K   [1]",
+    "Q3. (a) 20 cm   [1]",
+    "Q4. (a) CaO + CO2   [1]",
+    "Q5. (a) concave   [1]",
+    "Q6. (a) dendrite   [1]",
+    "Q7. (a) acid   [1]",
+    "Q8. (a) 4   [1]",
+    "Q9. (a) mudti hai   [1]",
+    "Q10. (a) matar   [1]",
+    "Q11. (a) V = IR   [1]",
+    "Q12. (a) binary fission   [1]",
+    "Q13. (a) 10%   [1]",
+    "Q14. (a) lactic acid   [1]",
+    "Q15. (a) 7.4   [1]",
+    "Q16. (a) xylem   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q17. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q18. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q19. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q20. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q21. Amashaya me protein todne me madad aur keedu maarna.   [2]",
+    "Q22. Dhatuon ki abhikriya karne ki chamta ka kram.   [2]",
+    "Q23. 1/v + 1/u = 1/f.   [2]",
+    "Q24. Endothermic heat leti hai, exothermic heat deti hai.   [2]",
+    "Q25. Retina par.   [2]",
+    "Q26. Iodine wala namak.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q27. Xylem paani, phloem khana le jaata hai.   [3]",
+    "Q28. Roasting sulfide ayask me hawa ke saath; calcination carbonate ayask me bina hawa.   [3]",
+    "Q29. m = h'/h = -v/u (darpan ke liye).   [3]",
+    "Q30. 2Mg + O2 -> 2MgO   [3]",
+    "Q31. Dhoop me dhool ka raasta dikhna.   [3]",
+    "Q32. Adrenaline - emergency me dil ki dhadkan badhata hai.   [3]",
+    "Q33. NaOH + HCl -> NaCl + H2O   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q34. Munh - amylase; amashaya - HCl/pepsin; chhoti aant - avshoshan; badi aant - jal; gudda - metabolic.   [5]",
+    "Q35. 4Na + O2 -> 2Na2O; 2Na + 2H2O -> 2NaOH + H2; Zn + 2HCl -> ZnCl2 + H2.   [5]",
+    "Q36. 1/v = 1/f - 1/u = 1/15 - 1/(-20) = 7/60 -> v = 60/7 lagbhag 8.6 cm; m = -v/u = -(8.6)/(-20) = 0.43 (chhota, seedha).   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q37. Aadhaar paath: Life Processes",
+    "    - Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai.  [1]",
+    "    - amashaya, aant  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q38. Aadhaar paath: Metals and Non-metals",
+    "    - Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar.  [1]",
+    "    - Dhatu me milaakar mishradhatu (alloy) banate hain - steel (Fe+C), brass (Cu+Zn), bronze (Cu+Sn), solder (Pb+Sn) - mazboo  [1]",
+    "    - nahi  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q39. Aadhaar paath: Light - Reflection and Refraction",
+    "    - Paath me likha hai: Prakash seedhi line me chalta hai.  [1]",
+    "    - Chinh sanket (sign convention): doori darpan/lens ke pole se naapi jaati hai; aapatti kiran ki taraf ki doori negative.  [1]",
+    "    - f negative  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Chemical Reactions and Equations"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Rasayanik abhikriya (chemical reaction) me padarth badal jaate hain - naye padarth bante hain, rang, gas, taapman ya avastha me badlav dikhta hai.",
+    "Abhikriya ki 5 nishaniyan: rang badalna, gas nikalna, avastha (precipitate) banna, taapman badalna, gandh aana.",
+    "Equation likhne ke liye reactant (baai taraf) aur product (daai taraf) likhte hain; aar (arrow) ka matlab \"ban gaya\".",
+    "Yaad rakho: rasayanik abhikriya, santulit samikaran, redox, corrosion, rancidity"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Acids, Bases and Salts"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Khatta, kadwa aur pH - rasayan ka rozana kaam.",
+    "Aml (acid) khatta hota hai aur neele lakmus ko laal karta hai; kshaar (base) kadwa aur laal lakmus ko neela karta hai.",
+    "Indicators: lakmus, methyl orange, phenolphthalein; prakritik indicators - haldi, litmus (lichen se), gulab ki pankhuri.",
+    "Yaad rakho: aml (acid), kshaar (base), pH, neutralisation, water of crystallisation"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Metals and Non-metals"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Dhatu aur adhatu - gun, abhikriya aur dhatukarma.",
+    "Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar.",
+    "Adhatu: chamak bhinn, bhaurbhur (brittle), taap-bijli ke kuch Galat, apwaad - carbon ke allotrope graphite bijli ka suvaahak.",
+    "Yaad rakho: dhatu, adhatu, kriyashilta shreni, dhatukarma, mishradhatu"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Carbon and its Compounds"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Carbon - jeevan ka tatva, chaar bond ka jaadu.",
+    "Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single.",
+    "Catenation: carbon apne hi parmaanu se lambi shreni (chain) aur chakra (ring) bana sakta hai.",
+    "Yaad rakho: sanyojak bandh, catenation, samrupiy shreni, functional group, sabun"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Life Processes"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Khaana, saans, khoon aur safai - jeevan ke 4 kaam.",
+    "Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai.",
+    "Photosynthesis: 6CO2 + 6H2O -> (sunlight, chlorophyll) C6H12O6 + 6O2.",
+    "Yaad rakho: praksh sanshleshan, shwasan, parivahan, utsarjan, nephron"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Control and Coordination"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Nadi ka signal aur hormone ka ishara - sab kontrol me.",
+    "Tantrika tantra (nervous system) ka main hissa: neuron, brain, spinal cord aur nerves.",
+    "Neuron ka sanrachna: dendrite (signal leta hai), cell body, axon (signal bhejta hai), nerve ending.",
+    "Yaad rakho: neuron, reflex action, hormone, auxin, goitre"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: How do Organisms Reproduce?"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek se do, do se chaar - jeevan aage badhta hai.",
+    "Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se).",
+    "Asexual ke prakar: binaaj(n) viyojan (amoeba me binary fission), niroop buddin (yeast me budding), khanda (planaria), spore (Rhizopus), punarutpada...",
+    "Yaad rakho: asexual, sexual, fertilisation, zygote, contraception"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Heredity"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mendel ke matar se DNA tak - gun kaise milte hain.",
+    "Anuvanshikta (heredity) ka matlab: maa-baap ke gun santaan me pahunchna - DNA ke through.",
+    "DNA (deoxyribonucleic acid) gene banata hai; gene ek gun ka nirdesh deta hai.",
+    "Yaad rakho: DNA, gene, dominant, recessive, phenotype"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Light - Reflection and Refraction"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prakash ka niyam, darpan ka jadu aur lens ka hisaab.",
+    "Prakash seedhi line me chalta hai.",
+    "Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me.",
+    "Yaad rakho: reflection, refraction, darpan sutra, lens sutra, dioptre"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Human Eye and the Colourful World"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Aankh ka camera, indradhanush aur taro ka jhilmil.",
+    "Aankh ke bhaag: cornea (praksh andar), iris (putli ka aakar), lens (focus), retina (pratibimb), optic nerve (signal brain tak).",
+    "Cornea se lens tak praksh apvartit hota hai; lens ki focus doori badalne ki khamta - samanvayan (accommodation).",
+    "Yaad rakho: cornea, accommodation, dispersion, scattering, Tyndall"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Electricity"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Charge, current aur Ohm ke niyam - numericals ka adda.",
+    "Vidyut aavesh (charge) ka unit coulomb (C); current (I) = charge/samay - unit ampere (A).",
+    "Ohm ka niyam: V = I x R (samyog taapman par) - V in volt, I in ampere, R in ohm.",
+    "Yaad rakho: current, pratirodh, Ohm ka niyam, shakti, kWh"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Magnetic Effects of Electric Current"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Taar ke aas-paas magnet - motor se generator tak.",
+    "Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract).",
+    "Oersted ki khoj: current wale taar ke paas compass sui mudti hai - current se chumbkiya kshetra banta hai.",
+    "Yaad rakho: chumbkiya kshetra, solenoid, Fleming ka niyam, induced current, earthing"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Our Environment"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Khadya shreni (food chain): utpadak -> prathmik upbhokta -> dvitiyak upbhokta; khadya jaal (food web) me kaee shreniyaan judi hoti hain.",
+    "Oorja ka 10% niyam: har level par oorja ka lagbhag 10% hi aage jaata hai; isliye chain chhoti hoti hai.",
+    "Manav ke kaam ke prabhav: ozone parat ka ksharan (CFC), greenhouse gases, plastic, kachra, jangal kaatna.",
+    "Yaad rakho: food chain, 10% niyam, ozone, biodegradable, recycling"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

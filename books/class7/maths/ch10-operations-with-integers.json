@@ -136,6 +136,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "(-15) ÷ 3 = ?",
@@ -149,6 +150,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek lift 3 manzil neeche jaati hai, phir 5 manzil upar. Number line se jawaab nikaalo (0 se shuru).",

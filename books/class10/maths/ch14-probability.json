@@ -15,14 +15,33 @@
    "text": "Sambhavna - \"kitne chances?\" ka ganit."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: samnbhavna, anukool parinaam, purak ghatna, taash",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Prayogatmak (experimental) ________ = kitni baar ghati / kitni baar prayog kiya.",
+     "a": "samnbhavna"
+    },
+    {
+     "q": "Table dekhkar batao: Ek sikka ka kul parinaam kya hai?",
+     "a": "2"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghatnaayein: nishchit (P = 1), asambhav (P = 0), aur purak (complementary) ghatnaayein.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: samnbhavna, anukool parinaam, purak ghatna, taash",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Saidhantik (theoretical) ________ = anukool parinaam / kul parinaam.",
+     "a": "samnbhavna"
+    },
+    {
+     "q": "Sahi ya galat batao: Taash ke patte: 26 laal (heart, diamond), 26 kaale (spade, club); 12 mukhya patte (face cards), 4 ikka.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,16 +82,6 @@
   {
    "type": "p",
    "text": "Ghatnaayein: nishchit (P = 1), asambhav (P = 0), aur purak (complementary) ghatnaayein."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Samnbhavna ki range likho.",
-    "P(E) + P(not E) = ?",
-    "Ek paase par 7 aane ki samnbhavna?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Samnbhavna ki range likho.",
+    "P(E) + P(not E) = ?",
+    "Ek paase par 7 aane ki samnbhavna?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Dice experiment",
@@ -122,46 +146,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Ek sikka",
-     "2"
-    ],
-    [
-     "Do sikke",
-     "4"
-    ],
-    [
-     "Ek paasa",
-     "6"
-    ],
-    [
-     "Do paase",
-     "36"
-    ],
-    [
-     "Taash ke patte",
-     "52"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -212,19 +201,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek thaili me 3 laal, 5 neeli aur 2 hari gend hain. Ek gend nikala jaata hai - laal, neeli, hari ki samnbhavna nikaalo.",
-       "a": "Kul 10; P(laal) = 3/10, P(neeli) = 5/10 = 1/2, P(hari) = 2/10 = 1/5."
+       "q": "Abhikathan (A): Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya.\nKaaran (R): Ghatnaayein: nishchit (P = 1), asambhav (P = 0), aur purak (complementary) ghatnaayein.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Taash ke patte: 26 laal (heart, diamond), 26 kaale (spade, club); 12 mukhya patte (face cards), 4 ikka.\nKaaran (R): Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Saidhantik (theoretical) samnbhavna = anukool parinaam / kul parinaam.\nKaaran (R): Sikka (coin): P(head) = 1/2; paasa (die): har number ka 1/6; taash (cards): 52 patte, 4 rang.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Do paase uchhaalne par kul parinaam?",
@@ -235,61 +255,71 @@
        "a": "3/6 = 1/2."
       },
       {
-       "q": "Kya samnbhavna 1.5 ho sakti hai?",
-       "a": "Nahi - 0 se 1 ke beech hi."
-      },
-      {
        "q": "Taash me ikka (ace) ki samnbhavna?",
        "a": "4/52 = 1/13."
       }
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prayog: Ek sikka - 2; Do sikke - 4; Ek paasa - 6; Do paase - 36",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Ek sikka ka kul parinaam kya hai?",
-         "a": "2"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Do sikke ka kul parinaam kya hai?",
-         "a": "4"
-        },
-        {
-         "label": "(c)",
-         "q": "Table me Do paase ke baad kaun sa prayog aata hai?",
-         "a": "Taash ke patte"
-        },
-        {
-         "label": "(d)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Prayog ke aadhaar par prayog aur kul parinaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Prayog / practical adharit prashn",
-     "marks": "2-3",
-     "items": [
+       "q": "Kya samnbhavna 1.5 ho sakti hai?",
+       "a": "Nahi - 0 se 1 ke beech hi."
+      },
       {
-       "q": "Kyun experimental samnbhavna theoretical se alag ho sakti hai? 4 line likho.",
-       "a": "Prayogon ki sankhya kam hone par parinaam asamaan (uneven) ho jaate hain; zyada prayog se theoretical ke paas aate hain."
+       "q": "Ek thaili me 3 laal, 5 neeli aur 2 hari gend hain. Ek gend nikala jaata hai - laal, neeli, hari ki samnbhavna nikaalo.",
+       "a": "Kul 10; P(laal) = 3/10, P(neeli) = 5/10 = 1/2, P(hari) = 2/10 = 1/5."
+      },
+      {
+       "q": "52 patton ki gaddi se ek patta nikala jaata hai - (a) ikka, (b) laal, (c) mukhya patta ki samnbhavna likho.",
+       "a": "(a) 1/13, (b) 1/2, (c) 12/52 = 3/13."
       }
      ]
     },
     {
-     "name": "Section F. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Do sikke ek saath uchhaale jaate hain - kam se kam ek head ki samnbhavna?",
+       "a": "P = 3/4 (HH, HT, TH)."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Probability",
+       "passage": "Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya. Saidhantik (theoretical) samnbhavna = anukool parinaam / kul parinaam.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"samnbhavna\" shabd ka arth apne shabdon me likho.",
+         "a": "Prayogatmak (experimental) samnbhavna = kitni baar ghati / kitni baar prayog kiya."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Ghatnaayein: nishchit (P = 1), asambhav (P = 0), aur purak (complementary) ghatnaayein.",
+         "a": "Ghatnaayein: nishchit (P = 1), asambhav (P = 0), aur purak (complementary) ghatnaayein."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ek sikka ke liye kya diya gaya hai?",
+         "a": "2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
      "items": [
       {
        "q": "Ek factory ke 1000 bulb me 30 kharab hain. Ek bulb nikalne par kharab nikalne ki samnbhavna? Achha nikalne ki?",
@@ -300,26 +330,9 @@
        "a": "Prayogon ki sankhya kam hone par parinaam asamaan (uneven) ho jaate hain; zyada prayog se theoretical ke paas aate hain."
       }
      ]
-    },
-    {
-     "name": "Section G. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Ek thaili me 3 laal, 5 neeli aur 2 hari gend hain. Ek gend nikala jaata hai - laal, neeli, hari ki samnbhavna nikaalo.",
-       "a": "Kul 10; P(laal) = 3/10, P(neeli) = 5/10 = 1/2, P(hari) = 2/10 = 1/5."
-      },
-      {
-       "q": "Do sikke ek saath uchhaale jaate hain - kam se kam ek head ki samnbhavna?",
-       "a": "P = 3/4 (HH, HT, TH)."
-      },
-      {
-       "q": "52 patton ki gaddi se ek patta nikala jaata hai - (a) ikka, (b) laal, (c) mukhya patta ki samnbhavna likho.",
-       "a": "(a) 1/13, (b) 1/2, (c) 12/52 = 3/13."
-      }
-     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

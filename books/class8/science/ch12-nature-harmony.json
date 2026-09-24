@@ -15,6 +15,26 @@
    "text": "Jeev aur prakriti ka sundar santulan!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ecosystem = ________ + paudhe + mitti + paani + hawa - sab milkar ek system.",
+     "a": "jeev-jantu"
+    },
+    {
+     "q": "Table dekhkar batao: Utpadak (producer) ka udaharan kya hai?",
+     "a": "paudhe"
+    },
+    {
+     "q": "Sahi ya galat batao: Insaan ke kaam se santulan bigadta hai: jungle kaatna, zyada shikar, pradushan, plastic.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ecosystem = jeev-jantu + paudhe + mitti + paani + hawa - sab milkar ek system."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Food web me kaee chain juri hoti hain - ek jeev gaya, poora jaal hil jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (food chain): ghaas -> hiran -> sher.",
+     "a": "Khadyashreni"
+    },
+    {
+     "q": "Sahi ya galat batao: Santulan: ped oxygen dete hain, jeev carbon dioxide; keede paragrehen karte hain - sab ek doosre par nirbhar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -136,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Utpadak kise kehte hain?",
@@ -149,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar sab mendhak mar jaayein to kya hoga - 5 line likho.",

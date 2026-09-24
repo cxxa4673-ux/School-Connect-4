@@ -15,12 +15,44 @@
    "text": "Haar ki Jeet (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Patra har baar asafal hota hai, par ________ nahi maanta.",
+     "a": "haar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: himmat, prayas aur safalta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Haar me chhupi jeet ki kahani."
   },
   {
    "type": "p",
    "text": "Patra har baar asafal hota hai, par haar nahi maanta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki madad se rasta aasaan hota hai.",
+     "a": "Doosron"
+    },
+    {
+     "q": "Sahi ya galat batao: Sachcha sukh doosron ko khush karne me hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Lagan ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 6 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek kaam jisme pehle fail hue - dobara try karo aur likho.",

@@ -134,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein batao jisme litre me naapte hain.",
@@ -147,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek litre me 4 glass aate hain - ek glass me kitna paani hai?",
@@ -156,6 +158,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Roz kitna paani peete ho? Andaaza lagao aur likho.",

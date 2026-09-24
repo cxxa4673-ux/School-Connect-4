@@ -15,6 +15,26 @@
    "text": "Dhakka aur khinchav - force ke bina kuch nahi hilta!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Force matlab dhakka ya ________ jo cheez ko hilata, rokta, modta ya aakar badalta hai.",
+     "a": "khinchav"
+    },
+    {
+     "q": "Table dekhkar batao: Muscular force ka contact? kya hai?",
+     "a": "haan"
+    },
+    {
+     "q": "Sahi ya galat batao: Force ki unit newton (N) hai - naam Galileo ke samakale scientist Isaac Newton ke naam par.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Force matlab dhakka ya khinchav jo cheez ko hilata, rokta, modta ya aakar badalta hai."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Non-contact force: gravitational, magnetic, electrostatic - door se bhi kaam karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Contact ________: muscular, friction, normal - jab cheezein chhooti hain.",
+     "a": "force"
+    },
+    {
+     "q": "Sahi ya galat batao: Balanced force se cheez ruk jati hai ya chal rahi rehti hai; unbalanced force se speed ya direction badalti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -142,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Friction kam karne ka ek tarika likho.",
@@ -155,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Roz school jaate waqt lagne wale 5 force likho aur batao wo contact hain ya non-contact.",

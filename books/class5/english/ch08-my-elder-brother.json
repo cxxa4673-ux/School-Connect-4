@@ -15,12 +15,44 @@
    "text": "Bhaiya bade hain, isliye hamesha gyaan dete hain - par kaam bhi karte hain!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: My elder ________ is two years older than me.",
+     "a": "brother"
+    },
+    {
+     "q": "Sahi ya galat batao: That night I understood - his words are not scolding, they are care.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "My elder brother is two years older than me. He thinks he knows everything."
   },
   {
    "type": "p",
    "text": "When I ride my cycle too fast, he shouts, \"Slow down!\" When I eat only chips, he says, \"Eat your dal.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: When I ride my cycle too fast, he ________, \"Slow down!\" When I eat only chips, he says, \"Eat your dal.\"",
+     "a": "shouts"
+    },
+    {
+     "q": "Sahi ya galat batao: He gave me water and sat with me until I stopped crying.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -98,6 +130,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the brother shout \"slow down\"?",
@@ -111,6 +144,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about someone elder who takes care of you.",

@@ -11,12 +11,44 @@
  "chapterTitle": "Reaching Grandmother's House",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ghar ke aage chhota ________ tha.",
+     "a": "bagicha"
+    },
+    {
+     "q": "Sahi ya galat batao: Omana ne dekha ki har ghar ke aage chhota chabutara tha - log wahan baith kar baatein karte the.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Nani ke ghar pahunche - naya ghar, naye raste, aur nani ke haath ka khana!"
   },
   {
    "type": "p",
    "text": "Omana apni nani ke ghar pahunchi. Ghar ke aage chhota bagicha tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nani ne bataya, \"Yahan ________ ki dadi rehti hain, wahan Kusum ke chacha ka ghar hai.\"",
+     "a": "Harivansh"
+    },
+    {
+     "q": "Sahi ya galat batao: Nani ne kaha, \"Chalo, tumhe mandir ka rasta dikhaun.\" Raste me ek bada bargad ka ped mila.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -94,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Omana ne nani ke ilaake me kya notice kiya?",
@@ -107,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne nani-dadi ke ghar ki 4 khaas baatein likho.",

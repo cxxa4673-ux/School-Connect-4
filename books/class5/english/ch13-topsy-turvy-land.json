@@ -19,6 +19,22 @@
    "text": "The people walk upon their heads,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ walk upon their heads,",
+     "a": "people"
+    },
+    {
+     "q": "Sahi ya galat batao: and the teacher learns from you!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "and sleep in beds on the wall,"
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "in that funny land of all."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: the sun ________ up when the moon goes down",
+     "a": "comes"
+    },
+    {
+     "q": "Sahi ya galat batao: the children sit in the sky at night",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What do the cows wear?",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 funny lines about your own topsy-turvy land.",

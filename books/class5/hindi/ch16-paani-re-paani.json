@@ -15,6 +15,22 @@
    "text": "Paani Re Paani (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kavita ________ (water) ko pukarti hai - paani re paani.",
+     "a": "paani"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: paani bachao, jeevan bachao.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kavita paani (water) ko pukarti hai - paani re paani."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Paani ki kami (scarcity) aur jal sanrakshan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Paani ki ________: peena, kheti, safai, bijli.",
+     "a": "upyogita"
+    },
+    {
+     "q": "Sahi ya galat batao: Nadi, talab aur borewell - jal srot.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Jal sanrakshan ka matlab likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paani bachane ke 5 upay likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek din me kitna paani bachaya - likho.",

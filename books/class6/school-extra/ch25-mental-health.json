@@ -113,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mental Health and Wellbeing ke bare me ek line likho.",
@@ -126,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Mental Health and Wellbeing par 5 line likho - kya, kaise aur kyun.",
@@ -139,6 +141,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

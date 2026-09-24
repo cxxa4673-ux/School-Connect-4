@@ -11,8 +11,40 @@
  "chapterTitle": "A Treat for Mosquitoes",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ruke hue paani me ande dete hain - purana tyre, ghamela, cooler, tanki.",
+     "a": "Machhar"
+    },
+    {
+     "q": "Table dekhkar batao: Malaria ka kis se kya hai?",
+     "a": "Anopheles machhar"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachaav: paani jama na hone do, machhardani lagao, poore bazu dhakne wale kapde pehno.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Machhardani ke liye \"treat\" - ruka hua paani!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Machhar ke kaatne se malaria, dengue aur ________ failte hain.",
+     "a": "chikungunya"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Machhar se bachne ke do tarike likho.",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ilaake me 3 jagah batao jahan paani jama hota hai aur unhe kaise theek karenge.",

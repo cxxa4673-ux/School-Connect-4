@@ -15,18 +15,37 @@
    "text": "Microbes in Human Welfare - board pattern: concept + diagram + short answer."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: microbes in human welfare",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Sukshmjeev (microbes) - dhoomrapaan (invisible) par bahut upyogi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sukshmjeev (microbes) - ________ (invisible) par bahut upyogi.",
+     "a": "dhoomrapaan"
+    },
+    {
+     "q": "Table dekhkar batao: Dahi ka sukshmjeev kya hai?",
+     "a": "Lactobacillus"
+    },
+    {
+     "q": "Sahi ya galat batao: Rog ka ilaaj aur janjivan me sukshmjeev ka yogdan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Sewage (gandhe paani) ka upchar - aerobic aur anaerobic microbes."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: microbes in human welfare",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Biogas (gobar gas) - Methanogens se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ghar me: dahi, achaar, idli, dosa, cheese, bread - ________ se.",
+     "a": "microbes"
+    },
+    {
+     "q": "Sahi ya galat batao: Mycorrhiza - paudhe aur fungus ka mitrata.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,17 +90,6 @@
   {
    "type": "p",
    "text": "Mushroom aur spirulina - poshak khana."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Ghar ke 3 microbe wale khaane likho.",
-    "Biogas kaise banta hai?",
-    "Biocontrol kya hai?",
-    "Ghar me dahi jamau - kitne ghante me jama? 5 line likho."
-   ]
   },
   {
    "type": "p",
@@ -115,6 +129,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghar ke 3 microbe wale khaane likho.",
+    "Biogas kaise banta hai?",
+    "Biocontrol kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Microbe kitchen",
@@ -128,42 +151,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Term aur unke karya",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Dahi",
-     "Lactobacillus"
-    ],
-    [
-     "Beer",
-     "Saccharomyces"
-    ],
-    [
-     "Penicillin",
-     "Penicillium"
-    ],
-    [
-     "Biogas",
-     "Methanogens"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+   "type": "h3",
+   "text": "Ghar-lu-upyogi sukshm-jeev (microbes)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dahi (lactobacillus), sirka (acetobacter), idli-dosa, cheese, roti (yeast) - ghar ke khane me sukshm-jeev ka yogdan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Udyog me sukshm-jeev",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ethanol (Saccharomyces), citric acid (Aspergillus), butyric acid, vitamin B12, enzyme (lipase) aur antibiotics (Penicillium) - industrial product.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sewage ka shodhan (treatment)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Prarambhik aur dviteeyak shodhan; activated sludge aur anaerobic sludge digester se biogas - paryavaran ka prashn bhi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Biogas aur uske kachche padarth",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Cattle dung (gober) se methanogen bacteria se biogas; isse urja aur khad dono - \"swachh urja\" ka udaharan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jeev-kinashak (biocontrol) aur jeev-khad",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Betel nut, Bt cotton se keet-niyantran; rhizobium aur mycorrhiza se khad; IPM (integrated pest management) se rasayan kam.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sukshm-jeev aur paryavaran ka sudhar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Petroleum ka safai (oil spill), plastics ka viyojan, aur heavy metal ka sudhar (bioremediation) - board me upyog likhna.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rog aur sukshm-jeev ka sambandh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kuch sukshm-jeev bimaari dete hain (typhoid, malaria, TB) - isliye inka sahi upyog, pasteurization aur safai zaroori.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Ghar-lu-upyogi sukshm-jeev (microbes), Udyog me sukshm-jeev, Sewage ka shodhan (treatment), Biogas aur uske kachche padarth, Jeev-kinashak (biocontrol) aur jeev-khad, Sukshm-jeev aur paryavaran ka sudhar - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -214,13 +288,51 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Sewage treatment ke 2 charan likho.",
-       "a": "Primary (physical) aur secondary (biological)."
+       "q": "Abhikathan (A): Sukshmjeev (microbes) - dhoomrapaan (invisible) par bahut upyogi.\nKaaran (R): Cattle dung (gober) se methanogen bacteria se biogas; isse urja aur khad dono - \"swachh urja\" ka udaharan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
+      {
+       "q": "Abhikathan (A): Ghar me: dahi, achaar, idli, dosa, cheese, bread - microbes se.\nKaaran (R): Prarambhik aur dviteeyak shodhan; activated sludge aur anaerobic sludge digester se biogas - paryavaran ka prashn bhi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Udyog me: alcohol, wine, beer, penicillin, citric acid.\nKaaran (R): Sewage (gandhe paani) ka upchar - aerobic aur anaerobic microbes.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
       {
        "q": "Biocontrol ka udaharan.",
        "a": "Ladybird se aphid control."
@@ -232,46 +344,18 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Utpad: Dahi - Lactobacillus; Beer - Saccharomyces; Penicillin - Penicillium; Biogas - Methanogens",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Dahi ka sukshmjeev kya hai?",
-         "a": "Lactobacillus"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Beer ka sukshmjeev kya hai?",
-         "a": "Saccharomyces"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Utpad ke aadhaar par utpad aur sukshmjeev ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ghar me dahi jamane ka tarika likho (5 line).",
-       "a": "Warm milk + starter culture."
+       "q": "Sewage treatment ke 2 charan likho.",
+       "a": "Primary (physical) aur secondary (biological)."
       }
      ]
     },
     {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Sukshmjeevon ke 4 upyog likho (ghar aur udyog).",
@@ -286,8 +370,44 @@
        "a": "Chemical khaad kam, mitti swasth."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Microbes in Human Welfare",
+       "passage": "Sukshmjeev (microbes) - dhoomrapaan (invisible) par bahut upyogi. Ghar me: dahi, achaar, idli, dosa, cheese, bread - microbes se.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Mushroom aur spirulina - poshak khana.",
+         "a": "Mushroom aur spirulina - poshak khana."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Dahi ke liye kya diya gaya hai?",
+         "a": "Lactobacillus"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me dahi jamane ka tarika likho (5 line).",
+       "a": "Warm milk + starter culture."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

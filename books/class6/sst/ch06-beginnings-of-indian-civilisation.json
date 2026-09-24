@@ -15,12 +15,44 @@
    "text": "Sindhu ghati ki sabhyata - duniya ki sabse puraani nagar-sabhyataon me se ek!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ki sabse puraani ________ Sindhu Ghati (Harappa) sabhyata thi - lagbhag 2500 BC.",
+     "a": "nagar-sabhyata"
+    },
+    {
+     "q": "Sahi ya galat batao: Harappan lipi (script) aaj tak padhi nahi jaa saki.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bharat ki sabse puraani nagar-sabhyata Sindhu Ghati (Harappa) sabhyata thi - lagbhag 2500 BC."
   },
   {
    "type": "p",
    "text": "Iski bade sheher: Harappa, Mohenjodaro, Kalibangan, Dholavira, Lothal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Iski bade sheher: Harappa, ________, Kalibangan, Dholavira, Lothal.",
+     "a": "Mohenjodaro"
+    },
+    {
+     "q": "Sahi ya galat batao: Vyapaar samundar ke raaste se bhi hota tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -103,6 +135,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Harappan naali system kaisa tha?",
@@ -116,6 +149,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Harappan sheher ke 4 khaas lakshan likho.",

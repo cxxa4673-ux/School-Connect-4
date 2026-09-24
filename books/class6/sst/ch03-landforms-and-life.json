@@ -15,12 +15,48 @@
    "text": "Pahad, maidan, registan aur samudra-tat - har jagah ki zindagi alag!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dharti ki satah par alag-alag ________ (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley).",
+     "a": "bhoomi-aakar"
+    },
+    {
+     "q": "Table dekhkar batao: Pahad ka khaas baat kya hai?",
+     "a": "uncha, thanda"
+    },
+    {
+     "q": "Sahi ya galat batao: Samudra-tat par machhli-pakad, bandargah aur namak banaana hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley)."
   },
   {
    "type": "p",
    "text": "Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur ________ hote hain.",
+     "a": "phal-bagiche"
+    },
+    {
+     "q": "Sahi ya galat batao: Marusthal me baal (sand) aur kam paani hota hai; wahan oont, cactus aur khaajur jaise jeev hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -133,6 +169,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do bhoomi-aakar likho jo tumhare rajya me hain.",
@@ -146,6 +183,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ilaake ka bhoomi-aakar likho aur batao wahan log kya kaam karte hain - 4 line.",

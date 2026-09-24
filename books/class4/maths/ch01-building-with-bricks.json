@@ -107,6 +107,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2 m chaudi deewar ke liye kitni eent chahiye?",
@@ -120,6 +121,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek kamre ki 4 deewarein 10 m lambi hain. Har deewar 1 m chaudi hai. Kitni eent lagegi?",

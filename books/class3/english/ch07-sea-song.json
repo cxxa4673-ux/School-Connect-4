@@ -19,6 +19,22 @@
    "text": "I found a shell on the sandy shore,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: I found a ________ on the sandy shore,",
+     "a": "shell"
+    },
+    {
+     "q": "Sahi ya galat batao: the sea is singing, soft and clear.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "and heard the sea sing more and more."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "the boats that dance on the deep blue sea.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: and ________ the sea sing more and more.",
+     "a": "heard"
+    },
+    {
+     "q": "Sahi ya galat batao: I put the shell close to my ear -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What dances on the sea?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three things you can see at a sea beach.",

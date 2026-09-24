@@ -19,6 +19,28 @@
    "text": "Once there was a garden behind a school. It was dry and dusty."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/scene-garden.jpg",
+   "caption": "School ki bagiya me paudhe sinchna.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Once there was a ________ behind a school.",
+     "a": "garden"
+    },
+    {
+     "q": "Sahi ya galat batao: \"It is your love and work that made the magic.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "The children said, \"Let us make it green!\""
   },
@@ -29,6 +51,22 @@
   {
    "type": "p",
    "text": "They watered the plants every morning and kept a fence."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ said, \"Let us make it green!\"",
+     "a": "children"
+    },
+    {
+     "q": "Sahi ya galat batao: \"This is a magic garden!\" said the children.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -45,12 +83,6 @@
   {
    "type": "p",
    "text": "\"No,\" said the teacher. \"It is your love and work that made the magic.\""
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/scene-garden.jpg",
-   "caption": "School ki bagiya me paudhe sinchna.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -146,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What came to the garden after the flowers bloomed?",
@@ -159,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three steps to make a dry place green.",

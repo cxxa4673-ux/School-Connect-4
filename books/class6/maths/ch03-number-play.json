@@ -11,8 +11,40 @@
  "chapterTitle": "Number Play",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sankhyaon ko alag-alag tarike se khela ja sakta hai - digit ka jod, ________, magic square.",
+     "a": "palindrom"
+    },
+    {
+     "q": "Table dekhkar batao: 29 ka ulta kya hai?",
+     "a": "92"
+    },
+    {
+     "q": "Sahi ya galat batao: Magic square me har row, column aur diagonal ka jod barabar hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Sankhyaon ke khel - jod, ghatav, guna aur tark!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ wahi number hota hai jo ulta padhne par bhi wahi rehta hai - jaise 121, 3443.",
+     "a": "Palindrom"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -120,6 +152,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do palindrom numbers likho (3 ank wale).",
@@ -133,6 +166,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "45 se shuru karke palindrome banane tak ke steps likho.",

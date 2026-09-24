@@ -120,6 +120,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein batao jo hawa me udti hain par jeev nahi hain.",
@@ -133,6 +134,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tumhe udna hota, to tum kaun sa zariya chunte aur kyun?",

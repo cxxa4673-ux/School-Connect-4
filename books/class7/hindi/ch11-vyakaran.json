@@ -15,12 +15,44 @@
    "text": "Vyakaran: Sandhi, Samas aur Muhavare - vyakaran | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Muhavare - ________ arth (aankh ka tara).",
+     "a": "lakshanik"
+    },
+    {
+     "q": "Table dekhkar batao: Sandhi ka udaharan kya hai?",
+     "a": "surya + uday = suryoday"
+    },
+    {
+     "q": "Sahi ya galat batao: Lokoktiyan - kahavat (ek aur ek gyarah).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Sandhi - do shabd milkar ek (vidya + alay = vidyalay)."
   },
   {
    "type": "p",
    "text": "Samas - do shabd se naya shabd (raja-putra)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Samas - do shabd se naya shabd (raja-putra).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Paryayvachi ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "10 muhavare likho aur arth likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek lokokti likho jo tumhe pasand hai.",

@@ -15,18 +15,37 @@
    "text": "Matrices - board pattern: formula + method + solved example."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: matrices",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (order) m x n - rows x columns; element a(ij).",
+     "a": "Koshthak"
+    },
+    {
+     "q": "Table dekhkar batao: Jod ka niyam kya hai?",
+     "a": "saman order"
+    },
+    {
+     "q": "Sahi ya galat batao: Matrix ka prayog: equation hal karna aur transformation.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: matrices",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Aadish (scalar) gunan - har ________ me gunan.",
+     "a": "element"
+    },
+    {
+     "q": "Sahi ya galat batao: Samasit (symmetric) aur vishamasit (skew-symmetric) matrix.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Paryavartan (transpose) A' - panktiyaan stambh ban jaati hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Matrix ka gunan kab hota hai?",
-    "Skew-symmetric ka gun kya hai?",
-    "Identity matrix kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Matrix ka gunan kab hota hai?",
+    "Skew-symmetric ka gun kya hai?",
+    "Identity matrix kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Marks matrix",
@@ -119,38 +143,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Jod",
-     "saman order"
-    ],
-    [
-     "Gunan",
-     "A(nxp) B(pxm) = nxm"
-    ],
-    [
-     "Transpose",
-     "(A') ij = a ji"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Matrix kya hai aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaon ka aayat (rectangular) vinyas; row, column, order m x n; square, diagonal, scalar, identity aur zero matrix ke udaharan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Matrix ka yog (addition) aur guna (multiplication)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Yog ke liye same order zaroori; guna me columns = rows honi chahiye; AB aksar BA ke barabar nahi hota - yeh khaas baat yaad rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Matrix ka transpose",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "(A-transpose) = A; (AB)-transpose = B-transpose A-transpose; symmetric (A-transpose = A) aur skew-symmetric (A-transpose = -A) matrix; ij aur ji element ka sambandh.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Symmetric aur skew-symmetric ka siddh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Har square matrix ko symmetric aur skew-symmetric ke yog me likha ja sakta hai: A = (A + A-transpose)/2 + (A - A-transpose)/2.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Elementry sankriyaayein (operations)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Row ya column ki adla-badli, guna aur jod; elementary matrix se ulte (inverse) nikalne ki vidhi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Matrix ke prashn ke tips",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Order nikalne me rows x columns likho; \"possible hai ya nahi\" wale prashn me order check karo - yahin ank milte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Matrix kya hai aur uske prakar, Matrix ka yog (addition) aur guna (multiplication), Matrix ka transpose, Symmetric aur skew-symmetric ka siddh, Elementry sankriyaayein (operations), Matrix ke prashn ke tips - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,8 +270,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein.\nKaaran (R): Order nikalne me rows x columns likho; \"possible hai ya nahi\" wale prashn me order check karo - yahin ank milte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Koshthak (order) m x n - rows x columns; element a(ij).\nKaaran (R): Row ya column ki adla-badli, guna aur jod; elementary matrix se ulte (inverse) nikalne ki vidhi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Matrix ke prakar: varg (square), panktip (row), stambh (column), shuny (zero), tatsam (identity).\nKaaran (R): Matrix ka jod (addition) - saman koshthak ka niyam.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Matrix aur determinant me farak likho.",
@@ -219,46 +330,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kriya: Jod - saman order; Gunan - A(nxp) B(pxm) = nxm; Transpose - (A') ij = a ji",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Jod ka niyam kya hai?",
-         "a": "saman order"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Gunan ka niyam kya hai?",
-         "a": "A(nxp) B(pxm) = nxm"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kriya ke aadhaar par kriya aur niyam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne 3 vishay ke number ek matrix me likho (marks).",
-       "a": "Apne shabdon me likho: Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij)."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "[1 2; 3 4] ka transpose likho.",
@@ -273,8 +346,44 @@
        "a": "Associative, distributive; commutative nahi."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Matrices",
+       "passage": "Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Matrix ka prayog: equation hal karna aur transformation.",
+         "a": "Matrix ka prayog: equation hal karna aur transformation."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Jod ke liye kya diya gaya hai?",
+         "a": "saman order"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne 3 vishay ke number ek matrix me likho (marks).",
+       "a": "Apne shabdon me likho: Aavyooh (matrix) - aayat (rectangular) ke roop me sankhyayein. Koshthak (order) m x n - rows x columns; element a(ij)."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

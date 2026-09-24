@@ -15,16 +15,6 @@
    "text": "Political Science (Rajnitishastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: political science (rajnitishastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Rajneeti vigyan - satta (power), shasan aur samaj."
   },
@@ -41,16 +31,6 @@
    "text": "Mool adhikar (fundamental rights) aur mool kartavya."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: political science (rajnitishastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Loktantra (democracy) - janta ka shasan, chunav aur samanata."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Rajneetik siddhant (theory): swatantrata, samanata, nyay."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Samvidhan kab lagu hua?",
-    "Mool adhikar kya hain?",
-    "Loktantra me vote ka mahatva?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Samvidhan kab lagu hua?",
+    "Mool adhikar kya hain?",
+    "Loktantra me vote ka mahatva?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Rights chart",
@@ -123,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Vidhayika",
-     "kanoon banana"
-    ],
-    [
-     "Karyapalika",
-     "lagu karna"
-    ],
-    [
-     "Nyaypalika",
-     "nyay dena"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Rajneeti vigyan - satta (power), shasan aur samaj.\nKaaran (R): Nagrik (citizen) ki bhumika - vote, jaagrukta, aur kanoon ka palan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat ka samvidhan (constitution) - 1950 me lagu.\nKaaran (R): Panchayati raj aur sthaaniya shasan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mool adhikar (fundamental rights) aur mool kartavya.\nKaaran (R): Loktantra (democracy) - janta ka shasan, chunav aur samanata.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Loktantra ka matlab likho.",
@@ -223,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sangathan: Vidhayika - kanoon banana; Karyapalika - lagu karna; Nyaypalika - nyay dena",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Vidhayika ka kaam kya hai?",
-         "a": "kanoon banana"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Karyapalika ka kaam kya hai?",
-         "a": "lagu karna"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Sangathan ke aadhaar par sangathan aur kaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek loktantrik mulya likho jise tum roz jee sakte ho (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Mool adhikaron ki 6 suchi likho.",
@@ -277,8 +233,44 @@
        "a": "Vote, kanoon palan, samman."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Political Science (Rajnitishastra)",
+       "passage": "Rajneeti vigyan - satta (power), shasan aur samaj. Bharat ka samvidhan (constitution) - 1950 me lagu.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Panchayati raj aur sthaaniya shasan.",
+         "a": "Panchayati raj aur sthaaniya shasan."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vidhayika ke liye kya diya gaya hai?",
+         "a": "kanoon banana"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek loktantrik mulya likho jise tum roz jee sakte ho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

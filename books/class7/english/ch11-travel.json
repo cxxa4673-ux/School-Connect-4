@@ -15,12 +15,44 @@
    "text": "Safar - nayi jagah, naye log, nayi seekh!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: I pack my bag with socks and ________,",
+     "a": "books"
+    },
+    {
+     "q": "Sahi ya galat batao: and come back home a little more good.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "I pack my bag with socks and books,"
   },
   {
    "type": "p",
    "text": "and leave my room and all its nooks."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The road is ________, the sky is wide,",
+     "a": "long"
+    },
+    {
+     "q": "Sahi ya galat batao: I learn new words, I taste new food,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What does the poet learn on the way?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines about a place you would like to travel to and why.",

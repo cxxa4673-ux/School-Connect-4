@@ -134,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3, 6, 9, ___, ___ - aage likho.",
@@ -147,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "4-4 ke jhund me 20 tak ginti likho.",
@@ -156,6 +158,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Tumhari class ke bachchon ko 5-5 ke jhund me baanto. Kitne jhund bane?",

@@ -15,18 +15,37 @@
    "text": "Footprints without Feet - 7 & 8"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: honesty, deception, contentment, judgement",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "\"The Necklace\" - Matilda ek saadhaaran ladki thi par uski chah thi ki wo ameeri jiya (jeeye)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"The Necklace\" - Matilda ek ________ ladki thi par uski chah thi ki wo ameeri jiya (jeeye).",
+     "a": "saadhaaran"
+    },
+    {
+     "q": "Table dekhkar batao: The Necklace ka nayak kya hai?",
+     "a": "Matilda"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: dhokhebaaz log bhi pyaar se milte hain - saavdhani zaroori hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: honesty, deception, contentment, judgement",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Raaste me haar kho gaya - dono ne naya haar kharida, karz ________ 10 saal tak.",
+     "a": "chukaya"
+    },
+    {
+     "q": "Sahi ya galat batao: Baad me pata chala - wo gaadi wala hi us aadmi ka bhai tha jise wo dhoondh raha tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,17 +86,6 @@
   {
    "type": "p",
    "text": "Ek khushmizaj gaadi driver (hack driver) usse milta hai - wo usko naye dost jaisa lagta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Matilda kaun thi?",
-    "Haar kaisa khoya?",
-    "Hack driver kaun nikla?",
-    "Apni 5 icchayein (wants) aur 5 zarooratein (needs) likho - kaun zyada zaroori hai?"
-   ]
   },
   {
    "type": "p",
@@ -107,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Matilda kaun thi?",
+    "Haar kaisa khoya?",
+    "Hack driver kaun nikla?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Needs vs wants",
@@ -123,34 +146,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "The Necklace",
-     "Matilda"
-    ],
-    [
-     "The Hack Driver",
-     "clerk"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,8 +201,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): \"The Necklace\" - Matilda ek saadhaaran ladki thi par uski chah thi ki wo ameeri jiya (jeeye).\nKaaran (R): Sabak: dhokhebaaz log bhi pyaar se milte hain - saavdhani zaroori hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Usne apni dost se ek heera ka haar (necklace) udhaar liya - ek shaam ke liye.\nKaaran (R): Baad me pata chala - wo gaadi wala hi us aadmi ka bhai tha jise wo dhoondh raha tha.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Raaste me haar kho gaya - dono ne naya haar kharida, karz chukaya 10 saal tak.\nKaaran (R): 10 saal baad dost ne kaha - \"wo doosra (fake) tha\".",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Matilda ko kaise pata chala ki haar nakli tha?",
@@ -219,22 +261,8 @@
      ]
     },
     {
-     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apni ek galti se seekha - 5 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      },
-      {
-       "q": "Dost aur dhokhebaaz me farak kaise pehchaanein - 4 line.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "\"The Necklace\" ka saar likho - 100 shabdon me.",
@@ -245,8 +273,48 @@
        "a": "Dikhawa aur dhokhe se bacho; sach samjho."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Necklace & The Hack Driver",
+       "passage": "\"The Necklace\" - Matilda ek saadhaaran ladki thi par uski chah thi ki wo ameeri jiya (jeeye). Usne apni dost se ek heera ka haar (necklace) udhaar liya - ek shaam ke liye.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Baad me pata chala - wo gaadi wala hi us aadmi ka bhai tha jise wo dhoondh raha tha.",
+         "a": "Baad me pata chala - wo gaadi wala hi us aadmi ka bhai tha jise wo dhoondh raha tha."
+        },
+        {
+         "q": "Table ke aadhaar par batao: The Necklace ke liye kya diya gaya hai?",
+         "a": "Matilda"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni ek galti se seekha - 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Dost aur dhokhebaaz me farak kaise pehchaanein - 4 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

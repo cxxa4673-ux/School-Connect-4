@@ -11,8 +11,44 @@
  "chapterTitle": "How Big? How Heavy?",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Wazan aur aayatan (volume) alag ________ hain.",
+     "a": "cheezein"
+    },
+    {
+     "q": "litre kya hai? Apne shabdon me likho.",
+     "a": "1 litre paani ka wazan 1 kg hota hai."
+    },
+    {
+     "q": "Table dekhkar batao: 1 litre paani ka wazan / aayatan kya hai?",
+     "a": "1 kg"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ek kilo loha aur ek kilo rui - dono barabar wazan ke!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bade dabbe ka ________ = lambai x chaurai x unchai.",
+     "a": "aayatan"
+    },
+    {
+     "q": "Sahi ya galat batao: Mitti, ret, paani - inhe litre ya cubic metre me naapte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "5 litre paani ka wazan kitna hoga?",
@@ -132,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek tank 2 m x 1 m x 1 m hai. Usme kitna litre paani aa jayega? Kaise nikala - likho.",

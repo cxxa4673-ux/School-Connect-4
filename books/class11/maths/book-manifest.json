@@ -24,36 +24,9 @@
   "/home/user/School-Connect-4/books/class11/maths/ch13-limits-derivatives.json",
   "/home/user/School-Connect-4/books/class11/maths/ch14-mathematical-reasoning.json",
   "/home/user/School-Connect-4/books/class11/maths/ch15-statistics.json",
-  "/home/user/School-Connect-4/books/class11/maths/ch16-probability.json"
+  "/home/user/School-Connect-4/books/class11/maths/ch16-probability.json",
+  "/home/user/School-Connect-4/books/class11/maths/bx99-board-exam-special.json"
  ],
  "coverArt": "books/assets/senior-maths-board.jpg",
- "howToUse": "Har chapter me pehle concept padho, formula box yaad karo, phir solved examples khud dohrao. Board tips wale box revision ke liye alag register me likho. Answer key chapter ke ant me hai.",
- "boardPattern": [
-  [
-   "Section A",
-   "20 MCQ + assertion-reason (1 mark)",
-   "20"
-  ],
-  [
-   "Section B",
-   "5 very short answer (2 marks)",
-   "10"
-  ],
-  [
-   "Section C",
-   "6 short answer (3 marks)",
-   "18"
-  ],
-  [
-   "Section D",
-   "4 long answer (5 marks)",
-   "20"
-  ],
-  [
-   "Section E",
-   "3 case-study based (4 marks)",
-   "12"
-  ]
- ],
- "boardTotal": "80 marks theory + 20 internal  |  3 hours  |  38 questions"
+ "howToUse": "Har chapter me pehle concept padho, formula box yaad karo, phir solved examples khud dohrao. Board tips wale box revision ke liye alag register me likho. Answer key chapter ke ant me hai."
 }

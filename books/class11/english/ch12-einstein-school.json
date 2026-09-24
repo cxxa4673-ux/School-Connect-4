@@ -15,18 +15,37 @@
    "text": "Snapshots - 4"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: albert einstein at school",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Albert ________ ek rochak bachche the - school ke tarike unhe pasand nahi the.",
+     "a": "Einstein"
+    },
+    {
+     "q": "Table dekhkar batao: Albert ka gun ka vivaran kya hai?",
+     "a": "sochna, sawaal poochhna"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani batati hai - sabke liye ek hi tarika theek nahi hota.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: albert einstein at school",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Unhe yaad karne se zyada sochne me maza aata tha - ________ padhai me peeche lagte the.",
+     "a": "isliye"
+    },
+    {
+     "q": "Sahi ya galat batao: Aage chal kar wo duniya ke sabse bade vaigyanik bane.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Aage chal kar wo duniya ke sabse bade vaigyanik bane."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Albert ko school kyun pasand nahi tha?",
-    "Adhyaapak ka vyavhaar kaisa tha?",
-    "Kahani ka mool bhav?"
-   ]
   },
   {
    "type": "p",
@@ -102,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Albert ko school kyun pasand nahi tha?",
+    "Adhyaapak ka vyavhaar kaisa tha?",
+    "Kahani ka mool bhav?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Question box",
@@ -115,38 +139,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Albert ka gun",
-     "sochna, sawaal poochhna"
-    ],
-    [
-     "School",
-     "ratne par zor"
-    ],
-    [
-     "Aage",
-     "mahan vaigyanik"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -197,8 +194,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the.\nKaaran (R): Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the.",
+       "a": "a - Paath kehta hai: Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the.\nKaaran (R): Kahani batati hai - sabke liye ek hi tarika theek nahi hota.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Adhyaapak unhe \"bewakoof\" kehte the - par Albert ko vigyan (science) pasand tha.\nKaaran (R): Ek adhyaapak ne kaha - \"tum fail ho jaoge\" to shahar chhod do.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Albert ki soch kaisi thi?",
@@ -215,46 +254,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bindu: Albert ka gun - sochna, sawaal poochhna; School - ratne par zor; Aage - mahan vaigyanik",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Albert ka gun ka vivaran kya hai?",
-         "a": "sochna, sawaal poochhna"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar School ka vivaran kya hai?",
-         "a": "ratne par zor"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Bindu ke aadhaar par bindu aur vivaran ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Kya tumhe ratne se ya samajhne se padhai achhi lagti hai - 5 line.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "\"Har bachche ka tarika alag hota hai\" - 100 shabdon me likho.",
@@ -265,8 +266,44 @@
        "a": "Curiosity, sabra, sawaal, himmat."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Albert Einstein at School",
+       "passage": "Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the. Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kahani batati hai - sabke liye ek hi tarika theek nahi hota.",
+         "a": "Kahani batati hai - sabke liye ek hi tarika theek nahi hota."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Albert ka gun ke liye kya diya gaya hai?",
+         "a": "sochna, sawaal poochhna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kya tumhe ratne se ya samajhne se padhai achhi lagti hai - 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

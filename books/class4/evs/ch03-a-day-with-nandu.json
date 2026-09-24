@@ -11,8 +11,40 @@
  "chapterTitle": "A Day with Nandu",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Haathi subah uthta hai, soond se paani bharta hai aur geeli mitti apne ________ par lagata hai.",
+     "a": "shareer"
+    },
+    {
+     "q": "Table dekhkar batao: Subah ka nandu kya karta hai kya hai?",
+     "a": "uthna, paani peena, mitti lagana"
+    },
+    {
+     "q": "Sahi ya galat batao: Haathi paani me khel bhi karte hain - soond se paani uchhalte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Nandu haathi hai - uske din ka safar jaan lo!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nandu ke ghar me dadi, maa aur ________ haathi sab saath rehte hain - haathi jhund me rehte hain.",
+     "a": "bachche"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Haathi kis cheez se khana uthate hain?",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Haathi aur insaan ke din me 3 farak likho.",

@@ -19,6 +19,22 @@
    "text": "A kind girl met an old woman who gave her a magic pot."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A kind girl met an old woman who gave her a ________ pot.",
+     "a": "magic"
+    },
+    {
+     "q": "Sahi ya galat batao: The girl learnt to teach others the magic words.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Say, 'Cook, little pot, cook!' and it will make porridge,\" she said."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "One day the girl went out. Her mother said the magic words."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Say, 'Cook, little pot, cook!' and it will make ________,\" she said.",
+     "a": "porridge"
+    },
+    {
+     "q": "Sahi ya galat batao: Everyone ate porridge and laughed.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who gave the girl the pot?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write the two magic sentences of the story.",

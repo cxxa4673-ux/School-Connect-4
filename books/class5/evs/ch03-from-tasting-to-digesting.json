@@ -11,12 +11,48 @@
  "chapterTitle": "From Tasting to Digesting",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jeebh alag-alag swaad ________ hai - mitha, namkeen, khatta, kadu.",
+     "a": "pehchaanti"
+    },
+    {
+     "q": "Table dekhkar batao: Jeebh ka kaam kya hai?",
+     "a": "swaad pehchanna"
+    },
+    {
+     "q": "Sahi ya galat batao: Pachne ke baad poshan khoon me chala jaata hai aur bacha hua hissa bahar nikalta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Khaana muh se pet tak - kitna safar karta hai!"
   },
   {
    "type": "p",
    "text": "Jeebh alag-alag swaad pehchaanti hai - mitha, namkeen, khatta, kadu."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke kaam se khaana chota hota hai aur laar (saliva) usko geela karti hai.",
+     "a": "Daanton"
+    },
+    {
+     "q": "Sahi ya galat batao: Phir khaana food pipe se hote hue pet (stomach) me jaata hai, wahan ras usse pachate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -127,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Jeebh ke kitne buniyadi swaad hote hain?",
@@ -140,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek din ka apna khana likho aur batao wo pachne me kya kaam aayega.",

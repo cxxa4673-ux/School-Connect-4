@@ -15,18 +15,33 @@
    "text": "Unit 11"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: statue, swallow, kindness, sacrifice",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
   },
   {
    "type": "lead",
    "text": "Sone ki murti aur abe-le (swallow) ki dosti - Oscar Wilde."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek shahar me raja ki sone ki murti hai jise \"Happy ________\" kehte hain.",
+     "a": "Prince"
+    },
+    {
+     "q": "Sahi ya galat batao: Mool bhav: sachchi khushi dena-BAANTNE me hai, jama karne me nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: statue, swallow, kindness, sacrifice",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Murti shahar ke gareeb logon ka dukh ________ hai aur rone lagti hai.",
+     "a": "dekhti"
+    },
+    {
+     "q": "Sahi ya galat batao: Language focus: adjectives, similes, and story retelling.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +82,6 @@
   {
    "type": "p",
    "text": "Language focus: adjectives, similes, and story retelling."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Murti kyun ro rahi thi?",
-    "Abe-le ne kya kiya?",
-    "Kahani ka mool bhav kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Murti kyun ro rahi thi?",
+    "Abe-le ne kya kiya?",
+    "Kahani ka mool bhav kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Give something",
@@ -127,46 +147,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "statue",
-     "murti"
-    ],
-    [
-     "swallow",
-     "abe-le"
-    ],
-    [
-     "gold",
-     "sona"
-    ],
-    [
-     "kindness",
-     "dayaluta"
-    ],
-    [
-     "sacrifice",
-     "balidan"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -199,8 +184,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain.\nKaaran (R): Mool bhav: sachchi khushi dena-BAANTNE me hai, jama karne me nahi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai.\nKaaran (R): Language focus: adjectives, similes, and story retelling.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek abe-le (swallow) uske paas rukta hai aur uski madad karta hai.\nKaaran (R): Murti apne gehne aur sona gareebon ko baant deti hai - murti ka roop phika pad jaata hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"Kindness\" ka matlab likho.",
@@ -213,41 +240,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: statue - murti; swallow - abe-le; gold - sona; kindness - dayaluta",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar statue ka matlab kya hai?",
-         "a": "murti"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar swallow ka matlab kya hai?",
-         "a": "abe-le"
-        },
-        {
-         "label": "(c)",
-         "q": "Table me kindness ke baad kaun sa shabd aata hai?",
-         "a": "sacrifice"
-        },
-        {
-         "label": "(d)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 8 line me likho.",
@@ -258,8 +252,34 @@
        "a": "Apne shabdon me likho: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Happy Prince | Kindness That Shines",
+       "passage": "Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Mool bhav: sachchi khushi dena-BAANTNE me hai, jama karne me nahi.",
+         "a": "Mool bhav: sachchi khushi dena-BAANTNE me hai, jama karne me nahi."
+        },
+        {
+         "q": "Table ke aadhaar par batao: statue ke liye kya diya gaya hai?",
+         "a": "murti"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

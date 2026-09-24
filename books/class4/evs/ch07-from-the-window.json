@@ -96,6 +96,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do drishya likho jo train se dikhte hain.",
@@ -109,6 +110,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ki khidki se dikhne wala drishya 4 line me likho.",

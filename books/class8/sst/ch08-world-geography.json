@@ -15,6 +15,26 @@
    "text": "Duniya ka chhota tour - mahadeep, mahasagar aur mausam!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Duniya me 7 ________ hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
+     "a": "mahadeep"
+    },
+    {
+     "q": "Table dekhkar batao: Asia ka khaas baat kya hai?",
+     "a": "sabse bada, ghanabadi"
+    },
+    {
+     "q": "Sahi ya galat batao: Prakritik parivesh (landform): pahad, plateau (pathar), maidan, registan, sundarban jaise delta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Prithvi par grid: akhshaansh (latitude) aur deshaantar (longitude) se jagah pata chalti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prithvi par grid: ________ (latitude) aur deshaantar (longitude) se jagah pata chalti hai.",
+     "a": "akhshaansh"
+    },
+    {
+     "q": "Sahi ya galat batao: Mausam aur jalvayu: tiksi (tropic) ke paas garam, dhruvon ke paas thanda; pahad aur samundar se jalvayu badalta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -136,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bharat ke samudri padosi kaun hain?",
@@ -149,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne rajya ka ek chhota bhu-parichay likho (5 line).",

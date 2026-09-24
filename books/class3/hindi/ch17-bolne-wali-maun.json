@@ -15,12 +15,48 @@
    "text": "Bolne Wali Maun (Kahani) - kahani | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Bolne wali ________ (silence)\" - mazedaar aur gehri kahani.",
+     "a": "maun"
+    },
+    {
+     "q": "bolna kya hai? Apne shabdon me likho.",
+     "a": "Kabhi chup rehna bhi bolna hota hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: samvaad, samajh aur kalpana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Bolne wali maun (silence)\" - mazedaar aur gehri kahani."
   },
   {
    "type": "p",
    "text": "Kabhi chup rehna bhi bolna hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ aur sabra se baat samajh aati hai.",
+     "a": "Samajh"
+    },
+    {
+     "q": "Sahi ya galat batao: Kalpana (imagination) aur hasya ka mel.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Samvaad ka matlab likho.",
@@ -126,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -139,6 +177,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "5 minute chup raho aur kya sunai diya likho.",

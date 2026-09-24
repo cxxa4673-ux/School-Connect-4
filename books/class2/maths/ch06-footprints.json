@@ -125,6 +125,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein jinka nishaan gol hai.",
@@ -138,6 +139,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne joote ka nishaan le kar uske shape ka naam likho.",
@@ -147,6 +149,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Mitti me apne haath ka nishaan banao aur dost se poocho ki kaun sa haath hai.",

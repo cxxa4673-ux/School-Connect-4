@@ -15,18 +15,37 @@
    "text": "Amines - board pattern: concept + equation + numerical."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: amines",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Amine - nitrogen wala organic base; R-NH2 (primary), R2NH (secondary), R3N (tertiary)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nomenclature: methanamine, ________, aniline.",
+     "a": "N-methylmethanamine"
+    },
+    {
+     "q": "Table dekhkar batao: Aliphatic primary ka basic ksarakta kya hai?",
+     "a": "sabse zyada"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: dawa, dye, aur nylon jaisa polymer.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: amines",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Banane ke tarike: ________ se (ammonia ke saath), nitro se reduction, aur nitrile se.",
+     "a": "haloalkane"
+    },
+    {
+     "q": "Sahi ya galat batao: Diazonium salt se azo-dye, phenol, aur haloarene banana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Hinsberg reagent aur nitrous acid test se amine pehchaan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Amine basic kyun?",
-    "Carbylamine test kya batata hai?",
-    "Diazonium salt ka upyog?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Amine basic kyun?",
+    "Carbylamine test kya batata hai?",
+    "Diazonium salt ka upyog?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Smell test",
@@ -119,38 +143,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Aliphatic primary",
-     "sabse zyada"
-    ],
-    [
-     "Aromatic",
-     "kam"
-    ],
-    [
-     "Tertiary",
-     "madhyam"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+   "type": "h3",
+   "text": "Amine ki sanrachna aur vargikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "R-NH2; 1, 2, 3 degree amine (nitrogen par H ki sankhya se); amine me nitrogen ka akela jode (lone pair) - isliye kshariyata.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Naamkaran aur sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "IUPAC me -amine; aniline ke derivatives; amine me nitrogen sp3 par pyramidal - isliye ulta (inversion) ho sakta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Amine ki kshariyata (basicity)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Akela jode proton leta hai; aqueous me kram: 2 degree > 1 degree > 3 degree (NH3 se sabhi zyada); aromatic amine (aniline) sabse kam kshariya - resonance se.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Amine banane ki vidhi",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ammonolysis (alkyl halide + NH3), Hoffmann bromamide decomposition (amide se ek karbon kam amine) - board me naam wale prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Amine ki abhikriyaayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Acylation, alkylation, Carbylamine (isocyanide) pariksha (primary amine ki pehchaan), Hinsberg pariksha se 1/2/3 degree ki jaanch.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Diazonium lavan aur uske upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Aniline + NaNO2 + HCl (0-5 C) = benzenediazonium chloride; isse azo-dye, phenol aur aryl halide banate hain - bahut upyogi intermediate.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Amine ka jeevan me mahatva",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dawa (sulpha), dye, polymer aur jeev ke amino acid - amine ka sanyojan jeevan ki sanrachna me sab jagah hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Amine ki sanrachna aur vargikaran, Naamkaran aur sanrachna, Amine ki kshariyata (basicity), Amine banane ki vidhi, Amine ki abhikriyaayein, Diazonium lavan aur uske upyog - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,8 +280,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Upyog: dawa, dye, aur nylon jaisa polymer.\nKaaran (R): R-NH2; 1, 2, 3 degree amine (nitrogen par H ki sankhya se); amine me nitrogen ka akela jode (lone pair) - isliye kshariyata.",
+       "a": "a - Paath kehta hai: R-NH2; 1, 2, 3 degree amine (nitrogen par H ki sankhya se); amine me nitrogen ka akela jode (lone pair) - isliye kshariyata.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Amine - nitrogen wala organic base; R-NH2 (primary), R2NH (secondary), R3N (tertiary).\nKaaran (R): Upyog: dawa, dye, aur nylon jaisa polymer.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): R-NH2; 1, 2, 3 degree amine (nitrogen par H ki sankhya se); amine me nitrogen ka akela jode (lone pair) - isliye kshariyata.\nKaaran (R): IUPAC me -amine; aniline ke derivatives; amine me nitrogen sp3 par pyramidal - isliye ulta (inversion) ho sakta hai.",
+       "a": "a - Paath kehta hai: IUPAC me -amine; aniline ke derivatives; amine me nitrogen sp3 par pyramidal - isliye ulta (inversion) ho sakta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Amine ka naamkaran ka niyam likho.",
@@ -219,46 +340,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Amine: Aliphatic primary - sabse zyada; Aromatic - kam; Tertiary - madhyam",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Aliphatic primary ka basic ksarakta kya hai?",
-         "a": "sabse zyada"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Aromatic ka basic ksarakta kya hai?",
-         "a": "kam"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Amine ke aadhaar par amine aur basic ksarakta ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek natural dye ka naam likho - 3 line.",
-       "a": "Indigo, henna."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Amine ki basic ksarakta ka kram samjhao (5 line).",
@@ -273,8 +356,44 @@
        "a": "Carbylamine, nitrous acid, Hinsberg."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Amines",
+       "passage": "Amine - nitrogen wala organic base; R-NH2 (primary), R2NH (secondary), R3N (tertiary). Nomenclature: methanamine, N-methylmethanamine, aniline.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Diazonium salt se azo-dye, phenol, aur haloarene banana.",
+         "a": "Diazonium salt se azo-dye, phenol, aur haloarene banana."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Aliphatic primary ke liye kya diya gaya hai?",
+         "a": "sabse zyada"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek natural dye ka naam likho - 3 line.",
+       "a": "Indigo, henna."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

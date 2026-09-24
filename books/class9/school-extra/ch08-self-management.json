@@ -15,16 +15,6 @@
    "text": "Employability Skills: Self-management and Entrepreneurship (Information Technology) - padho, samjho, karo."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: self-management, smart goal, entrepreneur, skill",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Atma-prabandhan - samay aur kaam manage karna."
   },
@@ -37,31 +27,12 @@
    "text": "Udyamita (entrepreneurship) - naya kaam shuru karna."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: self-management, smart goal, entrepreneur, skill"
-   ]
-  },
-  {
    "type": "p",
    "text": "Risk aur mehnat entrepreneur ke saathi."
   },
   {
    "type": "p",
    "text": "Kaushal (skill) + vichaar = rojgar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
-    "SMART goal kya hai?",
-    "Entrepreneur ke 2 gun?"
-   ]
   },
   {
    "type": "table",
@@ -93,6 +64,14 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "SMART goal kya hai?",
+    "Entrepreneur ke 2 gun?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "My goal",
@@ -109,42 +88,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "S",
-     "specific"
-    ],
-    [
-     "M",
-     "measurable"
-    ],
-    [
-     "A",
-     "achievable"
-    ],
-    [
-     "T",
-     "time-bound"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -168,8 +116,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Atma-prabandhan - samay aur kaam manage karna.\nKaaran (R): Kaushal (skill) + vichaar = rojgar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Risk aur mehnat entrepreneur ke saathi.\nKaaran (R): Atma-prabandhan - samay aur kaam manage karna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Lakshya (goal) SMART hona chahiye.\nKaaran (R): Udyamita (entrepreneurship) - naya kaam shuru karna.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Employability Skills: Self-management and Entrepreneurship ke bare me ek line likho.",
@@ -182,50 +172,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: S - specific; M - measurable; A - achievable; T - time-bound",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar S ka arth kya hai?",
-         "a": "specific"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar M ka arth kya hai?",
-         "a": "measurable"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      },
-      {
-       "q": "Apne parivar ko is paath ki 2 baat batao.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Employability Skills: Self-management and Entrepreneurship par 5 line likho - kya, kaise aur kyun.",
@@ -236,8 +184,48 @@
        "a": "Vyavharik upay likho - 3-4 bindu."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Employability Skills: Self-management and Entrepreneurship",
+       "passage": "Atma-prabandhan - samay aur kaam manage karna. Lakshya (goal) SMART hona chahiye.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kaushal (skill) + vichaar = rojgar.",
+         "a": "Kaushal (skill) + vichaar = rojgar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: S ke liye kya diya gaya hai?",
+         "a": "specific"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -15,18 +15,37 @@
    "text": "Principle of Mathematical Induction - concept, formula aur solved examples ke saath."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: principle of mathematical induction",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Ganitiy aagman (induction) se sabhi prakritik sankhyaon ke liye satya ka pramaan hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pehla charan base case hai, doosra ________ step.",
+     "a": "induction"
+    },
+    {
+     "q": "Table dekhkar batao: 1. Base case ka kaam kya hai?",
+     "a": "n = 1 ke liye satya dikhao"
+    },
+    {
+     "q": "Sahi ya galat batao: Induction ka upyog: shrinkhala (series), vibhajyata (divisibility) aur asamikaran me.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Pehla charan base case hai, doosra induction step."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: principle of mathematical induction",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Udaharan: 1 + 2 + ... + n = n(n + 1)/2 - induction se siddh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: + n = n(n + 1)/2 - ________ se siddh.",
+     "a": "induction"
+    },
+    {
+     "q": "Sahi ya galat batao: Galti se bacho - base case chhoda to poora pramaan kamzor.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +90,6 @@
   {
    "type": "p",
    "text": "Nishkarsh (conclusion): kathan sab n  in  N ke liye satya hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Induction ke do charan likho.",
-    "Pehla charan chhoda to kya hoga?",
-    "Induction kahan kaam aata hai?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Induction ke do charan likho.",
+    "Pehla charan chhoda to kya hoga?",
+    "Induction kahan kaam aata hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Pattern proof",
@@ -119,34 +143,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "1. Base case",
-     "n = 1 ke liye satya dikhao"
-    ],
-    [
-     "2. Inductive step",
-     "n = k maankar n = k + 1 siddh karo"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Ganitiya aagaman (mathematical induction)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "P(n) ko sab n ke liye siddh karne ki vidhi: base case (n = 1) satya dikhao, phir n = k se n = k + 1 satya dikhao.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Induction ke kadam aur sambhavit galtiyaan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Inductive hypothesis likhna zaroori; base case chhod dena sabse badi galti - isliye aadhe ank kat jaate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Yog (sum) ke sutra aur unke udaharan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "1 + 2 + ... + n = n(n+1)/2; 1^2 + 2^2 ... = n(n+1)(2n+1)/6; isse divisibility aur inequality wale prashn hal hote hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Divisibility wale prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Misal: 3^(2n) - 1, 11 se vibhaajya hai - base case, phir farak (difference) nikal kar siddh karo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Asmata (inequality) wale prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Misal: 2^n > n; induction me dono taraf se compare karke aage badho - n+1 ke liye sabit karna hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Induction ka mahatva aur upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ye ginti aur siddh (proof) ki poori vidhi hai; aage combinatorics, series aur matrix ke siddh me kaam aati hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Ganitiya aagaman (mathematical induction), Induction ke kadam aur sambhavit galtiyaan, Yog (sum) ke sutra aur unke udaharan, Divisibility wale prashn, Asmata (inequality) wale prashn, Induction ka mahatva aur upyog - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -197,16 +270,54 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Induction ka upyog: shrinkhala (series), vibhajyata (divisibility) aur asamikaran me.\nKaaran (R): Inductive hypothesis likhna zaroori; base case chhod dena sabse badi galti - isliye aadhe ank kat jaate hain.",
+       "a": "a - Paath kehta hai: Inductive hypothesis likhna zaroori; base case chhod dena sabse badi galti - isliye aadhe ank kat jaate hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ganitiy aagman (induction) se sabhi prakritik sankhyaon ke liye satya ka pramaan hota hai.\nKaaran (R): = n(n+1)(2n+1)/6; isse divisibility aur inequality wale prashn hal hote hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pehla charan base case hai, doosra induction step.\nKaaran (R): + n = n(n + 1)/2 - induction se siddh.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Induction step me kya maana jaata hai?",
        "a": "n = k ke liye satya."
-      },
-      {
-       "q": "2^n > n kis n ke liye satya?",
-       "a": "Sab prakritik n ke liye."
       },
       {
        "q": "Nishkarsh ka kya matlab?",
@@ -215,18 +326,18 @@
      ]
     },
     {
-     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Ek kathan likho jo n = 1 par satya ho par sabhi n ke liye nahi.",
-       "a": "Jaise n^2 + n + 41 - n = 41 par nahi."
+       "q": "2^n > n kis n ke liye satya?",
+       "a": "Sab prakritik n ke liye."
       }
      ]
     },
     {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Induction se siddh karo: 1 + 3 + 5 + ... + (2n - 1) = n^2.",
@@ -237,8 +348,44 @@
        "a": "Step me k(k+1)/2 + (k+1) = (k+1)(k+2)/2."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Principle of Mathematical Induction",
+       "passage": "Ganitiy aagman (induction) se sabhi prakritik sankhyaon ke liye satya ka pramaan hota hai. Pehla charan base case hai, doosra induction step.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Induction ka upyog: shrinkhala (series), vibhajyata (divisibility) aur asamikaran me.",
+         "a": "Induction ka upyog: shrinkhala (series), vibhajyata (divisibility) aur asamikaran me."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 1. Base case ke liye kya diya gaya hai?",
+         "a": "n = 1 ke liye satya dikhao"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek kathan likho jo n = 1 par satya ho par sabhi n ke liye nahi.",
+       "a": "Jaise n^2 + n + 41 - n = 41 par nahi."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

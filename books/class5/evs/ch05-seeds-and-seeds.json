@@ -11,8 +11,36 @@
  "chapterTitle": "Seeds and Seeds",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Table dekhkar batao: Hawa se ka udaharan kya hai?",
+     "a": "dandelion, aak"
+    },
+    {
+     "q": "Sahi ya galat batao: Beej ko ugne ke liye paani, hawa aur sahi taapman chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ek chhote se beej me poora ped chhupa hota hai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Har beej (seed) me ek chhota putla - bhroon - chhupa hota hai, uska khana aur ek chilka.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Beej failne ke 3 tarike likho.",
@@ -132,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chana uga kar dekho aur 5 din ka observation table banao.",

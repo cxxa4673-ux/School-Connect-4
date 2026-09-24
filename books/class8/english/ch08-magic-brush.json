@@ -15,6 +15,22 @@
    "text": "Unit 3 - Mystery and Magic"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek chhote gaon me ek ladki Meera rehti thi, jo ________ par koi bhi cheez bana kar jaan daal deti thi - par kitaabon me kamzor thi.",
+     "a": "deewaron"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: asli jadu kala aur mehnat ka mel hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ek chhote gaon me ek ladki Meera rehti thi, jo deewaron par koi bhi cheez bana kar jaan daal deti thi - par kitaabon me kamzor thi."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Meera ne phool banaye - ghar phoolon se bhar gaya; khushbu se maa ki thakan chali gayi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek din usse ek purani ________ (painter) ki brush mili - usse jo bhi banao, wo ek pal ke liye sajiv ho jaata.",
+     "a": "chitrakar"
+    },
+    {
+     "q": "Sahi ya galat batao: Saal bhar baad uska naam gaon ke bade chitrakar me gaya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Meera ki kamzori kya thi?",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni pasand ke ek chitrakar/lekhak ke bare me 6 line likho.",

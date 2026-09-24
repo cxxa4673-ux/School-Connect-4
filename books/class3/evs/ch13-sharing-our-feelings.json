@@ -11,8 +11,40 @@
  "chapterTitle": "Sharing Our Feelings",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Har insaan kaee tarah ki ________ mehsoos karta hai.",
+     "a": "feelings"
+    },
+    {
+     "q": "Table dekhkar batao: Khushi ka kab hoti hai kya hai?",
+     "a": "kuch achha ho"
+    },
+    {
+     "q": "Sahi ya galat batao: Jo bachche apni baat keh lete hain, unka dil halka ho jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kabhi khushi, kabhi udaasi, kabhi dar - dil ki baat kehna zaroori hai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Apni ________ kehna aur doosron ki sunna - dono zaroori hai.",
+     "a": "feelings"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -122,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do feelings ke naam likho.",
@@ -135,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek baar jab tum udaas the - tumne kya kiya? 3 line likho.",

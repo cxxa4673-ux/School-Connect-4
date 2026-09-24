@@ -11,8 +11,40 @@
  "chapterTitle": "Can You See the Pattern?",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ har jagah hai - floor ke tiles me, kapde me, numbers me.",
+     "a": "Pattern"
+    },
+    {
+     "q": "Table dekhkar batao: 2, 4, 8, 16, ? ka agla number kya hai?",
+     "a": "32"
+    },
+    {
+     "q": "Sahi ya galat batao: 1, 3, 6, 10 - ye triangular numbers hain (har baar ek zyada jodte jaate hain).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "1, 4, 9, 16 - ye kya pattern hai? Agla number kya hoga?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1, 4, 9, 16, 25 - ye square ________ hain (1x1, 2x2, 3x3...).",
+     "a": "numbers"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "100 ka square number kya hai?",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni pasand ka ek number pattern banao (10 numbers) aur aage ke 3 number likho.",

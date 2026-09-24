@@ -136,6 +136,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "450 ko shabdon me likho.",
@@ -149,6 +150,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "4, 7, 0 anko se bane sabse bada aur sabse chhota number likho.",
@@ -158,6 +160,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aisa number banao jisme 5 sau, 0 dahai aur 6 ikai ho.",

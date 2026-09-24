@@ -64,7 +64,6 @@ def main(argv):
             continue
         rel = os.path.relpath(os.path.dirname(man), ROOT)
         pdfs = [f for f in glob.glob(os.path.join(os.path.dirname(man), '*.pdf'))
-                if not os.path.basename(f).startswith('ch')
                 if not os.path.basename(f).startswith('stale-')]
         if not pdfs:
             continue

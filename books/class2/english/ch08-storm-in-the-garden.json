@@ -15,6 +15,28 @@
    "text": "Tez hawa, kaali ghata, ped jhukne lage. Baagiche me toofan aaya!"
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/scene-garden.jpg",
+   "caption": "School ki bagiya me paudhe sinchna.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ plants shook with fear.",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: The garden was safe - because the plants helped each other.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "The wind grew strong. The clouds turned dark grey."
   },
@@ -25,6 +47,22 @@
   {
    "type": "p",
    "text": "A flower said, \"Hold my hand, little grass!\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A ________ said, \"Hold my hand, little grass!\"",
+     "a": "flower"
+    },
+    {
+     "q": "Sahi ya galat batao: The grass said, \"Hold my hand, little leaf!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,12 +79,6 @@
   {
    "type": "p",
    "text": "The garden was safe - because the plants helped each other."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/scene-garden.jpg",
-   "caption": "School ki bagiya me paudhe sinchna.",
-   "frac": 0.86
   },
   {
    "type": "qbox",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What shook with fear?",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write how you can help your friends in a difficult time.",

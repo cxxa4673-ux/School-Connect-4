@@ -38,34 +38,6 @@ MUTED = (0.36, 0.40, 0.46)
 ACCENT = (0.16, 0.36, 0.72)
 RULE = (0.84, 0.86, 0.90)
 
-# one restrained accent per subject family - the page stays black-on-white, the
-# colour only marks headings, rules and boxes (like a good school publication).
-SUBJECT_ACCENTS = {
-    'mathematics': (0.13, 0.30, 0.60), 'maths': (0.13, 0.30, 0.60),
-    'science': (0.09, 0.40, 0.40), 'evs': (0.10, 0.42, 0.30),
-    'physics': (0.12, 0.28, 0.55), 'chemistry': (0.44, 0.26, 0.10),
-    'biology': (0.14, 0.40, 0.22),
-    'social science': (0.44, 0.26, 0.12), 'sst': (0.44, 0.26, 0.12),
-    'history': (0.42, 0.24, 0.14), 'geography': (0.16, 0.36, 0.28),
-    'civics': (0.36, 0.24, 0.34), 'political science': (0.36, 0.24, 0.34),
-    'economics': (0.30, 0.30, 0.14), 'business studies': (0.32, 0.22, 0.30),
-    'accountancy': (0.28, 0.26, 0.16),
-    'english': (0.10, 0.34, 0.48), 'hindi': (0.42, 0.15, 0.18),
-    'sanskrit': (0.40, 0.28, 0.10),
-    'computer': (0.13, 0.32, 0.56), 'school subjects': (0.13, 0.32, 0.56),
-    'gk': (0.30, 0.28, 0.16),
-}
-
-
-def accent_for(subject):
-    key = str(subject).strip().lower()
-    if key in SUBJECT_ACCENTS:
-        return SUBJECT_ACCENTS[key]
-    for name, colour in SUBJECT_ACCENTS.items():        # 'Class 10 Science' etc.
-        if name in key:
-            return colour
-    return ACCENT
-
 BOX_STYLES = {
     'activity': {'fill': (1.0, 0.97, 0.88), 'stroke': (0.88, 0.63, 0.09), 'title': (0.55, 0.38, 0.03)},
     'example': {'fill': (0.92, 0.95, 1.0), 'stroke': (0.16, 0.36, 0.72), 'title': (0.10, 0.24, 0.52)},
@@ -434,6 +406,28 @@ class PDF:
 # ----------------------------------------------------------------------------
 # Page furniture
 # ----------------------------------------------------------------------------
+def _layout_example_lines(pairs, inner_w):
+    """-> [(font, text, x_offset), ...] so a box can wrap long example lines."""
+    out = []
+    for pair in pairs:
+        if isinstance(pair, (list, tuple)) and len(pair) == 2:
+            label, value = str(pair[0]), str(pair[1])
+        else:
+            label, value = str(pair), ''
+        if not value:
+            out += [('T', ln, 0) for ln in wrap(label, 10.2, 'T', inner_w)]
+            continue
+        lw = text_width(label, 10.2, 'TB')
+        val_lines = wrap(value, 10.2, 'T', inner_w - lw - 5)
+        if len(val_lines) == 1:
+            out.append(('TB', label, 0))
+            out.append(('T', val_lines[0], lw + 5))
+        else:
+            out += [('TB', ln, 0) for ln in wrap(label, 10.2, 'TB', inner_w)]
+            out += [('T', ln, 0) for ln in wrap(value, 10.2, 'T', inner_w)]
+    return out
+
+
 class Book:
     """Flows chapter blocks onto pages, adding headers, footers and boxes."""
 
@@ -491,25 +485,31 @@ class Book:
         self.y += gap
 
     def heading(self, text, level=1):
+        """Headings wrap when they are long (end-matter titles can be a whole line)."""
         if level == 1:
             self.need(120)
             self.y += 8
-            self.pdf.text(MARGIN_X, self.y, 21, 'HB', text, INK)
-            self.y += 12
+            for line in wrap(text, 21, 'HB', CONTENT_W):
+                self.pdf.text(MARGIN_X, self.y, 21, 'HB', line, INK)
+                self.y += 25
+            self.y -= 13
             self.pdf.line(MARGIN_X, self.y, MARGIN_X + 64, self.y, ACCENT, 2.4)
             self.y += 20
         elif level == 2:
             self.need(80)
             self.y += 10
-            self.pdf.text(MARGIN_X, self.y, 14.5, 'HB', text, ACCENT)
-            self.y += 9
+            for line in wrap(text, 14.5, 'HB', CONTENT_W):
+                self.pdf.text(MARGIN_X, self.y, 14.5, 'HB', line, ACCENT)
+                self.y += 18
+            self.y -= 9
             self.pdf.line(MARGIN_X, self.y, MARGIN_X + 36, self.y, RULE, 1.6)
             self.y += 16
         else:
             self.need(60)
             self.y += 6
-            self.pdf.text(MARGIN_X, self.y, 11.5, 'HB', text, INK)
-            self.y += 15
+            for line in wrap(text, 11.5, 'HB', CONTENT_W):
+                self.pdf.text(MARGIN_X, self.y, 11.5, 'HB', line, INK)
+                self.y += 15
 
     def bullets(self, items, numbered=False, size=None):
         size = (self.body_size - 1.2) if size is None else size
@@ -534,13 +534,12 @@ class Book:
         item_lines = []
         for it in items or []:
             item_lines.append(wrap(it, 10.2, 'T', inner_w - 14))
-        ex_lines = example_lines or []
+        ex_lines = _layout_example_lines(example_lines or [], inner_w)
         height = pad + 15
         height += len(lines) * 14.2
         for chunk in item_lines:
             height += len(chunk) * 14.2 + 3
-        for pair in ex_lines:
-            height += 14.6
+        height += len(ex_lines) * 14.6
         height += pad - 2
         self.need(height + 8)
         top = self.y
@@ -549,12 +548,9 @@ class Book:
         self.y = top + pad + 10
         self.pdf.text(MARGIN_X + pad, self.y, 10.8, 'HB', title.upper(), style['title'])
         self.y += 15
-        for pair in ex_lines:
-            if isinstance(pair, (list, tuple)) and len(pair) == 2:
-                self.pdf.text(MARGIN_X + pad, self.y, 10.2, 'TB', str(pair[0]), style['title'])
-                self.pdf.text(MARGIN_X + pad + text_width(str(pair[0]), 10.2, 'TB') + 5, self.y, 10.2, 'T', str(pair[1]), INK)
-            else:
-                self.pdf.text(MARGIN_X + pad, self.y, 10.2, 'T', str(pair), INK)
+        for font, text_, x_off in ex_lines:
+            self.pdf.text(MARGIN_X + pad + x_off, self.y, 10.2, font, text_,
+                          style['title'] if font == 'TB' else INK)
             self.y += 14.6
         for line in lines:
             self.pdf.text(MARGIN_X + pad, self.y, 10.4, 'T', line, INK)
@@ -568,20 +564,8 @@ class Book:
         self.y = top + height + 12
 
     def table(self, head, rows, widths=None, size=9.8):
-        rows = [list(r) for r in rows]
-        cols = max([len(head)] + [len(r) for r in rows])
-        if len(head) < cols:
-            head = list(head) + [''] * (cols - len(head))
-        rows = [r + [''] * (cols - len(r)) for r in rows]
-        widths = list(widths or [])
-        if len(widths) != cols:
-            widths = [CONTENT_W / cols] * cols
-        # column widths kabhi content se bahar na jaayein - warna text page ke bahar chala jaata hai
-        total = sum(widths) or 1.0
-        if abs(total - CONTENT_W) > 0.5:
-            widths = [max(44.0, w * CONTENT_W / total) for w in widths]
-            scale = CONTENT_W / sum(widths)
-            widths = [w * scale for w in widths]
+        cols = len(head)
+        widths = widths or [CONTENT_W / cols] * cols
         head_h = 22
         self.need(head_h + 30)
         self.pdf.rect(MARGIN_X, self.y, CONTENT_W, head_h, fill=(0.16, 0.22, 0.36))

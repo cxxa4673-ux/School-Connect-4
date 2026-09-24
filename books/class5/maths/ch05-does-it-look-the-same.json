@@ -99,6 +99,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein likho jinme symmetry hoti hai.",
@@ -112,6 +113,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kagaz par aadha phool banao, kaato aur kholo - kaisa bana? 3 line likho.",

@@ -127,6 +127,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do akshar likho jo symmetric hain.",
@@ -140,6 +141,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kagaz par ek aakar banao jisme 2 symmetry lakeerein hon, aur dono lakeerein dikhao.",

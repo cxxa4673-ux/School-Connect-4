@@ -15,12 +15,44 @@
    "text": "Lakdi ka puthla jo jhooth bolne par lamba hota gaya - Pinocchio!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A woodcarver named Geppetto made a ________ of wood and called him Pinocchio.",
+     "a": "puppet"
+    },
+    {
+     "q": "Sahi ya galat batao: She made him a real boy at last.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "A woodcarver named Geppetto made a puppet of wood and called him Pinocchio."
   },
   {
    "type": "p",
    "text": "That night a fairy gave the puppet life. \"Be good,\" she said, \"and one day you will be a real boy.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: That night a fairy gave the ________ life.",
+     "a": "puppet"
+    },
+    {
+     "q": "Sahi ya galat batao: After many troubles he helped Geppetto when a big fish swallowed the old man.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -102,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the fairy help Pinocchio?",
@@ -115,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines about a time you told the truth even when it was hard.",

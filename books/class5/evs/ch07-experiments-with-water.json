@@ -123,6 +123,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein likho jo paani me ghalti hain.",
@@ -136,6 +137,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek experiment likho: gande paani se saaf paani kaise banaoge?",

@@ -11,12 +11,48 @@
  "chapterTitle": "India's Cultural Roots",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ki ________ jadein bahut gehari hain.",
+     "a": "sanskritik"
+    },
+    {
+     "q": "Table dekhkar batao: Sahitya ka yogdan kya hai?",
+     "a": "Ved, Upanishad, Mahakavya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharatiya ganit me shunya, dashamlav paddhati aur Aryabhatta ka yogdan bada hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Bharat ki sanskritik jadein - Ved, Ramayan, Mahabharat aur jaati-vividhta!"
   },
   {
    "type": "p",
    "text": "Bharat ki sanskritik jadein bahut gehari hain. Sabse puraani jaankari Vedon me hai - Rigveda, Samaveda, Yajurveda, Atharvaveda."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Upanishad, Puran aur do mahakavya - Ramayan aur ________ - hamari parampara ke bade stambh hain.",
+     "a": "Mahabharat"
+    },
+    {
+     "q": "Sahi ya galat batao: Sangam sahitya Tamil ka puraana khand-kavya hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -123,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do mahakavya ke naam likho.",
@@ -136,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bharat ki sanskriti ki 3 baatein likho jispar tumhe garv hai.",

@@ -11,12 +11,44 @@
  "chapterTitle": "Sunita in Space",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sunita Williams ek ________ astronaut hain.",
+     "a": "bharatiya-americani"
+    },
+    {
+     "q": "Sahi ya galat batao: Wahan se sheher nahi, sirf badal, samundar aur pahad dikhte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Sunita Williams ne space me 195 din bite - aur wahan paani gola ban jaata hai!"
   },
   {
    "type": "p",
    "text": "Sunita Williams ek bharatiya-americani astronaut hain. Unhone International Space Station (ISS) par kaam kiya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unhone ________ Space Station (ISS) par kaam kiya.",
+     "a": "International"
+    },
+    {
+     "q": "Sahi ya galat batao: Space station se dharti neeli aur sundar dikhti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -94,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sunita ne bachchon ko kya salah di?",
@@ -107,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tum space jaao to apne saath 4 cheezein kya le jaoge? Kyun?",

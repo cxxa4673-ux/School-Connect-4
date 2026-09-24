@@ -19,6 +19,22 @@
    "text": "There was a donkey, a dog, a cat and a cock."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: There was a ________, a dog, a cat and a cock.",
+     "a": "donkey"
+    },
+    {
+     "q": "Sahi ya galat batao: The four friends ate well and lived there happily - and never needed to go to Mumbai at all.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "They lived on a small farm and were not happy."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "On the way, they met at a dark house. Some men were inside with stolen money."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: They ________ to go to Mumbai to sing there.",
+     "a": "decided"
+    },
+    {
+     "q": "Sahi ya galat batao: the cat on the dog and the cock on the cat - they sang together!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "How did the friends frighten the thieves?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about one time when friends helped each other.",

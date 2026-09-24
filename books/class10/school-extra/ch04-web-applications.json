@@ -15,16 +15,6 @@
    "text": "IT 402: Web Applications and HTML (Information Technology (IT 402)) - padho, samjho, karo."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: html, css, static, hosting",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Static aur dynamic web page ka farak."
   },
@@ -37,31 +27,12 @@
    "text": "Tags - heading, paragraph, list, image, link."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: html, css, static, hosting"
-   ]
-  },
-  {
    "type": "p",
    "text": "CSS se rang aur layout."
   },
   {
    "type": "p",
    "text": "Publish karne ke liye hosting aur domain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
-    "Static aur dynamic page me farak?",
-    "CSS ka kaam?"
-   ]
   },
   {
    "type": "table",
@@ -85,6 +56,14 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Static aur dynamic page me farak?",
+    "CSS ka kaam?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Web page",
@@ -101,34 +80,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Static",
-     "HTML page"
-    ],
-    [
-     "Dynamic",
-     "search result"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -152,8 +108,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Static aur dynamic web page ka farak.\nKaaran (R): Publish karne ke liye hosting aur domain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Publish karne ke liye hosting aur domain.\nKaaran (R): Static aur dynamic web page ka farak.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): HTML structure - html, head, title, body.\nKaaran (R): Tags - heading, paragraph, list, image, link.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "IT 402: Web Applications and HTML ke bare me ek line likho.",
@@ -166,22 +164,8 @@
      ]
     },
     {
-     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      },
-      {
-       "q": "Apne parivar ko is paath ki 2 baat batao.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "IT 402: Web Applications and HTML par 5 line likho - kya, kaise aur kyun.",
@@ -192,8 +176,52 @@
        "a": "Vyavharik upay likho - 3-4 bindu."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: IT 402: Web Applications and HTML",
+       "passage": "Static aur dynamic web page ka farak. HTML structure - html, head, title, body.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"html\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Static aur dynamic web page ka farak."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Publish karne ke liye hosting aur domain.",
+         "a": "Publish karne ke liye hosting aur domain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Static ke liye kya diya gaya hai?",
+         "a": "HTML page"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

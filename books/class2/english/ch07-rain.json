@@ -144,6 +144,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What colour is the umbrella in the poem?",
@@ -157,6 +158,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two lines about what you do on a rainy day.",

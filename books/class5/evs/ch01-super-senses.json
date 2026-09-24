@@ -11,8 +11,44 @@
  "chapterTitle": "Super Senses",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke paas aise senses hote hain jo maano insaan se zyada tez hain.",
+     "a": "Janwaron"
+    },
+    {
+     "q": "Table dekhkar batao: Kutta ka super sense kya hai?",
+     "a": "tez sunghna"
+    },
+    {
+     "q": "Sahi ya galat batao: Machhliyan paani ki halki hilchal bhi mehsoos kar leti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kutton ki sunghne ki taakat, cheenti ke nishaan, machhli ki hilchal - janwaron ke jaadu!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kutta 400 guna tez ________ sakta hai.",
+     "a": "soongh"
+    },
+    {
+     "q": "Sahi ya galat batao: Cheenti khushboo ke nishaan (pheromone) se raasta dhoondhti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek janwar ka naam batao jiske kaan bahut tez hain.",
@@ -132,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisi ek janwar ke 3 super senses likho.",

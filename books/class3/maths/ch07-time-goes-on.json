@@ -126,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2 ghante me kitne minute honge?",
@@ -139,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tum 8 baje school jaate ho aur 2 baje ghar aate ho, to school me kitne ghante rehte ho?",
@@ -148,6 +150,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek kaam me 45 minute lagte hain. Do kaam me kitne minute?",

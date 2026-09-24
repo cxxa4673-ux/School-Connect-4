@@ -15,12 +15,44 @@
    "text": "Paani Re Paani (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Paani ke bina jeevan ________ nahi.",
+     "a": "sambhav"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: jal sanrakshan aur samajik zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Paani ke bina jeevan sambhav nahi."
   },
   {
    "type": "p",
    "text": "Paani ke srot - nadi, talab, kuan, barish."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Boond-boond bachao; drip sinchai se kam ________.",
+     "a": "paani"
+    },
+    {
+     "q": "Sahi ya galat batao: Rajasthan ke tanke - jal sangrah ki parampara.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sangrah ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paani bachane ke 5 upay likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek hafte apne ghar ka paani ka istemal likho.",

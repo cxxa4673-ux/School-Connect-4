@@ -19,6 +19,26 @@
    "text": "I am lucky, I can see"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: the sun, the moon, the tall ________ tree.",
+     "a": "green"
+    },
+    {
+     "q": "Table dekhkar batao: eyes ka to... kya hai?",
+     "a": "see"
+    },
+    {
+     "q": "Sahi ya galat batao: my home, my food, my loving family.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "the sun, the moon, the tall green tree."
   },
@@ -29,6 +49,22 @@
   {
    "type": "p",
    "text": "my mother’s voice so soft and clear."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: and play with ________ in the sun.",
+     "a": "friends"
+    },
+    {
+     "q": "Sahi ya galat batao: Thank you, God, for all I have -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -148,6 +184,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What can the child hear?",
@@ -161,6 +198,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three things you are lucky to have.",

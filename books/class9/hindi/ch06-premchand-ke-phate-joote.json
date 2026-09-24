@@ -15,14 +15,29 @@
    "text": "Premchand ke Phate Joote (Vyang) - vyang | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: vyang, parsai, saadgi, premchand",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Harishankar Parsai ka ________ (satire) - \"phate joote\".",
+     "a": "vyang"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: vyang, saadgi aur samajik drishti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,18 +48,24 @@
    "text": "Premchand ki saadgi (simplicity) par tippani."
   },
   {
-   "type": "p",
-   "text": "Samaj me dikhawa (show off) ka vyang."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: vyang, parsai, saadgi, premchand",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Samaj me dikhawa (show off) ka ________.",
+     "a": "vyang"
+    },
+    {
+     "q": "Sahi ya galat batao: Vyang se samaj ki kamzoriyan ubharti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samaj me dikhawa (show off) ka vyang."
   },
   {
    "type": "p",
@@ -53,16 +74,6 @@
   {
    "type": "p",
    "text": "Vyang se samaj ki kamzoriyan ubharti hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Phate joote kis baat ka pratik?",
-    "Parsai ka vyang kis par?",
-    "Saadgi ka mahatva?"
-   ]
   },
   {
    "type": "p",
@@ -94,6 +105,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Phate joote kis baat ka pratik?",
+    "Parsai ka vyang kis par?",
+    "Saadgi ka mahatva?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Simplicity",
@@ -110,38 +130,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Kavi, rachna aur alankar",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Vyang",
-     "satire"
-    ],
-    [
-     "Saadgi",
-     "simplicity"
-    ],
-    [
-     "Dikhawa",
-     "show off"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -165,8 +158,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Harishankar Parsai ka vyang (satire) - \"phate joote\".\nKaaran (R): Sahityakar ka jeevan aur samman.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Premchand ki saadgi (simplicity) par tippani.\nKaaran (R): Vyang se samaj ki kamzoriyan ubharti hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vyang se samaj ki kamzoriyan ubharti hain.\nKaaran (R): Vishay: vyang, saadgi aur samajik drishti.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -179,46 +214,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Vyang - satire; Saadgi - simplicity; Dikhawa - show off",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Vyang ka arth kya hai?",
-         "a": "satire"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Saadgi ka arth kya hai?",
-         "a": "simplicity"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Is vishay par apna anubhav ya vichaar likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -229,8 +226,48 @@
        "a": "Kaaran ke saath likho - 2-3 bindu do."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Premchand ke Phate Joote (Vyang)",
+       "passage": "Harishankar Parsai ka vyang (satire) - \"phate joote\". Premchand ki saadgi (simplicity) par tippani.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"vyang\" shabd ka arth apne shabdon me likho.",
+         "a": "Harishankar Parsai ka vyang (satire) - \"phate joote\"."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: vyang, saadgi aur samajik drishti.",
+         "a": "Vishay: vyang, saadgi aur samajik drishti."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vyang ke liye kya diya gaya hai?",
+         "a": "satire"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

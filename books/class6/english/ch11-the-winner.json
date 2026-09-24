@@ -15,12 +15,44 @@
    "text": "Unit 4 - Sports and Wellness"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do bhai-behen - Asha aur Aman - daud (________) me bhaag liye.",
+     "a": "race"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: saath jeetne wali jeet sabse badi hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Do bhai-behen - Asha aur Aman - daud (race) me bhaag liye."
   },
   {
    "type": "p",
    "text": "Asha tez daudi par race ke beech me usne dekha ki Aman gir gaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Asha tez daudi par ________ ke beech me usne dekha ki Aman gir gaya.",
+     "a": "race"
+    },
+    {
+     "q": "Sahi ya galat batao: Referee ne Asha ko \"true winner\" ka medal diya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Asha ne kya kaha?",
@@ -144,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Team spirit\" ka matlab kya hai - 5 line likho.",

@@ -119,6 +119,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do ishaare batao jo tum roz karte ho.",
@@ -132,6 +133,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek aisi ghatna likho jab tumne kisi ke chehre se uski baat samajh li.",

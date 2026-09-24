@@ -11,12 +11,44 @@
  "chapterTitle": "Timeline and Sources of History",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Timeline ek seedhi lakeer hoti hai jis par ________ ghatnayein likhi jaati hain - jaise BC (Isa se pehle) aur AD (Isa ke baad).",
+     "a": "samay-ke-anusaar"
+    },
+    {
+     "q": "Table dekhkar batao: Sikke ka kya batata hai kya hai?",
+     "a": "kis kaale me kis raja ka raaj"
+    },
+    {
+     "q": "Sahi ya galat batao: Puraatatv-vidya (archaeology) sabooton ki khoj karti hai - khudai se bani cheezein milti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Itihaas ko jaanne ke liye saboot chahiye - sikke, shilalekh aur imaarat!"
   },
   {
    "type": "p",
    "text": "Itihaas (history) kisi bhi samay ki jaankari hai jo sabooton se milti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Itihaas ke srot (sources): shilalekh (inscriptions), sikke (coins), imaarat, chitrakala, puraani kitaabein, murtiyan, auzaar aur muh ki parampara (oral history).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -123,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do itihaas ke srot likho.",
@@ -136,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ilaake ki koi puraani cheez (mandir, kuan, purana ghar) dekho aur uske baare me 4 line likho.",

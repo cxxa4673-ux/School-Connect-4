@@ -15,12 +15,44 @@
    "text": "Meri Maa (Aatmkatha) - aatmkatha | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ apni maa ke sneha ka varnan karte hain.",
+     "a": "Lekhak"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: mamta aur kritagyata (gratitude).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Lekhak apni maa ke sneha ka varnan karte hain."
   },
   {
    "type": "p",
    "text": "Maa ka tyag aur parishram."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki bhasha - pratham purush me.",
+     "a": "Aatmkatha"
+    },
+    {
+     "q": "Sahi ya galat batao: Maa ke sapne aur bachche ki zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sneha ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni maa ke bare me 6 line likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Maa ko ek chitthi likho (5 line).",

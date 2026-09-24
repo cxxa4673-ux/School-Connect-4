@@ -91,6 +91,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Chhota parivaar kaun kaun se log?",
@@ -104,6 +105,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne parivaar ke kisi ek sadasya ke baare me 4 line likho.",

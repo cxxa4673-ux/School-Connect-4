@@ -15,16 +15,6 @@
    "text": "Economics (Arthashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: economics (arthashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Arthashastra - sadhano (resources) ka seemit hona aur chunav."
   },
@@ -41,16 +31,6 @@
    "text": "Mangi (demand) aur poori (supply) - keemat ka niyam."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: economics (arthashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Santanulan (equilibrium) - jahan mangi = poori."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Utpadan ke sadhan: bhoomi, shram, poonji, udyami."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Micro aur macro me farak?",
-    "Demand ka niyam likho.",
-    "Elasticity kya batati hai?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Micro aur macro me farak?",
+    "Demand ka niyam likho.",
+    "Elasticity kya batati hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Price survey",
@@ -123,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Demand",
-     "kitna kharidenge"
-    ],
-    [
-     "Supply",
-     "kitna bechenge"
-    ],
-    [
-     "Elasticity",
-     "kitna badlega"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Arthashastra - sadhano (resources) ka seemit hona aur chunav.\nKaaran (R): Bharat ki arthavyavastha - krishi, udyog, seva.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Micro economics - vyakti, parivar aur firm ke faisle.\nKaaran (R): Aankde (data) aur statistics - Class 11 me sankhyiki bhi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Macro economics - desh ki kul aay, mehngai, rojgar.\nKaaran (R): Mangi (demand) aur poori (supply) - keemat ka niyam.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Arthashastra ki 3 kendriya samashyayein likho.",
@@ -223,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Demand - kitna kharidenge; Supply - kitna bechenge; Elasticity - kitna badlega",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Demand ka matlab kya hai?",
-         "a": "kitna kharidenge"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Supply ka matlab kya hai?",
-         "a": "kitna bechenge"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Mandi me 3 sabzi ki keemat likho - kis din badli? 5 line.",
-       "a": "Apne aas-paas dekh kar likho."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Demand ke 3 nirdharak (determinants) likho.",
@@ -277,8 +233,44 @@
        "a": "Apne shabdon me likho: Arthashastra - sadhano (resources) ka seemit hona aur chunav. Micro economics - vyakti, parivar aur firm ke faisle."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Economics (Arthashastra)",
+       "passage": "Arthashastra - sadhano (resources) ka seemit hona aur chunav. Micro economics - vyakti, parivar aur firm ke faisle.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Utpadan ke sadhan: bhoomi, shram, poonji, udyami.",
+         "a": "Utpadan ke sadhan: bhoomi, shram, poonji, udyami."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Demand ke liye kya diya gaya hai?",
+         "a": "kitna kharidenge"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mandi me 3 sabzi ki keemat likho - kis din badli? 5 line.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

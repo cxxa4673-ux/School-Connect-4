@@ -15,12 +15,44 @@
    "text": "Rachna Lekhan aur Pathan Abhyas - rachna | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ - vishay ke sanket bindu.",
+     "a": "Anuchchhed"
+    },
+    {
+     "q": "Table dekhkar batao: Patra ka hissa kya hai?",
+     "a": "pata, sambodhan, vishay, ant"
+    },
+    {
+     "q": "Sahi ya galat batao: Suchna (notice) aur nivedan ka format.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Patra lekhan - aupcharik aur anaupcharik."
   },
   {
    "type": "p",
    "text": "Anuchchhed - vishay ke sanket bindu."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Patra lekhan - aupcharik aur anaupcharik.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

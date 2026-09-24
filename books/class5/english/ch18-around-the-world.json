@@ -15,6 +15,22 @@
    "text": "80 din me poora duniya - kitabein bhi kar sakti hain itna safar!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mr Phileas Fogg made a bet with his friends: he said he could ________ around the world in eighty days.",
+     "a": "travel"
+    },
+    {
+     "q": "Sahi ya galat batao: He won the bet and also found a new family in Aouda and Passepartout.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Mr Phileas Fogg made a bet with his friends: he said he could travel around the world in eighty days."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "They went by train, by ship and by elephant - through Egypt, India, Japan and America."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A storm at sea and a ________ train made them late.",
+     "a": "missed"
+    },
+    {
+     "q": "Sahi ya galat batao: But when he reached London, he had arrived a day early - because he had travelled east and gained time.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -106,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who travelled with Fogg?",
@@ -119,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines about a journey you would like to make.",

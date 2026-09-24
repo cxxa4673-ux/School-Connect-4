@@ -15,12 +15,44 @@
    "text": "Unit 1 - Fables and Folk Tales"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yeh kahani ek aalsi aadmi ki hai jo mehnat se ________ chahta tha.",
+     "a": "bachna"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka sabak: mehnat hi asli jadu hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Yeh kahani ek aalsi aadmi ki hai jo mehnat se bachna chahta tha."
   },
   {
    "type": "p",
    "text": "Ek jyotishi ne usse kaha - \"Ek botal os (dew) ki boondein jama karo; isse sona banega.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek jyotishi ne usse kaha - \"Ek botal os (dew) ki ________ jama karo; isse sona banega.\"",
+     "a": "boondein"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne samjha - jadu botel me nahi, mehnat me tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Fable\" kya hai?",
@@ -144,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ko apne shabdon me 6 line me likho.",

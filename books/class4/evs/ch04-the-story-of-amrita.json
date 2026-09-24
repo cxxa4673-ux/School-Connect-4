@@ -11,8 +11,36 @@
  "chapterTitle": "The Story of Amrita",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke Khejarli gaon me 1730 me Amrita Devi aur bahut se logon ne khejri ke ped bachane ke liye apna balidaan diya.",
+     "a": "Rajasthan"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj \"Chipko Andolan\" usi soch se aage badha - ped bachane ke liye log ped se chipak gaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Amrita Devi ne ped bachane ke liye apni jaan de di - khejri ke ped!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unhone kaha: \"Pehle humein kaato, phir ped ko.\" Yeh khejri bachao ________ history me amar ho gaya.",
+     "a": "andolan"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -90,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ped humein kya dete hain (3 batao)?",
@@ -103,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tumhare ilaake me ped kaat rahe hon to tum kya karoge? 3 line likho.",

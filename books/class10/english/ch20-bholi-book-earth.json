@@ -15,6 +15,19 @@
    "text": "Footprints without Feet - 9 & 10"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "\"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere samajhti thi."
+  },
+  {
    "type": "image",
    "path": "books/assets/illus/kids-reading.jpg",
    "caption": "Ped ke neeche baithkar padhna.",
@@ -22,17 +35,23 @@
   },
   {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: education, courage, knowledge, satire",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "\"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere samajhti thi."
+    {
+     "q": "Khaali sthaan bharo: \"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere ________ thi.",
+     "a": "samajhti"
+    },
+    {
+     "q": "Table dekhkar batao: Bholi ka nayak kya hai?",
+     "a": "Sulekha"
+    },
+    {
+     "q": "Sahi ya galat batao: Dono kahaniyan batati hain - gyaan aur himmat ki taakat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -49,12 +68,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: education, courage, knowledge, satire",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Ghar me sab usko \"bewakoof\" kehte; school jaana shuru kiya to usne ________ seekha.",
+     "a": "bolna-padhna"
+    },
+    {
+     "q": "Sahi ya galat batao: Aakhir me Mars wale darr kar bhaag jaate hain - chhoti si kitaab ne Earth bacha liya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -67,16 +92,6 @@
   {
    "type": "p",
    "text": "Uski team Earth par aati hai - library me \"Mother Goose\" kitaab milti hai; wo usko shastra samajhte hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Bholi ka asli naam kya tha?",
-    "Usne shaadi se kyun mana kar diya?",
-    "Kitaab ne Earth ko kaise bachaaya?"
-   ]
   },
   {
    "type": "p",
@@ -112,6 +127,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bholi ka asli naam kya tha?",
+    "Usne shaadi se kyun mana kar diya?",
+    "Kitaab ne Earth ko kaise bachaaya?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Book power",
@@ -128,34 +152,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Bholi",
-     "Sulekha"
-    ],
-    [
-     "Book that Saved the Earth",
-     "Think-Tank"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -206,8 +207,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Bholi ne himmat se shaadi se mana kar diya - \"main padh-likh kar apna jeevan banaungi\".\nKaaran (R): Sabak: shiksha se himmat aati hai; nazarandaz ki gayi ladki bhi khud ka faisla le sakti hai.",
+       "a": "a - Paath kehta hai: Sabak: shiksha se himmat aati hai; nazarandaz ki gayi ladki bhi khud ka faisla le sakti hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): \"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere samajhti thi.\nKaaran (R): Dono kahaniyan batati hain - gyaan aur himmat ki taakat.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ghar me sab usko \"bewakoof\" kehte; school jaana shuru kiya to usne bolna-padhna seekha.\nKaaran (R): Shaadi ke din pata chala - dulha usse umar (age) me bada aur mansik (disabled) hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Bholi ne himmat kaise payi?",
@@ -224,22 +267,8 @@
      ]
     },
     {
-     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ladkiyon ki shiksha kyun zaroori hai - 5 line.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      },
-      {
-       "q": "\"Books are our best friends\" - 4 line.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Bholi ke charitran ka vikas likho - 100 shabdon me.",
@@ -250,8 +279,48 @@
        "a": "Kaaran ke saath likho - 2-3 bindu do."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Bholi & The Book that Saved the Earth",
+       "passage": "\"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere samajhti thi. Ghar me sab usko \"bewakoof\" kehte; school jaana shuru kiya to usne bolna-padhna seekha.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Aakhir me Mars wale darr kar bhaag jaate hain - chhoti si kitaab ne Earth bacha liya.",
+         "a": "Aakhir me Mars wale darr kar bhaag jaate hain - chhoti si kitaab ne Earth bacha liya."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Bholi ke liye kya diya gaya hai?",
+         "a": "Sulekha"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ladkiyon ki shiksha kyun zaroori hai - 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "\"Books are our best friends\" - 4 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

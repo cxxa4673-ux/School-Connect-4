@@ -15,12 +15,46 @@
    "text": "Jhula (Kavita) - kavita | padho, samjho aur khush ho jao."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/story-swing.jpg",
+   "caption": "Jhule par jhoolti bacchi aur dadi.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ jhule (swing) par jhoolte hain.",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Jhule par baith kar bachche gaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bachche jhule (swing) par jhoolte hain."
   },
   {
    "type": "p",
    "text": "Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jhula ________ jaata hai - pavan (wind) ka sahara.",
+     "a": "upar-neeche"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,12 +67,6 @@
   {
    "type": "p",
    "text": "Vishay: khel aur khushi."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/story-swing.jpg",
-   "caption": "Jhule par jhoolti bacchi aur dadi.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -115,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -128,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -141,6 +171,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

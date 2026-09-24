@@ -15,14 +15,33 @@
    "text": "Bal, jadatva aur Newton ke teen niyam."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, bal, jadatva, Newton ke niyam, sanveg",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Bal (force) dhakka ya ________ hai - unit newton (N).",
+     "a": "khinchav"
+    },
+    {
+     "q": "tvaran kya hai? Apne shabdon me likho.",
+     "a": "Newton ka doosra niyam: F = ma - bal se tvaran paida hota hai."
+    },
+    {
+     "q": "Table dekhkar batao: Pehla ka kahani kya hai?",
+     "a": "jadatva"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, bal, jadatva, Newton ke niyam, sanveg",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Newton ka pehla niyam (________ ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage.",
+     "a": "jadatva"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghar me: rassi kheench, geeda dhakka, cycle ka brake - sab Newton ke niyam.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,17 +82,6 @@
   {
    "type": "p",
    "text": "Sanveg (momentum) p = mv; bal = sanveg me badlav / samay."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Newton ke teen niyam likho.",
-    "F = ma me har akshar ka matlab?",
-    "Santulit bal ka net bal kitna?",
-    "Ek glass ke oopar card aur uspar sikka rakho. Card ko tez jhatke se kheencho - sikka glass me gir jayega. Kyun?"
-   ]
   },
   {
    "type": "p",
@@ -114,6 +128,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Newton ke teen niyam likho.",
+    "F = ma me har akshar ka matlab?",
+    "Santulit bal ka net bal kitna?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Inertia trick",
@@ -131,38 +154,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formulae aur definitions",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Pehla",
-     "jadatva"
-    ],
-    [
-     "Doosra",
-     "F = ma"
-    ],
-    [
-     "Teesra",
-     "action-reaction"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -213,24 +209,51 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek 1000 kg ki gadi 2 m/s^2 se tvarit karne ke liye kitna bal chahiye?",
-       "a": "F = ma = 2000 N."
+       "q": "Abhikathan (A): Bal (force) dhakka ya khinchav hai - unit newton (N).\nKaaran (R): Sanveg (momentum) p = mv; bal = sanveg me badlav / samay.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bal ke prakar: santulit (net bal 0) aur asantulit (net bal != 0).\nKaaran (R): Bal (force) dhakka ya khinchav hai - unit newton (N).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage.\nKaaran (R): Newton ka doosra niyam: F = ma - bal se tvaran paida hota hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
-      {
-       "q": "5 kg vastu par 20 N bal - tvaran?",
-       "a": "4 m/s^2."
-      },
       {
        "q": "Rocket kyun upar jaata hai?",
        "a": "Gas neeche ki taraf nikalta hai - pratikriya me rocket upar."
@@ -242,36 +265,65 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "5 kg vastu par 20 N bal - tvaran?",
+       "a": "4 m/s^2."
+      },
+      {
+       "q": "Newton ke 3 niyam udaharan ke saath likho.",
+       "a": "Jadatva (rukna/mudna), F = ma (geeda), action-reaction (nauka/rocket)."
+      },
+      {
+       "q": "Ek 1000 kg ki gadi 2 m/s^2 se tvarit karne ke liye kitna bal chahiye?",
+       "a": "F = ma = 2000 N."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Sanveg aur bal ka sambandh likho aur udaharan do.",
+       "a": "F = (mv - mu)/t; cricket me ball ko rokna - sanveg badla."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
      "type": "case",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Niyam: Pehla - jadatva; Doosra - F = ma; Teesra - action-reaction",
+       "q": "Aadhaar paath: How Forces Affect Motion",
+       "passage": "Bal (force) dhakka ya khinchav hai - unit newton (N). Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage.",
        "parts": [
         {
-         "label": "(a)",
-         "q": "Table ke anusaar Pehla ka kahani kya hai?",
+         "q": "Passage me aaye \"bal\" shabd ka arth apne shabdon me likho.",
+         "a": "Bal (force) dhakka ya khinchav hai - unit newton (N)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Ghar me: rassi kheench, geeda dhakka, cycle ka brake - sab Newton ke niyam.",
+         "a": "Ghar me: rassi kheench, geeda dhakka, cycle ka brake - sab Newton ke niyam."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pehla ke liye kya diya gaya hai?",
          "a": "jadatva"
         },
         {
-         "label": "(b)",
-         "q": "Table ke anusaar Doosra ka kahani kya hai?",
-         "a": "F = ma"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Niyam ke aadhaar par niyam aur kahani ka sambandh samajh aata hai."
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
-       ]
+       ],
+       "type": "case"
       }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+     ]
     },
     {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
      "items": [
       {
        "q": "Ek bachcha deewar par zor lagata hai par hilta nahi. Kya bal laga? Haan/na aur kaaran.",
@@ -282,26 +334,9 @@
        "a": "Achanak rukne par jadatva se sir aage jhukta hai; helmet samay badhakar bal kam karta hai."
       }
      ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Newton ke 3 niyam udaharan ke saath likho.",
-       "a": "Jadatva (rukna/mudna), F = ma (geeda), action-reaction (nauka/rocket)."
-      },
-      {
-       "q": "Ek 1000 kg ki gadi 2 m/s^2 se tvarit karne ke liye kitna bal chahiye?",
-       "a": "F = ma = 2000 N."
-      },
-      {
-       "q": "Sanveg aur bal ka sambandh likho aur udaharan do.",
-       "a": "F = (mv - mu)/t; cricket me ball ko rokna - sanveg badla."
-      }
-     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

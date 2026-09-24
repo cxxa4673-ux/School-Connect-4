@@ -11,8 +11,36 @@
  "chapterTitle": "Changing Families",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kabhi ________ ka koi sadasya doosre shehar kaam ke liye chala jaata hai.",
+     "a": "parivaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Aise badlav har parivaar me hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kuch ghar chhote ho jaate hain, kuch me naye log aate hain - parivaar badalte hain!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Kabhi naya sadasya aata hai (chhota bhai-behen).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -86,6 +114,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Parivaar me kaun sa badlav ho sakta hai?",
@@ -99,6 +128,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne parivaar ke sadasya ke baare me 4 line likho.",

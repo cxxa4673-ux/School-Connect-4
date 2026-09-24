@@ -15,14 +15,33 @@
    "text": "ax^2 + bx + c = 0 - trick se sutra tak."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, dviaat samikaran, vivikhtak, shreedharacharya, mul",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Dviaat ________ ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho.",
+     "a": "samikaran"
+    },
+    {
+     "q": "Table dekhkar batao: D > 0 ka mul ka prakar kya hai?",
+     "a": "do anokhe vastavik mul"
+    },
+    {
+     "q": "Sahi ya galat batao: Board tip: samikaran banane ke baad check karo ki hal samasya me sambhav hai ya nahi (negative umar nahi hoti).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, dviaat samikaran, vivikhtak, shreedharacharya, mul",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Hal ke tarike: gunankhandan (splitting middle term), poorna varg banana, aur ________ sutra.",
+     "a": "shreedharacharya"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd samasyaein: kshetrafal, chaal-samay, umar aur kaam-percentage wali samasyaein.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,16 +82,6 @@
   {
    "type": "p",
    "text": "Shabd samasyaein: kshetrafal, chaal-samay, umar aur kaam-percentage wali samasyaein."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Shreedharacharya sutra likho.",
-    "D ka matlab kya hai?",
-    "Mul ka sum kaise nikaalte hain?"
-   ]
   },
   {
    "type": "p",
@@ -112,6 +127,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shreedharacharya sutra likho.",
+    "D ka matlab kya hai?",
+    "Mul ka sum kaise nikaalte hain?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Sutra practice",
@@ -128,42 +152,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "D > 0",
-     "do anokhe vastavik mul"
-    ],
-    [
-     "D = 0",
-     "do barabar mul"
-    ],
-    [
-     "D < 0",
-     "vastavik mul nahi"
-    ],
-    [
-     "D poorna varg",
-     "parimey mul"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -214,27 +207,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "x^2 + 2x + 5 ka D nikaalo.",
-       "a": "4 - 20 = -16 (mul nahi)."
+       "q": "Abhikathan (A): Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho.\nKaaran (R): Shabd samasyaein: kshetrafal, chaal-samay, umar aur kaam-percentage wali samasyaein.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ek aayat ki lambai uski chaurai se 3 m zyada hai aur area 40 m^2 hai. Maap nikaalo.",
-       "a": "x(x + 3) = 40 -> x = 5, lambai 8 m."
+       "q": "Abhikathan (A): Hal ke tarike: gunankhandan (splitting middle term), poorna varg banana, aur shreedharacharya sutra.\nKaaran (R): Board tip: samikaran banane ke baad check karo ki hal samasya me sambhav hai ya nahi (negative umar nahi hoti).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Do sankhyaon ka jod 27 aur gunanphal 182 hai. Sankhyaein nikaalo.",
-       "a": "x^2 - 27x + 182 = 0 -> x = 13, 14."
+       "q": "Abhikathan (A): Shreedharacharya: x = [-b +/- sqrt(b^2 - 4ac)] / 2a.\nKaaran (R): Vivikhtak (discriminant) D = b^2 - 4ac: D > 0 - do anokhe mul; D = 0 - do barabar mul; D < 0 - koi vastavik mul nahi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "x^2 - 4x + 4 = 0 ke mul likho.",
@@ -255,50 +271,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. D = b^2 - 4ac: D > 0 - do anokhe vastavik mul; D = 0 - do barabar mul; D < 0 - vastavik mul nahi; D poorna varg - parimey mul",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar D > 0 ka mul ka prakar kya hai?",
-         "a": "do anokhe vastavik mul"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar D = 0 ka mul ka prakar kya hai?",
-         "a": "do barabar mul"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "D = b^2 - 4ac ke aadhaar par d = b^2 - 4ac aur mul ka prakar ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek train 360 km ki doori saman chaal se chalti hai. Agar chaal 5 km/h zyada hoti to 1 ghanta kam lagta. Chaal nikaalo.",
-       "a": "360/x - 360/(x+5) = 1 -> x^2 + 5x - 1800 = 0 -> x = 40 km/h."
-      },
-      {
-       "q": "Kya aisa dviaat samikaran bana sakte ho jiske mul vastavik na ho? Udaharan likho.",
-       "a": "Haan - x^2 + x + 1 = 0 (D = -3)."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "2x^2 - 5x + 3 = 0 sutra se hal karo.",
@@ -313,8 +287,52 @@
        "a": "x^2 - 27x + 182 = 0 -> x = 13, 14."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Quadratic Equations",
+       "passage": "Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho. Hal ke tarike: gunankhandan (splitting middle term), poorna varg banana, aur shreedharacharya sutra.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"dviaat samikaran\" shabd ka arth apne shabdon me likho.",
+         "a": "Dviaat samikaran ka roop: ax^2 + bx + c = 0 (a != 0); ghaat 2 tak hi chalar ho."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board tip: samikaran banane ke baad check karo ki hal samasya me sambhav hai ya nahi (nega",
+         "a": "Board tip: samikaran banane ke baad check karo ki hal samasya me sambhav hai ya nahi (negative umar nahi hoti)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: D > 0 ke liye kya diya gaya hai?",
+         "a": "do anokhe vastavik mul"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek train 360 km ki doori saman chaal se chalti hai. Agar chaal 5 km/h zyada hoti to 1 ghanta kam lagta. Chaal nikaalo.",
+       "a": "360/x - 360/(x+5) = 1 -> x^2 + 5x - 1800 = 0 -> x = 40 km/h."
+      },
+      {
+       "q": "Kya aisa dviaat samikaran bana sakte ho jiske mul vastavik na ho? Udaharan likho.",
+       "a": "Haan - x^2 + x + 1 = 0 (D = -3)."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

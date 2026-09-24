@@ -15,12 +15,44 @@
    "text": "Mitraya Namah (Mitrata) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mitra (friend) ko ________ - mitrata ka paath.",
+     "a": "namaskar"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - mitram (dost), snehah (pyaar), vishvasah (trust).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Mitra (friend) ko namaskar - mitrata ka paath."
   },
   {
    "type": "p",
    "text": "Sachcha mitra mushkil me saath deta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ mitra mushkil me saath deta hai.",
+     "a": "Sachcha"
+    },
+    {
+     "q": "Sahi ya galat batao: Mitra praapti (dost milna) bhagya ki baat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -122,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -135,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -148,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

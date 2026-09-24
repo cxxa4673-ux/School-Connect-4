@@ -15,174 +15,85 @@
    "text": "Alternating Current - board pattern: concept + formula + numerical."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: 1. Pratyavarti dhara (AC) aur uske man, 2. Pratirodh, prerk aur sanchayitrak ka vyavhar, 3. Impedance, anunaad (resonance) aur shakti, Mukhya bindu - ek nazar me, alternating current",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "1. Pratyavarti dhara (AC) aur uske man",
-   "deep": true
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
-   "text": "AC dhara ka maan samay ke saath sine curve ki tarah badalta hai: I = I0 sin(omega t). Iska average ek poore chakkar me zero hota hai, isliye kaam ke liye rms (varg-madhya-mool) maan use karte hain: I_rms = I0/root 2 aur V_rms = V0/root 2. India me ghar ki supply 220 V, 50 Hz hoti hai - yahan 220 V rms hai, choti (peak) value 311 V ke aas-paas.",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "AC ka faayda ye hai ki uska voltage transformer se aasani se badal jaata hai, isliye door tak bhejne me urja ki hani kam hoti hai. Isi liye bijli ghar AC me bheji jaati hai.",
-   "deep": true
-  },
-  {
-   "type": "h2",
-   "text": "2. Pratirodh, prerk aur sanchayitrak ka vyavhar",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "AC paripath me teen tarah ke avrodh (opposition) hote hain:",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Pratirodh (R): dhara aur voltage ek hi kaal (phase) me rehte hain, Z = R.",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Prakarntrak (inductor L): dhara voltage se 90 degree peeche rehti hai, X_L = omega L = 2 pi f L - frequency badhne par opposition badhta hai, isliye high-frequency ko L rok leta hai (filter me kaam aata hai).",
-   "deep": true
+   "text": "Pravartti (alternating) dhaara ka maan aur disha samay ke saath badalti hai - I = I0 sin(omega t)."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: 1. Pratyavarti dhara (AC) aur uske man, 2. Pratirodh, prerk aur sanchayitrak ka vyavhar, 3. Impedance, anunaad (resonance) aur shakti, Mukhya bindu - ek nazar me, alternating current",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ (R), pravartak (L) aur capacitor (C) ke saath AC ka vyavhaar.",
+     "a": "Pratirodh"
+    },
+    {
+     "q": "Table dekhkar batao: Rms ka sutra kya hai?",
+     "a": "I0/sqrt2"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: bijli ka vitaran (transmission) high voltage par - hani kam.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
-   "text": "Sanchayitrak (capacitor C): dhara voltage se 90 degree aage rehti hai, X_C = 1/(omega C) - frequency badhne par opposition ghat jaata hai, isliye DC ko C rok deta hai aur AC guzar jaati hai (coupling me kaam aata hai).",
-   "deep": true
-  },
-  {
-   "type": "h2",
-   "text": "3. Impedance, anunaad (resonance) aur shakti",
-   "deep": true
+   "text": "Rms maan: I_rms = I0 / sqrt2; V_rms = V0 / sqrt2."
   },
   {
    "type": "p",
-   "text": "Shreni LCR paripath ka kul avrodh (impedance) Z = root(R^2 + (X_L - X_C)^2) hota hai aur kaal antar (phase) tan phi = (X_L - X_C)/R. Jab X_L = X_C ho jaata hai to Z keval R bacha jaata hai - is sthiti ko anunaad (resonance) kehte hain aur dhara sabse zyada ho jaati hai: f0 = 1/(2 pi root(LC)). Radio/TV tuner isi anunaad se station chunta hai.",
-   "deep": true
+   "text": "Pratirodh (R), pravartak (L) aur capacitor (C) ke saath AC ka vyavhaar."
   },
   {
    "type": "p",
-   "text": "AC paripath ki shakti P = V_rms I_rms cos phi hai, jahan cos phi shakti gunank (power factor) hai. Sirf R hi shakti (watt) khata hai; L aur C urja ko idhar-udhar baantte rehte hain aur net kharach nahi karte - isliye transformer ke specification me \"watt\" aur \"VA\" alag likhte hain.",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Choke coil aur transformer me lamin nirmit loha ki pattiyan isliye lagti hain ki dhara ke kaaran loha garam na ho - ye B aur H ke bich kaal antar kam karti hain.",
-   "deep": true
+   "text": "Impedance Z = sqrt(R^2 + (XL - XC)^2); XL = omega L, XC = 1/omega C."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (2)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Rms ka matlab kya hai?",
-    "Anunad kab hota hai?",
-    "Transformer kaise kaam karta hai?"
-   ]
-  },
-  {
-   "type": "table",
-   "head": [
-    "Rashi",
-    "Sutra",
-    "Note"
+    {
+     "q": "Khaali sthaan bharo: ________ (phase) aur kalak (phase diagram) ka mahatva.",
+     "a": "Kalaantar"
+    },
+    {
+     "q": "Sahi ya galat batao: Transformer: V2/V1 = N2/N1; aadarsh me 100% kshamta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "rows": [
-    [
-     "RMS maan",
-     "I_rms = I0/root 2",
-     "Ghar ki 220 V yahi hai"
-    ],
-    [
-     "Prakarntrak avrodh",
-     "X_L = omega L",
-     "Dhara 90 degree peeche"
-    ],
-    [
-     "Sanchayitrak avrodh",
-     "X_C = 1/(omega C)",
-     "Dhara 90 degree aage"
-    ],
-    [
-     "Impedance",
-     "Z = root(R^2 + (X_L - X_C)^2)",
-     "LCR shreni ke liye"
-    ],
-    [
-     "Anunaad",
-     "f0 = 1/(2 pi root(LC))",
-     "Z = R, dhara maximum"
-    ],
-    [
-     "Shakti",
-     "P = V I cos phi",
-     "Sirf R shakti khata hai"
-    ]
-   ],
-   "widths": [
-    190,
-    210,
-    83
-   ],
-   "deep": true
+   "tag": "intext-mined"
   },
   {
-   "type": "box",
-   "kind": "solved",
-   "title": "Solved example",
-   "text": "Ek shreni paripath me R = 30 ohm, X_L = 60 ohm aur X_C = 20 ohm hai; V_rms = 100 V. Impedance, dhara aur power factor nikalo.\n(1) Z = root(900 + (60-20)^2) = root(900 + 1600) = 50 ohm. (2) I = V/Z = 2 A. (3) cos phi = R/Z = 30/50 = 0.6 (phase 53 degree, dhara peeche kyunki X_L > X_C). (4) P = V I cos phi = 100 x 2 x 0.6 = 120 W.",
-   "deep": true
+   "type": "p",
+   "text": "Kalaantar (phase) aur kalak (phase diagram) ka mahatva."
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Transformer ka siddhant V_s/V_p = N_s/N_p hai aur aadarsh transformer me shakti same rehti hai (V_p I_p = V_s I_s) - step-up me voltage badhta hai to dhara utni hi kam ho jaati hai.",
-   "deep": true
+   "type": "p",
+   "text": "Anunad (resonance) par XL = XC aur Z kam se kam - anunad aavritti."
   },
   {
-   "type": "h3",
-   "text": "Mukhya bindu - ek nazar me",
-   "deep": true
+   "type": "p",
+   "text": "Shakti: P = V_rms I_rms cos phi; shakti gunank (power factor) cos phi."
   },
   {
-   "type": "bullets",
-   "items": [
-    "Pravartti (alternating) dhaara ka maan aur disha samay ke saath badalti hai - I = I0 sin(omega t).",
-    "Rms maan: I_rms = I0 / sqrt2; V_rms = V0 / sqrt2.",
-    "Pratirodh (R), pravartak (L) aur capacitor (C) ke saath AC ka vyavhaar.",
-    "Impedance Z = sqrt(R^2 + (XL - XC)^2); XL = omega L, XC = 1/omega C.",
-    "Kalaantar (phase) aur kalak (phase diagram) ka mahatva.",
-    "Anunad (resonance) par XL = XC aur Z kam se kam - anunad aavritti.",
-    "Shakti: P = V_rms I_rms cos phi; shakti gunank (power factor) cos phi.",
-    "Transformer: V2/V1 = N2/N1; aadarsh me 100% kshamta.",
-    "Upyog: bijli ka vitaran (transmission) high voltage par - hani kam."
-   ],
-   "deep": true
+   "type": "p",
+   "text": "Transformer: V2/V1 = N2/N1; aadarsh me 100% kshamta."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bijli ka vitaran (transmission) high voltage par - hani kam."
   },
   {
    "type": "table",
@@ -214,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rms ka matlab kya hai?",
+    "Anunad kab hota hai?",
+    "Transformer kaise kaam karta hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Transformer idea",
@@ -227,50 +147,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "RMS maan",
-     "I_rms = I0/root 2"
-    ],
-    [
-     "Prakarntrak avrodh",
-     "X_L = omega L"
-    ],
-    [
-     "Sanchayitrak avrodh",
-     "X_C = 1/(omega C)"
-    ],
-    [
-     "Impedance",
-     "Z = root(R^2 + (X_L - X_C)^2)"
-    ],
-    [
-     "Anunaad",
-     "f0 = 1/(2 pi root(LC))"
-    ],
-    [
-     "Shakti",
-     "P = V I cos phi"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+   "type": "h3",
+   "text": "AC aur uske maan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "a = a0 sin(omega t); I_rms = I0/sqrt(2) = 0.707 I0; average AC shunya, isliye rms use karte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "AC me pratirodh, pratighaat aur dharita",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sirf R: dhara aur vibhav same phase; sirf L: 90 pehle (dhara peeche); sirf C: 90 aage. Sabke liye Z = sqrt(R^2 + (X_L - X_C)^2).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Anunad (resonance) aur LCR series circuit",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "X_L = X_C par Z = R (nuntam), dhara adhiktam, omega_0 = 1/sqrt(LC); isse radio tuning hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Quality factor aur power factor",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Q = omega_0 L/R = 1/(omega_0 C R); power factor cos phi = R/Z - isliye industry me capacitor lagakar power factor sudharte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Transformer",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Prabhavi (step-up/down) transformer: V_s/V_p = N_s/N_p = I_p/I_s; ideal me 100% kshamta, aadhunik me kuch loss (core eddy + copper).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "AC generator",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chakra ko chumbakiya kshetra me ghumane par emf = NBA omega sin(omega t); isse vidyut utpadan hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: AC aur uske maan, AC me pratirodh, pratighaat aur dharita, Anunad (resonance) aur LCR series circuit, Quality factor aur power factor, Transformer, AC generator - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -321,85 +274,69 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "220 V rms ka shikhar (peak) maan nikaalo.",
-       "a": "V0 = 220 sqrt2 = 311 V."
+       "q": "Abhikathan (A): Pravartti (alternating) dhaara ka maan aur disha samay ke saath badalti hai - I = I0 sin(omega t).\nKaaran (R): Prabhavi (step-up/down) transformer: V_s/V_p = N_s/N_p = I_p/I_s; ideal me 100% kshamta, aadhunik me kuch loss (core eddy + copper).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "R = 30 ohm, XL = 40 ohm ho to Z aur phase nikaalo.",
-       "a": "Z = 50 ohm; tan phi = 4/3."
+       "q": "Abhikathan (A): Rms maan: I_rms = I0 / sqrt2; V_rms = V0 / sqrt2.\nKaaran (R): Chakra ko chumbakiya kshetra me ghumane par emf = NBA omega sin(omega t); isse vidyut utpadan hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pratirodh (R), pravartak (L) aur capacitor (C) ke saath AC ka vyavhaar.\nKaaran (R): Kalaantar (phase) aur kalak (phase diagram) ka mahatva.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Transformer kis liye?",
+       "a": "Voltage badhna ya ghatana."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "AC aur DC me farak likho.",
        "a": "Disha badalna aur nahi badalna."
       },
       {
-       "q": "Transformer kis liye?",
-       "a": "Voltage badhna ya ghatana."
-      },
-      {
        "q": "Shakti gunank 1 kab?",
        "a": "Pure resistive circuit me (phi = 0)."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: RMS maan - I_rms = I0/root 2; Prakarntrak avrodh - X_L = omega L; Sanchayitrak avrodh - X_C = 1/(omega C); Impedance - Z = root(R^2 + (X_L - X_C)^2)",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar RMS maan ka sutra kya hai?",
-         "a": "I_rms = I0/root 2"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Prakarntrak avrodh ka sutra kya hai?",
-         "a": "X_L = omega L"
-        },
-        {
-         "label": "(c)",
-         "q": "Table me Impedance ke baad kaun sa rashi aata hai?",
-         "a": "Anunaad"
-        },
-        {
-         "label": "(d)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ghar ke AC ke 220 V ka matlab kya hai - 4 line likho.",
-       "a": "Rms maan; peak 311 V."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
+      },
       {
        "q": "220 V rms ka shikhar (peak) maan nikaalo.",
        "a": "V0 = 220 sqrt2 = 311 V."
@@ -407,14 +344,56 @@
       {
        "q": "R = 30 ohm, XL = 40 ohm ho to Z aur phase nikaalo.",
        "a": "Z = 50 ohm; tan phi = 4/3."
-      },
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
       {
        "q": "Long distance transmission me high voltage kyun?",
        "a": "Hani I^2 R kam hoti hai."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Alternating Current",
+       "passage": "Pravartti (alternating) dhaara ka maan aur disha samay ke saath badalti hai - I = I0 sin(omega t). Rms maan: I_rms = I0 / sqrt2; V_rms = V0 / sqrt2.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: bijli ka vitaran (transmission) high voltage par - hani kam.",
+         "a": "Upyog: bijli ka vitaran (transmission) high voltage par - hani kam."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Rms ke liye kya diya gaya hai?",
+         "a": "I0/sqrt2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar ke AC ke 220 V ka matlab kya hai - 4 line likho.",
+       "a": "Rms maan; peak 311 V."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",
@@ -422,6 +401,5 @@
    "title": "Yaad rakho",
    "text": "Board tip: rms, impedance aur resonance - teenon numerical me aate hain."
   }
- ],
- "deepened": true
+ ]
 }

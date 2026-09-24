@@ -15,12 +15,44 @@
    "text": "Gol (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Lekhak apne bachpan ka \"gol\" ________ yaad karte hain.",
+     "a": "khel"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: smriti, khel aur swasthya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Lekhak apne bachpan ka \"gol\" khel yaad karte hain."
   },
   {
    "type": "p",
    "text": "Khel ke niyam simple par anand bharpoor."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Khel se ________ aur mansik vikas hota hai.",
+     "a": "sharirik"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj mobile ne khelon ki jagah le li - chintaa.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Khel ka mahatva likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne bachpan ka ek khel 6 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek din mobile bina khelo aur likho kaisa laga.",

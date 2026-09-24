@@ -15,6 +15,26 @@
    "text": "Achhi sehat - sabse badi daulat!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sehat ka matlab sirf ________ na hona nahi - sharir aur mann dono ka swasth hona.",
+     "a": "bimari"
+    },
+    {
+     "q": "Table dekhkar batao: Vitamin A ka kami se bimari kya hai?",
+     "a": "raat me dhundhla dikhna"
+    },
+    {
+     "q": "Sahi ya galat batao: Tamaku, gutkha, nasha - in se door raho; ye sehat ki dushman hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Nutrients: carbohydrate (oorja), protein (badhna), fat (bhandar), vitamins aur minerals (suraksha), paani aur fibre."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye.",
+     "a": "Santulit"
+    },
+    {
+     "q": "Sahi ya galat batao: Healthy rehne ke liye: roz khelo, 8 ghante sowo, safai rakho, hare sabzi-phal khao.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -141,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Defficiency bimari ka matlab kya hai?",
@@ -154,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apna ek din ka santulit aahar chart banao (nashta, dopahar, raat).",

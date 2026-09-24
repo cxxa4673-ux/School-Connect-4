@@ -115,6 +115,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do kaam likho jo sab ke liye zaroori hain.",
@@ -128,6 +129,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Sab kaam barabar\" par 4 line likho.",

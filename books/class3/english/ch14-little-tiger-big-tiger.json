@@ -19,6 +19,22 @@
    "text": "A little tiger lived in a big forest with his mother."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A little ________ lived in a big forest with his mother.",
+     "a": "tiger"
+    },
+    {
+     "q": "Sahi ya galat batao: The next morning, the little tiger taught his own little sister the same step.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Every evening his mother taught him to walk quietly."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "The little tiger practised. He stepped over twigs. He did not break one."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"________ is your enemy,\" she said.",
+     "a": "Sound"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Now you know the first rule of the forest,\" she said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did the mother say is the tiger’s enemy?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two things animals teach their babies.",

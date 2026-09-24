@@ -15,14 +15,33 @@
    "text": "Unit 2"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: craft, artisan, dignity of labour, design",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Ek kumbhar (pot maker) roz subah mitti lekar chak par ________ hai - aur mudde se bartan banata hai.",
+     "a": "baithta"
+    },
+    {
+     "q": "design kya hai? Apne shabdon me likho.",
+     "a": "Usne mitti se ek ghada banaya - us par nahi (river) ke lehron ka design khoda."
+    },
+    {
+     "q": "Sahi ya galat batao: POEM - \"Gifts of Grace\": Har kaam ka apna samman hai - kisaan, kumbhar, sunaar, aur hamare un kaamon ke log jo hamara jeevan sajaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: craft, artisan, dignity of labour, design",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Ek din ek seth uski dukaan par aaya: \"________ se bartan banao, zyada paisa milega.\"",
+     "a": "Machine"
+    },
+    {
+     "q": "Sahi ya galat batao: Kumbhar ne seekha - haath ki kaarigari aur mehnat, dono anmol hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,17 +82,6 @@
   {
    "type": "p",
    "text": "Kumbhar ne seekha - haath ki kaarigari aur mehnat, dono anmol hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Kumbhar ka kaam kya tha?",
-    "Seth ne kya salaah di?",
-    "Kumbhar ne kya jawaab diya?",
-    "Mitti ya aate ki goli se ek bartan banao. Us par koi design banao aur 5 line likho ki kis se seekha?"
-   ]
   },
   {
    "type": "p",
@@ -103,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kumbhar ka kaam kya tha?",
+    "Seth ne kya salaah di?",
+    "Kumbhar ne kya jawaab diya?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Clay craft",
@@ -119,42 +142,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "potter",
-     "kumbhar"
-    ],
-    [
-     "craft",
-     "kaarigari"
-    ],
-    [
-     "dignity of labour",
-     "shram ka samman"
-    ],
-    [
-     "design",
-     "nakkashi"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -187,8 +179,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\"\nKaaran (R): POEM - \"Gifts of Grace\": Har kaam ka apna samman hai - kisaan, kumbhar, sunaar, aur hamare un kaamon ke log jo hamara jeevan sajaate hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kumbhar ne seekha - haath ki kaarigari aur mehnat, dono anmol hain.\nKaaran (R): Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\"",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kumbhar ne kaha - \"Machine sasti banayegi, par kala nahi sikha degi.\"\nKaaran (R): Usne mitti se ek ghada banaya - us par nahi (river) ke lehron ka design khoda.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"Artisan\" ka matlab likho.",
@@ -201,36 +235,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: potter - kumbhar; craft - kaarigari; dignity of labour - shram ka samman; design - nakkashi",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar potter ka matlab kya hai?",
-         "a": "kumbhar"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar craft ka matlab kya hai?",
-         "a": "kaarigari"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Kumbhar ki kala aur machine me 4 farak likho.",
@@ -241,8 +247,34 @@
        "a": "Apne shabdon me likho: Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai. Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\""
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Pot Maker | Gifts of Grace",
+       "passage": "Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai. Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\"",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: POEM - \"Gifts of Grace\": Har kaam ka apna samman hai - kisaan, kumbhar, sunaar, aur hamare",
+         "a": "POEM - \"Gifts of Grace\": Har kaam ka apna samman hai - kisaan, kumbhar, sunaar, aur hamare un kaamon ke log jo hamara jeevan sajaate hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: potter ke liye kya diya gaya hai?",
+         "a": "kumbhar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

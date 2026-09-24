@@ -118,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Paudhe ke kitne bhaag hote hain? Naam likho.",
@@ -131,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne school ka ek paudha choose karo aur likho: patte kaisi hain, phool kaisa hai, paani kaise milta hai.",

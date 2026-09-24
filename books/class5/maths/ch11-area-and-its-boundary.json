@@ -11,8 +11,40 @@
  "chapterTitle": "Area and its Boundary",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kisi shape ke chaaron taraf ka ghera uski ________ kehlati hai.",
+     "a": "perimeter"
+    },
+    {
+     "q": "Table dekhkar batao: 5 m x 3 m ka area kya hai?",
+     "a": "15 sq m"
+    },
+    {
+     "q": "Sahi ya galat batao: Rectangle ki perimeter = 2 x (lambai + chaurai).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Khet ka ghera kitna lamba aur andar kitni jagah - dono alag sawaal!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Uske andar jitni jagah ghere hue hai, wo uski area ________ hai.",
+     "a": "kehlati"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -120,6 +152,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "6 m x 6 m square ka area aur perimeter?",
@@ -133,6 +166,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek khet 20 m x 10 m hai. Chaaron taraf taar lagane me kitna metre lagega? Area bhi batao.",

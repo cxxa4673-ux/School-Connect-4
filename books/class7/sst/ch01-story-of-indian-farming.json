@@ -15,12 +15,48 @@
    "text": "Bharat ki kheti - 10,000 saal purani kahani!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Swaminathan aur Norman Borlaug ki madad se ________ ki paidavar badhi.",
+     "a": "gehun-chawal"
+    },
+    {
+     "q": "Table dekhkar batao: Kharif ka mausam kya hai?",
+     "a": "monsoon (June-Oct)"
+    },
+    {
+     "q": "Sahi ya galat batao: Jaivik kheti (organic farming) phir se lokpriya ho rahi hai - bina rasayanik khad ke.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kheti ki shuruaat Bharat me lagbhag 7000-9000 saal pehle hui - Mehrgarh (Balochistan) me gehun aur jau ugaaye gaye."
   },
   {
    "type": "p",
    "text": "Fasal ka chunav mausam par nirbhar karta hai - kharif (monsoon), rabi (sardi), zaid (garmi)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aaj ke chunaute: kam zameen, zyada log, paani ki kami, mitti ka kharab hona aur ________ ka nuksan.",
+     "a": "jeev-vividhta"
+    },
+    {
+     "q": "Sahi ya galat batao: Sinchai ke tarike badle - kuan, nahar, talaab, aur aaj drip/trickle sinchai aur sprinkler.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -133,6 +169,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sinchai ke 3 purane tarike likho.",
@@ -146,6 +183,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisan ki ek din ki mehnat likho - 5 line.",

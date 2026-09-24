@@ -15,12 +15,44 @@
    "text": "Dijibharatam - Yugaparivartanam (Digital Bharat) - shabd-arth, subhashit aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Digital Bharat - yug ka ________ (change).",
+     "a": "parivartan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: taknik, badlav aur sahi upyog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Digital Bharat - yug ka parivartan (change)."
   },
   {
    "type": "p",
    "text": "Internet, mobile aur computer se badlav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________, mobile aur computer se badlav.",
+     "a": "Internet"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - dijibharatam (digital Bharat), yugaparivartanam (yug parivartan).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -122,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -135,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -148,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

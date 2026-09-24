@@ -109,6 +109,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Resources and Their Conservation ke bare me ek line likho.",
@@ -122,6 +123,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Resources and Their Conservation par 5 line likho - kya, kaise aur kyun.",
@@ -135,6 +137,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me iska abhyas karo aur likho kaisa laga.",

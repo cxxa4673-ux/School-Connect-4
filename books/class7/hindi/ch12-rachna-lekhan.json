@@ -15,12 +15,44 @@
    "text": "Rachna: Patra, Anuchchhed aur Kahani Lekhan - rachna | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kahani lekhan - ________, ghatna, ant aur seekh.",
+     "a": "patra"
+    },
+    {
+     "q": "Table dekhkar batao: Patra ka hissa kya hai?",
+     "a": "pata, sambodhan, vishay"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha shuddh aur vartani (spelling) sahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Patra likhne ka format - aupcharik aur anaupcharik."
   },
   {
    "type": "p",
    "text": "Anuchchhed - bhumika, vishay, upasanghar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Suchna (notice) aur nivedan (application).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Aupcharik patra kya hai?",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek patra likho (8 line).",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek chhoti kahani likho (8 line).",

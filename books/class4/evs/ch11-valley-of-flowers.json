@@ -11,8 +11,44 @@
  "chapterTitle": "The Valley of Flowers",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Valley of Flowers ________ ke Chamoli zile me hai.",
+     "a": "Uttarakhand"
+    },
+    {
+     "q": "brahmakamal kya hai? Apne shabdon me likho.",
+     "a": "Yahan blue poppy, brahmakamal aur primula jaise phool hote hain."
+    },
+    {
+     "q": "Table dekhkar batao: Brahmakamal ka khaas kya hai?",
+     "a": "rajya pushp"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Uttarakhand me ek vaadi hai jahan sainkdon rangon ke phool khilte hain!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yahan June se ________ tak sainkdon phool khilte hain.",
+     "a": "September"
+    },
+    {
+     "q": "Sahi ya galat batao: Log yahan paidal yatra par aate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Valley of Flowers kyun mashhoor hai?",
@@ -132,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tum vaadi me jaao to kya-kya dekhna chahoge? 3 line likho.",

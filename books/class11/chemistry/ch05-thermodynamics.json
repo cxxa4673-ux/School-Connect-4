@@ -15,14 +15,13 @@
    "text": "Thermodynamics (Chemistry) - concept, formula aur board pattern me sawaal."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: thermodynamics (chemistry)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
@@ -31,6 +30,26 @@
   {
    "type": "p",
    "text": "Nikaay (system) aur parivesh (surroundings); khula, band aur vigyat (isolated) nikaay."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rasayanik ________ vigyan: urja ka badlav rasayanik kriyaon me.",
+     "a": "ooshma-gati"
+    },
+    {
+     "q": "Table dekhkar batao: Pehla niyam ka sutra kya hai?",
+     "a": "delta U = q + w"
+    },
+    {
+     "q": "Sahi ya galat batao: Santulan (equilibrium) par delta G = 0; isse K aur delta G ka sambandh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -45,18 +64,24 @@
    "text": "Bhathi-kalap (exothermic) kriya me ooshma nikalta hai (delta H rinatmak); bhathi-shosh (endothermic) me lagta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: thermodynamics (chemistry)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Vishesh ooshma aur mol ooshma; kalorimitri se maap."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Antarik urja (U) aur ________ (H = U + PV).",
+     "a": "enthalpi"
+    },
+    {
+     "q": "Sahi ya galat batao: Gibbs urja: delta G = delta H - T delta S; delta G rinatmak = sphoort (spontaneous).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -69,16 +94,6 @@
   {
    "type": "p",
    "text": "Entropy (S): bekhoyi (disorder) ka maap - randomness badhne par delta S dhanatmak."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Pehla niyam likho.",
-    "Exothermic aur endothermic me farak?",
-    "delta G ka matlab kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -118,6 +133,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pehla niyam likho.",
+    "Exothermic aur endothermic me farak?",
+    "delta G ka matlab kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Hot or cold",
@@ -131,42 +155,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Pehla niyam",
-     "delta U = q + w"
-    ],
-    [
-     "Enthalpi",
-     "H = U + P V"
-    ],
-    [
-     "Gibbs urja",
-     "delta G = delta H - T delta S"
-    ],
-    [
-     "Sphoort kriya",
-     "delta G < 0"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+   "type": "h3",
+   "text": "Nikaay (system) aur parivesh (surroundings)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Nikaay = jis par adhyayan; parivesh = baaki sab; khula, banda aur ruddhoshmi nikaay ke prakar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ushma (q) aur karya (w) ke chinh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Nikaay par ushma aa kar dhaatmik (q +), nikaay se jaaye to rinatmak (q -); nikaay par karya ho to + (w +).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Andar ki urja (internal energy) aur enthalpy",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dU = q + w; enthalpy H = U + PV; dH = q_p - sthir dabav par di gayi ushma hi enthalpy parivartan ke barabar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hess ka niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kul enthalpy parivartan rasta par nirbhar nahi, keval prarambhik aur antim stithi par - isliye palat (reverse) karne par chinh badalta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ushmatmikta ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ushmashoshi (endothermic): ushma li jaati hai (dH +), jaise padarth ka galna ya jalna; ushmasheshi (exothermic): ushma nikalti hai (dH -), jaise jalna.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Standard enthalpy aur bond enthalpy",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Standard stithi (298 K, 1 bar) par enthalpy; bond enthalpy se abhikriya ka dH: dH = sum (bond todo) - sum (bond banao).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Nikaay (system) aur parivesh (surroundings), Ushma (q) aur karya (w) ke chinh, Andar ki urja (internal energy) aur enthalpy, Hess ka niyam, Ushmatmikta ke prakar, Standard enthalpy aur bond enthalpy - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -217,24 +282,61 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek kriya me delta H = -50 kJ aur delta S = +100 J/K hai 300 K par - delta G nikaalo.",
-       "a": "delta G = -50000 - 300(100) = -80000 J = -80 kJ (sphoort)."
+       "q": "Abhikathan (A): Nikaay par ushma aa kar dhaatmik (q +), nikaay se jaaye to rinatmak (q -); nikaay par karya ho to + (w +).\nKaaran (R): Kul enthalpy parivartan rasta par nirbhar nahi, keval prarambhik aur antim stithi par - isliye palat (reverse) karne par chinh badalta hai.",
+       "a": "a - Paath kehta hai: Kul enthalpy parivartan rasta par nirbhar nahi, keval prarambhik aur antim stithi par - isliye palat (reverse) karne par chinh badalta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rasayanik ooshma-gati vigyan: urja ka badlav rasayanik kriyaon me.\nKaaran (R): Nikaay par ushma aa kar dhaatmik (q +), nikaay se jaaye to rinatmak (q -); nikaay par karya ho to + (w +).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Nikaay (system) aur parivesh (surroundings); khula, band aur vigyat (isolated) nikaay.\nKaaran (R): Antarik urja (U) aur enthalpi (H = U + PV).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Nikaay aur parivesh kya hai?",
        "a": "System = padarth ka bhaag; baaki sab surroundings."
-      },
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
       {
        "q": "H = U + PV kyun likha jaata hai?",
        "a": "Kyunki dabav-aayatan kaam alag karte hain."
@@ -242,55 +344,17 @@
       {
        "q": "Entropy badhne wale 2 udaharan.",
        "a": "Barf ka pighalna; gas ka failna."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Pehla niyam - delta U = q + w; Enthalpi - H = U + P V; Gibbs urja - delta G = delta H - T delta S; Sphoort kriya - delta G < 0",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Pehla niyam ka sutra kya hai?",
-         "a": "delta U = q + w"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Enthalpi ka sutra kya hai?",
-         "a": "H = U + P V"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Bhathi-kalap kriya ke 2 udaharan likho.",
-       "a": "Lakdi jalna, sans leshna (respiration)."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
+      },
       {
        "q": "Ek kriya me delta H = -50 kJ aur delta S = +100 J/K hai 300 K par - delta G nikaalo.",
        "a": "delta G = -50000 - 300(100) = -80000 J = -80 kJ (sphoort)."
-      },
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
       {
        "q": "Hess ke niyam ka ek udaharan likho.",
        "a": "CO2 banne ka poora rasta - ek hi delta H."
@@ -300,8 +364,44 @@
        "a": "System par kaam +, system dwara -; ooshma nikalne par q - ."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Thermodynamics (Chemistry)",
+       "passage": "Rasayanik ooshma-gati vigyan: urja ka badlav rasayanik kriyaon me. Nikaay (system) aur parivesh (surroundings); khula, band aur vigyat (isolated) nikaay.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bandh enthapi (bond enthalpy) se kriya ki delta H nikaalna.",
+         "a": "Bandh enthapi (bond enthalpy) se kriya ki delta H nikaalna."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pehla niyam ke liye kya diya gaya hai?",
+         "a": "delta U = q + w"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bhathi-kalap kriya ke 2 udaharan likho.",
+       "a": "Lakdi jalna, sans leshna (respiration)."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

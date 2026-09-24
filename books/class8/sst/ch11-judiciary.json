@@ -15,6 +15,26 @@
    "text": "Insaaf ka rakshak - adalat ka kaam!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi ________ ka asar nahi hona chahiye.",
+     "a": "dhan-baldab"
+    },
+    {
+     "q": "nyaypalika kya hai? Apne shabdon me likho.",
+     "a": "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein."
+    },
+    {
+     "q": "Table dekhkar batao: Supreme Court ka sthar kya hai?",
+     "a": "rashtriya"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Mukhya nyayadhish (Chief Justice) Supreme Court ke pramukh hote hain; nyayadhishon ki niyukti rashtrapati karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mukhya nyayadhish (Chief Justice) Supreme Court ke pramukh hote hain; ________ ki niyukti rashtrapati karte hain.",
+     "a": "nyayadhishon"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabke liye insaaf: nishpakshata, nirbhikta aur bina pakshpaat - yahi adalat ki pehchaan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -141,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kanoon ki vyakhya kaun karta hai?",
@@ -154,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Adalat nishpaksh honi chahiye\" - 5 line me samjhao.",

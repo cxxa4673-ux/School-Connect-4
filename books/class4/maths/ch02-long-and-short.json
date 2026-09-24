@@ -122,6 +122,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "250 cm ko metre me likho.",
@@ -135,6 +136,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar se school tak ka rasta 3 km hai. Tum ek din me kitne metre chalte ho (aana-jaana)?",

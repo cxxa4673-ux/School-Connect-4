@@ -15,6 +15,22 @@
    "text": "Unit 1 - Wit and Wisdom"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yeh kahani Birbal jaisi ________ ki hai - jahan buddhi se bade se bade jhagde sulajh jaate hain.",
+     "a": "soojh-boojh"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka sabak: bade bol se nahi, soch se jeet hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Yeh kahani Birbal jaisi soojh-boojh ki hai - jahan buddhi se bade se bade jhagde sulajh jaate hain."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Darbari hasne lage. Raja ne poochha - \"Koi hai jo ant aane wala jawaab de sake?\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek aaya (aya) Raja ke ________ me pehuncha aur bhaari bori lekar bola - \"Main is bori ko patle patte par todkar dikha dunga agar naam ho to.\"",
+     "a": "darbar"
+    },
+    {
+     "q": "Sahi ya galat batao: Raja ne Birju ko inaam diya aur kaha - \"Sahi jawaab wohi hota hai jo sawaal ko hi sudhaar de.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Wit\" ka matlab kya hai?",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ko apne shabdon me 6 line me likho.",
@@ -161,6 +195,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Do aise sawaal banao jinse jawaab hi badal jaaye.",

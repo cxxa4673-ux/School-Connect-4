@@ -15,12 +15,44 @@
    "text": "Nahin Hona Bimar (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bimari se bachne ka ________ - \"nahin hona bimar\".",
+     "a": "sandesh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: swasthya, safai aur aadat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bimari se bachne ka sandesh - \"nahin hona bimar\"."
   },
   {
    "type": "p",
    "text": "Safai aur swasthya ka sambandh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Safai aur ________ ka sambandh.",
+     "a": "swasthya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachav - saaf paani, haath dhona, tika (vaccine).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Santulit aahaar kya hai?",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Swasth rahne ke 5 niyam likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek hafte apni aadatein likho (neend, vyayam, paani).",

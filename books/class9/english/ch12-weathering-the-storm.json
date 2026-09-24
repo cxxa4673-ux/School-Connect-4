@@ -15,18 +15,33 @@
    "text": "Unit 12"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: cyclone, shelter, relief, courage",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
   },
   {
    "type": "lead",
    "text": "Toofan ke baad ki report - Harsh Mander."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ersama me bhayankar toofan (super ________) aata hai aur sab kuch tabah ho jaata hai.",
+     "a": "cyclone"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: taiyari aur ekta se badi aapda ka saamna hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: cyclone, shelter, relief, courage",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Ek ladka apni jaan bachata hai aur apne ________ ke logon ki madad karta hai.",
+     "a": "aas-paas"
+    },
+    {
+     "q": "Sahi ya galat batao: Language focus: report writing, past tense narration, emergency vocabulary.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +82,6 @@
   {
    "type": "p",
    "text": "Language focus: report writing, past tense narration, emergency vocabulary."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Toofan ne kya nuksaan kiya?",
-    "Ladke ne kaise madad ki?",
-    "Aapda me hum kya kar sakte hain?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Toofan ne kya nuksaan kiya?",
+    "Ladke ne kaise madad ki?",
+    "Aapda me hum kya kar sakte hain?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Emergency plan",
@@ -127,46 +147,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "cyclone",
-     "toofan"
-    ],
-    [
-     "storm",
-     "aandhi"
-    ],
-    [
-     "shelter",
-     "ashray"
-    ],
-    [
-     "relief",
-     "rahat"
-    ],
-    [
-     "courage",
-     "sahas"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -199,8 +184,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai.\nKaaran (R): Sabak: taiyari aur ekta se badi aapda ka saamna hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Language focus: report writing, past tense narration, emergency vocabulary.\nKaaran (R): Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai.\nKaaran (R): Mool bhav: aapda me sahas, sahyog aur netritva (leadership) sabse zaroori.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"Shelter\" ka matlab likho.",
@@ -213,41 +240,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: cyclone - toofan; storm - aandhi; shelter - ashray; relief - rahat",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar cyclone ka matlab kya hai?",
-         "a": "toofan"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar storm ka matlab kya hai?",
-         "a": "aandhi"
-        },
-        {
-         "label": "(c)",
-         "q": "Table me relief ke baad kaun sa shabd aata hai?",
-         "a": "courage"
-        },
-        {
-         "label": "(d)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Toofan ke baad ke drishya ka varnan 8 line me likho.",
@@ -258,8 +252,38 @@
        "a": "Apne shabdon me likho: Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Weathering the Storm in Ersama | Courage in a Cyclone",
+       "passage": "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai. Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"cyclone\" shabd ka arth apne shabdon me likho.",
+         "a": "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sabak: taiyari aur ekta se badi aapda ka saamna hota hai.",
+         "a": "Sabak: taiyari aur ekta se badi aapda ka saamna hota hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: cyclone ke liye kya diya gaya hai?",
+         "a": "toofan"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

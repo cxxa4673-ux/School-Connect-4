@@ -15,12 +15,44 @@
    "text": "Bade bachche chhote ko chidhate the - par ek din sabak mila!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He pulled their bags, ________ at their shoes and ate their tiffin.",
+     "a": "laughed"
+    },
+    {
+     "q": "Sahi ya galat batao: The little ones began to smile at him and he became their favourite \"bada bhai\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "In a school there was a big boy, Hari, who troubled the little ones."
   },
   {
    "type": "p",
    "text": "He pulled their bags, laughed at their shoes and ate their tiffin."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The little ________ were afraid.",
+     "a": "children"
+    },
+    {
+     "q": "Sahi ya galat batao: Hari had to serve, share and clean.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -102,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why were the little children afraid?",
@@ -115,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines on why we should never tease anyone.",

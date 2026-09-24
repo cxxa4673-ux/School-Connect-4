@@ -15,12 +15,50 @@
    "text": "Natkhat Chuha (Kahani) - kahani | padho, samjho aur maza karo."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-lion-mouse.jpg",
+   "caption": "Sher aur chhota chuha - dono achhe dost ban gaye.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chuha khaana kha jaata hai - billi ko ________ deta hai.",
+     "a": "chakma"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, shararat aur hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Natkhat (naughty) chuhe ki shararat."
   },
   {
    "type": "p",
    "text": "Chuha khaana kha jaata hai - billi ko chakma deta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Natkhat (naughty) chuhe ki ________.",
+     "a": "shararat"
+    },
+    {
+     "q": "Sahi ya galat batao: Buddhi (cleverness) se bachta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,12 +71,6 @@
   {
    "type": "p",
    "text": "Vishay: buddhi, shararat aur hasya."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-lion-mouse.jpg",
-   "caption": "Sher aur chhota chuha - dono achhe dost ban gaye.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Natkhat ka matlab likho.",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 3 line me likho.",
@@ -145,6 +179,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek chuha ka chitr banao aur likho.",

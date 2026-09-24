@@ -15,18 +15,37 @@
    "text": "Snapshots - 7"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the ghat of the only world",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Amitav ne dost ka wada nibhaya - yeh ________ usi yaad ka hissa hai.",
+     "a": "chapter"
+    },
+    {
+     "q": "Table dekhkar batao: Dosti ka bhaav kya hai?",
+     "a": "vishwas"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"tribute aur friendship\" ka sawaal aata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,14 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the ghat of the only world",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Sahi ya galat batao: Kahani humein sikhati hai - yaadein jeevan ko amar (immortal) banati hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +82,6 @@
   {
    "type": "p",
    "text": "Kahani humein sikhati hai - yaadein jeevan ko amar (immortal) banati hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Agha Shahid Ali kaun the?",
-    "Amitav se kya wada karaya?",
-    "Chapter ka mool bhav?"
-   ]
   },
   {
    "type": "p",
@@ -102,6 +113,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Agha Shahid Ali kaun the?",
+    "Amitav se kya wada karaya?",
+    "Chapter ka mool bhav?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Friend letter",
@@ -115,38 +135,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Dosti",
-     "vishwas"
-    ],
-    [
-     "Kavita",
-     "pehchaan"
-    ],
-    [
-     "Maut",
-     "shaanti"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -197,8 +190,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein.\nKaaran (R): Board me \"tribute aur friendship\" ka sawaal aata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan.\nKaaran (R): Amitav ne dost ka wada nibhaya - yeh chapter usi yaad ka hissa hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Maut ke kareeb bhi uski hasi (humour) aur kavita ka pyaar.\nKaaran (R): Dosti (friendship), maut (death) aur saahitya (literature) ka sangam.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Yaadein jeevan ko kaise amar banati hain?",
@@ -215,46 +250,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Vishay: Dosti - vishwas; Kavita - pehchaan; Maut - shaanti",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Dosti ka bhaav kya hai?",
-         "a": "vishwas"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Kavita ka bhaav kya hai?",
-         "a": "pehchaan"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Vishay ke aadhaar par vishay aur bhaav ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne kisi dost ke liye 5 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Dosti par 100 shabdon ka anuchhed likho.",
@@ -265,8 +262,44 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Ghat of the Only World",
+       "passage": "Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein. Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"tribute aur friendship\" ka sawaal aata hai.",
+         "a": "Board me \"tribute aur friendship\" ka sawaal aata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Dosti ke liye kya diya gaya hai?",
+         "a": "vishwas"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kisi dost ke liye 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

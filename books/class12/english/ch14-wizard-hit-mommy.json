@@ -15,18 +15,37 @@
    "text": "Vistas - 5"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: should wizard hit mommy",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "John Updike ki kahani - Jack apni beti Jo ko kahani sunata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: John ________ ki kahani - Jack apni beti Jo ko kahani sunata hai.",
+     "a": "Updike"
+    },
+    {
+     "q": "Table dekhkar batao: Jo ka soch kya hai?",
+     "a": "badlav chahti hai"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"child psychology aur generation gap\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: should wizard hit mommy",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Kahani me Roger Skunk (badbu wala skunk) ki ________ ka ilaaj.",
+     "a": "durgandh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bachche ka nazariya, maa-baap ka ghamand, aur kahani ki shakti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Vishay: bachche ka nazariya, maa-baap ka ghamand, aur kahani ki shakti."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Roger Skunk ki samashya kya thi?",
-    "Jo ne kya kaha?",
-    "Kahani ka sandesh?"
-   ]
   },
   {
    "type": "p",
@@ -102,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Roger Skunk ki samashya kya thi?",
+    "Jo ne kya kaha?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Story time",
@@ -115,38 +139,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Jo",
-     "badlav chahti hai"
-    ],
-    [
-     "Jack",
-     "maa ka samman"
-    ],
-    [
-     "Ma",
-     "asli pehchaan"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -197,8 +194,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): John Updike ki kahani - Jack apni beti Jo ko kahani sunata hai.\nKaaran (R): Board me \"child psychology aur generation gap\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kahani me Roger Skunk (badbu wala skunk) ki durgandh ka ilaaj.\nKaaran (R): Jo ko gussa - \"wizard should hit mommy\" chahati hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Wizard ki madad se who gulab jaisi khushbu milti hai.\nKaaran (R): Ma (mommy) ne khushbu wapas badal di - \"asli khushbu\" theek hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Skunk ka kya matlab?",
@@ -215,46 +254,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Jo - badlav chahti hai; Jack - maa ka samman; Ma - asli pehchaan",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Jo ka soch kya hai?",
-         "a": "badlav chahti hai"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Jack ka soch kya hai?",
-         "a": "maa ka samman"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Patra ke aadhaar par patra aur soch ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne chhote bhai/behen ko ek kahani sunao aur 5 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Jo aur Jack ke rishte ka varnan likho (100 shabd).",
@@ -265,8 +266,44 @@
        "a": "Kaaran ke saath likho - 2-3 bindu do."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Should Wizard Hit Mommy",
+       "passage": "John Updike ki kahani - Jack apni beti Jo ko kahani sunata hai. Kahani me Roger Skunk (badbu wala skunk) ki durgandh ka ilaaj.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"child psychology aur generation gap\" ka sawaal.",
+         "a": "Board me \"child psychology aur generation gap\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Jo ke liye kya diya gaya hai?",
+         "a": "badlav chahti hai"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne chhote bhai/behen ko ek kahani sunao aur 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

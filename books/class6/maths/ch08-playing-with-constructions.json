@@ -11,12 +11,48 @@
  "chapterTitle": "Playing with Constructions",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Geometry me aakar banane ko ________ kehte hain.",
+     "a": "construction"
+    },
+    {
+     "q": "compass kya hai? Apne shabdon me likho.",
+     "a": "Circle ka kendra (centre) wo bindu hota hai jahan compass ki sui gadi."
+    },
+    {
+     "q": "Sahi ya galat batao: Circle ke aar-paar kendra se jaane wali doori \"vyaas\" (diameter) hoti hai = 2 x trijya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Scale aur compass se aakar banana - construction ka kamaal!"
   },
   {
    "type": "p",
    "text": "Geometry me aakar banane ko construction kehte hain. Iske auzaar: scale (ruler), compass, protractor, pencil."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Iske auzaar: scale (ruler), compass, ________, pencil.",
+     "a": "protractor"
+    },
+    {
+     "q": "Sahi ya galat batao: Kendra se kinare tak ki doori \"trijya\" (radius) kehlati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -124,6 +160,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Vyaas 10 cm ho to trijya kitni?",
@@ -137,6 +174,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Compass se 6 cm trijya ka circle banao aur usme ek vyaas kheecho. Vyaas naap kar likho.",

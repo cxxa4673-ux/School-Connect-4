@@ -15,12 +15,44 @@
    "text": "Sooraj ki pehli kiran khidki par dastak deti hai - \"utho, utho!\""
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Wake up, ________, the sun is here,",
+     "a": "wake up"
+    },
+    {
+     "q": "Sahi ya galat batao: come out and meet the morning soon.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Wake up, wake up, the sun is here,"
   },
   {
    "type": "p",
    "text": "the little birds are singing near."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: the little birds are ________ near.",
+     "a": "singing"
+    },
+    {
+     "q": "Sahi ya galat batao: The school bell rings a happy tune,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -115,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What does the school bell do?",
@@ -128,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about your morning routine.",

@@ -157,125 +157,70 @@ def qa(q, a):
     return {'q': q, 'a': a}
 
 
-# standard instruction printed above every assertion-reason block
-AR_INSTRUCTION = ('Do statements diye hain - Assertion (A) aur Reason (R). Sahi vikalp chuno: '
-                  '(a) dono sahi aur R, A ki sahi vyakhya hai  (b) dono sahi par R, A ki vyakhya nahi hai  '
-                  '(c) A sahi, R galat  (d) dono galat.')
-AR_OPTIONS = ['Dono sahi aur R, A ki sahi vyakhya hai',
-              'Dono sahi par R, A ki vyakhya nahi hai',
-              'A sahi hai, R galat hai',
-              'Dono galat hain']
+# Section headings, junior vs board-exam style.  `marks` is printed after the
+# name so a student always knows what the question is worth (CBSE pattern).
+EX_SECTIONS_JUNIOR = [
+    ('mcq', 'A. Sahi option chuno'), ('short', 'B. Chhote jawab'),
+    ('long', 'C. Thode bade jawab'), ('extra', 'D. Sochne wale sawaal'),
+]
+EX_SECTIONS_BOARD = [
+    ('mcq', 'A. Bahuvikalpiya prashn (1 ank)'),
+    ('ar', 'B. Abhikathan aur kaaran (1 ank)'),
+    ('vsa', 'C. Ati laghu uttariya (1 ank)'),
+    ('short', 'D. Laghu uttariya (2-3 ank)'),
+    ('num', 'E. Sankhyatmak prashn (2-3 ank)'),
+    ('long', 'F. Deergh uttariya (5 ank)'),
+    ('case', 'G. Strotaadharit / case-based prashn (4 ank)'),
+    ('mapwork', 'H. Naksha kaam'),
+    ('pyq', 'I. Board-shaili prashn (pichhle varshon ke pattern par)'),
+    ('extra', 'J. HOTS - sochne wale sawaal'),
+]
+ROMAN = ('', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x')
+
+BOARD_KEYS = ('ar', 'case', 'num', 'pyq', 'vsa', 'mapwork')
 
 
-def ar_item(assertion, reason, answer):
-    """Assertion-reason question (board pattern): answer = 0..3 for the four options."""
-    return {'q': 'Assertion (A): %s   Reason (R): %s' % (assertion, reason),
-            'options': AR_OPTIONS, 'answer': answer}
+def ex(title='Abhyas', mcq=None, short=None, long=None, extra=None,
+       ar=None, case=None, num=None, pyq=None, vsa=None, mapwork=None, board=None):
+    """Build one exercise block.
 
+    Junior books:  mcq / short / long / extra.
+    Board classes: the CBSE pattern - mcq, ar (assertion-reason), vsa,
+    short, num (numericals), long, case (case/source-based), mapwork, pyq.
 
-def case_item(passage, parts, title=''):
-    """Case / source-based question: passage + [(sub-question, answer), ...]."""
-    out = {'q': passage, 'parts': []}
-    if title:
-        out['title'] = title
-    for i, p in enumerate(parts):
-        if isinstance(p, dict):
-            p = dict(p)
-            p.setdefault('label', '(%s)' % 'abcdefgh'[i])
-            out['parts'].append(p)
-        else:
-            out['parts'].append({'label': '(%s)' % 'abcdefgh'[i], 'q': p[0], 'a': p[1]})
-    return out
-
-
-def ex(title='Abhyas', mcq=None, short=None, long=None, extra=None, ar=None, vsa=None,
-       sa1=None, sa2=None, la=None, case=None, numeric=None, mapwork=None, practical=None,
-       competency=None, footer=None, marks=True):
-    """School exercise (mcq/short/long/extra) *and* the board pattern sections.
-
-    mcq = [(q, [options], answer_index), ...]
-    ar  = [(assertion, reason, answer_index), ...]
-    case = [(passage, [(sub-question, answer), ...]), ...]
-    every other list = [(question, model answer), ...]
-    Sections are printed with their marks, exactly like a board paper.
+    mcq  = [(q, [options], answer_index), ...]
+    ar   = [(assertion, reason, code, explanation), ...]   code: a/b/c/d
+    case = [(title, passage, [(q, a), ...]), ...]
+    others = [(q, a), ...]
     """
+    if board is None:
+        board = any(x for x in (ar, case, num, pyq, vsa, mapwork))
+    table = EX_SECTIONS_BOARD if board else EX_SECTIONS_JUNIOR
+    given = {'mcq': mcq, 'ar': ar, 'vsa': vsa, 'short': short, 'num': num,
+             'long': long, 'case': case, 'mapwork': mapwork, 'pyq': pyq, 'extra': extra}
     sections = []
-    if mcq:
-        sections.append({'name': 'A. Sahi option chuno', 'type': 'mcq',
-                         'items': [mcq_item(*m) for m in mcq]})
-    if short:
-        sections.append({'name': 'B. Chhote jawab', 'items': [qa(*s) for s in short]})
-    if long:
-        sections.append({'name': 'C. Thode bade jawab', 'items': [qa(*s) for s in long]})
-    if extra:
-        sections.append({'name': 'D. Sochne wale sawaal', 'items': [qa(*s) for s in extra]})
-
-    # ---- board pattern ----
-    if vsa:
-        sections.append({'name': 'Khanda A. Ek shabd / ek line ke jawab', 'items': [qa(*s) for s in vsa],
-                         'marks': '1', 'note': 'Har prashn 1 ankh ka hai - ek line me jawab do.'})
-    if ar:
-        sections.append({'name': 'Khanda B. Assertion-Reason', 'type': 'ar',
-                         'instruction': AR_INSTRUCTION,
-                         'items': [ar_item(*a) for a in ar], 'marks': '1'})
-    if numeric:
-        sections.append({'name': 'Khanda C. Sankhyatmak prashn', 'items': [qa(*s) for s in numeric],
-                         'marks': '2-3', 'note': 'Sutra likho, phir maan rakho - steps par ankh milte hain.'})
-    if sa1:
-        sections.append({'name': 'Khanda D. Laghu uttariya prashn', 'marks': '2',
-                         'items': [qa(*s) for s in sa1]})
-    if sa2:
-        sections.append({'name': 'Khanda E. Laghu uttariya prashn', 'marks': '3',
-                         'items': [qa(*s) for s in sa2]})
-    if case:
-        sections.append({'name': 'Khanda F. Case / source adharit prashn', 'type': 'case', 'marks': '4',
-                         'items': [case_item(*c) for c in case]})
-    if mapwork:
-        sections.append({'name': 'Khanda G. Nakshe ka kaam', 'marks': '4-5',
-                         'items': [qa(*s) for s in mapwork]})
-    if practical:
-        sections.append({'name': 'Khanda H. Prayog / practical adharit prashn', 'marks': '2-3',
-                         'items': [qa(*s) for s in practical]})
-    if competency:
-        sections.append({'name': 'Khanda I. Kaushal (competency) adharit prashn', 'marks': '4',
-                         'items': [qa(*s) for s in competency]})
-    if la:
-        sections.append({'name': 'Khanda J. Deergh uttariya prashn', 'marks': '5',
-                         'items': [qa(*s) for s in la]})
-    block = {'type': 'exercise', 'title': title, 'sections': sections}
-    if footer:
-        block['footer'] = footer
-    return block
-
-
-def board_focus(points, unit='', marks='', types='', title='Board pariksha ki drishti se'):
-    """Chapter-opening box: where this chapter sits in the board paper."""
-    lines = []
-    if unit:
-        lines.append(['Unit', unit])
-    if marks:
-        lines.append(['Paper me marks', marks])
-    if types:
-        lines.append(['Prashn ke prakar', types])
-    return {'type': 'qbox', 'kind': 'board', 'title': title, 'items': list(points), 'lines': lines}
-
-
-def intext(items, title='Jaancho apne aap'):
-    """NCERT-style in-text questions, printed in the middle of the chapter."""
-    return {'type': 'qbox', 'kind': 'intext', 'title': title, 'items': items}
-
-
-def mistakes(items, title='Yahan galti hoti hai'):
-    return {'type': 'qbox', 'kind': 'mistake', 'title': title, 'items': items}
-
-
-def revision(lines, title='Ek nazar me', intro=''):
-    """Quick-revision table: [[point, detail], ...]."""
-    return {'type': 'qbox', 'kind': 'revision', 'title': title, 'text': intro, 'lines': lines}
-
-
-def board_tip(text, title='Board tip'):
-    return {'type': 'qbox', 'kind': 'tip', 'title': title, 'items': None, 'text': text}
+    for key, name in table:
+        data = given.get(key)
+        if not data:
+            continue
+        if key == 'mcq':
+            items = [mcq_item(*m) for m in data]
+        elif key == 'ar':
+            items = [{'q': 'Abhikathan (A): %s\nKaaran (R): %s' % (a, r), 'a': '%s\n%s' % (code, why),
+                      'options': ['Dono sahi, R, A ki sahi vyakhya hai',
+                                  'Dono sahi, par R, A ki vyakhya nahi hai',
+                                  'A sahi, R galat', 'A galat, R sahi'],
+                      'answer': 'abcd'.index(str(code)[0].lower()),
+                      'type': 'ar'} for a, r, code, why in data]
+        elif key == 'case':
+            items = []
+            for title_c, passage, parts in data:
+                items.append({'q': str(title_c), 'passage': passage,
+                              'parts': [qa(*p) for p in parts], 'type': 'case'})
+        else:
+            items = [qa(*x) for x in data]
+        sections.append({'name': name, 'type': key, 'items': items})
+    return {'type': 'exercise', 'title': title, 'sections': sections}
 
 
 def remember(text):

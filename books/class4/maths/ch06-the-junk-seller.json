@@ -120,6 +120,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2 kg loha aur 3 kg akhbar ka kul daam kitna (12 aur 8 rupaye)?",
@@ -133,6 +134,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek kabaadi 10 kg loha (12 rupaye) aur 5 kg akhbar (8 rupaye) kharidta hai. Puri keemat batao.",

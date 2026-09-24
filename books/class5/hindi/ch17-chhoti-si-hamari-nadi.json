@@ -15,6 +15,22 @@
    "text": "Chhoti-si Hamari Nadi (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gaon ki chhoti ________ - jeevan ka aadhar.",
+     "a": "nadi"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: paryavaran aur zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Gaon ki chhoti nadi - jeevan ka aadhar."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Nadi ka pradushan (pollution) - kachra aur factory ka paani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nadi me paani, machhli, aur ________ ka khel.",
+     "a": "bachchon"
+    },
+    {
+     "q": "Sahi ya galat batao: Nadi aur sanskriti - snan, pooja, mela.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nadi ka ek upyog likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chhoti nadi ka varnan 5 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne kshetra ki kisi nadi ya talab ka naam likho.",

@@ -128,6 +128,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bhaari cheez uthane me kya lagta hai?",
@@ -141,6 +142,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kaun zyada utha sakta hai - bhai ya chhota baccha? Kyun?",
@@ -150,6 +152,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek halki aur ek bhaari cheez likho jo ek jaisi dikhti hain.",

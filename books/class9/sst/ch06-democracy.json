@@ -15,18 +15,37 @@
    "text": "Janata ka raj - loktantra ke arth aur adhaar!"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: loktantra, matadhikar, pratinidhi, samvidhan",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Khaas baatein: janata ki bhaagidari, samanata, ________, niyam ka shasan aur jawabdehi.",
+     "a": "swatantrata"
+    },
+    {
+     "q": "Table dekhkar batao: Chunav ka kaam kya hai?",
+     "a": "pratinidhi chunna"
+    },
+    {
+     "q": "Sahi ya galat batao: Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: loktantra, matadhikar, pratinidhi, samvidhan",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Prakar: pratykch (direct - Switzerland me kuch) aur apratyakch (________ - Bharat).",
+     "a": "representative"
+    },
+    {
+     "q": "Sahi ya galat batao: Loktantra ki chunautiyaan: amiri-garibi ka antar, bhedbhav, bhrashtachar, aur fake news.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Loktantra ki chunautiyaan: amiri-garibi ka antar, bhedbhav, bhrashtachar, aur fake news."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Loktantra ke 3 gun likho.",
-    "Direct aur representative loktantra me farak likho.",
-    "Loktantra ke 4 stambh likho."
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Loktantra ke 3 gun likho.",
+    "Direct aur representative loktantra me farak likho.",
+    "Loktantra ke 4 stambh likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Class democracy",
@@ -122,42 +146,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Chunav",
-     "pratinidhi chunna"
-    ],
-    [
-     "Dal",
-     "vichaar aur ummedwar"
-    ],
-    [
-     "Adalat",
-     "insaaf"
-    ],
-    [
-     "Media",
-     "jaankari aur nigrani"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -199,8 +192,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain.\nKaaran (R): Samvidhan (1950) ne saman matadhikar, mool adhikaar aur swatantra chunav diye.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi.\nKaaran (R): Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Prakar: pratykch (direct - Switzerland me kuch) aur apratyakch (representative - Bharat).\nKaaran (R): Bharat ki loktantra ki jadein: prachin sabha (Vaishali), Buddha aur Jain vichar, panchayat parampara.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Election Commission ka kaam likho.",
@@ -213,36 +248,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Stambh: Chunav - pratinidhi chunna; Dal - vichaar aur ummedwar; Adalat - insaaf; Media - jaankari aur nigrani",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Chunav ka kaam kya hai?",
-         "a": "pratinidhi chunna"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Dal ka kaam kya hai?",
-         "a": "vichaar aur ummedwar"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Stambh ke aadhaar par stambh aur kaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Loktantra aur gair-loktantra me 5 farak likho.",
@@ -253,8 +260,38 @@
        "a": "Bhedbhav - shiksha; bhrashtachar - jaankari; garibi - yojana; fake news - sahi jaankari."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Democracy",
+       "passage": "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain. Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"loktantra\" shabd ka arth apne shabdon me likho.",
+         "a": "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath.",
+         "a": "Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Chunav ke liye kya diya gaya hai?",
+         "a": "pratinidhi chunna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

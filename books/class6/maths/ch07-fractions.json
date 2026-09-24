@@ -11,12 +11,40 @@
  "chapterTitle": "Fractions",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Table dekhkar batao: 3/5 ka prakar kya hai?",
+     "a": "uchit"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhinn ke prakar: uchit bhinn (proper), visham bhinn (improper), mishrit bhinn (mixed) aur tulya bhinn (equivalent).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Aadha, chauthai, teen-chauthai - bhinn ki duniya!"
   },
   {
    "type": "p",
    "text": "Bhinn (fraction) ek poore ka hissa batati hai: 3/4 ka matlab 4 barabar hisson me se 3 hisse."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Ansh (numerator) upar likha jaata hai, har (denominator) neeche.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -129,6 +157,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2/6 ka tulya bhinn likho (ek).",
@@ -142,6 +171,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek roti ke 8 barabar hisse hue. Tumne 3 khaye, bhai ne 2. Kul kitna hissa khaya? Bacha kitna?",

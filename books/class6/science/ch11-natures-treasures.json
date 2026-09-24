@@ -19,6 +19,26 @@
    "text": "Prakriti se humein milta hai: hawa, paani, mitti, khanij, jungle aur oorja."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prakriti se humein milta hai: hawa, paani, mitti, ________, jungle aur oorja.",
+     "a": "khanij"
+    },
+    {
+     "q": "Table dekhkar batao: Koyal ka prakaar kya hai?",
+     "a": "anavikarniya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me koyal, loha aur abhrak bahut milta hai - isliye yeh hamare liye keemti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Jungle hamein lakdi, phal, dawa, oxygen aur jeevon ka ghar dete hain."
   },
@@ -29,6 +49,22 @@
   {
    "type": "p",
    "text": "Nadiyaan, jhilein aur bhoomigat jal (ground water) - paani ke srot."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ hamein lakdi, phal, dawa, oxygen aur jeevon ka ghar dete hain.",
+     "a": "Jungle"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachat ke tarike: 3R, jal sanchay, bijli bachat, ped lagana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -145,6 +181,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Jungle se humein 3 cheezein milti hain.",
@@ -158,6 +195,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Prakriti ke srot bachao\" - 6 line likho, 4 tarike batao.",

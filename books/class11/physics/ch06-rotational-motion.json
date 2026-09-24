@@ -15,18 +15,37 @@
    "text": "System of Particles and Rotational Motion - concept + numerical, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: system of particles and rotational motion",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Kendra (centre of mass) - jahan saara mass ek bindu par maana ja sakta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (centre of mass) - jahan saara mass ek bindu par maana ja sakta hai.",
+     "a": "Kendra"
+    },
+    {
+     "q": "Table dekhkar batao: Chhadi (kendra se) ka i (moment of inertia) kya hai?",
+     "a": "(1/12) M L^2"
+    },
+    {
+     "q": "Sahi ya galat batao: Practical: chakri (flywheel), pankha, pahiye, aur ballet dancer ki mudra - sab konik samveg sanrakshan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Jaedta ka ghurn (moment of inertia) I = Sum m r^2 - mass aur doori par nirbhar."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: system of particles and rotational motion",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Yaad rakhne yogya I: chhadi (rod) kendra se (1/12)ML^2; disk (1/2)MR^2; ring MR^2; sphere (2/5)MR^2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yaad rakhne yogya I: ________ (rod) kendra se (1/12)ML^2; disk (1/2)MR^2; ring MR^2; sphere (2/5)MR^2.",
+     "a": "chhadi"
+    },
+    {
+     "q": "Sahi ya galat batao: Rolling bina saraek (without slipping): v = omega r.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,17 +90,6 @@
   {
    "type": "p",
    "text": "Ghurn gati ki urja KE = (1/2) I omega^2 - rolling me KE(total) = 1/2 mv^2 + 1/2 I omega^2."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Torque ka sutra likho.",
-    "Konik samveg sanrakshan ka ek udaharan do.",
-    "Rolling me kul urja kaise likhte hain?",
-    "Ek sikkay aur ek ring (dhakkan) ko dhaal par giro - kaun tez rolling karta hai? 5 line."
-   ]
   },
   {
    "type": "p",
@@ -115,6 +129,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Torque ka sutra likho.",
+    "Konik samveg sanrakshan ka ek udaharan do.",
+    "Rolling me kul urja kaise likhte hain?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Spin test",
@@ -128,42 +151,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Chhadi (kendra se)",
-     "(1/12) M L^2"
-    ],
-    [
-     "Ring (vyas)",
-     "M R^2"
-    ],
-    [
-     "Disk",
-     "(1/2) M R^2"
-    ],
-    [
-     "Sphere",
-     "(2/5) M R^2"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+   "type": "h3",
+   "text": "Kendra (centre of mass)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "System ka kendra: X_cm = (sum m_i x_i)/sum m_i; niyamit akaar ke liye jyamitiya kendra, do vastuon ke liye bhaar ke ulat anupat me baant.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kendra ki gati ka niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "F_ext = M a_cm - andar ke bal kendra ki gati nahi badalte; isliye bomb fodne par tukde kendra ke path par chalte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Torque aur kona sanketur",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Torque tau = r x F (bal ka aghumne wala prabhav); kona sanketur L = I omega; dhruv par kuch nahi lagta to L sanrakshit.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jaadya aaghoorn (moment of inertia)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "I = sum m_i r_i^2; patli chhadi ke kendra se (1/12)Ml^2, kinare se (1/3)Ml^2, chakri ke liye (1/2)MR^2.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samanantar aur kona gati ke samikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Samanantar: v = u + at, s = ut + (1/2)at^2; kona: omega = omega_0 + alpha t, theta = omega_0 t + (1/2) alpha t^2 - dono ki tulna yaad rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Lolak (rolling) motion",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bina phisalne wala lolak: v = R omega; kul KE = (1/2)mv^2 + (1/2)I omega^2; lolak ke aakhir me pehle pahunchne ka prashn I/mR^2 se tay hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Kendra (centre of mass), Kendra ki gati ka niyam, Torque aur kona sanketur, Jaadya aaghoorn (moment of inertia), Samanantar aur kona gati ke samikaran, Lolak (rolling) motion - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -214,19 +278,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek 2 kg ki disk (r = 0.5 m) 4 rad/s se ghoom rahi hai - konik samveg aur urja nikaalo.",
-       "a": "I = 0.25 kg m^2; L = 1 kg m^2/s; KE = 2 J."
+       "q": "Abhikathan (A): System ka kendra: X_cm = (sum m_i x_i)/sum m_i; niyamit akaar ke liye jyamitiya kendra, do vastuon ke liye bhaar ke ulat anupat me baant.\nKaaran (R): F_ext = M a_cm - andar ke bal kendra ki gati nahi badalte; isliye bomb fodne par tukde kendra ke path par chalte hain.",
+       "a": "a - Paath kehta hai: F_ext = M a_cm - andar ke bal kendra ki gati nahi badalte; isliye bomb fodne par tukde kendra ke path par chalte hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kendra (centre of mass) - jahan saara mass ek bindu par maana ja sakta hai.\nKaaran (R): Torque tau = r x F (bal ka aghumne wala prabhav); kona sanketur L = I omega; dhruv par kuch nahi lagta to L sanrakshit.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ghumav (rotational) gati me konik veg (omega), konik tvaran (alpha) aur torque kaam karte hain.\nKaaran (R): Torque = r x F = I alpha (ghurn niyam).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Kendra ka matlab kya hai?",
@@ -243,61 +338,19 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Vastu: Chhadi (kendra se) - (1/12) M L^2; Ring (vyas) - M R^2; Disk - (1/2) M R^2; Sphere - (2/5) M R^2",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Chhadi (kendra se) ka i (moment of inertia) kya hai?",
-         "a": "(1/12) M L^2"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Ring (vyas) ka i (moment of inertia) kya hai?",
-         "a": "M R^2"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Vastu ke aadhaar par vastu aur i (moment of inertia) ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Prayog / practical adharit prashn",
-     "marks": "2-3",
-     "items": [
-      {
-       "q": "Pahiye ka moment of inertia ka practical mahatva likho.",
-       "a": "Ghurn aasan, kam urja."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Cycle ka pahiya aur ring ka I tulna karo - 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "Section G. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "Ek 2 kg ki disk (r = 0.5 m) 4 rad/s se ghoom rahi hai - konik samveg aur urja nikaalo.",
        "a": "I = 0.25 kg m^2; L = 1 kg m^2/s; KE = 2 J."
-      },
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
       {
        "q": "Ballet dancer apni bahein kyun sametta hai - samjhao.",
        "a": "I ghatta hai to omega badhta hai (L sthir)."
@@ -307,8 +360,44 @@
        "a": "Ghurn aasan, kam urja."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: System of Particles and Rotational Motion",
+       "passage": "Kendra (centre of mass) - jahan saara mass ek bindu par maana ja sakta hai. Ghumav (rotational) gati me konik veg (omega), konik tvaran (alpha) aur torque kaam karte hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rolling bina saraek (without slipping): v = omega r.",
+         "a": "Rolling bina saraek (without slipping): v = omega r."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Chhadi (kendra se) ke liye kya diya gaya hai?",
+         "a": "(1/12) M L^2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Cycle ka pahiya aur ring ka I tulna karo - 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

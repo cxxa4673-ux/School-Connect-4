@@ -15,6 +15,22 @@
    "text": "Unit 5 - Culture and Tradition"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ila Sachani ka janm Gujarat ke ________ me hua - woh paon se kaam karne wali kalaakaar hain.",
+     "a": "Surendranagar"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: kala aur hausla kabhi kamzoor nahi hota.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ila Sachani ka janm Gujarat ke Surendranagar me hua - woh paon se kaam karne wali kalaakaar hain."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Voh binduon wale \"mirror work\" aur \"kathiawadi\" kadhai me mashhoor hui - sari, chunri aur dupatte par."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Haath se kaam na kar sakne par bhi usne maa se paon se kadhai (________) karna seekha.",
+     "a": "embroidery"
+    },
+    {
+     "q": "Sahi ya galat batao: Unka kehna: \"Kami sharir me thi, hausle me nahi.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ila ki kala ka naam likho.",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ila ki kahani se 4 sabak likho.",

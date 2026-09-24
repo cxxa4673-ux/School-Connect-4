@@ -19,6 +19,26 @@
    "text": "A camel is called the ship of the desert."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: It can walk on hot sand for many days ________ water.",
+     "a": "without"
+    },
+    {
+     "q": "Table dekhkar batao: hump ka work kya hai?",
+     "a": "fat store - energy"
+    },
+    {
+     "q": "Sahi ya galat batao: The camel is slow but it is very strong and patient.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "It can walk on hot sand for many days without water."
   },
@@ -29,6 +49,22 @@
   {
    "type": "p",
    "text": "Its long eyelashes keep the sand out of its eyes."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: It ________ fat in its hump - not water.",
+     "a": "stores"
+    },
+    {
+     "q": "Sahi ya galat batao: A camel can drink 100 litres of water in ten minutes!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -144,6 +180,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "How do a camel’s eyelashes help?",
@@ -157,6 +194,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write four lines about a camel - what it looks like and what it can do.",

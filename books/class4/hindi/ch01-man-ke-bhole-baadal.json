@@ -15,6 +15,22 @@
    "text": "Man Ke Bhole-bhale Baadal (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kavita me kavi ________ se baat karta hai - jaise wo dost hon.",
+     "a": "baadalon"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me tukkant (rhyme) hai - \"baadal\", \"jhuk kar\", \"muskura kar\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kavita me kavi baadalon se baat karta hai - jaise wo dost hon."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Baadal baras kar dharti ko hara bhara banate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Baadal mausam ke saath rang ________ hain - safed, kaale, nile.",
+     "a": "badalte"
+    },
+    {
+     "q": "Sahi ya galat batao: Prakriti ke saath pyaar aur kalpana (imagination) ka sandesh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kavi baadalon ko kya kehte hain?",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Baadalon ka varnan apne shabdon me likho (5 line).",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek baadal ka chitr banao aur usme tumhe kya dikha wo likho.",

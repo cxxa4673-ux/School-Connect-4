@@ -15,12 +15,44 @@
    "text": "Unt Chala (Kavita) - kavita | padho, samjho aur maza karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unt (camel) chala - ________ karti chaal.",
+     "a": "chhap-chhap"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: jaanvar aur unki visheshta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Unt (camel) chala - chhap-chhap karti chaal."
   },
   {
    "type": "p",
    "text": "Unt registan (desert) me rehta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unt ________ (desert) me rehta hai.",
+     "a": "registan"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me unt ki chaal aur aadat ka mazedaar varnan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Unt ki ek visheshta likho.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 3 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Unt ki madad se kaam karne wale logon ke bare me poochho.",

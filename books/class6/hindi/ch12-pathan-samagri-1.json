@@ -15,12 +15,48 @@
    "text": "Padhne ke liye: Pushp ki Abhilasha aur Ek Daud Aisi Bhi - pathan samagri | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Phool veer ke mastak par ________ chahta hai, maala ban kar nahi.",
+     "a": "chadhna"
+    },
+    {
+     "q": "Table dekhkar batao: Pushp ki Abhilasha ka lekhak kya hai?",
+     "a": "Makhanlal Chaturvedi"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: tyag, desh prem aur sahyog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Pushp ki Abhilasha\" (Makhanlal Chaturvedi) - phool ki ichchha."
   },
   {
    "type": "p",
    "text": "Phool veer ke mastak par chadhna chahta hai, maala ban kar nahi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Ek Daud Aisi Bhi\" - aisi daud jisme sab saath ________ hain.",
+     "a": "chalte"
+    },
+    {
+     "q": "Sahi ya galat batao: Anupras aur chitran ka saundarya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -114,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Abhilasha ka matlab likho.",
@@ -127,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Pushp ki Abhilasha\" ka bhav 5 line me likho.",
@@ -140,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek kavita likho tyag par (4 line).",

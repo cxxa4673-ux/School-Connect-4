@@ -11,8 +11,40 @@
  "chapterTitle": "Poonam’s Day Out",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Poonam ke ghar ki chhat par ek chhota ________ tha.",
+     "a": "bagicha"
+    },
+    {
+     "q": "Table dekhkar batao: Chidiya ka kaise chalta hai kya hai?",
+     "a": "udti hai"
+    },
+    {
+     "q": "Sahi ya galat batao: Poonam ne ek table banaya - kaun udta hai, kaun chalta hai, kaun rengta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Poonam chhat par gayi aur wahan usne dekha - chhipkali, makkhi, chidiya! Aao janwar dhoondte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Subah wahan titli, chidiya aur ek ________ dikhi.",
+     "a": "chhipkali"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -126,6 +158,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do janwar batao jo udte hain.",
@@ -139,6 +172,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ke aas-paas 5 janwar ke naam likho aur unke rehne ki jagah batao.",

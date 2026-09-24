@@ -15,192 +15,89 @@
    "text": "Semiconductor Electronics - board pattern: concept + formula + numerical."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: 1. Chalak, vishistk aur ardchalak, 2. Doping se p-n junction, 3. Diode aur uske prayog, Rectifier aur LED, Mukhya bindu - ek nazar me",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "1. Chalak, vishistk aur ardchalak",
-   "deep": true
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
-   "text": "Chalak (conductor) me bahut saare mukta electron hote hain, isliye ye vidyut aasani se bahaate hain (copper, aluminium). Vishistk (insulator) me electron bandhe hue hote hain (kaanch, rabar).",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Ardchalak (semiconductor) ka pratirodh in dono ke beech hota hai - jaise silicon aur germanium. Iska khaas gun yah hai ki taapman badhne par iska pratirodh kam hota hai (metal ka ulta), aur doping se ye bahut control ho jaata hai. Isi gun ke kaaran aaj ka poora electronics, computer aur mobile bana hai.",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Silicon ki bahari kaksha me 4 electron hote hain. Crystal me har atom apne padosi se 4 bandh banata hai. Prabal bandhan ke kaaran kamre ke taapman par bahut kam electron swatantr hote hain - isliye shuddh silicon me dhara bahut kam hoti hai.",
-   "deep": true
-  },
-  {
-   "type": "h2",
-   "text": "2. Doping se p-n junction",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Shuddh (intrinsic) ardchalak me thodi ashuddhi milane ko doping kehte hain:",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "n-prakar (n-type): paanch-valance wala atom (phosphorus, arsenic) milao - ek extra electron bahut dheela bandha hota hai, isliye electron bahav badhta hai. Yahan majority aavesh-vahak electron hain (aavesh carrier negative).",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "p-prakar (p-type): teen-valance wala atom (boron, aluminium) milao - ek jagah khali bach jaati hai jise chhed (hole) kehte hain. Hole dhanatmak aavesh ki tarah kaam karta hai aur ye majority carrier ban jaata hai.",
-   "deep": true
+   "text": "Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator)."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: 1. Chalak, vishistk aur ardchalak, 2. Doping se p-n junction, 3. Diode aur uske prayog, Rectifier aur LED, Mukhya bindu - ek nazar me",
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
-    "Board me \"transistor amplifier ki tarah kaise kaam karta hai?\" ka chhota answer: base me chhoti dhara badalne se collector ki badi dhara usi anupat me badalti hai - yahi vriddhi (amplification) hai."
-   ]
+    {
+     "q": "Khaali sthaan bharo: Intrinsic (shuddh) ________: Si, Ge - khaali (holes) aur electron dono.",
+     "a": "semiconductor"
+    },
+    {
+     "q": "Table dekhkar batao: Diode ka kaam kya hai?",
+     "a": "ek disha dhaara"
+    },
+    {
+     "q": "Sahi ya galat batao: Integrated circuit (IC) - chhote chip par lakho transistor.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
-   "text": "Jab p aur n ko joda jaata hai to unke beech ek junction banta hai aur ek avrodhan (depletion region) banta hai jisme koi mukta aavesh nahi hota. Isi ke aar-paar ka vibhav bina dhara ke 0.7 V (silicon) hota hai - ise barrier potential kehte hain.",
-   "deep": true
-  },
-  {
-   "type": "h2",
-   "text": "3. Diode aur uske prayog",
-   "deep": true
+   "text": "Intrinsic (shuddh) semiconductor: Si, Ge - khaali (holes) aur electron dono."
   },
   {
    "type": "p",
-   "text": "Diode me dhara sirf ek hi disha me bah sakti hai: p se n. Forward bias me barrier kam ho jaata hai aur dhara tezi se badhti hai (exponential); reverse bias me barrier badhta hai aur bas chhoti si leakage dhara rehti hai.",
-   "deep": true
+   "text": "N-type: paanch-valent doping (P, As) - bahul (majority) electron."
   },
   {
    "type": "p",
-   "text": "Reverse bias me bahut zyada voltage par dhara achanak badh jaati hai - ise bhangaavi (breakdown) kehte hain. Isi gun ka upyog Zener diode me hota hai, jo voltage ko sthir (regulate) rakhta hai - power supply aur charger me lagta hai.",
-   "deep": true
+   "text": "P-type: teen-valent doping (B, Al) - bahul khaali."
   },
   {
    "type": "p",
-   "text": "Diode ke prayog: rectify (AC ko DC banana - half wave aur full wave), LED (roshni), solar cell (roshni se bijli), aur photodiode (roshni naapna).",
-   "deep": true
-  },
-  {
-   "type": "h3",
-   "text": "Rectifier aur LED",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Half-wave rectifier ek diode se ek aadha cycle guzarta hai - output pulsating DC hota hai. Full-wave rectifier me do ya chaar diode (bridge) saare cycle guzarte hain, isliye output behtar hota hai. Uske baad filter (capacitor) lagaya jaata hai jisse dhara chikni (smooth) ho jaati hai.",
-   "deep": true
+   "text": "P-N junction diode: ek disha me dhaara, doosri me nahi - rectifier."
   },
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (2)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "N-type aur P-type me farak?",
-    "Diode ka kaam?",
-    "Logic gate kya hai?",
-    "Ek LED ko battery se jodo (resistor ke saath) - kis disha me jalta hai? 5 line."
-   ]
+    {
+     "q": "Khaali sthaan bharo: N-type: ________ doping (P, As) - bahul (majority) electron.",
+     "a": "paanch-valent"
+    },
+    {
+     "q": "Sahi ya galat batao: Logic gates: AND, OR, NOT, NAND, NOR aur unke truth table.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
-   "text": "LED me forward bias me electron aur hole milte hain aur urja photon ke roop me nikalta hai. Colour band gap par nirbhar karta hai: GaAs (infra-red), GaAsP (laal-peela), GaN (neela-safed) - isliye LED bulb ki rangai alag hoti hai.",
-   "deep": true
+   "text": "Diode ke upyog: rectifier, LED, photodiode, solar cell."
   },
   {
-   "type": "table",
-   "head": [
-    "Upakaran",
-    "Bias / kaam",
-    "Upyog"
-   ],
-   "rows": [
-    [
-     "Diode",
-     "Forward: dhara, Reverse: ruk jaati hai",
-     "Rectifier, switch"
-    ],
-    [
-     "Zener diode",
-     "Reverse breakdown me sthir voltage",
-     "Voltage regulator"
-    ],
-    [
-     "LED",
-     "Forward bias me roshni",
-     "Bulb, indicator, display"
-    ],
-    [
-     "Solar cell",
-     "Roshni -> vidyut",
-     "Solar panel, calculator"
-    ],
-    [
-     "Transistor",
-     "Jaise switch ya amplifier",
-     "Computer chip, radio"
-    ]
-   ],
-   "widths": [
-    130,
-    210,
-    133
-   ],
-   "deep": true
+   "type": "p",
+   "text": "Zener diode: voltage regulator."
   },
   {
-   "type": "box",
-   "kind": "solved",
-   "title": "Solved example",
-   "text": "Ek silicon diode ka barrier potential 0.7 V hai. 5 V ki supply aur 100 ohm pratirodh ke saath forward bias me dhara nikalo.\nNet voltage = 5 - 0.7 = 4.3 V. I = V/R = 4.3/100 = 43 mA.",
-   "deep": true
+   "type": "p",
+   "text": "Transistor (npn/pnP): do junction; ek chhota signal bada kar sakta hai (amplifier)."
   },
   {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board me \"transistor amplifier ki tarah kaise kaam karta hai?\" ka chhota answer: base me chhoti dhara badalne se collector ki badi dhara usi anupat me badalti hai - yahi vriddhi (amplification) hai.",
-   "deep": true
+   "type": "p",
+   "text": "Logic gates: AND, OR, NOT, NAND, NOR aur unke truth table."
   },
   {
-   "type": "h3",
-   "text": "Mukhya bindu - ek nazar me",
-   "deep": true
-  },
-  {
-   "type": "bullets",
-   "items": [
-    "Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator).",
-    "Intrinsic (shuddh) semiconductor: Si, Ge - khaali (holes) aur electron dono.",
-    "N-type: paanch-valent doping (P, As) - bahul (majority) electron.",
-    "P-type: teen-valent doping (B, Al) - bahul khaali.",
-    "P-N junction diode: ek disha me dhaara, doosri me nahi - rectifier.",
-    "Diode ke upyog: rectifier, LED, photodiode, solar cell.",
-    "Zener diode: voltage regulator.",
-    "Transistor (npn/pnP): do junction; ek chhota signal bada kar sakta hai (amplifier).",
-    "Logic gates: AND, OR, NOT, NAND, NOR aur unke truth table.",
-    "Integrated circuit (IC) - chhote chip par lakho transistor."
-   ],
-   "deep": true
+   "type": "p",
+   "text": "Integrated circuit (IC) - chhote chip par lakho transistor."
   },
   {
    "type": "table",
@@ -232,6 +129,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "N-type aur P-type me farak?",
+    "Diode ka kaam?",
+    "Logic gate kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "LED test",
@@ -245,46 +151,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Diode",
-     "Forward: dhara, Reverse: ruk jaati hai"
-    ],
-    [
-     "Zener diode",
-     "Reverse breakdown me sthir voltage"
-    ],
-    [
-     "LED",
-     "Forward bias me roshni"
-    ],
-    [
-     "Solar cell",
-     "Roshni -> vidyut"
-    ],
-    [
-     "Transistor",
-     "Jaise switch ya amplifier"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+   "type": "h3",
+   "text": "Chaalak, vidyutrodhi aur semiconductor",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chaalak (metal): bahut kam pratirodh; vidyutrodhi: bahut zyada; semiconductor (Si, Ge): beech ka - taapman/doping se badla ja sakta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Urja pattiya aur band gap",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Valence band aur convolution band ke beech band gap: metal me overlap, semiconductor me ~1 eV, insulator me 3 eV se zyada.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Prakar (n-type, p-type) semiconductor",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "n-type: pentavalent doping (P, As) - bahut electron. p-type: trivalent (B, Al) - hole (electron ki khaali jagah) bahut.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "p-n junction aur diode",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Junction par depletion layer aur barrier potential banta hai; diode forward bias me chalta hai, reverse bias me nahi - isliye rectifier banta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Diode ka upyog: rectifier",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Half-wave: ek diode; full-wave: do/char diode (bridge) - AC ko DC me badalta hai; ripple kam karne ke liye capacitor lagate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "LED, photodiode aur solar cell",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "LED: forward bias me roshni deta hai (direct band gap). Photodiode: reverse bias me roshni se dhara. Solar cell: prakash se vidyut - bina external bias.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Chaalak, vidyutrodhi aur semiconductor, Urja pattiya aur band gap, Prakar (n-type, p-type) semiconductor, p-n junction aur diode, Diode ka upyog: rectifier, LED, photodiode aur solar cell - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -335,19 +278,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Mobile me IC ka mole (role) likho - 4 line.",
-       "a": "Sabhi gatividhi chip par."
+       "q": "Abhikathan (A): Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator).\nKaaran (R): p-type: trivalent (B, Al) - hole (electron ki khaali jagah) bahut.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Intrinsic (shuddh) semiconductor: Si, Ge - khaali (holes) aur electron dono.\nKaaran (R): Integrated circuit (IC) - chhote chip par lakho transistor.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): N-type: paanch-valent doping (P, As) - bahul (majority) electron.\nKaaran (R): P-type: teen-valent doping (B, Al) - bahul khaali.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Intrinsic semiconductor ka udaharan.",
@@ -356,60 +330,17 @@
       {
        "q": "Solar cell kya banata hai?",
        "a": "Roshni se bijli."
-      },
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
       {
        "q": "Logic gate ke 2 naam likho.",
        "a": "AND, OR, NOT, NAND, NOR."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Upakaran: Diode - Forward: dhara, Reverse: ruk jaati hai; Zener diode - Reverse breakdown me sthir voltage; LED - Forward bias me roshni; Solar cell - Roshni -> vidyut",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Diode ka bias / kaam kya hai?",
-         "a": "Forward: dhara, Reverse: ruk jaati hai"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Zener diode ka bias / kaam kya hai?",
-         "a": "Reverse breakdown me sthir voltage"
-        },
-        {
-         "label": "(c)",
-         "q": "Table me Solar cell ke baad kaun sa upakaran aata hai?",
-         "a": "Transistor"
-        },
-        {
-         "label": "(d)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Upakaran ke aadhaar par upakaran aur bias / kaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Mobile me IC ka mole (role) likho - 4 line.",
-       "a": "Sabhi gatividhi chip par."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
+      },
       {
        "q": "P-N junction diode ki karyavidhi samjhao (6 line).",
        "a": "Forward bias me dhaara, reverse me nahi."
@@ -417,14 +348,56 @@
       {
        "q": "Transistor amplifier kaise kaam karta hai - 5 line.",
        "a": "Base par chhota signal, collector par bada."
-      },
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
       {
        "q": "AND aur OR gate ka truth table banao.",
        "a": "Apne shabdon me likho: Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator). Intrinsic (shuddh) semiconductor: Si, Ge - khaali (holes) aur electron dono."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Semiconductor Electronics",
+       "passage": "Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator). Intrinsic (shuddh) semiconductor: Si, Ge - khaali (holes) aur electron dono.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Transistor (npn/pnP): do junction; ek chhota signal bada kar sakta hai (amplifier).",
+         "a": "Transistor (npn/pnP): do junction; ek chhota signal bada kar sakta hai (amplifier)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Diode ke liye kya diya gaya hai?",
+         "a": "ek disha dhaara"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mobile me IC ka mole (role) likho - 4 line.",
+       "a": "Sabhi gatividhi chip par."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",
@@ -432,6 +405,5 @@
    "title": "Yaad rakho",
    "text": "Board tip: diode aur transistor ki karyavidhi + logic gate - board me zaroori."
   }
- ],
- "deepened": true
+ ]
 }

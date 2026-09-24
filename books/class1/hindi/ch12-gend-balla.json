@@ -15,12 +15,50 @@
    "text": "Gend-Balla (Khel) - khel | padho, samjho aur khush ho jao."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/kids-play.jpg",
+   "caption": "Bacche maidan me khelte hue.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ dono - hansi ke saath.",
+     "a": "Haarna-jeetna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: khel, niyam aur swasthya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Gend (ball) aur balla (bat) ka khel."
   },
   {
    "type": "p",
    "text": "Khel me niyam (rules) aur safai (fair play)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Khel se ________ strong hota hai.",
+     "a": "sharir"
+    },
+    {
+     "q": "Sahi ya galat batao: Khel me niyam (rules) aur safai (fair play).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,12 +71,6 @@
   {
    "type": "p",
    "text": "Vishay: khel, niyam aur swasthya."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/kids-play.jpg",
-   "caption": "Bacche maidan me khelte hue.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -145,6 +179,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

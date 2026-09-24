@@ -11,12 +11,40 @@
  "chapterTitle": "On the Move Again",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bade ________ me kaam khatam ho gaya to unhe naya shehar jana pada.",
+     "a": "karkhane"
+    },
+    {
+     "q": "Sahi ya galat batao: Naye jagah jaane par bachchon ko dosti todni padti hai aur nayi bhasha seekhni padti hai - ye mushkil hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ek parivaar jise baar-baar jagah badalni padti hai - kyun?"
   },
   {
    "type": "p",
    "text": "Kuch parivaar ghoomnus (migratory) hote hain - kaam ke liye ek jagah se doosri jagah jaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka school bhi badal gaya.",
+     "a": "Bachchon"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -94,6 +122,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Migration kya hota hai?",
@@ -107,6 +136,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar tumhe naya school join karna pade to tum kya karoge - 4 line likho.",

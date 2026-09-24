@@ -1,277 +1,329 @@
 {
- "book": {
-  "series": "School-Connect Books",
-  "classLabel": "Class 9",
-  "subject": "Social Science",
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 9",
+    "subject": "Social Science",
+    "chapterNo": 12,
+    "chapterTitle": "Resistance and Resilience (1000 CE-1700 CE)",
+    "level": "senior"
+  },
   "chapterNo": 12,
   "chapterTitle": "Resistance and Resilience (1000 CE-1700 CE)",
-  "level": "senior"
- },
- "chapterNo": 12,
- "chapterTitle": "Resistance and Resilience (1000 CE-1700 CE)",
- "blocks": [
-  {
-   "type": "lead",
-   "text": "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!"
-  },
-  {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Delhi Sultanat, Mughal, Vijayanagar, Bhakti",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar."
-  },
-  {
-   "type": "p",
-   "text": "Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh."
-  },
-  {
-   "type": "p",
-   "text": "Resilience (sthairya): har badlav ke baad samaj aur sanskriti phir se khadi hoti rahi - kala, bhasha aur vyapar aage badhe."
-  },
-  {
-   "type": "p",
-   "text": "1500 ke aas-paas Mughal samrajya (Babur se Aurangzeb) - kheti, kar, mansabdari aur sainya vyavastha."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Delhi Sultanat, Mughal, Vijayanagar, Bhakti",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Vijayanagar (Hampi) dakshin ka bada raajya - Krishnadevaraya ke raaj me kala aur vyapar."
-  },
-  {
-   "type": "p",
-   "text": "Bhakti aur Sufi parampara: Kabir, Mirabai, Tulsidas, Guru Nanak, Khwaja Moinuddin Chishti - prem aur samanata."
-  },
-  {
-   "type": "p",
-   "text": "Kala aur sthapatya: mandir (gopuram, shikhara), kila (forts), miniature painting aur sangeet."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Resistance aur resilience me farak likho.",
-    "Vijayanagar ka prasiddh raja kaun tha?",
-    "Bhakti aur Sufi ka sandesh kya tha?"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Vyapar aur shahar bade - Surat, Cambay, Hampi, Masulipatnam; samudri vyapar Arab, Malay aur Europe se."
-  },
-  {
-   "type": "p",
-   "text": "Yeh daur batata hai: samaj girta nahi - badalta hai aur aage badhta hai."
-  },
-  {
-   "type": "table",
-   "head": [
-    "Kshetra",
-    "Ghatna/vyakti",
-    "Yogdaan"
-   ],
-   "rows": [
-    [
-     "Pratirodh",
-     "Rajput, Vijayanagar",
-     "sovereignty ki raksha"
-    ],
-    [
-     "Sthairya",
-     "Bhakti-Sufi",
-     "samanata aur prem"
-    ],
-    [
-     "Kala",
-     "mandir, kila, painting",
-     "sanskritik dharohar"
-    ],
-    [
-     "Vyapar",
-     "Surat, Hampi",
-     "artha-vriddhi"
-    ]
-   ],
-   "widths": [
-    130,
-    200,
-    143
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "activity",
-   "title": "Fort study",
-   "text": "Kisi ek kila (Chittorgarh, Golconda, Daulatabad, Mehrangarh) ka chitra dekho aur uske 5 bhaag likho (khai, burj, darwaza, bazaar, mandir/masjid)."
-  },
-  {
-   "type": "keywords",
-   "title": "Naye shabd",
-   "items": [
-    "Delhi Sultanat",
-    "Mughal",
-    "Vijayanagar",
-    "Bhakti",
-    "kila"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Pratirodh",
-     "Rajput, Vijayanagar"
-    ],
-    [
-     "Sthairya",
-     "Bhakti-Sufi"
-    ],
-    [
-     "Kala",
-     "mandir, kila, painting"
-    ],
-    [
-     "Vyapar",
-     "Surat, Hampi"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
-   "type": "exercise",
-   "title": "Abhyas - board pattern",
-   "sections": [
+  "blocks": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
-     "type": "mcq",
-     "items": [
-      {
-       "q": "Vijayanagar ka sheher kaunsa?",
-       "options": [
-        "Hampi",
-        "Surat",
-        "Agra"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Krishnadevaraya kis daur me?",
-       "options": [
-        "Vijayanagar",
-        "Maurya",
-        "Gupta"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bhakti-Sufi ka sandesh?",
-       "options": [
-        "prem aur samanata",
-        "yuddh",
-        "kar"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Surat kya tha?",
-       "options": [
-        "bandargah",
-        "kila",
-        "mandir"
-       ],
-       "answer": 0
-      }
-     ]
+      "type": "lead",
+      "text": "Sangharsh aur sthairya - 1000 se 1700 tak ka Bharat!"
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
-     "items": [
-      {
-       "q": "Mansabdari kya thi?",
-       "a": "Mughal sainya/prashasan vyavastha."
-      },
-      {
-       "q": "Gopuram kis mandir me?",
-       "a": "Dravida mandir (dakshin Bharat)."
-      }
-     ]
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+      "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+      "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+      "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+      "tag": "board-extra"
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kshetra: Pratirodh - Rajput, Vijayanagar; Sthairya - Bhakti-Sufi; Kala - mandir, kila, painting; Vyapar - Surat, Hampi",
-       "parts": [
+      "type": "p",
+      "text": "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
         {
-         "label": "(a)",
-         "q": "Table ke anusaar Pratirodh ka ghatna/vyakti kya hai?",
-         "a": "Rajput, Vijayanagar"
+          "q": "Khaali sthaan bharo: Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, ________ aur Mughal, aur Vijayanagar.",
+          "a": "Delhi Sultanat"
         },
         {
-         "label": "(b)",
-         "q": "Table ke anusaar Sthairya ka ghatna/vyakti kya hai?",
-         "a": "Bhakti-Sufi"
+          "q": "Table dekhkar batao: Pratirodh ka ghatna/vyakti kya hai?",
+          "a": "Rajput, Vijayanagar"
         },
         {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kshetra ke aadhaar par kshetra aur ghatna/vyakti ka sambandh samajh aata hai."
+          "q": "Sahi ya galat batao: Yeh daur batata hai: samaj girta nahi - badalta hai aur aage badhta hai.",
+          "a": "Sahi - ye baat paath me likhi hai."
         }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+      ],
+      "tag": "intext-mined"
     },
     {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "1000-1700 ke 5 bade raajya likho aur unka ek-ek yogdaan.",
-       "a": "Apne shabdon me likho: Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar. Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh."
-      },
-      {
-       "q": "Is daur me sanskriti kaise phir se khadi hui - 5 line.",
-       "a": "Bhasha, kala, bhakti, vyapar - accept sensible."
-      }
-     ]
+      "type": "p",
+      "text": "Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh."
+    },
+    {
+      "type": "p",
+      "text": "Resilience (sthairya): har badlav ke baad samaj aur sanskriti phir se khadi hoti rahi - kala, bhasha aur vyapar aage badhe."
+    },
+    {
+      "type": "p",
+      "text": "1500 ke aas-paas Mughal samrajya (Babur se Aurangzeb) - kheti, kar, mansabdari aur sainya vyavastha."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur ________ ka sangharsh.",
+          "a": "Vijayanagar"
+        },
+        {
+          "q": "Sahi ya galat batao: Vyapar aur shahar bade - Surat, Cambay, Hampi, Masulipatnam; samudri vyapar Arab, Malay aur Europe se.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Vijayanagar (Hampi) dakshin ka bada raajya - Krishnadevaraya ke raaj me kala aur vyapar."
+    },
+    {
+      "type": "p",
+      "text": "Bhakti aur Sufi parampara: Kabir, Mirabai, Tulsidas, Guru Nanak, Khwaja Moinuddin Chishti - prem aur samanata."
+    },
+    {
+      "type": "p",
+      "text": "Kala aur sthapatya: mandir (gopuram, shikhara), kila (forts), miniature painting aur sangeet."
+    },
+    {
+      "type": "p",
+      "text": "Vyapar aur shahar bade - Surat, Cambay, Hampi, Masulipatnam; samudri vyapar Arab, Malay aur Europe se."
+    },
+    {
+      "type": "p",
+      "text": "Yeh daur batata hai: samaj girta nahi - badalta hai aur aage badhta hai."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Kshetra",
+        "Ghatna/vyakti",
+        "Yogdaan"
+      ],
+      "rows": [
+        [
+          "Pratirodh",
+          "Rajput, Vijayanagar",
+          "sovereignty ki raksha"
+        ],
+        [
+          "Sthairya",
+          "Bhakti-Sufi",
+          "samanata aur prem"
+        ],
+        [
+          "Kala",
+          "mandir, kila, painting",
+          "sanskritik dharohar"
+        ],
+        [
+          "Vyapar",
+          "Surat, Hampi",
+          "artha-vriddhi"
+        ]
+      ],
+      "widths": [
+        130,
+        200,
+        143
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Resistance aur resilience me farak likho.",
+        "Vijayanagar ka prasiddh raja kaun tha?",
+        "Bhakti aur Sufi ka sandesh kya tha?"
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Fort study",
+      "text": "Kisi ek kila (Chittorgarh, Golconda, Daulatabad, Mehrangarh) ka chitra dekho aur uske 5 bhaag likho (khai, burj, darwaza, bazaar, mandir/masjid)."
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "Delhi Sultanat",
+        "Mughal",
+        "Vijayanagar",
+        "Bhakti",
+        "kila"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Vijayanagar ka sheher kaunsa?",
+              "options": [
+                "Hampi",
+                "Surat",
+                "Agra"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Krishnadevaraya kis daur me?",
+              "options": [
+                "Vijayanagar",
+                "Maurya",
+                "Gupta"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Bhakti-Sufi ka sandesh?",
+              "options": [
+                "prem aur samanata",
+                "yuddh",
+                "kar"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Surat kya tha?",
+              "options": [
+                "bandargah",
+                "kila",
+                "mandir"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar.\nKaaran (R): Vyapar aur shahar bade - Surat, Cambay, Hampi, Masulipatnam; samudri vyapar Arab, Malay aur Europe se.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh.\nKaaran (R): Yeh daur batata hai: samaj girta nahi - badalta hai aur aage badhta hai.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Resilience (sthairya): har badlav ke baad samaj aur sanskriti phir se khadi hoti rahi - kala, bhasha aur vyapar aage badhe.\nKaaran (R): 1500 ke aas-paas Mughal samrajya (Babur se Aurangzeb) - kheti, kar, mansabdari aur sainya vyavastha.",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Mansabdari kya thi?",
+              "a": "Mughal sainya/prashasan vyavastha."
+            },
+            {
+              "q": "Gopuram kis mandir me?",
+              "a": "Dravida mandir (dakshin Bharat)."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "1000-1700 ke 5 bade raajya likho aur unka ek-ek yogdaan.",
+              "a": "Apne shabdon me likho: Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar. Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh."
+            },
+            {
+              "q": "Is daur me sanskriti kaise phir se khadi hui - 5 line.",
+              "a": "Bhasha, kala, bhakti, vyapar - accept sensible."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Resistance and Resilience (1000 CE-1700 CE)",
+              "passage": "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar. Resistance (pratirodh): bahari hamlavaron (Ghazni, Ghori) aur adhikar ke khilaaf ladai; Rajputon aur Vijayanagar ka sangharsh.",
+              "parts": [
+                {
+                  "q": "Passage me aaye \"Delhi Sultanat\" shabd ka arth apne shabdon me likho.",
+                  "a": "Is daur me Bharat me kaee shaktishali raajya aaye - Chola, Chalukya, Rajput, Delhi Sultanat aur Mughal, aur Vijayanagar."
+                },
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Vyapar aur shahar bade - Surat, Cambay, Hampi, Masulipatnam; samudri vyapar Arab, Malay au",
+                  "a": "Vyapar aur shahar bade - Surat, Cambay, Hampi, Masulipatnam; samudri vyapar Arab, Malay aur Europe se."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: Pratirodh ke liye kya diya gaya hai?",
+                  "a": "Rajput, Vijayanagar"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (Bharat): (i) Vijayanagara samrajya ka mukhya shahar; (ii) Delhi Sultanate ka kendra shahar; (iii) Mughal samrajya ki ek rajdhani.",
+              "a": "(i) Hampi (Karnataka) (ii) Delhi (iii) Agra ya Delhi",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 3
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Sangharsh ke baad hi sanskriti aur mazboot hoti hai."
     }
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Sangharsh ke baad hi sanskriti aur mazboot hoti hai."
-  }
- ]
+  ]
 }

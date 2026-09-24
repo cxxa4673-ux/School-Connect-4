@@ -15,12 +15,48 @@
    "text": "Neha ka alarm 6 baje bajta hai - aaj usne alarm ko chhupa diya!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One ________ she was very sleepy.",
+     "a": "morning"
+    },
+    {
+     "q": "Table dekhkar batao: 6:00 ka neha kya karti hai kya hai?",
+     "a": "uthna"
+    },
+    {
+     "q": "Sahi ya galat batao: \"I will never hide you again,\" she said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Neha had a small clock. Every night she set it for six o'clock."
   },
   {
    "type": "p",
    "text": "One morning she was very sleepy. She put the clock under her pillow and slept on."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She put the clock under her ________ and slept on.",
+     "a": "pillow"
+    },
+    {
+     "q": "Sahi ya galat batao: That night Neha kept the clock on the table.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why was the school gate closed?",
@@ -144,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Why is being on time important? Write 4 lines.",

@@ -15,6 +15,26 @@
    "text": "Sabzi ke chhilke phenkne ki cheez nahi - unse banta hai garam-agarum avial!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The old ________ said, \"Do not throw them.",
+     "a": "grandmother"
+    },
+    {
+     "q": "Table dekhkar batao: Aalu ke chhilke ka kaam kya hai?",
+     "a": "tikki, sabzi"
+    },
+    {
+     "q": "Sahi ya galat batao: From that day the palace never threw away good vegetable peels again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "In a royal kitchen, the cook threw away peels of vegetables."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "She washed the peels, cut them fine and added coconut, green chilli, curry leaves and a little oil."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She washed the peels, cut them fine and added ________, green chilli, curry leaves and a little oil.",
+     "a": "coconut"
+    },
+    {
+     "q": "Sahi ya galat batao: \"It is a waste, Maharaj,\" said the grandmother and smiled.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why should we not waste food?",
@@ -148,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines on how you can stop wasting food at home.",

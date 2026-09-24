@@ -15,12 +15,44 @@
    "text": "Maa, Kah Ek Kahani (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bachcha maa se ________ sunane ki zid karta hai.",
+     "a": "kahani"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: mamta, bachpan aur kahani ki shakti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bachcha maa se kahani sunane ki zid karta hai."
   },
   {
    "type": "p",
    "text": "Maa ki kahani me duniya ka gyaan chhupa hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Maa ki ________ me duniya ka gyaan chhupa hota hai.",
+     "a": "kahani"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me sambodhan (maa) ka andaaz.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Masoomiyat ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 6 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Chhote bhai/behen ko ek kahani sunao aur likho.",

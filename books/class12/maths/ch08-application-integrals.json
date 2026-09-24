@@ -15,18 +15,37 @@
    "text": "Application of Integrals - board pattern: formula + method + solved example."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: application of integrals",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Curve ke neeche ka kshetrafal (area) - integral se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Curve ke neeche ka ________ (area) - integral se.",
+     "a": "kshetrafal"
+    },
+    {
+     "q": "Table dekhkar batao: Circle ka kshetrafal kya hai?",
+     "a": "pi r^2"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: bhoomi (land) ka kshetrafal, design aur physics me.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: application of integrals",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ ke upar ka area = int y dx.",
+     "a": "X-axis"
+    },
+    {
+     "q": "Sahi ya galat batao: Circle ka area integral se nikaalna (pi r^2 verify).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Parv (parabola) aur rekha ke beech ka area."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Area nikaalne ka tarika kya hai?",
-    "Ellipse ka area ka sutra?",
-    "Upper curve kaise chunein?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Area nikaalne ka tarika kya hai?",
+    "Ellipse ka area ka sutra?",
+    "Upper curve kaise chunein?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Graph area",
@@ -119,38 +143,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Circle",
-     "pi r^2"
-    ],
-    [
-     "Ellipse",
-     "pi a b"
-    ],
-    [
-     "Do curve",
-     "int (y1 - y2) dx"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Vakra (curve) ke neeche kshetrafal",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Int a se b f(x) dx; x-aksh ke neeche wala kshetrafal rinatmak aata hai, isliye nirpak (absolute) maan lena.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Do vakron ke beech kshetrafal",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Upar wala vakra - neeche wala vakra; kat-ne wale bindu (intersection) pehle nikalo, phir antraal likho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vrit (circle) aur deerghavritta ka kshetrafal",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "x^2 + y^2 = r^2 se quadrant ka kshetrafal; ellipse x^2/a^2 + y^2/b^2 = 1 ka poora kshetrafal pi ab.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Paraval (parabola) aur rekha ke beech",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "y^2 = 4ax aur x = a ke beech wala kshetrafal; chitra banakar antraal tay karo - board me aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sanku (triangle) aur anya aakaar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Rekhaon se bane tribhuj ka kshetrafal samkal se; chhoti-chhoti pattiyon ka jod sochkar samajh lo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kshetrafal ke prashn ke tips",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pehle chitra banao, kat-ne wala bindu nikalo, phir andar-ki or dekho kaunsa vakra upar hai - usse antraal aur falan tay hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Vakra (curve) ke neeche kshetrafal, Do vakron ke beech kshetrafal, Vrit (circle) aur deerghavritta ka kshetrafal, Paraval (parabola) aur rekha ke beech, Sanku (triangle) aur anya aakaar, Kshetrafal ke prashn ke tips - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,27 +270,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "y = x^2 aur x = 2 ke beech x-axis ke saath area nikaalo.",
-       "a": "8/3 square units."
+       "q": "Abhikathan (A): Upyog: bhoomi (land) ka kshetrafal, design aur physics me.\nKaaran (R): Int a se b f(x) dx; x-aksh ke neeche wala kshetrafal rinatmak aata hai, isliye nirpak (absolute) maan lena.",
+       "a": "a - Paath kehta hai: Int a se b f(x) dx; x-aksh ke neeche wala kshetrafal rinatmak aata hai, isliye nirpak (absolute) maan lena.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
       },
       {
-       "q": "y = x^2 aur y = x ke beech ka area nikaalo.",
-       "a": "1/6 square units."
+       "q": "Abhikathan (A): X-axis ke upar ka area = int y dx.\nKaaran (R): Rekhaon se bane tribhuj ka kshetrafal samkal se; chhoti-chhoti pattiyon ka jod sochkar samajh lo.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ellipse x^2/9 + y^2/4 = 1 ka area nikaalo.",
-       "a": "pi x 3 x 2 = 6 pi."
+       "q": "Abhikathan (A): Do curves ke beech ka area = int (upper - lower) dx.\nKaaran (R): Kshetrafal nikaalne ka tarika: graph banao, seemayein (limits) dhoondho.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Limits kaise dhoondhein?",
@@ -238,46 +330,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Aakar: Circle - pi r^2; Ellipse - pi a b; Do curve - int (y1 - y2) dx",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Circle ka kshetrafal kya hai?",
-         "a": "pi r^2"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Ellipse ka kshetrafal kya hai?",
-         "a": "pi a b"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Aakar ke aadhaar par aakar aur kshetrafal ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne kamre ka area naapo - aayat aur varg me likho (5 line).",
-       "a": "Apne shabdon me likho: Curve ke neeche ka kshetrafal (area) - integral se. X-axis ke upar ka area = int y dx."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "y = x^2 aur x = 2 ke beech x-axis ke saath area nikaalo.",
@@ -292,8 +346,44 @@
        "a": "pi x 3 x 2 = 6 pi."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Application of Integrals",
+       "passage": "Curve ke neeche ka kshetrafal (area) - integral se. X-axis ke upar ka area = int y dx.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: x^2 + y^2 = r^2 se quadrant ka kshetrafal; ellipse x^2/a^2 + y^2/b^2 = 1 ka poora kshetraf",
+         "a": "x^2 + y^2 = r^2 se quadrant ka kshetrafal; ellipse x^2/a^2 + y^2/b^2 = 1 ka poora kshetrafal pi ab."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Circle ke liye kya diya gaya hai?",
+         "a": "pi r^2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kamre ka area naapo - aayat aur varg me likho (5 line).",
+       "a": "Apne shabdon me likho: Curve ke neeche ka kshetrafal (area) - integral se. X-axis ke upar ka area = int y dx."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

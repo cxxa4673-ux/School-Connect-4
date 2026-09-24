@@ -11,8 +11,40 @@
  "chapterTitle": "Tenths and Hundredths",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1 metre = 100 cm, ________ 25 cm = 0.25 m.",
+     "a": "isliye"
+    },
+    {
+     "q": "Table dekhkar batao: 1 ka paise kya hai?",
+     "a": "0"
+    },
+    {
+     "q": "Sahi ya galat batao: Dashamlav me bindu ke baad pehla ank dashansh (tenths) aur doosra shatansh (hundredths) batata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ek rupaye me 100 paise - dashamlav (decimal) ka jaadu!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: 1 rupaya = 100 paise, isliye 50 paise = 0.50 rupaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -133,6 +165,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3.05 rupaye me kitne paise hain?",
@@ -146,6 +179,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dukan ka bill banao - 4 cheezein, unke daam dashamlav me, aur kul jog.",

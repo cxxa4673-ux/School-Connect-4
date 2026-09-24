@@ -11,12 +11,50 @@
  "chapterTitle": "Abdul in the Garden",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Abdul ne dekha ki neem ke ped ke niche kuch ________ ug nahi rahe the.",
+     "a": "paudhe"
+    },
+    {
+     "q": "Table dekhkar batao: Beej se ka kaise usta hai kya hai?",
+     "a": "anjeer, tamatar"
+    },
+    {
+     "q": "Sahi ya galat batao: Abdul ne paudhe alag-alag jagah lagaye - dhoop wali jagah me surajmukhi, chhaya me tulsi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Abdul ne bagiche me dekha - paudhe kaise ugte hain!"
   },
   {
    "type": "p",
    "text": "Abdul ne dekha ki neem ke ped ke niche kuch paudhe ug nahi rahe the."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/scene-garden.jpg",
+   "caption": "School ki bagiya me paudhe sinchna.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Maa ne bataya, \"Neem ki jadd paani ________ leti hai aur patte chhaya dete hain.\"",
+     "a": "kheench"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -29,12 +67,6 @@
   {
    "type": "p",
    "text": "Kuch hafte baad usne dekha ki dono jagah paudhe ug rahe hain - bas paani sahi chahiye."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/scene-garden.jpg",
-   "caption": "School ki bagiya me paudhe sinchna.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -125,6 +157,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Paudhe ko kya-kya chahiye?",
@@ -138,6 +171,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne bagiche ka plan 4 line me likho - kya lagayenge, kahan, kaise dekhbhal.",

@@ -15,6 +15,26 @@
    "text": "Suraj, chaand aur tare - samay kaise naapte hain!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pahle log suraj ki sthiti se samay jaanate the - subah, ________, shaam.",
+     "a": "dopahar"
+    },
+    {
+     "q": "Table dekhkar batao: Din ka aadhar kya hai?",
+     "a": "prithvi ka ek rotation"
+    },
+    {
+     "q": "Sahi ya galat batao: Time zone: prithvi 24 zones me bati; Bharat ka IST (UTC + 5:30).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Pahle log suraj ki sthiti se samay jaanate the - subah, dopahar, shaam."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Saal: prithvi suraj ke charon taraf 365 din 6 ghante me chakkar lagati hai (revolution)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Day and night: prithvi apne aksh par 24 ghante me ghoomti hai (________).",
+     "a": "rotation"
+    },
+    {
+     "q": "Sahi ya galat batao: Leap year: har 4 saal me ek din jodte hain (6 ghante x 4 = 24 ghante).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -136,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Revolution kitne din me hoti hai?",
@@ -149,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chaand ke phases ka 4 step likho (amavasya se purnima tak).",

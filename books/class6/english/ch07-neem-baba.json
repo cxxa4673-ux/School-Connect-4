@@ -15,6 +15,22 @@
    "text": "Unit 3 - Nurturing Nature"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gaon me ek purana ________ ka ped tha - sab usse \"Neem Baba\" kehte the.",
+     "a": "neem"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: ped sirf ped nahi - hamara parivar hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Gaon me ek purana neem ka ped tha - sab usse \"Neem Baba\" kehte the."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Neem Baba kehte - \"Dhup, paani, mitti aur sabr - chaaron se bada hota hoon.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Neem Baba kehte - \"Dhup, paani, mitti aur sabr - ________ se bada hota hoon.\"",
+     "a": "chaaron"
+    },
+    {
+     "q": "Sahi ya galat batao: Gaon ne neem ki raksha ki aur naye paudhe bhi lagaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Neem ke 2 upyog likho.",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ped hamare liye kyun zaroori hain - 5 line likho.",

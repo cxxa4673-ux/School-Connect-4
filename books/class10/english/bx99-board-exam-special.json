@@ -1,0 +1,1064 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - English",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "tagline": "Board exam ke liye - First Flight (prose + poems) aur Footprints without Feet par apni writing, board tips aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Reading Skills - Bahuvikalpiya prashn",
+    "8",
+    "1",
+    "8"
+   ],
+   "rows": [
+    [
+     "A",
+     "Reading Skills - Ati laghu uttar",
+     "4",
+     "2",
+     "8"
+    ],
+    [
+     "A",
+     "Reading Skills - Laghu uttar",
+     "2",
+     "3",
+     "6"
+    ],
+    [
+     "B",
+     "Creative Writing - Rachnatmak lekhan",
+     "4",
+     "5",
+     "20"
+    ],
+    [
+     "C",
+     "Literature - Bahuvikalpiya prashn",
+     "6",
+     "1",
+     "6"
+    ],
+    [
+     "C",
+     "Literature - Ati laghu uttar",
+     "5",
+     "2",
+     "10"
+    ],
+    [
+     "C",
+     "Literature - Laghu uttar",
+     "4",
+     "3",
+     "12"
+    ],
+    [
+     "C",
+     "Literature - Deergh uttar",
+     "2",
+     "5",
+     "10"
+    ],
+    [
+     "",
+     "Kul",
+     "35",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "English ka paper teen khandon me hota hai - Khand A Reading Skills (22 ank), Khand B Creative Writing (20 ank) aur Khand C Literature (38 ank). Prashn-patra me ek-ek karke poochhe jaate hain aur unke chhote bhaag (I, II, III...) hote hain: dekhya gaya passage ke prashn, soochna/notice, patra (letter), lekh (article) jaise likhne wale kaam, aur paath-pustak ke prashn. Har uttar me shabd seema (word limit) ka dhyan rakho - seema se bahar likha uttar ank kata deta hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Reading Skills - Bahuvikalpiya prashn (8 x 1 = 8 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Fog\" ka kavi?",
+       "options": [
+        "Carl Sandburg",
+        "Adrienne Rich",
+        "Frost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bholi ka asli naam?",
+       "options": [
+        "Sulekha",
+        "Bholi",
+        "Ramla"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladke ki umar?",
+       "options": [
+        "15",
+        "10",
+        "18"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Custard kaun tha?",
+       "options": [
+        "dragon",
+        "billi",
+        "chor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Seagull kis tarah ka pakshi?",
+       "options": [
+        "samudri",
+        "pahaadi",
+        "tota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mandela ka desh?",
+       "options": [
+        "South Africa",
+        "Zimbabwe",
+        "Kenya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mijbil kya tha?",
+       "options": [
+        "otter",
+        "billi",
+        "kutta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Buddha ka janm kab?",
+       "options": [
+        "563 BCE",
+        "1000 BCE",
+        "500 CE"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Reading Skills - Ati laghu uttar (4 x 2 = 8 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Fog kaise aata hai?",
+       "a": "Billi ki tarah - chupke se."
+      },
+      {
+       "q": "Bholi ne himmat kaise payi?",
+       "a": "Shiksha aur adhyapak ke sahara se."
+      },
+      {
+       "q": "Chori karte samay ladka kyun ruka?",
+       "a": "Anil ke vishwas aur pyaar ki yaad aayi."
+      },
+      {
+       "q": "Chor kaise aaya?",
+       "a": "Pirate bankar, talwar ke saath."
+      }
+     ]
+    },
+    {
+     "name": "A. Reading Skills - Laghu uttar (2 x 3 = 6 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"The Trees\" ka sandesh?",
+       "a": "Azaadi ki chah aur sangharsh."
+      },
+      {
+       "q": "Mars walon ne kya samjha?",
+       "a": "Kitaab ko shastra (pooja ki cheez)."
+      }
+     ]
+    },
+    {
+     "name": "B. Creative Writing - Rachnatmak lekhan (4 x 5 = 20 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"The Trees\" ka bhavarth 100 shabdon me likho.",
+       "a": "Ped ka bandhan, azaadi ki chah, nayi pattiyan."
+      },
+      {
+       "q": "Bholi ke charitran ka vikas likho - 100 shabdon me.",
+       "a": "Dheere se aatm-vishwasi tak."
+      },
+      {
+       "q": "Ladke ke mann ki uljhan (dilemma) ka varnan 100 shabdon me likho.",
+       "a": "Lalach vs imaandaari."
+      },
+      {
+       "q": "\"Dikhne me chhota/bada koi mayne nahi - andar ki baat mayne rakhti hai\" - 100 shabdon me likho.",
+       "a": "Apne shabdon me likho: \"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha. Custard bada darpok (coward) tha - sab usse mazaak karte the."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Bahuvikalpiya prashn (6 x 1 = 6 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Fog ko kis se tulna?",
+       "options": [
+        "billi",
+        "kutta",
+        "pakshi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bholi ko chot kab lagi?",
+       "options": [
+        "bachpan me",
+        "school me",
+        "shaadi me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anil kya sikha raha tha?",
+       "options": [
+        "padhai aur kaam",
+        "chori",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Custard kaisa tha?",
+       "options": [
+        "darpok",
+        "bahadur",
+        "chhota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pilot kis waqt udd raha tha?",
+       "options": [
+        "raat",
+        "subah",
+        "dopahar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shapath kab li?",
+       "options": [
+        "10 May 1994",
+        "1990",
+        "1996"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Ati laghu uttar (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Metaphor aur simile me farak?",
+       "a": "Simile me \"like/as\"; metaphor me seedha tulna."
+      },
+      {
+       "q": "Dono kahaniyon ka saanjha bhav?",
+       "a": "Gyaan aur himmat."
+      },
+      {
+       "q": "Anil kaisa vyakti tha?",
+       "a": "Saral, dayalu, bharosemand."
+      },
+      {
+       "q": "Custard ne kya kiya?",
+       "a": "Ghar (pirate) par hamla kiya aur use khaya."
+      },
+      {
+       "q": "Maa pakshi ne kya kiya?",
+       "a": "Beta udne ko kaha / uske saamne khana lekar udi."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Laghu uttar (4 x 3 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Redemption\" ka matlab?",
+       "a": "Sudhaar / galti se wapas achhe raaste par."
+      },
+      {
+       "q": "Anne ka mansha?",
+       "a": "Woh chahti thi ki usse baalon ke rang ke liye na dekha jaaye."
+      },
+      {
+       "q": "Black Aeroplane ka doosra naam?",
+       "a": "The Mystery of the Black Aeroplane."
+      },
+      {
+       "q": "Rainbow gathering kya thi?",
+       "a": "Duniya bhar ke netaon ka samaroh."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Deergh uttar (2 x 5 = 10 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Fog\" chhoti kavita hai par jaadu hai - 6 line likho.",
+       "a": "Metaphor aur imagery."
+      },
+      {
+       "q": "\"Shiksha sabse badi taakat hai\" - 6 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Reading Skills - Bahuvikalpiya prashn",
+    "Q1. (a) Carl Sandburg   [1]",
+    "Q2. (a) Sulekha   [1]",
+    "Q3. (a) 15   [1]",
+    "Q4. (a) dragon   [1]",
+    "Q5. (a) samudri   [1]",
+    "Q6. (a) South Africa   [1]",
+    "Q7. (a) otter   [1]",
+    "Q8. (a) 563 BCE   [1]",
+    "",
+    "A. Reading Skills - Ati laghu uttar",
+    "Q9. Billi ki tarah - chupke se.   [2]",
+    "Q10. Shiksha aur adhyapak ke sahara se.   [2]",
+    "Q11. Anil ke vishwas aur pyaar ki yaad aayi.   [2]",
+    "Q12. Pirate bankar, talwar ke saath.   [2]",
+    "",
+    "A. Reading Skills - Laghu uttar",
+    "Q13. Azaadi ki chah aur sangharsh.   [3]",
+    "Q14. Kitaab ko shastra (pooja ki cheez).   [3]",
+    "",
+    "B. Creative Writing - Rachnatmak lekhan",
+    "Q15. Ped ka bandhan, azaadi ki chah, nayi pattiyan.   [5]",
+    "Q16. Dheere se aatm-vishwasi tak.   [5]",
+    "Q17. Lalach vs imaandaari.   [5]",
+    "Q18. Apne shabdon me likho: \"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha.    [5]",
+    "",
+    "C. Literature - Bahuvikalpiya prashn",
+    "Q19. (a) billi   [1]",
+    "Q20. (a) bachpan me   [1]",
+    "Q21. (a) padhai aur kaam   [1]",
+    "Q22. (a) darpok   [1]",
+    "Q23. (a) raat   [1]",
+    "Q24. (a) 10 May 1994   [1]",
+    "",
+    "C. Literature - Ati laghu uttar",
+    "Q25. Simile me \"like/as\"; metaphor me seedha tulna.   [2]",
+    "Q26. Gyaan aur himmat.   [2]",
+    "Q27. Saral, dayalu, bharosemand.   [2]",
+    "Q28. Ghar (pirate) par hamla kiya aur use khaya.   [2]",
+    "Q29. Beta udne ko kaha / uske saamne khana lekar udi.   [2]",
+    "",
+    "C. Literature - Laghu uttar",
+    "Q30. Sudhaar / galti se wapas achhe raaste par.   [3]",
+    "Q31. Woh chahti thi ki usse baalon ke rang ke liye na dekha jaaye.   [3]",
+    "Q32. The Mystery of the Black Aeroplane.   [3]",
+    "Q33. Duniya bhar ke netaon ka samaroh.   [3]",
+    "",
+    "C. Literature - Deergh uttar",
+    "Q34. Metaphor aur imagery.   [5]",
+    "Q35. Kaaran ke saath likho - 2-3 bindu do.   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Reading Skills - Bahuvikalpiya prashn (8 x 1 = 8 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lomov ka pesha?",
+       "options": [
+        "zameendaar",
+        "daktar",
+        "adhyapak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Seagull kis tarah ka pakshi?",
+       "options": [
+        "samudri",
+        "pahaadi",
+        "tota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"A Baker from Goa\" me kaun log hain?",
+       "options": [
+        "pader (baker)",
+        "kisan",
+        "machhera"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Dust of Snow\" ke kavi?",
+       "options": [
+        "Robert Frost",
+        "Walt Whitman",
+        "Wordsworth"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anne kaise din me rehti thi?",
+       "options": [
+        "chhipi hui jagah",
+        "school",
+        "khet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"The Ball Poem\" ka kavi?",
+       "options": [
+        "John Berryman",
+        "Robin Klein",
+        "Norris"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mandela ka desh?",
+       "options": [
+        "South Africa",
+        "Zimbabwe",
+        "Kenya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mijbil kya tha?",
+       "options": [
+        "otter",
+        "billi",
+        "kutta"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Reading Skills - Ati laghu uttar (4 x 2 = 8 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Lomov kaise aaya tha?",
+       "a": "Formal kapde pehne, prastaav dene."
+      },
+      {
+       "q": "Maa pakshi ne kya kiya?",
+       "a": "Beta udne ko kaha / uske saamne khana lekar udi."
+      },
+      {
+       "q": "Goa ke pader kaun sa bread banate the?",
+       "a": "Paau aur bol."
+      },
+      {
+       "q": "\"Dust of Snow\" ka sandesh?",
+       "a": "Chhoti baat se mann badal jaata hai."
+      }
+     ]
+    },
+    {
+     "name": "A. Reading Skills - Laghu uttar (2 x 3 = 6 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Chubukov ne kya kaha?",
+       "a": "Khushi se haan; phir jhagde me shaamil."
+      },
+      {
+       "q": "Black Aeroplane ka doosra naam?",
+       "a": "The Mystery of the Black Aeroplane."
+      }
+     ]
+    },
+    {
+     "name": "B. Creative Writing - Rachnatmak lekhan (4 x 5 = 20 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Natak ka vyang (satire) kis par hai - 100 shabdon me likho.",
+       "a": "Dikhawa, chhoti baaton par ladai, shaadi ka sauda."
+      },
+      {
+       "q": "\"Himmat hi safalta ki pehli seedhi\" - 100 shabdon me likho.",
+       "a": "Dar ko kaabu karna, pehla kadam lena, prayas karna."
+      },
+      {
+       "q": "Teen anuchhedon ka saar apne shabdon me likho (150 shabd).",
+       "a": "Saar: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+      },
+      {
+       "q": "\"Fire and Ice\" ka saar 100 shabdon me likho.",
+       "a": "Ichha aur nafrat - duniya ka vinash."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Bahuvikalpiya prashn (6 x 1 = 6 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Jhagda kis par?",
+       "options": [
+        "zameen",
+        "kutta",
+        "ghar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pilot kis waqt udd raha tha?",
+       "options": [
+        "raat",
+        "subah",
+        "dopahar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Coorg kis rajya me?",
+       "options": [
+        "Karnataka",
+        "Kerala",
+        "Tamil Nadu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kauva kis ped par?",
+       "options": [
+        "hemlock",
+        "banyan",
+        "peepal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Diary ka naam?",
+       "options": [
+        "Kitty",
+        "Anna",
+        "Rose"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladka kya khoya?",
+       "options": [
+        "gend",
+        "kitaab",
+        "pen"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Ati laghu uttar (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Oxen Meadows\" kya hai?",
+       "a": "Zameen ka tukda jispar jhagda hai."
+      },
+      {
+       "q": "Pilot ke liye kaala jahaaz kaun tha?",
+       "a": "Ek anjaani madadgar."
+      },
+      {
+       "q": "Coorg ke log kaise hain?",
+       "a": "Veer, mehnati, hospitality wale."
+      },
+      {
+       "q": "Poems ki rhyme scheme?",
+       "a": "Dono me abab / aba chhoti rhyme."
+      },
+      {
+       "q": "\"Paper has more patience than people\" ka matlab?",
+       "a": "Diary sunne wali hai - kabhi katti nahi."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Laghu uttar (4 x 3 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Chai kaise phaili?",
+       "a": "China se duniya me."
+      },
+      {
+       "q": "Kavi \"fire\" kyun chunta hai?",
+       "a": "Kyuki ichha aur gussa tez phailta hai."
+      },
+      {
+       "q": "Anne ke parivar ko kyun chhupna pada?",
+       "a": "Nazi atyachar se."
+      },
+      {
+       "q": "Ladka gend kaise khoya?",
+       "a": "Khelte-khelte nadi/naali me gir gayi."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Deergh uttar (2 x 5 = 10 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Natalya aur Lomov ka charitran likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Seagull ki udaan ki kahani apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Reading Skills - Bahuvikalpiya prashn",
+    "Q1. (a) zameendaar   [1]",
+    "Q2. (a) samudri   [1]",
+    "Q3. (a) pader (baker)   [1]",
+    "Q4. (a) Robert Frost   [1]",
+    "Q5. (a) chhipi hui jagah   [1]",
+    "Q6. (a) John Berryman   [1]",
+    "Q7. (a) South Africa   [1]",
+    "Q8. (a) otter   [1]",
+    "",
+    "A. Reading Skills - Ati laghu uttar",
+    "Q9. Formal kapde pehne, prastaav dene.   [2]",
+    "Q10. Beta udne ko kaha / uske saamne khana lekar udi.   [2]",
+    "Q11. Paau aur bol.   [2]",
+    "Q12. Chhoti baat se mann badal jaata hai.   [2]",
+    "",
+    "A. Reading Skills - Laghu uttar",
+    "Q13. Khushi se haan; phir jhagde me shaamil.   [3]",
+    "Q14. The Mystery of the Black Aeroplane.   [3]",
+    "",
+    "B. Creative Writing - Rachnatmak lekhan",
+    "Q15. Dikhawa, chhoti baaton par ladai, shaadi ka sauda.   [5]",
+    "Q16. Dar ko kaabu karna, pehla kadam lena, prayas karna.   [5]",
+    "Q17. Saar: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker   [5]",
+    "Q18. Ichha aur nafrat - duniya ka vinash.   [5]",
+    "",
+    "C. Literature - Bahuvikalpiya prashn",
+    "Q19. (a) zameen   [1]",
+    "Q20. (a) raat   [1]",
+    "Q21. (a) Karnataka   [1]",
+    "Q22. (a) hemlock   [1]",
+    "Q23. (a) Kitty   [1]",
+    "Q24. (a) gend   [1]",
+    "",
+    "C. Literature - Ati laghu uttar",
+    "Q25. Zameen ka tukda jispar jhagda hai.   [2]",
+    "Q26. Ek anjaani madadgar.   [2]",
+    "Q27. Veer, mehnati, hospitality wale.   [2]",
+    "Q28. Dono me abab / aba chhoti rhyme.   [2]",
+    "Q29. Diary sunne wali hai - kabhi katti nahi.   [2]",
+    "",
+    "C. Literature - Laghu uttar",
+    "Q30. China se duniya me.   [3]",
+    "Q31. Kyuki ichha aur gussa tez phailta hai.   [3]",
+    "Q32. Nazi atyachar se.   [3]",
+    "Q33. Khelte-khelte nadi/naali me gir gayi.   [3]",
+    "",
+    "C. Literature - Deergh uttar",
+    "Q34. Vyavharik upay likho - 3-4 bindu.   [5]",
+    "Q35. Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bh   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: A Letter to God"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi.",
+    "Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi.",
+    "Lencho ke paas khaane ke liye kuch nahi bacha - par usko apne \"bhagwan par vishwas\" tha.",
+    "Yaad rakho: faith, hope, honesty, irony, Lencho"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Nelson Mandela: Long Walk to Freedom"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "10 May 1994 - Nelson Mandela ne South Africa ke pehle loktantrik (democratic) rashtrapati ke roop me shapath li.",
+    "Samaroh me duniya ke 140 deshon ke neta aaye - \"rainbow gathering\" ban gayi.",
+    "Mandela ko 27 saal jail me guzaar-ne pade - azaadi lene ke liye.",
+    "Yaad rakho: apartheid, equality, freedom, bravery, rainbow gathering"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Two Stories about Flying"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara.",
+    "Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya.",
+    "Kahani 2 - \"Black Aeroplane\": ek pilot raat me badalon ke beech fas gaya tha.",
+    "Yaad rakho: courage, trust, mystery, flight"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: From the Diary of Anne Frank"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi.",
+    "Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya.",
+    "Anne ko ek diary mili - usne usko \"Kitty\" naam diya aur roz likhne lagi.",
+    "Yaad rakho: diary, war, hope, Nazi, courage"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Glimpses of India"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\".",
+    "Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai.",
+    "Unke paau (bread) ke bina khushi adhoori - shaadi, tyohaar, sab ka saath.",
+    "Yaad rakho: Goa, Coorg, Assam, vividhta, chai"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Mijbil the Otter"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Lekhak Gavin Maxwell ne Iraq me ek otter paalna shuru kiya - usne usko \"Mijbil\" naam diya.",
+    "Mijbil paani me khelna, gend se khelna aur tarah-tarah ki awaazein nikalna pasand karta tha.",
+    "London jaane ke liye usne Mijbil ko hawai jahaaz me le jaana - sab ne kaha \"yeh sambhav nahi\".",
+    "Yaad rakho: otter, pet, care, companion, Mijbil"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Madam Rides the Bus"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi.",
+    "Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi.",
+    "Bus me usne duniya dekhi - khete, nadi, pahaad, aur musafiron ki baatein.",
+    "Yaad rakho: curiosity, journey, freedom, sensitivity"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Sermon at Benares"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam.",
+    "Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye.",
+    "Saat saal ki tapasya ke baad usne Bodh Gaya me peepal ke ped ke neeche gyaan (enlightenment) paya.",
+    "Yaad rakho: Buddha, dukh, karuna, shanti, sermon"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Proposal"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me.",
+    "Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene.",
+    "Baatein shuru hoti hain - Oxen Meadows ki zameen par jhagda chhidi jaata hai.",
+    "Yaad rakho: proposal, satire, landowner, quarrel"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Poems: Dust of Snow, Fire and Ice"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"Dust of Snow\" - Robert Frost: ek kaale ped (hemlock) se barf ke kan gire aur kauve ne udaan bhari.",
+    "Is chhoti si ghatna ne kavi ka din badal diya - udaasi door ho gayi.",
+    "Sandesh: chhoti si achhi baat se bhi mann badal jaata hai.",
+    "Yaad rakho: symbol, imagery, rhyme, message"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Poems: A Tiger in the Zoo, How to Tell Wild Animals"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"A Tiger in the Zoo\" - Leslie Norris: sher pinjre (cage) me hai - \"vividh rang ke pads\" par chal nahi sakta.",
+    "Kavi kehte hain - pinjre ka sher \"chup-chaap\" hai, par uski aankhon me azaadi ki chamak hai.",
+    "Uski asli duniya jungle hai - wahan wo dar (terror) banata hai.",
+    "Yaad rakho: freedom, captivity, humour, wildlife"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Poems: The Ball Poem, Amanda"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai.",
+    "Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi.",
+    "Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas nahi milta.",
+    "Yaad rakho: loss, responsibility, freedom, nagging"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Poems: The Trees, Fog"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"The Trees\" - Adrienne Rich: ghar ke andar rakhe podhe jungle ki taraf lautna chahte hain.",
+    "Kavita me ped ka sangharsh - deewar ke andar se bahar nikalna, chipki ret mein panpe (roots) ka kaam karna.",
+    "Kavi kehte hain - nayi pattiyan taron tak pahunchengi - azaadi ka sanket.",
+    "Yaad rakho: imagery, metaphor, personification, freedom"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Poems: The Tale of Custard the Dragon, For Anne Gregory"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha.",
+    "Custard bada darpok (coward) tha - sab usse mazaak karte the.",
+    "Din me chor (pirate) aaya - sab chhip gaye, par Custard ne bahaduri dikhayi.",
+    "Yaad rakho: courage, appearance, beauty, humour"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: A Triumph of Surgery"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Pumphrey ek ameer (rich) aurat thi jise apne kutte (Tricki) se prem tha.",
+    "Tricki ko zyada khilaane se wo mota ho gaya - chalna-phirna mushkil ho gaya.",
+    "Herriot (daktar) ne kaha - \"Bilkul nahi khilaao, sirf paani do.\"",
+    "Yaad rakho: over-indulgence, care, health, humour"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Thief's Story"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila.",
+    "Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya.",
+    "Ladka Anil ki nayi-kayi sikhayi hui baat (naya note pehchaanna) shuru kar chuka tha.",
+    "Yaad rakho: trust, honesty, redemption, kindness"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Midnight Visitor & A Question of Trust"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Footprints without Feet - 3 & 4",
+    "\"The Midnight Visitor\" - Ausable ek mota, sust dikhne wala detective tha.",
+    "Fowler (writer) ko laga - Ausable \"real\" detective nahi lagta.",
+    "Yaad rakho: wit, suspense, crime, trust"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Footprints without Feet & The Making of a Scientist"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Footprints without Feet - 5 & 6",
+    "\"Footprints without Feet\" - ek scientist Griffin ne dawa se khud ko adrishya (invisible) kar liya.",
+    "Usne ek dukaandaar ka paisa chura liya - chori aur maar-peet ki.",
+    "Yaad rakho: invisible, curiosity, hard work, science"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Necklace & The Hack Driver"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Footprints without Feet - 7 & 8",
+    "\"The Necklace\" - Matilda ek saadhaaran ladki thi par uski chah thi ki wo ameeri jiya (jeeye).",
+    "Usne apni dost se ek heera ka haar (necklace) udhaar liya - ek shaam ke liye.",
+    "Yaad rakho: honesty, deception, contentment, judgement"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Bholi & The Book that Saved the Earth"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Footprints without Feet - 9 & 10",
+    "\"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere samajhti thi.",
+    "Ghar me sab usko \"bewakoof\" kehte; school jaana shuru kiya to usne bolna-padhna seekha.",
+    "Yaad rakho: education, courage, knowledge, satire"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

@@ -90,6 +90,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "64 - 29 = ___",
@@ -107,6 +108,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dukan me 90 laddoo the. 47 bik gaye. Kitne bache?",
@@ -116,6 +118,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aisa sawaal banao jiska jawaab 25 ho.",

@@ -11,8 +11,40 @@
  "chapterTitle": "Measurement",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke liye haath ka span, kadam ya scale use karte hain.",
+     "a": "Lambai"
+    },
+    {
+     "q": "Table dekhkar batao: Scale ka lambi ya chhoti kya hai?",
+     "a": "lambi"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhaar ke liye taul (balance) kaam aata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Pencil chhoti hai, scale lambi. Haathi bhaari hai, chuha halka. Chalo maapna seekhein!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Hum lambai (length) aur bhaar (weight) dono maapte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",

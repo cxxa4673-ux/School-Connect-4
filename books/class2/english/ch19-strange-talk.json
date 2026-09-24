@@ -19,6 +19,26 @@
    "text": "\"Quack!\" says the duck upon the pond,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"________!\" says the duck upon the pond,",
+     "a": "Quack"
+    },
+    {
+     "q": "Table dekhkar batao: duck ka sound kya hai?",
+     "a": "quack"
+    },
+    {
+     "q": "Sahi ya galat batao: but each one has a meaning, you see!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Moo!\" says the cow behind the barn,"
   },
@@ -29,6 +49,22 @@
   {
    "type": "p",
    "text": "\"Chirp!\" says the bird on the tree."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Moo!\" says the cow ________ the barn,",
+     "a": "behind"
+    },
+    {
+     "q": "Sahi ya galat batao: All these sounds are strange to me -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -150,6 +186,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Write two animals and their sounds.",
@@ -163,6 +200,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write a line about your favourite animal and its sound.",

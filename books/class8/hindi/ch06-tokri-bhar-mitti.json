@@ -15,12 +15,44 @@
    "text": "Ek Tokri Bhar Mitti (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ bhar mitti ki kahani - mehnat aur dhairya.",
+     "a": "tokri"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: dhairya, prayas aur vishwas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ek tokri bhar mitti ki kahani - mehnat aur dhairya."
   },
   {
    "type": "p",
    "text": "Bade kaam chhote-chhote prayason se bante hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bade kaam ________ prayason se bante hain.",
+     "a": "chhote-chhote"
+    },
+    {
+     "q": "Sahi ya galat batao: Niyat (intention) saaf ho to rasta milta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

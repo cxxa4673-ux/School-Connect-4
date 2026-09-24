@@ -122,6 +122,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do jeev batao jo paudhe khaate hain.",
@@ -135,6 +136,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek chhota web of life banao aur likho (5 jeev).",

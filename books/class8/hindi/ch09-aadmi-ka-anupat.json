@@ -15,12 +15,44 @@
    "text": "Aadmi ka Anupat (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Karm (action) se ________ bada hota hai.",
+     "a": "manushya"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: manav mulya aur jeevan darshan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Manav ke gun aur unka anupat (proportion)."
   },
   {
    "type": "p",
    "text": "Buddhi aur hriday (heart) ka santulan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Manav ke gun aur unka ________ (proportion).",
+     "a": "anupat"
+    },
+    {
+     "q": "Sahi ya galat batao: Samaj me manushya ka sthaan aur kartavya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

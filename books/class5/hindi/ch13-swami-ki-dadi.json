@@ -15,6 +15,32 @@
    "text": "Swami ki Dadi (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/story-swing.jpg",
+   "caption": "Jhule par jhoolti bacchi aur dadi.",
+   "frac": 0.74
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bachche ________ se bahut seekhte hain.",
+     "a": "dadi-nani"
+    },
+    {
+     "q": "safar kya hai? Apne shabdon me likho.",
+     "a": "Dadi ke saath ek din ka safar aur ghatayein."
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka bhav: parivar aur prem.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Swami (ladka) aur uski dadi (grandmother) ka rishta."
   },
@@ -25,6 +51,22 @@
   {
    "type": "p",
    "text": "Dadi ka anubhav (experience) aur samajhdari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Swami (ladka) aur uski ________ (grandmother) ka rishta.",
+     "a": "dadi"
+    },
+    {
+     "q": "Sahi ya galat batao: Bado ki baat sunna aur unka samman.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,12 +83,6 @@
   {
    "type": "p",
    "text": "Kahani ka bhav: parivar aur prem."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/story-swing.jpg",
-   "caption": "Jhule par jhoolti bacchi aur dadi.",
-   "frac": 0.74
   },
   {
    "type": "table",
@@ -138,6 +174,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Dadi ka matlab likho.",
@@ -151,6 +188,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -164,6 +202,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apni dadi/nani se unki jawani ki kahani poochho aur likho.",

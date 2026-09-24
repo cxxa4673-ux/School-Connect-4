@@ -15,6 +15,22 @@
    "text": "Ek Maa ki Bebasi (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka matlab - kuch kar na paana.",
+     "a": "Bebasi"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: maa ka pyaar aur samajik zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kavita me ek maa ki majboori (helplessness) ka chitr."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Bebasi ka matlab - kuch kar na paana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bachche ka ________ (future) - maa ki chintaa.",
+     "a": "bhavishya"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me karuna ras (compassion).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mamta ka matlab likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 5 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aaj maa ki ek madad karo aur likho kaisa laga.",

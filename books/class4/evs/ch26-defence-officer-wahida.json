@@ -11,8 +11,40 @@
  "chapterTitle": "Defence Officer: Wahida",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Wahida ka ________ ka sapna doctor banne ka tha.",
+     "a": "bachpan"
+    },
+    {
+     "q": "Sahi ya galat batao: Unka kehna hai: \"Ladkiyon ko bhi bade sapne dekhne chahiye.\" Ghar ka support unke liye sabse bada sahara tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Wahida ek defence officer hain - desh ki raksha ka kaam!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Padhte-padhte unhe ________ me jaane ka mauka mila.",
+     "a": "defence"
+    },
+    {
+     "q": "Sahi ya galat batao: Unhone training li - daud, drill, map padhna aur mushkil me shaant rehna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -90,6 +122,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Wahida ka kya kehna hai?",
@@ -103,6 +136,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Tum bade hokar kya banoge? Uske liye aaj se kya karoge - 4 line likho.",

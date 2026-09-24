@@ -15,18 +15,37 @@
    "text": "Vistas - 4"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the enemy",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Pearl S. Buck ki kahani - Dr. Sadao Hoki, Japanese surgeon."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yuddh ke samay ek ________ yudhasi (soldier) ghayal state me aata hai.",
+     "a": "American"
+    },
+    {
+     "q": "Table dekhkar batao: Sadao ka uljhan kya hai?",
+     "a": "imaan vs desh"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"humanity vs patriotism\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the enemy",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Sadao aur Hana uski ________ karte hain - desh ka dushman hone par bhi.",
+     "a": "dekhbhal"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: manavata (humanity), yuddh aur chikitsak (doctor) ka dharm.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Ant me wo nahi - lekin mann se usse bachaa dete hain (report nahi karte)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Dr. Sadao kaun tha?",
-    "Sadao ne kya kiya?",
-    "Kahani ka sandesh?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dr. Sadao kaun tha?",
+    "Sadao ne kya kiya?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "First aid",
@@ -119,38 +143,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Sadao",
-     "imaan vs desh"
-    ],
-    [
-     "American",
-     "dushman par ghayal"
-    ],
-    [
-     "Hana",
-     "daya aur darr"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,8 +198,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Yuddh ke samay ek American yudhasi (soldier) ghayal state me aata hai.\nKaaran (R): Board me \"humanity vs patriotism\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sadao aur Hana uski dekhbhal karte hain - desh ka dushman hone par bhi.\nKaaran (R): Vishay: manavata (humanity), yuddh aur chikitsak (doctor) ka dharm.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Naukar (servant) aur gaon ke log shak (suspicion) karte hain.\nKaaran (R): Daktar wo - imaan aur deshbhakti ke beech uljhan.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Dr. Sadao ka dharm kya tha?",
@@ -219,46 +258,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Sadao - imaan vs desh; American - dushman par ghayal; Hana - daya aur darr",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Sadao ka uljhan kya hai?",
-         "a": "imaan vs desh"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar American ka uljhan kya hai?",
-         "a": "dushman par ghayal"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Patra ke aadhaar par patra aur uljhan ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Kisi ghayal jaanvar/insaan ki madad ka anubhav likho (5 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Sadao ki uljhan ka varnan likho (100 shabd).",
@@ -269,8 +270,44 @@
        "a": "Kaaran ke saath likho - 2-3 bindu do."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Enemy",
+       "passage": "Yuddh ke samay ek American yudhasi (soldier) ghayal state me aata hai. Sadao aur Hana uski dekhbhal karte hain - desh ka dushman hone par bhi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"humanity vs patriotism\" ka sawaal.",
+         "a": "Board me \"humanity vs patriotism\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sadao ke liye kya diya gaya hai?",
+         "a": "imaan vs desh"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kisi ghayal jaanvar/insaan ki madad ka anubhav likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

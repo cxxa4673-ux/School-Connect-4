@@ -15,18 +15,37 @@
    "text": "Part C - Democratic Politics"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: rajnitik dal, chunav, virodh, paardarshita",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Rajnitik dal (political party) logon ka samooh hai jo chunav lada kar satta paana chahta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rajnitik dal (________ party) logon ka samooh hai jo chunav lada kar satta paana chahta hai.",
+     "a": "political"
+    },
+    {
+     "q": "Table dekhkar batao: Niti banana ka udaharan kya hai?",
+     "a": "shiksha niti"
+    },
+    {
+     "q": "Sahi ya galat batao: Dal ke bina loktantra chal nahi sakta - par sudhar zaroori hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: rajnitik dal, chunav, virodh, paardarshita",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Dal ke kaam: niti (policy) banana, ________ chunna, kanoon banane me madad, sarkar chalana, aur virodh karna.",
+     "a": "ummedwar"
+    },
+    {
+     "q": "Sahi ya galat batao: Achhe dal ke gun: logon ki bhaagidari, paardarshita, aur imaandaari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Achhe dal ke gun: logon ki bhaagidari, paardarshita, aur imaandaari."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Dal ke 3 kaam likho.",
-    "Dal ki 2 chunautiyaan likho.",
-    "Achhe dal ke 2 gun likho."
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dal ke 3 kaam likho.",
+    "Dal ki 2 chunautiyaan likho.",
+    "Achhe dal ke 2 gun likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Dal poster",
@@ -122,42 +146,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Niti banana",
-     "shiksha niti"
-    ],
-    [
-     "Ummedwar",
-     "chunav ladna"
-    ],
-    [
-     "Virodh",
-     "sarkar se sawaal"
-    ],
-    [
-     "Sarkar chalana",
-     "mantri mandal"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -199,8 +192,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Rajnitik dal (political party) logon ka samooh hai jo chunav lada kar satta paana chahta hai.\nKaaran (R): Dal ke bina loktantra chal nahi sakta - par sudhar zaroori hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Dal ke kaam: niti (policy) banana, ummedwar chunna, kanoon banane me madad, sarkar chalana, aur virodh karna.\nKaaran (R): Achhe dal ke gun: logon ki bhaagidari, paardarshita, aur imaandaari.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat me kaee dal hain - rashtriya (national) aur rajya (state) dal.\nKaaran (R): Dal ka prakar: ek-dal, do-dal aur bahu-dal vyavastha; Bharat me bahu-dal vyavastha hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Vipaksh ka kaam kya hai?",
@@ -213,36 +248,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Dal ke kaam: Niti banana - shiksha niti; Ummedwar - chunav ladna; Virodh - sarkar se sawaal; Sarkar chalana - mantri mandal",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Niti banana ka udaharan kya hai?",
-         "a": "shiksha niti"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Ummedwar ka udaharan kya hai?",
-         "a": "chunav ladna"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Dal ke kaam ke aadhaar par dal ke kaam aur udaharan ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Rajnitik dal ke 5 kaam likho.",
@@ -253,8 +260,38 @@
        "a": "Andar ki loktantra, paisa seema, aay batana, mahila reservation, paardarshita."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Political Parties",
+       "passage": "Rajnitik dal (political party) logon ka samooh hai jo chunav lada kar satta paana chahta hai. Dal ke kaam: niti (policy) banana, ummedwar chunna, kanoon banane me madad, sarkar chalana, aur virodh karna.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"rajnitik dal\" shabd ka arth apne shabdon me likho.",
+         "a": "Rajnitik dal (political party) logon ka samooh hai jo chunav lada kar satta paana chahta hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Dal ke bina loktantra chal nahi sakta - par sudhar zaroori hai.",
+         "a": "Dal ke bina loktantra chal nahi sakta - par sudhar zaroori hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Niti banana ke liye kya diya gaya hai?",
+         "a": "shiksha niti"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

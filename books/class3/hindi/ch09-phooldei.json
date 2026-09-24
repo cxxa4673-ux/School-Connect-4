@@ -15,12 +15,44 @@
    "text": "Phooldei (Prakriti Parv) - nibandh | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Phooldei - ________ ka prakriti parv (nature festival).",
+     "a": "Uttarakhand"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: prakriti, tyohaar aur ekta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Phooldei - Uttarakhand ka prakriti parv (nature festival)."
   },
   {
    "type": "p",
    "text": "Bachche phool (flowers) chunte hain aur ghar sajaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke prati prem aur samman.",
+     "a": "Prakriti"
+    },
+    {
+     "q": "Sahi ya galat batao: Sthaniya tyohaar aur parampara.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek tyohaar ka naam likho.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Phooldei par 5 line likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne kshetra ke ek tyohaar ki 3 baat likho.",

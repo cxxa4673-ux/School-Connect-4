@@ -15,6 +15,22 @@
    "text": "Ek ladki jo dekh aur sun nahi sakti thi - phir bhi duniya ko sikha gayi!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Helen Keller was born in ________ in 1880.",
+     "a": "America"
+    },
+    {
+     "q": "Sahi ya galat batao: She went to college and wrote books.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Helen Keller was born in America in 1880. She was a healthy baby."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "She wanted to talk but could not. Sometimes she cried in anger."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ she was two, she fell very ill.",
+     "a": "When"
+    },
+    {
+     "q": "Sahi ya galat batao: She learnt to read with her fingers, to write and even to speak.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -106,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why could Helen not see or hear?",
@@ -119,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "What can we learn from Helen Keller? Write 4 lines.",

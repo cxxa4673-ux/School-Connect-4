@@ -21,6 +21,22 @@
    "caption": "Bachcha subah muskuraata hai aur school jaata hai."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: I eat my ________ and drink my milk.",
+     "a": "bread"
+    },
+    {
+     "q": "Sahi ya galat batao: At night I say, \"Good night, moon!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "I am a happy child."
   },
@@ -31,6 +47,22 @@
   {
    "type": "p",
    "text": "I wash my face and brush my teeth."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Then I run to school with my ________ bag.",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: After school I play in the park.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",

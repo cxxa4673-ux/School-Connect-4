@@ -15,14 +15,33 @@
    "text": "Do rekhayein, ek hal - graphical se algebraic tak."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, raikhiya samikaran, pratisthapan, vilopan, samantar rekhayein",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Do chalar wale do ________ ka solution wo (x, y) hai jo donon ko santusht kare.",
+     "a": "raikhiya samikaran"
+    },
+    {
+     "q": "Table dekhkar batao: a1/a2 != b1/b2 ka graph kya hai?",
+     "a": "kaatt-ti rekhayein"
+    },
+    {
+     "q": "Sahi ya galat batao: Board tip: samikaran banane se pehle chalar ka matlab likho - marks milte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, raikhiya samikaran, pratisthapan, vilopan, samantar rekhayein",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Graph me har ________ ek seedhi rekha hai; solution unka kaatne ka bindu hai.",
+     "a": "samikaran"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd samasyaein: umar, number ke ankon, kaam-samay aur doori-chaal wali samasyaein aam hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,17 +82,6 @@
   {
    "type": "p",
    "text": "Shabd samasyaein: umar, number ke ankon, kaam-samay aur doori-chaal wali samasyaein aam hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Graph me solution kahan milta hai?",
-    "Vilopan vidhi kya hai?",
-    "Kab koi hal nahi hota?",
-    "x + y = 5 aur x - y = 1 ka graaf banao. Kaun se bindu par mili? Hal likho."
-   ]
   },
   {
    "type": "p",
@@ -114,6 +128,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Graph me solution kahan milta hai?",
+    "Vilopan vidhi kya hai?",
+    "Kab koi hal nahi hota?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Graph jodi",
@@ -130,38 +153,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "a1/a2 != b1/b2",
-     "kaatt-ti rekhayein"
-    ],
-    [
-     "a1/a2 = b1/b2 != c1/c2",
-     "samantar"
-    ],
-    [
-     "a1/a2 = b1/b2 = c1/c2",
-     "ek hi rekha"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -212,35 +208,54 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Pita ki umar beta se 3 guna hai; 5 saal baad 2 guna. Umar nikaalo.",
-       "a": "x = 3y; x + 5 = 2(y + 5) -> y = 5, x = 15."
+       "q": "Abhikathan (A): Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare.\nKaaran (R): Shabd samasyaein: umar, number ke ankon, kaam-samay aur doori-chaal wali samasyaein aam hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ek boat 2 ghante me 20 km dhaara ke saath aur 2 ghante me 12 km dhaara ke viruddh jaati hai. Boat aur dhaara ki chaal nikaalo.",
-       "a": "x + y = 10, x - y = 6 -> x = 8 km/h, y = 2 km/h."
+       "q": "Abhikathan (A): Teen sambhavnayein: ek anokha hal (kaatt-ti rekhayein), koi hal nahi (samantar), anant hal (ek hi rekha).\nKaaran (R): Board tip: samikaran banane se pehle chalar ka matlab likho - marks milte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ek dukaan me 3 pencil aur 2 copy 70 rupaye; 2 pencil aur 3 copy 80 rupaye. Daam nikaalo.",
-       "a": "3p + 2c = 70; 2p + 3c = 80 -> p = 10, c = 20."
+       "q": "Abhikathan (A): Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka bindu hai.\nKaaran (R): Teen sambhavnayein: ek anokha hal (kaatt-ti rekhayein), koi hal nahi (samantar), anant hal (ek hi rekha).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Vilopan vidhi ka ek step likho.",
        "a": "Ek chalar ko hatane ke liye samikaran jodo/ghatao."
-      },
-      {
-       "q": "Kya x + y = 5 aur 2x + 2y = 10 ka hal hai?",
-       "a": "Anant hal (ek hi rekha)."
       },
       {
        "q": "Kaam-samay wali samasya me kya rakhte hain?",
@@ -249,50 +264,18 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shart: a1/a2 != b1/b2 - kaatt-ti rekhayein; a1/a2 = b1/b2 != c1/c2 - samantar; a1/a2 = b1/b2 = c1/c2 - ek hi rekha",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar a1/a2 != b1/b2 ka graph kya hai?",
-         "a": "kaatt-ti rekhayein"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar a1/a2 = b1/b2 != c1/c2 ka graph kya hai?",
-         "a": "samantar"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shart ke aadhaar par shart aur graph ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek boat 2 ghante me 20 km dhaara ke saath aur 2 ghante me 12 km dhaara ke viruddh jaati hai. Boat aur dhaara ki chaal nikaalo.",
-       "a": "x + y = 10, x - y = 6 -> x = 8 km/h, y = 2 km/h."
-      },
-      {
-       "q": "Ek dukaan me 3 pencil aur 2 copy 70 rupaye; 2 pencil aur 3 copy 80 rupaye. Daam nikaalo.",
-       "a": "3p + 2c = 70; 2p + 3c = 80 -> p = 10, c = 20."
+       "q": "Kya x + y = 5 aur 2x + 2y = 10 ka hal hai?",
+       "a": "Anant hal (ek hi rekha)."
       }
      ]
     },
     {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Do sankhyaon ka jod 20 aur antar 4 hai - samikaran bana kar hal karo.",
@@ -307,8 +290,52 @@
        "a": "Ghatane par 7y = 35 -> y = 5; x = -2. Hal (-2, 5)."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Pair of Linear Equations in Two Variables",
+       "passage": "Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare. Graph me har samikaran ek seedhi rekha hai; solution unka kaatne ka bindu hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"raikhiya samikaran\" shabd ka arth apne shabdon me likho.",
+         "a": "Do chalar wale do raikhiya samikaran ka solution wo (x, y) hai jo donon ko santusht kare."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board tip: samikaran banane se pehle chalar ka matlab likho - marks milte hain.",
+         "a": "Board tip: samikaran banane se pehle chalar ka matlab likho - marks milte hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: a1/a2 != b1/b2 ke liye kya diya gaya hai?",
+         "a": "kaatt-ti rekhayein"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek boat 2 ghante me 20 km dhaara ke saath aur 2 ghante me 12 km dhaara ke viruddh jaati hai. Boat aur dhaara ki chaal nikaalo.",
+       "a": "x + y = 10, x - y = 6 -> x = 8 km/h, y = 2 km/h."
+      },
+      {
+       "q": "Ek dukaan me 3 pencil aur 2 copy 70 rupaye; 2 pencil aur 3 copy 80 rupaye. Daam nikaalo.",
+       "a": "3p + 2c = 70; 2p + 3c = 80 -> p = 10, c = 20."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

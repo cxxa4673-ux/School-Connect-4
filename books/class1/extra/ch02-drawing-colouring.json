@@ -141,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do lines ke naam likho.",
@@ -154,6 +155,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni pasand ki kisi cheez ka chitra banao aur likho usme kaun se shape hain.",

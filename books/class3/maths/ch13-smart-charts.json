@@ -118,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Seb aur kela milakar kitne bachche?",
@@ -131,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar me 5 alag-alag rang ke kapde gino aur table banao.",
@@ -140,6 +142,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek hafta tak roz temperature likho aur dekho sabse garam din kaun sa tha.",

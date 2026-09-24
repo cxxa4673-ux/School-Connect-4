@@ -15,12 +15,44 @@
    "text": "Bank - paisa rakhne aur badhane ki jagah!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bank us paise ka ________ deti hai.",
+     "a": "byaaj"
+    },
+    {
+     "q": "Sahi ya galat batao: Financial literacy: paise ki pehchaan, bachat, budget aur dhyan se kharch.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bank me log paisa jama (deposit) karte hain aur zarurat par nikalte hain. Bank us paise ka byaaj deti hai."
   },
   {
    "type": "p",
    "text": "Bachat khate (savings account), chaalu khate (current account), FD aur RD jaise khate hote hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bank karz (loan) bhi deti hai - kisan, dukan, ghar aur ________ ke liye.",
+     "a": "padhai"
+    },
+    {
+     "q": "Sahi ya galat batao: Bank bina: post office, self-help group (SHG), microfinance aur UPI wallet bhi paisa sambhalte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do bachat ke tarike likho.",
@@ -144,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Bachat kyun zaroori hai?\" par 5 line likho.",

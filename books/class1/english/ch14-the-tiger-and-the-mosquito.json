@@ -19,6 +19,22 @@
    "text": "A big tiger was sleeping under a tree."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A big tiger was ________ under a tree.",
+     "a": "sleeping"
+    },
+    {
+     "q": "Sahi ya galat batao: The mosquito laughed and flew away.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "A little mosquito came buzzing near his ear."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "\"No,\" said the mosquito. \"The forest is for me too.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A little ________ came buzzing near his ear.",
+     "a": "mosquito"
+    },
+    {
+     "q": "Sahi ya galat batao: The tiger hit his own nose with his paw.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",

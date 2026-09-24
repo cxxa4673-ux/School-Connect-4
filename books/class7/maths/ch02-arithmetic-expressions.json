@@ -11,8 +11,44 @@
  "chapterTitle": "Arithmetic Expressions",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Arithmetic ________ me kaee sankriyayein (operations) hoti hain.",
+     "a": "expression"
+    },
+    {
+     "q": "Table dekhkar batao: 2 + 3 x 4 ka sahi jawaab kya hai?",
+     "a": "14"
+    },
+    {
+     "q": "Sahi ya galat batao: Bina kram ke jawaab galat aa jaata hai: 2 + 3 x 4 = 14, na ki 20.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Jod, ghatav, guna, bhaag - BODMAS ka niyam!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unhe sahi kram me karna ________ hai.",
+     "a": "zaroori"
+    },
+    {
+     "q": "Sahi ya galat batao: BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -120,6 +156,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "BODMAS ke saare kadam likho.",
@@ -133,6 +170,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne 3 expressions banao jinka jawaab 18 aaye - alag-alag sankriyayein use karo.",

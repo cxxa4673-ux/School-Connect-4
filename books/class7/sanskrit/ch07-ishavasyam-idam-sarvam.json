@@ -15,12 +15,44 @@
    "text": "Ishavasyam Idam Sarvam (Upanishad) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"________ idam sarvam\" - sab jagah ishwar vyapt hai.",
+     "a": "Ishavasyam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: darshan, sanyam aur dharm.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Ishavasyam idam sarvam\" - sab jagah ishwar vyapt hai."
   },
   {
    "type": "p",
    "text": "Ishavasyopanishad ka pratham mantra."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka pratham mantra.",
+     "a": "Ishavasyopanishad"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - isha (ishwar), sarvam (sab), vasya (vyapt).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -122,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -135,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -148,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

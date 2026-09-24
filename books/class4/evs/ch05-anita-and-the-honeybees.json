@@ -11,8 +11,44 @@
  "chapterTitle": "Anita and the Honeybees",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Anita ________ class me padhti thi.",
+     "a": "aathvi"
+    },
+    {
+     "q": "Table dekhkar batao: Bee box rakhe ka faayda kya hai?",
+     "a": "shahad mila"
+    },
+    {
+     "q": "Sahi ya galat batao: Kabhi-kabhi dabbe ek jagah se doosri jagah le jaate hain - jahan phool zyada hon.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Anita ne 5 madhumakkhi ke dabbe se shuru kiya - aur shahad ka dhandha bana!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Usne ________ palne ka kaam seekha.",
+     "a": "madhumakkhi"
+    },
+    {
+     "q": "Sahi ya galat batao: Shahad bech kar usne paise kamaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -115,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Shahad ke do faayde batao.",
@@ -128,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Anita ki tarah tum apne gaon me kaun sa kaam shuru kar sakte ho? 3 line likho.",

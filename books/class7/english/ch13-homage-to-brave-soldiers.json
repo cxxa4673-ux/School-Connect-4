@@ -15,6 +15,26 @@
    "text": "Veer sainikon ko shraddhanjali - unki kahaniyan humari virasat!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ serve in heat, snow, desert and swamp - far from their families for months.",
+     "a": "Soldiers"
+    },
+    {
+     "q": "Table dekhkar batao: 1947-48 ka khaas baat kya hai?",
+     "a": "Kashmir ki raksha"
+    },
+    {
+     "q": "Sahi ya galat batao: Their bravery is not only in war - it is also in keeping discipline and duty.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Every year on 26 January and 15 August we remember the soldiers who guard our country."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "In 1947-48, 1962, 1965, 1971 and 1999, soldiers fought bravely to protect the country."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Martyrs like ________ Vikram Batra, Major Somnath Sharma and many others gave up their lives.",
+     "a": "Captain"
+    },
+    {
+     "q": "Sahi ya galat batao: We honour them by respecting the flag, being honest citizens and helping the families of soldiers.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What qualities do soldiers show?",
@@ -148,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines on \"Freedom is not free.\"",

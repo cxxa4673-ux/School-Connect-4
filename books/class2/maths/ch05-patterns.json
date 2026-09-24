@@ -103,6 +103,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "10, 20, 30, ___, ___",
@@ -116,6 +117,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apna ek number pattern banao (5 numbers) aur likho.",
@@ -125,6 +127,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Farsh ya diwar ke tile ka pattern dekho aur likho.",

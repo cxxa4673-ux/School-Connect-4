@@ -1,0 +1,960 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - English",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "tagline": "NCERT Kaveri 9 ke 8 units (prose + poem) par apni writing aur exercises",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Reading Skills - Bahuvikalpiya prashn",
+    "8",
+    "1",
+    "8"
+   ],
+   "rows": [
+    [
+     "A",
+     "Reading Skills - Ati laghu uttar",
+     "4",
+     "2",
+     "8"
+    ],
+    [
+     "A",
+     "Reading Skills - Laghu uttar",
+     "2",
+     "3",
+     "6"
+    ],
+    [
+     "B",
+     "Creative Writing - Rachnatmak lekhan",
+     "4",
+     "5",
+     "20"
+    ],
+    [
+     "C",
+     "Literature - Bahuvikalpiya prashn",
+     "6",
+     "1",
+     "6"
+    ],
+    [
+     "C",
+     "Literature - Ati laghu uttar",
+     "5",
+     "2",
+     "10"
+    ],
+    [
+     "C",
+     "Literature - Laghu uttar",
+     "4",
+     "3",
+     "12"
+    ],
+    [
+     "C",
+     "Literature - Deergh uttar",
+     "2",
+     "5",
+     "10"
+    ],
+    [
+     "",
+     "Kul",
+     "35",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "English ka paper teen khandon me hota hai - Khand A Reading Skills (22 ank), Khand B Creative Writing (20 ank) aur Khand C Literature (38 ank). Prashn-patra me ek-ek karke poochhe jaate hain aur unke chhote bhaag (I, II, III...) hote hain: dekhya gaya passage ke prashn, soochna/notice, patra (letter), lekh (article) jaise likhne wale kaam, aur paath-pustak ke prashn. Har uttar me shabd seema (word limit) ka dhyan rakho - seema se bahar likha uttar ank kata deta hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Reading Skills - Bahuvikalpiya prashn (8 x 1 = 8 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Happy Prince kya tha?",
+       "options": [
+        "murti",
+        "aadmi",
+        "pakshi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Daakiya kis gaon me jaata tha?",
+       "options": [
+        "12 ghar",
+        "5 ghar",
+        "1 ghar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaon me kya samashya thi?",
+       "options": [
+        "sookha",
+        "baadh",
+        "bimari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kumbhar kis se kaam karta hai?",
+       "options": [
+        "mitti",
+        "loha",
+        "lakdi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sapna ne kya banaya?",
+       "options": [
+        "chhota telescope",
+        "radio",
+        "computer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ersama me kya aaya?",
+       "options": [
+        "toofan",
+        "bhookamp",
+        "baadh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dadi kis cheez ko padhna chahti thi?",
+       "options": [
+        "weekly patrika",
+        "kitaab",
+        "akhbaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rakesh kya banna chahta tha?",
+       "options": [
+        "engineer",
+        "daktar",
+        "shikshak"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Reading Skills - Ati laghu uttar (4 x 2 = 8 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Kindness\" ka matlab likho.",
+       "a": "Daya, dayalu vyavhaar."
+      },
+      {
+       "q": "\"Carrier\" ka matlab likho.",
+       "a": "Pahunchane wala."
+      },
+      {
+       "q": "Jal sanchay ka ek tarika likho.",
+       "a": "Gaddhe khodna / chhote bandh."
+      },
+      {
+       "q": "\"Artisan\" ka matlab likho.",
+       "a": "Kaarigar, haath se kaam karne wala."
+      }
+     ]
+    },
+    {
+     "name": "A. Reading Skills - Laghu uttar (2 x 3 = 6 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Murti ne gareebon ki madad kaise ki?",
+       "a": "Apne sone aur gehne baant kar."
+      },
+      {
+       "q": "Shabd kaise madad karte hain?",
+       "a": "Achhe shabd himmat dete hain."
+      }
+     ]
+    },
+    {
+     "name": "B. Creative Writing - Rachnatmak lekhan (4 x 5 = 20 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ka saar 8 line me likho.",
+       "a": "Saar: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai."
+      },
+      {
+       "q": "Kisi ko likhe gaye achhe shabdon ka asar - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
+      },
+      {
+       "q": "\"Chhote kadam se bada badlav\" - apne anubhav se 6 line likho.",
+       "a": "Apne shabdon me likho: Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi. Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\""
+      },
+      {
+       "q": "Kumbhar ki kala aur machine me 4 farak likho.",
+       "a": "Haath ki nakkashi, mitti, samay, aur design."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Bahuvikalpiya prashn (6 x 1 = 6 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Abe-le ne kya kiya?",
+       "options": [
+        "madad ki",
+        "bhaag gaya",
+        "so gaya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Usne kya likha?",
+       "options": [
+        "bete ko chitthi",
+        "kitaab",
+        "kavita"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adhyapak ne kya bataya?",
+       "options": [
+        "paani rokna",
+        "shahar jao",
+        "fasal chhodo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Seth ne kya kaha?",
+       "options": [
+        "machine se banao",
+        "kaam chhodo",
+        "mehnga becho"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sapna aage kya bani?",
+       "options": [
+        "scientist",
+        "teacher",
+        "kisan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladke ne kya kiya?",
+       "options": [
+        "madad",
+        "bhaag gaya",
+        "so gaya"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Ati laghu uttar (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Canvas of soil\" ka matlab kya hai?",
+       "a": "Mitti ko kala ke roop me dekhna."
+      },
+      {
+       "q": "Shram ka samman kyun zaroori hai?",
+       "a": "Har kaam se samaj chalta hai."
+      },
+      {
+       "q": "\"Limitless\" ka matlab likho.",
+       "a": "Jiski koi had nahi."
+      },
+      {
+       "q": "\"Shelter\" ka matlab likho.",
+       "a": "Panaah, ashray."
+      },
+      {
+       "q": "\"Determination\" ka matlab likho.",
+       "a": "Sankalp, thaan lena."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Laghu uttar (4 x 3 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kyun doosre khiladi ruk gaye?",
+       "a": "Gira hua saathi dekh kar madad karne."
+      },
+      {
+       "q": "Relief camp kya hota hai?",
+       "a": "Aapda me madad aur rahne ka prabandh."
+      },
+      {
+       "q": "Poem \"Bharat Our Land\" ka vishay kya hai?",
+       "a": "Bharat ki prakriti aur mitti ka prem."
+      },
+      {
+       "q": "\"Perseverance\" ka matlab likho.",
+       "a": "Lagatar koshish, zidd."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Deergh uttar (2 x 5 = 10 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Sachchi khushi baantne me hai\" - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai."
+      },
+      {
+       "q": "\"Shabd ki taakat\" par apni 4 line likho.",
+       "a": "Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Reading Skills - Bahuvikalpiya prashn",
+    "Q1. (a) murti   [1]",
+    "Q2. (a) 12 ghar   [1]",
+    "Q3. (a) sookha   [1]",
+    "Q4. (a) mitti   [1]",
+    "Q5. (a) chhota telescope   [1]",
+    "Q6. (a) toofan   [1]",
+    "Q7. (a) weekly patrika   [1]",
+    "Q8. (a) engineer   [1]",
+    "",
+    "A. Reading Skills - Ati laghu uttar",
+    "Q9. Daya, dayalu vyavhaar.   [2]",
+    "Q10. Pahunchane wala.   [2]",
+    "Q11. Gaddhe khodna / chhote bandh.   [2]",
+    "Q12. Kaarigar, haath se kaam karne wala.   [2]",
+    "",
+    "A. Reading Skills - Laghu uttar",
+    "Q13. Apne sone aur gehne baant kar.   [3]",
+    "Q14. Achhe shabd himmat dete hain.   [3]",
+    "",
+    "B. Creative Writing - Rachnatmak lekhan",
+    "Q15. Saar: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb logon ka dukh dekhti   [5]",
+    "Q16. Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha   [5]",
+    "Q17. Apne shabdon me likho: Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi. Ek naye adhyapak (teacher   [5]",
+    "Q18. Haath ki nakkashi, mitti, samay, aur design.   [5]",
+    "",
+    "C. Literature - Bahuvikalpiya prashn",
+    "Q19. (a) madad ki   [1]",
+    "Q20. (a) bete ko chitthi   [1]",
+    "Q21. (a) paani rokna   [1]",
+    "Q22. (a) machine se banao   [1]",
+    "Q23. (a) scientist   [1]",
+    "Q24. (a) madad   [1]",
+    "",
+    "C. Literature - Ati laghu uttar",
+    "Q25. Mitti ko kala ke roop me dekhna.   [2]",
+    "Q26. Har kaam se samaj chalta hai.   [2]",
+    "Q27. Jiski koi had nahi.   [2]",
+    "Q28. Panaah, ashray.   [2]",
+    "Q29. Sankalp, thaan lena.   [2]",
+    "",
+    "C. Literature - Laghu uttar",
+    "Q30. Gira hua saathi dekh kar madad karne.   [3]",
+    "Q31. Aapda me madad aur rahne ka prabandh.   [3]",
+    "Q32. Bharat ki prakriti aur mitti ka prem.   [3]",
+    "Q33. Lagatar koshish, zidd.   [3]",
+    "",
+    "C. Literature - Deergh uttar",
+    "Q34. Apne shabdon me likho: Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain. Murti shahar ke gareeb log   [5]",
+    "Q35. Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Reading Skills - Bahuvikalpiya prashn (8 x 1 = 8 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sapna ne kya banaya?",
+       "options": [
+        "chhota telescope",
+        "radio",
+        "computer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaon me kya samashya thi?",
+       "options": [
+        "sookha",
+        "baadh",
+        "bimari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachcha kahan kho gaya?",
+       "options": [
+        "mela",
+        "school",
+        "mandir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dadi kis cheez ko padhna chahti thi?",
+       "options": [
+        "weekly patrika",
+        "kitaab",
+        "akhbaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Raja ne kya aadesh diya?",
+       "options": [
+        "raat me kaam",
+        "sab ko khelna",
+        "sab ko sona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek behna kya karti thi?",
+       "options": [
+        "gaana",
+        "bajaana",
+        "likhna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kumbhar kis se kaam karta hai?",
+       "options": [
+        "mitti",
+        "loha",
+        "lakdi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vitamin-M kis liye?",
+       "options": [
+        "maa ka pyaar",
+        "sharir ki dawa",
+        "khana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Reading Skills - Ati laghu uttar (4 x 2 = 8 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Limitless\" ka matlab likho.",
+       "a": "Jiski koi had nahi."
+      },
+      {
+       "q": "Jal sanchay ka ek tarika likho.",
+       "a": "Gaddhe khodna / chhote bandh."
+      },
+      {
+       "q": "\"Fair\" ka matlab likho.",
+       "a": "Mela."
+      },
+      {
+       "q": "\"Determination\" ka matlab likho.",
+       "a": "Sankalp, thaan lena."
+      }
+     ]
+    },
+    {
+     "name": "A. Reading Skills - Laghu uttar (2 x 3 = 6 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kyun doosre khiladi ruk gaye?",
+       "a": "Gira hua saathi dekh kar madad karne."
+      },
+      {
+       "q": "\"Canvas of soil\" ka matlab kya hai?",
+       "a": "Mitti ko kala ke roop me dekhna."
+      }
+     ]
+    },
+    {
+     "name": "B. Creative Writing - Rachnatmak lekhan (4 x 5 = 20 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne sapne ke bare me 8 line likho aur 3 koshish likho.",
+       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+      },
+      {
+       "q": "\"Chhote kadam se bada badlav\" - apne anubhav se 6 line likho.",
+       "a": "Apne shabdon me likho: Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi. Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\""
+      },
+      {
+       "q": "Bachche ki bhaavna kaise badalti hai - 6 line likho.",
+       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+      },
+      {
+       "q": "Dadi aur Kaveri ke rishte ka varnan 6 line me likho.",
+       "a": "Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha. Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Bahuvikalpiya prashn (6 x 1 = 6 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sapna aage kya bani?",
+       "options": [
+        "scientist",
+        "teacher",
+        "kisan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adhyapak ne kya bataya?",
+       "options": [
+        "paani rokna",
+        "shahar jao",
+        "fasal chhodo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kho jaane par usne kya kiya?",
+       "options": [
+        "rona",
+        "muskurana",
+        "sona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaveri ne kya kiya?",
+       "options": [
+        "padhna sikhaya",
+        "patrika band ki",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Guru kaisa tha?",
+       "options": [
+        "samajhdar",
+        "darpok",
+        "murkh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Logon ne kya kaha?",
+       "options": [
+        "do sur, ek dil",
+        "band karo",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Ati laghu uttar (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Dayalu aadmi ne kya kiya?",
+       "a": "Madad ki, khaana/lakh khilauna offer kiya."
+      },
+      {
+       "q": "Poem \"Bharat Our Land\" ka vishay kya hai?",
+       "a": "Bharat ki prakriti aur mitti ka prem."
+      },
+      {
+       "q": "\"Fool\" ka matlab likho.",
+       "a": "Murkh."
+      },
+      {
+       "q": "\"Harmony\" ka matlab likho.",
+       "a": "Surtal, milaap."
+      },
+      {
+       "q": "\"Artisan\" ka matlab likho.",
+       "a": "Kaarigar, haath se kaam karne wala."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Laghu uttar (4 x 3 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Rajya ka niyam kyun ajeeb tha?",
+       "a": "Kaam ke samay ka ulta tha."
+      },
+      {
+       "q": "Sangit kya jodta hai?",
+       "a": "Logon ke dil."
+      },
+      {
+       "q": "Shram ka samman kyun zaroori hai?",
+       "a": "Har kaam se samaj chalta hai."
+      },
+      {
+       "q": "\"Care\" ka matlab likho.",
+       "a": "Dekh-rekh, parvarish."
+      }
+     ]
+    },
+    {
+     "name": "C. Literature - Deergh uttar (2 x 5 = 10 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Saath jeetna\" par 5 line likho.",
+       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+      },
+      {
+       "q": "Mitti bachane ke 5 tarike likho.",
+       "a": "Ped lagana, jal sanchay, organic khaad, plag (mulch), jhooth (crop rotation)."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Reading Skills - Bahuvikalpiya prashn",
+    "Q1. (a) chhota telescope   [1]",
+    "Q2. (a) sookha   [1]",
+    "Q3. (a) mela   [1]",
+    "Q4. (a) weekly patrika   [1]",
+    "Q5. (a) raat me kaam   [1]",
+    "Q6. (a) gaana   [1]",
+    "Q7. (a) mitti   [1]",
+    "Q8. (a) maa ka pyaar   [1]",
+    "",
+    "A. Reading Skills - Ati laghu uttar",
+    "Q9. Jiski koi had nahi.   [2]",
+    "Q10. Gaddhe khodna / chhote bandh.   [2]",
+    "Q11. Mela.   [2]",
+    "Q12. Sankalp, thaan lena.   [2]",
+    "",
+    "A. Reading Skills - Laghu uttar",
+    "Q13. Gira hua saathi dekh kar madad karne.   [3]",
+    "Q14. Mitti ko kala ke roop me dekhna.   [3]",
+    "",
+    "B. Creative Writing - Rachnatmak lekhan",
+    "Q15. Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do ka   [5]",
+    "Q16. Apne shabdon me likho: Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi. Ek naye adhyapak (teacher   [5]",
+    "Q17. Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf k   [5]",
+    "Q18. Apne shabdon me likho: Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha -   [5]",
+    "",
+    "C. Literature - Bahuvikalpiya prashn",
+    "Q19. (a) scientist   [1]",
+    "Q20. (a) paani rokna   [1]",
+    "Q21. (a) rona   [1]",
+    "Q22. (a) padhna sikhaya   [1]",
+    "Q23. (a) samajhdar   [1]",
+    "Q24. (a) do sur, ek dil   [1]",
+    "",
+    "C. Literature - Ati laghu uttar",
+    "Q25. Madad ki, khaana/lakh khilauna offer kiya.   [2]",
+    "Q26. Bharat ki prakriti aur mitti ka prem.   [2]",
+    "Q27. Murkh.   [2]",
+    "Q28. Surtal, milaap.   [2]",
+    "Q29. Kaarigar, haath se kaam karne wala.   [2]",
+    "",
+    "C. Literature - Laghu uttar",
+    "Q30. Kaam ke samay ka ulta tha.   [3]",
+    "Q31. Logon ke dil.   [3]",
+    "Q32. Har kaam se samaj chalta hai.   [3]",
+    "Q33. Dekh-rekh, parvarish.   [3]",
+    "",
+    "C. Literature - Deergh uttar",
+    "Q34. Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do ka   [5]",
+    "Q35. Ped lagana, jal sanchay, organic khaad, plag (mulch), jhooth (crop rotation).   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: How I Taught My Grandmother to Read | Bharat Our Land"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi.",
+    "Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha.",
+    "Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\"",
+    "Yaad rakho: literacy, determination, legacy, poem"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Pot Maker | Gifts of Grace"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai.",
+    "Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\"",
+    "Kumbhar ne kaha - \"Machine sasti banayegi, par kala nahi sikha degi.\"",
+    "Yaad rakho: craft, artisan, dignity of labour, design"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Winds of Change | Canvas of Soil"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi.",
+    "Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\"",
+    "Gaon walon ne gaddhe khode, chhote bandh banaye, aur mitti ki upjaoo shakti badhai.",
+    "Yaad rakho: change, soil, conservation, harvest"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Vitamin-M | I Cannot Remember My Mother"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai.",
+    "Ek din bachcha bimaar pad gaya.",
+    "Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan.",
+    "Yaad rakho: care, emotion, memories, poem"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The World of Limitless Possibilities | Nine Gold Medals"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara.",
+    "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\"",
+    "Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi.",
+    "Yaad rakho: dream, possibility, hard work, sportsmanship"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Twin Melodies | A Friend Found in Music"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi.",
+    "Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me.",
+    "Gaon ke mela me unhone imaandaari se pesh kiya; logon ne kaha - \"Do sur, ek dil.\"",
+    "Yaad rakho: melody, harmony, music, companion"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Carrier of Words | Words"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha.",
+    "Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati.",
+    "Daakiya ne khud unke bete ko chitthi likhi - \"Aapki maa roz aapka naam leti hai.\"",
+    "Yaad rakho: message, letters, power of words, kindness"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Follow That Dream | Believe in Yourself"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi.",
+    "Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya.",
+    "Chaar saal baad wo scholarship se college pahuncha - aur aage chalkar adhyapak bana.",
+    "Yaad rakho: dream, self-belief, perseverance, goal"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Lost Child | A Day in the Fair"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand.",
+    "Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya.",
+    "Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain.",
+    "Yaad rakho: lost, crowd, stranger, safety, comfort"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: In the Kingdom of Fools | The King and the Guru"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Murkhon ka rajya - ek mazedaar lok-katha.",
+    "Ek rajya me raja aur uske mantri murkh the - unke ajeeb aadesh chalte hain.",
+    "Raja ne aadesh diya: din me sab soyein aur raat me kaam karein.",
+    "Yaad rakho: kingdom, fool, order, wisdom, punishment"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Happy Prince | Kindness That Shines"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sone ki murti aur abe-le (swallow) ki dosti - Oscar Wilde.",
+    "Ek shahar me raja ki sone ki murti hai jise \"Happy Prince\" kehte hain.",
+    "Murti shahar ke gareeb logon ka dukh dekhti hai aur rone lagti hai.",
+    "Yaad rakho: statue, swallow, kindness, sacrifice, generosity"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Weathering the Storm in Ersama | Courage in a Cyclone"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Toofan ke baad ki report - Harsh Mander.",
+    "Ersama me bhayankar toofan (super cyclone) aata hai aur sab kuch tabah ho jaata hai.",
+    "Ek ladka apni jaan bachata hai aur apne aas-paas ke logon ki madad karta hai.",
+    "Yaad rakho: cyclone, shelter, relief, courage, leadership"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

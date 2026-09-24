@@ -15,6 +15,22 @@
    "text": "Ek hans aur ek saraas ki dosti - dono saath udte the!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Both loved to fly ________ over the water and the fields.",
+     "a": "together"
+    },
+    {
+     "q": "Sahi ya galat batao: The villagers said, \"See how true friends do not leave each other!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "A swan and a crane lived near a lake and were great friends."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "One day the crane hurt his wing and could not fly far."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One day the crane hurt his wing and ________ not fly far.",
+     "a": "could"
+    },
+    {
+     "q": "Sahi ya galat batao: Slowly the crane got better, and then both flew together, side by side, high in the blue sky.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -106,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did the swan bring for the crane?",
@@ -119,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about what makes a good friend.",

@@ -11,12 +11,48 @@
  "chapterTitle": "The Value of Work",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ghar ka kaam bina paise ke hota hai - par wo sabse ________ kaam hai.",
+     "a": "zaroori"
+    },
+    {
+     "q": "Table dekhkar batao: Safai karmachari ka kis tarah ka kya hai?",
+     "a": "shaareerik + samudayik"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachche padhai ke saath ghar ke kaam me madad karke samay aur zimmedari seekhte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kaam bada ya chhota nahi hota - har kaam samman ke yogya hai!"
   },
   {
    "type": "p",
    "text": "Kaam ke prakar: shaareerik (paidal, uthana-phirana), mansik (sochna, padhna), ghar ka kaam (khana, safai, dekhbhal) aur samudayik kaam (samaroh, madad)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Isiliye use \"________ ka kaam\" kehte hain.",
+     "a": "dekhbhal"
+    },
+    {
+     "q": "Sahi ya galat batao: Kaam ka samman (dignity of labour) ka matlab: kisi bhi kaam ko chhota na samajhna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -123,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kaam ke 3 prakar likho.",
@@ -136,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ghar me kisi ek vyakti ke kaam par 4 line likho - wo kya karta hai, kitna samay lagta hai, tum usse kya seekhte ho.",

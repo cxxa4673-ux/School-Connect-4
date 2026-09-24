@@ -11,8 +11,40 @@
  "chapterTitle": "The World in my Home",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chai ki patti Assam se aati hai, cheeni Uttar Pradesh se, namak ________ se.",
+     "a": "Gujarat"
+    },
+    {
+     "q": "Table dekhkar batao: Chai patti ka kahan se (aam taur par) kya hai?",
+     "a": "Assam/Kerala"
+    },
+    {
+     "q": "Sahi ya galat batao: Kaee cheezein videshon se aati hain - jaise mobile, TV aur kuch khilone.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ghar ki har cheez kahin se aayi hai - sabun, kapda, chai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ghar ke samaan se pata chalta hai ki hum duniya ke kaee ________ se jude hain.",
+     "a": "ilaakon"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein batao jo videsh se aati hain.",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ke 5 samaan likho aur batao wo kahan se aaye hain.",

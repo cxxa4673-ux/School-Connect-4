@@ -98,6 +98,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Paani bachane ke do tarike likho.",
@@ -111,6 +112,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne school me paani bachane ka ek plan 4 line me likho.",

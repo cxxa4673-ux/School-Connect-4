@@ -11,12 +11,48 @@
  "chapterTitle": "Unity in Diversity, or 'Many in the One'",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat me 22 se zyada ________ aur sainkdon boliyan hain.",
+     "a": "bhashayein"
+    },
+    {
+     "q": "Table dekhkar batao: Bhasha ka alag-alag udaharan kya hai?",
+     "a": "Hindi, Tamil, Bangla, Marathi"
+    },
+    {
+     "q": "Sahi ya galat batao: Tyohaaron me sab milkar shaamil hote hain - Diwali, Eid, Christmas, Onam, Bihu, Pongal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Alag-alag bhasha, khana, kapde aur tyohaar - par ek rashtra!"
   },
   {
    "type": "p",
    "text": "Bharat me 22 se zyada bhashayein aur sainkdon boliyan hain. Har rajya ka khana, kapda aur tyohaar alag hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Har rajya ka khana, kapda aur ________ alag hai.",
+     "a": "tyohaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Ekta ke prateek: tiranga, rashtragaan, samvidhaan, chunav aur mela-bazaar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -123,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Vividhta me ekta ka matlab kya?",
@@ -136,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisi doosre rajya ke tyohaar ke baare me 4 line likho.",

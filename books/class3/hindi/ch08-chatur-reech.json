@@ -15,12 +15,48 @@
    "text": "Chatur Reech (Ekanki) - ekanki | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Reechh (bear) ki ________ - ekanki (one-act play).",
+     "a": "chaturai"
+    },
+    {
+     "q": "samvad kya hai? Apne shabdon me likho.",
+     "a": "Ekanki me samvad (dialogue) hote hain."
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, sangati aur samvad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Reechh (bear) ki chaturai - ekanki (one-act play)."
   },
   {
    "type": "p",
    "text": "Sangat (company) ka asar - achhi sangati."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do doston aur ________ ki kahani.",
+     "a": "reechh"
+    },
+    {
+     "q": "Sahi ya galat batao: Mushkil me samajhdari dikhani chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -117,6 +153,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ekanki ka matlab likho.",
@@ -130,6 +167,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ekanki ka saar 4 line me likho.",
@@ -143,6 +181,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Dost ke saath ek chhota natak karo aur likho.",

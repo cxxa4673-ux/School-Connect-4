@@ -137,6 +137,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "56 ko dahai-ikai me todo.",
@@ -150,6 +151,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "75 me dahai aur ikai likho, phir jod kar dikhao.",
@@ -159,6 +161,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apni umar ko dahai-ikai me likho.",

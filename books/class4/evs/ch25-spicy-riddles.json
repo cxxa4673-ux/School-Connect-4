@@ -119,6 +119,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do masale ke naam likho.",
@@ -132,6 +133,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni rasoi ke 5 masale likho aur unka ek-ek kaam batao.",

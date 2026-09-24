@@ -15,12 +15,44 @@
    "text": "Varsha-Bahar (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Varsha ke aane par ________ ka utsav.",
+     "a": "prakriti"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: ritu varnan aur prakriti prem.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Varsha ke aane par prakriti ka utsav."
   },
   {
    "type": "p",
    "text": "Bahar aur hariyali ka varnan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mor ka ________ aur papiha ka swar.",
+     "a": "nritya"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavi ke chitr aur upma (simile) ka prayog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Upma ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 6 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek ritu par 4 line ki kavita likho.",

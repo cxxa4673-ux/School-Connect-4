@@ -15,18 +15,37 @@
    "text": "Cell Cycle and Cell Division - NCERT base, apni writing, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: cell cycle and cell division",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Koshika chakra (cell cycle): ________ (G1, S, G2) aur M-fase.",
+     "a": "interface"
+    },
+    {
+     "q": "Table dekhkar batao: G1 ka khaas kya hai?",
+     "a": "koshika badhti hai"
+    },
+    {
+     "q": "Sahi ya galat batao: Kendra ki vibhajan ke chakra aur unki visheshtayein.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: cell cycle and cell division",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ se shareer ki vriddhi aur ghaav bhar jaate hain.",
+     "a": "Mitosis"
+    },
+    {
+     "q": "Sahi ya galat batao: Chiasmata aur crossing over ka mahatva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Chiasmata aur crossing over ka mahatva."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Cell cycle ke charan likho.",
-    "Mitosis aur meiosis me farak?",
-    "Crossing over kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Cell cycle ke charan likho.",
+    "Mitosis aur meiosis me farak?",
+    "Crossing over kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Cell division model",
@@ -119,42 +143,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Term aur unke karya",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "G1",
-     "koshika badhti hai"
-    ],
-    [
-     "S",
-     "DNA dublikaran"
-    ],
-    [
-     "G2",
-     "taiyari"
-    ],
-    [
-     "M",
-     "vibhajan"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+   "type": "h3",
+   "text": "Koshika chakra (cell cycle) aur uske charan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Interphase (G1, S, G2) aur M phase; S phase me DNA ka dvi-gunana (replication), M phase me vibhajan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Mitosis aur uske charan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Prophase (chromosome dikhte hain), metaphase (kendra-rekha par), anaphase (chromatid alag), telophase (kendra banta hai) - samaan vibhajan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Mitosis ka mahatva aur asthaayi (mitotic) vikritiyan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Samvriddhi aur ghaav bharte hain; chromosome sankhya samaan rehti hai - isliye clones bante hain; aarogyata me gadbadi se cancer.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Meiosis aur uske charan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Meiosis I aur II; homologous chromosome judte hain, cross-over (punar-sanyojan) hota hai - isliye variation paida hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Meiosis ka mahatva",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Gamete (beej/lilika) me chromosome aadhe (haploid) hone se fertilisation par sankhya yogya (diploid) banti hai; variation se evolution.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Mitosis aur meiosis me antar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Mitosis: 2 samaan santan (diploid); Meiosis: 4 alag santan (haploid) - board me table banake likho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Koshika chakra (cell cycle) aur uske charan, Mitosis aur uske charan, Mitosis ka mahatva aur asthaayi (mitotic) vikritiyan, Meiosis aur uske charan, Meiosis ka mahatva, Mitosis aur meiosis me antar - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +270,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prophase (chromosome dikhte hain), metaphase (kendra-rekha par), anaphase (chromatid alag), telophase (kendra banta hai) - samaan vibhajan.\nKaaran (R): Samvriddhi aur ghaav bharte hain; chromosome sankhya samaan rehti hai - isliye clones bante hain; aarogyata me gadbadi se cancer.",
+       "a": "a - Paath kehta hai: Samvriddhi aur ghaav bharte hain; chromosome sankhya samaan rehti hai - isliye clones bante hain; aarogyata me gadbadi se cancer.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase.\nKaaran (R): Gamete (beej/lilika) me chromosome aadhe (haploid) hone se fertilisation par sankhya yogya (diploid) banti hai; variation se evolution.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Samvriddhi aur ghaav bharte hain; chromosome sankhya samaan rehti hai - isliye clones bante hain; aarogyata me gadbadi se cancer.\nKaaran (R): Meiosis I aur II; homologous chromosome judte hain, cross-over (punar-sanyojan) hota hai - isliye variation paida hoti hai.",
+       "a": "a - Paath kehta hai: Meiosis I aur II; homologous chromosome judte hain, cross-over (punar-sanyojan) hota hai - isliye variation paida hoti hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Cell cycle ka matlab likho.",
@@ -223,58 +330,62 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Mitosis aur meiosis me 5 farak likho.",
+       "a": "Vibhajan ki baar, chromosome, koshikayein, mahatva."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Mitosis ke chaar charan likho.",
+       "a": "Prophase, metaphase, anaphase, telophase."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
      "type": "case",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bhaag: G1 - koshika badhti hai; S - DNA dublikaran; G2 - taiyari; M - vibhajan",
+       "q": "Aadhaar paath: Cell Cycle and Cell Division",
+       "passage": "Koshika chakra (cell cycle): interface (G1, S, G2) aur M-fase. S-phase me DNA ka dublikaran (replication) hota hai.",
        "parts": [
         {
-         "label": "(a)",
-         "q": "Table ke anusaar G1 ka khaas kya hai?",
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kendra ki vibhajan ke chakra aur unki visheshtayein.",
+         "a": "Kendra ki vibhajan ke chakra aur unki visheshtayein."
+        },
+        {
+         "q": "Table ke aadhaar par batao: G1 ke liye kya diya gaya hai?",
          "a": "koshika badhti hai"
         },
         {
-         "label": "(b)",
-         "q": "Table ke anusaar S ka khaas kya hai?",
-         "a": "DNA dublikaran"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Bhaag ke aadhaar par bhaag aur khaas ka sambandh samajh aata hai."
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
-       ]
+       ],
+       "type": "case"
       }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+     ]
     },
     {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
      "items": [
       {
        "q": "Paudhon me mitosis kahan tez hota hai?",
        "a": "Shirsh meristem aur kalika me."
       }
      ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Mitosis ke chaar charan likho.",
-       "a": "Prophase, metaphase, anaphase, telophase."
-      },
-      {
-       "q": "Mitosis aur meiosis me 5 farak likho.",
-       "a": "Vibhajan ki baar, chromosome, koshikayein, mahatva."
-      }
-     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

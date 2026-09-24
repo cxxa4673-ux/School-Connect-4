@@ -15,12 +15,44 @@
    "text": "Paudhon ko paani dena - roz thoda-thoda, pyaar se!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Water the flowers, ________ the trees,",
+     "a": "water"
+    },
+    {
+     "q": "Sahi ya galat batao: green and fresh they will always stay.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Water the flowers, water the trees,"
   },
   {
    "type": "p",
    "text": "water the plants in the morning breeze."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ the plants in the morning breeze.",
+     "a": "water"
+    },
+    {
+     "q": "Sahi ya galat batao: If you care for them every day,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "When is the best time to water plants?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines on how you take care of a plant.",

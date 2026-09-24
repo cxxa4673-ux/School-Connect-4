@@ -19,6 +19,22 @@
    "text": "Little by little the seed grows tall,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ by little the seed grows tall,",
+     "a": "Little"
+    },
+    {
+     "q": "Sahi ya galat batao: little by little, you will climb!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "little by little it leaves the wall."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "little by little it reaches the town."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ it leaves the wall.",
+     "a": "little by little"
+    },
+    {
+     "q": "Sahi ya galat batao: So do not worry, take your time -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What does the poet learn little by little?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about one thing you learnt slowly but well.",

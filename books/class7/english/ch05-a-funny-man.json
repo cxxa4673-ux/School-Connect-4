@@ -15,12 +15,44 @@
    "text": "Ek aadmi jo har baat me hasi dhoondh leta tha!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He laughed at small things - a duck walking, a donkey braying, a child ________ to whistle.",
+     "a": "learning"
+    },
+    {
+     "q": "Sahi ya galat batao: During the flood, he carried children on his back and kept a funny story going all the way to the hill.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "In a village lived Hari, a funny man. He laughed at small things - a duck walking, a donkey braying, a child learning to whistle."
   },
   {
    "type": "p",
    "text": "When the flour spilled, he said, \"Today the floor is eating like a king!\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: When the flour ________, he said, \"Today the floor is eating like a king!\"",
+     "a": "spilled"
+    },
+    {
+     "q": "Sahi ya galat batao: But when the village had troubles, Hari's laughter made everyone brave.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -102,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did Hari say when flour spilled?",
@@ -115,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines on why laughter is good for health.",

@@ -15,6 +15,22 @@
    "text": "Pahad ki choti par - mehnat, tapasya aur team spirit!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He carried loads for ________ as a boy.",
+     "a": "climbers"
+    },
+    {
+     "q": "Sahi ya galat batao: Later he started a mountaineering institute so that young Indians could learn climbing.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Tenzing Norgay was born in a mountain village near Everest. He carried loads for climbers as a boy."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "In 1953, he and Edmund Hillary set out with a big team. They climbed slowly, step by step, taking turns."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He trained for years - climbing, ________, and learning to read the mountain's weather.",
+     "a": "carrying"
+    },
+    {
+     "q": "Sahi ya galat batao: The mountain taught us patience.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -106,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why was teamwork important on Everest?",
@@ -119,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines on what qualities a climber needs.",

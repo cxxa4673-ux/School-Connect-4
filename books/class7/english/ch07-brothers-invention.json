@@ -15,6 +15,22 @@
    "text": "Ek chhota bhai, ek bada idea - pedal wali washing machine!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ravi said, \"I will make a new one.\" He ________ a cycle rim, a plastic drum, a rope and some pipes.",
+     "a": "collected"
+    },
+    {
+     "q": "Sahi ya galat batao: Now the neighbours come to see \"Ravi's great invention\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "My brother Ravi loves machines. One day our washing machine broke and mother was worried."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "He fixed the drum to the rim and connected the rope to the cycle pedal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He fixed the drum to the rim and ________ the rope to the cycle pedal.",
+     "a": "connected"
+    },
+    {
+     "q": "Sahi ya galat batao: By evening it worked - clothes were washed and mother laughed till she cried.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -106,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did Ravi make the machine?",
@@ -119,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Describe an invention you would like to make. 5 lines.",

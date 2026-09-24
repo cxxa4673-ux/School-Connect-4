@@ -15,6 +15,26 @@
    "text": "Aankh se na dikhne wale jeev - hamare dost aur kabhi dushman!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain.",
+     "a": "Microorganisms"
+    },
+    {
+     "q": "Table dekhkar batao: Bacteria ka upyog kya hai?",
+     "a": "dahi, achaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Food preservation: pasteurisation, drying, salting, sugar, oil, canning aur refrigerator.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Microorganisms wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Upyogi microorganisms: dahi aur achaar ke liye bacteria, bread aur idli ke liye yeast, antibiotic penicillin se, sewage saaf karne me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Upyogi ________: dahi aur achaar ke liye bacteria, bread aur idli ke liye yeast, antibiotic penicillin se, sewage saaf karne me.",
+     "a": "microorganisms"
+    },
+    {
+     "q": "Sahi ya galat batao: Vaccination se sharir me antibody bante hain - Edward Jenner ne pehla vaccine (smallpox) banaya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -142,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Microorganism ke 3 naam likho.",
@@ -155,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bimari se bachne ke 5 tarike likho.",

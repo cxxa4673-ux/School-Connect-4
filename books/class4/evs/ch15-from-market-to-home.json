@@ -11,8 +11,40 @@
  "chapterTitle": "From Market to Home",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ 4 baje kisan sabzi mandi laata hai.",
+     "a": "Subah"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghar pahunch kar sabzi dhokar pakayi jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Sabzi mandi se ghar tak - kitne haath lagte hain!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Wahan ________ daam tay karte hain.",
+     "a": "aadhati"
+    },
+    {
+     "q": "Sahi ya galat batao: Phir hawker (feriwala) thela lekar gali-gali jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -98,6 +130,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sabzi ghar tak pahunchne ke kadam likho.",
@@ -111,6 +144,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Sabzi barbaad hone se bachane ke 3 tarike likho.",

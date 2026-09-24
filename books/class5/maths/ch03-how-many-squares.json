@@ -11,8 +11,44 @@
  "chapterTitle": "How Many Squares?",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kisi ________ ki jitni jagah wo ghere hue hai, use area kehte hain.",
+     "a": "cheez"
+    },
+    {
+     "q": "square kya hai? Apne shabdon me likho.",
+     "a": "Agar chhote square ki har bhuja 1 cm ho, to us square ka area 1 sq cm hota hai."
+    },
+    {
+     "q": "Table dekhkar batao: 2 cm x 3 cm ka area kya hai?",
+     "a": "6 sq cm"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kitne square bhare jaate hain - area ginne ka aasan tarika!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "square kya hai? Apne shabdon me likho.",
+     "a": "Rectangle me kitne 1-cm square fit hote hain, wahi us rectangle ka area hai."
+    },
+    {
+     "q": "Khaali sthaan bharo: Chaaron taraf ka ghera ________ kehlata hai.",
+     "a": "perimeter"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -115,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "6 cm lamba aur 2 cm chauda rectangle ka area?",
@@ -128,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne kamre ke farsh ka area nikaalo - lambai aur chaurai naap kar.",

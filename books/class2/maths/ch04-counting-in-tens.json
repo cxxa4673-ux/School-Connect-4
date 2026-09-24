@@ -11,8 +11,40 @@
  "chapterTitle": "Counting in Tens",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 10 ka jhund ________ sabse aasan hai.",
+     "a": "banana"
+    },
+    {
+     "q": "jhund kya hai? Apne shabdon me likho.",
+     "a": "Das ungliyan, das daane, das bindi - ek jhund."
+    },
+    {
+     "q": "Table dekhkar batao: 1 jhund ka number kya hai?",
+     "a": "10"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Das ki das? Sau! Chalo 10 ke jhund banakar bade numbers tak ginte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aise 10 jhund milkar 100 ________ hain.",
+     "a": "banate"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -140,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "30, 40, 50, ___, ___ likho.",
@@ -153,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "50 = 10 + 10 + ___ likho.",
@@ -162,6 +196,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me 100 daane ya bindi jama karo aur 10-10 ke jhund banao.",

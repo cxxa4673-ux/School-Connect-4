@@ -15,18 +15,37 @@
    "text": "Part D - Economics"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: vikas, aay, HDI, sustaintable",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Vikas (development) ka matlab alag logon ke liye alag hota hai - kisan ke liye paani, mazdoor ke liye kaam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vikas ki maap (measure): aay (income), ________, swasthya, aur samanata.",
+     "a": "saaksharta"
+    },
+    {
+     "q": "Table dekhkar batao: Aay ka kya dikhata hai kya hai?",
+     "a": "paisa"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabke liye vikas (inclusive growth) hi asli vikas hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: vikas, aay, HDI, sustaintable",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ aay (national income) average hai - isse garibi aur beth chhupti hai.",
+     "a": "Rashtriya"
+    },
+    {
+     "q": "Sahi ya galat batao: Vikas me paryavaran ka dhyan rakhna zaroori - pradushan se tabahi hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Vikas me paryavaran ka dhyan rakhna zaroori - pradushan se tabahi hoti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Vikas ki 3 maapein likho.",
-    "Sustaintable development kya hai?",
-    "Average aay ka nuksaan kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vikas ki 3 maapein likho.",
+    "Sustaintable development kya hai?",
+    "Average aay ka nuksaan kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "My goal",
@@ -123,42 +147,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Aay",
-     "paisa"
-    ],
-    [
-     "Saaksharta",
-     "padhai"
-    ],
-    [
-     "Swasthya",
-     "jeene ka samay"
-    ],
-    [
-     "HDI",
-     "teenon milkar"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -200,8 +193,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Vikas ki maap (measure): aay (income), saaksharta, swasthya, aur samanata.\nKaaran (R): Sustaintable development: aaj ki zaroorat poori karo par kal ke liye bacha rakhna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rashtriya aay (national income) average hai - isse garibi aur beth chhupti hai.\nKaaran (R): Sabke liye vikas (inclusive growth) hi asli vikas hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sustaintable development: aaj ki zaroorat poori karo par kal ke liye bacha rakhna.\nKaaran (R): Bharat me vikas ka lakshya: garibi hataana, shiksha, swasthya, aur rojgar.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Vikas ka matlab kya hai?",
@@ -214,36 +249,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Maap: Aay - paisa; Saaksharta - padhai; Swasthya - jeene ka samay; HDI - teenon milkar",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Aay ka kya dikhata hai kya hai?",
-         "a": "paisa"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Saaksharta ka kya dikhata hai kya hai?",
-         "a": "padhai"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Maap ke aadhaar par maap aur kya dikhata hai ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Vikas ki 4 maap likho aur ek udaharan do.",
@@ -254,8 +261,38 @@
        "a": "Paryavaran bachana, aane wali peedhi, kheti, paani."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Development",
+       "passage": "Vikas (development) ka matlab alag logon ke liye alag hota hai - kisan ke liye paani, mazdoor ke liye kaam. Vikas ki maap (measure): aay (income), saaksharta, swasthya, aur samanata.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"vikas\" shabd ka arth apne shabdon me likho.",
+         "a": "Vikas (development) ka matlab alag logon ke liye alag hota hai - kisan ke liye paani, mazdoor ke liye kaam."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sabke liye vikas (inclusive growth) hi asli vikas hai.",
+         "a": "Sabke liye vikas (inclusive growth) hi asli vikas hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Aay ke liye kya diya gaya hai?",
+         "a": "paisa"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

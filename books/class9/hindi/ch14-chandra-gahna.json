@@ -15,14 +15,29 @@
    "text": "Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: shaam, chidiya, gaon, kalpana",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Kedarnath Agrawal ki kavita - ________ (evening) ka varnan.",
+     "a": "shaam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: prakriti, shaam aur kalpana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,18 +48,24 @@
    "text": "Shaam ke rang, chidiya aur gaon ka drishya."
   },
   {
-   "type": "p",
-   "text": "Kavi ki aasha aur chintaa."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: shaam, chidiya, gaon, kalpana",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Shaam ke rang, ________ aur gaon ka drishya.",
+     "a": "chidiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha me srishan (creative imagery).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavi ki aasha aur chintaa."
   },
   {
    "type": "p",
@@ -53,16 +74,6 @@
   {
    "type": "p",
    "text": "Vishay: prakriti, shaam aur kalpana."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Kavita me shaam ka varnan kaisa hai?",
-    "Kavi ko kya chintaa hai?",
-    "Chitran likho."
-   ]
   },
   {
    "type": "table",
@@ -90,6 +101,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me shaam ka varnan kaisa hai?",
+    "Kavi ko kya chintaa hai?",
+    "Chitran likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Evening watch",
@@ -106,38 +126,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Kavi, rachna aur alankar",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Gahna",
-     "jewellery"
-    ],
-    [
-     "Ber",
-     "berry/evening time"
-    ],
-    [
-     "Srishan",
-     "creation"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -161,8 +154,38 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Shaam ke rang, chidiya aur gaon ka drishya.\nKaaran (R): Bhasha me srishan (creative imagery).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhasha me srishan (creative imagery).\nKaaran (R): Vishay: prakriti, shaam aur kalpana.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -175,46 +198,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Gahna - jewellery; Ber - berry/evening time; Srishan - creation",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Gahna ka arth kya hai?",
-         "a": "jewellery"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Ber ka arth kya hai?",
-         "a": "berry/evening time"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Is vishay par apna anubhav ya vichaar likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -225,8 +210,48 @@
        "a": "Kaaran ke saath likho - 2-3 bindu do."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Chandra Gahna se Lautati Ber (Kavita)",
+       "passage": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan. Shaam ke rang, chidiya aur gaon ka drishya.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"shaam\" shabd ka arth apne shabdon me likho.",
+         "a": "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: prakriti, shaam aur kalpana.",
+         "a": "Vishay: prakriti, shaam aur kalpana."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Gahna ke liye kya diya gaya hai?",
+         "a": "jewellery"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

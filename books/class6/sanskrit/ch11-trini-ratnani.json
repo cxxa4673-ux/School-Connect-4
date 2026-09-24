@@ -15,12 +15,44 @@
    "text": "Prithivyam Trini Ratnani (Ratna) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"________ trini ratnani\" - prithvi par teen ratna.",
+     "a": "Prithivyam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: mulya, jal-anna sanrakshan aur niti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Prithivyam trini ratnani\" - prithvi par teen ratna."
   },
   {
    "type": "p",
    "text": "Ratna - jal, anna aur subhashit (kehte hain)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ratna - jal, anna aur ________ (kehte hain).",
+     "a": "subhashit"
+    },
+    {
+     "q": "Sahi ya galat batao: Subhashit (achhi baat) mann ko sudhaarti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -122,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -135,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5 line me likho.",
@@ -148,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath ko zor se padho aur rikord karo.",

@@ -119,6 +119,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nadi ka paani kahan kaam aata hai?",
@@ -132,6 +133,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek nadi ki kahani 5 line me likho - shuruaat se ant tak.",

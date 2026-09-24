@@ -127,6 +127,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What are the two secrets in the poem?",
@@ -140,6 +141,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about a surprise you planned for someone.",

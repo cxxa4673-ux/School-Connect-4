@@ -15,18 +15,33 @@
    "text": "Part D - Economics"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: upbhokta, shoshan, shikayat, ISI",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Upbhokta (consumer) wo hai jo cheez khareedta hai - uske paas adhikar hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke 6 adhikar: suraksha, jaankari, chunav, sunwai (hearing), shikayat, aur shiksha.",
+     "a": "Upbhokta"
+    },
+    {
+     "q": "Sahi ya galat batao: Shikayat: 1800-11-4000 (helpline) ya online portal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: upbhokta, shoshan, shikayat, ISI",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ (right to redress): nuksaan ka muavza milna.",
+     "a": "Hakka-e-hukook"
+    },
+    {
+     "q": "Sahi ya galat batao: ISI, AGMARK aur Hallmark jaise chinh (marks) - quality ki pehchaan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +82,6 @@
   {
    "type": "p",
    "text": "Shikayat: 1800-11-4000 (helpline) ya online portal."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Upbhokta ke 3 adhikar likho.",
-    "Consumer court ke 3 sthar likho.",
-    "ISI chinh kya batata hai?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Upbhokta ke 3 adhikar likho.",
+    "Consumer court ke 3 sthar likho.",
+    "ISI chinh kya batata hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Label check",
@@ -123,42 +143,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Suraksha",
-     "nuksaan se bachav"
-    ],
-    [
-     "Jaankari",
-     "sahi soochna"
-    ],
-    [
-     "Chunav",
-     "kya khareedna"
-    ],
-    [
-     "Sunwai",
-     "shikayat suni jaaye"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -200,8 +189,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Upbhokta (consumer) wo hai jo cheez khareedta hai - uske paas adhikar hain.\nKaaran (R): Shikayat: 1800-11-4000 (helpline) ya online portal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Shoshan (exploitation): ghatiya maal, galat daam, milaawat (adulteration), aur jhuthe vade.\nKaaran (R): ISI, AGMARK aur Hallmark jaise chinh (marks) - quality ki pehchaan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Upbhokta ke 6 adhikar: suraksha, jaankari, chunav, sunwai (hearing), shikayat, aur shiksha.\nKaaran (R): Hakka-e-hukook (right to redress): nuksaan ka muavza milna.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Upbhokta ka ek adhikar likho.",
@@ -214,36 +245,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Adhikar: Suraksha - nuksaan se bachav; Jaankari - sahi soochna; Chunav - kya khareedna; Sunwai - shikayat suni jaaye",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Suraksha ka matlab kya hai?",
-         "a": "nuksaan se bachav"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Jaankari ka matlab kya hai?",
-         "a": "sahi soochna"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Adhikar ke aadhaar par adhikar aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Upbhokta ke 6 adhikar likho.",
@@ -254,8 +257,38 @@
        "a": "Label padhna, bill maangna, shikayat karna, taulna, jaankari lena."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Consumer Rights",
+       "passage": "Upbhokta (consumer) wo hai jo cheez khareedta hai - uske paas adhikar hain. Shoshan (exploitation): ghatiya maal, galat daam, milaawat (adulteration), aur jhuthe vade.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"upbhokta\" shabd ka arth apne shabdon me likho.",
+         "a": "Upbhokta (consumer) wo hai jo cheez khareedta hai - uske paas adhikar hain."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Shikayat: 1800-11-4000 (helpline) ya online portal.",
+         "a": "Shikayat: 1800-11-4000 (helpline) ya online portal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Suraksha ke liye kya diya gaya hai?",
+         "a": "nuksaan se bachav"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -15,18 +15,37 @@
    "text": "Plant Growth and Development - NCERT base, apni writing, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: plant growth and development",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vriddhi ki dar: ________ aur geometrical.",
+     "a": "arithmetical"
+    },
+    {
+     "q": "Table dekhkar batao: Auxin ka kaam kya hai?",
+     "a": "tana ki lambai"
+    },
+    {
+     "q": "Sahi ya galat batao: Vernalisation: sardi ka asar phool aane par; dormancy (susupti) bhi ek chunauti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Vriddhi ke charan: vilamb (lag), turant (log) aur sthira (stationary) phase."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: plant growth and development",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Paanch pramukh paudh hormon: auxin, gibberellin, cytokinin, abscisic acid, ethylene."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vriddhi ka maap: lambai, bhaar, ________ se.",
+     "a": "kshetrafal"
+    },
+    {
+     "q": "Sahi ya galat batao: Prakash avdhi-vad (photoperiodism) - podh din/raat ki lambai se phool dete hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +90,6 @@
   {
    "type": "p",
    "text": "Abscisic acid (ABA): vriddhi ko rokti hai - \"stress hormone\"; ethylene: pakna aur jhadna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Paanch hormon likho.",
-    "ABA ko stress hormone kyun?",
-    "Photoperiodism kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -118,6 +133,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paanch hormon likho.",
+    "ABA ko stress hormone kyun?",
+    "Photoperiodism kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Growth log",
@@ -131,46 +155,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Term aur unke karya",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Auxin",
-     "tana ki lambai"
-    ],
-    [
-     "Gibberellin",
-     "lambai aur ankur"
-    ],
-    [
-     "Cytokinin",
-     "koshika vibhajan"
-    ],
-    [
-     "ABA",
-     "vriddhi rok"
-    ],
-    [
-     "Ethylene",
-     "pakna"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+   "type": "h3",
+   "text": "Vriddhi aur vikas me antar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi = aakaar/dravyaman ka badh-na (quantitative); vikas = poora jeevan-chakra ka rupantar (qualitative) - dono saath chalte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vriddhi ke prakar aur maap",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Aap-ghat-ne wali (arithmatic) aur gunaatmak (geometric); maap: lambai, kshetrafal, aayatan, bhaar - relative aur absolute vriddhi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vriddhi ka vigyan (growth curve)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sigmoid (S) vakra: lag phase (dheemi), log/exponential phase (tez), stationary phase - isse fasal ki kaat-intelligence tay hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vibhedan (differentiation), vyatkram (dedifferentiation) aur punarvibhedan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Cortex se pericycle (vyatkram) aur phir secondary xylem (punarvibhedan) - poudhon me plastistyabhi (plasticity) hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vriddhi karak padarth (PGR): auxin, gibberellin",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Auxin (IAA): cell lambai aur phototropism; Gibberellin: stano ki lambai aur beej ke ankurann ke liye.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Cytokinin, ethylene aur ABA",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Cytokinin: koshika vibhajan; Ethylene: fal pakna; Abscisic acid: sookhe me stomata band - stress hormone.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Photoperiodism aur vernalisation",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Din-raat ke anupat se pushp (short day/long day plants); thand ka anubhav (vernalisation) se hi gehoon ke beej anter dete hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Vriddhi aur vikas me antar, Vriddhi ke prakar aur maap, Vriddhi ka vigyan (growth curve), Vibhedan (differentiation), vyatkram (dedifferentiation) aur punarvibhedan, Vriddhi karak padarth (PGR): auxin, gibberellin, Cytokinin, ethylene aur ABA - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -221,13 +292,51 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Vriddhi ke 3 charan likho.",
-       "a": "Lag, log, stationary."
+       "q": "Abhikathan (A): Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra.\nKaaran (R): Cortex se pericycle (vyatkram) aur phir secondary xylem (punarvibhedan) - poudhon me plastistyabhi (plasticity) hoti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
+      {
+       "q": "Abhikathan (A): Vriddhi ki dar: arithmetical aur geometrical.\nKaaran (R): Sigmoid (S) vakra: lag phase (dheemi), log/exponential phase (tez), stationary phase - isse fasal ki kaat-intelligence tay hoti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vriddhi ka maap: lambai, bhaar, kshetrafal se.\nKaaran (R): Vriddhi ke charan: vilamb (lag), turant (log) aur sthira (stationary) phase.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
       {
        "q": "Vernalisation kya hai?",
        "a": "Sardi ka phool aane par prabhav."
@@ -239,63 +348,66 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Hormon: Auxin - tana ki lambai; Gibberellin - lambai aur ankur; Cytokinin - koshika vibhajan; ABA - vriddhi rok",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Auxin ka kaam kya hai?",
-         "a": "tana ki lambai"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Gibberellin ka kaam kya hai?",
-         "a": "lambai aur ankur"
-        },
-        {
-         "label": "(c)",
-         "q": "Table me ABA ke baad kaun sa hormon aata hai?",
-         "a": "Ethylene"
-        },
-        {
-         "label": "(d)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Hormon ke aadhaar par hormon aur kaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ghar me rakhe podhe ki vriddhi 1 hafte tak naapo aur likho.",
-       "a": "Apne shabdon me likho: Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra. Vriddhi ki dar: arithmetical aur geometrical."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Paanch paudh hormon aur unka kaam likho.",
-       "a": "Auxin, gibberellin, cytokinin, ABA, ethylene."
+       "q": "Vriddhi ke 3 charan likho.",
+       "a": "Lag, log, stationary."
       },
       {
        "q": "Vriddhi ko prabhavit karne wale kaarak likho (5 line).",
        "a": "Prakash, paani, taap, khanij, hormon."
       }
      ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paanch paudh hormon aur unka kaam likho.",
+       "a": "Auxin, gibberellin, cytokinin, ABA, ethylene."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Plant Growth and Development",
+       "passage": "Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra. Vriddhi ki dar: arithmetical aur geometrical.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Abscisic acid (ABA): vriddhi ko rokti hai - \"stress hormone\"; ethylene: pakna aur jhadna.",
+         "a": "Abscisic acid (ABA): vriddhi ko rokti hai - \"stress hormone\"; ethylene: pakna aur jhadna."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Auxin ke liye kya diya gaya hai?",
+         "a": "tana ki lambai"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me rakhe podhe ki vriddhi 1 hafte tak naapo aur likho.",
+       "a": "Apne shabdon me likho: Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra. Vriddhi ki dar: arithmetical aur geometrical."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

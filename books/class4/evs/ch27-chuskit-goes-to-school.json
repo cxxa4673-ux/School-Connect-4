@@ -11,12 +11,44 @@
  "chapterTitle": "Chuskit Goes to School",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chhoti umar me ek ________ me uske pair chalne band ho gaye.",
+     "a": "durghatna"
+    },
+    {
+     "q": "ramp kya hai? Apne shabdon me likho.",
+     "a": "Gaon ke logon ne milkar uske liye ek ramp aur saaf raasta banaya."
+    },
+    {
+     "q": "Sahi ya galat batao: Ab Chuskit school jaati hai, dost banati hai aur apne sapne dekhti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Chuskit wheelchair par hai - par uske sapne bade hain!"
   },
   {
    "type": "p",
    "text": "Chuskit Ladakh me rehti hai. Chhoti umar me ek durghatna me uske pair chalne band ho gaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pehle wo school nahi ja paati thi kyunki raste me ________ aur patthar the.",
+     "a": "seerhiyan"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -94,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Chuskit ko pehle kis cheez se dikkat thi?",
@@ -107,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne school me ek divyang dost ki madad ke liye 3 kaam likho.",

@@ -15,16 +15,6 @@
    "text": "Psychology (Manovigyan) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: psychology (manovigyan)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Manovigyan - mann (mind) aur vyavhaar (behaviour) ka vigyan."
   },
@@ -41,16 +31,6 @@
    "text": "Sansan (sensation), pratyaksh (perception), smriti (memory)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: psychology (manovigyan)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Buddhi (intelligence) - IQ aur uski maap."
   },
@@ -65,17 +45,6 @@
   {
    "type": "p",
    "text": "Manav vikas (human development) - bachpan se buzurgi tak."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Psychology kya padhti hai?",
-    "IQ kya hai?",
-    "Learning ke 2 siddhant likho?",
-    "10 shabd 1 min dekho, phir likho - kitne yaad rahe?"
-   ]
   },
   {
    "type": "p",
@@ -111,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Psychology kya padhti hai?",
+    "IQ kya hai?",
+    "Learning ke 2 siddhant likho?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Memory test",
@@ -124,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Observation",
-     "dekh kar samajhna"
-    ],
-    [
-     "Experiment",
-     "niyantran ke saath"
-    ],
-    [
-     "Survey",
-     "bade samuh se poochhna"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -206,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Manovigyan - mann (mind) aur vyavhaar (behaviour) ka vigyan.\nKaaran (R): Siksha (learning) ke siddhant: conditioning, reinforcement.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mann ke star: chetna (conscious), avchetna (subconscious).\nKaaran (R): Manovigyan ke upyog: shiksha, swasthya, aur vyavsay.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Manovigyan ki vidhiyaan: observation, experiment, case study, survey.\nKaaran (R): Sansan (sensation), pratyaksh (perception), smriti (memory).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Sensation aur perception me farak.",
@@ -224,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Vidhi: Observation - dekh kar samajhna; Experiment - niyantran ke saath; Survey - bade samuh se poochhna",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Observation ka kaam kya hai?",
-         "a": "dekh kar samajhna"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Experiment ka kaam kya hai?",
-         "a": "niyantran ke saath"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Vidhi ke aadhaar par vidhi aur kaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne ek din ka mood chart banao (subah, dopahar, shaam, raat).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Manovigyan ki 3 vidhiyaan likho aur samjhao.",
@@ -278,8 +233,44 @@
        "a": "Neend, chinta, gussa, bhookh."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Psychology (Manovigyan)",
+       "passage": "Manovigyan - mann (mind) aur vyavhaar (behaviour) ka vigyan. Mann ke star: chetna (conscious), avchetna (subconscious).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Manav vikas (human development) - bachpan se buzurgi tak.",
+         "a": "Manav vikas (human development) - bachpan se buzurgi tak."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Observation ke liye kya diya gaya hai?",
+         "a": "dekh kar samajhna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ek din ka mood chart banao (subah, dopahar, shaam, raat).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

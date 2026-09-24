@@ -15,6 +15,22 @@
    "text": "Unit 1 - Wit and Wisdom"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yeh kahani ek ________ aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai.",
+     "a": "engineer"
+    },
+    {
+     "q": "Sahi ya galat batao: Yehi sabak aage chalkar us engineer ki pehchaan ban gaya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Ek boodha mazdoor Rahim chacha kaam karte waqt bola - \"Babuji, poora din dhoop me kaam karo, ek baar cement ka hisaab bagal me dekho.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek naya ________ sheher ke pul ka kaam dekhte aaya.",
+     "a": "engineer"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne seekha - \"Khaooshta hisaab (concrete example)\" sab kuch nahi hota; zameeni tajurba bhi zaroori hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Tajurba\" ka angrezi shabd kya hai?",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Kitaab aur tajurba dono zaroori hain\" - 5 line likho.",

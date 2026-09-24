@@ -11,12 +11,44 @@
  "chapterTitle": "No Place for Us?",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek gaon me log ________ ghar me rehte the.",
+     "a": "kachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Sarkar ne unhe ek naya ghar diya - par bahut door, jahan kaam nahi tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Jinka ghar gir gaya - unka kya hua?"
   },
   {
    "type": "p",
    "text": "Ek gaon me log kachche ghar me rehte the. Ek badi baarish me gaon ke ghar gir gaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek badi ________ me gaon ke ghar gir gaye.",
+     "a": "baarish"
+    },
+    {
+     "q": "Sahi ya galat batao: Wahan paani, school aur clinic ki suvidha nahi thi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -94,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Suvidha ke 3 udaharan likho.",
@@ -107,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ilaake ki ek kami likho aur uska hal sujhaao - 4 line.",

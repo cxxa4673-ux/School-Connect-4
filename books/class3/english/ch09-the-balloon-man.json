@@ -19,6 +19,22 @@
    "text": "The balloon man comes down our street"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ man comes down our street",
+     "a": "balloon"
+    },
+    {
+     "q": "Sahi ya galat batao: the one that shines just like the sun!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "with balloons like candy sweet."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "shiny balloons for me and you."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: with ________ like candy sweet.",
+     "a": "balloons"
+    },
+    {
+     "q": "Sahi ya galat batao: Please, balloon man, give me one -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Name four colours of balloons in the poem.",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write four lines about your favourite balloon.",

@@ -15,24 +15,29 @@
    "text": "Dhatu aur adhatu - gun, abhikriya aur dhatukarma."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 1 - Chemical Substances: 25 marks ka bhaag",
+   "marks": "2-3 sawaal: 1 MCQ + ek 2/3-ank aur aksar ek case study (amphoteric oxides, ionic yogik, dhatu-nishkarshan)",
+   "asked": "Dhatu/non-metal ke gun, ionic bonding, reactivity series, nishkarshan, mishradhatu (alloy), corrosion",
+   "tip": "Table se padho - dhatu/non-metal ke gun aur reactive series ka table gine hue ank ka kaam deta hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, assertion-reason, dhatu/adhhatu ke gun, amlagni shreni, case study ke prashn aate hain.",
-    "Zaroori: kriyashilta shreni (reactivity series), aaynik (ionic) aur sahay-sanyojak (covalent) bandh, dhatu nisksharan, sangksharan (corrosion) aur mishradhatu",
-    "Board me marks: 7-8"
+    {
+     "q": "Khaali sthaan bharo: Dhatu ke gun: chamakdaar, ________ (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar.",
+     "a": "aaghaatvardhiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Dhatu me milaakar mishradhatu (alloy) banate hain - steel (Fe+C), brass (Cu+Zn), bronze (Cu+Sn), solder (Pb+Sn) - mazboot aur jang se bachav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "lines": [
-    [
-     "Unit",
-     "Unit I - Chemical Substances: Nature and Behaviour"
-    ],
-    [
-     "Marks in paper",
-     "7-8"
-    ]
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -47,17 +52,24 @@
    "text": "Dhatu ke rasayanik gun: dhatu + oxygen -> dhatu oxaij (jaise 4Na + O2 -> 2Na2O); kuch dhatu paani se abhikriya karte hain (Na, K), kuch bhaap se (Fe), kuch kisi se nahi (Cu, Ag, Au)."
   },
   {
-   "type": "p",
-   "text": "Kriyashilta shreni (reactivity series): K > Na > Ca > Mg > Al > Zn > Fe > Pb > Cu > Hg > Ag > Au - isse jyada kriyashil dhatu kam kriyashil ko hatata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Dhatu aur adhatu me paanch farak likho.",
-    "Tumhare ghar me vidyut ke taaron me copper kyun use hota hai?"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Adhatu: chamak bhinn, bhaurbhur (brittle), ________ ke kuch Galat, apwaad - carbon ke allotrope graphite bijli ka suvaahak.",
+     "a": "taap-bijli"
+    },
+    {
+     "q": "Sahi ya galat batao: Dhatukarma: ayask ka sadhan (concentration), bhoona (roasting) ya jalaana (calcination), apchayan (reduction), shuddhikaran (electrolysis).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kriyashilta shreni (reactivity series): K > Na > Ca > Mg > Al > Zn > Fe > Pb > Cu > Hg > Ag > Au - isse jyada kriyashil dhatu kam kriyashil ko hatata hai."
   },
   {
    "type": "p",
@@ -70,15 +82,6 @@
   {
    "type": "p",
    "text": "Dhatu me milaakar mishradhatu (alloy) banate hain - steel (Fe+C), brass (Cu+Zn), bronze (Cu+Sn), solder (Pb+Sn) - mazboot aur jang se bachav."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Sangksharan (corrosion) rokne ke teen tarike batao.",
-    "Kya graphite ki vidyut chalakta iska apwaad hai? Kaise?"
-   ]
   },
   {
    "type": "table",
@@ -147,60 +150,110 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "mistake",
+   "type": "mistakes",
    "title": "Yahan galti hoti hai",
    "items": [
-    "Sodium aur potassium ko paani ke saath likhna - ye aag/sphota dete hain, upay bhi likho.",
-    "Covalent aur ionic bandh me confuse hona - metal + non-metal = ionic, non-metal + non-metal = covalent.",
-    "Galvanisation aur electroplating ek maan lena - galvanisation me zinc ki parat chips (dip) se hoti hai."
-   ]
+    "Dhatu ke saare gun ek hi line me likh dena - exam me at least 4 gun (chamek, tarwad, aaghat-sthithi, aushmiya-vidyut chalakta) likhna chahiye.",
+    "Ionic bond me electron ka adan-pradan aur coulombic attraction dono likhna zaroori hai - sirf \"electron transfer\" likhne se poora ank nahi milta.",
+    "Reactif series me H2 ka sthan bhool jaana - H2 se upar wali dhatuyein HCl/H2SO4 se hydrogen nikaal deti hain, neeche wali nahi.",
+    "Alloy ke naam aur unke ghatak theek na likhna: brass = Cu + Zn, bronze = Cu + Sn, solder = Pb + Sn.",
+    "Non-metal ka \"chamak\" aur \"vidyut chalakta\" ek jaisa maan lena - graphite vidyut ka chalak hai, heera nahi."
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formulae aur definitions",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Dhatu + O2 -> dhatu oxide   (4Na + O2 -> 2Na2O)",
+    "Dhatu + paani -> hydroxide + H2   (2Na + 2H2O -> 2NaOH + H2)",
+    "Dhatu + acid -> salt + H2   (Zn + 2HCl -> ZnCl2 + H2)",
+    "Amphoteric oxide: Al2O3, ZnO (acid aur base dono se)",
+    "Thermit: Fe2O3 + 2Al -> 2Fe + Al2O3",
+    "Ionic yogik: Na (2,8,1) + Cl (2,8,7) -> Na+ Cl-",
+    "Alloy: brass Cu+Zn, bronze Cu+Sn, solder Pb+Sn, steel Fe+C"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
     [
-     "Kriyashilta shreni",
-     "K > Na > Ca > Mg > Al > Zn > Fe > Pb > Cu > Ag > Au"
+     "Dhatu ke gun",
+     "chamek, tarwad, aaghat-sthithi, aushmiya-vidyut chalak, sonorous"
     ],
     [
-     "Amlagni kya hai",
-     "React karne ke liye tayyar nahi (Au, Pt)"
+     "Non-metal ke gun",
+     "bhurbhura, kam ghanatva, kharab chalak (graphite apwaad), brittleness"
     ],
     [
-     "Ionic bandh",
-     "Dhatu + adhatu, unchi galnank, suchalak (galit avastha)"
+     "Metal + water",
+     "Na/K bahut kriyashil, Mg bhaap se, Fe/Al acid se, Cu/Au se nahi"
     ],
     [
-     "Covalent bandh",
-     "Adhatu + adhatu, kam galnank, kushalak"
+     "Reactivity series",
+     "K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Hg > Ag > Au"
     ],
     [
-     "Mishradhatu",
-     "Dhatu me dhatu mila kar - jaise stainless steel, brass"
+     "Ionic bond",
+     "electron transfer + electrostatic attraction - strong bond, high m.p."
     ],
     [
-     "Amalgam",
-     "Dhatu + para (mercury)"
+     "Nishkarshan",
+     "sulphide/oxide ko carbon se reduce karna (roasting/calcination)"
+    ],
+    [
+     "Amphoteric",
+     "Al2O3, ZnO - acid aur base dono ke saath salt"
+    ],
+    [
+     "Aqua regia",
+     "3 HCl : 1 HNO3 - sona ghul jaata hai"
+    ],
+    [
+     "Alloy",
+     "dhatu me doosre tatva milakar gun badhana (stainless steel, brass)"
+    ],
+    [
+     "Corrosion",
+     "loha par jang; rokne ke liye paint/galvanisation/alloy"
     ]
-   ]
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har answer me udaharan likho - \"jaise aluminium ka oxide (Al2O3)\" - aur reactivity series yaad rakho, isse aadhe prashn ban jaate hain."
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Ek dhatu \"X\" hawa me jal kar safed rang ka churn banati hai, jo paani me ghul kar halka kshareeya ghol deti hai. X kaun hai? Samikaran likho.",
+     "a": "Magnesium: 2Mg + O2 -> 2MgO; MgO + H2O -> Mg(OH)2 (kshareeya).",
+     "marks": 3
+    },
+    {
+     "q": "(a) Ionic yogik ke do gun likho. (b) Ionic yogik ka melting point zyada kyun hota hai?",
+     "a": "(a) Sthai, kshareeya/dravyein me ghulne wale, kristallin. (b) Ions ke beech strong electrostatic attraction hota hai - todne ke liye zyada energy chahiye.",
+     "marks": 2
+    },
+    {
+     "q": "Aluminium ka oxide amphoteric hai - ek udaharan se samjhao.",
+     "a": "Al2O3 + 6HCl -> 2AlCl3 + 3H2O (acid); Al2O3 + 2NaOH -> 2NaAlO2 + H2O (base). Isliye ye dono ke saath kriyakriya karta hai.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -251,85 +304,38 @@
      ]
     },
     {
-     "name": "Section B. Assertion-Reason",
-     "marks": "1",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
      "type": "ar",
      "items": [
       {
-       "q": "Assertion (A): Sodium ko kerosene me rakha jaata hai.   Reason (R): Sodium hawa aur nami ke saath turant kriyakriya karke aag pakad sakta hai.",
+       "q": "Abhikathan (A): Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar.\nKaaran (R): Dhatukarma: ayask ka sadhan (concentration), bhoona (roasting) ya jalaana (calcination), apchayan (reduction), shuddhikaran (electrolysis).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
-        "Dono galat hain"
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Assertion (A): Aaynik yugm vidyut ka suchalak hota hai (galit/gholit avastha me).   Reason (R): Aaynik yugm me ionon ki gati ke karan aavesh chalta hai, isliye ye suchalak hai.",
+       "q": "Abhikathan (A): Dhatukarma: ayask ka sadhan (concentration), bhoona (roasting) ya jalaana (calcination), apchayan (reduction), shuddhikaran (electrolysis).\nKaaran (R): Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
-        "Dono galat hain"
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
-      },
-      {
-       "q": "Assertion (A): Copper ki bartan par hara rang ki parat basic copper carbonate hai.   Reason (R): Copper nami aur CO2 ke saath kriyakriya karke basic copper carbonate banata hai.",
-       "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
-        "A sahi hai, R galat hai",
-        "Dono galat hain"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Assertion (A): Adhatu vidyut ke kushalak hote hain.   Reason (R): Adhatu me mukta electron nahi hote (graphite ek apwaad hai).",
-       "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
-        "A sahi hai, R galat hai",
-        "Dono galat hain"
-       ],
-       "answer": 2
-      }
-     ],
-     "instruction": "Dono kathan padho aur sahi vikalp chuno."
-    },
-    {
-     "name": "Section C. Bahut chhote uttar",
-     "marks": "1",
-     "items": [
-      {
-       "q": "Kriyashilta shreni me sabse upar kaun sa dhatu hai?",
-       "a": "Potassium (K) - sabse kriyashil."
-      },
-      {
-       "q": "Ek aisa dhatu ka naam likho jo amalagni se safalta prapt karta hai.",
-       "a": "Sona (Au) - inert hai."
-      },
-      {
-       "q": "Metal oxide ki prakriti kya hoti hai?",
-       "a": "Kshareeya (basic) - jaise Na2O."
+       "answer": 1,
+       "type": "ar"
       }
      ]
     },
     {
-     "name": "Section D. Sankhyatmak prashn",
-     "marks": "2-3",
-     "items": [
-      {
-       "q": "Al2O3 ka vidyut apan karke 5.4 g Al prapt karne ke liye kitne mole electron chahiye? (Al = 27)",
-       "a": "5.4 g Al = 0.2 mol; Al3+ + 3e- -> Al, isliye 0.6 mol electron chahiye."
-      }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
-    },
-    {
-     "name": "Section E. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Kriyashilta shreni kya batati hai?",
@@ -346,83 +352,8 @@
      ]
     },
     {
-     "name": "Section F. Laghu uttariya prashn",
-     "marks": "3",
-     "items": [
-      {
-       "q": "Dhatu ke chaar saamaanya gun likho aur batao ki in me se kaun sa gun adhatu me nahi hota.",
-       "a": "Chamak, tanav, tatvapan, vidyut-chalak. Adhatu me tatvapan aur vidyut-chalak nahi hota."
-      },
-      {
-       "q": "Ionic bandh ke do gun likho aur batao ki ye kaise banta hai.",
-       "a": "Dhatu electron deta hai aur adhatu leta hai - bane ion apas me aakarshit hote hain. Gun: unchi galnank, vidyut suchalak (pighli/gholi avastha me)."
-      },
-      {
-       "q": "Thermit abhikriya kya hai? Samikaran likho aur uske do upyog batao.",
-       "a": "Fe2O3 + 2Al -> 2Fe + Al2O3 + ushma. Upyog: railway patari jodna, dhatu ka vikiran/welding."
-      }
-     ]
-    },
-    {
-     "name": "Section G. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Ek vidyarthi ne do beaker liye. Pehle beaker me copper sulphate ka ghol aur doosre me zinc sulphate ka ghol rakh kar dono me zinc ke tukde daale. Pehle beaker me ghol ka rang halka pad gaya.",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Zinc ko CuSO4 me daalne par kya bana?",
-         "a": "ZnSO4 (safed/colourless) aur Cu dhatu jama hui."
-        },
-        {
-         "label": "(b)",
-         "q": "Doosre beaker me koi abhikriya kyun nahi hui?",
-         "a": "Zinc, zinc se kam kriyashil nahi hai - same dhatu ka replacement nahi hota."
-        },
-        {
-         "label": "(c)",
-         "q": "Kriyashilta shreni ke aadhaar par batao ki zinc copper ko hatata hai ya nahi.",
-         "a": "Haan - zinc copper se zyada kriyashil hai, isliye CuSO4 se copper hatata hai."
-        },
-        {
-         "label": "(d)",
-         "q": "Is abhikriya ka samikaran likho.",
-         "a": "Zn(s) + CuSO4(aq) -> ZnSO4(aq) + Cu(s)."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section H. Prayog / practical adharit prashn",
-     "marks": "2-3",
-     "items": [
-      {
-       "q": "Sodium metal ko tel me kyun rakha jaata hai?",
-       "a": "Hawa, nami aur oxygen se bachane ke liye (warna aag pakad lega)."
-      }
-     ]
-    },
-    {
-     "name": "Section I. Kaushal (competency) adharit prashn",
-     "marks": "4",
-     "items": [
-      {
-       "q": "Tumhe ek bartan chahiye jo khatti (sour) cheezein rakhe aur jang na lage. Kaun sa dhatu chunoge?",
-       "a": "Stainless steel ya aluminium - ye aml se kam kriyakriya karte hain aur jang nahi lagti."
-      },
-      {
-       "q": "Loha par galvanisation ki parat tootne par bhi loha bach jaata hai - kyun?",
-       "a": "Zinc pehle oxidise hota hai (sacrificial protection) - isliye loha toota bhi chalta hai."
-      }
-     ]
-    },
-    {
-     "name": "Section J. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Dhatu abhikriya ke 3 samikaran likho (paani, oxygen, acid ke saath).",
@@ -437,8 +368,52 @@
        "a": "Uchch gala/uchch kvaathankan, paani me ghulansheel, pighli avastha me chalak, bhaurbhur - NaCl."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Metals and Non-metals",
+       "passage": "Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar. Adhatu: chamak bhinn, bhaurbhur (brittle), taap-bijli ke kuch Galat, apwaad - carbon ke allotrope graphite bijli ka suvaahak.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"dhatu\" shabd ka arth apne shabdon me likho.",
+         "a": "Dhatu ke gun: chamakdaar, aaghaatvardhiya (malleable), taraasya (ductile), taap-bijli ke suvaahak, khanakdaar."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Dhatu me milaakar mishradhatu (alloy) banate hain - steel (Fe+C), brass (Cu+Zn), bronze (C",
+         "a": "Dhatu me milaakar mishradhatu (alloy) banate hain - steel (Fe+C), brass (Cu+Zn), bronze (Cu+Sn), solder (Pb+Sn) - mazboot aur jang se bachav."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sona/Platinum ke liye kya diya gaya hai?",
+         "a": "nahi"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek dhatu X paani se abhikriya karta hai aur gas nikalta hai. X kya ho sakta hai? Kaaran likho.",
+       "a": "Na ya K - ye atyant kriyashil dhatu hain aur H2 nikaalte hain."
+      },
+      {
+       "q": "Kyun bijli ke taar me taamba aur aluminium use karte hain?",
+       "a": "Dono achhe chalak hain, halke aur sasti bhi."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -15,6 +15,22 @@
    "text": "Aankhein ho to duniya kitni rangeen lagti hai - ek anokha soch!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: On the second day she would see the world of nature - ________, birds, leaves, the sea.",
+     "a": "sunrise"
+    },
+    {
+     "q": "Sahi ya galat batao: Then every ordinary day becomes a precious gift.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "The writer imagines: if she got only three days to see the world, what would she look at?"
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "On the second day she would see the world of nature - sunrise, birds, leaves, the sea."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: On the third day she would watch daily life - streets, shops, ________ and people at work.",
+     "a": "markets"
+    },
+    {
+     "q": "Sahi ya galat batao: She asks us to look at everything as if we would soon lose our sight.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -106,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What does the writer mean by \"three days to see\"?",
@@ -119,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "If you had three days to hear, what would you listen to? 5 lines.",

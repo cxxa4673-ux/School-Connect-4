@@ -15,18 +15,33 @@
    "text": "Haloalkanes and Haloarenes - board pattern: concept + equation + numerical."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: haloalkanes and haloarenes",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Haloalkane (alkyl halide) - R-X; haloarene - Ar-X."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (alkyl halide) - R-X; haloarene - Ar-X.",
+     "a": "Haloalkane"
+    },
+    {
+     "q": "Sahi ya galat batao: Polyhalogen ka upyog: anaesthesia (chloroform), pesticide (DDT), refrigerant (freon).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +56,24 @@
    "text": "SN1 aur SN2 kriya-vidhi (reaction mechanism) - kram aur stereo chemistry."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: haloalkanes and haloarenes",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Haloarene kam kriya-sheel kyun - resonance aur C-X bond ka dridhta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: SN1 aur SN2 ________ (reaction mechanism) - kram aur stereo chemistry.",
+     "a": "kriya-vidhi"
+    },
+    {
+     "q": "Sahi ya galat batao: DDT aur freons ka paryavaran par prabhav - ozone hole aur biomagnification.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +86,6 @@
   {
    "type": "p",
    "text": "Polyhalogen compounds: CHCl3 (chloroform), CHI3 (iodoform), CCl4, DDT, freons."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "SN1 aur SN2 me farak?",
-    "Haloarene kam kriya-sheel kyun?",
-    "Freon ka nuksaan?"
-   ]
   },
   {
    "type": "p",
@@ -114,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "SN1 aur SN2 me farak?",
+    "Haloarene kam kriya-sheel kyun?",
+    "Freon ka nuksaan?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Antiseptic check",
@@ -127,42 +147,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "SN1",
-     "ek anak (unimolecular)"
-    ],
-    [
-     "SN2",
-     "do anak (bimolecular)"
-    ],
-    [
-     "Elimination",
-     "alkene banna"
-    ],
-    [
-     "Grignard",
-     "Mg ke saath reagent"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+   "type": "h3",
+   "text": "Haloalkane aur haloarene ka parichay",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Haloalkane: sp3 karbon par halogen (R-X); haloarene: benzene ring par halogen (Ar-X) - dono me bond ki prakriti alag.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Naamkaran aur vargikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Alkyl halide (1, 2, 3 degree), allylic, benzylic, vinylic aur aryl halide; IUPAC naam me halogen ko halo likhte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "SN1 aur SN2 abhikriya ke mechanism",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "SN2: ek kadam, ek saath (primary, strong nucleophile) - ulta (inversion) hota hai. SN1: do kadam, carbocation (tertiary) - racemisation hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Haloarene ki khaas abhikriyaayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Haloarene pradayan (nucleophilic substitution) kam karta hai kyunki arene bond sthir hota hai; yeh kaaran aur kathan board me poochha jaata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Grignard abhikarmak (reagent)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "R-MgX; paani ke saath turant alkane banata hai - isliye sookhe aather me banate hain; aldehyde/ketone se alcohol banata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rasayanik abhikriyaayein aur upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kramik (substitution), viyojan (elimination), Wurtz aur Finkelstein abhikriya; chloroform, DDT, CFC aur unka paryavaran prabhav.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bharat me haloalkane ka upyog aur khatra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Freon (CFC) ozone layer todte hain; DDT bio-magnification karta hai; aadhunik dawa aur plastic ke nirman me solvent ke roop me upyog.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Haloalkane aur haloarene ka parichay, Naamkaran aur vargikaran, SN1 aur SN2 abhikriya ke mechanism, Haloarene ki khaas abhikriyaayein, Grignard abhikarmak (reagent), Rasayanik abhikriyaayein aur upyog - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -213,8 +284,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Haloalkane (alkyl halide) - R-X; haloarene - Ar-X.\nKaaran (R): SN1: do kadam, carbocation (tertiary) - racemisation hoti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Nomenclature: chloroethane, 2-bromopropane, chlorobenzene.\nKaaran (R): SN2: ek kadam, ek saath (primary, strong nucleophile) - ulta (inversion) hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Banane ke tarike: alcohol se (HX, PCl3, SOCl2) aur alkane se (free radical).\nKaaran (R): SN1 aur SN2 kriya-vidhi (reaction mechanism) - kram aur stereo chemistry.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Iodoform test kya batata hai?",
@@ -231,46 +344,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kriya: SN1 - ek anak (unimolecular); SN2 - do anak (bimolecular); Elimination - alkene banna; Grignard - Mg ke saath reagent",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar SN1 ka matlab kya hai?",
-         "a": "ek anak (unimolecular)"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar SN2 ka matlab kya hai?",
-         "a": "do anak (bimolecular)"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kriya ke aadhaar par kriya aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Fridge/freon ka paryavaran par asar - 4 line.",
-       "a": "Ozone layer ka nuksaan."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "SN1 aur SN2 ki karyavidhi samjhao (6 line).",
@@ -279,14 +354,56 @@
       {
        "q": "Haloarene kam kriya-sheel kyun - 5 line likho.",
        "a": "Resonance, C-X bond ka partial double character."
-      },
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
       {
        "q": "DDT ka paryavaran par prabhav likho.",
        "a": "Biomagnification, kilk (species) par asar."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Haloalkanes and Haloarenes",
+       "passage": "Haloalkane (alkyl halide) - R-X; haloarene - Ar-X. Nomenclature: chloroethane, 2-bromopropane, chlorobenzene.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Polyhalogen compounds: CHCl3 (chloroform), CHI3 (iodoform), CCl4, DDT, freons.",
+         "a": "Polyhalogen compounds: CHCl3 (chloroform), CHI3 (iodoform), CCl4, DDT, freons."
+        },
+        {
+         "q": "Table ke aadhaar par batao: SN1 ke liye kya diya gaya hai?",
+         "a": "ek anak (unimolecular)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Fridge/freon ka paryavaran par asar - 4 line.",
+       "a": "Ozone layer ka nuksaan."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

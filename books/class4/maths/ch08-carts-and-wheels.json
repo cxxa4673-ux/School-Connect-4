@@ -11,8 +11,40 @@
  "chapterTitle": "Carts and Wheels",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ gol hone se gaadi chalna aasan hota hai.",
+     "a": "Pahiye"
+    },
+    {
+     "q": "Sahi ya galat batao: Gol ke kendra se kinare tak ki doori sab jagah barabar hoti hai - isi liye gaadi seedhi chalti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Gaadi ke pahiye gol kyun hote hain - chalo pata karein!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kone wale pahiye se chalna ________ hota hai.",
+     "a": "mushkil"
+    },
+    {
+     "q": "Sahi ya galat batao: Har pahiye ka ek kendra (centre) hota hai, jahan dhaara (axle) lagta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -90,6 +122,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do pahiye wali gaadi ka naam likho.",
@@ -103,6 +136,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek rickshaw ke 3 pahiye hain. 5 rickshaw me kitne pahiye honge? Kaise nikala - likho.",

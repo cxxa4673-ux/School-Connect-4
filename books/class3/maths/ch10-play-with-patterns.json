@@ -91,6 +91,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "20, 19, 18, ___, ___",
@@ -104,6 +105,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek pattern banao jisme har number pehle se 3 zyada ho.",
@@ -113,6 +115,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Square numbers ke pattern me 25 ke baad kya aayega?",

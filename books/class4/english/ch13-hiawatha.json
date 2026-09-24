@@ -15,12 +15,44 @@
    "text": "Hiawatha jangal ki sabki bhasha samajhta tha!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: who lived where tall ________ smiled.",
+     "a": "pine-trees"
+    },
+    {
+     "q": "Sahi ya galat batao: and loved the forest like his mother.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Hiawatha was a little child"
   },
   {
    "type": "p",
    "text": "who lived where tall pine-trees smiled."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He learnt the ________ of every bird,",
+     "a": "language"
+    },
+    {
+     "q": "Sahi ya galat batao: He knew the names of stars and leaves,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Where did Hiawatha live?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Why should we love trees? Write 4 lines.",

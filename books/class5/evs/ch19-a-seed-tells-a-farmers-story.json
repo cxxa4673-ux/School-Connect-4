@@ -11,12 +11,44 @@
  "chapterTitle": "A Seed tells a Farmer's Story",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek beej ka kehna hai: \"Main ek ________ me band thi.",
+     "a": "dibbe"
+    },
+    {
+     "q": "Sahi ya galat batao: Uske baad wo doosra beej kharidne gaya - aur phir wahi kahani shuru hui.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Ek beej ki zubani - kisan ki mehnat ki kahani!"
   },
   {
    "type": "p",
    "text": "Ek beej ka kehna hai: \"Main ek dibbe me band thi. Ek kisan ne mujhe kharida.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Usne mitti ________ ki, mujhe boya aur paani diya.",
+     "a": "taiyar"
+    },
+    {
+     "q": "Sahi ya galat batao: Kabhi fasal kharab ho gayi to usne dobara lagayi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -94,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kisan ki 3 mehnatein likho.",
@@ -107,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisan ki madad ke liye tum kya kar sakte ho? 4 line likho.",

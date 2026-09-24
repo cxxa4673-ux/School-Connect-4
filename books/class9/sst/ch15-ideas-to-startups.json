@@ -15,18 +15,37 @@
    "text": "Vichaar se ustaad - startup kaise banta hai!"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: startup, entrepreneur, business plan, MSME",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai.",
+     "a": "Startup"
+    },
+    {
+     "q": "Table dekhkar batao: Vichaar ka udaharan kya hai?",
+     "a": "naya product"
+    },
+    {
+     "q": "Sahi ya galat batao: Fail hona bhi seekhna hai - phir sudhaar kar aage badho.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: startup, entrepreneur, business plan, MSME",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ wo hota hai jo jokhim (risk) le kar naya kaam shuru karta hai.",
+     "a": "Entrepreneur"
+    },
+    {
+     "q": "Sahi ya galat batao: Creative destruction: purani takneek ki jagah nayi kareeb - jaise taxi ki jagah app cab.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Digital India ne UPI, mobile aur internet se chhote vyapariyon ko bazaar diya."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Startup kya hota hai?",
-    "Business plan me kya likha jaata hai?",
-    "Make in India kya karta hai?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Startup kya hota hai?",
+    "Business plan me kya likha jaata hai?",
+    "Make in India kya karta hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "My startup",
@@ -127,42 +151,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Vichaar",
-     "naya product"
-    ],
-    [
-     "Punji",
-     "paisa, mashin"
-    ],
-    [
-     "Shram",
-     "team ka kaam"
-    ],
-    [
-     "Bazaar",
-     "grahak kaun"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -204,13 +197,51 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Kaarak ke 3 naam likho.",
-       "a": "Punji, shram, vichaar."
+       "q": "Abhikathan (A): Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai.\nKaaran (R): Fail hona bhi seekhna hai - phir sudhaar kar aage badho.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
+      {
+       "q": "Abhikathan (A): Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari.\nKaaran (R): Creative destruction: purani takneek ki jagah nayi kareeb - jaise taxi ki jagah app cab.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Entrepreneur wo hota hai jo jokhim (risk) le kar naya kaam shuru karta hai.\nKaaran (R): Udaharan: Amul (sahakari), Infosys, Zomato, Ola, Paper Boat, Chai Point - aur gaon ke chhote startup.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
       {
        "q": "UPI ne vyapar me kya badla?",
        "a": "Digital payment aasan kiya."
@@ -218,36 +249,18 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kaarak: Vichaar - naya product; Punji - paisa, mashin; Shram - team ka kaam; Bazaar - grahak kaun",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Vichaar ka udaharan kya hai?",
-         "a": "naya product"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Punji ka udaharan kya hai?",
-         "a": "paisa, mashin"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kaarak ke aadhaar par kaarak aur udaharan ka sambandh samajh aata hai."
-        }
-       ]
+       "q": "Kaarak ke 3 naam likho.",
+       "a": "Punji, shram, vichaar."
       }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+     ]
     },
     {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Ek startup ki kahani likho (10 line) - vichaar se safalta tak.",
@@ -258,8 +271,38 @@
        "a": "Paisa kam - loan; grahak kam - prachar; takneek - seekho; muqabla - naya suvidha."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: From Ideas to Startups",
+       "passage": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai. Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"startup\" shabd ka arth apne shabdon me likho.",
+         "a": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Creative destruction: purani takneek ki jagah nayi kareeb - jaise taxi ki jagah app cab.",
+         "a": "Creative destruction: purani takneek ki jagah nayi kareeb - jaise taxi ki jagah app cab."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vichaar ke liye kya diya gaya hai?",
+         "a": "naya product"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -11,8 +11,36 @@
  "chapterTitle": "A Peek Beyond the Point",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Table dekhkar batao: 4.5 ka vistrit roop kya hai?",
+     "a": "4 + 5/10"
+    },
+    {
+     "q": "Sahi ya galat batao: 3.07 = 3 poorna + 0 dashansh + 7 shatansh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Dashamlav (decimal) - bindu ke aage ki duniya!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: 0.25 = 2 dashansh + 5 shatansh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -115,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3.45 aur 2.3 ka jod batao.",
@@ -128,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dukan me 2.5 kg cheeni, 1.75 kg aata aur 0.5 kg namak khareeda. Kul wazan batao.",

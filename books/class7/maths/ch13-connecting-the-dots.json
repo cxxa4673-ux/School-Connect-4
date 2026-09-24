@@ -11,12 +11,44 @@
  "chapterTitle": "Connecting the Dots",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unka ________ mool-bindu (origin) hota hai.",
+     "a": "milan-bindu"
+    },
+    {
+     "q": "Table dekhkar batao: Mool-bindu O ka x kya hai?",
+     "a": "0"
+    },
+    {
+     "q": "Sahi ya galat batao: Do nirdeshankon ke beech doori nikaalne ke liye Pythagoras pramey lagta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Grap banana seekho - x aur y se kahani banti hai!"
   },
   {
    "type": "p",
    "text": "Graph paper par do lakeerein kheenchte hain - x-aksh (horizontal) aur y-aksh (vertical). Unka milan-bindu mool-bindu (origin) hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Ek bindu ko (x, y) se likhte hain - ise nirdeshank (coordinates) kehte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -124,6 +156,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Point (3, 0) kahan hota hai?",
@@ -137,6 +170,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Grap paper par (1,1), (5,1), (5,4), (1,4) plot karo - kaunsa aakar bana? Uska area batao.",

@@ -15,12 +15,44 @@
    "text": "Nahane ke baad hum kaise lagte hain? Ye kavita padho."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: My ________ is wet, my toes are wet,",
+     "a": "head"
+    },
+    {
+     "q": "Sahi ya galat batao: And then I say, \"Look, now I am dry!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "After a bath I try and try"
   },
   {
    "type": "p",
    "text": "to wipe my body dry."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: my ________ are wet as wet can get.",
+     "a": "hands"
+    },
+    {
+     "q": "Sahi ya galat batao: I shake my hands, I shake my toes!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",

@@ -110,6 +110,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who should we smile at?",
@@ -123,6 +124,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about a time when someone smiled at you and you felt happy.",

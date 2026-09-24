@@ -15,18 +15,37 @@
    "text": "Trigonometric Functions - concept, formula aur solved examples ke saath."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: trigonometric functions",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Kona (angle) radian aur degree me; 180° = pi radian."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chakra (unit circle) se kisi bhi kone ke ________ phalan define hote hain.",
+     "a": "trigonometrik"
+    },
+    {
+     "q": "Table dekhkar batao: Sin^2 + Cos^2 ka roop kya hai?",
+     "a": "= 1"
+    },
+    {
+     "q": "Sahi ya galat batao: Rozana upyog: imarat ki unchai, pahaad, samudri jahaz, aur survey.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Mool teenon: sin^2(theta) + cos^2(theta) = 1; 1 + tan^2 = sec^2; 1 + cot^2 = cosec^2."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: trigonometric functions",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Yog aur antar ke sutra: sin(A + B), cos(A - B), tan(A + B)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yog aur ________ ke sutra: sin(A + B), cos(A - B), tan(A + B).",
+     "a": "antar"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghat (period) aur samanta (even-odd) gun: cos even, sin odd.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +90,6 @@
   {
    "type": "p",
    "text": "Sine aur cosine ka graaf - aayam 1, tatkalamb 2 pi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "180° kitne radian?",
-    "Sin^2 + cos^2 ka maan?",
-    "Sin 2A ka sutra likho."
-   ]
   },
   {
    "type": "p",
@@ -114,6 +129,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "180° kitne radian?",
+    "Sin^2 + cos^2 ka maan?",
+    "Sin 2A ka sutra likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Height hunt",
@@ -127,42 +151,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Sin^2 + Cos^2",
-     "= 1"
-    ],
-    [
-     "Sin 2A",
-     "= 2 sin A cos A"
-    ],
-    [
-     "Cos 2A",
-     "= cos^2 A - sin^2 A"
-    ],
-    [
-     "Tan(A + B)",
-     "= (tan A + tan B)/(1 - tan A tan B)"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Kona (angle) aur uske maap",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Degree aur radian; pi radian = 180 degree; ek radian ~ 57 degree 16 minute; chhote kone? nahi - kona hamesha dhanatmak ya rinatmak.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Trigonometric anupat (ratios)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "sin, cos, tan, cosec, sec, cot - samkon tribhuj me bhuja-anupat; chinh (signs) quadrant ke hisaab se badalte hain (ASTC niyam).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Trigonometric sarv-samika (identities)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "sin^2 + cos^2 = 1; 1 + tan^2 = sec^2; 1 + cot^2 = cosec^2; yahi sab siddh karne me kaam aati hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Yog (sum) aur antar ke sutra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "sin(A+B) = sinA cosB + cosA sinB; cos(A+B) = cosA cosB - sinA sinB; tan(A+B) = (tanA + tanB)/(1 - tanA tanB).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dvigun, trigun aur ardhdh kone ke sutra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "sin2A = 2 sinA cosA; cos2A = 1 - 2sin^2A; tan2A = 2tanA/(1 - tan^2A); half-angle sutra isse hi nikalte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Trigonometric samikaran aur unke byapak hal",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "sin x = sin a to x = n pi + (-1)^n a; cos x = cos a to x = 2n pi +- a; tan x = tan a to x = n pi + a - general solution poochha jata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Kona (angle) aur uske maap, Trigonometric anupat (ratios), Trigonometric sarv-samika (identities), Yog (sum) aur antar ke sutra, Dvigun, trigun aur ardhdh kone ke sutra, Trigonometric samikaran aur unke byapak hal - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -213,32 +278,61 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Agar sin theta = 3/5 ho to cos theta aur tan theta nikaalo (pratham chaturth me).",
-       "a": "cos = 4/5, tan = 3/4."
+       "q": "Abhikathan (A): Kona (angle) radian aur degree me; 180° = pi radian.\nKaaran (R): sin, cos, tan, cosec, sec, cot - samkon tribhuj me bhuja-anupat; chinh (signs) quadrant ke hisaab se badalte hain (ASTC niyam).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "sin 75° ka maan nikaalo.",
-       "a": "sin(45 + 30) = (sqrt6 + sqrt2)/4 lagbhag 0.966."
+       "q": "Abhikathan (A): Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot.\nKaaran (R): nahi - kona hamesha dhanatmak ya rinatmak.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ek 30 m unchai ke mubarak (tower) ka shikhar 60° par dikhta hai kitni door se? ",
-       "a": "tan 60 = 30/d -> d = 30/sqrt3 = 10 sqrt3 lagbhag 17.3 m."
+       "q": "Abhikathan (A): Chakra (unit circle) se kisi bhi kone ke trigonometrik phalan define hote hain.\nKaaran (R): Yog aur antar ke sutra: sin(A + B), cos(A - B), tan(A + B).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Radian aur degree ka sambandh likho.",
        "a": "180° = pi radian."
-      },
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
       {
        "q": "1 + tan^2 theta = ?",
        "a": "sec^2 theta."
@@ -250,46 +344,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sutra: Sin^2 + Cos^2 - = 1; Sin 2A - = 2 sin A cos A; Cos 2A - = cos^2 A - sin^2 A; Tan(A + B) - = (tan A + tan B)/(1 - tan A tan B)",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Sin^2 + Cos^2 ka roop kya hai?",
-         "a": "= 1"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Sin 2A ka roop kya hai?",
-         "a": "= 2 sin A cos A"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Sutra ke aadhaar par sutra aur roop ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Sin aur cos ka graaf ek saath banao.",
-       "a": "Apne shabdon me likho: Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Agar sin theta = 3/5 ho to cos theta aur tan theta nikaalo (pratham chaturth me).",
@@ -304,8 +360,44 @@
        "a": "tan 60 = 30/d -> d = 30/sqrt3 = 10 sqrt3 lagbhag 17.3 m."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Trigonometric Functions",
+       "passage": "Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rozana upyog: imarat ki unchai, pahaad, samudri jahaz, aur survey.",
+         "a": "Rozana upyog: imarat ki unchai, pahaad, samudri jahaz, aur survey."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sin^2 + Cos^2 ke liye kya diya gaya hai?",
+         "a": "= 1"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sin aur cos ka graaf ek saath banao.",
+       "a": "Apne shabdon me likho: Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

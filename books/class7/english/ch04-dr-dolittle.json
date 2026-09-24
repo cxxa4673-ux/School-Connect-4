@@ -15,12 +15,50 @@
    "text": "Doctor jo jaanwaron ki bhasha samajhta tha - kamaal ka doctor!"
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-parrot-peacock.jpg",
+   "caption": "Tota aur mor - rangeen pakshi.",
+   "frac": 0.74
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dr ________ was a kind doctor in a small town.",
+     "a": "Dolittle"
+    },
+    {
+     "q": "Sahi ya galat batao: Children loved him because he listened - to people and to animals.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Dr Dolittle was a kind doctor in a small town. He kept many pets - a parrot, a duck, a dog and a cat."
   },
   {
    "type": "p",
    "text": "His parrot Polynesia taught him the language of animals."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He kept many pets - a ________, a duck, a dog and a cat.",
+     "a": "parrot"
+    },
+    {
+     "q": "Sahi ya galat batao: He travelled to far lands to help animals in trouble and had funny, wonderful adventures.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -37,12 +75,6 @@
   {
    "type": "p",
    "text": "Children loved him because he listened - to people and to animals."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-parrot-peacock.jpg",
-   "caption": "Tota aur mor - rangeen pakshi.",
-   "frac": 0.74
   },
   {
    "type": "qbox",
@@ -108,6 +140,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did Polynesia teach the doctor?",
@@ -121,6 +154,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines about a pet or animal you would like to talk to.",

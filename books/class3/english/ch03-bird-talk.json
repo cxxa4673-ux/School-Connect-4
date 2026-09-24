@@ -19,6 +19,32 @@
    "text": "\"Think,\" said the robin, \"think,\" said the jay,"
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-parrot-peacock.jpg",
+   "caption": "Tota aur mor - rangeen pakshi.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Think,\" said the ________, \"think,\" said the jay,",
+     "a": "robin"
+    },
+    {
+     "q": "Table dekhkar batao: robin ka sound kya hai?",
+     "a": "cheer-cheer"
+    },
+    {
+     "q": "Sahi ya galat batao: If I were a bird, I would sing all day",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "sitting in the garden and talking away."
   },
@@ -29,6 +55,22 @@
   {
    "type": "p",
    "text": "\"Very well, thank you, and how are you?\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ in the garden and talking away.",
+     "a": "sitting"
+    },
+    {
+     "q": "Sahi ya galat batao: but birds just chirp from morn to night.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -45,12 +87,6 @@
   {
    "type": "p",
    "text": "and never have a cross word to say."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-parrot-peacock.jpg",
-   "caption": "Tota aur mor - rangeen pakshi.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -146,6 +182,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What do people do, according to the poem?",
@@ -159,6 +196,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two good things you can learn from birds.",

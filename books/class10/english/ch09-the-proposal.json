@@ -15,18 +15,37 @@
    "text": "First Flight - Prose 9 (Drama)"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: proposal, satire, landowner, quarrel",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Anton ________ ka ek-hank ka natak (one-act play) - Russia ke gaon me.",
+     "a": "Chekhov"
+    },
+    {
+     "q": "landowner kya hai? Apne shabdon me likho.",
+     "a": "Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
+    },
+    {
+     "q": "Table dekhkar batao: Lomov ka khaas kya hai?",
+     "a": "nervous, zameendaar"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: proposal, satire, landowner, quarrel",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ shuru hoti hain - Oxen Meadows ki zameen par jhagda chhidi jaata hai.",
+     "a": "Baatein"
+    },
+    {
+     "q": "Sahi ya galat batao: Vyang (satire) ke liye yeh play board me pasandida hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Natak dikhata hai - chhoti baaton par ladai, aur shaadi bhi ek \"sauda\" ban jaati hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Lomov kyun aaya tha?",
-    "Jhagda kis par hua?",
-    "Natak ka mool bhav kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -102,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lomov kyun aaya tha?",
+    "Jhagda kis par hua?",
+    "Natak ka mool bhav kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Role play",
@@ -118,38 +142,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Lomov",
-     "nervous, zameendaar"
-    ],
-    [
-     "Natalya",
-     "ladne wali, par shaadi taiyar"
-    ],
-    [
-     "Chubukov",
-     "natkhat pita"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -200,8 +197,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me.\nKaaran (R): Phir \"kutta\" (Squeezer vs Guess) par jhagda shuru - phir bhool jaate hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene.\nKaaran (R): Vyang (satire) ke liye yeh play board me pasandida hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Baatein shuru hoti hain - Oxen Meadows ki zameen par jhagda chhidi jaata hai.\nKaaran (R): Jhagda tez hota hai - dono gaaliyan dene lagte hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Lomov kaise aaya tha?",
@@ -218,50 +257,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Lomov - nervous, zameendaar; Natalya - ladne wali, par shaadi taiyar; Chubukov - natkhat pita",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Lomov ka khaas kya hai?",
-         "a": "nervous, zameendaar"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Natalya ka khaas kya hai?",
-         "a": "ladne wali, par shaadi taiyar"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Patra ke aadhaar par patra aur khaas ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Chhote jhagde bade jhagde ban jaate hain - 5 line likho.",
-       "a": "Apne shabdon me likho: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
-      },
-      {
-       "q": "\"Shaadi ek sauda nahi\" - 4 line.",
-       "a": "Apne shabdon me likho: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Natak ka vyang (satire) kis par hai - 100 shabdon me likho.",
@@ -272,8 +269,52 @@
        "a": "Vyavharik upay likho - 3-4 bindu."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Proposal",
+       "passage": "Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"landowner\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Natak dikhata hai - chhoti baaton par ladai, aur shaadi bhi ek \"sauda\" ban jaati hai.",
+         "a": "Natak dikhata hai - chhoti baaton par ladai, aur shaadi bhi ek \"sauda\" ban jaati hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Lomov ke liye kya diya gaya hai?",
+         "a": "nervous, zameendaar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chhote jhagde bade jhagde ban jaate hain - 5 line likho.",
+       "a": "Apne shabdon me likho: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
+      },
+      {
+       "q": "\"Shaadi ek sauda nahi\" - 4 line.",
+       "a": "Apne shabdon me likho: Anton Chekhov ka ek-hank ka natak (one-act play) - Russia ke gaon me. Lomov ek zameendaar (landowner) Chubukov ke ghar aata hai - Natalya se shaadi ka prastaav dene."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

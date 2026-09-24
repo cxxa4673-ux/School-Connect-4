@@ -19,6 +19,22 @@
    "text": "Early in the morning, the road was cool and quiet."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Early in the morning, the ________ was cool and quiet.",
+     "a": "road"
+    },
+    {
+     "q": "Sahi ya galat batao: At night, the street light shone alone.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Then came the milkman on his cycle - tring tring!"
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "Buses, autos and cars came. The road became busy and hot."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Then came the ________ on his cycle - tring tring!",
+     "a": "milkman"
+    },
+    {
+     "q": "Sahi ya galat batao: A street sweeper swept the corners clean.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "When was the road quiet?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three safety rules for walking on the road.",

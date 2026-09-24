@@ -15,12 +15,40 @@
    "text": "Apna-Apna Kaam (Nibandh) - nibandh | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Apna ________ khud karna - aatm-nirbharta (self-reliance).",
+     "a": "kaam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: aatm-nirbharta, shram aur zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Apna kaam khud karna - aatm-nirbharta (self-reliance)."
   },
   {
    "type": "p",
    "text": "Har vyakti ka apna kaam aur zimmedari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Har vyakti ka apna ________ aur zimmedari.",
+     "a": "kaam"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek kaam likho jo tum khud karte ho.",
@@ -126,6 +155,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne kaam khud karne par 5 line likho.",
@@ -139,6 +169,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek hafta apna kaam khud karo aur likho.",

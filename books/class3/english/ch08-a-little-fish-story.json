@@ -19,6 +19,28 @@
    "text": "A little fish lived in a big blue sea. She was called Minty."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-fish-water.jpg",
+   "caption": "Talab me machhli, kachhua aur mendhak.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A little ________ lived in a big blue sea.",
+     "a": "fish"
+    },
+    {
+     "q": "Sahi ya galat batao: Minty promised never to swim away alone again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "One day she swam away from her mother to see a bright coral."
   },
@@ -29,6 +51,22 @@
   {
    "type": "p",
    "text": "When Minty turned back, her home was nowhere to be seen!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One day she swam away from her mother to see a ________ coral.",
+     "a": "bright"
+    },
+    {
+     "q": "Sahi ya galat batao: Behind them was her mother - and her little hole in the rock.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -49,12 +87,6 @@
   {
    "type": "p",
    "text": "Minty promised never to swim away alone again."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-fish-water.jpg",
-   "caption": "Talab me machhli, kachhua aur mendhak.",
-   "frac": 0.86
   },
   {
    "type": "qbox",
@@ -121,6 +153,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why was Minty scared?",
@@ -134,6 +167,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "What should you do if you get lost in a market?",

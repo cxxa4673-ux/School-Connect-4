@@ -113,6 +113,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ravivar ke baad kaun sa din aata hai?",
@@ -126,6 +127,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek hafte ke saare din likho.",
@@ -135,6 +137,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apni summer holidays kitne din ki hoti hain? Andaaza lagao.",

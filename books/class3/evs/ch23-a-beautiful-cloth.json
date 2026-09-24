@@ -91,6 +91,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do kapdon ke naam likho jo oon se bante hain.",
@@ -104,6 +105,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kapde banne ka safar 4 kadam me likho.",

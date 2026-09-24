@@ -15,6 +15,26 @@
    "text": "Dakiye ki Kahani (Kanwarsinh ki Jubani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ (postman) ki zubani apni kahani.",
+     "a": "dak-sevak"
+    },
+    {
+     "q": "samman kya hai? Apne shabdon me likho.",
+     "a": "Chhota kaam bhi bada hota hai - samman ka haq."
+    },
+    {
+     "q": "Sahi ya galat batao: Imaandaari (honesty) aur nishtha (dedication).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ek dak-sevak (postman) ki zubani apni kahani."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Barish, dhoop aur thand me bhi kaam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Roz gaon-gaon chitthi ________ - mehnat aur zimmedari.",
+     "a": "pahunchana"
+    },
+    {
+     "q": "Sahi ya galat batao: Logon ki khushi dekhte hi thakan door.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +168,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Dakiya kaun hota hai?",
@@ -145,6 +182,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Dakiye ki ek din ki kahani likho (5 line).",
@@ -158,6 +196,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne mohalle ke ek kaamkaji ki mehnat par 5 line likho.",

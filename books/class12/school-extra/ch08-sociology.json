@@ -15,16 +15,6 @@
    "text": "Sociology (Samajshastra) - Class 12 board pattern: shabd, udaharan aur exam tip."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: sociology (samajshastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Bharatiya samaj - vividhata aur ekta."
   },
@@ -41,16 +31,6 @@
    "text": "Samajik sansthaayein: parivar, vivah aur natedari."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: sociology (samajshastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Samajik parivartan: sanskritikaran (Sanskritisation) aur pashchatikaran (Westernisation)."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Samajik samasyaayein: gareebi, bhedbhav, dalit mudde."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Sanskritisation kya hai?",
-    "Shahar aur gaon me farak likho.",
-    "Samajik sudhar ke 2 naam likho."
-   ]
   },
   {
    "type": "p",
@@ -106,6 +76,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sanskritisation kya hai?",
+    "Shahar aur gaon me farak likho.",
+    "Samajik sudhar ke 2 naam likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Community map",
@@ -119,34 +98,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Sanskritisation",
-     "upar ki jaati ke riwaz apnana"
-    ],
-    [
-     "Westernisation",
-     "pashchatya tarike apnana"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -197,19 +153,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Jaati aur varg me farak.",
-       "a": "Janm vs aay."
+       "q": "Abhikathan (A): Bharatiya samaj - vividhata aur ekta.\nKaaran (R): Samajshastra ka prayog: niti nirmaan aur samajik nyay.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Samajik sanrachna: jaati, varg, ling aur samuday.\nKaaran (R): Vikas aur visthapan (displacement) ka prabhav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jansankhya (demography) - sankhyiki aur parivartan.\nKaaran (R): Samajik sansthaayein: parivar, vivah aur natedari.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Jaati aur varg me farak.",
@@ -226,18 +213,8 @@
      ]
     },
     {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne gaon/mohalle ka ek tyohaar likho - 5 line.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Bharat ki vividhata ka varnan likho (5 line).",
@@ -252,8 +229,44 @@
        "a": "Shiksha, aarakshan, jaagrukta."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Sociology (Samajshastra)",
+       "passage": "Bharatiya samaj - vividhata aur ekta. Samajik sanrachna: jaati, varg, ling aur samuday.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Samajik samasyaayein: gareebi, bhedbhav, dalit mudde.",
+         "a": "Samajik samasyaayein: gareebi, bhedbhav, dalit mudde."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sanskritisation ke liye kya diya gaya hai?",
+         "a": "upar ki jaati ke riwaz apnana"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne gaon/mohalle ka ek tyohaar likho - 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

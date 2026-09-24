@@ -15,12 +15,48 @@
    "text": "Science kya hai? Sawaal poochhne ka tarika!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Hamare aas-paas sab kuch ________ hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena.",
+     "a": "science"
+    },
+    {
+     "q": "Table dekhkar batao: Physics ka kya padhti hai kya hai?",
+     "a": "gati aur oorja"
+    },
+    {
+     "q": "Sahi ya galat batao: Science ka vaada: jigyaasa (curiosity) kabhi khatam nahi hoti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain."
   },
   {
    "type": "p",
    "text": "Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ method: nirikshan -> sawaal -> hypothesis -> prayog -> nateeja.",
+     "a": "Scientific"
+    },
+    {
+     "q": "Sahi ya galat batao: Science ki teen shakhaayein: Physics (gati, bal, oorja), Chemistry (padarth), Biology (jeev).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +168,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Experiment kyun karte hain?",
@@ -145,6 +182,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ek din ke 5 kaam likho jahan science kaam aati hai.",

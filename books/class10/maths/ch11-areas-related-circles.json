@@ -15,14 +15,33 @@
    "text": "Vritt ka kshetrafal, chaap aur ttriya-khand."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, trijya, ttriya-khand, chhap, vritt-khand",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Vritt ki paridhi = 2pir; ________ = pir^2.",
+     "a": "kshetrafal"
+    },
+    {
+     "q": "Table dekhkar batao: Kshetrafal ka sutra kya hai?",
+     "a": "pir^2"
+    },
+    {
+     "q": "Sahi ya galat batao: Board tip: theta/360 ka anupat likhna mat bhoolo - warna poora kshetrafal galat aa jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, trijya, ttriya-khand, chhap, vritt-khand",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Chhap (arc) ki lambai = (theta/360) x 2pir; ________ (sector) ka area = (theta/360) x pir^2.",
+     "a": "ttriya-khand"
+    },
+    {
+     "q": "Sahi ya galat batao: Aam samasyaein: ghadi ki sui ka kshetrafal, clock face, khet ki gool (circular) bed, pizza slice jaise ttriya-khand.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,16 +82,6 @@
   {
    "type": "p",
    "text": "pi = 22/7 ya 3.14 - sawaal me jo diya ho wahi use karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Vritt ka kshetrafal sutra likho.",
-    "Sector ka area kaise nikaalte hain?",
-    "pi ki value kitni hoti hai?"
-   ]
   },
   {
    "type": "p",
@@ -112,6 +127,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vritt ka kshetrafal sutra likho.",
+    "Sector ka area kaise nikaalte hain?",
+    "pi ki value kitni hoti hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Clock area",
@@ -129,42 +153,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Kshetrafal",
-     "pir^2"
-    ],
-    [
-     "Paridhi",
-     "2pir"
-    ],
-    [
-     "Sector ka area",
-     "(theta/360)pir^2"
-    ],
-    [
-     "Arc ki lambai",
-     "(theta/360)2pir"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -215,36 +208,51 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "21 cm trijya ka kshetrafal nikaalo.",
-       "a": "pir^2 = (22/7)x441 = 1386 cm^2."
+       "q": "Abhikathan (A): Vritt-khand (segment) ka area = ttriya-khand ka area - trikon ka area.\nKaaran (R): Board tip: theta/360 ka anupat likhna mat bhoolo - warna poora kshetrafal galat aa jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "60° sector ka area (r = 7) nikaalo.",
-       "a": "(1/6) x 154 lagbhag 25.7 cm^2."
+       "q": "Abhikathan (A): Board tip: theta/360 ka anupat likhna mat bhoolo - warna poora kshetrafal galat aa jaata hai.\nKaaran (R): Vritt-khand (segment) ka area = ttriya-khand ka area - trikon ka area.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ek vritt ka vyas 28 cm hai; 90° ttriya-khand ka area aur arc ki lambai nikaalo.",
-       "a": "r = 14; area = (1/4)(22/7)(196) = 154 cm^2; arc = 22 cm."
+       "q": "Abhikathan (A): Vritton ka mel (ring): bahar aur andar ke vritt ke kshetrafal ka antar = pi(R^2 - r^2).\nKaaran (R): Aam samasyaein: ghadi ki sui ka kshetrafal, clock face, khet ki gool (circular) bed, pizza slice jaise ttriya-khand.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
-      {
-       "q": "21 cm trijya ka kshetrafal nikaalo.",
-       "a": "pir^2 = (22/7)x441 = 1386 cm^2."
-      },
-      {
-       "q": "60° sector ka area (r = 7) nikaalo.",
-       "a": "(1/6) x 154 lagbhag 25.7 cm^2."
-      },
       {
        "q": "Arc ki lambai ka sutra likho.",
        "a": "(theta/360) x 2pir."
@@ -252,50 +260,22 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Kshetrafal - pir^2; Paridhi - 2pir; Sector ka area - (theta/360)pir^2; Arc ki lambai - (theta/360)2pir",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Kshetrafal ka sutra kya hai?",
-         "a": "pir^2"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Paridhi ka sutra kya hai?",
-         "a": "2pir"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek chakki (wheel) ka vyas 70 cm hai. 1 km chalne me kitne chakkar lagega?",
-       "a": "Paridhi = 220 cm = 2.2 m; 1000/2.2 lagbhag 455 chakkar."
+       "q": "21 cm trijya ka kshetrafal nikaalo.",
+       "a": "pir^2 = (22/7)x441 = 1386 cm^2."
       },
       {
-       "q": "Ek garden me 7 m trijya ka gool (circular) flower bed hai; 2 m chaurai ka rasta uske bahar. Rasta ka area nikaalo.",
-       "a": "pi(9^2 - 7^2) = pi x 32 lagbhag 100.5 m^2."
+       "q": "60° sector ka area (r = 7) nikaalo.",
+       "a": "(1/6) x 154 lagbhag 25.7 cm^2."
       }
      ]
     },
     {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Ek vritt ka vyas 28 cm hai; 90° ttriya-khand ka area aur arc ki lambai nikaalo.",
@@ -310,8 +290,52 @@
        "a": "pi(100-36) = 64pi lagbhag 201 cm^2."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Areas Related to Circles",
+       "passage": "Vritt ki paridhi = 2pir; kshetrafal = pir^2. Chhap (arc) ki lambai = (theta/360) x 2pir; ttriya-khand (sector) ka area = (theta/360) x pir^2.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"ttriya-khand\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Vritt ki paridhi = 2pir; kshetrafal = pir^2."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board tip: theta/360 ka anupat likhna mat bhoolo - warna poora kshetrafal galat aa jaata h",
+         "a": "Board tip: theta/360 ka anupat likhna mat bhoolo - warna poora kshetrafal galat aa jaata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Kshetrafal ke liye kya diya gaya hai?",
+         "a": "pir^2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek chakki (wheel) ka vyas 70 cm hai. 1 km chalne me kitne chakkar lagega?",
+       "a": "Paridhi = 220 cm = 2.2 m; 1000/2.2 lagbhag 455 chakkar."
+      },
+      {
+       "q": "Ek garden me 7 m trijya ka gool (circular) flower bed hai; 2 m chaurai ka rasta uske bahar. Rasta ka area nikaalo.",
+       "a": "pi(9^2 - 7^2) = pi x 32 lagbhag 100.5 m^2."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

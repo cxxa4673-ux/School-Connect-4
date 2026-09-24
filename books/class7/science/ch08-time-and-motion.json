@@ -15,12 +15,48 @@
    "text": "Ghadi ka tik-tik aur gaadi ki chaal - samay aur gati!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Purane log samay naapne ke liye sooraj, chhaya, ________ (water clock) aur ret-ghadi ka istemaal karte the.",
+     "a": "paani-ghadi"
+    },
+    {
+     "q": "Table dekhkar batao: Second ka sanket kya hai?",
+     "a": "s"
+    },
+    {
+     "q": "Sahi ya galat batao: Doori ke grap (distance-time graph) se chaal nikal sakte hain - tez gaadi ki grap tezi se upar jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Purane log samay naapne ke liye sooraj, chhaya, paani-ghadi (water clock) aur ret-ghadi ka istemaal karte the."
   },
   {
    "type": "p",
    "text": "Aaj pendulum clock, quartz clock aur atomic clock use hoti hain - atomic clock sabse sashakt (accurate) hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Uniform motion me chaal barabar rehti hai; ________ me badalti hai.",
+     "a": "non-uniform"
+    },
+    {
+     "q": "Sahi ya galat batao: Gati (motion) me doori aur samay ka rishta hota hai: chaal (speed) = doori / samay.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -123,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek cycle 300 m 60 second me chalti hai. Chaal batao.",
@@ -136,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek gaadi 2 ghante me 90 km chalti hai. Uski chaal km/h me batao aur m/s me badlo.",

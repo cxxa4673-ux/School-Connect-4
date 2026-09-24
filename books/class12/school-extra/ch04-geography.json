@@ -1,290 +1,297 @@
 {
- "book": {
-  "series": "School-Connect Books",
-  "classLabel": "Class 12",
-  "subject": "School Subjects",
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 12",
+    "subject": "School Subjects",
+    "chapterNo": 4,
+    "chapterTitle": "Geography (Bhugol)",
+    "level": "senior"
+  },
   "chapterNo": 4,
   "chapterTitle": "Geography (Bhugol)",
-  "level": "senior"
- },
- "chapterNo": 4,
- "chapterTitle": "Geography (Bhugol)",
- "blocks": [
-  {
-   "type": "lead",
-   "text": "Geography (Bhugol) - Class 12 board pattern: shabd, udaharan aur exam tip."
-  },
-  {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: geography (bhugol)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Manav bhugol (human geography) - manav aur paryavaran ka sambandh."
-  },
-  {
-   "type": "p",
-   "text": "Jansankhya (population) - ghanatva, vitaran aur vriddhi."
-  },
-  {
-   "type": "p",
-   "text": "Pravasan (migration): push aur pull kaarak."
-  },
-  {
-   "type": "p",
-   "text": "Manav vikas (human development) - shiksha, swasthya, aay."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: geography (bhugol)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Aarthik gatividhiyaan: prathmik (kheti), dvitiyak (udyog), tritiyak (seva)."
-  },
-  {
-   "type": "p",
-   "text": "Parivahan (transport) aur sanchar (communication) ke sadhan."
-  },
-  {
-   "type": "p",
-   "text": "Antarrashtriya vyapar (international trade) aur bazaar."
-  },
-  {
-   "type": "p",
-   "text": "Bharat ke log - bhasha, dharm, jati ki vividhata."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Push aur pull factor kya hain?",
-    "Prathmik aur dvitiyak gatividhi me farak?",
-    "Human development kya hai?"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Bharat me shaharikaran aur mahangai ke mudde."
-  },
-  {
-   "type": "p",
-   "text": "Nakshon (maps) se sankhyiki (data) padhna."
-  },
-  {
-   "type": "table",
-   "head": [
-    "Kshetra",
-    "Udaharan"
-   ],
-   "rows": [
-    [
-     "Primary",
-     "kheti, machhli"
-    ],
-    [
-     "Secondary",
-     "factory"
-    ],
-    [
-     "Tertiary",
-     "bank, hospital"
-    ]
-   ],
-   "widths": [
-    150,
-    333
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "activity",
-   "title": "Population chart",
-   "text": "Apne mohalle ke 10 gharon ke log ginte karo - ghanatva nikalo."
-  },
-  {
-   "type": "keywords",
-   "title": "Naye shabd",
-   "items": [
-    "geography (bhugol)"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Primary",
-     "kheti, machhli"
-    ],
-    [
-     "Secondary",
-     "factory"
-    ],
-    [
-     "Tertiary",
-     "bank, hospital"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
-   "type": "exercise",
-   "title": "Abhyas - board pattern",
-   "sections": [
+  "blocks": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
-     "type": "mcq",
-     "items": [
-      {
-       "q": "Primary activity?",
-       "options": [
-        "kheti",
-        "factory",
-        "bank"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Push factor ka udaharan?",
-       "options": [
-        "gareebi",
-        "naukri",
-        "school"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Human development me?",
-       "options": [
-        "shiksha, swasthya, aay",
-        "sirf aay",
-        "sirf kheti"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Tertiary activity?",
-       "options": [
-        "seva",
-        "kheti",
-        "khanan"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Bharat me bhashayein?",
-       "options": [
-        "anek",
-        "ek",
-        "do"
-       ],
-       "answer": 0
-      }
-     ]
+      "type": "lead",
+      "text": "Geography (Bhugol) - Class 12 board pattern: shabd, udaharan aur exam tip."
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
-     "items": [
-      {
-       "q": "Population density ka matlab likho.",
-       "a": "Prati varg km me log."
-      },
-      {
-       "q": "Migration ke 2 prakar.",
-       "a": "Antarrashtriya aur antarraajya."
-      },
-      {
-       "q": "Trade ka matlab likho.",
-       "a": "Vastuon ka kharid-bikri deshon ke beech."
-      }
-     ]
+      "type": "p",
+      "text": "Manav bhugol (human geography) - manav aur paryavaran ka sambandh."
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kshetra: Primary - kheti, machhli; Secondary - factory; Tertiary - bank, hospital",
-       "parts": [
+      "type": "p",
+      "text": "Jansankhya (population) - ghanatva, vitaran aur vriddhi."
+    },
+    {
+      "type": "p",
+      "text": "Pravasan (migration): push aur pull kaarak."
+    },
+    {
+      "type": "p",
+      "text": "Manav vikas (human development) - shiksha, swasthya, aay."
+    },
+    {
+      "type": "p",
+      "text": "Aarthik gatividhiyaan: prathmik (kheti), dvitiyak (udyog), tritiyak (seva)."
+    },
+    {
+      "type": "p",
+      "text": "Parivahan (transport) aur sanchar (communication) ke sadhan."
+    },
+    {
+      "type": "p",
+      "text": "Antarrashtriya vyapar (international trade) aur bazaar."
+    },
+    {
+      "type": "p",
+      "text": "Bharat ke log - bhasha, dharm, jati ki vividhata."
+    },
+    {
+      "type": "p",
+      "text": "Bharat me shaharikaran aur mahangai ke mudde."
+    },
+    {
+      "type": "p",
+      "text": "Nakshon (maps) se sankhyiki (data) padhna."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Kshetra",
+        "Udaharan"
+      ],
+      "rows": [
+        [
+          "Primary",
+          "kheti, machhli"
+        ],
+        [
+          "Secondary",
+          "factory"
+        ],
+        [
+          "Tertiary",
+          "bank, hospital"
+        ]
+      ],
+      "widths": [
+        150,
+        333
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Push aur pull factor kya hain?",
+        "Prathmik aur dvitiyak gatividhi me farak?",
+        "Human development kya hai?"
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Population chart",
+      "text": "Apne mohalle ke 10 gharon ke log ginte karo - ghanatva nikalo."
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "geography (bhugol)"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
         {
-         "label": "(a)",
-         "q": "Table ke anusaar Primary ka udaharan kya hai?",
-         "a": "kheti, machhli"
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Primary activity?",
+              "options": [
+                "kheti",
+                "factory",
+                "bank"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Push factor ka udaharan?",
+              "options": [
+                "gareebi",
+                "naukri",
+                "school"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Human development me?",
+              "options": [
+                "shiksha, swasthya, aay",
+                "sirf aay",
+                "sirf kheti"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Tertiary activity?",
+              "options": [
+                "seva",
+                "kheti",
+                "khanan"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Bharat me bhashayein?",
+              "options": [
+                "anek",
+                "ek",
+                "do"
+              ],
+              "answer": 0
+            }
+          ]
         },
         {
-         "label": "(b)",
-         "q": "Table ke anusaar Secondary ka udaharan kya hai?",
-         "a": "factory"
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Manav bhugol (human geography) - manav aur paryavaran ka sambandh.\nKaaran (R): Nakshon (maps) se sankhyiki (data) padhna.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Jansankhya (population) - ghanatva, vitaran aur vriddhi.\nKaaran (R): Bharat me shaharikaran aur mahangai ke mudde.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Pravasan (migration): push aur pull kaarak.\nKaaran (R): Manav vikas (human development) - shiksha, swasthya, aay.",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
         },
         {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kshetra ke aadhaar par kshetra aur udaharan ka sambandh samajh aata hai."
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Population density ka matlab likho.",
+              "a": "Prati varg km me log."
+            },
+            {
+              "q": "Migration ke 2 prakar.",
+              "a": "Antarrashtriya aur antarraajya."
+            },
+            {
+              "q": "Trade ka matlab likho.",
+              "a": "Vastuon ka kharid-bikri deshon ke beech."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Push aur pull kaarako ke 4 udaharan likho.",
+              "a": "Apne shabdon me likho: Manav bhugol (human geography) - manav aur paryavaran ka sambandh. Jansankhya (population) - ghanatva, vitaran aur vriddhi."
+            },
+            {
+              "q": "Aarthik gatividhiyon ke 3 kshetra likho.",
+              "a": "Primary, secondary, tertiary."
+            },
+            {
+              "q": "Bharat ke shaharikaran ke 3 prabhav likho.",
+              "a": "Bheed, pollution, rojgar."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Geography (Bhugol)",
+              "passage": "Manav bhugol (human geography) - manav aur paryavaran ka sambandh. Jansankhya (population) - ghanatva, vitaran aur vriddhi.",
+              "parts": [
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Bharat me shaharikaran aur mahangai ke mudde.",
+                  "a": "Bharat me shaharikaran aur mahangai ke mudde."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: Primary ke liye kya diya gaya hai?",
+                  "a": "kheti, machhli"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "I. HOTS - uchchtar chintan prashn",
+          "type": "extra",
+          "items": [
+            {
+              "q": "Apne shahar ka ek naksha banao - 5 jagah likho.",
+              "a": "Apne shabdon me likho: Manav bhugol (human geography) - manav aur paryavaran ka sambandh. Jansankhya (population) - ghanatva, vitaran aur vriddhi."
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (Bharat): (i) chawal ka sabse bada utpadak raajya; (ii) loha-iska (iron & steel) ka sabse bada kendra; (iii) sabse vyast samudri bandargah (koi ek).",
+              "a": "(i) West Bengal (ii) Jamshedpur / Bhilai / Rourkela (koi ek) (iii) Mumbai / Jawaharlal Nehru Port / Chennai",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 3
         }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+      ],
+      "tag": "board-enriched"
     },
     {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne shahar ka ek naksha banao - 5 jagah likho.",
-       "a": "Apne shabdon me likho: Manav bhugol (human geography) - manav aur paryavaran ka sambandh. Jansankhya (population) - ghanatva, vitaran aur vriddhi."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Push aur pull kaarako ke 4 udaharan likho.",
-       "a": "Apne shabdon me likho: Manav bhugol (human geography) - manav aur paryavaran ka sambandh. Jansankhya (population) - ghanatva, vitaran aur vriddhi."
-      },
-      {
-       "q": "Aarthik gatividhiyon ke 3 kshetra likho.",
-       "a": "Primary, secondary, tertiary."
-      },
-      {
-       "q": "Bharat ke shaharikaran ke 3 prabhav likho.",
-       "a": "Bheed, pollution, rojgar."
-      }
-     ]
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Board tip: map aur data-based sawaal - dono practice karo."
     }
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: map aur data-based sawaal - dono practice karo."
-  }
- ]
+  ]
 }

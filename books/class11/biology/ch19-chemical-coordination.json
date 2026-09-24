@@ -15,18 +15,37 @@
    "text": "Chemical Coordination and Integration - NCERT base, apni writing, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: chemical coordination and integration",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain.",
+     "a": "Antahsravi"
+    },
+    {
+     "q": "Table dekhkar batao: Thyroid ka hormon kya hai?",
+     "a": "thyroxin"
+    },
+    {
+     "q": "Sahi ya galat batao: Antahsravi aur tantrika (nervous) tantra ka saath - coordination ke liye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: chemical coordination and integration",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai.",
+     "a": "Hypothalamus"
+    },
+    {
+     "q": "Sahi ya galat batao: Hormone ki kami ya adhikta se rog: diabetes, goitre, dwarfism, gigantism.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Hormone ki kami ya adhikta se rog: diabetes, goitre, dwarfism, gigantism."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Hormone kya hai?",
-    "Insulin aur glucagon me farak?",
-    "Goitre kis ki kami se hota hai?"
-   ]
   },
   {
    "type": "p",
@@ -112,6 +127,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hormone kya hai?",
+    "Insulin aur glucagon me farak?",
+    "Goitre kis ki kami se hota hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Hormone chart",
@@ -125,42 +149,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Term aur unke karya",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Thyroid",
-     "thyroxin"
-    ],
-    [
-     "Pancreas",
-     "insulin"
-    ],
-    [
-     "Adrenal",
-     "adrenalin"
-    ],
-    [
-     "Pituitary",
-     "growth hormone"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+   "type": "h3",
+   "text": "Antah-srav (endocrine) granthi aur hormone",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Nali ke bina seedha khoon me hormone; hypothalamus, pituitary, thyroid, adrenal, pancreas, gonads - sab milkar sharir ko niyantrit karte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hypothalamus aur pituitary",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pituitary \"master gland\" - GH (vriddhi), TSH, ACTH, FSH, LH, prolactin; hyposecretion se dwarfism, hypersecretion se gigantism.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pineal, thyroid aur parathyroid",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pineal: melatonin (neend ka chakra); thyroid: thyroxine (metabolism - iodine chahiye); parathyroid: calcium ka santulan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Thymus, adrenal aur pancreas",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Thymus: immunity ke liye; adrenal: adrenaline (emergency) aur cortisol (stress); pancreas: insulin (sugar ghatata) aur glucagon (badhata).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Testis aur ovary ke hormone",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Testis: testosterone (purush lakshan); ovary: oestrogen aur progesterone (stree lakshan aur garbh sanrakshan).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hormone ka karya-vidhi aur feedback",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Hormone receptor par jud-ta hai; feedback se santulan - isliye insulin ki kami se diabetes, zyada se hypoglycemia.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hormone aur tantrika tantra ka sanyojan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Neurohormone (hypothalamus) dono ko jodte hain; isliye darr me dhadkan tez aur sugar dono badh jaate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Antah-srav (endocrine) granthi aur hormone, Hypothalamus aur pituitary, Pineal, thyroid aur parathyroid, Thymus, adrenal aur pancreas, Testis aur ovary ke hormone, Hormone ka karya-vidhi aur feedback - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -211,13 +286,51 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Hormone ki 2 visheshtayein likho.",
-       "a": "Khun me jaate hain; kam matra me kaam."
+       "q": "Abhikathan (A): Pineal: melatonin (neend ka chakra); thyroid: thyroxine (metabolism - iodine chahiye); parathyroid: calcium ka santulan.\nKaaran (R): Thymus: immunity ke liye; adrenal: adrenaline (emergency) aur cortisol (stress); pancreas: insulin (sugar ghatata) aur glucagon (badhata).",
+       "a": "a - Paath kehta hai: Thymus: immunity ke liye; adrenal: adrenaline (emergency) aur cortisol (stress); pancreas: insulin (sugar ghatata) aur glucagon (badhata).",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
       },
+      {
+       "q": "Abhikathan (A): Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain.\nKaaran (R): Testis: testosterone (purush lakshan); ovary: oestrogen aur progesterone (stree lakshan aur garbh sanrakshan).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Testis: testosterone (purush lakshan); ovary: oestrogen aur progesterone (stree lakshan aur garbh sanrakshan).\nKaaran (R): Hormone receptor par jud-ta hai; feedback se santulan - isliye insulin ki kami se diabetes, zyada se hypoglycemia.",
+       "a": "a - Paath kehta hai: Hormone receptor par jud-ta hai; feedback se santulan - isliye insulin ki kami se diabetes, zyada se hypoglycemia.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
       {
        "q": "Growth hormone kis se?",
        "a": "Pituitary se."
@@ -229,46 +342,18 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Granthi: Thyroid - thyroxin; Pancreas - insulin; Adrenal - adrenalin; Pituitary - growth hormone",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Thyroid ka hormon kya hai?",
-         "a": "thyroxin"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Pancreas ka hormon kya hai?",
-         "a": "insulin"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Granthi ke aadhaar par granthi aur hormon ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Stress ke samay sharir me kya hota hai - 5 line likho.",
-       "a": "Adrenalin se dhadkan aur shaans tez."
+       "q": "Hormone ki 2 visheshtayein likho.",
+       "a": "Khun me jaate hain; kam matra me kaam."
       }
      ]
     },
     {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Mukhya antahsravai granthiyan aur unke hormon likho (6 line).",
@@ -279,8 +364,44 @@
        "a": "Diabetes, goitre, dwarfism, anaemia (kuch)."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Chemical Coordination and Integration",
+       "passage": "Antahsravi (endocrine) granthiyan - hormone sraav karti hain, khun me jaate hain. Hypothalamus aur pituitary (pradhan granthi) - baaki granthiyon ko niyantrit karti hai.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Nali ke bina seedha khoon me hormone; hypothalamus, pituitary, thyroid, adrenal, pancreas,",
+         "a": "Nali ke bina seedha khoon me hormone; hypothalamus, pituitary, thyroid, adrenal, pancreas, gonads - sab milkar sharir ko niyantrit karte hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Thyroid ke liye kya diya gaya hai?",
+         "a": "thyroxin"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Stress ke samay sharir me kya hota hai - 5 line likho.",
+       "a": "Adrenalin se dhadkan aur shaans tez."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

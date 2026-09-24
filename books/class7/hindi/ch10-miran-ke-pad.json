@@ -15,12 +15,44 @@
    "text": "Miran ke Pad - pad | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke liye unki lagan aur tyag.",
+     "a": "Krishna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhakti, prem aur sahas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Miran (Meera Bai) ke pad - bhakti ka shikhar."
   },
   {
    "type": "p",
    "text": "Krishna ke liye unki lagan aur tyag."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bhasha - ________ aur Braj ka mel.",
+     "a": "Rajasthani"
+    },
+    {
+     "q": "Sahi ya galat batao: Sansar ke vyang (criticism) ka saamna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Virah ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Miran ke pad ka bhav 5 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek bhajan ya pad gaao aur likho kaisa laga.",

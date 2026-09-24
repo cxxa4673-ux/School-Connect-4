@@ -15,6 +15,22 @@
    "text": "Ek chhoti bakri Haldi bahut ghoomti hai. Aaj wo kahan gayi?"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She saw ________, bees and a small pond.",
+     "a": "butterflies"
+    },
+    {
+     "q": "Sahi ya galat batao: She had a lovely adventure - and a safe return home.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Haldi was a little goat. She loved to run and jump."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "She saw butterflies, bees and a small pond."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She drank some water and ________ at the sky.",
+     "a": "looked"
+    },
+    {
+     "q": "Sahi ya galat batao: Haldi ran back fast and sat near her mother.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did Haldi drink?",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Why should small animals stay near their home?",

@@ -15,6 +15,26 @@
    "text": "Bijli se garmi bhi, magnet bhi - current ke do kaam!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bijli ke taar me charge ka bahav (________) hota hai - ampere me naapte hain.",
+     "a": "current"
+    },
+    {
+     "q": "Table dekhkar batao: Heater ka kaam kya hai?",
+     "a": "garmi"
+    },
+    {
+     "q": "Sahi ya galat batao: Bijli se bachav: sookhe haath, pura taar, MCB/fuse, bijli ke kaam me bade se madad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bijli ke taar me charge ka bahav (current) hota hai - ampere me naapte hain."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Fuse: patla taar jo zyada current par pighal kar circuit tod deta hai - ghar bachaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Heating effect: ________ taron se guzarte waqt garmi paida karta hai - heater, iron, bulb, toaster.",
+     "a": "current"
+    },
+    {
+     "q": "Sahi ya galat batao: Electromagnet ke upyog: bell, crane (kabadi uthana), door lock, motor, speaker.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -142,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Heating effect ke 2 udaharan likho.",
@@ -155,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bijli se bachne ke 5 niyam likho.",

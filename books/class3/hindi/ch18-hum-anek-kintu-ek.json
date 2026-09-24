@@ -15,12 +15,48 @@
    "text": "Hum Anek Kintu Ek (Kavita) - kavita | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Hum ________ (many) kintu ek (one) - ekta ki kavita.",
+     "a": "anek"
+    },
+    {
+     "q": "Table dekhkar batao: Bhashayein ka ek kya hai?",
+     "a": "Bharat"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: vividhata, ekta aur rashtra prem.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Hum anek (many) kintu ek (one) - ekta ki kavita."
   },
   {
    "type": "p",
    "text": "Bharat me anek bhasha, dharm aur rang."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat me ________ bhasha, dharm aur rang.",
+     "a": "anek"
+    },
+    {
+     "q": "Sahi ya galat batao: Anek hone me bhi ekta - \"unity in diversity\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ekta ka matlab likho.",
@@ -126,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 5 line me likho.",
@@ -139,6 +177,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne kshetra ke anek tyohaar likho.",

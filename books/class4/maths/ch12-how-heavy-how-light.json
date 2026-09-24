@@ -115,6 +115,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3 kg me kitne gram hote hain?",
@@ -128,6 +129,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek bag me 2 kg 500 g aata aur 1 kg 500 g cheeni hai. Kul wazan kitna?",

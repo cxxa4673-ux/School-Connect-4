@@ -15,18 +15,37 @@
    "text": "Hornbill - Prose 3"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: discovering tut: the saga continues",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana.",
+     "a": "Tutankhamun"
+    },
+    {
+     "q": "Table dekhkar batao: Mazaar ka vivaran kya hai?",
+     "a": "1922 me mila"
+    },
+    {
+     "q": "Sahi ya galat batao: Chapter batata hai - vigyan (science) aur itihaas milkar satya dhoondte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: discovering tut: the saga continues",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Mummy ki ________ se pata chala - raja ki mrityu kam umar me hui.",
+     "a": "jaanch"
+    },
+    {
+     "q": "Sahi ya galat batao: Khoj (archaeology) ke aadhar par itihaas samajhne ki koshish - aur bhi anjaan baatein.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Khoj (archaeology) ke aadhar par itihaas samajhne ki koshish - aur bhi anjaan baatein."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Tut kaun tha?",
-    "Mazaar kaun ne khoja?",
-    "CT scan se kya pata chala?"
-   ]
   },
   {
    "type": "p",
@@ -102,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tut kaun tha?",
+    "Mazaar kaun ne khoja?",
+    "CT scan se kya pata chala?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "History hunt",
@@ -115,38 +139,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Mazaar",
-     "1922 me mila"
-    ],
-    [
-     "Khoj",
-     "Howard Carter"
-    ],
-    [
-     "Maut",
-     "kam umar, infection"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -197,8 +194,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana.\nKaaran (R): Chapter batata hai - vigyan (science) aur itihaas milkar satya dhoondte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha.\nKaaran (R): Khoj (archaeology) ke aadhar par itihaas samajhne ki koshish - aur bhi anjaan baatein.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mummy ki jaanch se pata chala - raja ki mrityu kam umar me hui.\nKaaran (R): CT scan se pata chala - pichhli haddi (leg) tooti thi, infection ho gaya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Mummy kya hoti hai?",
@@ -215,46 +254,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Tathya: Mazaar - 1922 me mila; Khoj - Howard Carter; Maut - kam umar, infection",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Mazaar ka vivaran kya hai?",
-         "a": "1922 me mila"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Khoj ka vivaran kya hai?",
-         "a": "Howard Carter"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Tathya ke aadhaar par tathya aur vivaran ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne kshetra ke kisi purane smarak ke baare me 5 line likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Tut ki khoj ne itihaas me kya joda - 100 shabdon me likho.",
@@ -265,8 +266,44 @@
        "a": "CT, DNA aur dating techniques."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Discovering Tut: The Saga Continues",
+       "passage": "Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana. Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Chapter batata hai - vigyan (science) aur itihaas milkar satya dhoondte hain.",
+         "a": "Chapter batata hai - vigyan (science) aur itihaas milkar satya dhoondte hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Mazaar ke liye kya diya gaya hai?",
+         "a": "1922 me mila"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kshetra ke kisi purane smarak ke baare me 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -11,8 +11,40 @@
  "chapterTitle": "Shapes and Angles",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do ________ ek jagah milti hain to banta hai kona (angle).",
+     "a": "lakeerein"
+    },
+    {
+     "q": "degree kya hai? Apne shabdon me likho.",
+     "a": "Square ke chaaron kone 90 degree ke hote hain."
+    },
+    {
+     "q": "Table dekhkar batao: Right angle ka degree kya hai?",
+     "a": "90"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kitab ki kil aur ghadi ki suiyan - dono me angle banta hai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "degree kya hai? Apne shabdon me likho.",
+     "a": "Triangle ke teenon kone milakar 180 degree hote hain."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -121,6 +153,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein batao jahan right angle dikhta hai.",
@@ -134,6 +167,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne naam ke akshar me kitne right angle hain - likho aur gino (jaise L, T, E).",

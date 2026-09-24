@@ -11,12 +11,44 @@
  "chapterTitle": "Another Peek Beyond the Point",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ko 10, 100, 1000 se guna karne par bindu daayein sarakta hai; bhaag karne par baayein.",
+     "a": "Dashamlav"
+    },
+    {
+     "q": "Table dekhkar batao: x 100 ka udaharan kya hai?",
+     "a": "1.75 x 100"
+    },
+    {
+     "q": "Sahi ya galat batao: 0.3 x 0.4 = 0.12 (do ank bindu ke baad).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Dashamlav ka guna-bhaag - bindu sarakta hai!"
   },
   {
    "type": "p",
    "text": "Dashamlav ko 10, 100, 1000 se guna karne par bindu daayein sarakta hai; bhaag karne par baayein."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka guna: pehle bina bindu guna karo, phir dono me bindu ke baad ke ank gin kar utne ank par bindu lagao.",
+     "a": "Dashamlav"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -129,6 +161,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "1.25 x 4 batao.",
@@ -142,6 +175,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dudh wala roz 1.5 litre doodh deta hai. 12 din me kitna doodh dega? Uska daam 55 rupaye/litre ho to kul kharcha batao.",

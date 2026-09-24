@@ -15,18 +15,37 @@
    "text": "Flamingo - Poems"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: flamingo poems: my mother at sixty-six, an elementary school classroom in a slum, keeping quiet, a thing of beauty, a roadside stand, aunt jennifer's tigers",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "\"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"My Mother at ________\" (Kamala Das) - maa ki badhti umar aur beti ka darr.",
+     "a": "Sixty-six"
+    },
+    {
+     "q": "Table dekhkar batao: My Mother ka mool bhav kya hai?",
+     "a": "moh aur darr"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me appreciation aur inference wale sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: flamingo poems: my mother at sixty-six, an elementary school classroom in a slum, keeping quiet, a thing of beauty, a roadside stand, aunt jennifer's tigers",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: \"An ________ School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne.",
+     "a": "Elementary"
+    },
+    {
+     "q": "Sahi ya galat batao: Poem ke \"central idea\" 3 line me likhna seekho.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Sab kavitaon me bhaav, pratik (symbol) aur chhanda (rhyme) - board me yehi poochha jaata hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "\"Keeping Quiet\" me kavi kya chahta hai?",
-    "Keats sundarta ko kya kehte hain?",
-    "Aunt Jennifer ke tigers kya dikhate hain?"
-   ]
   },
   {
    "type": "p",
@@ -118,6 +133,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Keeping Quiet\" me kavi kya chahta hai?",
+    "Keats sundarta ko kya kehte hain?",
+    "Aunt Jennifer ke tigers kya dikhate hain?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Poem audio",
@@ -131,50 +155,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "My Mother",
-     "moh aur darr"
-    ],
-    [
-     "Slum",
-     "gareebi aur sapne"
-    ],
-    [
-     "Keeping Quiet",
-     "shanti aur ekta"
-    ],
-    [
-     "Thing of Beauty",
-     "sundarta"
-    ],
-    [
-     "Roadside Stand",
-     "kisan ka dukh"
-    ],
-    [
-     "Aunt Jennifer",
-     "aurat ki azaadi"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -225,8 +210,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): \"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr.\nKaaran (R): Board me appreciation aur inference wale sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): \"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne.\nKaaran (R): Poem ke \"central idea\" 3 line me likhna seekho.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): \"Keeping Quiet\" (Pablo Neruda) - thodi shanti aur apne andar jhaankna.\nKaaran (R): \"A Thing of Beauty\" (John Keats) - sundarta ke aage dukh dheere pad jaate hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"A Thing of Beauty\" ka saar likho.",
@@ -243,51 +270,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kavita: My Mother - moh aur darr; Slum - gareebi aur sapne; Keeping Quiet - shanti aur ekta; Thing of Beauty - sundarta",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar My Mother ka mool bhav kya hai?",
-         "a": "moh aur darr"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Slum ka mool bhav kya hai?",
-         "a": "gareebi aur sapne"
-        },
-        {
-         "label": "(c)",
-         "q": "Table me Thing of Beauty ke baad kaun sa kavita aata hai?",
-         "a": "Roadside Stand"
-        },
-        {
-         "label": "(d)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kavita ke aadhaar par kavita aur mool bhav ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apni maa/pita par 4 line ki kavita likho.",
-       "a": "Apne shabdon me likho: \"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr. \"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Kisi ek kavita ka saar aur bhaav 100 shabd me likho.",
@@ -298,8 +282,44 @@
        "a": "Chhote chinh, bade bhaav."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Flamingo Poems: My Mother at Sixty-six, An Elementary School",
+       "passage": "\"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr. \"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Poem ke \"central idea\" 3 line me likhna seekho.",
+         "a": "Poem ke \"central idea\" 3 line me likhna seekho."
+        },
+        {
+         "q": "Table ke aadhaar par batao: My Mother ke liye kya diya gaya hai?",
+         "a": "moh aur darr"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni maa/pita par 4 line ki kavita likho.",
+       "a": "Apne shabdon me likho: \"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr. \"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

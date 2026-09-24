@@ -15,6 +15,26 @@
    "text": "Disha ka pushp - jahan bhi jaao, raasta dhoondhna seekho!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Disha ke 4 mukhya kon hote hain: uttar, dakshin, purva (east) aur ________ (west).",
+     "a": "pashchim"
+    },
+    {
+     "q": "Table dekhkar batao: Uttar (N) ka soojh kya hai?",
+     "a": "naksha me upar"
+    },
+    {
+     "q": "Sahi ya galat batao: Sherni, chidiya aur machhli bhi disha aur choombbakiy dharti ka istemaal karte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Disha ke 4 mukhya kon hote hain: uttar, dakshin, purva (east) aur pashchim (west)."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Naksha par uttar upar hota hai. Compass ki sui hamesha uttar dikhati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Subah sooraj purva se nikalta hai aur shaam ko ________ me dhalta hai - isse disha pata chalti hai.",
+     "a": "pashchim"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj GPS aur mobile ke nakshe aasan hain, par disha samajhna ab bhi zaroori hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -141,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Disha ke 4 naam likho.",
@@ -154,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar se kisi jagah ka rasta likho disha ke saath (200 m purva, phir 50 m uttar...).",

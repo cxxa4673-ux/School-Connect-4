@@ -25,6 +25,22 @@
    "text": "Lalu and Peelu were two little parrots."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: They lived in a big ________ tree.",
+     "a": "green"
+    },
+    {
+     "q": "Sahi ya galat batao: A rainbow smiled in the sky - red and yellow!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Lalu was red. Peelu was yellow."
   },
@@ -35,6 +51,22 @@
   {
    "type": "p",
    "text": "Every morning they flew to the mango tree."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Every ________ they flew to the mango tree.",
+     "a": "morning"
+    },
+    {
+     "q": "Sahi ya galat batao: The rain stopped and the sun came out.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",

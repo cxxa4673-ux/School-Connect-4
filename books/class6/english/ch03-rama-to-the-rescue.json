@@ -15,12 +15,44 @@
    "text": "Unit 1 - Fables and Folk Tales"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek gaon me ________ ladka Rama apni dadi ke saath rehta tha.",
+     "a": "chhota"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: himmat aur upaay milkar mushkil halaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ek gaon me chhota ladka Rama apni dadi ke saath rehta tha."
   },
   {
    "type": "p",
    "text": "Ek din gaon ki bhainsar (buffalo) khet me ghus gayi aur bachchon ko daraane lagi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek din gaon ki bhainsar (buffalo) khet me ghus gayi aur ________ ko daraane lagi.",
+     "a": "bachchon"
+    },
+    {
+     "q": "Sahi ya galat batao: Rama ne kaha - \"Darr se nahi, soch se kaam lo.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Courage\" ka matlab likho.",
@@ -144,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Rama jaisi ek madad ki ghatna apne jeevan se 6 line me likho.",

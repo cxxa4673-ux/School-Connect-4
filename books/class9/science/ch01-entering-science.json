@@ -15,14 +15,33 @@
    "text": "Secondary science me swagat - ab hum kaise sochte hain, wahi seekhenge."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Vaigyanik vidhi ka ek udaharan, observation, hypothesis, SI unit, scientific method",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Science ka matlab hai: dekhna (________), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence).",
+     "a": "observation"
+    },
+    {
+     "q": "Table dekhkar batao: Lambai ka si unit kya hai?",
+     "a": "meter"
+    },
+    {
+     "q": "Sahi ya galat batao: Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -37,18 +56,24 @@
    "text": "Mapan (measurement) ke liye SI units aur yantra zaroori hain - scale, balance, thermometer, stopwatch."
   },
   {
-   "type": "p",
-   "text": "Vaigyanik vidhi (scientific method): nirikshan -> sawaal -> hypothesis -> experiment -> data -> nateeja -> dobara jaanch."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Vaigyanik vidhi ka ek udaharan, observation, hypothesis, SI unit, scientific method",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo ________ hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho.",
+     "a": "explanation"
+    },
+    {
+     "q": "Sahi ya galat batao: Science ki teen shakhaayein yahan juri hain: physics (gati, bal, oorja), chemistry (padarth, mixture, atam), biology (cell, jeevan, vividhta).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vaigyanik vidhi (scientific method): nirikshan -> sawaal -> hypothesis -> experiment -> data -> nateeja -> dobara jaanch."
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Vaigyanik vidhi ke 4 step likho.",
-    "Hypothesis aur theory me kya farak hai?",
-    "Lab me suraksha ke 3 niyam likho."
-   ]
   },
   {
    "type": "h2",
@@ -122,6 +137,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vaigyanik vidhi ke 4 step likho.",
+    "Hypothesis aur theory me kya farak hai?",
+    "Lab me suraksha ke 3 niyam likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Measure it",
@@ -138,42 +162,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formulae aur definitions",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Lambai",
-     "meter"
-    ],
-    [
-     "Dravyaman",
-     "kilogram"
-    ],
-    [
-     "Samay",
-     "second"
-    ],
-    [
-     "Taapman",
-     "kelvin"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -224,8 +217,38 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence).\nKaaran (R): Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge.\nKaaran (R): Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Theory kya hoti hai?",
@@ -242,36 +265,18 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Lambai - meter; Dravyaman - kilogram; Samay - second; Taapman - kelvin",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Lambai ka si unit kya hai?",
-         "a": "meter"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Dravyaman ka si unit kya hai?",
-         "a": "kilogram"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur si unit ka sambandh samajh aata hai."
-        }
-       ]
+       "q": "Kyun baar-baar test karna zaroori hai - 5 line likho.",
+       "a": "Isse nateeja pakka hota hai, galti pakdi jaati hai, aur doosre bhi jaanch sakte hain."
       }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+     ]
     },
     {
-     "name": "Section D. Prayog / practical adharit prashn",
-     "marks": "2-3",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Apna ek chhota experiment design karo: sawaal, hypothesis, tarika aur nateeja likho.",
@@ -280,30 +285,46 @@
      ]
     },
     {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Exploring: Entering the World of Secondary Science",
+       "passage": "Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence). Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"observation\" shabd ka arth apne shabdon me likho.",
+         "a": "Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge.",
+         "a": "Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Lambai ke liye kya diya gaya hai?",
+         "a": "meter"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
      "items": [
       {
        "q": "Ek bachcha kehta hai \"ped raat me saans lete hain\". Isse kaise test karoge?",
        "a": "Do paudhe - din aur raat me CO2/O2 naapo (ya patta test), baaki conditions same rakho."
       }
      ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Apna ek chhota experiment design karo: sawaal, hypothesis, tarika aur nateeja likho.",
-       "a": "Apne shabdon me likho: Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence). Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho."
-      },
-      {
-       "q": "Kyun baar-baar test karna zaroori hai - 5 line likho.",
-       "a": "Isse nateeja pakka hota hai, galti pakdi jaati hai, aur doosre bhi jaanch sakte hain."
-      }
-     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

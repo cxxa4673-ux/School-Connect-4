@@ -15,6 +15,26 @@
    "text": "Unit 3 - Nurturing Nature"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat masalon ka desh hai - haldi, adrak, lahsun, kali mirch, ________ aur elaichi.",
+     "a": "dalchini"
+    },
+    {
+     "q": "Table dekhkar batao: Haldi ka kaam kya hai?",
+     "a": "zakhm, sujan"
+    },
+    {
+     "q": "Sahi ya galat batao: Inka rojana istemaal khane ko swaad aur sehat dono deta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bharat masalon ka desh hai - haldi, adrak, lahsun, kali mirch, dalchini aur elaichi."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Adrak (ginger) khaansi aur gale ke dard me aaram deta hai; chai me dalne se thand se bachav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Lahsuna (garlic) khoon saaf karta hai; kali mirch pachan ________ hai.",
+     "a": "sudharti"
+    },
+    {
+     "q": "Sahi ya galat batao: Tulsi, pudina aur neem - ghar ke chhote doctor.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kali mirch ka ek fayda likho.",
@@ -148,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar me use hone wale 5 masale aur unke fayde likho.",

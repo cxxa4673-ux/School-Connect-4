@@ -15,16 +15,6 @@
    "text": "Computer Science / Informatics Practices - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: computer science / informatics practices",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Computer system - CPU, memory, input, output."
   },
@@ -41,16 +31,6 @@
    "text": "Operators: arithmetic, relational, logical."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: computer science / informatics practices",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Control: if-else, loop (for, while)."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Database basics: table, row, column, SQL ke simple command."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "CPU kya karta hai?",
-    "Python me variable kya hai?",
-    "Cyber suraksha ke 2 upay?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "CPU kya karta hai?",
+    "Python me variable kya hai?",
+    "Cyber suraksha ke 2 upay?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Tiny program",
@@ -123,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "CPU",
-     "dimaag"
-    ],
-    [
-     "RAM",
-     "asthayi yaad"
-    ],
-    [
-     "OS",
-     "system software"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Computer system - CPU, memory, input, output.\nKaaran (R): Cyber suraksha - password, virus, phishing se bachav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Software: system (OS) aur application (MS Word, browser).\nKaaran (R): Computer networks: LAN, WAN, internet aur suraksha.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Python ke mul (basics): variable, data type, input/output.\nKaaran (R): Operators: arithmetic, relational, logical.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Software ke do prakar likho.",
@@ -223,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: CPU - dimaag; RAM - asthayi yaad; OS - system software",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar CPU ka matlab kya hai?",
-         "a": "dimaag"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar RAM ka matlab kya hai?",
-         "a": "asthayi yaad"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne school ka ek computer lab ka layout likho (5 line).",
-       "a": "Apne aas-paas dekh kar likho."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Python me 1 se 10 tak ka sum nikaalne ka program likho.",
@@ -277,8 +233,44 @@
        "a": "Strong password, antivirus, update, careful."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Computer Science / Informatics Practices",
+       "passage": "Computer system - CPU, memory, input, output. Software: system (OS) aur application (MS Word, browser).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Database basics: table, row, column, SQL ke simple command.",
+         "a": "Database basics: table, row, column, SQL ke simple command."
+        },
+        {
+         "q": "Table ke aadhaar par batao: CPU ke liye kya diya gaya hai?",
+         "a": "dimaag"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne school ka ek computer lab ka layout likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

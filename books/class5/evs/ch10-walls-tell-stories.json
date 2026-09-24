@@ -11,8 +11,40 @@
  "chapterTitle": "Walls Tell Stories",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Purane kile ki ________ moti hoti thi - dushman ko rokne ke liye.",
+     "a": "deewarein"
+    },
+    {
+     "q": "Table dekhkar batao: Kile ki deewar ka khaas kya hai?",
+     "a": "moti, hamla rokne ke liye"
+    },
+    {
+     "q": "Sahi ya galat batao: Mandir, masjid, girjaghar aur gurudwara - sabki deewarein alag tarah se banti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Deewarein bhi bolti hain! Kile, mahal aur purane ghar sab batate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unme burj aur teer ________ ke liye chhed hote the.",
+     "a": "chhodne"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Purane kilon se humein kya pata chalta hai?",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ilaake ke kisi purane sthal ke baare me 4 line likho.",

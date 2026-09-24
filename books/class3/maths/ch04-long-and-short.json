@@ -112,6 +112,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein batao jo 1 metre se lambi hain.",
@@ -125,6 +126,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek rassi 3 metre ki hai. Iski lambai cm me likho.",
@@ -134,6 +136,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar se school ki doori ka andaaza km me lagao.",

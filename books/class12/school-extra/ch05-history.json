@@ -15,16 +15,6 @@
    "text": "History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam tip."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: history (itihaas)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Themes in Indian History - Bharat ke itihaas ke 3 hisse."
   },
@@ -41,16 +31,6 @@
    "text": "Mughal darbar - Akbar ki niti, sansthayein aur kala."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: history (itihaas)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Bharat me upniveshvad (colonialism) aur Company ka raaj."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Vibhajan (Partition) aur uski smritiyan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Harappan sabhyata ki 2 visheshata?",
-    "1857 vidroh ke kaaran?",
-    "Samvidhan ne kya badla?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Harappan sabhyata ki 2 visheshata?",
+    "1857 vidroh ke kaaran?",
+    "Samvidhan ne kya badla?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Local history",
@@ -123,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Harappan",
-     "nagar sabhyata"
-    ],
-    [
-     "Maurya",
-     "pehla samrajya"
-    ],
-    [
-     "Aadhunik",
-     "aandolan aur samvidhan"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Themes in Indian History - Bharat ke itihaas ke 3 hisse.\nKaaran (R): Samvidhan (Constitution) ka nirmaan - mool bhav aur tayaari.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan.\nKaaran (R): Itihaas ke srot (sources): abhilekh, vidhi-patrak, smritiyan aur mahaabhaarat.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mauryan aur Gupta kaal - shasan, kanoon aur sanskriti.\nKaaran (R): Mughal darbar - Akbar ki niti, sansthayein aur kala.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Srot kya hain?",
@@ -223,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kaal: Harappan - nagar sabhyata; Maurya - pehla samrajya; Aadhunik - aandolan aur samvidhan",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Harappan ka vishay kya hai?",
-         "a": "nagar sabhyata"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Maurya ka vishay kya hai?",
-         "a": "pehla samrajya"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kaal ke aadhaar par kaal aur vishay ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne kshetra ka ek itihaas srot (purani cheez) likho (5 line).",
-       "a": "Apne aas-paas dekh kar likho."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Harappan sabhyata ke 4 pramaan likho.",
@@ -277,8 +233,44 @@
        "a": "Draft committee ke adhyaksh."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: History (Itihaas)",
+       "passage": "Themes in Indian History - Bharat ke itihaas ke 3 hisse. Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vibhajan (Partition) aur uski smritiyan.",
+         "a": "Vibhajan (Partition) aur uski smritiyan."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Harappan ke liye kya diya gaya hai?",
+         "a": "nagar sabhyata"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kshetra ka ek itihaas srot (purani cheez) likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

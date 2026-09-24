@@ -15,12 +15,50 @@
    "text": "Aam ka Ped (Kahani) - kahani | padho, samjho aur abhyas karo."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/story-mango.jpg",
+   "caption": "Pakke aam aur bacche.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ped par ________ (shade), fal aur panchi.",
+     "a": "chhaya"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: prakriti, chhaya aur paryavaran.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Aam (mango) ka ped - gaon ka sabse priya ped."
   },
   {
    "type": "p",
    "text": "Ped par chhaya (shade), fal aur panchi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ped ka ________ (paudha) aur badhna.",
+     "a": "bachpan"
+    },
+    {
+     "q": "Sahi ya galat batao: Aam (mango) ka ped - gaon ka sabse priya ped.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,12 +71,6 @@
   {
    "type": "p",
    "text": "Vishay: prakriti, chhaya aur paryavaran."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/story-mango.jpg",
-   "caption": "Pakke aam aur bacche.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek ped ka naam likho.",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Aam ke ped par 4 line likho.",
@@ -145,6 +179,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek paudha lagao aur uska naam likho.",

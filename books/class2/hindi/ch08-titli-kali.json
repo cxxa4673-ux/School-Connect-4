@@ -15,12 +15,44 @@
    "text": "Titli aur Kali (Kavita) - kavita | padho, samjho aur maza karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Titli (butterfly) aur ________ (bud) ki baat.",
+     "a": "kali"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: prakriti, rang aur saundarya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Titli (butterfly) aur kali (bud) ki baat."
   },
   {
    "type": "p",
    "text": "Titli ke rangeen (colourful) pankh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Titli ________ ka ras (nectar) peeti hai.",
+     "a": "phool"
+    },
+    {
+     "q": "Sahi ya galat batao: Titli ke rangeen (colourful) pankh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Titli kya peeti hai?",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 3 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek titli ya phool ka chitr banao.",

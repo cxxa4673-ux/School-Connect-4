@@ -15,12 +15,44 @@
    "text": "HCF aur LCM - saanjhi jamin dhoondhna!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: HCF = saanjhe ________ ki sabse chhoti ghaat; LCM = saare gunankhand ki sabse badi ghaat.",
+     "a": "gunankhand"
+    },
+    {
+     "q": "Table dekhkar batao: 12, 18 ka hcf kya hai?",
+     "a": "6"
+    },
+    {
+     "q": "Sahi ya galat batao: HCF x LCM = pehli sankhya x doosri sankhya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "HCF (Maha Samapvavartak) do ya zyada sankhyaon ka sabse bada saanjha gunankhand hota hai."
   },
   {
    "type": "p",
    "text": "LCM (Laghutam Samapvavartya) sabse chhota saanjha gune hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Abhajya gunankhandan (prime factorisation) se dono nikalte hain: 24 = 2^3 x 3, 36 = 2^2 x 3^2.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -128,6 +160,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "20 aur 30 ka LCM batao.",
@@ -141,6 +174,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Do ghantiyan 8 minute aur 12 minute par bajti hain. Kitne minute baad dono saath bajengi?",

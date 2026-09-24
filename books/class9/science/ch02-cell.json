@@ -15,14 +15,33 @@
    "text": "Itni chhoti ki aankh se na dikhe - par poori zindagi isi se."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: cell, nucleus, cytoplasm, mitochondria",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Cell jeevan ki sabse chhoti ikai hai - sab jeev ek ya zyada ________ se bane hain.",
+     "a": "cellon"
+    },
+    {
+     "q": "cell kya hai? Apne shabdon me likho.",
+     "a": "Prokaryotic cell me nucleus nahi hota (bacteria); eukaryotic cell me nucleus hota hai."
+    },
+    {
+     "q": "Table dekhkar batao: Cell membrane ka kaam kya hai?",
+     "a": "andar-bahar niyantran"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,22 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: cell, nucleus, cytoplasm, mitochondria",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "cell kya hai? Apne shabdon me likho.",
+     "a": "Paudha cell me cell wall aur chloroplast hote hain; jantu cell me nahi."
+    },
+    {
+     "q": "Khaali sthaan bharo: Cell theory: sab jeev cellon se bane hain; naya ________ purane cell se hi banta hai.",
+     "a": "cell"
+    },
+    {
+     "q": "Sahi ya galat batao: Cell ka aakar kaam ke hisaab se hota hai: nerve cell lamba, RBC gool, muscle cell stretchayman.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,16 +86,6 @@
   {
    "type": "p",
    "text": "Nucleus me chromosome hote hain jinme DNA hota hai - yahi gun aur nirdesh rakhta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Cell ke 4 bhaag likho.",
-    "Mitochondria ka kaam kya hai?",
-    "Paudha aur jantu cell me 2 farak likho."
-   ]
   },
   {
    "type": "p",
@@ -108,6 +127,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Cell ke 4 bhaag likho.",
+    "Mitochondria ka kaam kya hai?",
+    "Paudha aur jantu cell me 2 farak likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Onion peel",
@@ -125,42 +153,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formulae aur definitions",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Cell membrane",
-     "andar-bahar niyantran"
-    ],
-    [
-     "Mitochondria",
-     "oorja (ATP)"
-    ],
-    [
-     "Chloroplast",
-     "photosynthesis"
-    ],
-    [
-     "Cell wall",
-     "aakar aur raksha"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -211,8 +208,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Nucleus me chromosome hote hain jinme DNA hota hai - yahi gun aur nirdesh rakhta hai.\nKaaran (R): Cell ka aakar kaam ke hisaab se hota hai: nerve cell lamba, RBC gool, muscle cell stretchayman.",
+       "a": "a - Paath kehta hai: Cell ka aakar kaam ke hisaab se hota hai: nerve cell lamba, RBC gool, muscle cell stretchayman.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Cell theory: sab jeev cellon se bane hain; naya cell purane cell se hi banta hai.\nKaaran (R): Prokaryotic cell me nucleus nahi hota (bacteria); eukaryotic cell me nucleus hota hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Prokaryotic cell me nucleus nahi hota (bacteria); eukaryotic cell me nucleus hota hai.\nKaaran (R): Paudha cell me cell wall aur chloroplast hote hain; jantu cell me nahi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Cell theory likho.",
@@ -229,46 +268,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bhaag: Cell membrane - andar-bahar niyantran; Mitochondria - oorja (ATP); Chloroplast - photosynthesis; Cell wall - aakar aur raksha",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Cell membrane ka kaam kya hai?",
-         "a": "andar-bahar niyantran"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Mitochondria ka kaam kya hai?",
-         "a": "oorja (ATP)"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Bhaag ke aadhaar par bhaag aur kaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek pathar aur ek patta - dono me cell hain? Kaaran likho.",
-       "a": "Patte me cell hain (jeevit); pathar nirjeev hai - usme cell nahi."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Paudha cell ka labelled diagram banao aur 5 bhaag likho.",
@@ -283,8 +284,48 @@
        "a": "Kyunki jeevan ke sab kaam cell me hote hain - poshan, shwasan, vruddhi, janan."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Cell: The Building Block of Life",
+       "passage": "Cell jeevan ki sabse chhoti ikai hai - sab jeev ek ya zyada cellon se bane hain. Cell theory: sab jeev cellon se bane hain; naya cell purane cell se hi banta hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"cell\" shabd ka arth apne shabdon me likho.",
+         "a": "Cell jeevan ki sabse chhoti ikai hai - sab jeev ek ya zyada cellon se bane hain."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Cell ka aakar kaam ke hisaab se hota hai: nerve cell lamba, RBC gool, muscle cell stretcha",
+         "a": "Cell ka aakar kaam ke hisaab se hota hai: nerve cell lamba, RBC gool, muscle cell stretchayman."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Cell membrane ke liye kya diya gaya hai?",
+         "a": "andar-bahar niyantran"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek pathar aur ek patta - dono me cell hain? Kaaran likho.",
+       "a": "Patte me cell hain (jeevit); pathar nirjeev hai - usme cell nahi."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

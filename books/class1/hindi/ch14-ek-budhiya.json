@@ -15,12 +15,44 @@
    "text": "Ek Budhiya (Kavita) - kavita | padho, samjho aur khush ho jao."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ (old woman) ki kahani.",
+     "a": "budhiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bado ka samman aur madad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ek budhiya (old woman) ki kahani."
   },
   {
    "type": "p",
    "text": "Budhiya ka kaam aur uski samajhdari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bado ki ________ karna hamara kartavya.",
+     "a": "madad"
+    },
+    {
+     "q": "Sahi ya galat batao: Budhiya ka kaam aur uski samajhdari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

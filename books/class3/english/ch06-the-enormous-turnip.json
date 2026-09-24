@@ -19,6 +19,26 @@
    "text": "An old man planted a turnip. It grew and grew and became enormous."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He ________ and pulled - but it did not come out.",
+     "a": "pulled"
+    },
+    {
+     "q": "Table dekhkar batao: old man ka in what order kya hai?",
+     "a": "1st"
+    },
+    {
+     "q": "Sahi ya galat batao: That night everyone had turnip soup - and everyone smiled.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "The old man pulled. He pulled and pulled - but it did not come out."
   },
@@ -29,6 +49,22 @@
   {
    "type": "p",
    "text": "They called the boy. The boy held the old woman... still nothing."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She held him, he held the ________ - pull!",
+     "a": "turnip"
+    },
+    {
+     "q": "Sahi ya galat batao: And out came the enormous turnip!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -147,6 +183,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did they make with the turnip?",
@@ -160,6 +197,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "What does this story teach about teamwork?",

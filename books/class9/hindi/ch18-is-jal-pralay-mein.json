@@ -15,6 +15,15 @@
    "text": "Is Jal Pralay Mein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "image",
    "path": "books/assets/illus/an-fish-water.jpg",
    "caption": "Talab me machhli, kachhua aur mendhak.",
@@ -22,13 +31,19 @@
   },
   {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: samaj, sahitya, kisan, sangharsh",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ Nath Renu ka nibandh - 1960s ke samajik badlav.",
+     "a": "Phanishwar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: samaj, sahitya aur sangharsh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,18 +54,24 @@
    "text": "Nadi, baadh (flood) aur kisan ka jeevan."
   },
   {
-   "type": "p",
-   "text": "Sahitya ka samaj se rishta."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: samaj, sahitya, kisan, sangharsh",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Nadi, baadh (flood) aur ________ ka jeevan.",
+     "a": "kisan"
+    },
+    {
+     "q": "Sahi ya galat batao: Lekhak ki saadgi aur satya-nishtha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sahitya ka samaj se rishta."
   },
   {
    "type": "p",
@@ -59,16 +80,6 @@
   {
    "type": "p",
    "text": "Vishay: samaj, sahitya aur sangharsh."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Lekhak ka vishay kya hai?",
-    "Sahitya aur samaj ka rishta?",
-    "Renu ki bhasha kaisi hai?"
-   ]
   },
   {
    "type": "table",
@@ -96,6 +107,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak ka vishay kya hai?",
+    "Sahitya aur samaj ka rishta?",
+    "Renu ki bhasha kaisi hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Social note",
@@ -112,38 +132,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Kavi, rachna aur alankar",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Pralay",
-     "flood/disaster"
-    ],
-    [
-     "Nishtha",
-     "dedication"
-    ],
-    [
-     "Sangharsh",
-     "struggle"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -167,8 +160,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav.\nKaaran (R): Vishay: samaj, sahitya aur sangharsh.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vishay: samaj, sahitya aur sangharsh.\nKaaran (R): Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Nadi, baadh (flood) aur kisan ka jeevan.\nKaaran (R): Lekhak ki saadgi aur satya-nishtha.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -181,46 +216,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Pralay - flood/disaster; Nishtha - dedication; Sangharsh - struggle",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Pralay ka arth kya hai?",
-         "a": "flood/disaster"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Nishtha ka arth kya hai?",
-         "a": "dedication"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur arth ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Is vishay par apna anubhav ya vichaar likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -231,8 +228,48 @@
        "a": "Kaaran ke saath likho - 2-3 bindu do."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Is Jal Pralay Mein (Nibandh - Kritika)",
+       "passage": "Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"kisan\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: samaj, sahitya aur sangharsh.",
+         "a": "Vishay: samaj, sahitya aur sangharsh."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pralay ke liye kya diya gaya hai?",
+         "a": "flood/disaster"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

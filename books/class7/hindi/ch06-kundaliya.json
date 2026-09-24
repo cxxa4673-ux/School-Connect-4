@@ -15,12 +15,44 @@
    "text": "Giridhar Kaviray ki Kundaliya (Kundaliya) - kundaliya | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ chhand - Giridhar Kaviray ka khaas andaaz.",
+     "a": "Kundaliya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha - Braj ki mithaas aur dohare shabd.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kundaliya chhand - Giridhar Kaviray ka khaas andaaz."
   },
   {
    "type": "p",
    "text": "Kundaliya kundal (ring) jaise ghoom kar bandh hoti hai - pehli aur aakhri line same."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ kundal (ring) jaise ghoom kar bandh hoti hai - pehli aur aakhri line same.",
+     "a": "Kundaliya"
+    },
+    {
+     "q": "Sahi ya galat batao: Niti (ethics) aur jeevan ki seekh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Niti ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek kundaliya likho aur arth likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek niti wali chaupai likho.",

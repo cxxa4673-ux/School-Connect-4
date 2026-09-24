@@ -15,6 +15,22 @@
    "text": "Tulu veerani jo Portuguese in ko chakkar de deti thi - Rani Abbakka!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rani Abbakka ruled the small coastal kingdom of Ullal near ________ in the 16th century.",
+     "a": "Mangaluru"
+    },
+    {
+     "q": "Sahi ya galat batao: Her story shows that courage needs cleverness and the support of ordinary people.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Rani Abbakka ruled the small coastal kingdom of Ullal near Mangaluru in the 16th century."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Abbakka refused. She trained her soldiers, built a strong navy of small ships and used local knowledge of the sea."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ traders wanted to control the spice trade and forced other rulers to pay them.",
+     "a": "Portuguese"
+    },
+    {
+     "q": "Sahi ya galat batao: Today Ullal celebrates her bravery with festivals and songs.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -106,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did Abbakka fight the Portuguese?",
@@ -119,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines on why Rani Abbakka is remembered even today.",

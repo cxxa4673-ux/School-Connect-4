@@ -15,14 +15,33 @@
    "text": "Sparsh rekha, sparsh bindu aur tangent ke gun."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: vritt, sparsh rekha, sparsh bindu, trijya",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Sparsh rekha (tangent) ________ ko ek hi bindu par chhooti hai - sparsh bindu (point of contact).",
+     "a": "vritt"
+    },
+    {
+     "q": "sparsh bindu kya hai? Apne shabdon me likho.",
+     "a": "Pramey: tangent sparsh bindu par trijya ke lambavat (perpendicular) hoti hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Board favourite: pramey ke proof, do tangent wale sawaal, aur trijya-tangent ke sambandh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -37,18 +56,24 @@
    "text": "Pramey: tangent sparsh bindu par trijya ke lambavat (perpendicular) hoti hai."
   },
   {
-   "type": "p",
-   "text": "Do tangent bahari bindu se barabar lambai ke hote hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: vritt, sparsh rekha, sparsh bindu, trijya",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Do tangent bahari bindu se ________ lambai ke hote hain.",
+     "a": "barabar"
+    },
+    {
+     "q": "Sahi ya galat batao: Kon aur tangent: tangent aur chord ke beech ka kona, viprit chhap (alternate segment) ke kone ke barabar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do tangent bahari bindu se barabar lambai ke hote hain."
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Board favourite: pramey ke proof, do tangent wale sawaal, aur trijya-tangent ke sambandh."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Tangent aur secant me kya farak hai?",
-    "Sparsh bindu par trijya ka kona kitna?",
-    "Bahari bindu se do tangents barabar hote hain - kya sahi?"
-   ]
   },
   {
    "type": "diagram",
@@ -107,6 +122,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tangent aur secant me kya farak hai?",
+    "Sparsh bindu par trijya ka kona kitna?",
+    "Bahari bindu se do tangents barabar hote hain - kya sahi?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Tangent banao",
@@ -124,42 +148,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Trijya (r)",
-     "kendra se doori"
-    ],
-    [
-     "Sparsh rekha",
-     "ek bindu par chhooti rekha"
-    ],
-    [
-     "Jya (chord)",
-     "do bindu ko jodne wali rekha"
-    ],
-    [
-     "Vyas",
-     "2r"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -210,8 +203,64 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sparsh rekha (tangent) vritt ko ek hi bindu par chhooti hai - sparsh bindu (point of contact).\nKaaran (R): Pramey: tangent sparsh bindu par trijya ke lambavat (perpendicular) hoti hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pramey: tangent sparsh bindu par trijya ke lambavat (perpendicular) hoti hai.\nKaaran (R): Do tangent bahari bindu se barabar lambai ke hote hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Do tangent bahari bindu se barabar lambai ke hote hain.\nKaaran (R): Pramey (do tangent): bahari bindu se khinche do tangent ki lambaiyaan barabar hoti hain - isse kaee sawaal bante hain.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Teen tangent wale chaturbhuj ka kya naam hai?",
+       "a": "Sparsh chaturbhuj (tangential quadrilateral)."
+      },
+      {
+       "q": "Kya tangent chord ke samantar ho sakta hai?",
+       "a": "Haan - sparsh bindu par."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "Tangent ki lambai 5 cm aur r = 12 cm - bahari bindu ki doori?",
@@ -221,58 +270,54 @@
        "q": "Vritt ke bahari bindu se 8 cm door, tangent ki lambai 6 cm - trijya nikaalo.",
        "a": "r^2 = 64 - 36 = 28 -> r = 2sqrt7 lagbhag 5.3 cm."
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
-       "q": "Teen tangent wale chaturbhuj ka kya naam hai?",
-       "a": "Sparsh chaturbhuj (tangential quadrilateral)."
+       "q": "Pramey: sparsh bindu par trijya tangent ke lambavat hoti hai - praman likho.",
+       "a": "Agar lambavat nahi hoti to tangent vritt ko doosre bindu par bhi chhuti - jo asambhav hai."
       },
       {
-       "q": "Tangent ki lambai 5 cm aur r = 12 cm - bahari bindu ki doori?",
-       "a": "sqrt(25+144) = 13 cm."
-      },
-      {
-       "q": "Kya tangent chord ke samantar ho sakta hai?",
-       "a": "Haan - sparsh bindu par."
+       "q": "Do tangent bahari bindu P se khinche hain - dono ki lambai barabar hai, sabit karo.",
+       "a": "Dono triangle (POQ, POR) me OP saman, OQ = OR = r, kona 90° - RHS se congruent -> PA = PB."
       }
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
      "type": "case",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Pad: Trijya (r) - kendra se doori; Sparsh rekha - ek bindu par chhooti rekha; Jya (chord) - do bindu ko jodne wali rekha; Vyas - 2r",
+       "q": "Aadhaar paath: Circles",
+       "passage": "Vritt (circle) ke saath rekha ke sambandh: chhedne wali (secant) aur sparsh karne wali (tangent). Sparsh rekha (tangent) vritt ko ek hi bindu par chhooti hai - sparsh bindu (point of contact).",
        "parts": [
         {
-         "label": "(a)",
-         "q": "Table ke anusaar Trijya (r) ka matlab kya hai?",
+         "q": "Passage me aaye \"vritt\" shabd ka arth apne shabdon me likho.",
+         "a": "Vritt (circle) ke saath rekha ke sambandh: chhedne wali (secant) aur sparsh karne wali (tangent)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board favourite: pramey ke proof, do tangent wale sawaal, aur trijya-tangent ke sambandh.",
+         "a": "Board favourite: pramey ke proof, do tangent wale sawaal, aur trijya-tangent ke sambandh."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Trijya (r) ke liye kya diya gaya hai?",
          "a": "kendra se doori"
         },
         {
-         "label": "(b)",
-         "q": "Table ke anusaar Sparsh rekha ka matlab kya hai?",
-         "a": "ek bindu par chhooti rekha"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Pad ke aadhaar par pad aur matlab ka sambandh samajh aata hai."
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
         }
-       ]
+       ],
+       "type": "case"
       }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+     ]
     },
     {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
      "items": [
       {
        "q": "Chaar tangents se bana chaturbhuj ABCD - sidh karo AB + CD = BC + DA.",
@@ -283,26 +328,9 @@
        "a": "Sadak aur pahiya ek bindu par chhoote hain - isliye tangent gaadi ki gati ki disha deta hai."
       }
      ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Pramey: sparsh bindu par trijya tangent ke lambavat hoti hai - praman likho.",
-       "a": "Agar lambavat nahi hoti to tangent vritt ko doosre bindu par bhi chhuti - jo asambhav hai."
-      },
-      {
-       "q": "Do tangent bahari bindu P se khinche hain - dono ki lambai barabar hai, sabit karo.",
-       "a": "Dono triangle (POQ, POR) me OP saman, OQ = OR = r, kona 90° - RHS se congruent -> PA = PB."
-      },
-      {
-       "q": "Vritt ke bahari bindu se 8 cm door, tangent ki lambai 6 cm - trijya nikaalo.",
-       "a": "r^2 = 64 - 36 = 28 -> r = 2sqrt7 lagbhag 5.3 cm."
-      }
-     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

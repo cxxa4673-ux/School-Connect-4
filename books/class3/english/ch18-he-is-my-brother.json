@@ -15,6 +15,22 @@
    "text": "Ek ladka jise log alag kehte hain - par wo uske bhai jaisa hi hai!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Some ________ said, \"He cannot run.\" Some said, \"He cannot play.\"",
+     "a": "children"
+    },
+    {
+     "q": "Sahi ya galat batao: \"He is my brother,\" said my friend Rahul.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "There is a boy in our class called Imran. He walks with a stick."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "One day our ball rolled into the road. Imran called out, \"Stop! Car!\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One day our ball ________ into the road.",
+     "a": "rolled"
+    },
+    {
+     "q": "Sahi ya galat batao: That day we learnt: Imran sees and hears what we often miss.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -107,6 +139,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What wrong things did some children say?",
@@ -120,6 +153,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three ways to include every child in games.",

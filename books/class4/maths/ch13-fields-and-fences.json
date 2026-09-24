@@ -116,6 +116,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "5 m x 3 m khet ka area batao.",
@@ -129,6 +130,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek kisan ke khet ki lambai 20 m aur chaurai 10 m hai. Uske chaaron taraf 2 chakkar taar lagana hai - kitna taar chahiye?",

@@ -19,6 +19,22 @@
    "text": "Once there were three little pigs. They lived with their mother."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Once there were three ________ pigs.",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: The three pigs stayed safe inside and laughed at the wolf.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "The first pig made a house of straw. It was quick and easy."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "The third pig made a house of bricks. It took many days."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The first pig made a ________ of straw.",
+     "a": "house"
+    },
+    {
+     "q": "Sahi ya galat batao: But the brick house did not fall!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",

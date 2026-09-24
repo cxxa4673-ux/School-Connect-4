@@ -15,12 +15,48 @@
    "text": "Class me discussion - sabki baat sunna bhi zaroori hai!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ravi shouted, \"________!\" before anyone else could speak.",
+     "a": "Flowers"
+    },
+    {
+     "q": "Table dekhkar batao: Ravi ka sujhav kya hai?",
+     "a": "phool"
+    },
+    {
+     "q": "Sahi ya galat batao: Then the class voted and decided to grow mint, tomato and sunflowers together.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "On Monday the teacher said, \"Today we will talk about our school garden. What should we grow?\""
   },
   {
    "type": "p",
    "text": "Ravi shouted, \"Flowers!\" before anyone else could speak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Meena said, \"I want ________ - tomato and brinjal.\"",
+     "a": "vegetables"
+    },
+    {
+     "q": "Sahi ya galat batao: One by one children spoke - sunshine flowers, spinach, mint, even a sunflower.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did the teacher want to talk about?",
@@ -144,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines about a discussion you had with your friends.",

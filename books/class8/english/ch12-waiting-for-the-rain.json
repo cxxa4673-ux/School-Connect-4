@@ -19,6 +19,22 @@
    "text": "Kavita - barish ke intezaar me."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"The sky is grey, the earth is dry,\nWe pray for ________ that pass us by.\"",
+     "a": "clouds"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me mansoon hamare aatma (jeevan) ka aadhar hai - isliye paani bachana zaroori hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"The sky is grey, the earth is dry,\nWe pray for clouds that pass us by.\""
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "Bachche aakash ko dekhte hain, kheton me kachre (kaam) ruk gaya hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gaon ki zameen tars rahi hai, kuan sookha hai, paudhe ________ hain.",
+     "a": "murjhaye"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka bhav: barish sirf mausam nahi, jeevan ka vaada hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -139,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Drought\" ka matlab likho.",
@@ -152,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Barish ke 4 fayde likho.",

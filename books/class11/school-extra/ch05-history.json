@@ -15,16 +15,6 @@
    "text": "History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: history (itihaas)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Itihaas - atit (past) ko samajhne ka vigyan."
   },
@@ -41,16 +31,6 @@
    "text": "Yunan aur Rome - ganatantra (republic) aur kanoon."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: history (itihaas)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Islam ka uday aur madhyakaal (medieval) duniya."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Bharat me Mughal kaal aur Europe ka aana."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Itihaas ke srot kya hain?",
-    "Renaissance kya hai?",
-    "Industrial revolution ka prabhav?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Itihaas ke srot kya hain?",
+    "Renaissance kya hai?",
+    "Industrial revolution ka prabhav?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Old place",
@@ -123,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Praacheen",
-     "sabhyataayein"
-    ],
-    [
-     "Madhyakaal",
-     "Islam aur Mughal"
-    ],
-    [
-     "Aadhunik",
-     "kranti aur azaadi"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Itihaas - atit (past) ko samajhne ka vigyan.\nKaaran (R): Bharat me Mughal kaal aur Europe ka aana.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Class 11 me \"Themes in World History\" - duniya ka itihaas.\nKaaran (R): Audyogik kranti (industrial revolution) - mazdoor, shahar, vyapar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Praacheen sabhyataayein: Mesopotamia, Egypt, Indus, China.\nKaaran (R): Yunan aur Rome - ganatantra (republic) aur kanoon.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Sabhyata aur sanskriti me farak.",
@@ -223,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kaal: Praacheen - sabhyataayein; Madhyakaal - Islam aur Mughal; Aadhunik - kranti aur azaadi",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Praacheen ka ghatna kya hai?",
-         "a": "sabhyataayein"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Madhyakaal ka ghatna kya hai?",
-         "a": "Islam aur Mughal"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kaal ke aadhaar par kaal aur ghatna ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne shahar ka ek purana sthal likho - 5 line.",
-       "a": "Apne aas-paas dekh kar likho."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Praacheen sabhyata ke 4 udaharan likho.",
@@ -277,8 +233,44 @@
        "a": "Factory, mazdoor, shaharikaran."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: History (Itihaas)",
+       "passage": "Itihaas - atit (past) ko samajhne ka vigyan. Class 11 me \"Themes in World History\" - duniya ka itihaas.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat me Mughal kaal aur Europe ka aana.",
+         "a": "Bharat me Mughal kaal aur Europe ka aana."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Praacheen ke liye kya diya gaya hai?",
+         "a": "sabhyataayein"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne shahar ka ek purana sthal likho - 5 line.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

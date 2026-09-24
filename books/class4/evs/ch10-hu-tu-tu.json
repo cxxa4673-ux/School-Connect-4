@@ -11,8 +11,40 @@
  "chapterTitle": "Hu Tu Tu, Hu Tu Tu",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek khiladi saans rok kar doosri team ke ghere me jaata hai aur \"________-kabaddi\" kehta hai.",
+     "a": "kabaddi"
+    },
+    {
+     "q": "Table dekhkar batao: Ek team me khiladi ka kitna kya hai?",
+     "a": "7"
+    },
+    {
+     "q": "Sahi ya galat batao: Is khel me taakat, saans aur akal - teenon chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kabaddi! Ek shaan - aur awaaz \"hu-tu-tu\"!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Agar wo ________ wapas apni line par aa jaata hai aur kisi ko chhu leta hai, to team ko point milta hai.",
+     "a": "khiladi"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -115,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kabaddi kis desh ka khel hai?",
@@ -128,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kabaddi ke 4 niyam likho.",

@@ -15,12 +15,44 @@
    "text": "Vigyan rukta nahi - roz naye sawaal, naye jawaab!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Purane ________ ne jo kaha, aaj ke vaigyanik use aage badhate hain - kabhi sudharate bhi hain.",
+     "a": "vaigyanikon"
+    },
+    {
+     "q": "Sahi ya galat batao: Raman (Raman effect), Homi Bhabha (nuclear), Janaki Ammal (botany) - sabne duniya ko badla.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Vigyan ek tarika hai sochne ka: dekho, sawaal karo, parkho aur seekho."
   },
   {
    "type": "p",
    "text": "Purane vaigyanikon ne jo kaha, aaj ke vaigyanik use aage badhate hain - kabhi sudharate bhi hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vigyan ke kaee kshetra hain: bhautiki, rasayan, ________, khagol aur paryavaran vigyan.",
+     "a": "jeev-vigyan"
+    },
+    {
+     "q": "Sahi ya galat batao: Scientific method ke kadam: prashna, parikalpana (hypothesis), prayog, data, nishkarsh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -108,6 +140,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Scientific method ka kram likho.",
@@ -121,6 +154,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek sawaal likho jo tum parkhna chahte ho aur uska poora plan likho. 5 line.",

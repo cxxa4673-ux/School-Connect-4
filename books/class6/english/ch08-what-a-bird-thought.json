@@ -15,6 +15,28 @@
    "text": "Unit 3 - Nurturing Nature"
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-parrot-peacock.jpg",
+   "caption": "Tota aur mor - rangeen pakshi.",
+   "frac": 0.74
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"I lived first in a ________ house,\nAnd lived there very well.\"",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: Padhai bhi aisi hi hai - jitna padho, utni duniya khulti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kavita - chhoti chidiya ki soch."
   },
@@ -25,6 +47,22 @@
   {
    "type": "p",
    "text": "Chidiya apne ande se nikli - usne socha duniya ande jitni badi hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ apne ande se nikli - usne socha duniya ande jitni badi hai.",
+     "a": "Chidiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka saar: jaise-jaise hum dekhte hain, hamari samajh badhti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,12 +79,6 @@
   {
    "type": "p",
    "text": "Padhai bhi aisi hi hai - jitna padho, utni duniya khulti hai."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-parrot-peacock.jpg",
-   "caption": "Tota aur mor - rangeen pakshi.",
-   "frac": 0.74
   },
   {
    "type": "table",
@@ -137,6 +169,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Nest\" ka matlab likho.",
@@ -150,6 +183,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Nayi cheez seekhne se soch badalti hai\" - 5 line likho.",

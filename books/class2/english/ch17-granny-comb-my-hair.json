@@ -19,6 +19,22 @@
    "text": "Granny, Granny, please comb my hair -"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________, Granny, please comb my hair -",
+     "a": "Granny"
+    },
+    {
+     "q": "Sahi ya galat batao: Thank you, Granny, for all you do -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "you always take such care."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "and comb my hair from back to front."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: You put me on a stool in ________,",
+     "a": "front"
+    },
+    {
+     "q": "Sahi ya galat batao: you smile and say, \"You are my little tot.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -110,6 +142,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What does Granny do with the knots?",
@@ -123,6 +156,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write four lines about your grandparent or an elder at home.",

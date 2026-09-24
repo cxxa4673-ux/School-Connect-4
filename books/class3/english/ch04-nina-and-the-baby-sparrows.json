@@ -19,6 +19,22 @@
    "text": "Two baby sparrows fell from their nest on Nina’s roof."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Two baby ________ fell from their nest on Nina’s roof.",
+     "a": "sparrows"
+    },
+    {
+     "q": "Sahi ya galat batao: Nina felt happier than she had ever felt.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Their wings were too small to fly."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "She gave them soaked gram and water in a tiny bowl."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ wings were too small to fly.",
+     "a": "Their"
+    },
+    {
+     "q": "Sahi ya galat batao: They chirped as if to say, \"Thank you, Nina!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why could the babies not fly?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three ways to help birds in summer.",

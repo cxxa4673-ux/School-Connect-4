@@ -15,12 +15,44 @@
    "text": "Birbal Maharaj se Sakshatkar (Natak) - natak | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Akbar ke darbar me ________ - Birbal pramukh.",
+     "a": "nau-ratna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, hasya aur itihaas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Birbal ke jeevan par aadharit sakshatkar (interview) natak."
   },
   {
    "type": "p",
    "text": "Birbal ki buddhi aur sahas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mazedaar ________ aur chaturai.",
+     "a": "sawaal-jawaab"
+    },
+    {
+     "q": "Sahi ya galat batao: Natak me patra aur samvad ka mahatva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Natak ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Birbal ki ek chaturai ka kissa likho (6 line).",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek sawaal banao jiska jawaab chatur ho.",

@@ -15,12 +15,48 @@
    "text": "Kheti, karkhane aur dukan - teen tarah ke kaam se desh chalta hai!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Arthik ________ wo kaam hain jinse paisa kamaya jaata hai.",
+     "a": "gatividhiyan"
+    },
+    {
+     "q": "Table dekhkar batao: Prathamik ka kaam kya hai?",
+     "a": "prakriti se seedha"
+    },
+    {
+     "q": "Sahi ya galat batao: Gaon me zyada log prathamik kaam karte hain; shehar me tritiyak kaam zyada hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Arthik gatividhiyan wo kaam hain jinse paisa kamaya jaata hai. Ye 3 kshetron me baanti jaati hain."
   },
   {
    "type": "p",
    "text": "Prathamik (primary): kheti, machhli-pakad, khanan, pashupalan - seedha prakriti se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prathamik (primary): kheti, ________, khanan, pashupalan - seedha prakriti se.",
+     "a": "machhli-pakad"
+    },
+    {
+     "q": "Sahi ya galat batao: Tritiyak (tertiary): dukan, bank, school, hospital, transport, IT - sewa dene wala.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -128,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do tritiyak kaam ke udaharan do.",
@@ -141,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ilaake ki arthik gatividhiyon ke baare me 5 line likho - kya kiya jaata hai aur kis kshetra me aata hai.",

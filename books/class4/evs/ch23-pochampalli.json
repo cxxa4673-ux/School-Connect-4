@@ -11,8 +11,44 @@
  "chapterTitle": "Pochampalli",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ Telangana ka ek gaon hai jahan log ek khaas kapda bunate hain - ikat pattern wala.",
+     "a": "Pochampalli"
+    },
+    {
+     "q": "pattern kya hai? Apne shabdon me likho.",
+     "a": "Phir bunai hoti hai aur pattern banta hai."
+    },
+    {
+     "q": "Table dekhkar batao: Dhaaga ka kaam kya hai?",
+     "a": "baandh kar rangna"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Pochampalli - Telangana ka kapda jise log haath se bunate hain!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pehle dhaage ko gaddi me ________ kar rangte hain.",
+     "a": "baandh"
+    },
+    {
+     "q": "Sahi ya galat batao: Is kaam me poora parivaar lagta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Pochampalli ka kapda kyun mashhoor hai?",
@@ -132,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne rajya ke kisi haath se bane kapde/product ke baare me 4 line likho.",

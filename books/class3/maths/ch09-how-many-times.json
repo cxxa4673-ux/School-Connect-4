@@ -111,6 +111,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "8 x 3 = ___",
@@ -128,6 +129,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek class me 8 line hain aur har line me 6 bench. Kul kitni bench?",
@@ -137,6 +139,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Tumhare ghar me 5 kamre hain, har kamre me 2 darwaze. Kul kitne darwaze?",

@@ -15,12 +15,48 @@
    "text": "Harshavardhana se Chola tak - dakshin aur uttar ke raja!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 6th se 10th shatabdi me Bharat me kaee bade ________ hue.",
+     "a": "rajyasthapit"
+    },
+    {
+     "q": "Table dekhkar batao: Harshavardhana ka kshetra kya hai?",
+     "a": "uttar Bharat"
+    },
+    {
+     "q": "Sahi ya galat batao: Is daur me videshi vyapaar, kala, mandir-nirman aur tamil-sanskrit sahitya ka vikas hua.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "6th se 10th shatabdi me Bharat me kaee bade rajyasthapit hue."
   },
   {
    "type": "p",
    "text": "Harshavardhana (606-647) ne Kannauj se uttar Bharat par raaj kiya. Unke darbar me Banabhatta the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (606-647) ne Kannauj se uttar Bharat par raaj kiya.",
+     "a": "Harshavardhana"
+    },
+    {
+     "q": "Sahi ya galat batao: Rajput rajvansh (Prithviraj Chauhan, Maharana Pratap) ne bahaduri se seema ki raksha ki.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -137,6 +173,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do rajvansh ke naam likho jo dakshin me raaj kar rahe the.",
@@ -150,6 +187,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek mandir ke baare me 5 line likho - kahan hai, kisne banwaya, khaas baat.",

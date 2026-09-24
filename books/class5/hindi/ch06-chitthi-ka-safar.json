@@ -15,6 +15,22 @@
    "text": "Chitthi ka Safar (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chitthi (letter) likhne se ________ tak ka safar.",
+     "a": "pahunchne"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sampreshan (communication) ke sadhan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Chitthi (letter) likhne se pahunchne tak ka safar."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "PIN code ka matlab aur mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Post box, dakkhana (post office), ________ (postman).",
+     "a": "dak-sevak"
+    },
+    {
+     "q": "Sahi ya galat batao: Sahi pata (address) likhna zaroori.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Dak-sevak ka kaam likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chitthi ke safar ko 6 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar ka poora pata likho (PIN code ke saath).",

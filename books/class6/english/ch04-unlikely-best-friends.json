@@ -15,12 +15,48 @@
    "text": "Unit 2 - Friendship"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek ________ se nafrat thi.",
+     "a": "doosre"
+    },
+    {
+     "q": "shelter kya hai? Apne shabdon me likho.",
+     "a": "Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye."
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: mushkil waqt mein banaye rishte sabse pakke hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ek kutta aur ek billi ek hi chhat par rehte the - dono ko ek doosre se nafrat thi."
   },
   {
    "type": "p",
    "text": "Ek raat bhaari baarish aayi; dono ek hi chhote chhajje (shelter) me sath aa gaye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Thand se ________ ke liye dono ek doosre ke paas baithe - aur baat karne lage.",
+     "a": "bachne"
+    },
+    {
+     "q": "Sahi ya galat batao: Subah hone par dono doston me badal gaye - ek doosre ke saath khaana baantne lage.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Companion\" ka matlab likho.",
@@ -144,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Sachcha dost kaun hota hai\" - 5 line likho.",

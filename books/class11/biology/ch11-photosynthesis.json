@@ -15,18 +15,37 @@
    "text": "Photosynthesis in Higher Plants - NCERT base, apni writing, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: photosynthesis in higher plants",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Prakash sanshleshan (photosynthesis): paani + CO2 + roshni -> glucose + O2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Patta (leaf) iska mukhya sthal (site); ________ me hota hai.",
+     "a": "chloroplast"
+    },
+    {
+     "q": "Table dekhkar batao: Light reaction ka sthal kya hai?",
+     "a": "thylakoid"
+    },
+    {
+     "q": "Sahi ya galat batao: Photosynthesis ko prabhavit karne wale kaarak: roshni, CO2, temperature, paani.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: photosynthesis in higher plants",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Prakash ________ (light reaction): stroma ke thylakoid me - ATP aur NADPH bante hain.",
+     "a": "abhikriya"
+    },
+    {
+     "q": "Sahi ya galat batao: Prakash shaans (photorespiration) C3 podhon me nuksaan karta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Prakash shaans (photorespiration) C3 podhon me nuksaan karta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Photosynthesis ka samikaran likho.",
-    "Calvin cycle kya hai?",
-    "C4 podhe C3 se behtar kyun?"
-   ]
   },
   {
    "type": "p",
@@ -102,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Photosynthesis ka samikaran likho.",
+    "Calvin cycle kya hai?",
+    "C4 podhe C3 se behtar kyun?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Bubble watch",
@@ -115,34 +139,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Term aur unke karya",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Light reaction",
-     "thylakoid"
-    ],
-    [
-     "Dark reaction",
-     "stroma"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+   "type": "h3",
+   "text": "Photosynthesis: ek parichay",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Hare paudhe suraj ki roshni me CO2 aur paani se glucose banate hain aur O2 chhodte hain - isliye \"annapoorna kriya\" (anabolic).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pigment aur prakash ka avshoshan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chlorophyll a, b, carotenoid; chlorophyll a mukhya pigment, baaki sahayak; absorption spectrum me laal aur neela sabse zyada.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Parkash (light) abhikriya aur uske do photostam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Photosystem I (P700) aur II (P680); PS II paani todta hai (photolysis se O2 nikalta hai) aur electron aage badh-te hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Calvin chakra aur C3 path",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "RuBP + CO2 -> 3-PGA, ATP aur NADPH se sugar banta hai; RuBisCO enzyme sabse bharpoor protein hai; C3 = 3-carbon utpad.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "C4 aur CAM paudhe",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "C4 (maize, sugarcane): pehla utpad 4-carbon (OAA) - iss se photorespiration bachata hai; CAM (cactus): raat me CO2 leta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Prakash shwasan (photorespiration) aur yield",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "O2 zyada hone par RuBisCO oxygen ke saath lagta hai - sugar nahi banti, urja barbaad; isliye C4 me kam nuksaan aur zyada yield.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Limiting factor aur prabhav",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Blackman ka niyam: jo factor kam ho woh gati tay karta hai; CO2, roshni, paani aur taapman - charon ka prabhav.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Photosynthesis: ek parichay, Pigment aur prakash ka avshoshan, Parkash (light) abhikriya aur uske do photostam, Calvin chakra aur C3 path, C4 aur CAM paudhe, Prakash shwasan (photorespiration) aur yield - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -193,8 +276,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Photosynthesis ko prabhavit karne wale kaarak: roshni, CO2, temperature, paani.\nKaaran (R): Hare paudhe suraj ki roshni me CO2 aur paani se glucose banate hain aur O2 chhodte hain - isliye \"annapoorna kriya\" (anabolic).",
+       "a": "a - Paath kehta hai: Hare paudhe suraj ki roshni me CO2 aur paani se glucose banate hain aur O2 chhodte hain - isliye \"annapoorna kriya\" (anabolic).",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Patta (leaf) iska mukhya sthal (site); chloroplast me hota hai.\nKaaran (R): Blackman ka niyam: jo factor kam ho woh gati tay karta hai; CO2, roshni, paani aur taapman - charon ka prabhav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): C4 (maize, sugarcane): pehla utpad 4-carbon (OAA) - iss se photorespiration bachata hai; CAM (cactus): raat me CO2 leta hai.\nKaaran (R): O2 zyada hone par RuBisCO oxygen ke saath lagta hai - sugar nahi banti, urja barbaad; isliye C4 me kam nuksaan aur zyada yield.",
+       "a": "a - Paath kehta hai: O2 zyada hone par RuBisCO oxygen ke saath lagta hai - sugar nahi banti, urja barbaad; isliye C4 me kam nuksaan aur zyada yield.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Photosynthesis ka mahatva likho.",
@@ -211,30 +336,62 @@
      ]
     },
     {
-     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Photosynthesis ki kriya 6 line me samjhao.",
+       "a": "Light aur dark reaction ka sambandh."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Photosynthesis ko prabhavit karne wale kaarak likho.",
+       "a": "Roshni, CO2, taap, paani, klorofil."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Photosynthesis in Higher Plants",
+       "passage": "Patta (leaf) iska mukhya sthal (site); chloroplast me hota hai. Klorofil-a mukhya varnak (pigment); sahayak: klorofil-b, carotenoid.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Hare paudhe suraj ki roshni me CO2 aur paani se glucose banate hain aur O2 chhodte hain - ",
+         "a": "Hare paudhe suraj ki roshni me CO2 aur paani se glucose banate hain aur O2 chhodte hain - isliye \"annapoorna kriya\" (anabolic)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Light reaction ke liye kya diya gaya hai?",
+         "a": "thylakoid"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
      "items": [
       {
        "q": "Ek patte ka starch test likho (bade ki madad se).",
        "a": "Apne shabdon me likho: Prakash sanshleshan (photosynthesis): paani + CO2 + roshni -> glucose + O2. Patta (leaf) iska mukhya sthal (site); chloroplast me hota hai."
       }
      ]
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Photosynthesis ki kriya 6 line me samjhao.",
-       "a": "Light aur dark reaction ka sambandh."
-      },
-      {
-       "q": "Photosynthesis ko prabhavit karne wale kaarak likho.",
-       "a": "Roshni, CO2, taap, paani, klorofil."
-      }
-     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

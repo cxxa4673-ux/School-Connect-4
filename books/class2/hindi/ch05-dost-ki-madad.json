@@ -15,12 +15,44 @@
    "text": "Dost ki Madad (Kahani) - kahani | padho, samjho aur maza karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ doosre ki madad karta hai.",
+     "a": "dost"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: dosti, sahyog aur vishwas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ek dost doosre ki madad karta hai."
   },
   {
    "type": "p",
    "text": "Mushkil samay me saath dena hi dosti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ samay me saath dena hi dosti.",
+     "a": "Mushkil"
+    },
+    {
+     "q": "Sahi ya galat batao: Chhote kaam bhi badi madad ban jaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sahyog ka matlab likho.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 4 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aaj kisi dost ki ek madad karo aur likho.",

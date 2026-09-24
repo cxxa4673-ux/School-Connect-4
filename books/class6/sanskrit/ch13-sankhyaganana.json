@@ -15,12 +15,44 @@
    "text": "Sankhyaganana Nanu Sarala (Ginti) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1-10 tak: eka, dvi, tri, ________, pancha, shash, sapta, ashta, nava, dasha.",
+     "a": "chatur"
+    },
+    {
+     "q": "Sahi ya galat batao: Sankhyaganana saral hai - shabd ka arth \"ginti\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Sanskrit me ginti - ekah, dvau, trayah, chatvarah..."
   },
   {
    "type": "p",
    "text": "1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ginti se ________ - \"mama dvau hastau\" (mere do haath).",
+     "a": "vakyabhyas"
+    },
+    {
+     "q": "Sahi ya galat batao: Ginti khel-khel me yaad hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -126,6 +158,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -139,6 +172,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5 line me likho.",
@@ -152,6 +186,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath ko zor se padho aur rikord karo.",

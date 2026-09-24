@@ -19,6 +19,22 @@
    "text": "A tailor lived in a small town. He had a big elephant friend."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A ________ lived in a small town.",
+     "a": "tailor"
+    },
+    {
+     "q": "Sahi ya galat batao: So were the tailor and the elephant.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "The tailor sewed clothes all day. The elephant helped him carry the bundles."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "The tailor put the button in his pocket and forgot about it."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The tailor sewed ________ all day.",
+     "a": "clothes"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Thank you, my friend,\" he said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",

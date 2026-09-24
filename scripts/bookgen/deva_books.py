@@ -47,12 +47,30 @@ FONT_DIR = os.path.join(ROOT, 'books', 'assets', 'fonts')
 FONT_MAP = {'H': 'DR', 'HB': 'DB', 'HI': 'DR', 'HBI': 'DB', 'T': 'DR', 'TB': 'DB', 'TI': 'DR'}
 
 SKIP_KEYS = {'type', 'kind', 'shape', 'level', 'slug', 'answer', 'from', 'to', 'step', 'count',
-             'perRow', 'frac', 'path', 'widths', 'id', 'class'}
+             'perRow', 'frac', 'path', 'widths', 'id', 'class', 'tag'}
 
 # code-side strings that need a Devanagari edition too
 UI_HI = {
+    'Naam': 'नाम',
+    'Kaam': 'काम',
+    'Bade logon ke liye': 'बड़ों के लिए',
+    'Chhote bachche padh kar nahi, sunkar aur karke seekhte hain. Har chapter me pehle dekhna, phir ginti, phir likhna - isi kram me aage badhein. Sawaal ka jawaab jaldi na dein; bachche ko ginein, phir dekhein.':
+        'छोटे बच्चे पढ़ कर नहीं, सुनकर और करके सीखते हैं। हर पाठ में पहले देखना, फिर गिनती, फिर लिखना - इसी क्रम में आगे बढ़ें। प्रश्न का उत्तर जल्दी न दें; बच्चे को गिनने दें, फिर देखें।',
+    'Kya seekha - ek nazar me': '\u0915\u094d\u092f\u093e \u0938\u0940\u0916\u093e - \u090f\u0915 \u0928\u091c\u093c\u0930 \u092e\u0947\u0902',
+    'Aage kya?': '\u0906\u0917\u0947 \u0915\u094d\u092f\u093e?',
+    'Har chapter me theory, sawaal aur jawab ek saath hain. Revision ke liye pehle "Yaad rakho" box padho, phir "Abhyas" ke sawaal khud se karo.':
+        '\u0939\u0930 \u092a\u093e\u0920 \u092e\u0947\u0902 \u0938\u093f\u0926\u094d\u0927\u093e\u0902\u0924, \u092a\u094d\u0930\u0936\u094d\u0928 \u0914\u0930 \u0909\u0924\u094d\u0924\u0930 \u090f\u0915 \u0938\u093e\u0925 \u0939\u0948\u0902\u0964 \u0926\u094b\u0939\u0930\u093e\u0935 \u0915\u0947 \u0932\u093f\u090f \u092a\u0939\u0932\u0947 "\u092f\u093e\u0926 \u0930\u0916\u094b" \u092c\u0949\u0915\u094d\u0938 \u092a\u0922\u093c\u094b, \u092b\u093f\u0930 "\u0905\u092d\u094d\u092f\u093e\u0938" \u0915\u0947 \u0938\u0935\u093e\u0932 \u0916\u0941\u0926 \u0938\u0947 \u0915\u0930\u094b\u0964',
+    'Yeh book %s ke adhyayon ke hisaab se likhi gayi hai. Agli class ki book me inhi ideas ko gehraai se khola jaayega - isliye abhi base mazboot karo.':
+        '\u092f\u0939 \u092a\u0941\u0938\u094d\u0924\u0915 %s \u0915\u0947 \u0905\u0927\u094d\u092f\u093e\u092f\u094b\u0902 \u0915\u0947 \u0939\u093f\u0938\u093e\u092c \u0938\u0947 \u0932\u093f\u0916\u0940 \u0917\u0908 \u0939\u0948\u0964 \u0905\u0917\u0932\u0940 \u0915\u0915\u094d\u0937\u093e \u0915\u0940 \u092a\u0941\u0938\u094d\u0924\u0915 \u092e\u0947\u0902 \u0907\u0928\u094d\u0939\u0940\u0902 \u0935\u093f\u091a\u093e\u0930\u094b\u0902 \u0915\u094b \u0917\u0939\u0930\u093e\u0908 \u0938\u0947 \u0916\u094b\u0932\u093e \u091c\u093e\u090f\u0917\u093e - \u0907\u0938\u0932\u093f\u090f \u0905\u092d\u0940 \u092c\u0947\u0938 \u092e\u091c\u092c\u0942\u0924 \u0915\u0930\u094b\u0964',
+    'Likha gaya: School-Connect Book Studio \u2022 Sabhi chitra original \u2022 Bina kisi prakaashak ki anumati ke ise bechna mana hai.':
+        '\u0932\u093f\u0916\u093e \u0917\u092f\u093e: \u0938\u094d\u0915\u0942\u0932-\u0915\u0928\u0947\u0915\u094d\u091f \u092c\u0941\u0915 \u0938\u094d\u091f\u0942\u0921\u093f\u092f\u094b \u2022 \u0938\u092d\u0940 \u091a\u093f\u0924\u094d\u0930 \u092e\u094c\u0932\u093f\u0915 \u2022 \u092c\u093f\u0928\u093e \u0915\u093f\u0938\u0940 \u092a\u094d\u0930\u0915\u093e\u0936\u0915 \u0915\u0940 \u0905\u0928\u0941\u092e\u0924\u093f \u0915\u0947 \u0907\u0938\u0947 \u092c\u0947\u091a\u0928\u093e \u092e\u0928\u093e \u0939\u0948\u0964',
+    'marks': 'अंक',
     'Chapter %s': 'पाठ %s',
     'Jawab - Answer key': 'उत्तर - उत्तर कुंजी',
+    'Paath ke beech ke prashnon ke uttar': 'पाठ के बीच के प्रश्नों के उत्तर',
+    'Ruko aur socho': 'रुको और सोचो',
+    'Paath ke beech ke prashn': 'पाठ के बीच के प्रश्न',
+    'In-text questions - answers': 'पाठ के बीच के प्रश्न - उत्तर',
     'Index / Contents': 'अनुक्रमणिका',
     'How to use this book': 'इस पुस्तक का उपयोग कैसे करें',
     'Book ke andar kya-kya milega': 'पुस्तक में क्या-क्या मिलेगा',
@@ -97,7 +115,7 @@ def convert_meta(meta, lang):
 FULL_MODE = ('hi', 'sa')
 
 
-SECTION_LETTERS = 'कखगघङचछज'
+SECTION_LETTERS = 'कखगघङचछजझञ'
 
 
 BRACKET = re.compile(r'\s*[\(\[]([^()\[\]]+)[\)\]]\s*$')
@@ -233,11 +251,6 @@ def build_one(man_path, pdf_path, lang, verbose=False):
         build_book.UI['how_to_rows'] = [[deva.to_deva(c, lang, mode='full') for c in row]
                                         for row in HOW_TO_ROWS_HI]
         build_book.UI['mcq_letters'] = 'कखगघ'
-        build_book.UI['marks'] = 'अंक'
-        build_book.UI['Section'] = 'खंड'
-        build_book.UI['What is asked'] = 'क्या पूछा जाता है'
-        build_book.UI['Marks'] = 'अंक'
-        build_book.UI['Board paper pattern - %s'] = 'बोर्ड प्रश्न-पत्र का प्रारूप - %s'
         build_book.UI['section_letters'] = SECTION_LETTERS
 
     tmp = tempfile.mkdtemp(prefix='deva-book-')

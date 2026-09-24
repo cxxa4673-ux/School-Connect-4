@@ -82,6 +82,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do kaam batao jo tum ghar me karte ho.",
@@ -95,6 +96,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek baat likho jo tumne apne parivaar se seekhi.",

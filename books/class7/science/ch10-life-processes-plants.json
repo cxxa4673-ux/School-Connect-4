@@ -15,12 +15,48 @@
    "text": "Paudhe khana banate hain, paani pahunchate hain - chhooa nahi jaata!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (photosynthesis): patte me chlorophyll, dhoop, paani aur carbon dioxide se glucose banta hai; oxygen bahar nikalta hai.",
+     "a": "Prakaash-sanshleshan"
+    },
+    {
+     "q": "Table dekhkar batao: Photosynthesis ka kahan kya hai?",
+     "a": "patte"
+    },
+    {
+     "q": "Sahi ya galat batao: Nishchetan (respiration) raat-din chalta rehta hai; photosynthesis sirf dhoop me hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Prakaash-sanshleshan (photosynthesis): patte me chlorophyll, dhoop, paani aur carbon dioxide se glucose banta hai; oxygen bahar nikalta hai."
   },
   {
    "type": "p",
    "text": "Vahan (transpiration): paudhe ke patton se paani bhaap bankar nikalta hai - isse paani ka kheenchav bana rehta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (transport): jad paani aur khanij leti hai; zailm (xylem) upar pahunchata hai; phloem khana bantta hai.",
+     "a": "Jal-parivahan"
+    },
+    {
+     "q": "Sahi ya galat batao: Paudhon me poshan: autotroph (khud banana), parjeevi (jaise amarbel), keet-bhakshi (pitcher plant), mrit-bhakshi (mushroom).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -133,6 +169,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Photosynthesis ka samikaran likho.",
@@ -146,6 +183,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek paudhe ka diagram banao aur uske hisson ke kaam likho (jad, tana, patta, phool).",

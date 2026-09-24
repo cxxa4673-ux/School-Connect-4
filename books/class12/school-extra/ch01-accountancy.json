@@ -15,16 +15,6 @@
    "text": "Accountancy (Lekhashastra) - Class 12 board pattern: shabd, udaharan aur exam tip."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: accountancy (lekhashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Sajhedari (partnership) - do ya zyada sajhedar ka vyapar; Partnership Act 1932."
   },
@@ -41,16 +31,6 @@
    "text": "Sajhedari ka punargathan (reconstitution): naya sajhedar, retirement, death."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: accountancy (lekhashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Goodwill ka mulyankan - average profit, super profit aur capitalisation vidhi."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Anupat vishleshan (ratio analysis): liquidity, solvency, activity, profitability."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Partnership me profit sharing ratio ka matlab?",
-    "Goodwill kya hai?",
-    "Ratio analysis ke 4 prakar?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Partnership me profit sharing ratio ka matlab?",
+    "Goodwill kya hai?",
+    "Ratio analysis ke 4 prakar?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Ratio work",
@@ -123,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Goodwill",
-     "vyapar ki shaan"
-    ],
-    [
-     "Debenture",
-     "karz ka praman-patra"
-    ],
-    [
-     "Ratio",
-     "anupat se vishleshan"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sajhedari (partnership) - do ya zyada sajhedar ka vyapar; Partnership Act 1932.\nKaaran (R): Computerised accounting - software se khaate rakhna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sajhedar ke prakar: active, sleeping, secret, nominal.\nKaaran (R): Cash flow statement - operating, investing, financing.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sajhedari ka punargathan (reconstitution): naya sajhedar, retirement, death.\nKaaran (R): Goodwill ka mulyankan - average profit, super profit aur capitalisation vidhi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Active aur sleeping partner me farak.",
@@ -223,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: Goodwill - vyapar ki shaan; Debenture - karz ka praman-patra; Ratio - anupat se vishleshan",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Goodwill ka matlab kya hai?",
-         "a": "vyapar ki shaan"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Debenture ka matlab kya hai?",
-         "a": "karz ka praman-patra"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek sajhedari vyapar ka example likho (5 line).",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Partnership me profit sharing ka 3 tarika likho.",
@@ -277,8 +233,44 @@
        "a": "Karz vs poonji, byaaj vs laabhansh."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Accountancy (Lekhashastra)",
+       "passage": "Sajhedari (partnership) - do ya zyada sajhedar ka vyapar; Partnership Act 1932. Sajhedar ke prakar: active, sleeping, secret, nominal.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Cash flow statement - operating, investing, financing.",
+         "a": "Cash flow statement - operating, investing, financing."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Goodwill ke liye kya diya gaya hai?",
+         "a": "vyapar ki shaan"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek sajhedari vyapar ka example likho (5 line).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

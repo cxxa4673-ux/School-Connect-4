@@ -179,6 +179,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Tiranga me kaun-kaun se rang hain?",
@@ -192,6 +193,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne pasandida mausam ke baare me 3 line likho.",

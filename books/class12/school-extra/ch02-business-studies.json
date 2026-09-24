@@ -15,16 +15,6 @@
    "text": "Business Studies - Class 12 board pattern: shabd, udaharan aur exam tip."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: business studies",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan."
   },
@@ -41,16 +31,6 @@
    "text": "Vyavsayik paryavaran aur vishvikaran (globalisation) ka prabhav."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: business studies",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Niyojan (planning) - uddeshya, strategi, niti aur kaaryakram."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Nirdeshan (directing) - netritva, prerana (motivation), sanchar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Management ke 5 kaam likho.",
-    "Fayol aur Taylor me farak?",
-    "Consumer protection kyun?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Management ke 5 kaam likho.",
+    "Fayol aur Taylor me farak?",
+    "Consumer protection kyun?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Mini manager",
@@ -123,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Planning",
-     "kya aur kaise"
-    ],
-    [
-     "Organising",
-     "kaun karega"
-    ],
-    [
-     "Controlling",
-     "kaam sahi hua?"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,19 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek marketing mix ka hissa likho.",
-       "a": "Price / product / place / promotion."
+       "q": "Abhikathan (A): Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan.\nKaaran (R): Niyantran (controlling) - manak aur antar, sudhaarak kadam.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Management ke kaam: planning, organising, staffing, directing, controlling.\nKaaran (R): Vittiya prabandhan, marketing aur upbhokta sanrakshan (consumer protection).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Prabandhan ke siddhant - Fayol ke 14 siddhant aur Taylor ka scientific management.\nKaaran (R): Vyavsayik paryavaran aur vishvikaran (globalisation) ka prabhav.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Management ko kala kyun kehte hain?",
@@ -234,46 +217,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kaam: Planning - kya aur kaise; Organising - kaun karega; Controlling - kaam sahi hua?",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Planning ka matlab kya hai?",
-         "a": "kya aur kaise"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Organising ka matlab kya hai?",
-         "a": "kaun karega"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kaam ke aadhaar par kaam aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek chhota vyapar ka management plan banao (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Management ke 5 kaam likh kar samjhao.",
@@ -288,8 +233,44 @@
        "a": "Suraksha, jaankari, chunav, sunwai."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Business Studies",
+       "passage": "Prabandhan (management) - lakshya tak pahunchane ki kala aur vigyan. Management ke kaam: planning, organising, staffing, directing, controlling.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Nirdeshan (directing) - netritva, prerana (motivation), sanchar.",
+         "a": "Nirdeshan (directing) - netritva, prerana (motivation), sanchar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Planning ke liye kya diya gaya hai?",
+         "a": "kya aur kaise"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek chhota vyapar ka management plan banao (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -15,12 +15,44 @@
    "text": "Baya Hamari Chidiya Rani! (Kavita) - kavita | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Baya (weaver bird) apna ________ (nest) banati hai.",
+     "a": "ghoensla"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: mehnat, kalaa aur paryavaran.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Baya (weaver bird) apna ghoensla (nest) banati hai."
   },
   {
    "type": "p",
    "text": "Baya ka ghoensla buna hua (woven) aur majboot (strong)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Baya ka ________ buna hua (woven) aur majboot (strong).",
+     "a": "ghoensla"
+    },
+    {
+     "q": "Sahi ya galat batao: Pakshiyon ka ghar aur hamari zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Pakshiyon ka ghar kya kehlata hai?",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 4 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ped par ghoensla dekho aur uska chitr banao.",

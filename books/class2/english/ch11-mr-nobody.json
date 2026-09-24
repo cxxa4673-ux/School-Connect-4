@@ -19,6 +19,22 @@
    "text": "I know a man called Mr. Nobody -"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He ________ papers on the floor,",
+     "a": "scatters"
+    },
+    {
+     "q": "Sahi ya galat batao: he leaves the tap running more and more.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "he does many things in our house."
   },
@@ -29,6 +45,18 @@
   {
    "type": "p",
    "text": "he helps the wind come inside."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: he does many things in our house.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +139,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Write two things Mr. Nobody does.",
@@ -124,6 +153,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three good habits for your room.",

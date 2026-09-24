@@ -11,12 +11,48 @@
  "chapterTitle": "A Shelter so High!",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me bahut thand hoti hai.",
+     "a": "Ladakh"
+    },
+    {
+     "q": "Table dekhkar batao: Ladakh ka ghar kaisa kya hai?",
+     "a": "patthar aur mitti, chhoti khidki"
+    },
+    {
+     "q": "Sahi ya galat batao: Gujarat ke Kutch me mitti ke ghar, Kashmir me lakdi ke, Kerala me dhalwan chhat wale - har jagah ka ghar mausam ke hisaab se banta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Barf ke desh me ghar kaise banta hai - Ladakh ke ghar dekho!"
   },
   {
    "type": "p",
    "text": "Ladakh me bahut thand hoti hai. Wahan ghar patthar, mitti aur lakdi se bante hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Wahan ghar ________, mitti aur lakdi se bante hain.",
+     "a": "patthar"
+    },
+    {
+     "q": "Sahi ya galat batao: Chhat patti/ghaas se hoti hai aur deewarein andar se lakdi se - taaki garm rahein.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -123,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kashmir me ghar kis cheez ke bante hain?",
@@ -136,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ke baare me 4 line likho - kya bana hai, kitne kamre, kaun sa hissa pasand hai.",

@@ -15,12 +15,48 @@
    "text": "Bharat ke padosi - saat desh, ek parivaar jaisa rishta!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ke padosi desh: Pakistan, ________, China (Tibet), Nepal, Bhutan, Bangladesh, Myanmar aur samundar ke paar Sri Lanka aur Maldives.",
+     "a": "Afghanistan"
+    },
+    {
+     "q": "Table dekhkar batao: Pakistan ka seema ka prakar kya hai?",
+     "a": "sthal seema (pashchim)"
+    },
+    {
+     "q": "Sahi ya galat batao: SAARC aur BIMSTEC jaise sangathan padosiyon ke saath mil kar kaam karte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bharat ke padosi desh: Pakistan, Afghanistan, China (Tibet), Nepal, Bhutan, Bangladesh, Myanmar aur samundar ke paar Sri Lanka aur Maldives."
   },
   {
    "type": "p",
    "text": "Bharat ki seema lagbhag 15,200 km lambi hai aur samudri seema 7,500 km."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ki seema ________ 15,200 km lambi hai aur samudri seema 7,500 km.",
+     "a": "lagbhag"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat ke maarg (routes): Himalaya ke darre (Khyber, Nathu La), samudri bandargah (Kandla, Chennai, Vizag).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -127,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bharat ke do himalayi padosi likho.",
@@ -140,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek padosi desh ke baare me 5 line likho - capital, bhasha, khaana, ek khaas baat.",

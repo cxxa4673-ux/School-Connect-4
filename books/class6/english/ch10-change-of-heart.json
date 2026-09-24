@@ -15,12 +15,44 @@
    "text": "Unit 4 - Sports and Wellness"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vikram school ka sabse achha ________ tha - par wo haar se bahut gussa hota tha.",
+     "a": "khiladi"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: jeet se badi cheez hai sahi tarika.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Vikram school ka sabse achha khiladi tha - par wo haar se bahut gussa hota tha."
   },
   {
    "type": "p",
    "text": "Ek din usne jeet ke liye galat tarika apnaya - doosre khiladi ko gira diya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek din usne jeet ke liye galat tarika apnaya - doosre ________ ko gira diya.",
+     "a": "khiladi"
+    },
+    {
+     "q": "Sahi ya galat batao: Agle saal usne team ka captain bana kar state championship jeeta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Fair play\" ka matlab likho.",
@@ -144,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Jeet se zyada zaroori hai sahi tarika\" - 5 line likho.",

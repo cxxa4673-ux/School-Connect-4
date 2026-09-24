@@ -21,36 +21,9 @@
   "/home/user/School-Connect-4/books/class12/biology/ch10-biotech-applications.json",
   "/home/user/School-Connect-4/books/class12/biology/ch11-organisms-populations.json",
   "/home/user/School-Connect-4/books/class12/biology/ch12-ecosystem.json",
-  "/home/user/School-Connect-4/books/class12/biology/ch13-biodiversity.json"
+  "/home/user/School-Connect-4/books/class12/biology/ch13-biodiversity.json",
+  "/home/user/School-Connect-4/books/class12/biology/bx99-board-exam-special.json"
  ],
  "coverArt": "books/assets/senior-science-lab.jpg",
- "howToUse": "Diagram ko haath se banao - board me diagram ke poore marks milte hain. Har chapter ka ek page \"key words\" banao; answer key se apna uttar milao.",
- "boardPattern": [
-  [
-   "Section A",
-   "16 questions: MCQ + assertion-reason (1 mark)",
-   "16"
-  ],
-  [
-   "Section B",
-   "5 questions of 2 marks",
-   "10"
-  ],
-  [
-   "Section C",
-   "7 questions of 3 marks",
-   "21"
-  ],
-  [
-   "Section D",
-   "2 case-study based questions (4 marks)",
-   "8"
-  ],
-  [
-   "Section E",
-   "3 long answer questions (5 marks)",
-   "15"
-  ]
- ],
- "boardTotal": "70 marks theory + 30 practical  |  3 hours  |  33 questions"
+ "howToUse": "Diagram ko haath se banao - board me diagram ke poore marks milte hain. Har chapter ka ek page \"key words\" banao; answer key se apna uttar milao."
 }

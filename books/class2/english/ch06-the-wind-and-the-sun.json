@@ -15,6 +15,22 @@
    "text": "Hawa aur sooraj me takkar - kaun jeeta? Ye kahani padho."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"I am ________,\" said the wind.",
+     "a": "stronger"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Kindness is stronger than force,\" said the sun.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "The wind and the sun had an argument. \"I am stronger,\" said the wind."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "The wind blew hard. The traveller held his coat tight."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ held his coat tight.",
+     "a": "traveller"
+    },
+    {
+     "q": "Sahi ya galat batao: The traveller opened his coat, then took it off and sat under a tree.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -107,6 +139,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did the wind try to do?",
@@ -120,6 +153,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Have you ever seen the sun and the wind both on the same day? Tell about it.",

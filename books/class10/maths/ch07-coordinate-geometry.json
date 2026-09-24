@@ -15,14 +15,33 @@
    "text": "Bindu, doori aur vibhajan - nakshe par ganit."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, nirdeshank, doori sutra, vibhajan sutra, kshetrafal",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Do ________ ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2].",
+     "a": "binduon"
+    },
+    {
+     "q": "Table dekhkar batao: Doori sutra ka prayog kya hai?",
+     "a": "do bindu ke beech lambai"
+    },
+    {
+     "q": "Sahi ya galat batao: Tip: calculation ke liye x1, y1, x2, y2 pehle likho - galti kam hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, nirdeshank, doori sutra, vibhajan sutra, kshetrafal",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2)).",
+     "a": "Vibhajan"
+    },
+    {
+     "q": "Sahi ya galat batao: Board favourite: doori nikaalo, kya teen bindu ek rekha me hain, aur trikon ka aakar batana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,16 +82,6 @@
   {
    "type": "p",
    "text": "Board favourite: doori nikaalo, kya teen bindu ek rekha me hain, aur trikon ka aakar batana."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Doori sutra likho.",
-    "Madhya bindu ka sutra kya hai?",
-    "x-aksh par y ka maan kya hota hai?"
-   ]
   },
   {
    "type": "p",
@@ -112,6 +127,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Doori sutra likho.",
+    "Madhya bindu ka sutra kya hai?",
+    "x-aksh par y ka maan kya hota hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Map maths",
@@ -128,42 +152,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Doori sutra",
-     "do bindu ke beech lambai"
-    ],
-    [
-     "Vibhajan sutra",
-     "anupat me bindu"
-    ],
-    [
-     "Madhya bindu",
-     "barabar vibhajan"
-    ],
-    [
-     "Kshetrafal",
-     "trikon ka area"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -214,27 +207,60 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Bindu P(2, -3) aur Q(10, y) ki doori 10 hai. y nikaalo.",
-       "a": "64 + (y+3)^2 = 100 -> (y+3)^2 = 36 -> y = 3 ya -9."
+       "q": "Abhikathan (A): Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2].\nKaaran (R): Tip: calculation ke liye x1, y1, x2, y2 pehle likho - galti kam hoti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "A(2, 3), B(4, 1) ko 1:1 me milane wala bindu aur doori nikaalo.",
-       "a": "Madhya = (3, 2); AB = sqrt8 = 2sqrt2."
+       "q": "Abhikathan (A): Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2)).\nKaaran (R): Board favourite: doori nikaalo, kya teen bindu ek rekha me hain, aur trikon ka aakar batana.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ek chaurahe se school 3 km north, 4 km east par hai. Seedhi doori kitni?",
-       "a": "5 km."
+       "q": "Abhikathan (A): Madhya bindu (midpoint): ((x1+x2)/2, (y1+y2)/2).\nKaaran (R): Trikon ka kshetrafal: 1/2 |x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)|.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "y-aksh par bindu ka roop kya hai?",
+       "a": "(0, y)."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "(1,1) aur (4,5) ki doori.",
@@ -243,58 +269,12 @@
       {
        "q": "(-1, 2) aur (3, 6) ka madhya bindu.",
        "a": "(1, 4)."
-      },
-      {
-       "q": "y-aksh par bindu ka roop kya hai?",
-       "a": "(0, y)."
       }
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sutra: Doori sutra - do bindu ke beech lambai; Vibhajan sutra - anupat me bindu; Madhya bindu - barabar vibhajan; Kshetrafal - trikon ka area",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Doori sutra ka prayog kya hai?",
-         "a": "do bindu ke beech lambai"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Vibhajan sutra ka prayog kya hai?",
-         "a": "anupat me bindu"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Sutra ke aadhaar par sutra aur prayog ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek virasat-sthal ke nakshe me mandir (1, 2), kuan (5, 6) aur bazaar (9, 10) hai. Kya tino ek hi rekha me hain?",
-       "a": "Haan - slopes saman (1) hain, isliye sath-rekhiya hain."
-      },
-      {
-       "q": "Ek chaurahe se school 3 km north, 4 km east par hai. Seedhi doori kitni?",
-       "a": "5 km."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Sidh karo ki A(1,7), B(4,2), C(-1,-1) se bana triangle samkon nahi hai.",
@@ -309,8 +289,52 @@
        "a": "Madhya = (3, 2); AB = sqrt8 = 2sqrt2."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Coordinate Geometry",
+       "passage": "Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]. Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2)).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"vibhajan sutra\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Tip: calculation ke liye x1, y1, x2, y2 pehle likho - galti kam hoti hai.",
+         "a": "Tip: calculation ke liye x1, y1, x2, y2 pehle likho - galti kam hoti hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Doori sutra ke liye kya diya gaya hai?",
+         "a": "do bindu ke beech lambai"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek virasat-sthal ke nakshe me mandir (1, 2), kuan (5, 6) aur bazaar (9, 10) hai. Kya tino ek hi rekha me hain?",
+       "a": "Haan - slopes saman (1) hain, isliye sath-rekhiya hain."
+      },
+      {
+       "q": "Ek chaurahe se school 3 km north, 4 km east par hai. Seedhi doori kitni?",
+       "a": "5 km."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -123,6 +123,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do bahar wale khel batao.",
@@ -136,6 +137,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne favourite khel ke 3 niyam likho.",

@@ -15,18 +15,37 @@
    "text": "Flamingo - Prose 4"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the rattrap",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Selma Lagerlof ki kahani - ek pedlar (phiriwala) rattrap (chuhedani) bechta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pedlar duniya ko ek bada ________ samajh ta hai - jaal jisme sab phans jaate hain.",
+     "a": "rattrap"
+    },
+    {
+     "q": "Table dekhkar batao: Pedlar ka khaas kya hai?",
+     "a": "shak wala, badla"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"character aur transformation\" par sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the rattrap",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Edla ________ (beti) uski izzat karti hai - usse bhai ki tarah.",
+     "a": "Willmansson"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: daya, vishwas aur imaandaar hone ka badlav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Edla ka vishwas pedlar ko achha insaan bana deta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Pedlar duniya ko kya samajhta hai?",
-    "Edla ne kya kiya?",
-    "Ant kaisa hua?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pedlar duniya ko kya samajhta hai?",
+    "Edla ne kya kiya?",
+    "Ant kaisa hua?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Trust test",
@@ -119,38 +143,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Pedlar",
-     "shak wala, badla"
-    ],
-    [
-     "Edla",
-     "dayalu"
-    ],
-    [
-     "Firon (father)",
-     "sakht"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,8 +198,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Selma Lagerlof ki kahani - ek pedlar (phiriwala) rattrap (chuhedani) bechta hai.\nKaaran (R): Board me \"character aur transformation\" par sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pedlar duniya ko ek bada rattrap samajh ta hai - jaal jisme sab phans jaate hain.\nKaaran (R): Vishay: daya, vishwas aur imaandaar hone ka badlav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Edla Willmansson (beti) uski izzat karti hai - usse bhai ki tarah.\nKaaran (R): Pedlar ne chori ki baat maani - par Edla ne phir bhi usse rakha.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"Rattrap\" ka pratik (symbol) kya hai?",
@@ -219,46 +258,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Pedlar - shak wala, badla; Edla - dayalu; Firon (father) - sakht",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Pedlar ka khaas kya hai?",
-         "a": "shak wala, badla"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Edla ka khaas kya hai?",
-         "a": "dayalu"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Patra ke aadhaar par patra aur khaas ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Kisi ko dusre mauka dene ka anubhav likho (5 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Pedlar ka badlav kaise hua - 100 shabd me likho.",
@@ -269,8 +270,44 @@
        "a": "Edla ka vyavhaar."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Rattrap",
+       "passage": "Selma Lagerlof ki kahani - ek pedlar (phiriwala) rattrap (chuhedani) bechta hai. Pedlar duniya ko ek bada rattrap samajh ta hai - jaal jisme sab phans jaate hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"character aur transformation\" par sawaal.",
+         "a": "Board me \"character aur transformation\" par sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pedlar ke liye kya diya gaya hai?",
+         "a": "shak wala, badla"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kisi ko dusre mauka dene ka anubhav likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

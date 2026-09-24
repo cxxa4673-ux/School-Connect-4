@@ -15,18 +15,37 @@
    "text": "Atom ke andar - electron, proton aur neutron."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: atom, proton, neutron, electron",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Atom padarth ki sabse chhoti ikai hai jo rasayanik ________ me bhaag leta hai.",
+     "a": "abhikriya"
+    },
+    {
+     "q": "electron kya hai? Apne shabdon me likho.",
+     "a": "Valence electron sabse bahari kaksha ke electron hote hain - inhi se bond banta hai."
+    },
+    {
+     "q": "Table dekhkar batao: Proton ka aavesh kya hai?",
+     "a": "+1"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: atom, proton, neutron, electron",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Atom ke andar: proton (dhan), neutron (udaseen) nucleus me aur ________ (rin) bahar chakkar lagate hain.",
+     "a": "electron"
+    },
+    {
+     "q": "Sahi ya galat batao: Board favourite: electron distribution likhna, valence electron nikaalna, isotope ke upyog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Rutherford ka gold foil experiment se nucleus ki khoj hui; Chadwick ne neutron khoja."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Atom ke 3 kan likho.",
-    "Valence electron kya hai?",
-    "Isotope ka ek udaharan do."
-   ]
   },
   {
    "type": "p",
@@ -107,6 +122,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Atom ke 3 kan likho.",
+    "Valence electron kya hai?",
+    "Isotope ka ek udaharan do."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Shell filling",
@@ -125,38 +149,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formulae aur definitions",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Proton",
-     "+1"
-    ],
-    [
-     "Neutron",
-     "0"
-    ],
-    [
-     "Electron",
-     "-1"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -207,13 +204,51 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Oxygen (Z = 8) ka distribution likho.",
-       "a": "2, 6."
+       "q": "Abhikathan (A): Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai.\nKaaran (R): Board favourite: electron distribution likhna, valence electron nikaalna, isotope ke upyog.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
+      {
+       "q": "Abhikathan (A): Bohr ka model: electron nishchit kakshaon (shells) me chalte hain - K, L, M, N.\nKaaran (R): Rutherford ka gold foil experiment se nucleus ki khoj hui; Chadwick ne neutron khoja.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Atom ke andar: proton (dhan), neutron (udaseen) nucleus me aur electron (rin) bahar chakkar lagate hain.\nKaaran (R): Bohr ka model: electron nishchit kakshaon (shells) me chalte hain - K, L, M, N.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
       {
        "q": "Valence electron ka matlab kya hai?",
        "a": "Sabse bahari kaksha ke electron."
@@ -225,50 +260,18 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kan: Proton - +1; Neutron - 0; Electron - -1",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Proton ka aavesh kya hai?",
-         "a": "+1"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Neutron ka aavesh kya hai?",
-         "a": "0"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kan ke aadhaar par kan aur aavesh ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek element me 17 proton aur 18 neutron hain. Parmanu sankhya aur dravyaman sankhya likho.",
-       "a": "Z = 17, A = 35."
-      },
-      {
-       "q": "Kyun noble gas abhikriya nahi karte? 3 line likho.",
-       "a": "Unki valence kaksha poori hoti hai - isliye sthir rehte hain."
+       "q": "Oxygen (Z = 8) ka distribution likho.",
+       "a": "2, 6."
       }
      ]
     },
     {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Bohr ka model 5 line me likho.",
@@ -283,8 +286,52 @@
        "a": "2, 8, 1 -> valence electron 1."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Journey Inside the Atom",
+       "passage": "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai. Atom ke andar: proton (dhan), neutron (udaseen) nucleus me aur electron (rin) bahar chakkar lagate hain.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"atom\" shabd ka arth apne shabdon me likho.",
+         "a": "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board favourite: electron distribution likhna, valence electron nikaalna, isotope ke upyog",
+         "a": "Board favourite: electron distribution likhna, valence electron nikaalna, isotope ke upyog."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Proton ke liye kya diya gaya hai?",
+         "a": "+1"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek element me 17 proton aur 18 neutron hain. Parmanu sankhya aur dravyaman sankhya likho.",
+       "a": "Z = 17, A = 35."
+      },
+      {
+       "q": "Kyun noble gas abhikriya nahi karte? 3 line likho.",
+       "a": "Unki valence kaksha poori hoti hai - isliye sthir rehte hain."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -15,12 +15,48 @@
    "text": "Vyakaran: Sandhi, Samas, Kaal aur Vachya - vyakaran | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sandhi - svar ________, vyanjan sandhi, visarg sandhi.",
+     "a": "sandhi"
+    },
+    {
+     "q": "Table dekhkar batao: Sandhi ka udaharan kya hai?",
+     "a": "surya + uday = suryoday"
+    },
+    {
+     "q": "Sahi ya galat batao: Vachya - karta, karm aur bhav vachya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Sandhi - svar sandhi, vyanjan sandhi, visarg sandhi."
   },
   {
    "type": "p",
    "text": "Samas - tatpurush, dwandwa, bahuvrihi, dwigu."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samas - tatpurush, dwandwa, ________, dwigu.",
+     "a": "bahuvrihi"
+    },
+    {
+     "q": "Sahi ya galat batao: Kaal - vartaman, bhootkaal, bhavishy.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -131,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -144,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

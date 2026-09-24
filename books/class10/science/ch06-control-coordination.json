@@ -15,24 +15,33 @@
    "text": "Nadi ka signal aur hormone ka ishara - sab kontrol me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "Aam taur par 1 MCQ + ek 3-ank ka sawaal (reflex arc, hormone, tropism)",
+   "asked": "Reflex arc ka path, neuron ki sanrachna, pituitary/thyroid/adrenaline ke kaam, plant hormones aur tropism",
+   "tip": "Reflex action aur voluntary action ka farak table bana kar yaad karo - yahi sabse zyada poochha jaata hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, assertion-reason, neuron diagram, hormone ke naam, case study ke prashn aate hain.",
-    "Zaroori: tantrika (nervous) tantra ka dhaancha, neuron ka kaam, pravart aur prativart, antahsravi (hormone) aur unke kary",
-    "Board me marks: 5-6"
+    {
+     "q": "Khaali sthaan bharo: Tantrika tantra (nervous system) ka main hissa: ________, brain, spinal cord aur nerves.",
+     "a": "neuron"
+    },
+    {
+     "q": "goitre kya hai? Apne shabdon me likho.",
+     "a": "Iodine ki kami se ghagher (goitre) hota hai; insulin kam hone se diabetes."
+    },
+    {
+     "q": "Table dekhkar batao: Insulin ka ganthi kya hai?",
+     "a": "pankreas"
+    }
    ],
-   "lines": [
-    [
-     "Unit",
-     "Unit II - World of Living"
-    ],
-    [
-     "Marks in paper",
-     "5-6"
-    ]
-   ]
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -47,17 +56,24 @@
    "text": "Reflex action: spinal cord ke through turant response - chubhne par haath hatana (reflex arc)."
   },
   {
-   "type": "p",
-   "text": "Manav mastaishk (brain) ke bhaag: agramastishk (cerebrum - sochna), madhyamastishk (cerebellum - santulan), medulla (saans, dil ki dhadkan)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Reflex action aur voluntary action me kya farak hai?",
-    "Neuron sandesh kaise aage bhejta hai?"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Neuron ka ________: dendrite (signal leta hai), cell body, axon (signal bhejta hai), nerve ending.",
+     "a": "sanrachna"
+    },
+    {
+     "q": "Sahi ya galat batao: Paudhon me coordination: tropism (phototropism - roshni ki taraf, geotropism - zameen ki taraf), auxin hormone ka kaam.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Manav mastaishk (brain) ke bhaag: agramastishk (cerebrum - sochna), madhyamastishk (cerebellum - santulan), medulla (saans, dil ki dhadkan)."
   },
   {
    "type": "p",
@@ -70,15 +86,6 @@
   {
    "type": "p",
    "text": "Iodine ki kami se ghagher (goitre) hota hai; insulin kam hone se diabetes."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Emergency me sharir kaise tayyar hota hai?",
-    "Paudhe suraj ki taraf kyun jhukte hain?"
-   ]
   },
   {
    "type": "table",
@@ -147,60 +154,114 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "mistake",
+   "type": "mistakes",
    "title": "Yahan galti hoti hai",
    "items": [
-    "Dimaag ke bhaagon ke naam aadhe-adhure likhna - cerebrum, cerebellum, medulla teeno likho.",
-    "Hormone aur gland me confuse hona - gland hormone chhodti hai.",
-    "Reflex arc me spinal cord ka naam bhoolna."
-   ]
+    "Reflex arc me brain ko pehla sthan dena - reflex spinal cord se chalti hai.",
+    "Hormones ke naam aage-peeche likhna: insulin (pancreas), thyroxine (thyroid), adrenaline (adrenal), growth hormone (pituitary).",
+    "Nervous aur hormonal control ka antar na likhna: nervous - bijli ki tarah tez aur short-lived; hormonal - chemical, dheema par lamba asar.",
+    "Tropism aur nastic movement ko mila dena (chhui-mui ka patta Tropism nahi, turgor pressure ka nastic movement hai).",
+    "Pituitary aur pineal gland ka kaam ulta likh dena."
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formulae aur definitions",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Reflex arc: receptor -> sensory neuron -> spinal cord -> motor neuron -> effector",
+    "Neuron ke bhaag: dendrite, cell body, axon, myelin sheath, nerve ending",
+    "Thyroxine: metabolism aur growth; iodine chahiye",
+    "Insulin: blood sugar kam karta hai (pancreas)",
+    "Adrenaline: emergency hormone - heart rate, saans badhata hai",
+    "Growth hormone (pituitary): body ka badhav",
+    "Plant hormone: auxin (light ki taraf), gibberellin (stem), cytokinin (cell division), abscisic acid (patti girna, dormancy)"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Nervous tissue",
+     "neuron - suchna ka transport (electrical + chemical)"
+    ],
+    [
+     "Reflex action",
+     "spinal cord se, bahut tez, protective"
+    ],
     [
      "Cerebrum",
-     "Sochna, yaad rakhna, bolna"
+     "sochna, yaad, bhaav - sabse bada hissa"
     ],
     [
      "Cerebellum",
-     "Santulan aur sharir ki mudra (posture)"
+     "santulan aur body posture"
     ],
     [
      "Medulla",
-     "Saans, hrday ki dhadkan, raktschap (involuntary)"
+     "saans, dil ki dhadkan, khoon ka dabaav"
     ],
     [
-     "Reflex arc",
-     "Receptor -> spinal cord -> effector"
+     "Pons",
+     "saans ki gati aur neend"
     ],
     [
-     "Hormone",
-     "Insulin, thyroxine, adrenaline, growth hormone, testosterone, oestrogen"
+     "Endocrine gland",
+     "duct ke bina hormone seedha khoon me - pituitary, thyroid, adrenal, pancreas"
     ],
     [
-     "Paudh me hormone",
-     "Auxin, gibberellin, cytokinin, abscisic acid, ethylene"
+     "Feedback",
+     "hormone ki matra balance rakhna (insulin-glucose cycle)"
+    ],
+    [
+     "Plant hormone",
+     "auxin, gibberellin, cytokinin, abscisic acid"
+    ],
+    [
+     "Tropism",
+     "phototropism, geotropism, hydrotropism, thigmotropism, chemotropism"
+    ],
+    [
+     "Nastic movement",
+     "chhui-mui - touch se patta band, turgor se"
     ]
-   ]
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Hormone wale prashn me \"kahan se nikalti hai + kya karti hai + kam/zyada hone par kya hota hai\" - teen baatein likho."
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Reflex arc ka path banayein aur ek udaharan do.",
+     "a": "Stimulus -> receptor -> sensory neuron -> spinal cord -> motor neuron -> effector (muscle). Udaharan: garam bartan chhoo kar haath hatana.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Insulin kahan banta hai? (b) Iska kaam likho. (c) Kami hone par kaun sa rog hota hai?",
+     "a": "(a) Pancreas (beta cells). (b) Blood me glucose kam karta hai. (c) Diabetes.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Phototropism kya hai? (b) Iski ek udaharan do.",
+     "a": "(a) Light ki taraf badhna (positive) ya ulta (negative). (b) Sunflower ka phool sooraj ki taraf.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -251,79 +312,39 @@
      ]
     },
     {
-     "name": "Section B. Assertion-Reason",
-     "marks": "1",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
      "type": "ar",
      "items": [
       {
-       "q": "Assertion (A): Neuron ek vidyut-rasayanik sandesh bhejta hai.   Reason (R): Neuron me dendrite sandesh lete hain, axon usse aage bhejta hai; sandesh rasayanik jalan (synapse) se guzarta hai.",
+       "q": "Abhikathan (A): Tantrika tantra (nervous system) ka main hissa: neuron, brain, spinal cord aur nerves.\nKaaran (R): Iodine ki kami se ghagher (goitre) hota hai; insulin kam hone se diabetes.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
-        "Dono galat hain"
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Assertion (A): Reflex kriya me hrday aur dimaag dono ki zarurat hoti hai.   Reason (R): Reflex kriya ka jawab spinal cord deta hai, dimaag ko baad me suchna milti hai - isliye dimaag ka seedha control nahi hota.",
+       "q": "Abhikathan (A): Neuron ka sanrachna: dendrite (signal leta hai), cell body, axon (signal bhejta hai), nerve ending.\nKaaran (R): Paudhon me coordination: tropism (phototropism - roshni ki taraf, geotropism - zameen ki taraf), auxin hormone ka kaam.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
-        "Dono galat hain"
+        "A galat hai, R sahi hai"
        ],
-       "answer": 3
-      },
-      {
-       "q": "Assertion (A): Insulin ka antahsravi (secretion) kam hone par madhumeh (diabetes) hota hai.   Reason (R): Insulin rakt me shakkar (glucose) ko niyantrit karta hai; kam hone par shakkar badh jaati hai.",
-       "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
-        "A sahi hai, R galat hai",
-        "Dono galat hain"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Assertion (A): Paudhon me growth ko hormone (auxin) niyantrit karta hai.   Reason (R): Auxin praksh ki taraf badhne (phototropism) me madad karta hai.",
-       "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
-        "A sahi hai, R galat hai",
-        "Dono galat hain"
-       ],
-       "answer": 0
-      }
-     ],
-     "instruction": "Dono kathan padho aur sahi vikalp chuno."
-    },
-    {
-     "name": "Section C. Bahut chhote uttar",
-     "marks": "1",
-     "items": [
-      {
-       "q": "Reflex kriya ka ek udaharan likho.",
-       "a": "Garam cheez chhune par haath hatana, chheenk se aankh band."
-      },
-      {
-       "q": "Kaun sa hormone emergency me \"lardna ya bhaagna\" ke liye tayyar karta hai?",
-       "a": "Adrenaline (adrenal grand se)."
-      },
-      {
-       "q": "Paudhon me geotropism kya hai?",
-       "a": "Jadon ka niche aur tane ka upar badhna - gravity ki taraf/pratikriya."
+       "answer": 1,
+       "type": "ar"
       }
      ]
     },
     {
-     "name": "Section D. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
-      {
-       "q": "Neuron ke 3 bhaag likho.",
-       "a": "Dendrite, cell body, axon."
-      },
       {
        "q": "Goitre ka karan rokne ke liye kya khayein?",
        "a": "Iodine wala namak."
@@ -335,83 +356,18 @@
      ]
     },
     {
-     "name": "Section E. Laghu uttariya prashn",
-     "marks": "3",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neuron ka chitr banakar uske teen bhaagon ke naam likho.",
-       "a": "Dendrite (sandesh lena), cell body, axon (sandesh bhejna)."
-      },
-      {
-       "q": "Reflex action aur voluntary action me do antar likho.",
-       "a": "Reflex: bina soch, spinal cord se, turant. Voluntary: soch kar, dimaag se."
-      },
-      {
-       "q": "Insulin aur thyroxine ke kaam likho aur unke kam zyada hone par kya hota hai.",
-       "a": "Insulin: shakkar niyantrit; kam - diabetes. Thyroxine: metabolism; kam - thyroid goitre aur soojan."
+       "q": "Neuron ke 3 bhaag likho.",
+       "a": "Dendrite, cell body, axon."
       }
      ]
     },
     {
-     "name": "Section F. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Ek ladki ka haath garm tawa (pan) ke sampark me aaya. Usne turant haath kheench liya. Uske chehre par darr dikha aur hrday ki dhadkan badh gayi.",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Haath turant kheenchne ko kya kehte hain?",
-         "a": "Reflex action - spinal cord dwara niyantrit."
-        },
-        {
-         "label": "(b)",
-         "q": "Ye kriya kaun sa hissa niyantrit karta hai?",
-         "a": "Spinal cord (aur usse juda reflex arc)."
-        },
-        {
-         "label": "(c)",
-         "q": "Dhadkan aur darr kyu badha?",
-         "a": "Adrenaline hormone ki vriddhi se - emergency response."
-        },
-        {
-         "label": "(d)",
-         "q": "Yadi spinal cord ki chot ho to kya hoga?",
-         "a": "Reflex action aur bhi kaam prabhavit honge, hath-pair par niyantran kam ho jayega."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section G. Prayog / practical adharit prashn",
-     "marks": "2-3",
-     "items": [
-      {
-       "q": "Aankh me roshni padne par putli ka vyas (diameter) kaise badalata hai aur kyun?",
-       "a": "Tez raushni me putli chhoti ho jaati hai - retina ko bachane ke liye (iris ki madad se)."
-      }
-     ]
-    },
-    {
-     "name": "Section H. Kaushal (competency) adharit prashn",
-     "marks": "4",
-     "items": [
-      {
-       "q": "Ek kisan apne paudhon ko dono taraf jhukta dekhta hai. Kaun sa hormone iske liye zimmedar hai?",
-       "a": "Auxin - ye praksh wali taraf zyada hota hai aur unchaai badhata hai (phototropism)."
-      },
-      {
-       "q": "Nindy (diabetes) ke rogi ko cheeni kam kyun karni padti hai?",
-       "a": "Insulin kam banta hai, isliye rakt me glucose badh jaata hai - diet aur insulin injection chahiye."
-      }
-     ]
-    },
-    {
-     "name": "Section I. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Reflex action aur voluntary action me 4 farak likho.",
@@ -426,8 +382,52 @@
        "a": "Cerebrum - sochna, cerebellum - santulan, medulla - saans/dhadkan."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Control and Coordination",
+       "passage": "Tantrika tantra (nervous system) ka main hissa: neuron, brain, spinal cord aur nerves. Neuron ka sanrachna: dendrite (signal leta hai), cell body, axon (signal bhejta hai), nerve ending.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"neuron\" shabd ka arth apne shabdon me likho.",
+         "a": "Tantrika tantra (nervous system) ka main hissa: neuron, brain, spinal cord aur nerves."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Iodine ki kami se ghagher (goitre) hota hai; insulin kam hone se diabetes.",
+         "a": "Iodine ki kami se ghagher (goitre) hota hai; insulin kam hone se diabetes."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Insulin ke liye kya diya gaya hai?",
+         "a": "pankreas"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek bachche ko chot lagne par turant haath hat jaata hai. Is process ke steps likho.",
+       "a": "Receptor -> sensory neuron -> spinal cord -> motor neuron -> muscle."
+      },
+      {
+       "q": "Insulin banbandh ho jaaye to kya hoga? 3 line likho.",
+       "a": "Sugar badhega, diabetes hoga - insulin injection chahiye."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

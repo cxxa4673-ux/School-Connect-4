@@ -125,6 +125,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek chapati ke 6 barabar hisse - ek hissa kitna?",
@@ -138,6 +139,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek cake 8 hisson me baanta. Tumne 3 hisse khaye - kitna hissa khaya?",

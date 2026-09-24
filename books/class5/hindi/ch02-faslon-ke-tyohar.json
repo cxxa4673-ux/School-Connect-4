@@ -15,6 +15,26 @@
    "text": "Faslon ke Tyohar (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (Punjab), Pongal (Tamil Nadu), Bihu (Assam), Onam (Kerala).",
+     "a": "Baisakhi"
+    },
+    {
+     "q": "Table dekhkar batao: Baisakhi ka rajya kya hai?",
+     "a": "Punjab"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat ki vividhata (diversity) ke rang.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Fasal (crop) ke katne par manaye jaane wale tyohaar."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Kisan (farmer) ka shram aur khushi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ se ekta (unity) - poora desh milta hai.",
+     "a": "Tyohaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Anna (food) ka samman aur tyohaar ka mahatva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -136,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek fasal ka naam likho.",
@@ -149,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Faslon ke tyohaar par 5 line likho.",
@@ -162,6 +200,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne kshetra me manaye jaane wale fasal tyohaar ka naam likho.",

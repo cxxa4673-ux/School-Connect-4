@@ -15,6 +15,22 @@
    "text": "Guru aur Chela (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Guru ki shiksha aur chele ki ________ (faith).",
+     "a": "shraddha"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka sandesh: shiksha aur samman.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Guru (teacher) aur chela (disciple) ka sambandh."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Chele ne guru se chhote kaam me bhi seekha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chele ne ________ se chhote kaam me bhi seekha.",
+     "a": "guru"
+    },
+    {
+     "q": "Sahi ya galat batao: Sawaal poochhna aur abhyas karna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek guru ka naam likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne kisi adhyapak ko dhanyavaad likho (5 line).",

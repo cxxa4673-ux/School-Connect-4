@@ -15,18 +15,37 @@
    "text": "Laws of Motion - concept + numerical, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: laws of motion",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Newton ka pehla niyam (jaedta / inertia): vastu apni avastha nahi badalti jab tak bahri bal na lage."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ niyam: F = ma; bal, tvaran ki disha me lagta hai; a = F / m.",
+     "a": "Doosra"
+    },
+    {
+     "q": "Table dekhkar batao: Pehla (jaedta) ka sutra kya hai?",
+     "a": "v = sthir"
+    },
+    {
+     "q": "Sahi ya galat batao: Weight aur mass: mass kg me (sthir), weight newton me (sthaan ke hisaab se badalta hai).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Samveg (momentum) p = mv; doosra niyam ka asli roop: F = dp/dt."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: laws of motion",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Samveg sanrakshan (conservation of momentum): bahri bal 0 ho to kul samveg sthir - rocket, bandook ki pichhaat (recoil)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Teesra niyam: har kriya (action) ka barabar aur ulta ________ (reaction) hota hai - par dono alag vastuon par lagte hain.",
+     "a": "pratikriya"
+    },
+    {
+     "q": "Sahi ya galat batao: Impulse = bal x samay = samveg me badlav - chhote bal se lamba samay, ya bada bal se chhota samay.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,17 +90,6 @@
   {
    "type": "p",
    "text": "Raste par mod (banking) - theta = tan^-1(v^2/rg) se tez ghumne me suraksha."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Teenon niyam ke ek-ek udaharan do.",
-    "Samveg sanrakshan kahan kaam aata hai?",
-    "Impulse kya hai?",
-    "Ek kitaab ko miz par dhakelne ki koshish karo - kaun sa surface aasan laga? 5 line likho."
-   ]
   },
   {
    "type": "p",
@@ -116,6 +130,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Teenon niyam ke ek-ek udaharan do.",
+    "Samveg sanrakshan kahan kaam aata hai?",
+    "Impulse kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Friction test",
@@ -129,38 +152,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Pehla (jaedta)",
-     "v = sthir"
-    ],
-    [
-     "Doosra",
-     "F = dp/dt = ma"
-    ],
-    [
-     "Teesra",
-     "F12 = -F21"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+   "type": "h3",
+   "text": "Newton ke teen niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pehla: bal na ho to gati me parivartan nahi (jaadya niyam). Doosra: F = ma. Teesra: har kriya ki barabar aur vipreet pratikriya hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Impulse aur momentum",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Impulse = F x t = momentum me parivartan (m v - m u); cricket me catch karte samay haath peeche karne se samay badhta hai aur bal ghatta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Free body diagram",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Har vastu par lagne wale sabhi bal (bhaar, abhilamb bal, gharshann, tension) alag-alag arrows se dikhao, phir aay aur lambvat disha me samikaran banao.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gharshann (friction)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sthit gharshann = abhilamb bal ka gunak (f_s <= mu_s N); gatij gharshann f_k = mu_k N; gharshann ke gunak surface ke jode par nirbhar karte hain, area par nahi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Banking of road",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Mod par banked sadak: tan theta = v^2/(rg); isse gharshann ke bina bhi mole ka surakshit samay nikalta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pseudo force (non-inertial frame)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Accelerating frame me Newton ke niyam lagane ke liye vipreet disha me pseudo force (-ma) jodte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Newton ke teen niyam, Impulse aur momentum, Free body diagram, Gharshann (friction), Banking of road, Pseudo force (non-inertial frame) - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -211,23 +279,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "5 kg ki vastu par 20 N bal lagta hai - tvaran nikaalo; 4 s me veg kitni hogi?",
-       "a": "a = 4 m/s^2; v = at = 16 m/s."
+       "q": "Abhikathan (A): Newton ka pehla niyam (jaedta / inertia): vastu apni avastha nahi badalti jab tak bahri bal na lage.\nKaaran (R): Teesra: har kriya ki barabar aur vipreet pratikriya hoti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ek 1000 kg car 20 m/s se 50 m ki khadi (radius) par mudti hai - aavashyak bal nikaalo.",
-       "a": "F = mv^2/r = 1000 x 400/50 = 8000 N."
+       "q": "Abhikathan (A): Doosra niyam: F = ma; bal, tvaran ki disha me lagta hai; a = F / m.\nKaaran (R): Weight aur mass: mass kg me (sthir), weight newton me (sthaan ke hisaab se badalta hai).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Teesra niyam: har kriya (action) ka barabar aur ulta pratikriya (reaction) hota hai - par dono alag vastuon par lagte hain.\nKaaran (R): Samveg (momentum) p = mv; doosra niyam ka asli roop: F = dp/dt.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Jaedta ka ek udaharan do.",
@@ -236,70 +331,74 @@
       {
        "q": "Weight aur mass me farak?",
        "a": "Mass sthir, weight g par nirbhar."
-      },
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
       {
        "q": "Gharshap ke 2 prakar likho.",
        "a": "Ragadee (static) aur saraek (kinetic)."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Niyam: Pehla (jaedta) - v = sthir; Doosra - F = dp/dt = ma; Teesra - F12 = -F21",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Pehla (jaedta) ka sutra kya hai?",
-         "a": "v = sthir"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Doosra ka sutra kya hai?",
-         "a": "F = dp/dt = ma"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Niyam ke aadhaar par niyam aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Seat belt kyun pehnna chahiye - 4 line likho.",
-       "a": "Jaedta se bachav, samveg me turant badlav rokna."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
+      },
       {
        "q": "5 kg ki vastu par 20 N bal lagta hai - tvaran nikaalo; 4 s me veg kitni hogi?",
        "a": "a = 4 m/s^2; v = at = 16 m/s."
-      },
-      {
-       "q": "Rocket kailase udta hai - teesre niyam se samjhao.",
-       "a": "Gas niche, rocket upar - pratikriya."
       },
       {
        "q": "Ek 1000 kg car 20 m/s se 50 m ki khadi (radius) par mudti hai - aavashyak bal nikaalo.",
        "a": "F = mv^2/r = 1000 x 400/50 = 8000 N."
       }
      ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Rocket kailase udta hai - teesre niyam se samjhao.",
+       "a": "Gas niche, rocket upar - pratikriya."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Laws of Motion",
+       "passage": "Newton ka pehla niyam (jaedta / inertia): vastu apni avastha nahi badalti jab tak bahri bal na lage. Doosra niyam: F = ma; bal, tvaran ki disha me lagta hai; a = F / m.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vritt gati ke liye aavashyak kendraabhimukhi bal: F = mv^2/r (road friction ya rassi ka te",
+         "a": "Vritt gati ke liye aavashyak kendraabhimukhi bal: F = mv^2/r (road friction ya rassi ka tension)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pehla (jaedta) ke liye kya diya gaya hai?",
+         "a": "v = sthir"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Seat belt kyun pehnna chahiye - 4 line likho.",
+       "a": "Jaedta se bachav, samveg me turant badlav rokna."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

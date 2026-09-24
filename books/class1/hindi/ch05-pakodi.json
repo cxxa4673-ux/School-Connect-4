@@ -15,12 +15,44 @@
    "text": "Pakodi (Kavita) - kavita | padho, samjho aur khush ho jao."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Besan, pyaz aur ________ - swaad.",
+     "a": "masale"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: khana, swaad aur khushi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Pakodi (fritter) banane ka mazedaar varnan."
   },
   {
    "type": "p",
    "text": "Besan, pyaz aur masale - swaad."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rasoi me ________ (aroma) phailti hai.",
+     "a": "khushbu"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachche garm pakodi khaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

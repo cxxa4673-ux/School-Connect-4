@@ -19,6 +19,28 @@
    "text": "I met a puppy on the way,"
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-cat-dog.jpg",
+   "caption": "Billi aur kutta - saath khelte hue.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: he ________ his tail and asked to play.",
+     "a": "wagged"
+    },
+    {
+     "q": "Sahi ya galat batao: he loves me, and I love him too.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "he wagged his tail and asked to play."
   },
@@ -29,6 +51,22 @@
   {
    "type": "p",
    "text": "we chased a leaf as it fell to pass."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: We ran in the field, we ________ in the grass,",
+     "a": "rolled"
+    },
+    {
+     "q": "Sahi ya galat batao: he put his warm head on my bed.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -45,12 +83,6 @@
   {
    "type": "p",
    "text": "he loves me, and I love him too."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-cat-dog.jpg",
-   "caption": "Billi aur kutta - saath khelte hue.",
-   "frac": 0.86
   },
   {
    "type": "qbox",
@@ -117,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did the child give the puppy?",
@@ -130,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two things you should do for a pet.",

@@ -15,6 +15,22 @@
    "text": "Unit 1 - Wit and Wisdom"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke gaon me ek chhota talab sukh gaya tha.",
+     "a": "Vishal"
+    },
+    {
+     "q": "Sahi ya galat batao: Gaon wale samjhe - bade kaam ki shuruaat chhote hath se hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Vishal ke gaon me ek chhota talab sukh gaya tha. Sab paani ke liye door jaate the - khali matke wapas aate the."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Vishal ne gaon ke 20 bachchon ko joda. Sab ne talab ke kinare gaddha khoda, choti rookh lagi jaise swales (paani ke raste)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sab paani ke liye door ________ the - khali matke wapas aate the.",
+     "a": "jaate"
+    },
+    {
+     "q": "Sahi ya galat batao: Agle saal tak talab jeevada ho gaya, kheti bhi sudhri.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Wisdom\" ka matlab likho.",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Jal sanchay ke 5 fayde likho.",
@@ -157,6 +191,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne gaon/mohalle me ek samashya likho aur uska upay batao.",

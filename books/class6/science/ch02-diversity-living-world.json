@@ -15,6 +15,26 @@
    "text": "Duniya ke jeev - kitne rang, kitne prakar!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Is duniya me laakhon prakar ke jeev hain - chhote ________ se lekar bade hathi tak.",
+     "a": "bacteria"
+    },
+    {
+     "q": "Table dekhkar batao: Registan ka jeev kya hai?",
+     "a": "oont"
+    },
+    {
+     "q": "Sahi ya galat batao: Vividhta bachana zaroori hai - ek prakar gaya to santulan bigadta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Is duniya me laakhon prakar ke jeev hain - chhote bacteria se lekar bade hathi tak."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Paudhon ko pehchaan: jad, tana, patta, phool; jantu: jeev-jantu, pakshi, machhli, keeday."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Paudhon ko pehchaan: jad, tana, patta, phool; jantu: ________, pakshi, machhli, keeday.",
+     "a": "jeev-jantu"
+    },
+    {
+     "q": "Sahi ya galat batao: Thanda, garam, barsaat, pahad, samundar - har jagah juda jeev jeevan bitaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -140,6 +176,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Habitat ka matlab likho.",
@@ -153,6 +190,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek jeev chuno aur likho: uska habitat, khaana aur visheshata (5 line).",

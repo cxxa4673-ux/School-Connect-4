@@ -11,8 +11,36 @@
  "chapterTitle": "Mapping Your Way",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Naksha (map) chhoti shakal me bada ilaaka ________ hai.",
+     "a": "dikhata"
+    },
+    {
+     "q": "Sahi ya galat batao: Agar 1 cm = 10 m likha hai, to naksha me 3 cm ka matlab 30 m.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Naksha sabse aasan raasta dikhaata hai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Naksha me Uttar (North) upar, Dakshin neeche, ________ baayein aur Purva daayein hota hai.",
+     "a": "Pashchim"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -115,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Naksha par Uttar ka nishaan kaise lagate hain?",
@@ -128,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne school ka naksha banao aur usme 4 jagah likho: gate, playground, library, water tap.",

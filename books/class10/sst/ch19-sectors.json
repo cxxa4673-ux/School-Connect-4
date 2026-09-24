@@ -15,18 +15,37 @@
    "text": "Part D - Economics"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: prathmik, dvitiyak, tritiyak, MGNREGA",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Arthavyavastha ke 3 kshetra: ________ (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana).",
+     "a": "prathmik"
+    },
+    {
+     "q": "Table dekhkar batao: Prathmik ka udaharan kya hai?",
+     "a": "kheti, machhli"
+    },
+    {
+     "q": "Sahi ya galat batao: Saksharta aur kaushal (skill) se log aage badh sakte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: prathmik, dvitiyak, tritiyak, MGNREGA",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Prathmik me ________ prakriti se kaam; dvitiyak me kachcha maal tayyar banana; tritiyak me seva.",
+     "a": "pratyaksh"
+    },
+    {
+     "q": "Sahi ya galat batao: MGNREGA (2005) gaon me 100 din ka rozgaar deti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,17 +86,6 @@
   {
    "type": "p",
    "text": "MGNREGA (2005) gaon me 100 din ka rozgaar deti hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Teen kshetra ke naam likho.",
-    "Tritiyak kshetra me kya aata hai?",
-    "MGNREGA kya deti hai?",
-    "Apne ghar ke 10 logon ke kaam likho aur unhe kshetra me baanto (prathmik/dvitiyak/tritiyak). Kaun sa sabse zyada?"
-   ]
   },
   {
    "type": "p",
@@ -108,6 +122,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Teen kshetra ke naam likho.",
+    "Tritiyak kshetra me kya aata hai?",
+    "MGNREGA kya deti hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Job survey",
@@ -125,38 +148,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Prathmik",
-     "kheti, machhli"
-    ],
-    [
-     "Dvitiyak",
-     "kapda, gadi"
-    ],
-    [
-     "Tritiyak",
-     "bank, IT, school"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -198,8 +194,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana).\nKaaran (R): Saksharta aur kaushal (skill) se log aage badh sakte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Prathmik me pratyaksh prakriti se kaam; dvitiyak me kachcha maal tayyar banana; tritiyak me seva.\nKaaran (R): MGNREGA (2005) gaon me 100 din ka rozgaar deti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat me ab bhi sabse zyada log kheti me kaam karte hain (prathmik kshetra).\nKaaran (R): GDP me sabse bada hissa tritiyak kshetra ka hai - par wahan kaam kam logon ko milta hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Dvitiyak kshetra ka udaharan.",
@@ -212,36 +250,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Kshetra: Prathmik - kheti, machhli; Dvitiyak - kapda, gadi; Tritiyak - bank, IT, school",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Prathmik ka udaharan kya hai?",
-         "a": "kheti, machhli"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Dvitiyak ka udaharan kya hai?",
-         "a": "kapda, gadi"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Kshetra ke aadhaar par kshetra aur udaharan ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Teen kshetra ki tulna karo (5 line).",
@@ -252,8 +262,38 @@
        "a": "Manufacturing, skill, MSME, MGNREGA, tourism."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Sectors of the Indian Economy",
+       "passage": "Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana). Prathmik me pratyaksh prakriti se kaam; dvitiyak me kachcha maal tayyar banana; tritiyak me seva.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"prathmik\" shabd ka arth apne shabdon me likho.",
+         "a": "Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Saksharta aur kaushal (skill) se log aage badh sakte hain.",
+         "a": "Saksharta aur kaushal (skill) se log aage badh sakte hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Prathmik ke liye kya diya gaya hai?",
+         "a": "kheti, machhli"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

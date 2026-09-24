@@ -19,6 +19,26 @@
    "text": "Prithvi suraj ke charon taraf ghoomti hai - suraj ek tara (star) hai, prithvi grah (planet) hai."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prithvi ________ ke charon taraf ghoomti hai - suraj ek tara (star) hai, prithvi grah (planet) hai.",
+     "a": "suraj"
+    },
+    {
+     "q": "Table dekhkar batao: Budh ka khaas baat kya hai?",
+     "a": "sabse chhota"
+    },
+    {
+     "q": "Sahi ya galat batao: Aage chalkar hum antariksh me vaspatti (colony) banane ka sapna dekhte hain - jaise ISRO ke plans.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Saur mandal ke 8 grah: Budh, Shukra, Prithvi, Mangal, Guru, Shani, Arun, Varun."
   },
@@ -29,6 +49,22 @@
   {
    "type": "p",
    "text": "Tara (stars) raat me chamakte hain - wo door ke suraj hain; nakshatra (constellation) binduon ki aakritiyan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Saur mandal ke 8 grah: Budh, Shukra, ________, Mangal, Guru, Shani, Arun, Varun.",
+     "a": "Prithvi"
+    },
+    {
+     "q": "Sahi ya galat batao: Sooraj se hamein praksh aur oorja milti hai; chaand se tides banti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -140,6 +176,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bharat ka Chandra mission ka naam likho.",
@@ -153,6 +190,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Saur mandal ke 8 grah kram se likho.",

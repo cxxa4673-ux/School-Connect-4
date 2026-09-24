@@ -15,12 +15,40 @@
    "text": "Ek Jadui Pitara (Kahani) - kahani | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vishay: kalpana, ________ aur daan.",
+     "a": "jigyasa"
+    },
+    {
+     "q": "Sahi ya galat batao: Kalpana (imagination) se nayi duniya banti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Jadui (magical) pitara (box) - sapne aur kalpana."
   },
   {
    "type": "p",
    "text": "Pitare me kya hai? Ye jaanne ki jigyasa."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jadui (magical) ________ (box) - sapne aur kalpana.",
+     "a": "pitara"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kalpana ka matlab likho.",
@@ -126,6 +155,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 4 line me likho.",
@@ -139,6 +169,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek dabba sajao aur usme 5 cheezein rakho.",

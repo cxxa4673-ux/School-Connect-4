@@ -15,12 +15,44 @@
    "text": "Rona kamzori nahi - aankh ko saaf karne wala paani!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: When you are hurt or sad or ________,",
+     "a": "scared"
+    },
+    {
+     "q": "Sahi ya galat batao: after the rain, the garden grows.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Crying is good for everyone,"
   },
   {
    "type": "p",
    "text": "even the biggest, bravest one."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: So do not hide them, let them ________ -",
+     "a": "flow"
+    },
+    {
+     "q": "Sahi ya galat batao: a little water says, \"You are cared.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What do tears do?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 3 lines on how you make a sad friend happy.",

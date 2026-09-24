@@ -15,12 +15,44 @@
    "text": "Ek chhoti billi ke bachche ke paas saari cheezein ek-ek hain. Ginti karo!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One little ________, one little ball.",
+     "a": "kitten"
+    },
+    {
+     "q": "Sahi ya galat batao: Run, little mouse, run very fast!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "One little kitten, one little ball."
   },
   {
    "type": "p",
    "text": "Two little kittens, two little cots."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Two little ________, two little cots.",
+     "a": "kittens"
+    },
+    {
+     "q": "Sahi ya galat batao: Five little kittens, five little mice!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",

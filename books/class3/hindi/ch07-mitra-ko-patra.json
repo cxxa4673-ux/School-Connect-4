@@ -15,12 +15,48 @@
    "text": "Mitra ko Patra (Patra) - patra | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mitra (friend) ko likha gaya ________.",
+     "a": "patra"
+    },
+    {
+     "q": "Table dekhkar batao: Pata ka likho kya hai?",
+     "a": "ghar ka pata"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: patra lekhan aur mitrata.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Mitra (friend) ko likha gaya patra."
   },
   {
    "type": "p",
    "text": "Patra me pata, sambodhan aur vishay."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Patra me pata, ________ aur vishay.",
+     "a": "sambodhan"
+    },
+    {
+     "q": "Sahi ya galat batao: Patra likhne se bhasha sudharti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sambodhan ka matlab likho.",
@@ -126,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne mitra ko 6 line ka patra likho.",
@@ -139,6 +177,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne mitra ko patra likho aur usse jawaab maango.",

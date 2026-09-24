@@ -15,12 +15,44 @@
    "text": "Rassakashi (Kahani) - kahani | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (tug of war) - ekta (unity) ki jou (strength).",
+     "a": "Rassakashi"
+    },
+    {
+     "q": "Sahi ya galat batao: Khel me niyam aur safai (fair play).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Rassakashi (tug of war) - ekta (unity) ki jou (strength)."
   },
   {
    "type": "p",
    "text": "Dono team ki shakti aur sahyog."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ kaam karne se jeet milti hai.",
+     "a": "Milkaskar"
+    },
+    {
+     "q": "Sahi ya galat batao: Dono team ki shakti aur sahyog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ekta ka matlab likho.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 4 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Doston ke saath rassakashi khelo aur likho.",

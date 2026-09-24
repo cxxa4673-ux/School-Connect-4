@@ -15,14 +15,33 @@
    "text": "Euclid se HCF tak, aur aparimey sankhyaon ki khoj."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, parimey, aparimey, Euclid lemma, LCM",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Vastavik sankhya (real numbers) = ________ (rational) + aparimey (irrational).",
+     "a": "parimey"
+    },
+    {
+     "q": "aparimey kya hai? Apne shabdon me likho.",
+     "a": "sqrt2 aparimey hai - proof contradiction se hota hai (maan lo p/q hai, phir virodh milta hai)."
+    },
+    {
+     "q": "Table dekhkar batao: 3/8 ka prakar kya hai?",
+     "a": "parimey"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,18 +52,24 @@
    "text": "Euclid ka vibhajan lemma: a = bq + r, jahan 0 <= r < b - isi se HCF nikaalte hain."
   },
   {
-   "type": "p",
-   "text": "Abhajya gunankhandan ki fundamental theorem: har poorn sankhya ko abhajya sankhyaon ke gunanphal ke roop me likha ja sakta hai (kram chhod kar)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, parimey, aparimey, Euclid lemma, LCM",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Euclid ka vibhajan lemma: a = bq + r, jahan 0 <= r < b - isi se HCF ________ hain.",
+     "a": "nikaalte"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me aksar: HCF/LCM nikaalo, sqrtp aparimey sabit karo, aur dashamlav ka vistaar parimey/aparimey batana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Abhajya gunankhandan ki fundamental theorem: har poorn sankhya ko abhajya sankhyaon ke gunanphal ke roop me likha ja sakta hai (kram chhod kar)."
   },
   {
    "type": "p",
@@ -53,17 +78,6 @@
   {
    "type": "p",
    "text": "sqrt2 aparimey hai - proof contradiction se hota hai (maan lo p/q hai, phir virodh milta hai)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Euclid lemma likho.",
-    "HCF x LCM ka sutra likho.",
-    "sqrt2 aparimey kyun hai?",
-    "Do 3-ank wali sankhyaein lo. Euclid lemma se HCF aur phir LCM nikaalo. Kya HCF x LCM = gunanphal aaya?"
-   ]
   },
   {
    "type": "p",
@@ -115,6 +129,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Euclid lemma likho.",
+    "HCF x LCM ka sutra likho.",
+    "sqrt2 aparimey kyun hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "HCF hunt",
@@ -132,42 +155,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "3/8",
-     "parimey"
-    ],
-    [
-     "1/7",
-     "parimey"
-    ],
-    [
-     "sqrt5",
-     "aparimey"
-    ],
-    [
-     "0.1010010001...",
-     "aparimey"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -218,27 +210,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "12 aur 18 ka HCF aur LCM nikaalo.",
-       "a": "HCF = 6, LCM = 36."
+       "q": "Abhikathan (A): HCF x LCM = do sankhyaon ka gunanphal (do sankhyaon ke liye).\nKaaran (R): sqrt2 aparimey hai - proof contradiction se hota hai (maan lo p/q hai, phir virodh milta hai).",
+       "a": "a - Paath kehta hai: sqrt2 aparimey hai - proof contradiction se hota hai (maan lo p/q hai, phir virodh milta hai).",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
       },
       {
-       "q": "Euclid vibhajan lemma se 405 aur 2520 ka HCF nikaalo.",
-       "a": "2520 = 405 x 6 + 90; 405 = 90 x 4 + 45; 90 = 45 x 2 + 0 -> HCF = 45."
+       "q": "Abhikathan (A): Vastavik sankhya (real numbers) = parimey (rational) + aparimey (irrational).\nKaaran (R): HCF x LCM = do sankhyaon ka gunanphal (do sankhyaon ke liye).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Do sankhyaon ka HCF 6 aur LCM 36 hai. Ek sankhya 12 hai - doosri nikaalo.",
-       "a": "Doosri = (6 x 36)/12 = 18."
+       "q": "Abhikathan (A): sqrt2 aparimey hai - proof contradiction se hota hai (maan lo p/q hai, phir virodh milta hai).\nKaaran (R): Board me aksar: HCF/LCM nikaalo, sqrtp aparimey sabit karo, aur dashamlav ka vistaar parimey/aparimey batana.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "12 aur 18 ka HCF aur LCM nikaalo.",
@@ -259,50 +274,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sankhya: 3/8 - parimey; 1/7 - parimey; sqrt5 - aparimey; 0.1010010001... - aparimey",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar 3/8 ka prakar kya hai?",
-         "a": "parimey"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar 1/7 ka prakar kya hai?",
-         "a": "parimey"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Sankhya ke aadhaar par sankhya aur prakar ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek mithai wala 420 ladoo aur 130 barfi ko barabar thaaliyon me baantna chahta hai. Kam se kam kitni thaaliyaan?",
-       "a": "HCF(420,130) = 10 thaaliyaan."
-      },
-      {
-       "q": "Sidh karo 7 x 11 x 13 + 13 ek bhajya sankhya hai.",
-       "a": "13 se saanjha gunankhand - 13(7x11+1) = 13 x 78."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Euclid vibhajan lemma se 405 aur 2520 ka HCF nikaalo.",
@@ -317,8 +290,52 @@
        "a": "Doosri = (6 x 36)/12 = 18."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Real Numbers",
+       "passage": "Vastavik sankhya (real numbers) = parimey (rational) + aparimey (irrational). Euclid ka vibhajan lemma: a = bq + r, jahan 0 <= r < b - isi se HCF nikaalte hain.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"parimey\" shabd ka arth apne shabdon me likho.",
+         "a": "Vastavik sankhya (real numbers) = parimey (rational) + aparimey (irrational)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me aksar: HCF/LCM nikaalo, sqrtp aparimey sabit karo, aur dashamlav ka vistaar parim",
+         "a": "Board me aksar: HCF/LCM nikaalo, sqrtp aparimey sabit karo, aur dashamlav ka vistaar parimey/aparimey batana."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 3/8 ke liye kya diya gaya hai?",
+         "a": "parimey"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek mithai wala 420 ladoo aur 130 barfi ko barabar thaaliyon me baantna chahta hai. Kam se kam kitni thaaliyaan?",
+       "a": "HCF(420,130) = 10 thaaliyaan."
+      },
+      {
+       "q": "Sidh karo 7 x 11 x 13 + 13 ek bhajya sankhya hai.",
+       "a": "13 se saanjha gunankhand - 13(7x11+1) = 13 x 78."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -15,12 +15,44 @@
    "text": "Chandrayaan (Samvad) - samvad | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ - Bharat ka chaand (moon) mission.",
+     "a": "Chandrayaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: vigyan, shodh aur rashtra gaurav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Chandrayaan - Bharat ka chaand (moon) mission."
   },
   {
    "type": "p",
    "text": "Samvaad (dialogue) ke roop me jaankari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vigyan (science) aur ________ (space) ki jaankari.",
+     "a": "antariksh"
+    },
+    {
+     "q": "Sahi ya galat batao: ISRO ke vaigyanikon ka parishram.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Chaand ka doosra naam likho.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chandrayaan par 5 line likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Raat ko chaand dekho aur uska aakaar likho.",

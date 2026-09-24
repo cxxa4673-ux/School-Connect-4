@@ -11,12 +11,48 @@
  "chapterTitle": "Constructions and Tilings",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke auzaar: scale, compass, protractor, pencil.",
+     "a": "Construction"
+    },
+    {
+     "q": "Table dekhkar batao: Square ka tiling mumkin? kya hai?",
+     "a": "haan"
+    },
+    {
+     "q": "Sahi ya galat batao: Har tile ke konon ka jod 360° hona chahiye, warna jagah bachegi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Scale, compass aur tiles - aakar banane ka hunar!"
   },
   {
    "type": "p",
    "text": "Construction ke auzaar: scale, compass, protractor, pencil."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ banane ke liye kam se kam 3 naap chahiye (SSS, SAS, ASA ya RHS).",
+     "a": "Triangle"
+    },
+    {
+     "q": "Sahi ya galat batao: Tiling (vaijanti) matlab bina khaali jagah chhode aakar se farsh sajana - jaise square, hexagon ke tiles.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -129,6 +165,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do aakar likho jinse tiling hoti hai.",
@@ -142,6 +179,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kagaz par ek tiling pattern banao aur likho usme kaun sa aakar use kiya.",

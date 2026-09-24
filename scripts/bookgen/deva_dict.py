@@ -1034,3 +1034,47 @@ PHRASES.update({
 PHRASES.update({
     'se door raho': 'से दूर रहो', 'se door': 'से दूर', 'door raho': 'दूर रहो',
 })
+
+PHRASES.update({
+    'objective prashn (1-1 mark)': 'वस्तुनिष्ठ प्रश्न (1-1 अंक)',
+    'ati laghu uttar (2-2 mark)': 'अति लघु उत्तर (2-2 अंक)',
+    'laghu uttar (3-3 mark)': 'लघु उत्तर (3-3 अंक)',
+    'deergh uttar (5-5 mark)': 'दीर्घ उत्तर (5-5 अंक)',
+    'case-based / source-based prashn (4 mark)': 'प्रकरण-आधारित / स्रोत-आधारित प्रश्न (4 अंक)',
+    'case-based prashn (4 mark)': 'प्रकरण-आधारित प्रश्न (4 अंक)',
+    'case / srota-based prashn (4 mark)': 'प्रकरण / स्रोत-आधारित प्रश्न (4 अंक)',
+    'map / naksha prashn (3 mark)': 'नक्शा प्रश्न (3 अंक)',
+    'path-avagrah aur vyakaran (2-2 mark)': 'पाठ-अवग्रह और व्याकरण (2-2 अंक)',
+    'rachnatmak lekhan / deergh uttar (5-5 mark)': 'रचनात्मक लेखन / दीर्घ उत्तर (5-5 अंक)',
+    'abhyas (board pattern)': 'अभ्यास (बोर्ड पैटर्न)',
+    'board ki drishti se': 'बोर्ड की दृष्टि से',
+    'path-prashn': 'पाठ-प्रश्न',
+    'case study': 'प्रकरण अध्ययन',
+})
+
+PHRASES.update({
+    'chapter-wise mudde': 'पाठ-वार मुख्य बिंदु',
+    'ek nazar me': 'एक नज़र में',
+    'board ki drishti se': 'बोर्ड की दृष्टि से',
+    'sample question paper (board pattern)': 'आदर्श प्रश्न-पत्र (बोर्ड पैटर्न)',
+    'a se e tak': 'अ से ङ तक',
+    'a se f tak': 'अ से फ़ तक',
+})
+
+PHRASES.update({
+    'board exam special': 'बोर्ड परीक्षा विशेष',
+    'board exam special - hindi': 'बोर्ड परीक्षा विशेष',
+    'marking scheme': 'अंक-योजना',
+    'aur marking scheme': 'और अंक-योजना',
+    'blueprint': 'ब्लूप्रिंट',
+    'prashn-patra ki banaawat': 'प्रश्न-पत्र की बनावट',
+    'prashn-patra ka pattern aur blueprint': 'प्रश्न-पत्र का पैटर्न और ब्लूप्रिंट',
+    'dhyan do': 'ध्यान दो',
+    'abhyas prashn-patra': 'अभ्यास प्रश्न-पत्र',
+    'board ki nazar me': 'बोर्ड की दृष्टि से',
+    'exam pack': 'परीक्षा पैक',
+    'sample paper': 'आदर्श प्रश्न-पत्र',
+    'case-based': 'प्रकरण-आधारित',
+    'source-based': 'स्रोत-आधारित',
+    'assertion-reason': 'अभिकथन-कारण',
+})

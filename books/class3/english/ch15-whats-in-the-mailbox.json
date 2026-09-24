@@ -127,6 +127,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who sends letters to the child?",
@@ -140,6 +141,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write a short letter to a friend and tell about your school.",

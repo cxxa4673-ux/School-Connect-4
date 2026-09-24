@@ -19,6 +19,26 @@
    "text": "Jeevit (living) cheezein badhti hain, khaati hain, saans leti hain, hil-ti hain aur santaan banati hain."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jeevit (living) ________ badhti hain, khaati hain, saans leti hain, hil-ti hain aur santaan banati hain.",
+     "a": "cheezein"
+    },
+    {
+     "q": "jeevit kya hai? Apne shabdon me likho.",
+     "a": "Cell se hi jeevan chalta hai - jeevit cheezein cellon se bani hoti hain."
+    },
+    {
+     "q": "Table dekhkar batao: Vikas (growth) ka udaharan kya hai?",
+     "a": "paudha bada hona"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Nirjeev (non-living) me ye gun nahi hote - jaise pathar, kursi, paani."
   },
@@ -29,6 +49,22 @@
   {
    "type": "p",
    "text": "Jantu: khaana khojte hain - herbivore (ghaas), carnivore (maans), omnivore (dono), aur decomposer."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jeev aur unke aas-paas ka rishta - ________ ka aadhar.",
+     "a": "khadyashreni"
+    },
+    {
+     "q": "Sahi ya galat batao: Jeevon ke gun: vikas, shwasan, utsarjan, prajanan, gati, anukoolan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -140,6 +176,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Decomposer ke 2 naam likho.",
@@ -153,6 +190,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Jeevit aur nirjeev me 5 farak likho.",

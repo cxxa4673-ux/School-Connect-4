@@ -15,18 +15,37 @@
    "text": "Units and Measurements - concept + numerical, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: units and measurements",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Maap ke liye ek ittefaqee (standard) rashi (unit) chahiye - isi ko SI system kehte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Maap ke liye ek ________ (standard) rashi (unit) chahiye - isi ko SI system kehte hain.",
+     "a": "ittefaqee"
+    },
+    {
+     "q": "Table dekhkar batao: Vig (speed) ka dimensional formula kya hai?",
+     "a": "[L T-1]"
+    },
+    {
+     "q": "Sahi ya galat batao: Sanyojan (combination) ke niyam: jod-ghatav me absolute napu judte hain; guna-bhaag me percentage napu judte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Bade-chhote maap ke liye prefixes: kilo (10^3), mega (10^6), giga (10^9); milli (10^-3), micro (10^-6), nano (10^-9)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: units and measurements",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Vigyanik sankhyankan (scientific notation): 0.00045 m = 4.5 x 10^-4 m."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ maap ke liye prefixes: kilo (10^3), mega (10^6), giga (10^9); milli (10^-3), micro (10^-6), nano (10^-9).",
+     "a": "Bade-chhote"
+    },
+    {
+     "q": "Sahi ya galat batao: Musallat (true) aur pramanik (measured) maan ka antar = napu.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +90,6 @@
   {
    "type": "p",
    "text": "Sutra ki jaanch: donon taraf dimension barabar hone chahiye - galat sutra pakda jaata hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Dimensional formula ka kya fayda hai?",
-    "Naput napu (least count) kya hai?",
-    "Nyuntam (least) aur nirpat (absolute) napu me farak?"
-   ]
   },
   {
    "type": "p",
@@ -120,6 +135,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dimensional formula ka kya fayda hai?",
+    "Naput napu (least count) kya hai?",
+    "Nyuntam (least) aur nirpat (absolute) napu me farak?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Measure it",
@@ -133,42 +157,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Vig (speed)",
-     "[L T-1]"
-    ],
-    [
-     "Bal (force)",
-     "[M L T-2]"
-    ],
-    [
-     "Kaam (work)",
-     "[M L2 T-2]"
-    ],
-    [
-     "Dabav (pressure)",
-     "[M L-1 T-2]"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+   "type": "h3",
+   "text": "SI base units aur unke symbols",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Saat base units: metre (lambai), kilogram (dravyaman), second (samay), ampere (dhara), kelvin (taapman), mole (padarth ki matra), candela (jyoti tivrata).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dimensional formula",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Har bhauthik raashi ko base units ke ghaat ke roop me likha jata hai: bal = [M L T^-2], karya = [M L^2 T^-2]. Dimensional formula se samikaran ki jaanch hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dimensional analysis ke upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bhautik raashi ka unit badalna, samikaran ki sahipta jaanchna aur sutra se sambandh bananna - teenon dimensional analysis se hote hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Significant figures aur rounding",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ginti ke niyam: non-zero digits, beech ke zero, ant ke zero (decimal ke baad) significant hote hain; jod-ghatao me decimal places, guna-bhaag me significant figures dekhkar uttar likho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Error aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Random error (baar-baar alag padhna), systematic error (instrument ki galti - zero error), least count error. Average lene se random error ghatta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Combination of errors",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jod-ghatao me absolute errors judte hain; guna-bhaag me relative (percentage) errors judte hain; ghaat wale sutra me relative error ko ghaat se guna karte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: SI base units aur unke symbols, Dimensional formula, Dimensional analysis ke upyog, Significant figures aur rounding, Error aur uske prakar, Combination of errors - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -219,28 +284,61 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "1 light year kitne metre?",
-       "a": "9.46 x 10^15 m."
+       "q": "Abhikathan (A): Maap ke liye ek ittefaqee (standard) rashi (unit) chahiye - isi ko SI system kehte hain.\nKaaran (R): Dimensional formula se samikaran ki jaanch hoti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ek lambai 1.234 m aur chaurai 0.56 m hai - kshetrafal sarthak ankh tak likho.",
-       "a": "0.69 m^2 (2 significant figures)."
+       "q": "Abhikathan (A): Do baaki rashiyein (radian aur steradian) bina unit ke hoti hain.\nKaaran (R): Har bhauthik raashi ko base units ke ghaat ke roop me likha jata hai: bal = [M L T^-2], karya = [M L^2 T^-2].",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bade-chhote maap ke liye prefixes: kilo (10^3), mega (10^6), giga (10^9); milli (10^-3), micro (10^-6), nano (10^-9).\nKaaran (R): Vigyanik sankhyankan (scientific notation): 0.00045 m = 4.5 x 10^-4 m.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Napu ke prakar likho.",
        "a": "Vyavasthit, yadrichh, vyaktigat (gross)."
-      },
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
       {
        "q": "Sarthak ankh ke 3 niyam likho.",
        "a": "Non-zero sab sarthak; zero ke niyam; guna/division me kam ankh."
@@ -252,46 +350,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Vig (speed) - [L T-1]; Bal (force) - [M L T-2]; Kaam (work) - [M L2 T-2]; Dabav (pressure) - [M L-1 T-2]",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Vig (speed) ka dimensional formula kya hai?",
-         "a": "[L T-1]"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Bal (force) ka dimensional formula kya hai?",
-         "a": "[M L T-2]"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur dimensional formula ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Naput (error) kam karne ke 2 tarike likho.",
-       "a": "Kaee baar maap lo aur ausat (mean) lo; sahi yantra chuno."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Dimensional analysis ke 4 upyog likho aur ek udaharan do.",
@@ -302,8 +362,44 @@
        "a": "0.69 m^2 (2 significant figures)."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Units and Measurements",
+       "passage": "Maap ke liye ek ittefaqee (standard) rashi (unit) chahiye - isi ko SI system kehte hain. SI me 7 mool rashiyein (base quantities): length (metre), mass (kg), time (second), current (ampere), temperature (kelvin), amount (mole), luminous intensity (candela).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Napu (errors): yantrik (instrumental), vyavasthit (systematic) aur yadrichh (random).",
+         "a": "Napu (errors): yantrik (instrumental), vyavasthit (systematic) aur yadrichh (random)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vig (speed) ke liye kya diya gaya hai?",
+         "a": "[L T-1]"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Naput (error) kam karne ke 2 tarike likho.",
+       "a": "Kaee baar maap lo aur ausat (mean) lo; sahi yantra chuno."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

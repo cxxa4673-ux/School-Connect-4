@@ -15,18 +15,37 @@
    "text": "Chemical Kinetics - board pattern: concept + equation + numerical."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: chemical kinetics",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan.",
+     "a": "Rasayanik"
+    },
+    {
+     "q": "Table dekhkar batao: Zero ka sutra kya hai?",
+     "a": "k = x/t"
+    },
+    {
+     "q": "Sahi ya galat batao: Sanpatti siddhant (collision theory) - sabhi takraav se reaction nahi hota.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: chemical kinetics",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Order aur ________ me farak.",
+     "a": "molecularity"
+    },
+    {
+     "q": "Sahi ya galat batao: Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,17 +86,6 @@
   {
    "type": "p",
    "text": "Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Rate constant kya hai?",
-    "Pratham order ka half-life?",
-    "Arrhenius samikaran likho.",
-    "Garam aur thande paani me cheeni ka ghol banau - kaunsi jaldi gholi? 5 line."
-   ]
   },
   {
    "type": "p",
@@ -111,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rate constant kya hai?",
+    "Pratham order ka half-life?",
+    "Arrhenius samikaran likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Rate race",
@@ -124,42 +147,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Zero",
-     "k = x/t"
-    ],
-    [
-     "First",
-     "k = (2.303/t) log(a/(a-x))"
-    ],
-    [
-     "Half life (first)",
-     "0.693/k"
-    ],
-    [
-     "Arrhenius",
-     "k = A e^(-Ea/RT)"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+   "type": "h3",
+   "text": "Abhikriya ki gati (rate of reaction)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Gati = sadhan me parivartan / samay; average aur instantaneous gati; gati sthirank (rate constant) k ka unit (sankhya ke kram par nirbhar).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gati ke niyam aur kram (order)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Gati = k[A]^x[B]^y; x + y = abhikriya ka kram (order); kram experiment se nikalta hai, santulit samikaran se nahi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Shuny aur pratham kram ki abhikriya",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Zero degree: [A] = [A]0 - kt (line straight); First degree: ln[A] = ln[A]0 - kt; ardha-aayu t_(1/2) = 0.693/k - first order me sthir.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ardha-aayu aur kram ki jaanch",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Half-life constant rahe to first order; half-life [A]0 ke samanupati ho to zero order - graph se kram pakad-na aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Tanaavan (temperature) ka prabhav: Arrhenius samikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "k = A e^(-Ea/RT); log (k2/k1) = (Ea/2.303R)(1/T1 - 1/T2); aareniyus (activation) urja jitni kam, abhikriya utni tez.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sandhiksh (collision) siddhant aur urja-profile",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Prarthana (reaction) ke liye kankon ka takraav aur aareniyus urja chahiye; utprekak zaroori kyunki Ea ghatata hai - board me graph banake likhna.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Abhikriya ki gati (rate of reaction), Gati ke niyam aur kram (order), Shuny aur pratham kram ki abhikriya, Ardha-aayu aur kram ki jaanch, Tanaavan (temperature) ka prabhav: Arrhenius samikaran, Sandhiksh (collision) siddhant aur urja-profile - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -210,27 +274,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Order aur molecularity me farak.",
-       "a": "Order prabandh (experimental), molecularity ganit."
+       "q": "Abhikathan (A): Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2).\nKaaran (R): Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika.",
+       "a": "a - Paath kehta hai: Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
       },
       {
-       "q": "Pratham order, k = 0.02 /s - half life nikaalo.",
-       "a": "t1/2 = 0.693/0.02 = 34.65 s."
+       "q": "Abhikathan (A): Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan.\nKaaran (R): k = A e^(-Ea/RT); log (k2/k1) = (Ea/2.303R)(1/T1 - 1/T2); aareniyus (activation) urja jitni kam, abhikriya utni tez.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Arrhenius se Ea nikaalo jab taap 300 se 310 K, rate double.",
-       "a": "Ea = lagbhag 53 kJ/mol."
+       "q": "Abhikathan (A): Order aur molecularity me farak.\nKaaran (R): Rate ko prabhavit karte hain: sadrata, taap, surface area, aur catalyst.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Order aur molecularity me farak.",
@@ -247,46 +334,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Order: Zero - k = x/t; First - k = (2.303/t) log(a/(a-x)); Half life (first) - 0.693/k; Arrhenius - k = A e^(-Ea/RT)",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Zero ka sutra kya hai?",
-         "a": "k = x/t"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar First ka sutra kya hai?",
-         "a": "k = (2.303/t) log(a/(a-x))"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Order ke aadhaar par order aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Fridge me khaana kyun rakhate hain - 4 line.",
-       "a": "Rate dheemi hoti hai."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Pratham order, k = 0.02 /s - half life nikaalo.",
@@ -301,8 +350,44 @@
        "a": "Takraav badhte hain, Ea paar karne wale anu badhte hain."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Chemical Kinetics",
+       "passage": "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan. Order aur molecularity me farak.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sanpatti siddhant (collision theory) - sabhi takraav se reaction nahi hota.",
+         "a": "Sanpatti siddhant (collision theory) - sabhi takraav se reaction nahi hota."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Zero ke liye kya diya gaya hai?",
+         "a": "k = x/t"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Fridge me khaana kyun rakhate hain - 4 line.",
+       "a": "Rate dheemi hoti hai."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

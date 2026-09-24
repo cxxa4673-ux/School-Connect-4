@@ -11,8 +11,40 @@
  "chapterTitle": "Up You Go!",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pahad ________ wale team me chalte hain, ek dusre se rassi se bandhe hue.",
+     "a": "chadhne"
+    },
+    {
+     "q": "Sahi ya galat batao: Ek doosre ki madad se hi ye kaam hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Pahad par chadhna - rassi, helmet aur himmat ke saath!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pahad par hawa patli hoti hai, isliye saans jaldi ________ hai.",
+     "a": "phoolti"
+    },
+    {
+     "q": "Sahi ya galat batao: Rope aur anchor ki madad se chadhai hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -90,6 +122,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mountaineer kya-kya pehenta hai?",
@@ -103,6 +136,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Teamwork se pahad chadhna aasan kyun hota hai? 4 line likho.",

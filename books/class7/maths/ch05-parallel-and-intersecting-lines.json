@@ -11,12 +11,44 @@
  "chapterTitle": "Parallel and Intersecting Lines",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do lakeerein jab kabhi nahi milti to wo ________ hoti hain (jaise rail ki patriyan).",
+     "a": "parallel"
+    },
+    {
+     "q": "parallel kya hai? Apne shabdon me likho.",
+     "a": "Transversal ek lakeer hai jo do parallel lakeeron ko kaatti hai."
+    },
+    {
+     "q": "Table dekhkar batao: Sangat kone (corresponding) ka rishta kya hai?",
+     "a": "barabar"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Rekhaon ke rishte - parallel, intersecting aur transversal!"
   },
   {
    "type": "p",
    "text": "Do lakeerein jab kabhi nahi milti to wo parallel hoti hain (jaise rail ki patriyan)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "sangat kone kya hai? Apne shabdon me likho.",
+     "a": "Aise kone: sangat kone (corresponding angles - barabar), ekantarik (alternate - barabar), aur andar ke kone (co-interior) ka jod 180° hota hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -124,6 +156,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Perpendicular lines me kona kitna hota hai?",
@@ -137,6 +170,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kagaz par parallel lines banao, transversal kheecho aur 4 barabar kone pairs ko rang do.",

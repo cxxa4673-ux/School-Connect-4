@@ -15,14 +15,13 @@
    "text": "Relations and Functions - concept, formula aur solved examples ke saath."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: relations and functions",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
@@ -31,6 +30,26 @@
   {
    "type": "p",
    "text": "Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kaartiy gunan (cartesian product) A x B = sab ________ jode (a, b).",
+     "a": "kram-sahit"
+    },
+    {
+     "q": "Table dekhkar batao: Svararthi (reflexive) ka shart kya hai?",
+     "a": "(a, a)  in  R"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: bhaav (rate) ka sambandh, kharch aur aay, fasal aur paani.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -45,18 +64,20 @@
    "text": "Phalan ke prakar: ekek (one-one) aur aneko (onto)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: relations and functions",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Praant (domain) = x ke sambhav maan; parisr (range) = y ke prapt maan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Phalan ke graaf aur unke aakar (parabola, rekha, vritt) pehchaano.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -69,17 +90,6 @@
   {
    "type": "p",
    "text": "Ulta (inverse) phalan: f^-1 tabhi jab f ekek aur onto ho."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Function kya hai?",
-    "One-one aur onto me farak?",
-    "Inverse function kab milta hai?",
-    "Apne parivar ke naam lo aur \"bhai-behen\" ka sambandh likho. Kya yeh sankraman hai? 5 line."
-   ]
   },
   {
    "type": "p",
@@ -115,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Function kya hai?",
+    "One-one aur onto me farak?",
+    "Inverse function kab milta hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Relation hunt",
@@ -128,38 +147,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Svararthi (reflexive)",
-     "(a, a)  in  R"
-    ],
-    [
-     "Sammit (symmetric)",
-     "(a, b)  in  R to (b, a)  in  R"
-    ],
-    [
-     "Sankraman (transitive)",
-     "(a, b), (b, c)  in  R to (a, c)  in  R"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Kram-yugm (cartesian product)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "A x B = {(a, b) : a belongs to A, b belongs to B}; n(A x B) = n(A) x n(B); isse sambandh (relation) banta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sambandh (relation) ki paribhasha",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sambandh (relation) R, A x B ka upasamooh hai; R = {(a, b) : a R b}; domain aur range likhna zaroori hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sambandh ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Reflexive (a R a), symmetric (a R b to b R a), transitive (a R b, b R c to a R c) - inke audaharan aur counter-examples yaad rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Tulyata sambandh (equivalence relation)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jo reflexive + symmetric + transitive ho; jaise \"congruent\" ya \"same class me padhna\" - board me sabse zyada poochha jaata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Falan (function) aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Har x ke liye ek hi y; domain, co-domain aur range; ek-aik (one-one), aachhadak (onto), bahu-aik aur aachar (bijection).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Falan ka nirupan aur graph",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Falan ko sutra, table ya graph se likhna; f(x) = x^2 ka graph - board me graph banake range nikalna aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Kram-yugm (cartesian product), Sambandh (relation) ki paribhasha, Sambandh ke prakar, Tulyata sambandh (equivalence relation), Falan (function) aur uske prakar, Falan ka nirupan aur graph - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -210,28 +274,61 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "f(x) = 2x + 1 aur g(x) = x^2 ho to (f o g)(2) aur (g o f)(2) nikaalo.",
-       "a": "f(g(2)) = f(4) = 9; g(f(2)) = g(5) = 25."
+       "q": "Abhikathan (A): Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b).\nKaaran (R): Jo reflexive + symmetric + transitive ho; jaise \"congruent\" ya \"same class me padhna\" - board me sabse zyada poochha jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Batao ki f(x) = 3x - 4 ekek aur onto hai (R se R me) - inverse bhi nikaalo.",
-       "a": "f^-1(y) = (y + 4)/3."
+       "q": "Abhikathan (A): Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}.\nKaaran (R): Phalan ke graaf aur unke aakar (parabola, rekha, vritt) pehchaano.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sambandh ke prakar: svararthi (reflexive), sammit (symmetric), sankraman (transitive) - teenon ho to tulyata (equivalence).\nKaaran (R): Phalan (function) ek vishesh sambandh - har x ke liye keval ek y.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Domain aur range me farak likho.",
        "a": "Domain = input, range = output."
-      },
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
       {
        "q": "A x B me kitne jode jab n(A) = 3, n(B) = 2?",
        "a": "6 jode."
@@ -239,51 +336,7 @@
       {
        "q": "Tulyata sambandh ke liye kaunse 3 gun chahiye?",
        "a": "Reflexive, symmetric, transitive."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sambandh ka prakar: Svararthi (reflexive) - (a, a)  in  R; Sammit (symmetric) - (a, b)  in  R to (b, a)  in  R; Sankraman (transitive) - (a, b), (b, c)  in  R to (a, c)  in  R",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Svararthi (reflexive) ka shart kya hai?",
-         "a": "(a, a)  in  R"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Sammit (symmetric) ka shart kya hai?",
-         "a": "(a, b)  in  R to (b, a)  in  R"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Sambandh ka prakar ke aadhaar par sambandh ka prakar aur shart ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "f(x) = x^3 ka graaf banao.",
-       "a": "Apne shabdon me likho: Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b). Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
+      },
       {
        "q": "f(x) = 2x + 1 aur g(x) = x^2 ho to (f o g)(2) aur (g o f)(2) nikaalo.",
        "a": "f(g(2)) = f(4) = 9; g(f(2)) = g(5) = 25."
@@ -291,14 +344,56 @@
       {
        "q": "Batao ki f(x) = 3x - 4 ekek aur onto hai (R se R me) - inverse bhi nikaalo.",
        "a": "f^-1(y) = (y + 4)/3."
-      },
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
       {
        "q": "Ek sambandh ka udaharan do jo sammit ho par sankraman nahi.",
        "a": "R = {(1,2),(2,1),(3,4)}."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Relations and Functions",
+       "passage": "Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b). Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sankshep (composite) phalan: (f o g)(x) = f(g(x)).",
+         "a": "Sankshep (composite) phalan: (f o g)(x) = f(g(x))."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Svararthi (reflexive) ke liye kya diya gaya hai?",
+         "a": "(a, a)  in  R"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "f(x) = x^3 ka graaf banao.",
+       "a": "Apne shabdon me likho: Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b). Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

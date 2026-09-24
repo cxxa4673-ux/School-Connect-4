@@ -15,12 +15,44 @@
    "text": "Maiya Main Nahin Makhan Khayo (Pad) - pad | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Surdas ke pad - ________ aur Yashoda maa ka jhagda.",
+     "a": "Krishna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhakti, bal-katha aur bhasha saundarya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Surdas ke pad - Krishna aur Yashoda maa ka jhagda."
   },
   {
    "type": "p",
    "text": "Krishna makhan khane se inkaar karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ makhan khane se inkaar karte hain.",
+     "a": "Krishna"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhakti ka bhav - bal-leela ka varnan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bhakti ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Pad ka saar 6 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek bhajan ya pad suno aur likho kaisa laga.",

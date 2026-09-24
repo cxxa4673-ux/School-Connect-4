@@ -125,6 +125,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "25 x 16 ka tarika batao aur jawaab likho.",
@@ -138,6 +139,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek dukan me 1 din me 125 toffee bikti hain. 8 din me kitni? Bhaag se check karo.",

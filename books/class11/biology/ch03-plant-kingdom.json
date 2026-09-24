@@ -15,18 +15,37 @@
    "text": "Plant Kingdom - NCERT base, apni writing, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: plant kingdom",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Algae: jal me rehne wale, ________ - Chlorophyceae, Phaeophyceae, Rhodophyceae.",
+     "a": "photosynthetik"
+    },
+    {
+     "q": "Table dekhkar batao: Algae ka khaas kya hai?",
+     "a": "jal, chlorophyll"
+    },
+    {
+     "q": "Sahi ya galat batao: Har samooh ke udaharan aur unke arthik mahatva (khaana, dawa, kagaz).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: plant kingdom",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi.",
+     "a": "Bryophytes"
+    },
+    {
+     "q": "Sahi ya galat batao: Podhon ke janan me peedhi (generation) ka ekantaran (alternation).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,17 +86,6 @@
   {
    "type": "p",
    "text": "Podhon ke janan me peedhi (generation) ka ekantaran (alternation)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Angiosperm aur gymnosperm me farak?",
-    "Bryophyte ko \"ubharte podhe\" kyun?",
-    "Algae ka mahatva likho?",
-    "5 patte lo aur unke aakar/tanabind (veins) likho - monocot ya dicot?"
-   ]
   },
   {
    "type": "p",
@@ -111,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Angiosperm aur gymnosperm me farak?",
+    "Bryophyte ko \"ubharte podhe\" kyun?",
+    "Algae ka mahatva likho?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Leaf study",
@@ -124,46 +147,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Term aur unke karya",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Algae",
-     "jal, chlorophyll"
-    ],
-    [
-     "Bryophyte",
-     "jal par nirbhar"
-    ],
-    [
-     "Pteridophyte",
-     "vascular"
-    ],
-    [
-     "Gymnosperm",
-     "nagn beej"
-    ],
-    [
-     "Angiosperm",
-     "phool aur phal"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+   "type": "h3",
+   "text": "Algae aur unka vargikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chlorophyceae (hara), Phaeophyceae (bhura), Rhodophyceae (laal); body thallus jaisi, photosynthesis se khana banate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bryophytes (mos)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Amphibian of plants: nami jagah, root nahi hoti - rhizoids; sporophyte par nirbhar gametophyte; Marchantia, Funaria.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pteridophytes (fern)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pehle any-naalik (vascular) paudhe: xylem-phloem hote hain, beej nahi - spore se janan; prothallus gametophyte; Selaginella, Dryopteris.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gymnosperms",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Beej nage (naked) hote hain, fal (fruit) nahi; Pinus, Cycas, Ginkgo; parag (pollen) ka seedha beejand me pahunch-na.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Angiosperms",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pushp wale paudhe; do varg: dvibeeji (dicot) aur ikabeeji (monocot); samanvay (double fertilization) ki khaas baat.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Paudha jaanvar (plant kingdom) ka vikaskram",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Algae se bryophyte, pteridophyte, gymnosperm aur angiosperm tak - har kadam me any-naalika (vascular system), beej aur pushp ka vikas.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Algae ka mahatva aur arthik upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Khaan-paan (Porphyra, Laminaria), agar (agar-agar), algin, carrageen - udyog (industry) me upyog aur photosynthesis kamane me yogdan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Algae aur unka vargikaran, Bryophytes (mos), Pteridophytes (fern), Gymnosperms, Angiosperms, Paudha jaanvar (plant kingdom) ka vikaskram - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -214,16 +284,54 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae.\nKaaran (R): Beej nage (naked) hote hain, fal (fruit) nahi; Pinus, Cycas, Ginkgo; parag (pollen) ka seedha beejand me pahunch-na.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi.\nKaaran (R): Algae se bryophyte, pteridophyte, gymnosperm aur angiosperm tak - har kadam me any-naalika (vascular system), beej aur pushp ka vikas.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pteridophytes: pehle samvahan (vascular) podhe - fern; beej ke bina.\nKaaran (R): Gymnosperms (nagnbeej): beej khaal (fruit) ke bina - pine, cycas.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Bryophyte ka ek udaharan likho.",
        "a": "Moss (shaiv)."
-      },
-      {
-       "q": "Angiosperms ke 2 varga likho.",
-       "a": "Dicot aur monocot."
       },
       {
        "q": "Algae ka arthik mahatva likho.",
@@ -232,63 +340,66 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Samooh: Algae - jal, chlorophyll; Bryophyte - jal par nirbhar; Pteridophyte - vascular; Gymnosperm - nagn beej",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Algae ka khaas kya hai?",
-         "a": "jal, chlorophyll"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Bryophyte ka khaas kya hai?",
-         "a": "jal par nirbhar"
-        },
-        {
-         "label": "(c)",
-         "q": "Table me Gymnosperm ke baad kaun sa samooh aata hai?",
-         "a": "Angiosperm"
-        },
-        {
-         "label": "(d)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Samooh ke aadhaar par samooh aur khaas ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne ghar ke 3 podhe - monocot ya dicot? Kaise pehchaana?",
-       "a": "Beej patti ki ginti se."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Podhon ke samooh ko kram me likho aur har ek ki visheshta batao.",
-       "a": "Algae, bryophyte, pteridophyte, gymnosperm, angiosperm."
+       "q": "Angiosperms ke 2 varga likho.",
+       "a": "Dicot aur monocot."
       },
       {
        "q": "Gymnosperm aur angiosperm me 5 farak likho.",
        "a": "Beej khaal, phool, samvahan, vriddhi, vividhta."
       }
      ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Podhon ke samooh ko kram me likho aur har ek ki visheshta batao.",
+       "a": "Algae, bryophyte, pteridophyte, gymnosperm, angiosperm."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Plant Kingdom",
+       "passage": "Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae. Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Har samooh ke udaharan aur unke arthik mahatva (khaana, dawa, kagaz).",
+         "a": "Har samooh ke udaharan aur unke arthik mahatva (khaana, dawa, kagaz)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Algae ke liye kya diya gaya hai?",
+         "a": "jal, chlorophyll"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar ke 3 podhe - monocot ya dicot? Kaise pehchaana?",
+       "a": "Beej patti ki ginti se."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

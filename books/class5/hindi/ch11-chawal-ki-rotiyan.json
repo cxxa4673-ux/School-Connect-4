@@ -15,6 +15,22 @@
    "text": "Chawal ki Rotiyan (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (failure) se seekh milti hai.",
+     "a": "Asafalta"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka bhav: prayas aur hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Chawal (rice) se rotiyan banane ki koshish - aur bhookh."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Asafalta (failure) se seekh milti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me samajh (common sense) kaam aati hai.",
+     "a": "Bhookh"
+    },
+    {
+     "q": "Sahi ya galat batao: Nayi cheez try karne ka sahas (courage).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Prayas ka matlab likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me ek nayi dish banane me madad karo - likho.",

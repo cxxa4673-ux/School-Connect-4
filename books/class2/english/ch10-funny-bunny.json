@@ -19,6 +19,22 @@
    "text": "Funny Bunny, fluffy and white,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: hops in the ________ day and night.",
+     "a": "garden"
+    },
+    {
+     "q": "Sahi ya galat batao: he makes me laugh wherever we go!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "hops in the garden day and night."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "he runs so fast he may not fall."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: His ears are long, his tail is ________,",
+     "a": "small"
+    },
+    {
+     "q": "Sahi ya galat batao: he hides behind the bushes brief.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What colour is Funny Bunny?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write four lines about a pet or an animal you like.",

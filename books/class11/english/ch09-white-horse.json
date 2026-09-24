@@ -15,18 +15,37 @@
    "text": "Snapshots - 1"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the summer of the beautiful white horse",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "William Saroyan ki kahani - Armenian parivar ke do ladke Aram aur Mourad."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: William Saroyan ki kahani - ________ parivar ke do ladke Aram aur Mourad.",
+     "a": "Armenian"
+    },
+    {
+     "q": "Table dekhkar batao: Aram ka khaas kya hai?",
+     "a": "sochne wala ladka"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"values aur innocence\" ka sawaal aata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the summer of the beautiful white horse",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Ghode ka asli maalik John Byro - usne ghoda ________ liya par ilzaam nahi lagaya.",
+     "a": "pehchaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka vishay: imaandaari, bachpan ki masoomiyat (innocence) aur parivar ka samman.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Kahani ka vishay: imaandaari, bachpan ki masoomiyat (innocence) aur parivar ka samman."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Mourad ne ghoda kahan se laaya?",
-    "Byro ne ilzaam kyun nahi lagaya?",
-    "Kahani ka mool bhav?"
-   ]
   },
   {
    "type": "p",
@@ -102,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mourad ne ghoda kahan se laaya?",
+    "Byro ne ilzaam kyun nahi lagaya?",
+    "Kahani ka mool bhav?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Honesty log",
@@ -115,38 +139,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Aram",
-     "sochne wala ladka"
-    ],
-    [
-     "Mourad",
-     "mast ladka"
-    ],
-    [
-     "John Byro",
-     "samajhdar"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -197,8 +194,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): William Saroyan ki kahani - Armenian parivar ke do ladke Aram aur Mourad.\nKaaran (R): Board me \"values aur innocence\" ka sawaal aata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mourad ek sundar safed ghoda (white horse) le aaya - bagair bataye.\nKaaran (R): Kahani ka vishay: imaandaari, bachpan ki masoomiyat (innocence) aur parivar ka samman.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Aram ko laga - yeh chori hai, par unke parivar ki imaandaari ki shohrat (reputation) thi.\nKaaran (R): Ghode ka asli maalik John Byro - usne ghoda pehchaan liya par ilzaam nahi lagaya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Mourad ghoda kyun laaya?",
@@ -215,46 +254,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Patra: Aram - sochne wala ladka; Mourad - mast ladka; John Byro - samajhdar",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Aram ka khaas kya hai?",
-         "a": "sochne wala ladka"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Mourad ka khaas kya hai?",
-         "a": "mast ladka"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Patra ke aadhaar par patra aur khaas ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Aisa koi mauka likho jab tumne sach bol kar santi (relief) paayi.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "\"Imaandaari sabse bada gehna hai\" - 100 shabdon me likho.",
@@ -265,8 +266,44 @@
        "a": "Chori vs parivar ki imaandaari."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Summer of the Beautiful White Horse",
+       "passage": "William Saroyan ki kahani - Armenian parivar ke do ladke Aram aur Mourad. Mourad ek sundar safed ghoda (white horse) le aaya - bagair bataye.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"values aur innocence\" ka sawaal aata hai.",
+         "a": "Board me \"values aur innocence\" ka sawaal aata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Aram ke liye kya diya gaya hai?",
+         "a": "sochne wala ladka"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aisa koi mauka likho jab tumne sach bol kar santi (relief) paayi.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -15,12 +15,50 @@
    "text": "Saat Poochh ka Chuha (Kahani) - kahani | padho, samjho aur khush ho jao."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-lion-mouse.jpg",
+   "caption": "Sher aur chhota chuha - dono achhe dost ban gaye.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Saat poochh (seven tails) wale chuhe ki ________ kahani.",
+     "a": "mazedaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, hasya aur suraksha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Saat poochh (seven tails) wale chuhe ki mazedaar kahani."
   },
   {
    "type": "p",
    "text": "Ek chuha jise saat poochh hui - sab hairan (surprised)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ jise saat poochh hui - sab hairan (surprised).",
+     "a": "chuha"
+    },
+    {
+     "q": "Sahi ya galat batao: Chuhe ne apni buddhi se bacha li jaan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,12 +71,6 @@
   {
    "type": "p",
    "text": "Vishay: buddhi, hasya aur suraksha."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-lion-mouse.jpg",
-   "caption": "Sher aur chhota chuha - dono achhe dost ban gaye.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -145,6 +179,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

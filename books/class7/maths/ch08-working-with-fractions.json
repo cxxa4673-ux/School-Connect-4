@@ -11,12 +11,48 @@
  "chapterTitle": "Working with Fractions",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka guna: ansh x ansh, har x har.",
+     "a": "Bhinnon"
+    },
+    {
+     "q": "Table dekhkar batao: Jod/Ghatav ka tarika kya hai?",
+     "a": "har barabar karo"
+    },
+    {
+     "q": "Sahi ya galat batao: Tulana ke liye har samaan karo: 2/3 aur 3/5 ko 15 har wali bhinn banao - 10/15 aur 9/15, yaani 2/3 bada.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Bhinn ka guna, bhaag aur tulana - sab aasan!"
   },
   {
    "type": "p",
    "text": "Bhinn ke prakar: uchit, visham aur mishrit. 7/3 = 2 1/3."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka bhaag: pehli bhinn x doosri ka ulta.",
+     "a": "Bhinnon"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhinn ke prakar: uchit, visham aur mishrit.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "4/5 ko dashamlav me badlo.",
@@ -132,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek tanki ka 2/5 hissa pehle din aur 1/3 hissa doosre din bhara. Kul kitna bhara? Bacha kitna?",

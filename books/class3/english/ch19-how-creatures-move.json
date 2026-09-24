@@ -19,6 +19,26 @@
    "text": "The lion walks with the proudest stride,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The lion walks with the proudest ________,",
+     "a": "stride"
+    },
+    {
+     "q": "Table dekhkar batao: lion ka how it moves kya hai?",
+     "a": "walks / strides"
+    },
+    {
+     "q": "Sahi ya galat batao: how many ways to move are found!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "the frog goes hopping, hop and glide."
   },
@@ -29,6 +49,22 @@
   {
    "type": "p",
    "text": "the monkey swings without a sound."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: the frog goes ________, hop and glide.",
+     "a": "hopping"
+    },
+    {
+     "q": "Sahi ya galat batao: The worm goes wriggling on the ground -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -148,6 +184,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "How does a fish move?",
@@ -161,6 +198,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two creatures and how they move - words of your own.",

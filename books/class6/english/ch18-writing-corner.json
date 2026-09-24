@@ -19,6 +19,26 @@
    "text": "Likhna seekho - patra, diary aur kahani."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Letter (patra) ke bhaag: sender ka address, date, ________ (Dear...), body, closing (Yours sincerely) aur naam.",
+     "a": "salutation"
+    },
+    {
+     "q": "Table dekhkar batao: Letter ka khaas baat kya hai?",
+     "a": "address, date, salutation, body, closing"
+    },
+    {
+     "q": "Sahi ya galat batao: Mistakes se darna nahi - dobara likhne se hi sudharta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Letter (patra) ke bhaag: sender ka address, date, salutation (Dear...), body, closing (Yours sincerely) aur naam."
   },
@@ -29,6 +49,22 @@
   {
    "type": "p",
    "text": "Diary writing: apne din ki baat, time aur bhav ke saath likhna - yeh aadat soch ko saaf karti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ patra (dost ko) aur aupcharik patra (principal/adhikari ko) me farak hota hai.",
+     "a": "Anopcharik"
+    },
+    {
+     "q": "Sahi ya galat batao: Achha likhne ka raaz: roz 5 line likho, naye shabd use karo, aur padh kar sudhaaro.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -144,6 +180,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Aupcharik patra kisko likhte hain?",
@@ -157,6 +194,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Principal ko patra likho - \"annual day me bhag lene ki anumati\" (8 line).",

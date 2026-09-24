@@ -15,12 +15,44 @@
    "text": "Pathan Samagri aur Abhyas - pathan | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ aur sansmaran padhne ka anand.",
+     "a": "Aatmkatha"
+    },
+    {
+     "q": "Table dekhkar batao: Aatmkatha ka khaas baat kya hai?",
+     "a": "main ke roop me"
+    },
+    {
+     "q": "Sahi ya galat batao: Sankshep me likhna (summarising).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Aatmkatha aur sansmaran padhne ka anand."
   },
   {
    "type": "p",
    "text": "Safarnama (travelogue) - yatra ka varnan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Vigyapan (advertisement) aur vigyapti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sankshep ka matlab likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek aatmkatha ki 5 line likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek vigyapan banao kisi cheez ka (5 line).",

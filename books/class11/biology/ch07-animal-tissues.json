@@ -15,18 +15,37 @@
    "text": "Structural Organisation in Animals - NCERT base, apni writing, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: structural organisation in animals",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ uttak: rekhadar (striated), chikna (smooth), hriday (cardiac).",
+     "a": "Manspeshi"
+    },
+    {
+     "q": "Table dekhkar batao: Epithelial ka udaharan kya hai?",
+     "a": "tva (skin)"
+    },
+    {
+     "q": "Sahi ya galat batao: Jaivik tantra (organ system) - ek saath milkar kaam karte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: structural organisation in animals",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Mendhak (frog) ka ________ - shaans, hriday, pachan tantra.",
+     "a": "adhyayan"
+    },
+    {
+     "q": "Sahi ya galat batao: Kainchua (earthworm) ka adhyayan - shareer ke bhaag, kheti me upyog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,17 +86,6 @@
   {
    "type": "p",
    "text": "Mendhak (frog) ka adhyayan - shaans, hriday, pachan tantra."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Chaar mool uttak ke naam likho.",
-    "Rakt kaunsa uttak hai?",
-    "Cardiac muscle ki khaas baat?",
-    "Apni kalai par naadi (pulse) dekho - 1 minute me kitni baar? 4 line."
-   ]
   },
   {
    "type": "p",
@@ -107,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chaar mool uttak ke naam likho.",
+    "Rakt kaunsa uttak hai?",
+    "Cardiac muscle ki khaas baat?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Pulse check",
@@ -120,42 +143,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Term aur unke karya",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Epithelial",
-     "tva (skin)"
-    ],
-    [
-     "Connective",
-     "rakt, asthi"
-    ],
-    [
-     "Muscular",
-     "manspeshi"
-    ],
-    [
-     "Nervous",
-     "neuron"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+   "type": "h3",
+   "text": "Utak (epithelial) ootak",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Covering, astar (lining) aur glandular; simple squamous, cuboidal, columnar, ciliated - jagah ke hisaab se.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sanyojak (connective) ootak",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Loose (areolar, adipose), ghan (dense - tendon, ligament), cartridge, haddi (bone) aur khoon (blood) - sab sanyojak ootak.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Putani (muscle) ootak",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Rekhikit (skeletal - chaal ke liye), chikkan (smooth - andar ke ang), aur hridya (cardiac - beech me involuntarily, sthir - striated).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Tantrika (nervous) ootak",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Neuron: dendrite, axon, myelin sheath; sanket (signal) aane-jaane ke liye - speed aur precision.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kabhi tadak-ne wala (cockroach) ka adhyayan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sar, vakshe (thorax), udara; mundh, 6 pair taangein, pankh; malaeshl (Malpighian) naliyan se utsarjan; blood (haemolymph) khula (open).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kechua (earthworm) aur mendhak (frog) ki sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kechua: ann-nadi (alimentary canal) seedha, clitellum, setae; mendhak: hriday 3 kaksha (chambers), shwasan twacha+phephda (lungs).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Utak (epithelial) ootak, Sanyojak (connective) ootak, Putani (muscle) ootak, Tantrika (nervous) ootak, Kabhi tadak-ne wala (cockroach) ka adhyayan, Kechua (earthworm) aur mendhak (frog) ki sanrachna - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -206,8 +270,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous).\nKaaran (R): Kechua: ann-nadi (alimentary canal) seedha, clitellum, setae; mendhak: hriday 3 kaksha (chambers), shwasan twacha+phephda (lungs).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion).\nKaaran (R): Sar, vakshe (thorax), udara; mundh, 6 pair taangein, pankh; malaeshl (Malpighian) naliyan se utsarjan; blood (haemolymph) khula (open).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sanyojak uttak: kasth (bone), upastiy (cartilage), rakt (blood), vasa (adipose).\nKaaran (R): Manspeshi uttak: rekhadar (striated), chikna (smooth), hriday (cardiac).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Epithelial uttak ka kaam likho.",
@@ -224,46 +330,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Uttak: Epithelial - tva (skin); Connective - rakt, asthi; Muscular - manspeshi; Nervous - neuron",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Epithelial ka udaharan kya hai?",
-         "a": "tva (skin)"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Connective ka udaharan kya hai?",
-         "a": "rakt, asthi"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Uttak ke aadhaar par uttak aur udaharan ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Manav shareer ke 5 tantra likho aur kaam batao.",
-       "a": "Pachan, shaans, hriday-vahika, tantrika, asthi."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Jaanwaron ke 4 uttak aur unka kaam likho.",
@@ -274,8 +342,44 @@
        "a": "Segments, clitellum, setae."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Structural Organisation in Animals",
+       "passage": "Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous). Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Jaivik tantra (organ system) - ek saath milkar kaam karte hain.",
+         "a": "Jaivik tantra (organ system) - ek saath milkar kaam karte hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Epithelial ke liye kya diya gaya hai?",
+         "a": "tva (skin)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Manav shareer ke 5 tantra likho aur kaam batao.",
+       "a": "Pachan, shaans, hriday-vahika, tantrika, asthi."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

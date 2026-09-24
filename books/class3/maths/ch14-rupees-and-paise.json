@@ -118,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "4 copy Rs 20 ki - kul kitna?",
@@ -131,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek bill banao: 2 pen (Rs 10), 1 copy (Rs 20), 1 bag (Rs 150). Total kya hoga?",
@@ -140,6 +142,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Agar tumhare paas Rs 500 hain aur total Rs 375 hai, to kitna bachega?",

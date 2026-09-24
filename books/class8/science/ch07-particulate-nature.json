@@ -15,6 +15,26 @@
    "text": "Cheezein chhote-chhote kanon se bani hain - dekho kaise!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kanon ke beech khali jagah (space) hoti hai; wahan aapse zyada khali jagah hai - ________ wo hilte rehte hain.",
+     "a": "kyunki"
+    },
+    {
+     "q": "Table dekhkar batao: Thos ka kanon ki sthiti kya hai?",
+     "a": "kas kar"
+    },
+    {
+     "q": "Sahi ya galat batao: Sublimation: kuch padarth seedha thos se gas bante hain - jaise camphor (kapoor), naphthalene ki goli.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Padarth kan (particles) se bana hai - bahut chhote, aankh se na dikhne wale."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Kanon ki gati (motion) se hi khushbu door tak pahunchti hai - diffusion."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Garam karne par kan tez chalte hain aur ________ chale jaate hain - isi se inkn (ink) paani me faileta hai.",
+     "a": "door-door"
+    },
+    {
+     "q": "Sahi ya galat batao: Avastha badalne par kan wahi rehte hain - sirf unka arrangement badalta hai (barf, paani, bhaapp).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -136,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Diffusion ka ek udaharan likho.",
@@ -149,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek glass paani me namak gholne ka pura process kan ke aadhar par samjhao (5 line).",

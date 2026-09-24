@@ -19,6 +19,22 @@
    "text": "Over the mountains, over the plains,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Over the ________, over the plains,",
+     "a": "mountains"
+    },
+    {
+     "q": "Sahi ya galat batao: what a wonderful, wonderful sound!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "the train moves on with a chuk-chuk-chuk."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "it climbs up the hill with a huff and a puff."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: the ________ moves on with a chuk-chuk-chuk.",
+     "a": "train"
+    },
+    {
+     "q": "Sahi ya galat batao: All night long the wheels go round -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Write two things the poet sees from the train.",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about a train journey you have taken or wish to take.",

@@ -15,6 +15,22 @@
    "text": "Swatantrata ki Or (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (freedom) ke liye ki gayi koshishon ki kahani.",
+     "a": "Swatantrata"
+    },
+    {
+     "q": "Sahi ya galat batao: Netritva (leadership) aur jan-sahbhagita (participation).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Swatantrata (freedom) ke liye ki gayi koshishon ki kahani."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Sahasi (brave) log aur unka balidan (sacrifice)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ shasan ke samay aam logon ki sthiti.",
+     "a": "Angrezi"
+    },
+    {
+     "q": "Sahi ya galat batao: Chhote-chhote kadam bhi aandolan (movement) ban sakte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Swatantrata ka matlab likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Azaadi ki ladai ki 5 line likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Swatantrata Diwas par anubhav likho (5 line).",

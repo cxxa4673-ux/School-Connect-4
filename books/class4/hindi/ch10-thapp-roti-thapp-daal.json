@@ -15,6 +15,22 @@
    "text": "Thapp Roti Thapp Daal (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ milne ke liye mehnat karni padti hai.",
+     "a": "Khaana"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka hasya (humour) aur seekh dono.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kahani me bhookh (hunger) aur mehnat ka mudda."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Baat baat par naach-naach (drama) karne wala patra."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Baat baat par ________ (drama) karne wala patra.",
+     "a": "naach-naach"
+    },
+    {
+     "q": "Sahi ya galat batao: Khel aur kaam me santulan (balance).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Santulit aahaar kya hai?",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek din ka apna khaana likho - santulit hai?",

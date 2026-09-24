@@ -15,12 +15,50 @@
    "text": "Bhai-behen kitaab ki dukan gaye - socha 1 kitaab, liya kya?"
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/kids-reading.jpg",
+   "caption": "Ped ke neeche baithkar padhna.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rina and her little brother Bunty went to a ________ with fifty rupees.",
+     "a": "bookshop"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Readers are my best friends,\" he said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Rina and her little brother Bunty went to a bookshop with fifty rupees."
   },
   {
    "type": "p",
    "text": "\"We will buy one book,\" said Rina. Bunty nodded."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bunty ________ and said, \"Didi, you take the poem book.",
+     "a": "thought"
+    },
+    {
+     "q": "Sahi ya galat batao: The shopkeeper smiled and gave them a small comic free.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -37,12 +75,6 @@
   {
    "type": "p",
    "text": "The shopkeeper smiled and gave them a small comic free. \"Readers are my best friends,\" he said."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/kids-reading.jpg",
-   "caption": "Ped ke neeche baithkar padhna.",
-   "frac": 0.86
   },
   {
    "type": "qbox",
@@ -108,6 +140,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why could they buy only one book?",
@@ -121,6 +154,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about a thing you shared with someone. 4 lines.",

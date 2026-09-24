@@ -86,6 +86,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do cheezein likho jo upar se gol dikhti hain.",
@@ -99,6 +100,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ka naksha banao (upar se dekha hua) - kamre, darwaza, khidki dikhao.",

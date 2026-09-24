@@ -15,6 +15,22 @@
    "text": "Unit 5 - Science and Curiosity"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1913 me Kolkata me janmi Bibha Chowdhuri bharat ki pehli mahila ________ me se ek thi.",
+     "a": "physicist"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj bhi unki kahani bachchiyon ko science me aage badhne ki prerna deti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "1913 me Kolkata me janmi Bibha Chowdhuri bharat ki pehli mahila physicist me se ek thi."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Us daur me mahilaon ko lab me jagah milna mushkil tha; phir bhi unhone Homi Bhabha ke saath Tata Institute of Fundamental Research me kaam kiya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ 1940s me cosmic rays par kaam kiya - unke papers aaj bhi vigyan ki duniya me padhe jaate hain.",
+     "a": "Unhone"
+    },
+    {
+     "q": "Sahi ya galat batao: Bibha ne sabit kiya - jigyaasa (curiosity) aur mehnat ke aage koi rukawat nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Physicist\" ka matlab?",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bibha ki kahani se 4 sabak likho.",

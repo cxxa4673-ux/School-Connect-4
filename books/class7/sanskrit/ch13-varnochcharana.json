@@ -15,12 +15,48 @@
    "text": "Vyakaran: Varnamala aur Uchcharan - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ sthaan - kanthya, talavya, murdhanya, dantya, oshthya.",
+     "a": "Uchcharan"
+    },
+    {
+     "q": "Table dekhkar batao: ka ka sthaan kya hai?",
+     "a": "kanth"
+    },
+    {
+     "q": "Sahi ya galat batao: Uchcharan saaf karne se likhna bhi sudhrta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Svar (vowels) aur vyanjan (consonants)."
   },
   {
    "type": "p",
    "text": "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Ka\" kanth se, \"cha\" talav se, \"ta\" ________ se.",
+     "a": "murdhanya"
+    },
+    {
+     "q": "Sahi ya galat batao: Svar (vowels) aur vyanjan (consonants).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -122,6 +158,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -135,6 +172,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 5-6 line me likho.",
@@ -148,6 +186,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

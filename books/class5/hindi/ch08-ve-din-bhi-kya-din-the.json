@@ -15,6 +15,22 @@
    "text": "Ve Din Bhi Kya Din The (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Lekhak apne ________ ke dino ko yaad karte hain.",
+     "a": "bachpan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: smriti (memory) aur samay ka badlav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Lekhak apne bachpan ke dino ko yaad karte hain."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Purane dino ki saadgi (simplicity) aur aanand."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aaj aur kal me farak - ________ ka aana.",
+     "a": "technology"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachpan ke anubhav aage kaam aate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bachpan ke do khel likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne bachpan ki 5 yaadein likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne maata-pita se unke bachpan ke bare me poochh kar likho.",

@@ -15,12 +15,48 @@
    "text": "Bhinn ke roop - dashamlav, pratishat aur anupat!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bhinn se ________: ansh ko har se bhaag do.",
+     "a": "dashamlav"
+    },
+    {
+     "q": "Table dekhkar batao: 1/4 ka dashamlav kya hai?",
+     "a": "0.25"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhinn ki tulna: har samaan karke ya dashamlav me badal kar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ek hi cheez alag roop me likhi ja sakti hai: 1/2 = 0.5 = 50% = 1:1..."
   },
   {
    "type": "p",
    "text": "Bhinn se dashamlav: ansh ko har se bhaag do. 3/4 = 0.75."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ se bhinn: 0.6 = 6/10 = 3/5.",
+     "a": "Dashamlav"
+    },
+    {
+     "q": "Sahi ya galat batao: Sanketik bhinn (mixed) ko visham bhinn me badlo: 2 1/2 = 5/2.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -137,6 +173,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "1/8 ko pratishat me likho.",
@@ -150,6 +187,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek class me 40 me se 24 ladkiyan hain. Anupat, bhinn, dashamlav aur pratishat me likho.",

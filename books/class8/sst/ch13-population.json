@@ -15,6 +15,26 @@
    "text": "Jansankhya - ek taiyaar aur ek jokhim!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jansankhya kisi kshetra me rahne wale logon ki kul sankhya hai - 2011 ki ganana ke anusaar Bharat ki ________ 121 crore thi.",
+     "a": "jansankhya"
+    },
+    {
+     "q": "Table dekhkar batao: Kul jansankhya ka 2011 ka aankda kya hai?",
+     "a": "121 crore"
+    },
+    {
+     "q": "Sahi ya galat batao: Samadhan: shiksha, swayam-sahay samuh, parivar niyojan ki jaankari, kaushal vikas aur naye kaam.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Jansankhya kisi kshetra me rahne wale logon ki kul sankhya hai - 2011 ki ganana ke anusaar Bharat ki jansankhya 121 crore thi."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Jansankhya ki sanrachna: umar, ling-anupat, saaksharta, kasba (city) aur gaon."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jansankhya ki sanrachna: umar, ________, saaksharta, kasba (city) aur gaon.",
+     "a": "ling-anupat"
+    },
+    {
+     "q": "Sahi ya galat batao: Jokhim: bijli-paani-ghar-school-parth ki kami, berajgari, pradushan, kheti par daba.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ling anupat 943 ka matlab kya hai?",
@@ -148,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Jansankhya badhne se hone wali 3 samasyaein likho.",

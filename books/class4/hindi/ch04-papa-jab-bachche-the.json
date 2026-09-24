@@ -15,6 +15,22 @@
    "text": "Papa Jab Bachche The (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kavita me bachche apne papa ke ________ ke bare me sochte hain.",
+     "a": "bachpan"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me hasya (humour) aur pyaar ka mel.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kavita me bachche apne papa ke bachpan ke bare me sochte hain."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Bachpan aur badhapan (adulthood) me farak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Papa bhi ________ the - khelte, daudte, girte the.",
+     "a": "bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachchon ki jijnyasa (curiosity) - poochhna achhi baat hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bachpan ka matlab likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 5 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar walon se ek purani mazedaar baat poochho aur likho.",

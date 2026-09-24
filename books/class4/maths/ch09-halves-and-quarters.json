@@ -121,6 +121,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "12 ke aadhe kitne hote hain?",
@@ -134,6 +135,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek cake 8 hisson me kata. Tumne 2 hisse khaye. Kitna hissa khaya? Aadha hua ya chauthai?",

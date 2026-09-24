@@ -15,6 +15,26 @@
    "text": "Bade hone ka samay - sharir aur mann dono badalte hain!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal.",
+     "a": "Adolescence"
+    },
+    {
+     "q": "Table dekhkar batao: Awaaz ka ladki kya hai?",
+     "a": "patli ho jaati hai"
+    },
+    {
+     "q": "Sahi ya galat batao: Is samay hormones kaam karte hain - ye sharir ke control aur growth ke rasayanik sandesh hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Ladkiyon me lagbhag 10-12 saal aur ladkon me 12-14 saal ki umar me ye badlav dikhne lagte hain - par har bachche ka samay alag hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se ________ shuru karta hai.",
+     "a": "badalna"
+    },
+    {
+     "q": "Sahi ya galat batao: Nasha (tambaku, guthka, alcohol) sharir ko bahut nuksan pahunchata hai - isse door raho.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -136,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Adolescence me khaana kaisa hona chahiye?",
@@ -149,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne bade hone ke 4 badlav likho aur likho tum unhe kaise sambhaalo ge.",

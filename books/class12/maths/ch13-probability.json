@@ -15,18 +15,37 @@
    "text": "Probability - board pattern: formula + method + solved example."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: probability",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Prayikta (probability) - kisi ghatna ke hone ka bharosa."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prayikta (________) - kisi ghatna ke hone ka bharosa.",
+     "a": "probability"
+    },
+    {
+     "q": "Table dekhkar batao: Conditional ka sutra kya hai?",
+     "a": "P(A|B) = P(A N B)/P(B)"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: dawa ke parikshan, cricket, mausam ka anumaan, aur business.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Gunan niyam (multiplication theorem) aur total probability."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: probability",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Bayes ka pramey (theorem) - karan (cause) ki prayikta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Conditional ________: P(A|B) = P(A  N  B) / P(B).",
+     "a": "probability"
+    },
+    {
+     "q": "Sahi ya galat batao: Binomial me P(X = r) = nCr p^r q^(n-r).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,17 +90,6 @@
   {
    "type": "p",
    "text": "Bernoulli trials aur binomial distribution."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Conditional probability kya hai?",
-    "Bayes theorem kab use karein?",
-    "Binomial ka sutra?",
-    "20 baar sikka uchhalo aur head/tail ki sankhya likho - nazdik 10/10 aaya?"
-   ]
   },
   {
    "type": "p",
@@ -115,6 +129,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Conditional probability kya hai?",
+    "Bayes theorem kab use karein?",
+    "Binomial ka sutra?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Probability game",
@@ -128,42 +151,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Conditional",
-     "P(A|B) = P(A N B)/P(B)"
-    ],
-    [
-     "Independent",
-     "P(A N B) = P(A)P(B)"
-    ],
-    [
-     "Binomial",
-     "nCr p^r q^(n-r)"
-    ],
-    [
-     "Mean",
-     "Sum x P(x)"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Sa-pratibandh (conditional) pragatikk (probability)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "P(A|B) = P(A n B)/P(B), jahan P(B) > 0; ek ghatna hui hai to doosri ki sambhavna - board ka pramukh topic.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Puna-gunan (multiplication) niyam aur swatantr (independent) ghatnayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "P(A n B) = P(A)P(B|A); independent me P(A n B) = P(A)P(B); swatantrata sabit karne wale prashn aate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kula (total) sambhavna (total probability) ka pramey",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Partition (bhaag) B1, B2, B3 se P(A) = sum P(Bi)P(A|Bi); teen dabbe/teen machine wale prashn yahin se hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bayes ka pramey",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "P(Bi|A) = P(Bi)P(A|Bi) / P(A); \"ulta\" sochne wale prashn me Bayes lagao - jaise rog ki jaanch ka prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Yadrichh chrak (random variable) aur uski sambhavna vitaran (distribution)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "X ke maan aur unki sambhavna; sum of P(xi) = 1 hona chahiye - table banake likho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Madhya (mean) aur prasaran (variance) yadrichh chrak ka",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Mean = sum xi P(xi); Variance = sum xi^2 P(xi) - (mean)^2; standard deviation = sqrt(variance) - aankik prashn ka ant yahi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bernoulli prayog aur dvipd (binomial) vitaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "n prayog, do hi parinam (safal/asafal); P(X = r) = nCr p^r q^(n-r); mean = np, variance = npq - board me pakka prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Sa-pratibandh (conditional) pragatikk (probability), Puna-gunan (multiplication) niyam aur swatantr (independent) ghatnayein, Kula (total) sambhavna (total probability) ka pramey, Bayes ka pramey, Yadrichh chrak (random variable) aur uski sambhavna vitaran (distribution), Madhya (mean) aur prasaran (variance) yadrichh chrak ka - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -214,19 +288,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Binomial: n = 5, p = 1/2 - P(X = 3) nikaalo.",
-       "a": "10/32 = 5/16."
+       "q": "Abhikathan (A): Prayikta (probability) - kisi ghatna ke hone ka bharosa.\nKaaran (R): P(Bi|A) = P(Bi)P(A|Bi) / P(A); \"ulta\" sochne wale prashn me Bayes lagao - jaise rog ki jaanch ka prashn.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Conditional probability: P(A|B) = P(A  N  B) / P(B).\nKaaran (R): P(A n B) = P(A)P(B|A); independent me P(A n B) = P(A)P(B); swatantrata sabit karne wale prashn aate hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Swatantra (independent) ghatnaayein: P(A  N  B) = P(A) P(B).\nKaaran (R): Gunan niyam (multiplication theorem) aur total probability.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Total probability ka sutra likho.",
@@ -243,62 +348,70 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Conditional - P(A|B) = P(A N B)/P(B); Independent - P(A N B) = P(A)P(B); Binomial - nCr p^r q^(n-r); Mean - Sum x P(x)",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Conditional ka sutra kya hai?",
-         "a": "P(A|B) = P(A N B)/P(B)"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Independent ka sutra kya hai?",
-         "a": "P(A N B) = P(A)P(B)"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Mausam ka anumaan (70% barish) ka matlab samjhao - 4 line.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "Ek thaili me 3 laal, 2 neeli gend - laal nikalne ki prayikta?",
        "a": "3/5."
       },
       {
-       "q": "Do sikke uchhale - dono head aane ki prayikta?",
-       "a": "1/4."
-      },
-      {
        "q": "Binomial: n = 5, p = 1/2 - P(X = 3) nikaalo.",
        "a": "10/32 = 5/16."
       }
      ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Do sikke uchhale - dono head aane ki prayikta?",
+       "a": "1/4."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Probability",
+       "passage": "Prayikta (probability) - kisi ghatna ke hone ka bharosa. Conditional probability: P(A|B) = P(A N B) / P(B).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"probability\" shabd ka arth apne shabdon me likho.",
+         "a": "Prayikta (probability) - kisi ghatna ke hone ka bharosa."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bernoulli trials aur binomial distribution.",
+         "a": "Bernoulli trials aur binomial distribution."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Conditional ke liye kya diya gaya hai?",
+         "a": "P(A|B) = P(A N B)/P(B)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mausam ka anumaan (70% barish) ka matlab samjhao - 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

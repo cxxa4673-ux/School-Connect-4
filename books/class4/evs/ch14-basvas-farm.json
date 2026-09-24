@@ -11,8 +11,46 @@
  "chapterTitle": "Basva's Farm",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ hone par fasal usti hai.",
+     "a": "Baarish"
+    },
+    {
+     "q": "Table dekhkar batao: Hal chalana ka samay kya hai?",
+     "a": "March-April"
+    },
+    {
+     "q": "Sahi ya galat batao: Fasal taiyaar hone par kaati jaati hai aur mandi me bechi jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Basva ke khet - hal, beej, paani aur mehnat!"
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-pets-farm.jpg",
+   "caption": "Ghar ke janvar - gaay, bakri aur murge.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Basva nirai karta hai (ghaas ________ hai).",
+     "a": "nikalta"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -25,12 +63,6 @@
   {
    "type": "p",
    "text": "Fasal taiyaar hone par kaati jaati hai aur mandi me bechi jaati hai."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-pets-farm.jpg",
-   "caption": "Ghar ke janvar - gaay, bakri aur murge.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -125,6 +157,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Fasal ugne ke liye kya-kya chahiye?",
@@ -138,6 +171,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Basva ke din ka table banao - subah, dopahar, shaam.",

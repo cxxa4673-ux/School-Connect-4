@@ -15,6 +15,22 @@
    "text": "Vyapar se hukumat tak - kaise Bharat ghulaam bana!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1757 ________ ki ladai me Siraj-ud-Daulah ki haar se Bengal par Company ka raj shuru.",
+     "a": "Palasi"
+    },
+    {
+     "q": "Sahi ya galat batao: Siksha aur railway ke kuch achhe parinaam bhi the, par uddeshya vyapar tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "17ve sadi me Angrej vyapari EIC (East India Company) ke roop me aaye - masale, kapda, chai ka vyapar."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "1857 ka swatantrata sangram (sipahi vidroh) - Mangal Pandey (Barrackpore, 1857), Rani Lakshmibai, Bahadur Shah Zafar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1857 ka swatantrata sangram (sipahi vidroh) - Mangal Pandey (________, 1857), Rani Lakshmibai, Bahadur Shah Zafar.",
+     "a": "Barrackpore"
+    },
+    {
+     "q": "Sahi ya galat batao: 1876-78 ke akaal me kaee lakh log bhookhe mare - sarkar ki beparwahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -141,6 +173,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Company ka raj kab khatam hua?",
@@ -154,6 +187,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "British raj ke 3 burayi aur 2 achhayi likho.",

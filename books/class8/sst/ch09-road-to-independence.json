@@ -15,6 +15,26 @@
    "text": "1885 se 1947 - sangharsh ki lambi yatra!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1885 me Indian National ________ bana - A.O.",
+     "a": "Congress"
+    },
+    {
+     "q": "Table dekhkar batao: 1920-22 ka andolan kya hai?",
+     "a": "Asahyog"
+    },
+    {
+     "q": "Sahi ya galat batao: Netaji Subhas Chandra Bose ne \"tum mujhe khoon do, main tumhe azaadi dunga\" kaha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "1885 me Indian National Congress bana - A.O. Hume aur bharatiya netaon ki pahal."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "1905 Bengal ka vichaajan hua to swadeshi aur boycott andolan chala - \"Vande Mataram\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Hume aur ________ netaon ki pahal.",
+     "a": "bharatiya"
+    },
+    {
+     "q": "Sahi ya galat batao: 1947 15 August - azaadi mili, par desh ka batwara bhi hua.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -142,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Swadeshi ka matlab kya hai?",
@@ -155,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Gandhi ji ke 5 kaam likho jinhone azaadi me madad ki.",

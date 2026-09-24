@@ -15,12 +15,48 @@
    "text": "Lambi kahani ko chhota karna ek kala hai - sirf zaroori baat likho."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aman wrote a long story ________ his day.",
+     "a": "about"
+    },
+    {
+     "q": "Table dekhkar batao: I got up from my bed in the morning at 6 o’clock. ka shorter way kya hai?",
+     "a": "I woke up at 6."
+    },
+    {
+     "q": "Sahi ya galat batao: Aman learnt that short and clear is often better than long and confusing.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Aman wrote a long story about his day. It filled two pages."
   },
   {
    "type": "p",
    "text": "His teacher said, \"Tell me your day in five lines.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: His ________ said, \"Tell me your day in five lines.\"",
+     "a": "teacher"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Look, you kept everything important.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Write a short way: \"I went to the market with my mother.\"",
@@ -132,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write your day in three clear lines.",

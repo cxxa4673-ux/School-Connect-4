@@ -15,12 +15,44 @@
    "text": "Parivaar chhota ho ya bada - sabse pehli paathshala!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samuday ki bhalai ke liye ________, mohalla samiti, samaroh aur sahyog kaam karte hain.",
+     "a": "panchayat"
+    },
+    {
+     "q": "Table dekhkar batao: Ekal (nuclear) ka sadasya kya hai?",
+     "a": "maa, papa, bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Migrating parivaar naye samuday me jaate hain - aur naye riti-riwaz seekhte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Parivaar ke prakar: ekal (nuclear - maa-baap-bachche) aur sanyukt (joint - dada-dadi, chacha-chachi ke saath)."
   },
   {
    "type": "p",
    "text": "Parivaar me hum bhasha, aadar, sahajog aur parampara seekhte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Samuday (community) ek bade parivaar jaisa hota hai - padosi, mohalla, gaon, muhalla.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -123,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Sanyukt parivaar me kaun-kaun rehte hain?",
@@ -136,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne parivaar ke 5 sadasya likho aur ek-ek ki khaas baat likho.",

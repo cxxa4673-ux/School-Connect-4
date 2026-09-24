@@ -15,18 +15,37 @@
    "text": "Mechanical Properties of Solids - concept + numerical, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: mechanical properties of solids",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Thos (solid) me pratyastata (elasticity) - bal hatane par aakar wapas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pratibal (stress) = bal / ________ (F/A); vikriti (strain) = lambai me badlav / mool lambai.",
+     "a": "kshetrafal"
+    },
+    {
+     "q": "Table dekhkar batao: Pratibal ka sutra kya hai?",
+     "a": "F / A"
+    },
+    {
+     "q": "Sahi ya galat batao: Practical: bridge ka design, lift ki taar, aur pipe - sab Y aur safe stress par bane hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Young modulus (Y) = (F/A) / (delta L / L) - lambai (stretch) ke liye."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: mechanical properties of solids",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Bulk modulus (B) = dabav / aayatan vikriti; aayatan ghatne par rinatmak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Hook ka niyam: ________ ~ vikriti (chhoti seema me); pratibal = E x vikriti.",
+     "a": "pratibal"
+    },
+    {
+     "q": "Sahi ya galat batao: Steel ka Y rubber se zyada hota hai - steel kam khinchta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,17 +90,6 @@
   {
    "type": "p",
    "text": "Lachila (ductile) padarth - lamba khinch sakte hain; bhagn (brittle) - turant toot jaate hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Hook ka niyam likho.",
-    "Young modulus kya batata hai?",
-    "Lachila aur bhagn me farak?",
-    "Rubber band aur dhaage ko kheencho - kaunsa zyada khinchta hai? 4 line."
-   ]
   },
   {
    "type": "p",
@@ -116,6 +130,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hook ka niyam likho.",
+    "Young modulus kya batata hai?",
+    "Lachila aur bhagn me farak?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Stretch test",
@@ -129,38 +152,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Pratibal",
-     "F / A"
-    ],
-    [
-     "Vikriti",
-     "delta L / L"
-    ],
-    [
-     "Young modulus",
-     "pratibal / vikriti"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+   "type": "h3",
+   "text": "Pratibal (stress) aur vikriti (strain)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pratibal = bal/kshetrafal; vikriti = lambai me parivartan / mool lambai (ya aayatan/aksheen aakaar me).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hooke ka niyam aur Young modulus",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pratibal proportional vikriti (chhote vikriti me); Y = stress/strain; steel ka Y aluminium se zyada.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pratibal-vikriti vakra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Proportional seema (Hooke ka niyam) - yield point - fracture point; isse material ki dravyata (elasticity) aur bhaurngi (ductility) pata chalti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Shear modulus aur bulk modulus",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Shear modulus = shear stress/shear strain; bulk modulus = pressure/volume strain (rinatmak chinh), iska ulta sampeedan (compressibility).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Poisson anupat",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Aaksheen vikriti / anudainik vikriti; steel ke liye ~0.3 - 0.3 se zyada nahi hota theoretically.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Elastic urja",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Stretched wire ki urja = (1/2) x stress x strain x volume; spring ke liye (1/2)kx^2.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Pratibal (stress) aur vikriti (strain), Hooke ka niyam aur Young modulus, Pratibal-vikriti vakra, Shear modulus aur bulk modulus, Poisson anupat, Elastic urja - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -211,19 +279,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek taar (L = 2 m, A = 10^-6 m^2) par 100 N bal lagta hai aur 1 mm lamba hoti hai - Y nikaalo.",
-       "a": "Y = (100/10^-6)/(0.001/2) = 2 x 10^11 N/m^2."
+       "q": "Abhikathan (A): Thos (solid) me pratyastata (elasticity) - bal hatane par aakar wapas.\nKaaran (R): Shear modulus = shear stress/shear strain; bulk modulus = pressure/volume strain (rinatmak chinh), iska ulta sampeedan (compressibility).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pratibal (stress) = bal / kshetrafal (F/A); vikriti (strain) = lambai me badlav / mool lambai.\nKaaran (R): Steel ka Y rubber se zyada hota hai - steel kam khinchta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Hook ka niyam: pratibal ~ vikriti (chhoti seema me); pratibal = E x vikriti.\nKaaran (R): Young modulus (Y) = (F/A) / (delta L / L) - lambai (stretch) ke liye.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Bulk modulus kya batata hai?",
@@ -240,46 +339,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Pratibal - F / A; Vikriti - delta L / L; Young modulus - pratibal / vikriti",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Pratibal ka sutra kya hai?",
-         "a": "F / A"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Vikriti ka sutra kya hai?",
-         "a": "delta L / L"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Rubber ki gend aur steel ki gend me farak - 4 line likho.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Ek taar (L = 2 m, A = 10^-6 m^2) par 100 N bal lagta hai aur 1 mm lamba hoti hai - Y nikaalo.",
@@ -290,8 +351,44 @@
        "a": "Spring, bridge, cricket bat, katputli, brake."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Mechanical Properties of Solids",
+       "passage": "Thos (solid) me pratyastata (elasticity) - bal hatane par aakar wapas. Pratibal (stress) = bal / kshetrafal (F/A); vikriti (strain) = lambai me badlav / mool lambai.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Lachila (ductile) padarth - lamba khinch sakte hain; bhagn (brittle) - turant toot jaate h",
+         "a": "Lachila (ductile) padarth - lamba khinch sakte hain; bhagn (brittle) - turant toot jaate hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pratibal ke liye kya diya gaya hai?",
+         "a": "F / A"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Rubber ki gend aur steel ki gend me farak - 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

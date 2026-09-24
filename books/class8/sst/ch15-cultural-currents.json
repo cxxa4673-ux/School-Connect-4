@@ -15,6 +15,26 @@
    "text": "Bhasha, kala aur bhakti - sab milkar bani saanjhi sanskriti!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, ________, sundar saahitya aur naye vichaar.",
+     "a": "bhakti"
+    },
+    {
+     "q": "Table dekhkar batao: Bhakti (nirguna) ka pramukh naam kya hai?",
+     "a": "Kabir"
+    },
+    {
+     "q": "Sahi ya galat batao: Saanjhi sanskriti: mandir-masjid ki kala, lok geet, tyohaar - sab ek doosre se milkar bani.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Bhakti andolan: Kabir, Mirabai, Tulsidas, Surdas, Namdev, Guru Nanak - bhakti ko lok-bhasha me gaate."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise ________ ubhri.",
+     "a": "lok-bhashaayein"
+    },
+    {
+     "q": "Sahi ya galat batao: Kala-sangeet: Kathak, Odissi jaise nritya; Dhrupad, Khayal jaise sangeet; miniature painting; sanjhi bhasha ka vikas (Urdu).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -141,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek nirguna bhakti kavi ka naam likho.",
@@ -154,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Bhakti andolan ne aam logon ko joda\" - 5 line me likho.",

@@ -11,12 +11,48 @@
  "chapterTitle": "India, That Is Bharat",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Hamare desh ke do naam hain: ________ aur India.",
+     "a": "Bharat"
+    },
+    {
+     "q": "Table dekhkar batao: Pakshi ka nishaan kya hai?",
+     "a": "mor"
+    },
+    {
+     "q": "Sahi ya galat batao: Hamara jhanda tiranga hai - kesariya himmat, safed shanti, hara samriddhi aur neela chakra nyay ka prateek.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Hamara desh - naam Bharat, aur ek anokhi vividhta!"
   },
   {
    "type": "p",
    "text": "Hamare desh ke do naam hain: Bharat aur India. Bharat naam \"Bharat Vansh\" aur Raja Bharat se juda hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ naam \"Bharat Vansh\" aur Raja Bharat se juda hai.",
+     "a": "Bharat"
+    },
+    {
+     "q": "Sahi ya galat batao: Yahan kaee bhashayein, tyohaar, khaan-peen aur kapde hain - isi vividhta me ekta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -127,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bharat ke do naam likho.",
@@ -140,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Mera Bharat\" par 5 line likho - kya pasand hai aur kyun.",

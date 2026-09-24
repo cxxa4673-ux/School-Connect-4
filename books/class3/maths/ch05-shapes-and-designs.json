@@ -96,6 +96,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do shape batao jinse tiling ho sakti hai.",
@@ -109,6 +110,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne kamre ke farash ka pattern likho - kaun se shape hain aur kaun se rang.",
@@ -118,6 +120,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Aisa design banao jisme sirf ek shape use ho.",

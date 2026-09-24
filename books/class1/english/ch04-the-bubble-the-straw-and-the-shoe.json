@@ -15,6 +15,22 @@
    "text": "Ek bulbul, ek tinka aur ek joota - teen dost! Ye unki mazedaar kahani hai."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One day a ________, a straw and a shoe met by the river.",
+     "a": "bubble"
+    },
+    {
+     "q": "Sahi ya galat batao: Only the shoe was left, wet and sad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "One day a bubble, a straw and a shoe met by the river."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "\"Let us cross the river,\" said the shoe."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Let us ________ the river,\" said the shoe.",
+     "a": "cross"
+    },
+    {
+     "q": "Sahi ya galat batao: The bubble laughed and laughed - and pop!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",

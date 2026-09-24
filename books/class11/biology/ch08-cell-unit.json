@@ -15,18 +15,37 @@
    "text": "Cell: The Unit of Life - NCERT base, apni writing, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: cell: the unit of life",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi.",
+     "a": "Koshika"
+    },
+    {
+     "q": "Table dekhkar batao: Mitochondria ka kaam kya hai?",
+     "a": "urja (ATP)"
+    },
+    {
+     "q": "Sahi ya galat batao: Koshika vibhajan ke liye taiyari - mitosis aur meiosis ka parichay.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: cell: the unit of life",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Koshika siddhant (________ aur Schwann): sab jeev koshikaon se bane hain.",
+     "a": "Schleiden"
+    },
+    {
+     "q": "Sahi ya galat batao: Kendra (nucleus) - DNA, nucleolus, kendrapatal (nuclear membrane).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Kendra (nucleus) - DNA, nucleolus, kendrapatal (nuclear membrane)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Koshika siddhant kaun ne diya?",
-    "Prokaryotic aur eukaryotic me farak?",
-    "Mitochondria ko \"urja-ghar\" kyun?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Koshika siddhant kaun ne diya?",
+    "Prokaryotic aur eukaryotic me farak?",
+    "Mitochondria ko \"urja-ghar\" kyun?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Onion peel",
@@ -119,42 +143,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Term aur unke karya",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Mitochondria",
-     "urja (ATP)"
-    ],
-    [
-     "Ribosome",
-     "protein banane"
-    ],
-    [
-     "Golgi",
-     "packaging"
-    ],
-    [
-     "Lysosome",
-     "pachan (digestion)"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+   "type": "h3",
+   "text": "Koshika siddhant (cell theory)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Schleiden aur Schwann: sab jeev koshikaon se bane; Virchow: har koshika pehle ki koshika se - isliye jeevan ki ikai koshika hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Prokaryotic aur eukaryotic koshika",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Prokaryotic: nuclear jhilli nahi, 70S ribosome, ek chakra DNA; eukaryotic: jhilli wala kendra, organelle - dono ki tulna table me.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Koshika jhilli aur usra poshan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Fluid mosaic model: lipid dvipar-t + protein; chunatmak (selectively) pargaman; endocytosis aur exocytosis.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kendra (nucleus) aur uski sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Nuclear envelope ke chhed (pores), nucleolus (ribosome banta hai), chromatin (DNA + histone).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Koshika-ang (cell organelles)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Mitochondria (urja - powerhouse), plastids (chloroplast - photosynthesis), ER (rough - protein, smooth - lipid), Golgi (packaging), lysosome (suicide bag).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ribosome, cytoskeleton aur inclusion",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ribosome protein factory (70S/80S); microtube, microfilament se aakaar; inclusion (glycogen, oil) - nishkriya bhandar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Koshika siddhant (cell theory), Prokaryotic aur eukaryotic koshika, Koshika jhilli aur usra poshan, Kendra (nucleus) aur uski sanrachna, Koshika-ang (cell organelles), Ribosome, cytoskeleton aur inclusion - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +270,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Koshika vibhajan ke liye taiyari - mitosis aur meiosis ka parichay.\nKaaran (R): Schleiden aur Schwann: sab jeev koshikaon se bane; Virchow: har koshika pehle ki koshika se - isliye jeevan ki ikai koshika hai.",
+       "a": "a - Paath kehta hai: Schleiden aur Schwann: sab jeev koshikaon se bane; Virchow: har koshika pehle ki koshika se - isliye jeevan ki ikai koshika hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi.\nKaaran (R): Ribosome protein factory (70S/80S); microtube, microfilament se aakaar; inclusion (glycogen, oil) - nishkriya bhandar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain.\nKaaran (R): Prokaryotic koshika: kendrak nahi, koshikapatal (membrane) hai; ribosome 70S.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Koshika siddhant likho.",
@@ -223,46 +330,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Organelle: Mitochondria - urja (ATP); Ribosome - protein banane; Golgi - packaging; Lysosome - pachan (digestion)",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Mitochondria ka kaam kya hai?",
-         "a": "urja (ATP)"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Ribosome ka kaam kya hai?",
-         "a": "protein banane"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Organelle ke aadhaar par organelle aur kaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek plant cell ka diagram banao aur 5 bhaag label karo.",
-       "a": "Apne shabdon me likho: Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi. Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Plant aur animal cell me 5 farak likho.",
@@ -273,8 +342,44 @@
        "a": "Apne shabdon me likho: Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi. Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Cell: The Unit of Life",
+       "passage": "Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi. Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Koshika vibhajan ke liye taiyari - mitosis aur meiosis ka parichay.",
+         "a": "Koshika vibhajan ke liye taiyari - mitosis aur meiosis ka parichay."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Mitochondria ke liye kya diya gaya hai?",
+         "a": "urja (ATP)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek plant cell ka diagram banao aur 5 bhaag label karo.",
+       "a": "Apne shabdon me likho: Koshika jeevan ki mool ikai hai - sabse pehle Robert Hooke ne (1665) dekhi. Koshika siddhant (Schleiden aur Schwann): sab jeev koshikaon se bane hain."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

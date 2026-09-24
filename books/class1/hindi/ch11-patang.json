@@ -15,12 +15,44 @@
    "text": "Patang (Kavita) - kavita | padho, samjho aur khush ho jao."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (kite) aasman me udti hai.",
+     "a": "Patang"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachche chhat par patang udate hain - aanand.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Patang (kite) aasman me udti hai."
   },
   {
    "type": "p",
    "text": "Dori (string) se patang control me rehti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dori (string) se ________ control me rehti hai.",
+     "a": "patang"
+    },
+    {
+     "q": "Sahi ya galat batao: Hawa (wind) patang ko upar le jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

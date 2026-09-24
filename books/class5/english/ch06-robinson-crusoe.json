@@ -15,12 +15,44 @@
    "text": "Samundar ke kinare ek pair ka nishaan - Crusoe ke hosh ud gaye!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ Crusoe was alone on an island after his ship was lost.",
+     "a": "Robinson"
+    },
+    {
+     "q": "Sahi ya galat batao: \"I must be careful,\" he said, \"but I must also be brave.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Robinson Crusoe was alone on an island after his ship was lost."
   },
   {
    "type": "p",
    "text": "He built a small hut, kept goats and grew a little corn."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He built a small hut, kept goats and grew a ________ corn.",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: He ran home and stayed inside for two days.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -102,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who did Crusoe see on the beach?",
@@ -115,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "What would you do if you were alone on an island? Write 5 lines.",

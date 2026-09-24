@@ -15,6 +15,26 @@
    "text": "Nagrik ke adhikaar aur kartavya - dono saath!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas ________ aur kartavya dono hote hain.",
+     "a": "adhikaar"
+    },
+    {
+     "q": "Table dekhkar batao: Samanata ka article kya hai?",
+     "a": "14"
+    },
+    {
+     "q": "Sahi ya galat batao: Nagrik ka sherni: neta banna, sawaal poochna, samajik kaam karna, jankari ka adhikaar (RTI) ka istemaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas adhikaar aur kartavya dono hote hain."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Mool adhikaar (Fundamental Rights): samanata (14), swatantrata (19), shoshan ke viruddh (23-24), dharm ki swatantrata (25), sanskritik-shiksha (29-30), samvaidhanik upchar (32)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ka nagrikta: janm, mata-pita ke aadhar par ya ________ se - kuch shartein hoti hain.",
+     "a": "naturalisation"
+    },
+    {
+     "q": "Sahi ya galat batao: Sakriya nagrik: vote dena, kanoon maanna, lagaan bharna, safai rakhna, paani-bijli bachaana, madad karna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -141,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek adhikaar aur uska ek kartavya likho.",
@@ -154,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek \"achhe nagrik\" ke 5 gun likho.",

@@ -126,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "10, 20, 30, 40 ka niyam kya hai?",
@@ -139,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apna ek pattern banao (8 sankhya) aur uska niyam likho.",

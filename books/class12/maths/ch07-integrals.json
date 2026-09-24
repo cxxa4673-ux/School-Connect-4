@@ -15,18 +15,37 @@
    "text": "Integrals - board pattern: formula + method + solved example."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: integrals",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Khandash (________ by parts): uv - integral u' v dx (ILATE niyam).",
+     "a": "integration"
+    },
+    {
+     "q": "Table dekhkar batao: x^n ka sammelan kya hai?",
+     "a": "x^(n+1)/(n+1) + C"
+    },
+    {
+     "q": "Sahi ya galat batao: Nishchit sammelan ko limit of sum se nikaalna (thoda mushkil).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: integrals",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Khaas (special) ________: 1/(a^2 + x^2), 1/sqrt(a^2 - x^2), aur unke roop.",
+     "a": "integrals"
+    },
+    {
+     "q": "Sahi ya galat batao: Gun ka prayog: even/odd falan ke liye sammelan aasaasan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Nishchit sammelan ke gun: samuchay badalna, jod ke hisse."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Integration by parts ka sutra?",
-    "ILATE kya hai?",
-    "Nishchit sammelan ka matlab?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Integration by parts ka sutra?",
+    "ILATE kya hai?",
+    "Nishchit sammelan ka matlab?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Area idea",
@@ -123,42 +147,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "x^n",
-     "x^(n+1)/(n+1) + C"
-    ],
-    [
-     "1/x",
-     "ln|x| + C"
-    ],
-    [
-     "e^x",
-     "e^x + C"
-    ],
-    [
-     "sin x",
-     "-cos x + C"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Pratisamkal (integration) kya hai",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Avkalan ka ulta - samkal niyam (fundamental theorem): antraal ka kshetrafal deta hai; \"c\" likhna ant (indefinite) me zaroori.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Deeksh (standard) samkal (integrals)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Int x^n dx = x^(n+1)/(n+1); Int (1/x) dx = log |x|; Int sin x dx = -cos x; Int e^x dx = e^x - yeh sab mool hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sthapan (substitution) vidhi",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Andar ka falan ka avkalan bahar mile to t rakho; Int f(g(x))g'(x)dx me t = g(x) lagao.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Khand-ash (by parts) samkal",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Int u v dx = u Int v - Int (du/dx)(Int v dx) dx; ILATE kram (Inverse, Log, Algebraic, Trig, Expo) se u chuno.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aanshik bhinna (partial fractions) vidhi",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Har abhivyakti (expression) ko saral bhinnaon me todo, phir alag-alag samkal karo - rational falan ke liye.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Nishchit (definite) samkal ki vishesh sarv-samika",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Int (a + b - x) wala niyam, sam falan aur visham falan ke liye; yahi se mushkil si dikhne wali samkalein hal hoti hain - board me zaroor aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Pratisamkal (integration) kya hai, Deeksh (standard) samkal (integrals), Sthapan (substitution) vidhi, Khand-ash (by parts) samkal, Aanshik bhinna (partial fractions) vidhi, Nishchit (definite) samkal ki vishesh sarv-samika - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -209,27 +274,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Integral (2x + 3) dx nikaalo.",
-       "a": "x^2 + 3x + C."
+       "q": "Abhikathan (A): Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative).\nKaaran (R): Har abhivyakti (expression) ko saral bhinnaon me todo, phir alag-alag samkal karo - rational falan ke liye.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Integral x e^x dx nikaalo.",
-       "a": "e^x (x - 1) + C."
+       "q": "Abhikathan (A): Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum.\nKaaran (R): Andar ka falan ka avkalan bahar mile to t rakho; Int f(g(x))g'(x)dx me t = g(x) lagao.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Integral 0 se pi/2 sin x dx nikaalo.",
-       "a": "1."
+       "q": "Abhikathan (A): Khandash (integration by parts): uv - integral u' v dx (ILATE niyam).\nKaaran (R): Aanshik bhinna (partial fractions) - rational falan ke liye.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "ILATE ka matlab likho.",
@@ -238,7 +326,13 @@
       {
        "q": "Nishchit sammelan ka kshetrafal se sambandh.",
        "a": "Curve ke neeche ka area."
-      },
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
       {
        "q": "+ C kyun likhte hain?",
        "a": "Kyunki infinitely many antiderivatives hote hain."
@@ -246,46 +340,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Falan: x^n - x^(n+1)/(n+1) + C; 1/x - ln|x| + C; e^x - e^x + C; sin x - -cos x + C",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar x^n ka sammelan kya hai?",
-         "a": "x^(n+1)/(n+1) + C"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar 1/x ka sammelan kya hai?",
-         "a": "ln|x| + C"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Falan ke aadhaar par falan aur sammelan ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek curve ke neeche ka area graph par dikhao - 4 line.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Integral (2x + 3) dx nikaalo.",
@@ -300,8 +356,44 @@
        "a": "1."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Integrals",
+       "passage": "Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative). Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gun ka prayog: even/odd falan ke liye sammelan aasaasan.",
+         "a": "Gun ka prayog: even/odd falan ke liye sammelan aasaasan."
+        },
+        {
+         "q": "Table ke aadhaar par batao: x^n ke liye kya diya gaya hai?",
+         "a": "x^(n+1)/(n+1) + C"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek curve ke neeche ka area graph par dikhao - 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

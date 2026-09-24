@@ -15,12 +15,44 @@
    "text": "Pedon ki Amma - Timmakka (Kahani) - kahani | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ - pedon ki amma kahlane wali mahila.",
+     "a": "Timmakka"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: paryavaran, seva aur prerna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Timmakka - pedon ki amma kahlane wali mahila."
   },
   {
    "type": "p",
    "text": "Unhone saikdon ped lagaye aur unki dekhbhal ki."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unhone saikdon ped lagaye aur unki ________ ki.",
+     "a": "dekhbhal"
+    },
+    {
+     "q": "Sahi ya galat batao: Ek vyakti bhi badlav la sakta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek vyakti badlav kaise la sakta hai?",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Timmakka ki kahani 5 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek ped lagao aur uska naam rakho.",

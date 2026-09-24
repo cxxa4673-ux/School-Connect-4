@@ -15,18 +15,37 @@
    "text": "Binomial Theorem - concept, formula aur solved examples ke saath."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: binomial theorem",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Dvipad (binomial) pramey: (a + b)^n ka vistar n + 1 padon me hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ pad (general term): T(r+1) = nCr a^(n-r) b^r.",
+     "a": "Saamaanya"
+    },
+    {
+     "q": "Table dekhkar batao: Vistar ka sutra kya hai?",
+     "a": "(a + b)^n = Sum nCr a^(n-r) b^r"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: (1.01)^5 jaise aankde (numbers) ka andaza, aur probability me binomial distribution.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Madhya pad: n sam (even) ho to ek madhya pad; n visham ho to do madhya pad."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: binomial theorem",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Vistar me padon ki sankhya n + 1 hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ pad: n sam (even) ho to ek madhya pad; n visham ho to do madhya pad.",
+     "a": "Madhya"
+    },
+    {
+     "q": "Sahi ya galat batao: Bade ghaat ke liye Pascal ka tribhuj (triangle) ya nCr ka hisaab.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +90,6 @@
   {
    "type": "p",
    "text": "Kisi vishesh ghaat (power) ka gunank nikaalne ke liye T(r+1) ka sutra use karo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "(a + b)^n me kitne pad hote hain?",
-    "General term ka sutra likho.",
-    "Gunankon ka jod kitna?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "(a + b)^n me kitne pad hote hain?",
+    "General term ka sutra likho.",
+    "Gunankon ka jod kitna?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Pascal triangle",
@@ -123,38 +147,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Vistar",
-     "(a + b)^n = Sum nCr a^(n-r) b^r"
-    ],
-    [
-     "General term",
-     "T(r+1) = nCr a^(n-r) b^r"
-    ],
-    [
-     "Gunankon ka jod",
-     "2^n"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Binom (binomial) pramey",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "(a + b)^n = sum nCr a^(n-r) b^r; n dhanatmak poornank ho tabhi lagta hai; chinh ka dhyan rakhna zaroori.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Visthaar (expansion) ke pad aur unka nikalna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "(r + 1)-wa pad = nCr a^(n-r) b^r; kisi khaas pad ka gunank nikalna - iska shortcut yahi sutra hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Madhya pad (middle term)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "n sam ho to ek madhya pad ((n/2) + 1), n visham ho to do madhya pad - board me n sam wala zyada aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Swatantra pad (term independent of x)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "x ki ghaat 0 rakhne wala r nikal kar T_(r+1) likho; sabse zyada poochha jane wala question.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gunank (coefficient) nikalne ke tips",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Gunank ka matlab sirf sankhya (x ke bina); x ki ghaat ka samikaran banao - galti yahan sabse zyada hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Binom visthaar ke gun aur mahatva",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "nCr line me gunank; (1 + x)^n ke visthaar me pad sankhya n + 1; dhruvaank (constant) pad ek hi hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Binom (binomial) pramey, Visthaar (expansion) ke pad aur unka nikalna, Madhya pad (middle term), Swatantra pad (term independent of x), Gunank (coefficient) nikalne ke tips, Binom visthaar ke gun aur mahatva - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,31 +274,54 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "(1 + x)^10 me x^6 ka gunank nikaalo.",
-       "a": "10C6 = 210."
+       "q": "Abhikathan (A): Dvipad (binomial) pramey: (a + b)^n ka vistar n + 1 padon me hota hai.\nKaaran (R): Gunank ka matlab sirf sankhya (x ke bina); x ki ghaat ka samikaran banao - galti yahan sabse zyada hoti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "(1.01)^5 ka lagbhag maan nikaalo binomiy pramey se.",
-       "a": "lagbhag 1.051."
+       "q": "Abhikathan (A): Saamaanya pad (general term): T(r+1) = nCr a^(n-r) b^r.\nKaaran (R): nCr line me gunank; (1 + x)^n ke visthaar me pad sankhya n + 1; dhruvaank (constant) pad ek hi hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Binomiy gunank (coefficient): nC0, nC1, ..., nCn.\nKaaran (R): Madhya pad: n sam (even) ho to ek madhya pad; n visham ho to do madhya pad.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Binomiy pramey likho.",
        "a": "(a + b)^n = Sum nCr a^(n-r) b^r."
-      },
-      {
-       "q": "nC2 ka maan n = 6 ke liye?",
-       "a": "15."
       },
       {
        "q": "Do madhya pad kab hote hain?",
@@ -238,46 +330,18 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Vistar - (a + b)^n = Sum nCr a^(n-r) b^r; General term - T(r+1) = nCr a^(n-r) b^r; Gunankon ka jod - 2^n",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Vistar ka sutra kya hai?",
-         "a": "(a + b)^n = Sum nCr a^(n-r) b^r"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar General term ka sutra kya hai?",
-         "a": "T(r+1) = nCr a^(n-r) b^r"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "(1.01)^5 ka lagbhag maan nikaalo binomiy pramey se.",
-       "a": "lagbhag 1.051."
+       "q": "nC2 ka maan n = 6 ke liye?",
+       "a": "15."
       }
      ]
     },
     {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "(2x + 3)^4 ka vistar likho.",
@@ -292,8 +356,44 @@
        "a": "a = b = 1 rakh kar."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Binomial Theorem",
+       "passage": "Dvipad (binomial) pramey: (a + b)^n ka vistar n + 1 padon me hota hai. Saamaanya pad (general term): T(r+1) = nCr a^(n-r) b^r.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: (1.01)^5 jaise aankde (numbers) ka andaza, aur probability me binomial distribution",
+         "a": "Upyog: (1.01)^5 jaise aankde (numbers) ka andaza, aur probability me binomial distribution."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vistar ke liye kya diya gaya hai?",
+         "a": "(a + b)^n = Sum nCr a^(n-r) b^r"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "(1.01)^5 ka lagbhag maan nikaalo binomiy pramey se.",
+       "a": "lagbhag 1.051."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

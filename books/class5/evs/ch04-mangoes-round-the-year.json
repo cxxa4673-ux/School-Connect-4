@@ -11,8 +11,40 @@
  "chapterTitle": "Mangoes Round the Year",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Log unhe achar, ________ aur amchur bana kar rakhte hain.",
+     "a": "murabba"
+    },
+    {
+     "q": "Table dekhkar batao: Taaza aam ka kitne din chalta hai kya hai?",
+     "a": "3-5 din"
+    },
+    {
+     "q": "Sahi ya galat batao: Sookha kar rakha hua aam (amchur) saal bhar chalta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Aam garmi me aate hain - phir saal bhar kaise rehte hain?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Achar me tel, namak aur masala daalne se kharab hone wale ________ nahi lagte.",
+     "a": "bacteria"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Aam ko saal bhar rakhne ke 3 tarike likho.",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar me bani ek cheez ka tarika 5 line me likho (jo saal bhar chalti hai).",

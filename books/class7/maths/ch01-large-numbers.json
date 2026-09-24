@@ -11,12 +11,48 @@
  "chapterTitle": "Large Numbers Around Us",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ki ________ 140 crore se zyada hai.",
+     "a": "jansankhya"
+    },
+    {
+     "q": "Table dekhkar batao: 1 hazaar ka antarrashtriya kya hai?",
+     "a": "1 thousand"
+    },
+    {
+     "q": "Sahi ya galat batao: Bade numbers ko aasani se padhne ke liye 3-2-2 ke group me comma lagate hain: 34,56,78,910.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Crore, arab aur kharab - bade numbers ki duniya!"
   },
   {
    "type": "p",
    "text": "Bharat ki jansankhya 140 crore se zyada hai. Aise bade numbers ko padhne ke liye sthaan-man (place value) samajhna zaroori hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aise bade numbers ko padhne ke liye ________ (place value) samajhna zaroori hai.",
+     "a": "sthaan-man"
+    },
+    {
+     "q": "Sahi ya galat batao: Antarrashtriya paddhati: thousand, million, billion.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -129,6 +165,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "2 crore 30 lakh ko ankon me likho.",
@@ -142,6 +179,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek shehar ki jansankhya 12,45,678 hai. Ise shabdon me likho aur batao 10 saal me dugni hone par kitni hogi.",

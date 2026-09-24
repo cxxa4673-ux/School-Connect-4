@@ -15,28 +15,37 @@
    "text": "Khaana, saans, khoon aur safai - jeevan ke 4 kaam."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, assertion-reason, diagram, process explain, case study (sabse zyada prashn) ke prashn aate hain.",
-    "Zaroori: poshan ke prakar (autotrophic, heterotrophic), shwasan aur uske prakar, hrday ka kaam aur rakt parvahan, utsarjan aur vahan tantra",
-    "Board me marks: 8-10"
-   ],
-   "lines": [
-    [
-     "Unit",
-     "Unit II - World of Living"
-    ],
-    [
-     "Marks in paper",
-     "8-10"
-    ]
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "Sabse zyada poochha jaane wala jeev-vigyan adhyay - 1 MCQ/AR + ek 3-ank + aksar ek 5-ank ka sawaal",
+   "asked": "Photosynthesis ka samikaran, saans aur pachan ke enzyme, dil ki 4 kaksh, nephron, transport in plants, stomata",
+   "tip": "Diagram ke saath likho - dil, nephron aur stomata ka naama-nishan (labelling) se poore ank milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________: 6CO2 + 6H2O -> (sunlight, chlorophyll) C6H12O6 + 6O2.",
+     "a": "Photosynthesis"
+    },
+    {
+     "q": "Table dekhkar batao: Pachan ka ang kya hai?",
+     "a": "amashaya, aant"
+    },
+    {
+     "q": "Sahi ya galat batao: Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -53,11 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Paudhe apna khana kaise banate hain?",
-    "Shwasan ke do prakar me kya antar hai?"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Shwasan (respiration): aerobic (O2 ke saath, ________ me, zyada energy) aur anaerobic (O2 ke bina, kam energy, lactic acid/ethanol).",
+     "a": "mitochondria"
+    },
+    {
+     "q": "Sahi ya galat batao: Utsarjan (excretion): gurda (nephron) khoon se urine banate hain; paudhe me gutation aur patton ka girna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -70,15 +86,6 @@
   {
    "type": "p",
    "text": "Utsarjan (excretion): gurda (nephron) khoon se urine banate hain; paudhe me gutation aur patton ka girna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Hrday ka darah bajna (dhadakna) kaunsa process dikhata hai?",
-    "Gurda (kidney) kya-kya saaf karta hai?"
-   ]
   },
   {
    "type": "p",
@@ -146,60 +153,121 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "mistake",
+   "type": "mistakes",
    "title": "Yahan galti hoti hai",
    "items": [
-    "Chitr me label nahi lagana - diagram ke label ke bina marks kat jaate hain.",
-    "Shwasan aur prakash-sanshleshan ke samikaran ulte likh dena.",
-    "Zylem aur phloem ka kaam ulta likhna - paani zylem se, khana phloem se."
-   ]
+    "Photosynthesis ka samikaran likhne me light aur chlorophyll ki jagah nahi dena.",
+    "Aerobic aur anaerobic respiration ke product mila dena: aerobic - CO2 + H2O + 38 ATP, anaerobic - ethanol/lactic acid + 2 ATP.",
+    "Dil ke chaar kaksh ke naam aur unka khoon ka rasta theek na likhna (left ventricle sabse moty wall - kyunki poore sharir me khoon bhejna hai).",
+    "Nephron ke hisson me dialyseed (glomelus + Bowman capsule) ka zikr na karna.",
+    "Paudhon me translocation aur transpiration ko ek hi maan lena: translocation khana le jaata hai (phloem), transpiration paani bhaap bankar nikalta hai (xylem)."
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formulae aur definitions",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Photosynthesis: 6CO2 + 6H2O --sunlight/chlorophyll--> C6H12O6 + 6O2",
+    "Aerobic respiration: C6H12O6 + 6O2 -> 6CO2 + 6H2O + energy (38 ATP)",
+    "Anaerobic (yeast): C6H12O6 -> 2C2H5OH + 2CO2 + energy (2 ATP)",
+    "Anaerobic (muscle): C6H12O6 -> 2C3H6O3 (lactic acid) + energy",
+    "Xylem: paani aur minerals (sirf ek taraf); Phloem: khana (dono taraf)",
+    "Khoon ka pH ~7.4, WBC = defence, platelet = clot"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
     [
-     "Prakash-sanshleshan",
-     "6CO2 + 6H2O -> C6H12O6 + 6O2 (sunlight + chlorophyll)"
+     "Autotrophic",
+     "khud khana banane wale - hara paudha"
     ],
     [
-     "Shwasan (aerobic)",
-     "C6H12O6 + 6O2 -> 6CO2 + 6H2O + energy (38 ATP)"
+     "Heterotrophic",
+     "doosron par nirbhar - ameba, mushroom, janvar"
     ],
     [
-     "Shwasan (anaerobic)",
-     "Glucose -> alcohol/CO2 ya lactic acid - kam energy"
+     "Holozoic",
+     "poora khana nigalna - ameba (pseudopodia)"
     ],
     [
-     "Rakt",
-     "Plasma + RBC + WBC + platelets"
+     "Saprophytic",
+     "sade-galey padarth par - mushroom, yeast"
     ],
     [
-     "Dhamni/Shira",
-     "Dhamni: hrday se door, thick; Shira: hrday ki taraf, valve"
+     "Parasitic",
+     "doosre se khana - cuscuta, tapeworm"
     ],
     [
-     "Utsarjan",
-     "Vrikk, mootravaaini, tvchaa, phephde"
+     "Stomata",
+     "patti par gas exchange, guard cells se control"
+    ],
+    [
+     "Digestion",
+     "muh - amylase, pet - HCl + pepsin, chhoti aant - bile + trypsin + lipase"
+    ],
+    [
+     "Villi",
+     "chhoti aant ki bhit par chhote ungli jaisi - absorption badhata hai"
+    ],
+    [
+     "Respiration",
+     "mitochondria me; aerobic 38 ATP, anaerobic 2 ATP"
+    ],
+    [
+     "Transport (plant)",
+     "xylem - paani; phloem - khana"
+    ],
+    [
+     "Human heart",
+     "4 kaksh - 2 atria, 2 ventricle; valve blood ka backflow rokta hai"
+    ],
+    [
+     "Excretion",
+     "nephron kidney ki ikai - muth (urea, salts, extra paani)"
+    ],
+    [
+     "Dialyseed",
+     "glomelus + Bowman capsule - chhanne wala hissa"
     ]
-   ]
+   ],
+   "tag": "board-extra"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har 5-mark prashn me 5 bindu likho aur process ka chitr banao - board me diagram aur shabdon ka bhi ankh hota hai."
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Photosynthesis ke liye zaroori cheezein likho. (b) Samikaran likho.",
+     "a": "(a) CO2, paani, chlorophyll, sunlight aur ubhar (taapman). (b) 6CO2 + 6H2O --sunlight/chlorophyll--> C6H12O6 + 6O2.",
+     "marks": 3
+    },
+    {
+     "q": "Insaan ke dil ka varnan karo: kaksh, valve aur double circulation.",
+     "a": "4 kaksh (2 atrium, 2 ventricle); valve backflow rokte hain; khoon do baar dil se guzarta hai (pulmonary + systemic) - isse oxygen ka efficient transport hota hai.",
+     "marks": 3
+    },
+    {
+     "q": "Villi kya hote hain? Unka kaam likho.",
+     "a": "Chhoti aant ki bhit ki ungli-numa protrusions; surface area badhakar ghule hue poshak tatvon ka absorption fast karte hain.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -250,85 +318,38 @@
      ]
     },
     {
-     "name": "Section B. Assertion-Reason",
-     "marks": "1",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
      "type": "ar",
      "items": [
       {
-       "q": "Assertion (A): Paudhe din me O2 chhodte hain aur raat me CO2.   Reason (R): Prakash-sanshleshan din me hota hai aur shwasan chaubees ghante - raat me sirf shwasan bachta hai.",
+       "q": "Abhikathan (A): Utsarjan (excretion): gurda (nephron) khoon se urine banate hain; paudhe me gutation aur patton ka girna.\nKaaran (R): Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai.",
+       "a": "a - Paath kehta hai: Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai.",
        "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
-        "Dono galat hain"
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
+       "answer": 0,
+       "type": "ar"
       },
       {
-       "q": "Assertion (A): Manav hrday chatur-kakshiya (four-chambered) hai.   Reason (R): Do bhinn rakt path alag rakhne se saaf aur ganda rakt mil nahi paate.",
+       "q": "Abhikathan (A): Manav pachan tantra: munh (amylase), amashaya (HCl, pepsin), chhoti aant (vilai), badi aant (jal avshoshan).\nKaaran (R): Utsarjan (excretion): gurda (nephron) khoon se urine banate hain; paudhe me gutation aur patton ka girna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
        "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
         "A sahi hai, R galat hai",
-        "Dono galat hain"
+        "A galat hai, R sahi hai"
        ],
-       "answer": 0
-      },
-      {
-       "q": "Assertion (A): Rudhir (blood) ek drav sanga kaam karta hai.   Reason (R): Rakt me plasma, RBC, WBC aur platelets hote hain jo mil kar poshan, oxygen aur raksha karte hain.",
-       "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
-        "A sahi hai, R galat hai",
-        "Dono galat hain"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Assertion (A): Vrikk (kidney) me glucose ka punah-shoshan (reabsorption) nahi hota.   Reason (R): Vrikk ki nalika me glucose, amino acid, salt aur bahut saara paani punah-shoshit hota hai.",
-       "options": [
-        "Dono sahi aur R, A ki sahi vyakhya hai",
-        "Dono sahi par R, A ki vyakhya nahi hai",
-        "A sahi hai, R galat hai",
-        "Dono galat hain"
-       ],
-       "answer": 3
-      }
-     ],
-     "instruction": "Dono kathan padho aur sahi vikalp chuno."
-    },
-    {
-     "name": "Section C. Bahut chhote uttar",
-     "marks": "1",
-     "items": [
-      {
-       "q": "Chalni (stomata) ka ek kaam likho.",
-       "a": "Gas ka aadan-pradan aur jal ka vaashpotsarjan."
-      },
-      {
-       "q": "Kshudrantr me kitne enzymes kaam karte hain? Naam likho.",
-       "a": "Pankriyass (pancreas) se trypsin, lipase, amylase."
-      },
-      {
-       "q": "Paudhon me man (starch) ki jaanch ke liye kaun sa reagent use hota hai?",
-       "a": "Iodine solution - neela-kaala rang."
+       "answer": 1,
+       "type": "ar"
       }
      ]
     },
     {
-     "name": "Section D. Sankhyatmak prashn",
-     "marks": "2-3",
-     "items": [
-      {
-       "q": "Ek vyakti ka hrday 72 baar/minute dhadakta hai. Ek din me kitni baar dhadkega?",
-       "a": "72 x 60 x 24 = 1,03,680 baar (lagbhag 1 lakh baar)."
-      }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
-    },
-    {
-     "name": "Section E. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Khaana pachne me HCl ka kaam likho.",
@@ -339,93 +360,24 @@
        "a": "Xylem paani, phloem khana le jaata hai."
       },
       {
-       "q": "Hriday ke 4 chamber ke naam likho.",
-       "a": "Right atrium, right ventricle, left atrium, left ventricle."
-      },
-      {
        "q": "Stomata ka kaam kya hai?",
        "a": "Gas exchange aur transpiration."
       }
      ]
     },
     {
-     "name": "Section F. Laghu uttariya prashn",
-     "marks": "3",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Shwasan aur prakash-sanshleshan me teen antar likho.",
-       "a": "Shwasan: din-raat, O2 liya jaata hai, energy nikalti hai. Prakash-sanshleshan: din me, CO2 liya jaata hai, energy banti hai - dono ek doosre ke ulta hain."
-      },
-      {
-       "q": "Manav hrday ka chitr banakar char kamre aur unke kaam likho.",
-       "a": "Daaya atrium - ganda rakt; daayan ventricle - ganda rakt phenktaa hai; baaya atrium - saaf rakt; baayan ventricle - saaf rakt poori body me."
-      },
-      {
-       "q": "Paudhon me jal ka vahan kaise hota hai? Do kaaran likho.",
-       "a": "Zylem ke kaash (tracheid aur vessel) jal ko upar le jaate hain - vaashpotsarjan ka khinchav aur jal ka sanyojan."
+       "q": "Hriday ke 4 chamber ke naam likho.",
+       "a": "Right atrium, right ventricle, left atrium, left ventricle."
       }
      ]
     },
     {
-     "name": "Section G. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Ek vidyarthi ne paudhe ki patti ko dhak kar 48 ghante andhere me rakha, phir usme iodine solution daala. Patti neela-kaala rang nahi diya. Doosri patti jo dhoop me thi, usne neela-kaala rang diya.",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Andhere me rakhi patti ne neela-kaala rang kyun nahi diya?",
-         "a": "Andhere me prakash-sanshleshan nahi hua, isliye man (starch) nahi bana aur iodine ka test negative raha."
-        },
-        {
-         "label": "(b)",
-         "q": "Dhoop wali patti me kya bana tha?",
-         "a": "Prakash-sanshleshan se glucose, jo man me badal gaya."
-        },
-        {
-         "label": "(c)",
-         "q": "Is prayog me dhakne (cover) ka kya kaam tha?",
-         "a": "Patti ko andhera karne ke liye - taaki sirf prakash ke asar ka pata chale."
-        },
-        {
-         "label": "(d)",
-         "q": "Ek galti likho jo is prayog ko kharab kar sakti hai.",
-         "a": "Patti ko pehle ubaal kar alcohol me chlorophyll nikalna zaroori hai - warna rang dikhega nahi."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section H. Prayog / practical adharit prashn",
-     "marks": "2-3",
-     "items": [
-      {
-       "q": "Amylase ki upasthiti kaise jaanche?",
-       "a": "Starch solution me laal (yeast/amilase) daalo, kuch der baad iodine test karo - neela rang nahi aayega."
-      }
-     ]
-    },
-    {
-     "name": "Section I. Kaushal (competency) adharit prashn",
-     "marks": "4",
-     "items": [
-      {
-       "q": "Ek vyakti ke phephde (lungs) me sojan (inflammation) hai - kya kya dikkat hogi?",
-       "a": "Saans lene me takleef, oxygen kam milega, shwasan dar badhega aur kamzori hogi."
-      },
-      {
-       "q": "Paani kam peene se vrikk par kya asar padta hai?",
-       "a": "Mootra gadha (concentrated) hota hai, patthari ka khatra badhta hai, utsarjan theek se nahi hota."
-      }
-     ]
-    },
-    {
-     "name": "Section J. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Manav pachan tantra ke 5 ang likho aur har ek ka kaam batao.",
@@ -440,8 +392,48 @@
        "a": "Kaam: O2, khana, kachra le jaana. Components: plasma, RBC, WBC, platelets."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Life Processes",
+       "passage": "Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai. Manav pachan tantra: munh (amylase), amashaya (HCl, pepsin), chhoti aant (vilai), badi aant (jal avshoshan).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combinatio",
+         "a": "Yeh process energy dete hain, isliye board me \"mechanism + diagram + energy\" ka combination poochha jaata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pachan ke liye kya diya gaya hai?",
+         "a": "amashaya, aant"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek khiladi daud lagata hai. Uske muscles me kaun sa process ho sakta hai aur kyun thakan lagti hai?",
+       "a": "Anaerobic respiration - lactic acid jama hone se thakan."
+      },
+      {
+       "q": "Paudhe me paani upar kaise jaata hai - 4 line likho.",
+       "a": "Transpiration pull + xylem tubes + root pressure."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

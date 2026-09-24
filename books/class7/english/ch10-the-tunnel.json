@@ -15,12 +15,44 @@
    "text": "Pahad ke andar se guzarta tunnel - andhera bhi, himmat bhi!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Just before a long ________, the lights went out.",
+     "a": "tunnel"
+    },
+    {
+     "q": "Sahi ya galat batao: Asha looked back at the dark mouth of the tunnel and said, \"It was not so long after all.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "A train was going through the mountains. Just before a long tunnel, the lights went out."
   },
   {
    "type": "p",
    "text": "A little girl, Asha, began to cry. Her father held her hand and said, \"Look, we can still hear the wheels singing.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A ________ girl, Asha, began to cry.",
+     "a": "little"
+    },
+    {
+     "q": "Sahi ya galat batao: When the train came out of the tunnel, bright sunlight filled the coach and everyone clapped.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -102,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did Asha cry?",
@@ -115,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines on how you stay calm in a difficult situation.",

@@ -15,12 +15,48 @@
    "text": "Chaar bhuja wale aakar - square se lekar rhombus tak!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain.",
+     "a": "Quadrilateral"
+    },
+    {
+     "q": "Table dekhkar batao: Samantar chaturbhuj ka khaas baat kya hai?",
+     "a": "aamne-saamne bhujaayein barabar"
+    },
+    {
+     "q": "Sahi ya galat batao: Rectangle ke saare kone 90°; square me saare kone 90° aur saari bhujaayein barabar; rhombus me saari bhujaayein barabar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain."
   },
   {
    "type": "p",
    "text": "Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke andar ke kono ka jod 360° hota hai.",
+     "a": "Quadrilateral"
+    },
+    {
+     "q": "Sahi ya galat batao: Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Square aur aayat me kya farak hai?",
@@ -144,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek parallelogram ka diagram banao aur uske 4 gun likho.",

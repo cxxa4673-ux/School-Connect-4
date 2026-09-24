@@ -15,6 +15,26 @@
    "text": "Sawaal poochho, test karo, seekho - science ka asli tarika!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ wo aage ka andaaza hai jo test kiya ja sakta hai - \"paani garam karne se cheeni jaldi ghulti hai\".",
+     "a": "Anumaan"
+    },
+    {
+     "q": "variable kya hai? Apne shabdon me likho.",
+     "a": "Fair test me sirf ek cheez badalte hain (variable) aur baaki sab same rakhte hain."
+    },
+    {
+     "q": "Table dekhkar batao: Lambai ka si unit kya hai?",
+     "a": "meter (m)"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Anumaan wo aage ka andaaza hai jo test kiya ja sakta hai - \"paani garam karne se cheeni jaldi ghulti hai\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke liye SI units: lambai meter, dravyaman kilogram, samay second, taapman kelvin.",
+     "a": "Measurement"
+    },
+    {
+     "q": "Sahi ya galat batao: Galat nateeje se ghabrana nahi - wo bhi gyaan dete hain; phir anumaan sudhaaro.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -141,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Samay naapne ki SI unit likho.",
@@ -154,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek sawaal socho (jaise \"paudhe dhoop me tezi se badhte hain?\") aur uska fair test plan likho.",

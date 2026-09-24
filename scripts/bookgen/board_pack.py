@@ -1,518 +1,501 @@
 #!/usr/bin/env python3
 """
-board_pack.py — turn the senior books (classes 9-12) into board-exam books.
+board_pack.py — the "Board Exam Special" section at the end of every 9-12 book.
 
-The generators write a normal school chapter (lead, paragraphs, boxes, a school
-exercise).  This pass adds the *board-exam furniture* that a good Indian
-publication prints:
+A board-class book is not finished at the last chapter: a student needs
 
-  1. "Board pariksha ki drishti se"  - unit, marks in the paper, question types,
-     and the list of things this chapter is actually asked for.
-  2. "Jaancho apne aap" boxes in the middle of the chapter (NCERT style).
-  3. A board-pattern exercise: Section A MCQ, B Assertion-Reason, C very short,
-     D 2-markers, E 3-markers, F case/source-based, G map/numerical/practical,
-     H competency/HOTS, I long answer - each printed with its marks.
-  4. "Yahan galti hoti hai" (common mistakes) and "Ek nazar me" (quick revision)
-     plus a "Board tip" on presentation.
-  5. A front-matter page with the paper blueprint for that subject (manifest
-     key ``boardPattern``, drawn by build_book).
+  1. the exam pattern and the blueprint (which section carries how many marks),
+  2. full practice papers in that pattern,
+  3. a marking scheme (model answers with marks), so self-checking works,
+  4. a one-page revision sheet per chapter,
+  5. answer-writing tips and the mistakes examiners see most.
 
-Content comes from two places, in this order:
-  * ``board_data.py``  - hand-written, chapter-specific (the premium layer),
-  * the chapter itself - case studies are built from the chapter's own tables,
-    in-text questions from its own "Socho aur batao" boxes, numericals/map work
-    from its own exercise items.  Nothing is invented: if the material is not
-    there, the section is simply not printed.
+The questions are taken from the book's own chapters - that is deliberate: the
+paper is a *full-book revision paper*, so nothing appears that the student has
+not studied, and every answer is the book's own answer.  Two papers are built
+(different questions) plus the marking scheme for both.
 
-    python3 scripts/bookgen/board_pack.py --report      # what would be added
-    python3 scripts/bookgen/board_pack.py --apply       # write into the JSON
-    python3 scripts/bookgen/board_pack.py --apply --only class10
+    python3 scripts/bookgen/board_pack.py --report
+    python3 scripts/bookgen/board_pack.py --apply [--only class10]
 """
 import glob
 import json
 import os
+import random
 import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, 'content'))
 
-try:
-    from board_data import DATA as BOARD_DATA
-except Exception:                                          # pragma: no cover
-    BOARD_DATA = {}
+BOARD_CLASSES = (9, 10, 11, 12)
+CORE = ('science', 'maths', 'sst', 'english', 'hindi', 'sanskrit',
+        'physics', 'chemistry', 'biology', 'social-science')
+SLUG = 'bx99-board-exam-special'
 
-SENIOR = {9, 10, 11, 12}
-# group folder -> (printed subject name, board subject key)
-SUBJECT_KEY = {
-    'science': 'science', 'physics': 'physics', 'chemistry': 'chemistry', 'biology': 'biology',
-    'maths': 'maths', 'mathematics': 'maths', 'sst': 'sst', 'social-science': 'sst',
-    'english': 'english', 'hindi': 'hindi', 'sanskrit': 'sanskrit', 'evs': 'evs',
-    'school-extra': 'school-extra', 'extra': 'extra', 'economics': 'economics',
-    'political-science': 'political-science', 'geography': 'geography', 'history': 'history',
-    'civics': 'civics', 'business-studies': 'business-studies', 'accountancy': 'accountancy',
-}
-
-# ---------------------------------------------------------------- paper patterns
-PATTERN = {
-    'science': {
-        'class10': [['Section A - Biology', 'MCQ + assertion-reason, 2, 3, 4 and 5 mark questions', '30'],
-                    ['Section B - Chemistry', 'MCQ + assertion-reason, short and long answer', '25'],
-                    ['Section C - Physics', 'MCQ + assertion-reason, numericals, case study', '25']],
-        'other': [['Section A', 'MCQ + assertion-reason (1 mark)', '20'],
-                  ['Section B', 'Very short answer (2 marks)', '12'],
-                  ['Section C', 'Short answer (3 marks)', '21'],
-                  ['Section D', 'Case / source based (4 marks)', '12'],
-                  ['Section E', 'Long answer (5 marks)', '15']],
-        'total': '80 marks theory + 20 internal  |  3 hours  |  about 50% competency-based',
-        'unit': {'chemical': 'Unit I - Chemical Substances (25)', 'living': 'Unit II - World of Living (25)',
-                 'natural': 'Unit III - Natural Phenomena (12)', 'current': 'Unit IV - Effects of Current (13)',
-                 'resources': 'Unit V - Natural Resources (5)'},
-    },
-    'physics': {'class12': [['Section A', '16 questions: 12 MCQ + 4 assertion-reason (1 mark)', '16'],
-                            ['Section B', '5 questions of 2 marks', '10'],
-                            ['Section C', '7 questions of 3 marks', '21'],
-                            ['Section D', '2 case-study based questions (4 marks)', '8'],
-                            ['Section E', '3 long answer questions (5 marks)', '15']],
-                'total': '70 marks theory + 30 practical  |  3 hours  |  33 questions'},
-    'chemistry': {'class12': [['Section A', '16 questions: MCQ + assertion-reason (1 mark)', '16'],
-                              ['Section B', '5 questions of 2 marks', '10'],
-                              ['Section C', '7 questions of 3 marks', '21'],
-                              ['Section D', '2 case-study based questions (4 marks)', '8'],
-                              ['Section E', '3 long answer questions (5 marks)', '15']],
-                  'total': '70 marks theory + 30 practical  |  3 hours  |  33 questions'},
-    'biology': {'class12': [['Section A', '16 questions: MCQ + assertion-reason (1 mark)', '16'],
-                            ['Section B', '5 questions of 2 marks', '10'],
-                            ['Section C', '7 questions of 3 marks', '21'],
-                            ['Section D', '2 case-study based questions (4 marks)', '8'],
-                            ['Section E', '3 long answer questions (5 marks)', '15']],
-                'total': '70 marks theory + 30 practical  |  3 hours  |  33 questions'},
-    'maths': {'class12': [['Section A', '20 MCQ + assertion-reason (1 mark)', '20'],
-                          ['Section B', '5 very short answer (2 marks)', '10'],
-                          ['Section C', '6 short answer (3 marks)', '18'],
-                          ['Section D', '4 long answer (5 marks)', '20'],
-                          ['Section E', '3 case-study based (4 marks)', '12']],
-              'class10': [['Section A', '20 MCQ + assertion-reason (1 mark)', '20'],
-                          ['Section B', '5 very short answer (2 marks)', '10'],
-                          ['Section C', '6 short answer (3 marks)', '18'],
-                          ['Section D', '4 long answer (5 marks)', '20'],
-                          ['Section E', '3 case-study based (4 marks)', '12']],
-              'total': '80 marks theory + 20 internal  |  3 hours  |  38 questions'},
-    'sst': {'total': '80 marks theory + 20 internal  |  3 hours  |  MCQ, source-based, map work'},
-    'english': {'total': '80 marks theory + 20 internal  |  reading, writing & grammar, literature'},
-    'hindi': {'total': '80 marks theory + 20 internal  |  apathit gadyansh, vyakaran, pathyakram'},
-}
-
-FALLBACK_TOTAL = 'Annual exam: 80 marks theory + 20 internal  |  3 hours'
-
-SUBJECT_TIP = {
-    'science': 'Numerical me pehle sutra likho, phir maan rakho aur ant me ikai (unit) - steps par hi marks milte hain. Rasayanik samikaran santulit likho aur aarekh (diagram) par naam/label zaroor likho.',
-    'physics': 'Har numerical me "Given / To find / Formula / Solution / Answer with unit" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho.',
-    'chemistry': 'Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo.',
-    'biology': 'Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai.',
-    'maths': 'Har step likho, "Hence proved" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho.',
-    'sst': 'Har uttar me "kya, kyun, udaharan" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo.',
-    'hindi': 'Apathit gadyansh me pehle prashn padho, phir passage. Vyakaran me udaharan dena zaroori hai. Rachna me shirshak, bhoomika aur samapan likho.',
-    'english': 'Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit.',
-    'school-extra': 'Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do.',
-}
-
-REVISION_HINT = {
-    'science': 'Formulae aur definitions',
-    'physics': 'Sutra, ikai aur mahatvapurn results',
-    'chemistry': 'Samikaran, naam aur numerical formulae',
-    'biology': 'Term aur unke karya',
-    'maths': 'Formula aur theorem',
-    'sst': 'Tithi, shabd aur avdharna',
-    'hindi': 'Kavi, rachna aur alankar',
-    'english': 'Author, theme aur grammar point',
+# section -> (label, marks, how many to pick)
+PATTERNS = {
+    # CBSE 2025-26 Mathematics (041), classes 10 and 12: 38 questions, 80 marks;
+    # A = 18 MCQ + 2 assertion-reason, B = 5x2, C = 6x3, D = 4x5, E = 3x4 case study
+    '80-four': [('A', 'Bahuvikalpiya prashn (MCQ)', 'mcq', 1, 18),
+                ('A', 'Abhikathan aur kaaran', 'ar', 1, 2),
+                ('B', 'Ati laghu uttariya', 'short', 2, 5),
+                ('C', 'Laghu uttariya', 'short', 3, 6),
+                ('D', 'Deergh uttariya', 'long', 5, 4),
+                ('E', 'Strotaadharit (case-based) prashn', 'case', 4, 3)],
+    '80-school': [('A', 'Bahuvikalpiya prashn (MCQ)', 'mcq', 1, 20),
+                  ('B', 'Laghu uttariya', 'short', 2, 6),
+                  ('C', 'Laghu uttariya', 'short', 3, 7),
+                  ('D', 'Deergh uttariya', 'long', 5, 3),
+                  ('E', 'Strotaadharit (case-based) prashn', 'case', 4, 3)],
+    # CBSE 2025-26 Science (086): A = 16 MCQ + 4 assertion-reason (1 mark each)
+    '80-science': [('A', 'Bahuvikalpiya prashn (MCQ)', 'mcq', 1, 16),
+                   ('A', 'Abhikathan aur kaaran', 'ar', 1, 4),
+                   ('B', 'Laghu uttariya', 'short', 2, 6),
+                   ('C', 'Laghu uttariya', 'short', 3, 7),
+                   ('D', 'Deergh uttariya', 'long', 5, 3),
+                   ('E', 'Strotaadharit (case-based) prashn', 'case', 4, 3)],
+    # CBSE 2025-26 English (Language & Literature X / Core XII): 80 marks in three
+    # sections - Reading Skills 22, Creative Writing 20, Literature 38.
+    '80-english': [('A', 'Reading Skills - Bahuvikalpiya prashn', 'mcq', 1, 8),
+                   ('A', 'Reading Skills - Ati laghu uttar', 'short', 2, 4),
+                   ('A', 'Reading Skills - Laghu uttar', 'short', 3, 2),
+                   ('B', 'Creative Writing - Rachnatmak lekhan', 'long', 5, 4),
+                   ('C', 'Literature - Bahuvikalpiya prashn', 'mcq', 1, 6),
+                   ('C', 'Literature - Ati laghu uttar', 'short', 2, 5),
+                   ('C', 'Literature - Laghu uttar', 'short', 3, 4),
+                   ('C', 'Literature - Deergh uttar', 'long', 5, 2)],
+    # CBSE 2025-26 Physics/Chemistry/Biology (042 etc.): 33 questions, 70 marks
+    # A = 12 MCQ + 4 assertion-reason, B = 5x2, C = 7x3, D = 2x4 case, E = 3x5
+    '70-science': [('A', 'Bahuvikalpiya prashn (MCQ)', 'mcq', 1, 12),
+                   ('A', 'Abhikathan aur kaaran', 'ar', 1, 4),
+                   ('B', 'Ati laghu uttariya', 'short', 2, 5),
+                   ('C', 'Laghu uttariya', 'short', 3, 7),
+                   ('D', 'Strotaadharit (case-based) prashn', 'case', 4, 2),
+                   ('E', 'Deergh uttariya', 'long', 5, 3)],
 }
 
 
-def class_no(path):
-    m = re.search(r'class(\d+)', str(path))
-    return int(m.group(1)) if m else 0
+# ---------------------------------------------------------------------------
+# Social Science (087): the 2025-26 official paper is built by *subject*, not by
+# question type - Section A History, B Geography, C Political Science, D Economics,
+# 20 marks each, 38 questions, 80 marks.  History carries a 2-mark map question and
+# Geography a 3-mark map question (locate + label, with internal choice).
+# ---------------------------------------------------------------------------
+SST_STRANDS = (
+    ('history', 'Itihaas (History)',
+     ('nationalism', 'global-world', 'industrialisation', 'print-culture')),
+    ('geography', 'Bhoogol (Geography)',
+     ('resources', 'forest', 'water', 'agriculture', 'minerals', 'manufacturing', 'lifelines')),
+    ('political', 'Rajniti Vigyan (Political Science)',
+     ('power-sharing', 'federalism', 'gender', 'political-parties', 'outcomes')),
+    ('economics', 'Arthashastra (Economics)',
+     ('development', 'sectors', 'money', 'globalisation', 'consumer')),
+)
+SST_SECTIONS = [
+    ('A', 'history', [('mcq', 1, 4), ('vsa', 2, 1), ('sa', 3, 1), ('la', 5, 1),
+                      ('case', 4, 1), ('mapwork', 2, 1)]),
+    ('B', 'geography', [('mcq', 1, 6), ('vsa', 2, 1), ('la', 5, 1), ('case', 4, 1),
+                        ('mapwork', 3, 1)]),
+    ('C', 'political', [('mcq', 1, 4), ('vsa', 2, 2), ('sa', 3, 1), ('la', 5, 1),
+                        ('case', 4, 1)]),
+    ('D', 'economics', [('mcq', 1, 6), ('sa', 3, 3), ('la', 5, 1)]),
+]
+SST_BANK = {'mcq': 'mcq', 'vsa': 'short', 'sa': 'short', 'la': 'long',
+            'case': 'case', 'mapwork': 'mapwork'}
+SST_LABEL = {'mcq': 'Bahuvikalpiya prashn (MCQ)', 'vsa': 'Ati laghu uttariya',
+             'sa': 'Laghu uttariya', 'la': 'Deergh uttariya',
+             'case': 'Strotaadharit (case-based) prashn', 'mapwork': 'Naksha kaam'}
+SST_RENDER = {'mcq': 'mcq', 'vsa': 'short', 'sa': 'short', 'la': 'long',
+              'case': 'case', 'mapwork': 'mapwork'}
 
 
-def group_of(path):
-    return os.path.basename(os.path.dirname(str(path)))
-
-
-def subject_key(group):
-    return SUBJECT_KEY.get(group, group)
-
-
-def pattern_for(cls, key):
-    p = PATTERN.get(key, {})
-    for k in ('class%d' % cls, 'class1%d' % cls, 'other', 'class10'):
-        if k in p:
-            return p[k]
+def sst_strand(entry):
+    slug = str(entry.get('slug', '') or entry.get('title', '')).lower()
+    for key, _label, tokens in SST_STRANDS:
+        if any(t in slug for t in tokens):
+            return key
     return None
 
 
-def pattern_total(cls, key):
-    return PATTERN.get(key, {}).get('total', FALLBACK_TOTAL)
+def build_sst_paper(chapters, seed):
+    """-> (sections, blueprint rows, flat pattern for the marking scheme)."""
+    rnd = random.Random(seed)
+    order = list(chapters)
+    rnd.shuffle(order)
+    groups = {k: [] for k, _l, _t in SST_STRANDS}
+    for ch in order:
+        key = sst_strand(ch)
+        if key:
+            groups[key].append(ch)
+    labels = {k: l for k, l, _t in SST_STRANDS}
+    used, sections, rows, flat = set(), [], [], []
+    qno = 0
+    for letter, strand, parts in SST_SECTIONS:
+        pool = groups[strand] or order
+        for kind, marks, count in parts:
+            items = take(pool, count, used, pool, SST_BANK[kind])
+            if not items:
+                continue
+            name = '%s. %s - %s (%d x %d = %d ank)' % (
+                letter, labels[strand], SST_LABEL[kind], count, marks, count * marks)
+            sec = {'name': name, 'type': SST_RENDER[kind], 'items': items,
+                   'start': qno + 1}
+            qno += len(items)
+            sections.append(sec)
+            rows.append([letter, '%s - %s' % (labels[strand], SST_LABEL[kind]),
+                         str(len(items)), str(marks), str(len(items) * marks)])
+            flat.append((letter, '%s - %s' % (labels[strand], SST_LABEL[kind]),
+                         SST_RENDER[kind], marks, len(items)))
+    return sections, rows, flat
 
 
-# ------------------------------------------------------------------ derivation
-def _blocks(ch):
-    return ch.get('blocks', [])
+def pattern_for(cn, subject):
+    if cn in (11, 12):
+        if subject in ('physics', 'chemistry', 'biology'):
+            return PATTERNS['70-science'], 70
+        if subject == 'maths':
+            return PATTERNS['80-four'], 80
+        return PATTERNS['80-school'], 80
+    if subject == 'maths':
+        return PATTERNS['80-four'], 80
+    if subject == 'english':
+        return PATTERNS['80-english'], 80
+    if subject == 'science':
+        return PATTERNS['80-science'], 80
+    return PATTERNS['80-school'], 80
 
 
-def chapter_marks(ch):
-    """The chapter's own 'marks in the paper' line, if the data or text has it."""
-    for b in _blocks(ch):
-        if b.get('type') == 'box' and b.get('kind') == 'board':
-            for line in b.get('lines') or []:
-                if len(line) == 2 and 'mark' in str(line[0]).lower():
-                    return str(line[1])
-    return ''
-
-
-def derive_focus(ch, cls, key, data):
-    if data and data.get('focus'):
-        return data
-    points = []
-    for b in _blocks(ch):
-        if b.get('type') in ('h2', 'h3') and b.get('text'):
-            points.append(str(b['text']))
-    for b in _blocks(ch):
-        if b.get('type') == 'keywords':
-            for it in b.get('items', [])[:4]:
-                points.append(str(it))
-            break
-    seen, out = set(), []
-    for p in points:
-        if p.lower() not in seen:
-            seen.add(p.lower())
-            out.append(p)
-    return {'focus': out[:8]}
-
-
-def derive_intext(ch):
-    """In-text questions: use the chapter's own 'Socho aur batao' questions."""
-    items, idx = [], []
-    for i, b in enumerate(_blocks(ch)):
-        if b.get('type') == 'qbox' and b.get('items'):
-            items.extend([str(x) for x in b['items']])
-            idx.append(i)
-        elif b.get('type') == 'box' and b.get('kind') in ('activity', 'remember') and b.get('text') and '?' in str(b['text']):
-            items.append(str(b['text']))
-    return items
-
-
-def case_from_table(ch):
-    """A case study made from one of the chapter's own tables (safe by design)."""
-    for b in _blocks(ch):
-        if b.get('type') != 'table' or len(b.get('rows', [])) < 3:
+def load_book(book_dir):
+    """-> chapters: [{title, mcq[], short[], long[], extra[], facts[], keywords[], remember[]}]"""
+    man = json.load(open(os.path.join(ROOT, book_dir, 'book-manifest.json'), encoding='utf-8'))
+    chapters = []
+    for p in man.get('chapters', []):
+        if SLUG in p:
             continue
-        head = [str(h) for h in b.get('head', [])]
-        rows = [[str(c) for c in r] for r in b['rows'] if len(r) >= 2]
-        if len(head) < 2 or len(rows) < 3:
+        try:
+            ch = json.load(open(p, encoding='utf-8'))
+        except Exception:
             continue
-        shown = rows[:4]
-        passage = ('Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. '
-                   '%s: %s' % (head[0], '; '.join('%s - %s' % (r[0], r[1]) for r in shown)))
-        parts = []
-        for r in shown[:2]:
-            parts.append(('Table ke anusaar %s ka %s kya hai?' % (r[0], head[1].lower()), r[1]))
-        if len(rows) > len(shown):
-            nxt = rows[len(shown)]
-            parts.append(('Table me %s ke baad kaun sa %s aata hai?' % (shown[-1][0], head[0].lower()), nxt[0]))
-        parts.append(('Is table se jo niyam sadhya hota hai, use ek line me likho.',
-                      '%s ke aadhaar par %s aur %s ka sambandh samajh aata hai.'
-                      % (head[0], head[0].lower(), head[1].lower())))
-        return [{'q': passage, 'parts': [{'label': '(%s)' % 'abcdef'[i], 'q': p[0], 'a': p[1]}
-                                         for i, p in enumerate(parts)]}]
-    return []
+        entry = {'title': ch.get('chapterTitle', ''), 'slug': os.path.basename(p),
+                 'mcq': [], 'short': [], 'long': [],
+                 'extra': [], 'case': [], 'mapwork': [], 'facts': [], 'keywords': [],
+                 'remember': [], 'ar_items': []}
+        for b in ch.get('blocks', []):
+            t = b.get('type')
+            if t == 'exercise':
+                for s in b.get('sections', []):
+                    kind = s.get('type')
+                    if kind == 'mcq':
+                        entry['mcq'] += [i for i in s.get('items', []) if isinstance(i, dict)]
+                    elif kind in ('short', 'num'):
+                        entry['short'] += [i for i in s.get('items', []) if isinstance(i, dict)]
+                    elif kind == 'long':
+                        entry['long'] += [i for i in s.get('items', []) if isinstance(i, dict)]
+                    elif kind in ('extra', 'pyq'):
+                        entry['extra'] += [i for i in s.get('items', []) if isinstance(i, dict)]
+                    elif kind == 'case':
+                        entry['case'] += [i for i in s.get('items', []) if isinstance(i, dict)]
+                    elif kind == 'mapwork':
+                        entry['mapwork'] += [i for i in s.get('items', []) if isinstance(i, dict)]
+                    elif kind == 'ar':
+                        entry['ar_items'] += [i for i in s.get('items', []) if isinstance(i, dict)]
+            elif t == 'keywords':
+                entry['keywords'] += [str(k) for k in (b.get('items') or [])][:6]
+            elif t == 'box' and b.get('kind') == 'remember' and b.get('text'):
+                entry['remember'].append(str(b['text']))
+            elif t in ('p', 'lead') and b.get('text'):
+                import intext_insert as ii
+                for s2 in ii._sentences(str(b['text'])):
+                    if ii._is_fact(s2):
+                        entry['facts'].append(s2)
+        if entry['mcq'] or entry['short'] or entry['long']:
+            chapters.append(entry)
+    return man, chapters
 
 
-def pick_exercise_items(ch, keys):
-    """School exercise items whose text carries a signal word (numeric/map/practical)."""
+def take(bank, n, used, chapters, key):
+    """Round-robin over chapters so the paper covers the whole book."""
     out = []
-    for b in _blocks(ch):
-        if b.get('type') != 'exercise':
-            continue
-        for sec in b.get('sections', []):
-            for it in sec.get('items', []):
-                if not isinstance(it, dict):
-                    continue
-                text = str(it.get('q', ''))
-                if any(k in text.lower() for k in keys) and it.get('a'):
-                    out.append((text, it['a']))
-    return out[:3]
-
-
-def revision_lines(ch):
-    lines = []
-    for b in _blocks(ch):
-        if b.get('type') == 'table' and b.get('rows'):
-            for r in b['rows'][:6]:
-                if len(r) >= 2:
-                    lines.append([str(r[0]), str(r[1])])
+    for ch in chapters:
+        if len(out) >= n:
             break
-    if not lines:
-        for b in _blocks(ch):
-            if b.get('type') == 'bullets':
-                for it in b.get('items', [])[:6]:
-                    lines.append([str(it)[:46], ''])
-                break
-    return [l for l in lines if l[0]][:6]
+        for item in ch[key]:
+            sig = str(item.get('q', ''))[:60]
+            if sig in used:
+                continue
+            used.add(sig)
+            out.append(item)
+            break
+    if len(out) < n:                       # not enough chapters: top up
+        for ch in chapters:
+            for item in ch[key]:
+                if len(out) >= n:
+                    break
+                sig = str(item.get('q', ''))[:60]
+                if sig in used:
+                    continue
+                used.add(sig)
+                out.append(item)
+    return out
 
 
-def _section(label, marks, items=None, stype=None, **kw):
-    sec = {'name': label, 'marks': marks}
-    if stype:
-        sec['type'] = stype
-    if items:
-        sec['items'] = items
-    sec.update(kw)
-    return sec
+def ch_mcq_ar(ch):
+    """Assertion-reason items of a chapter (kept in the exercise, reused here)."""
+    return ch.get('ar_items', [])
 
 
-def section_plan(ch, cls, key, data):
-    """-> ordered board sections (A, B, C ...) for this chapter."""
-    data = data or {}
+def build_paper(chapters, pattern, seed):
+    rnd = random.Random(seed)
+    order = list(chapters)
+    rnd.shuffle(order)
+    used = set()
     sections = []
-    # A - MCQ (existing school MCQs become Section A)
-    mcqs = []
-    sa1, sa2, la, hots = [], [], [], []
-    for b in _blocks(ch):
-        if b.get('type') != 'exercise':
+    seen_letters = {}
+    for letter, label, kind, marks, count in pattern:
+        pair = (letter, label)
+        seen_letters[pair] = seen_letters.get(pair, 0) + 1
+        if seen_letters[pair] > 1:          # same letter AND same label: A (ii)
+            label = '%s (%s)' % (label, 'ii' if seen_letters[pair] == 2 else 'iii')
+        if kind == 'ar':
+            items = []
+            for ch in order:
+                if len(items) >= count:
+                    break
+                for item in ch.get('case', [])[:0]:      # no-op, keeps structure clear
+                    break
+                for item in [i for i in ch_mcq_ar(ch) if i.get('type') == 'ar']:
+                    sig = str(item.get('q', ''))[:60]
+                    if sig in used:
+                        continue
+                    used.add(sig)
+                    items.append(item)
+                    break
+            sec = {'name': '%s. %s (%d x %d = %d ank)' % (letter, label, count, marks, count * marks),
+                   'type': 'ar', 'items': items}      # answers stay: the marking scheme needs them
+            sections.append(sec)
             continue
-        for sec in b.get('sections', []):
-            name = str(sec.get('name', '')).lower()
-            items = sec.get('items', [])
-            if sec.get('type') == 'case':
-                continue                        # a previous pass already handled it
-            if sec.get('type') in ('mcq', 'ar') or 'option' in name or 'mcq' in name:
-                mcqs.extend([i for i in items if isinstance(i, dict)])
-            elif 'bade' in name or 'long' in name or 'deergh' in name:
-                la.extend([i for i in items if isinstance(i, dict)])
-            elif 'sochne' in name or 'hots' in name or 'competency' in name:
-                hots.extend([i for i in items if isinstance(i, dict)])
-            elif 'chhote' in name or 'short' in name or 'laghu' in name:
-                sa1.extend([i for i in items if isinstance(i, dict)])
-            else:
-                sa2.extend([i for i in items if isinstance(i, dict)])
-
-    if mcqs:
-        sections.append(_section('Bahuvikalpiya prashn (MCQ)', '1', mcqs, 'mcq'))
-    if data.get('ar'):
-        AR_OPTIONS = ['Dono sahi aur R, A ki sahi vyakhya hai',
-                      'Dono sahi par R, A ki vyakhya nahi hai',
-                      'A sahi hai, R galat hai', 'Dono galat hain']
-        ar_items = []
-        for a in data['ar']:
-            if isinstance(a, dict):
-                ar_items.append(a)
-            else:
-                assertion, reason, ans = a
-                ar_items.append({'q': 'Assertion (A): %s   Reason (R): %s' % (assertion, reason),
-                                 'options': AR_OPTIONS, 'answer': int(ans)})
-        sections.append(_section('Assertion-Reason', '1', ar_items, 'ar',
-                                 instruction='Dono kathan padho aur sahi vikalp chuno.'))
-    if data.get('vsa'):
-        sections.append(_section('Bahut chhote uttar', '1', [{'q': q, 'a': a} for q, a in data['vsa']]))
-    numeric = [{'q': q, 'a': a} for q, a in data.get('numeric', [])] or \
-              [{'q': q, 'a': a} for q, a in pick_exercise_items(ch, ('kitna', 'calculate', 'nikaalo', 'find',
-                                                                     'kitni', 'value', 'g m', ' cm', ' metre',
-                                                                     ' m ', 'ohm', 'joule', 'watt', 'mol'))]
-    if numeric:
-        sections.append(_section('Sankhyatmak prashn', '2-3', numeric,
-                                 note='Sutra likho, maan rakho, ikai ke saath uttar do.'))
-    if sa1:
-        sections.append(_section('Laghu uttariya prashn', '2', sa1))
-    if data.get('sa2'):
-        sections.append(_section('Laghu uttariya prashn', '3', [{'q': q, 'a': a} for q, a in data['sa2']]))
-    if sa2 and not data.get('sa2'):
-        sections.append(_section('Laghu uttariya prashn', '3', sa2))
-    case = data.get('case') and [{'q': c[0], 'parts': [{'label': '(%s)' % 'abcdef'[i], 'q': p[0], 'a': p[1]}
-                                                       for i, p in enumerate(c[1])]} for c in data['case']] \
-        or case_from_table(ch)
-    if case:
-        sections.append(_section('Case / source adharit prashn', '4', case, 'case',
-                                 note='Passage/table padho, phir uttar do - sabhi up-prashn karna hai.'))
-    mapwork = [{'q': q, 'a': a} for q, a in data.get('map', [])]
-    if mapwork:
-        sections.append(_section('Nakshe ka kaam', '4-5', mapwork))
-    practical = [{'q': q, 'a': a} for q, a in data.get('practical', [])] or \
-                [{'q': q, 'a': a} for q, a in pick_exercise_items(ch, ('prayog', 'activity', 'experiment',
-                                                                       'practical', 'test tube'))]
-    if practical:
-        sections.append(_section('Prayog / practical adharit prashn', '2-3', practical))
-    if hots and not data.get('competency'):
-        sections.append(_section('Kaushal (competency / HOTS) adharit prashn', '3-4', hots))
-    if data.get('competency'):
-        sections.append(_section('Kaushal (competency) adharit prashn', '4',
-                                 [{'q': q, 'a': a} for q, a in data['competency']]))
-    if la:
-        sections.append(_section('Deergh uttariya prashn', '5', la))
-    elif data.get('la'):
-        sections.append(_section('Deergh uttariya prashn', '5', [{'q': q, 'a': a} for q, a in data['la']]))
-
-    # re-letter after the order is settled
-    for i, sec in enumerate(sections):
-        letter = 'ABCDEFGHIJK'[i] if i < 11 else str(i + 1)
-        sec['name'] = 'Section %s. %s' % (letter, sec['name'])
+        if kind == 'mcq':
+            items = take(order, count, used, order, 'mcq')
+            sec = {'name': '%s. %s (%d x %d = %d ank)' % (letter, label, count, marks, count * marks),
+                   'type': 'mcq', 'items': items}
+        elif kind == 'long':
+            items = take(order, count, used, order, 'long')
+            sec = {'name': '%s. %s (%d x %d = %d ank)' % (letter, label, count, marks, count * marks),
+                   'type': 'long', 'items': items}
+        elif kind == 'case':
+            src = [c for c in order if c['case']]
+            items = []
+            for ch in src[:count]:
+                item = dict(ch['case'][0])
+                sig = str(item.get('q', ''))[:60]
+                if sig in used:
+                    continue
+                used.add(sig)
+                items.append(item)
+            if not items:                  # no case bank: fall back to long answers
+                items = take(order, count, used, order, 'long')
+                kind = 'long'
+            sec = {'name': '%s. %s (%d x %d = %d ank)' % (letter, label, count, marks, count * marks),
+                   'type': 'case' if kind == 'case' else 'long', 'items': items}
+        else:
+            bank = 'short'
+            items = take(order, count, used, order, bank)
+            sec = {'name': '%s. %s (%d x %d = %d ank)' % (letter, label, count, marks, count * marks),
+                   'type': 'short', 'items': items}
+        # the answers stay attached (the renderer prints only questions); the
+        # marking scheme needs them, so a paper without them would be useless
+        sections.append(sec)
     return sections
 
 
-PACK_KINDS = ('board', 'intext', 'mistake', 'revision', 'tip')
-
-
-def _strip_previous(ch):
-    """Running the pack twice must not duplicate anything."""
-    blocks = [b for b in _blocks(ch)
-              if not (b.get('type') == 'qbox' and b.get('kind') in PACK_KINDS)]
-    for b in blocks:
-        if b.get('type') == 'exercise':
-            b['sections'] = [s for s in b.get('sections', [])
-                             if not str(s.get('name', '')).startswith('Section ')]
-    ch['blocks'] = blocks
-    return ch
-
-
-def board_pack(ch, cls, key, data=None):
-    """Add the board-exam blocks to one chapter (returns the chapter)."""
-    ch = _strip_previous(ch)
-    blocks = _blocks(ch)
-    data = data or {}
-
-    focus = data.get('focus') or derive_focus(ch, cls, key, None).get('focus') or []
-    bf = {'type': 'qbox', 'kind': 'board', 'title': 'Bharat ke board paper ki drishti se',
-          'items': [
-              'Is chapter se aam taur par %s ke prashn aate hain.' % (data.get('types') or 'MCQ, short aur long answer'),
-              'Zaroori: %s' % ', '.join(focus[:5]) if focus else '',
-              'Board me marks: %s' % (data.get('marks') or '2-8 marks (chapter ka bhaar)'),
-          ]}
-    bf['items'] = [x for x in bf['items'] if x]
-    lines = []
-    if data.get('unit'):
-        lines.append(['Unit', data['unit']])
-    if data.get('marks'):
-        lines.append(['Marks in paper', data['marks']])
-    if lines:
-        bf['lines'] = lines
-
-    # insert the focus box right after the lead paragraph
-    insert_at = 1 if blocks and blocks[0].get('type') == 'lead' else 0
-    blocks.insert(insert_at, bf)
-
-    # in-text questions: chapter's own discussion questions, split in two
-    itq = data.get('intext') or []
-    if not itq:
-        own = derive_intext(ch)
-        half = max(1, len(own) // 2)
-        itq = [own[:half], own[half:]] if len(own) > 2 else [own]
-        if own:                                    # the questions move, they are not repeated
-            blocks = [b for b in blocks if not (b.get('type') == 'qbox' and b.get('items')
-                                                and b.get('kind') not in ('board',))]
-            ch['blocks'] = blocks
-    itq = [q for q in itq if q]
-    if itq:
-        # place them at roughly one-third and two-thirds of the chapter
-        content_idx = [i for i, b in enumerate(blocks) if b.get('type') in ('p', 'table', 'diagram', 'bullets')]
-        spots = []
-        if content_idx:
-            spots.append(content_idx[len(content_idx) // 3])
-            if len(itq) > 1:
-                spots.append(content_idx[(2 * len(content_idx)) // 3])
-        for k, group in enumerate(reversed(itq[:2])):
-            idx = spots[-1 - k] if len(spots) > k else len(blocks)
-            blocks.insert(idx + 1, {'type': 'qbox', 'kind': 'intext',
-                                    'title': 'Jaancho apne aap (%d)' % (len(itq[:2]) - k),
-                                    'items': [str(x) for x in group]})
-
-    # board-pattern exercise: replace the school exercise sections
-    new_sections = section_plan(ch, cls, key, data)
-    ex_block = None
-    for b in blocks:
-        if b.get('type') == 'exercise':
-            ex_block = b
-            break
-    if ex_block is None:
-        ex_block = {'type': 'exercise', 'title': 'Abhyas - board pattern', 'sections': []}
-        blocks.append(ex_block)
-    ex_block['title'] = 'Abhyas - board pattern'
-    ex_block['sections'] = new_sections
-
-    # mistakes + revision + tip, just before the exercise
-    extra = []
-    if data.get('mistakes'):
-        extra.append({'type': 'qbox', 'kind': 'mistake', 'title': 'Yahan galti hoti hai',
-                      'items': [str(x) for x in data['mistakes']]})
-    rev = revision_lines(ch)
-    if data.get('revision'):
-        rev = [list(x) for x in data['revision']]
-    if rev:
-        extra.append({'type': 'qbox', 'kind': 'revision', 'title': 'Ek nazar me - %s' % (
-            REVISION_HINT.get(key, 'Yaad rakhne wali baatein')),
-            'text': data.get('revisionIntro', 'Board se ek raat pehle sirf yahi table padho.'),
-            'lines': rev})
-    extra.append({'type': 'qbox', 'kind': 'tip', 'title': 'Board presentation tip',
-                  'text': data.get('tip') or SUBJECT_TIP.get(key, SUBJECT_TIP['science'])})
-    pos = blocks.index(ex_block)
-    for k, blk in enumerate(extra):
-        blocks.insert(pos + k, blk)
-    return ch
-
-
-def write_manifest_pattern(manifest_path, cls, key):
-    """Put the paper blueprint into the book manifest so the front page can draw it."""
-    man = json.load(open(manifest_path, encoding='utf-8'))
-    rows = pattern_for(cls, key)
-    if rows:
-        man['boardPattern'] = rows
-        man['boardTotal'] = pattern_total(cls, key)
-        json.dump(man, open(manifest_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        return True
-    return False
-
-
-def _iter_chapters(only=None):
-    for f in sorted(glob.glob(os.path.join(ROOT, 'books', 'class*', '*', 'ch*.json'))):
-        if only and only not in f:
+def marking_scheme(title, sections, pattern):
+    items = ['%s' % title, '']
+    qno = 0
+    for sec, (letter, label, kind, marks, count) in zip(sections, pattern):
+        if kind == 'ar':
+            items.append('%s. %s' % (letter, label))
+            for it in sec['items']:
+                qno += 1
+                idx = it.get('answer')
+                opts = it.get('options') or []
+                ans = opts[idx] if isinstance(idx, int) and 0 <= idx < len(opts) else ''
+                items.append('Q%d. (%s) %s   [%d]' % (qno, 'abcd'[idx] if isinstance(idx, int) else '?',
+                                                      str(ans)[:80], marks))
+            items.append('')
             continue
-        cn = class_no(f)
-        if cn not in SENIOR:
-            continue
-        yield f, cn, subject_key(group_of(f))
+        items.append('%s. %s' % (letter, label))
+        for it in sec['items']:
+            if kind == 'mcq':
+                qno += 1
+                idx = it.get('answer')
+                opts = it.get('options') or []
+                ans = opts[idx] if isinstance(idx, int) and 0 <= idx < len(opts) else ''
+                items.append('Q%d. (%s) %s   [%d]' % (qno, 'abcd'[idx] if isinstance(idx, int) else '?',
+                                                      str(ans)[:90], marks))
+            elif kind == 'case':
+                qno += 1
+                items.append('Q%d. %s' % (qno, str(it.get('q', ''))[:60]))
+                for p in it.get('parts', []):
+                    items.append('    - %s  [1]' % str(p.get('a', 'dekho paath'))[:120])
+            else:
+                qno += 1
+                items.append('Q%d. %s   [%d]' % (qno, str(it.get('a') or 'paath dekho')[:120], marks))
+        items.append('')
+    return items
+
+
+def revision_sheet(chapters):
+    out = []
+    for ch in chapters:
+        pts = []
+        for s in ch['facts'][:3]:
+            pts.append(s if len(s) < 150 else s[:147] + '...')
+        if not pts:
+            pts = ['Paath ke mukhya bindu dobara padho.']
+        if ch['keywords']:
+            pts.append('Yaad rakho: ' + ', '.join(ch['keywords'][:5]))
+        out.append(('Paath: %s' % ch['title'], pts))
+    return out
+
+
+def build_blocks(chapters, cn, subject, total_marks, pattern):
+    blocks = []
+    blocks.append({'type': 'h1', 'text': 'Board Exam Special'})
+    blocks.append({'type': 'lead', 'text':
+                   'Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, '
+                   'unka marking scheme aur poori pustak ki ek-nazar-mein revision.'})
+    is_sst = (subject == 'sst' and cn == 10)
+    if is_sst:
+        _secs, rows, _flat = build_sst_paper(chapters, 101)
+    else:
+        rows = [[letter, label, str(count), str(marks), str(count * marks)]
+                for letter, label, kind, marks, count in pattern]
+    rows.append(['', 'Kul', str(sum(int(r[2]) for r in rows)), '',
+                 str(sum(int(r[2]) * int(r[3]) for r in rows))])
+    blocks.append({'type': 'h2', 'text': 'Prashn-patra ka pattern aur blueprint'})
+    blocks.append({'type': 'table', 'head': rows[0], 'rows': rows[1:], 'widths': [50, 244, 70, 70, 71]})
+    blocks.append({'type': 'box', 'kind': 'fact', 'title': 'Dhyan do',
+                   'text': 'Poora prashn-patra %d ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, '
+                           'prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. '
+                           'Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai.' % total_marks})
+    if is_sst:
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
+                       'text': 'Social Science (087) ka paper 38 prashn ka hota hai aur khand vishay ke '
+                               'hisaab se bante hain - Khand A Itihaas, Khand B Bhoogol, Khand C Rajniti '
+                               'Vigyan, Khand D Arthashastra. Har khand 20 ank ka hai. Khand A me ek '
+                               'naksha prashn (2 ank) aur Khand B me ek naksha prashn (3 ank, locate aur '
+                               'label - andar hi vikalp) aata hai. Ati laghu uttar 2 ank (40 shabd), '
+                               'laghu uttar 3 ank (60 shabd), deergh uttar 5 ank (120 shabd), aur '
+                               'strotaadharit prashn 4 ank ke hote hain.'})
+    if subject == 'maths' and cn in (10, 11, 12):
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
+                       'text': 'Kul 38 prashn, 80 ank. Khand A me Q1-Q18 bahuvikalpiya prashn aur Q19-Q20 '
+                               'abhikathan-kaaran (1 ank pratyek), Khand B me 5 prashn (2 ank), Khand C me '
+                               '6 prashn (3 ank), Khand D me 4 prashn (5 ank) aur Khand E me 3 case study '
+                               '(4 ank, up-prashn 1+1+2 ank ke). Andar hi vikalp (internal choice) B, C aur '
+                               'D ke 2-2 prashnon me hai, aur Khand E ke saare 2-ank wale bhaagon me. '
+                               'Jahan zaroori ho wahan pi = 22/7 lena hai, aur calculator ki anumati nahi hai.'})
+    if subject == 'english':
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
+                       'text': 'English ka paper teen khandon me hota hai - Khand A Reading Skills (22 ank), '
+                               'Khand B Creative Writing (20 ank) aur Khand C Literature (38 ank). Prashn-patra '
+                               'me ek-ek karke poochhe jaate hain aur unke chhote bhaag (I, II, III...) hote hain: '
+                               'dekhya gaya passage ke prashn, soochna/notice, patra (letter), lekh (article) '
+                               'jaise likhne wale kaam, aur paath-pustak ke prashn. Har uttar me shabd seema '
+                               '(word limit) ka dhyan rakho - seema se bahar likha uttar ank kata deta hai.'})
+    if subject == 'science' and cn == 10:
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
+                       'text': 'Is paper me 39 prashn hote hain aur khand vishay ke hisaab se bante hain - '
+                               'Khand A jeev vigyan (Biology), Khand B rasayan (Chemistry), Khand C bhauthik '
+                               '(Physics). Har khand me MCQ aur assertion-reason wale prashn aate hain, aur '
+                               'kuch prashnon me andar hi vikalp (internal choice) milta hai - sirf ek karna hota hai.'})
+    if subject in ('physics', 'chemistry', 'biology') and cn in (11, 12):
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
+                       'text': 'Kul 33 prashn, 70 ank. Khand A me 12 MCQ aur 4 assertion-reason (1 ank), '
+                               'Khand B me 5 prashn (2 ank), Khand C me 7 prashn (3 ank), Khand D me 2 '
+                               'strotaadharit prashn (4 ank) aur Khand E me 3 deergh uttariya prashn (5 ank). '
+                               'Andar hi vikalp (internal choice) B ke 2, C ke 1 aur E ke teenon prashnon me '
+                               'milta hai. Calculator ki anumati nahi hoti.'})
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Paper par diye jane wale sthirank',
+                       'text': 'CBSE paper ke pehle page par ye values milti hain: c = 3 x 10^8 m/s, '
+                               'e = 1.6 x 10^-19 C, me = 9.1 x 10^-31 kg, mp = 1.7 x 10^-27 kg, '
+                               'mu0 = 4 pi x 10^-7 T m/A, h = 6.63 x 10^-34 J s, '
+                               'epsilon0 = 8.854 x 10^-12 C^2/N m^2, Avogadro = 6.023 x 10^23. '
+                               'Inhe ratne ki zaroorat nahi - paper par mil jaate hain, par kahan lagana hai '
+                               'woh aana chahiye.'})
+
+    for pi, seed in ((1, 101), (2, 202)):
+        if is_sst:
+            sections, _rows, pattern = build_sst_paper(chapters, seed)
+        else:
+            sections = build_paper(chapters, pattern, seed)
+        blocks.append({'type': 'h2', 'text': 'Abhyas prashn-patra %d' % pi})
+        blocks.append({'type': 'p', 'text':
+                       'Samay: 3 ghante | Poora ank: %d. Ye prashn-patra is pustak ke paathon me se bana hai, '
+                       'isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking '
+                       'scheme se jaanch karo.' % total_marks})
+        blocks.append({'type': 'exercise', 'title': 'Prashn-patra %d' % pi, 'sections': sections,
+                       'tag': 'board-paper'})
+        blocks.append({'type': 'answers', 'title': 'Marking scheme - Prashn-patra %d' % pi,
+                       'items': marking_scheme('Prashn-patra %d' % pi, sections, pattern)})
+
+    blocks.append({'type': 'h2', 'text': 'Ek nazar me - poore saal ka revision'})
+    for title_c, pts in revision_sheet(chapters):
+        blocks.append({'type': 'h3', 'text': title_c})
+        blocks.append({'type': 'bullets', 'items': pts})
+
+    blocks.append({'type': 'h2', 'text': 'Board me ank kaise likhwao'})
+    blocks.append({'type': 'bullets', 'items': [
+        'Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, '
+        'antar batayo, ganit karo.',
+        'Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.',
+        'Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.',
+        'Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.',
+        'Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.',
+        'Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.',
+        'Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute.']})
+    blocks.append({'type': 'box', 'kind': 'remember', 'title': 'Yaad rakho',
+                   'text': 'Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. '
+                           'Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai.'})
+    return blocks
 
 
 def main(argv):
-    apply_ = '--apply' in argv
     only = argv[argv.index('--only') + 1] if '--only' in argv else None
-    changed, report = 0, []
-    for f, cn, key in _iter_chapters(only):
-        ch = json.load(open(f, encoding='utf-8'))
-        slug = ch.get('slug') or os.path.splitext(os.path.basename(f))[0]
-        data = BOARD_DATA.get((cn, key, slug), {})
+    apply_ = '--apply' in argv
+    report = '--report' in argv
+    done = 0
+    for man_path in sorted(glob.glob(os.path.join(ROOT, 'books', 'class*', '*', 'book-manifest.json'))):
+        book_dir = os.path.dirname(man_path)
+        cn = int(re.search(r'class(\d+)', man_path).group(1))
+        subject = os.path.basename(book_dir)
+        if cn not in BOARD_CLASSES or subject not in CORE:
+            continue
+        rel_dir = os.path.relpath(book_dir, ROOT)
+        if only and only not in rel_dir:
+            continue
+        man, chapters = load_book(rel_dir)
+        if len(chapters) < 3:
+            continue
+        pattern, total = pattern_for(cn, subject)
+        blocks = build_blocks(chapters, cn, subject, total, pattern)
+        out = os.path.join(book_dir, SLUG + '.json')
+        title = 'Board Exam Special - %s' % man['book'].get('subject', subject)
         if apply_:
-            ch = board_pack(ch, cn, key, data)
-            json.dump(ch, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-            changed += 1
-        else:
-            probe = board_pack(json.loads(json.dumps(ch)), cn, key, data)
-            secs = []
-            for b in probe['blocks']:
-                if b.get('type') == 'exercise':
-                    secs = [s['name'] for s in b.get('sections', [])]
-            report.append((f.replace(ROOT + '/', ''), 'hand' if data else 'auto', len(secs), secs[:3]))
-    if apply_:
-        for man in sorted(glob.glob(os.path.join(ROOT, 'books', 'class*', '*', 'book-manifest.json'))):
-            if only and only not in man:
-                continue
-            cn, key = class_no(man), subject_key(group_of(man))
-            if cn in SENIOR:
-                write_manifest_pattern(man, cn, key)
-        print('board pack added to %d chapters' % changed)
-    else:
-        for rel, src, n, first in report[:40]:
-            print('%-52s %-5s sections=%d  %s' % (rel, src, n, '; '.join(first)))
-        print('# %d chapters' % len(report))
+            json.dump({'chapterNo': 99, 'chapterTitle': title, 'book': man['book'],
+                       'blocks': blocks}, open(out, 'w', encoding='utf-8'),
+                      ensure_ascii=False, indent=1)
+            chs = [c for c in man.get('chapters', []) if SLUG not in c]
+            chs = chs + [out]
+            man['chapters'] = chs
+            json.dump(man, open(man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        done += 1
+        if report:
+            print('%-42s pattern %s  papers 2  questions %d' % (
+                rel_dir, pattern[0][0] + '-' + pattern[-1][0], sum(l for _, _, _, _, l in pattern) * 2))
+    print('board packs written: %d' % done)
     return 0
 
 

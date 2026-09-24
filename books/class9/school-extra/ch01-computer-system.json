@@ -15,16 +15,6 @@
    "text": "IT Basics: Computer System and Peripherals (Information Technology) - padho, samjho, karo."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: peripheral, cpu, driver, storage",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Computer system - input, process, output, storage."
   },
@@ -37,31 +27,12 @@
    "text": "Peripherals - printer, scanner, projector, speaker."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: peripheral, cpu, driver, storage"
-   ]
-  },
-  {
    "type": "p",
    "text": "Plug and play device - seedha jur jaate hain."
   },
   {
    "type": "p",
    "text": "Device driver - hardware ko chalane wala software."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
-    "Peripheral ka udaharan?",
-    "Device driver ka kaam?"
-   ]
   },
   {
    "type": "table",
@@ -89,6 +60,14 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Peripheral ka udaharan?",
+    "Device driver ka kaam?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Device table",
@@ -105,38 +84,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Scanner",
-     "input"
-    ],
-    [
-     "Printer",
-     "output"
-    ],
-    [
-     "HDD",
-     "storage"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -160,8 +112,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Computer system - input, process, output, storage.\nKaaran (R): Device driver - hardware ko chalane wala software.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Plug and play device - seedha jur jaate hain.\nKaaran (R): Computer system - input, process, output, storage.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): CPU, memory aur storage ka sanyojan (combination).\nKaaran (R): Peripherals - printer, scanner, projector, speaker.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "IT Basics: Computer System and Peripherals ke bare me ek line likho.",
@@ -174,50 +168,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Device: Scanner - input; Printer - output; HDD - storage",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Scanner ka kaam kya hai?",
-         "a": "input"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Printer ka kaam kya hai?",
-         "a": "output"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Device ke aadhaar par device aur kaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      },
-      {
-       "q": "Apne parivar ko is paath ki 2 baat batao.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "IT Basics: Computer System and Peripherals par 5 line likho - kya, kaise aur kyun.",
@@ -228,8 +180,52 @@
        "a": "Vyavharik upay likho - 3-4 bindu."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: IT Basics: Computer System and Peripherals",
+       "passage": "Computer system - input, process, output, storage. CPU, memory aur storage ka sanyojan (combination).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"cpu\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Computer system - input, process, output, storage."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Device driver - hardware ko chalane wala software.",
+         "a": "Device driver - hardware ko chalane wala software."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Scanner ke liye kya diya gaya hai?",
+         "a": "input"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

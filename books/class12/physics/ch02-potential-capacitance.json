@@ -15,181 +15,247 @@
    "text": "Electrostatic Potential and Capacitance - board pattern: concept + formula + numerical."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: 1. Vidyut vibhav aur vibhav antar, Vidyut sthitij urja, 2. Sam-vibhav tal (equipotential surface), 3. Sanchayitrak (capacitor) aur dhara, Urja ka bhandar",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut vibhav (potential) kshetr ka woh gun hai jo batata hai ki ek ikai dhanatmak aavesh ko kisi bindu tak laane me kitna kaam karna padega. Do bindu aaveshon ke beech vibhavantar V = W/q hota hai, aur vaidyut vibhavantar ki ikai volt (V) hai: 1 volt = 1 joule/coulomb. Vibhav ek adish (scalar) raashi hai - isliye kaam karna bahut aasan ho jaata hai, sirf sankhya jodni hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bindu aavesh q ke kaaran vibhav V = k q / r hota hai. Dhanatmak aavesh ke paas vibhav dhanatmak aur rinatmak aavesh ke paas rinatmak hota hai; anant par vibhav shoonya maan liya jaata hai. Aavesh ke samooh ke kaaran vibhav us sabhi aaveshon ke vibhavon ka alag-beej yog hota hai (superposition) - isi liye pehle vibhav nikaalo, phir usse kshetr nikalna zyada aasan padta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kshetr aur vibhav ka rishta: E = -dV/dr. Yaani kshetr vibhav ke ghataane ki disha me hota hai, aur kshetr ki teevrata vibhav-prishth ke lambvat (perpendicular) hoti hai. Ek hi vibhav-prishth ke kisi bhi do bindu ke beech vibhavantar shoonya hota hai, isliye us prishth ke saath aavesh ghumane me koi kaam nahi hota. Kheenchne wala niyam bhi isi se nikalta hai: E = -dV/dr ka matlab hai - jahan vibhav sabse tezi se gira raha hai, wahan kshetr sabse tez hai."
+  },
+  {
+   "type": "p",
+   "text": "Sthitij urja (potential energy): do aaveshon ke ek yugm ki urja U = k q1 q2 / r hoti hai. Samaan aaveshon me ise dhanatmak milta hai (unhe paas laane me kaam karna padta hai), vipreet aaveshon me rinatmak. Kai aaveshon ke sistam ke liye sabhi yugmon ki urja jodni padti hai. Yehi urja aavesh ke sanrakshan ke vichaar se jud jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Chalak (conductor) ke andar vidyut kshetr shoonya hota hai - kyunki uske free electron apne aap ko aise jama kar lete hain ki andar kshetr khatam ho jaaye. Isi kaaran chalak ke andar har jagah vibhav samaan hota hai (chalak ek samvibhavi prishth hai), aur koi bhi alag aavesh chalak ki bahari saath (surface) par jama hota hai. Bahari saath ke paas E = sigma / epsilon0 hota hai aur saath ke theek bahar kshetr saath ke lambvat hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Yadi ek alag chalak ke andar ek gofa (cavity) ho, to gofa ke andar kshetr shoonya rehta hai (isliye electric equipment ko dhaatu ke khol me rakhte hain). Bahari aavesh chahe kitna bhi bada ho, gofa ke andar ke upkaran surakshit rehte hain - ise hi vidyut parikshan kehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Dhara-asankran (capacitance) batata hai ki koi sistam kitna aavesh sambhaal sakta hai: C = Q/V. Iski ikai farad (F) hai; vyavahar me microfarad (10^-6 F) aur picofarad (10^-12 F) chhote capacitor ke liye istemaal hote hain. Ek samtal samaanantar plate capacitor ke liye C = epsilon0 A / d (hawa/vacuum me) aur K paravidyutank wale madhyam me C = K epsilon0 A / d. Yaani plate ka kshetrafal badhao ya doori kam karo - dhara-asankran badh jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Dhara-asankran me dielectric (kuchalank) ki bhumika: dielectric ke andar aaveshit kan bahar kshetr ki disha me thoda khisak jaate hain aur poorvgrahan (polarisation) ban jaata hai. Isse andar ka kshetr kam ho jaata hai, isliye ek hi aavesh par vibhav antar kam lagta hai - yaani dhara-asankran K guna badh jaata hai. Isi kaaran capacitor me mica, kerosene ya kagaz ki parat dali jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan (combination): sreni (series) me har capacitor par aavesh ek hi hota hai aur vibhav bant jaata hai - 1/C = 1/C1 + 1/C2 + ... ; samantar (parallel) me vibhav ek hi hota hai aur aavesh bant jaata hai - C = C1 + C2 + ... Sreni me saman dhara-asankran chhota ho jaata hai, samantar me bada. Ye niyam pratirodh ke theek ulta hai - yaad rakhne ka aasan tarika."
+  },
+  {
+   "type": "p",
+   "text": "Charged capacitor me bhandha urja U = (1/2) C V^2 = (1/2) QV = Q^2 / 2C hoti hai. Yeh urja plate ke beech ke kshetr me hi jama hoti hai. Kshetr ki prati ikai aayatan me bhandha urja ko urja ghanatva (energy density) kehte hain: u = (1/2) epsilon0 E^2. Yahi vichaar aage vidyut-chumbbakiya tarangon aur prakash ke vichaar me kaam aata hai."
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn 1 - sreni aur samantar",
+   "lines": [
+    [
+     "3 microF aur 6 microF ke do capacitor (a) sreni me aur (b) samantar me jode gaye hain. Dono sthiti me tulaya dhara-asankran nikaalo.",
+     ""
+    ],
+    [
+     "Sreni:",
+     "1/C = 1/3 + 1/6 = 1/2, isliye C = 2 microF"
+    ],
+    [
+     "Samantar:",
+     "C = 3 + 6 = 9 microF"
+    ],
+    [
+     "Uttar:",
+     "Sreni me 2 microF, samantar me 9 microF."
+    ]
    ]
   },
   {
-   "type": "h2",
-   "text": "1. Vidyut vibhav aur vibhav antar",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Vidyut vibhav (electric potential) ek skelar rashi hai jo batati hai ki ekank dhanatmak aavesh ko anant (infinity) se kisi bindu tak laane me kitna kaam karna padta hai: V = W/q0. Iska SI maatrak volt (V) hai, 1 V = 1 J/C.",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Do binduon ke beech vibhav antar (potential difference) hi dhara bahaata hai: V_A - V_B = W_AB/q. Battery ka 12 V likhne ka matlab hai ki wo har coulomb aavesh par 12 joule kaam kar sakti hai - isliye \"volt\" ko dhakka dene wali taakat samajh lo.",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Bindu aavesh ke liye V = kq/r aur sanyojan (superposition) ke karan kul vibhav saare aaveshon ke vibhavon ka yog (algebraic sum) hota hai - yahan disha ka jhanjhat nahi kyunki V skelar hai.",
-   "deep": true
-  },
-  {
-   "type": "h3",
-   "text": "Vidyut sthitij urja",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Do aaveshon ke tantra ki sthitij urja U = k q1 q2 / r hoti hai. Samnaam aaveshon ke liye U dhanatmak (urja chahiye) aur vipreet aaveshon ke liye rinatmak (urja nikalti hai) hoti hai. Electron-proton ke bandhan ki energy isi sutra se aati hai - aage Class 12 ke \"hydrogen atom\" waale chapter me yahi kaam aayega.",
-   "deep": true
-  },
-  {
-   "type": "h2",
-   "text": "2. Sam-vibhav tal (equipotential surface)",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Jis satah ke har bindu par vibhav ek jaisa ho, use sam-vibhav tal kehte hain. Aisi satah par ek aavesh ko hilane me koi kaam nahi hota (W = q deltaV, aur deltaV = 0), isliye sam-vibhav tal aur kshetra rekhaayein hamesha lambwat (perpendicular) hoti hain. Bindu aavesh ke sam-vibhav tal golakar (concentric) hote hain aur aaveshit chalak ki poori satah ek sam-vibhav tal hoti hai.",
-   "deep": true
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: 1. Vidyut vibhav aur vibhav antar, Vidyut sthitij urja, 2. Sam-vibhav tal (equipotential surface), 3. Sanchayitrak (capacitor) aur dhara, Urja ka bhandar",
-    "Board me marks: 2-8 marks (chapter ka bhaar)",
-    "Board me \"dielectric ka kaam kya hai?\" ka answer: dielectric ke andar virodhi kshetra banta hai jo baahari kshetra ko kam karta hai, isliye usi voltage par zyada aavesh sanchit ho jaata hai aur dhaarita badh jaati hai."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn 2 - plate capacitor",
+   "lines": [
+    [
+     "Ek samtal capacitor ki plate ka kshetrafal 0.02 m^2 aur unke beech ki doori 1 mm hai. Khali jagah me iski dhara-asankran nikaalo.",
+     ""
+    ],
+    [
+     "Sutra:",
+     "C = epsilon0 A / d"
+    ],
+    [
+     "Rakhne par:",
+     "C = 8.85 x 10^-12 x 0.02 / 0.001"
+    ],
+    [
+     "Hisab:",
+     "C = 1.77 x 10^-10 F"
+    ],
+    [
+     "Uttar:",
+     "C ~ 177 pF."
+    ]
    ]
-  },
-  {
-   "type": "h2",
-   "text": "3. Sanchayitrak (capacitor) aur dhara",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Do chalak pattiyon ke beech vishistk (dielectric) rakh kar bana upakaran sanchayitrak kehlata hai. Iski dhaarita (capacitance) C = Q/V hoti hai, jiska maatrak farad (F) hai: 1 F = 1 C/V. Iska matlab hai ki C batata hai ki kitna aavesh sanchit hoga prati volt par - jaise paani ki tanki ki chaubai.",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Dhara pattiyon ke beech ka vidyut kshetra E = V/d hota hai aur ullikhit aavesh Q = C V. Isliye ek hi capacitor me voltage do guna karne par kshetra bhi do guna ho jaata hai - kyunki d (patti ki doori) nahi badalta.",
-   "deep": true
   },
   {
    "type": "table",
    "head": [
-    "Sanchayitrak",
-    "Dhaarita",
-    "Kahan kaam aata hai"
+    "Rashi",
+    "Sutra",
+    "Dhyan rakhne ki baat"
    ],
    "rows": [
     [
-     "Samtal patti (parallel plate)",
+     "Bindu aavesh ka vibhav",
+     "V = k q / r",
+     "Adish raashi - chinh ke saath jodo"
+    ],
+    [
+     "Kshetr aur vibhav",
+     "E = -dV/dr",
+     "E vibhav-prishth ke lambvat hota hai"
+    ],
+    [
+     "Yugm ki urja",
+     "U = k q1 q2 / r",
+     "Samaan aaveshon me dhanatmak"
+    ],
+    [
+     "Plate capacitor",
      "C = epsilon0 A / d",
-     "Camera flash, radio"
+     "A kshetrafal, d doori"
     ],
     [
-     "Golakar (spherical)",
-     "C = 4 pi epsilon0 r",
-     "Ek alien chalak golaka"
-    ],
-    [
-     "Belanakar (cylindrical)",
-     "C = 2 pi epsilon0 l / ln(b/a)",
-     "Coaxial cable"
-    ],
-    [
-     "Madhyam ke saath",
+     "Dielectric ke saath",
      "C = K epsilon0 A / d",
-     "Dielectric se dhaarita K guna"
+     "K paravidyutank"
+    ],
+    [
+     "Samantar sanyojan",
+     "C = C1 + C2 + ...",
+     "Vibhav ek hi rehta hai"
+    ],
+    [
+     "Sreni sanyojan",
+     "1/C = 1/C1 + 1/C2 + ...",
+     "Aavesh ek hi rehta hai"
+    ],
+    [
+     "Bhandhi urja",
+     "U = (1/2) C V^2",
+     "Prashn me V ya Q - jo diya ho wahi lagao"
     ]
-   ],
-   "widths": [
-    220,
-    190,
-    103
-   ],
-   "deep": true
-  },
-  {
-   "type": "h3",
-   "text": "Urja ka bhandar",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Sanchayitrak me urja U = 1/2 C V^2 = 1/2 QV = Q^2/2C hoti hai. Camera ka flash isi urja se turant tez roshni deta hai. Aaveshit sanchayitrak me urja kshetra me hi sanchit hoti hai - isliye urja ghanatva (energy density) u = 1/2 epsilon0 E^2 hoti hai, jo poore kshetra me phaili hoti hai.",
-   "deep": true
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Sam-vibhav tal par kaam kyun zero hota hai?   (Uttar: Kyunki deltaV = 0 aur W = q deltaV.)",
-    "Vibhav aur kshetra me farak?",
-    "Capacitor kya hai?",
-    "Dielectric C ko kaise badhata hai?"
    ]
-  },
-  {
-   "type": "h3",
-   "text": "Sanyojan (combination)",
-   "deep": true
-  },
-  {
-   "type": "p",
-   "text": "Shreni (series) me har capacitor par aavesh same hota hai: 1/C = 1/C1 + 1/C2 + ... aur samantar (parallel) me har capacitor par voltage same hota hai: C = C1 + C2 + ... Dhyan rakho: shreni me tulnatmak dhaarita chhoti hoti hai aur samantar me badi - yeh resistance ke ulta hai (kyunki resistance ka sutra pratirodh ke saath ulta chalta hai).",
-   "deep": true
-  },
-  {
-   "type": "box",
-   "kind": "solved",
-   "title": "Solved example",
-   "text": "3 uF aur 6 uF shreni me jude hain aur unka sanyojan 12 V ki battery se juda hai. Har capacitor ka aavesh aur urja nikalo.\n(1) 1/C = 1/3 + 1/6 = 1/2 -> C = 2 uF. (2) Q = C V = 2 x 12 = 24 uC (dono par same). (3) V1 = Q/C1 = 8 V, V2 = Q/C2 = 4 V (yog 12 V ). (4) U = 1/2 QV = 1/2 x 24 x 12 = 144 uJ.",
-   "deep": true
   },
   {
    "type": "box",
    "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board me \"dielectric ka kaam kya hai?\" ka answer: dielectric ke andar virodhi kshetra banta hai jo baahari kshetra ko kam karta hai, isliye usi voltage par zyada aavesh sanchit ho jaata hai aur dhaarita badh jaati hai.",
-   "deep": true
-  },
-  {
-   "type": "h3",
-   "text": "Mukhya bindu - ek nazar me",
-   "deep": true
-  },
-  {
-   "type": "bullets",
+   "title": "Yahan galti hoti hai",
    "items": [
-    "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi.",
-    "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1).",
-    "Samvibhav sthaliya (equipotential surface) - kaam 0, E uske lambavat.",
-    "Dhaar mak (capacitor): do chapad aur unke beech parivahan (dielectric).",
-    "Capacitance C = Q/V; samantar plate ke liye C = epsilon0 A / d.",
-    "Shreni (series) aur samantar (parallel) sanyojan ke sutra.",
-    "Dhaar kita (dielectric) ki bhumika - C badhta hai (K gunak se).",
-    "Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2.",
-    "Van de Graaff generator aur unke upyog (tvarak-kann)."
+    "Sreni aur samantar ke sutra ulte laga dena - yaad rakho, capacitor me sreni ka niyam pratirodh ke samantar jaisa hota hai.",
+    "Vibhav ko saadish maan lena: vibhav adish hai, isliye do aaveshon ke beech ke bindu par dono vibhav sirf jodne hain (disha ka sawal nahi).",
+    "Chalak ke andar kshetr shoonya hai, par vibhav shoonya nahi - yeh assertion-reason ka pyaara prashn hai.",
+    "Urja ke sutra me V aur Q ko mila dena; pehle dekho ki prashn me kya diya hai.",
+    "Dielectric lagane par aavesh wahi rehta hai par vibhav kam ho jaata hai - dono ko ek jaise badalna galat hai."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board tip",
+   "items": [
+    "Vibhavantar ki paribhasha likhte waqt \"ikai dhanatmak aavesh ko anant se us bindu tak laane me kiya gaya kaam\" likho - bas \"kaam\" likhne par aadha ank kat jaata hai.",
+    "Capacitor ke sanyojan ka numerical aksar 3 ank ka hota hai: pehle sreni/samantar pahchano, phir aavesh ya vibhav nikaalo, ant me urja poochhi jaaye to U = Q^2/2C.",
+    "Chalak ke gun (andar E = 0, vibhav samaan, aavesh bahari saath par) - teen points me likho; case study me inhi par aadharit prashn aate hain."
+   ]
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samvibhav sthaliya (________ surface) - kaam 0, E uske lambavat.",
+     "a": "equipotential"
+    },
+    {
+     "q": "Table dekhkar batao: Shreni ka sutra kya hai?",
+     "a": "1/C = 1/C1 + 1/C2"
+    },
+    {
+     "q": "Sahi ya galat batao: Van de Graaff generator aur unke upyog (tvarak-kann).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
    ],
-   "deep": true
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1)."
+  },
+  {
+   "type": "p",
+   "text": "Samvibhav sthaliya (equipotential surface) - kaam 0, E uske lambavat."
+  },
+  {
+   "type": "p",
+   "text": "Dhaar mak (capacitor): do chapad aur unke beech parivahan (dielectric)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ C = Q/V; samantar plate ke liye C = epsilon0 A / d.",
+     "a": "Capacitance"
+    },
+    {
+     "q": "Sahi ya galat batao: Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Capacitance C = Q/V; samantar plate ke liye C = epsilon0 A / d."
+  },
+  {
+   "type": "p",
+   "text": "Shreni (series) aur samantar (parallel) sanyojan ke sutra."
+  },
+  {
+   "type": "p",
+   "text": "Dhaar kita (dielectric) ki bhumika - C badhta hai (K gunak se)."
+  },
+  {
+   "type": "p",
+   "text": "Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2."
+  },
+  {
+   "type": "p",
+   "text": "Van de Graaff generator aur unke upyog (tvarak-kann)."
   },
   {
    "type": "table",
@@ -217,6 +283,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vibhav aur kshetra me farak?",
+    "Capacitor kya hai?",
+    "Dielectric C ko kaise badhata hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Capacitor model",
@@ -230,42 +305,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Samtal patti (parallel plate)",
-     "C = epsilon0 A / d"
-    ],
-    [
-     "Golakar (spherical)",
-     "C = 4 pi epsilon0 r"
-    ],
-    [
-     "Belanakar (cylindrical)",
-     "C = 2 pi epsilon0 l / ln(b/a)"
-    ],
-    [
-     "Madhyam ke saath",
-     "C = K epsilon0 A / d"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+   "type": "h3",
+   "text": "Vidyut vibhav (potential) V",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "V = W/q (parikshan aavesh ko anant se laya gaya karya per unit charge); skalar raashi - jodte samay chinh ka dhyan rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vibhav antar aur uski ganana",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bindu aavesh: V = kq/r; aavesh ke sangrah ke liye algebraic jod; E = -dV/dr (vibhav ka dhal).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samatal (equipotential) satah",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Saman vibhav wali satah par karya shunya; E hamesha samatal ke lambvat hota hai - chaalak ki satah samatal hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dharita (capacitance)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "C = Q/V; samantar pattika (parallel plate) C = epsilon0 A/d; girole (spherical) C = 4 pi epsilon0 R; unit farad.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dharita ka sanyojan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Shreni me q samaan, C_eq ka ulta joda; samantar me V samaan, C jodte hain - urja U = (1/2)CV^2 = (1/2)Q^2/C.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dielectric aur polarisation",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dielectric lagane par C = KC (K = dielectric constant); atoms ke dipole kshetra ke vipreet mudte hain - isliye vibhav ghatta hai aur dharita badhta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Vidyut vibhav (potential) V, Vibhav antar aur uski ganana, Samatal (equipotential) satah, Dharita (capacitance), Dharita ka sanyojan, Dielectric aur polarisation - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -316,23 +432,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "4 microF aur 6 microF shreni me ho to saman C nikaalo.",
-       "a": "1/C = 1/4 + 1/6 -> C = 2.4 microF."
+       "q": "Abhikathan (A): Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi.\nKaaran (R): Shreni me q samaan, C_eq ka ulta joda; samantar me V samaan, C jodte hain - urja U = (1/2)CV^2 = (1/2)Q^2/C.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "12 V par 4 microF capacitor ki urja nikaalo.",
-       "a": "U = 1/2 x 4e-6 x 144 = 2.88 x 10^-4 J."
+       "q": "Abhikathan (A): Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1).\nKaaran (R): Van de Graaff generator aur unke upyog (tvarak-kann).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Samvibhav sthaliya (equipotential surface) - kaam 0, E uske lambavat.\nKaaran (R): Dhaar mak (capacitor): do chapad aur unke beech parivahan (dielectric).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Capacitance ka unit likho.",
@@ -349,46 +492,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sanchayitrak: Samtal patti (parallel plate) - C = epsilon0 A / d; Golakar (spherical) - C = 4 pi epsilon0 r; Belanakar (cylindrical) - C = 2 pi epsilon0 l / ln(b/a); Madhyam ke saath - C = K epsilon0 A / d",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Samtal patti (parallel plate) ka dhaarita kya hai?",
-         "a": "C = epsilon0 A / d"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Golakar (spherical) ka dhaarita kya hai?",
-         "a": "C = 4 pi epsilon0 r"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Sanchayitrak ke aadhaar par sanchayitrak aur dhaarita ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Kyun flash (bijli) gire to ped se door rehna chahiye - 4 line.",
-       "a": "Vibhav antar bahut bada hota hai."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "4 microF aur 6 microF shreni me ho to saman C nikaalo.",
@@ -403,8 +508,44 @@
        "a": "Kshetra kam karta hai, C badhta hai."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Electrostatic Potential and Capacitance",
+       "passage": "Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi. Vibhav antar (potential difference) aur kaam ka sambandh W = q(V2 - V1).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2.",
+         "a": "Urja: U = (1/2) C V^2; urja ghanatva = (1/2) epsilon0 E^2."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Shreni ke liye kya diya gaya hai?",
+         "a": "1/C = 1/C1 + 1/C2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kyun flash (bijli) gire to ped se door rehna chahiye - 4 line.",
+       "a": "Vibhav antar bahut bada hota hai."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

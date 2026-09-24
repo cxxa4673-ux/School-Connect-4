@@ -19,6 +19,22 @@
    "text": "Kavita - fasal ka tyohaar."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Golden fields are bending low,\n________ sing and home they go.\"",
+     "a": "Farmers"
+    },
+    {
+     "q": "Sahi ya galat batao: Hamara riwaaj: \"annadata sukhi bhava\" - ann dene wala sukh paaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Golden fields are bending low,\nFarmers sing and home they go.\""
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "Bachche anaj ki baaliyan chunte hain, maa aangan me anaaj sokhne ke liye bichhati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gehoon ki ________ jhuk rahi hain, hawa me khusboo hai, kheton me hulchul hai.",
+     "a": "baaliyan"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me poos-parv, makar sankranti, bihu, onam - yeh sab fasal ke tyohaar hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -139,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kavita me kis cheez ki khushbu hai?",
@@ -152,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisan ke jeevan ka 5 kaam likho (boai se katai tak).",

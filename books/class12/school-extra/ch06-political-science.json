@@ -15,16 +15,6 @@
    "text": "Political Science (Rajnitishastra) - Class 12 board pattern: shabd, udaharan aur exam tip."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: political science (rajnitishastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Samkaleen vishv rajniti (contemporary world politics)."
   },
@@ -41,16 +31,6 @@
    "text": "Ameriki prabhutva (US hegemony) aur uski seemayein."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: political science (rajnitishastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Suraksha ka arth - paramparik aur gair-paramparik (non-traditional)."
   },
@@ -65,16 +45,6 @@
   {
    "type": "p",
    "text": "Bharat me rajniti - ek dal varchasv (Congress system) aur uska ant."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Cold War kya tha?",
-    "Globalisation ke fayde?",
-    "Bharat ki videsh niti ke 2 aadhar?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Cold War kya tha?",
+    "Globalisation ke fayde?",
+    "Bharat ki videsh niti ke 2 aadhar?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "News notes",
@@ -123,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Shit-yuddh shuru",
-     "1945"
-    ],
-    [
-     "USSR ka patan",
-     "1991"
-    ],
-    [
-     "Paris samjhauta",
-     "2015"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Samkaleen vishv rajniti (contemporary world politics).\nKaaran (R): Bharat ki videsh niti (foreign policy) aur padosi desh.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Shit-yuddh (Cold War) - do khintro ka samna.\nKaaran (R): Krisak, gareebi aur kshanit ki rajniti (emergency).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Dwidhruviyata ka ant (end of bipolarity) - 1991 USSR ka patan.\nKaaran (R): Ameriki prabhutva (US hegemony) aur uski seemayein.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Shit-yuddh ka matlab likho.",
@@ -223,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Ghatna: Shit-yuddh shuru - 1945; USSR ka patan - 1991; Paris samjhauta - 2015",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Shit-yuddh shuru ka saal kya hai?",
-         "a": "1945"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar USSR ka patan ka saal kya hai?",
-         "a": "1991"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Ghatna ke aadhaar par ghatna aur saal ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek samachar article padho aur 5 line me samjhao.",
-       "a": "Apne aas-paas dekh kar likho."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Globalisation ke 3 fayde aur 2 nuksaan likho.",
@@ -277,8 +233,44 @@
        "a": "UNFCCC, Kyoto, Paris."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Political Science (Rajnitishastra)",
+       "passage": "Samkaleen vishv rajniti (contemporary world politics). Shit-yuddh (Cold War) - do khintro ka samna.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Krisak, gareebi aur kshanit ki rajniti (emergency).",
+         "a": "Krisak, gareebi aur kshanit ki rajniti (emergency)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Shit-yuddh shuru ke liye kya diya gaya hai?",
+         "a": "1945"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek samachar article padho aur 5 line me samjhao.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

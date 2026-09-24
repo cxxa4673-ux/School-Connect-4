@@ -141,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "4 x 2 = ___",
@@ -158,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek table par 4 kursi hai. 6 table par kitni kursi?",
@@ -167,6 +169,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar me 6 plate hain, har plate par 3 roti. Kul kitni roti?",

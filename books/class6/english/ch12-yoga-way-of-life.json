@@ -15,6 +15,26 @@
    "text": "Unit 4 - Sports and Wellness"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yoga shabd ________ ke \"yuj\" se aaya hai - matlab judna; sharir, saans aur mann ka judna.",
+     "a": "Sanskrit"
+    },
+    {
+     "q": "dhyan kya hai? Apne shabdon me likho.",
+     "a": "Yoga se tanav (stress) kam hota hai, neend achhi hoti hai aur padhai me dhyan badhta hai."
+    },
+    {
+     "q": "Table dekhkar batao: Aasan ka udaharan kya hai?",
+     "a": "tadasan, bhujangasan"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Yoga shabd Sanskrit ke \"yuj\" se aaya hai - matlab judna; sharir, saans aur mann ka judna."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Aasan se sharir ki lachilapan aur taakat badhti hai - jaise tadasan, bhujangasan, vrikshasan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aasan se sharir ki lachilapan aur taakat badhti hai - jaise tadasan, ________, vrikshasan.",
+     "a": "bhujangasan"
+    },
+    {
+     "q": "Sahi ya galat batao: Subah khali pet yoga karo, aaram se aur apni khamta ke hisaab se.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -136,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Yoga ke 3 ang likho.",
@@ -149,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apna din ka yoga plan likho (10 minute) - 5 aasan ke naam.",

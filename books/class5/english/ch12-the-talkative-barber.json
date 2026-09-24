@@ -15,12 +15,44 @@
    "text": "Barber ki hajaamat khatam nahi hoti - kyunki baatein khatam nahi hoti!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ said, \"Please hurry, I have work.\"",
+     "a": "traveller"
+    },
+    {
+     "q": "Sahi ya galat batao: The barber laughed and finished the shave in silence - and it was the best shave he had ever given.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "There was a barber in a small town who could not stop talking."
   },
   {
    "type": "p",
    "text": "A traveller came for a shave. He sat on the chair. The barber began, \"Have you heard about the merchant's camel?\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: I will tell you about work,\" said the ________ and talked about his uncle's shop.",
+     "a": "barber"
+    },
+    {
+     "q": "Sahi ya galat batao: At last the traveller stood up with soap on half his face and said, \"Bhaiya, baat bhi theek hai - par kaam pehle!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -102,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the traveller stand up?",
@@ -115,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write a funny story of your own about a talkative friend. 5 lines.",

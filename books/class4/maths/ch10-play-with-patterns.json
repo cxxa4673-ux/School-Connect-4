@@ -11,8 +11,36 @@
  "chapterTitle": "Play with Patterns",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Number ________: 2, 4, 6, 8 (har baar +2).",
+     "a": "pattern"
+    },
+    {
+     "q": "Sahi ya galat batao: Aakar pattern: gol, square, gol, square...",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Pattern dhoondho - rang me, shakal me, number me!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Pattern ka matlab: ek jaisa dohrana (repeat).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -98,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "10, 20, 30, 40 ke baad kya aayega?",
@@ -111,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apna ek number pattern banao (5 numbers) aur likho wo kaise badh raha hai.",

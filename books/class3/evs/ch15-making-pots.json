@@ -91,6 +91,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mitti ke bartan ki ek achhi baat batao.",
@@ -104,6 +105,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kumhar ke kaam ka varnan 4 line me likho.",

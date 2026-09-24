@@ -11,8 +11,44 @@
  "chapterTitle": "When the Earth Shook!",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ aane par zameen hil jaati hai.",
+     "a": "Bhukamp"
+    },
+    {
+     "q": "Table dekhkar batao: Mez ke neeche chhupo ka kyun kya hai?",
+     "a": "girne wali cheezon se bachao"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhukamp ke baad madad karna bhi zaroori hai - paani, khana, dawa aur tambu.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Bhukamp (earthquake) - zameen hil gayi!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Purane ________ ghar zyada hilte hain aur gir jaate hain.",
+     "a": "kachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Log jo pehle se taiyari karte hain wo bach jaate hain - jaise khol maidan me jaana, mez ke neeche chhupna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Bhukamp me lift kyun nahi use karna chahiye?",
@@ -132,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ke liye ek bhukamp plan 4 line me likho.",

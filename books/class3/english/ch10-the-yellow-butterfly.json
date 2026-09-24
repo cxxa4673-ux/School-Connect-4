@@ -19,6 +19,32 @@
    "text": "A yellow butterfly flew into Sonu’s garden."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-butterfly-bee.jpg",
+   "caption": "Titali aur madhumakkhi - phoolon ke paas.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A yellow ________ flew into Sonu’s garden.",
+     "a": "butterfly"
+    },
+    {
+     "q": "Table dekhkar batao: Egg ka what you see kya hai?",
+     "a": "chhota gol daana"
+    },
+    {
+     "q": "Sahi ya galat batao: Then one day Sonu saw three new yellow butterflies flying in his garden.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "It sat on a marigold, then on a rose, then on a white jasmine."
   },
@@ -29,6 +55,22 @@
   {
    "type": "p",
    "text": "The butterfly flew to a small green bush - and on it were tiny round eggs!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ flew to a small green bush - and on it were tiny round eggs!",
+     "a": "butterfly"
+    },
+    {
+     "q": "Sahi ya galat batao: After some days small green caterpillars came out.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -45,12 +87,6 @@
   {
    "type": "p",
    "text": "Then one day Sonu saw three new yellow butterflies flying in his garden."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-butterfly-bee.jpg",
-   "caption": "Titali aur madhumakkhi - phoolon ke paas.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -146,6 +182,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Name two flowers from the story.",
@@ -159,6 +196,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write the stages of a butterfly in order.",

@@ -15,18 +15,37 @@
    "text": "Probability - concept, formula aur solved examples ke saath."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: probability",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ghatna (event) nirupan sthal ka ________ hoti hai.",
+     "a": "upasamooh"
+    },
+    {
+     "q": "Table dekhkar batao: Ek sikka ka nirupan sthal kya hai?",
+     "a": "2"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: mausam ki bhavishyavani, bima aur khel ka anuman.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "0 <= P(E) <= 1; P(E) + P(not E) = 1."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: probability",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Samooh-sambandhi (set-theoretic) snkriya: A  U  B (kam se kam ek) aur A  N  B (dono)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ P(E) = anukool parinaam / kul parinaam.",
+     "a": "Sambhavna"
+    },
+    {
+     "q": "Sahi ya galat batao: Ek sikka, paasa, taash aur gend (ball) ke udaharan - boards me pasandida.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +90,6 @@
   {
    "type": "p",
    "text": "Svatantra (independent) ghatnayein: P(A  N  B) = P(A) x P(B)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "P(E) ki range likho.",
-    "Mutually exclusive kya hai?",
-    "P(A  U  B) ka sutra likho."
-   ]
   },
   {
    "type": "p",
@@ -114,6 +129,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "P(E) ki range likho.",
+    "Mutually exclusive kya hai?",
+    "P(A  U  B) ka sutra likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Dice experiment",
@@ -127,42 +151,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Ek sikka",
-     "2"
-    ],
-    [
-     "Ek paasa",
-     "6"
-    ],
-    [
-     "Do paase",
-     "36"
-    ],
-    [
-     "Taash",
-     "52"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Pragatikk (probability) ka mool vichar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kisi ghatna ke hone ki sambhavna; 0 se 1 ke beech; sampel space S aur ghatna (event) E likhna zaroori.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sampel space aur ghatna ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sampel space S = sabhi sambhavit uttar; ghatna ke prakar: saral, mishrit, tulya-sambhavit, nishchesh (exhaustive) aur vipreet (complementary).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Chirasthe (classical) probability",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "P(E) = anukool uttar / kul uttar; sikke, paase, patto ke prashn isi se - aksar poochha jaata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pragatikk ke akshiyom (axioms)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "P(S) = 1; P(phi) = 0; P(A u B) = P(A) + P(B) - P(A n B) - isi se sabhi prashn bante hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vipreet ghatna aur P(A nahi)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "P(A nahi) = 1 - P(A); jab \"kam se kam ek\" poochhe to vipreet (complement) se karna aasan hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Apar-bahishkaran (mutually exclusive) ghatnayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Agar A n B = phi to P(A u B) = P(A) + P(B); parole (independent) ghatnaon me P(A n B) = P(A).P(B) - dono me antar yaad rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Pragatikk (probability) ka mool vichar, Sampel space aur ghatna ke prakar, Chirasthe (classical) probability, Pragatikk ke akshiyom (axioms), Vipreet ghatna aur P(A nahi), Apar-bahishkaran (mutually exclusive) ghatnayein - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -213,19 +278,60 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Do paase uchhaalne par jod 7 aane ki sambhavna nikaalo.",
-       "a": "6 anukool parinaam / 36 = 1/6."
+       "q": "Abhikathan (A): Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh.\nKaaran (R): P(A nahi) = 1 - P(A); jab \"kam se kam ek\" poochhe to vipreet (complement) se karna aasan hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ghatna (event) nirupan sthal ka upasamooh hoti hai.\nKaaran (R): P(E) = anukool uttar / kul uttar; sikke, paase, patto ke prashn isi se - aksar poochha jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sambhavna P(E) = anukool parinaam / kul parinaam.\nKaaran (R): Samooh-sambandhi (set-theoretic) snkriya: A  U  B (kam se kam ek) aur A  N  B (dono).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Mutually exclusive ka udaharan do.",
+       "a": "Ek sikka - head aur tail saath nahi."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "P(E) + P(not E) = ?",
@@ -234,54 +340,12 @@
       {
        "q": "Ek thaili me 3 laal 2 hari gend hai - P(laal)?",
        "a": "3/5."
-      },
-      {
-       "q": "Mutually exclusive ka udaharan do.",
-       "a": "Ek sikka - head aur tail saath nahi."
       }
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prayog: Ek sikka - 2; Ek paasa - 6; Do paase - 36; Taash - 52",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Ek sikka ka nirupan sthal kya hai?",
-         "a": "2"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Ek paasa ka nirupan sthal kya hai?",
-         "a": "6"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Prayog ke aadhaar par prayog aur nirupan sthal ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apni class ke 20 bachchon me se 8 footballer, 12 cricketer hain - kisi ek ko chunne ki sambhavna?",
-       "a": "Apne shabdon me likho: Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh. Ghatna (event) nirupan sthal ka upasamooh hoti hai."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Do paase uchhaalne par jod 7 aane ki sambhavna nikaalo.",
@@ -296,8 +360,44 @@
        "a": "0.4 + 0.5 - 0.2 = 0.7."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Probability",
+       "passage": "Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh. Ghatna (event) nirupan sthal ka upasamooh hoti hai.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Ek sikka, paasa, taash aur gend (ball) ke udaharan - boards me pasandida.",
+         "a": "Ek sikka, paasa, taash aur gend (ball) ke udaharan - boards me pasandida."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ek sikka ke liye kya diya gaya hai?",
+         "a": "2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni class ke 20 bachchon me se 8 footballer, 12 cricketer hain - kisi ek ko chunne ki sambhavna?",
+       "a": "Apne shabdon me likho: Prayog (experiment) aur parinaam (outcome); nirupan sthal (sample space) sab parinaam ka samooh. Ghatna (event) nirupan sthal ka upasamooh hoti hai."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -166,6 +166,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Rhyme gane me kya-kya lagta hai?",
@@ -179,6 +180,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni ek chhoti rhyme ya 3 line ki kahani banao.",

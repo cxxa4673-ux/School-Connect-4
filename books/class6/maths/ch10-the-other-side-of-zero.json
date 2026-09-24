@@ -11,12 +11,48 @@
  "chapterTitle": "The Other Side of Zero",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Number line par zero ke daayein positive aur baayein ________ sankhyayein hoti hain.",
+     "a": "negative"
+    },
+    {
+     "q": "negative kya hai? Apne shabdon me likho.",
+     "a": "Do negative numbers me jo zero se door hai wo chhota hota hai: -7 < -3."
+    },
+    {
+     "q": "Table dekhkar batao: Sardi me taapman ka sankhya kya hai?",
+     "a": "-5°C"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Zero ke us paar bhi sankhyayein hain - negative numbers!"
   },
   {
    "type": "p",
    "text": "Seetak (temperature) -5°C, jaamin par -20, ya karz (loan) -500 rupaye. Ye sab negative sankhyayein hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ sankhya aage - ka matlab hai ulti disha.",
+     "a": "Negative"
+    },
+    {
+     "q": "Sahi ya galat batao: Lift me -1 ka matlab hai ek manzil neeche.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -130,6 +166,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Number line par -4 aur 4 ke beech kya hai?",
@@ -143,6 +180,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek bank ke hisaab me 500 rupaye karz hai. Number line par isse kaise dikhaoge? Agar 300 rupaye jama kar diye to naya balance kya hoga?",

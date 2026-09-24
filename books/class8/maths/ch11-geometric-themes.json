@@ -15,12 +15,48 @@
    "text": "Fractal, net aur 3D aakar - geometry ke naye kone!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Fractal wo aakar hai jo har baar chhote paimane par wahi dohraata hai - jaise ________ triangle aur Koch snowflake.",
+     "a": "Sierpinski"
+    },
+    {
+     "q": "Table dekhkar batao: Ghan (cube) ka chehre kya hai?",
+     "a": "6"
+    },
+    {
+     "q": "Sahi ya galat batao: Euler ka sutra: kono - kinare + chehre = 2 (jaise cube: 8 - 12 + 6 = 2).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Fractal wo aakar hai jo har baar chhote paimane par wahi dohraata hai - jaise Sierpinski triangle aur Koch snowflake."
   },
   {
    "type": "p",
    "text": "3D thos aakar ke prakar: ghan (cube), dhanakaar (cuboid), belan (cylinder), shanku (cone), goom (sphere), peeramid."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Net (jaal) matlab 2D ________ par 3D aakar ka khula roop - isse dabba banta hai.",
+     "a": "kaagaz"
+    },
+    {
+     "q": "Sahi ya galat batao: Fractal ka istemaal computer graphics, antenna aur chikitsa me hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -143,6 +179,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Belan me kitne kone hote hain?",
@@ -156,6 +193,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek cuboid (dabba) ka net banao aur likho uske 6 chehre kaun-kaun se hain.",

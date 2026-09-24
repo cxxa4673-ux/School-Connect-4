@@ -11,8 +11,36 @@
  "chapterTitle": "Here Comes a Letter",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (letter) likhne ke baad postbox me daali jaati hai.",
+     "a": "Chitthi"
+    },
+    {
+     "q": "Sahi ya galat batao: Wahan postman use ghar tak pahunchata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Chitthi aayi! Postman ne diya - kaun-kaun se haath se guzri?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Post office me ________ lagti hai, phir gaadi, train ya hawai jahaz se doosre sheher jaati hai.",
+     "a": "chhaant"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -90,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Chitthi ka ek kadam likho.",
@@ -103,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Chitthi ka poora safar likho.",

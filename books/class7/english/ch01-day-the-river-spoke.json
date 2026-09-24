@@ -15,12 +15,44 @@
    "text": "Nadi ne baat ki - aur gaon walon ne suni!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________, factory water and garbage floated in it.",
+     "a": "Plastic"
+    },
+    {
+     "q": "Sahi ya galat batao: On the first rainy day, they all heard it - the river was singing again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "In a small town, the river had become dirty. Plastic, factory water and garbage floated in it."
   },
   {
    "type": "p",
    "text": "One morning the children found the river making no sound at all - no fish, no frogs, no birds."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One morning the children found the ________ making no sound at all - no fish, no frogs, no birds.",
+     "a": "river"
+    },
+    {
+     "q": "Sahi ya galat batao: Slowly the factory put a cleaning plant, the garbage stopped and the fish came back.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -102,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the children act?",
@@ -115,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines on how your class can help clean a nearby pond or river.",

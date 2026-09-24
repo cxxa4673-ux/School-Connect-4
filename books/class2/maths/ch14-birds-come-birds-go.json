@@ -96,6 +96,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "9 + 6 - 4 = ___",
@@ -109,6 +110,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Dukan me 20 toffee thi. 8 bik gayi aur 5 aayi. Ab kitni?",
@@ -118,6 +120,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne class ke bachchon me se 5 chhutti par gaye. Kitne bache?",

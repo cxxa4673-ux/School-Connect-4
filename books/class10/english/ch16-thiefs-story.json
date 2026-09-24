@@ -15,18 +15,37 @@
    "text": "Footprints without Feet - 2"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: trust, honesty, redemption, kindness",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek 15 saal ka ladka chor tha - anil naam ke ek ________ se mila.",
+     "a": "sajjan"
+    },
+    {
+     "q": "Table dekhkar batao: Chori se pehle ka ladke ka faisla kya hai?",
+     "a": "lalach"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani batati hai - vishwas (trust) se chor bhi badal jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: trust, honesty, redemption, kindness",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Anil ne use kaam ________ ka vada kiya - padhai aur khaana diya.",
+     "a": "sikhane"
+    },
+    {
+     "q": "Sahi ya galat batao: Subah Anil ne usko 50 rupee ka naya note diya - pyaar se.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Subah Anil ne usko 50 rupee ka naya note diya - pyaar se. Ladke ne seekha - imaandaari."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Ladka kaun tha?",
-    "Anil ne uske liye kya kiya?",
-    "Ant me ladke ne kya kiya?"
-   ]
   },
   {
    "type": "p",
@@ -102,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ladka kaun tha?",
+    "Anil ne uske liye kya kiya?",
+    "Ant me ladke ne kya kiya?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Trust talk",
@@ -118,38 +142,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Chori se pehle",
-     "lalach"
-    ],
-    [
-     "Chori ke baad",
-     "soch"
-    ],
-    [
-     "Wapas jaane par",
-     "imaandaari"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -200,8 +197,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya.\nKaaran (R): Kahani batati hai - vishwas (trust) se chor bhi badal jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kahani batati hai - vishwas (trust) se chor bhi badal jaata hai.\nKaaran (R): Ek raat usne Anil ke paise chura liye - station ki taraf bhaga.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek raat usne Anil ke paise chura liye - station ki taraf bhaga.\nKaaran (R): Train ke samne usne socha - Anil ka vishwas aur uska vyavhaar.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Chori karte samay ladka kyun ruka?",
@@ -218,50 +257,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Mod: Chori se pehle - lalach; Chori ke baad - soch; Wapas jaane par - imaandaari",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Chori se pehle ka ladke ka faisla kya hai?",
-         "a": "lalach"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Chori ke baad ka ladke ka faisla kya hai?",
-         "a": "soch"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Mod ke aadhaar par mod aur ladke ka faisla ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Chori karna kyun galat hai - 5 line.",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      },
-      {
-       "q": "Agar tum Anil hote to kya karte - 5 line.",
-       "a": "Apne shabdon me likho: Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila. Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Ladke ke mann ki uljhan (dilemma) ka varnan 100 shabdon me likho.",
@@ -272,8 +269,48 @@
        "a": "Trust se rishta mazboot hota hai."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Thief's Story",
+       "passage": "Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila. Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kahani batati hai - vishwas (trust) se chor bhi badal jaata hai.",
+         "a": "Kahani batati hai - vishwas (trust) se chor bhi badal jaata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Chori se pehle ke liye kya diya gaya hai?",
+         "a": "lalach"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chori karna kyun galat hai - 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Agar tum Anil hote to kya karte - 5 line.",
+       "a": "Apne shabdon me likho: Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila. Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

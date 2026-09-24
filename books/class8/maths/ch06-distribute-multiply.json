@@ -15,12 +15,48 @@
    "text": "Baantne par bhi badhta hai - kheti, kaam aur paisa!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ abhikriya me bhi guna hota hai - cell ka baar-baar bantna (mitosis).",
+     "a": "Rasayanik"
+    },
+    {
+     "q": "Table dekhkar batao: 1 ka simple interest kya hai?",
+     "a": "1000 par 100"
+    },
+    {
+     "q": "Sahi ya galat batao: Simple interest: SI = (P x R x T)/100; chakravriddhi byaaj (compound interest) me paisa tezi se badhta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kuch cheezein baantne par badhti hain: beej bone par ek beej se sau daane, padhai baantne par gyaan badhta hai."
   },
   {
    "type": "p",
    "text": "Rasayanik abhikriya me bhi guna hota hai - cell ka baar-baar bantna (mitosis)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me nivesh (investment) baant-baant kar badhta hai - chhoti bachat se bada fund.",
+     "a": "Arthashastra"
+    },
+    {
+     "q": "Sahi ya galat batao: Jaivik janan (reproduction) me ek jeev se kaee jeev bante hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +168,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "6 x 25 ka distributive law se jawaab likho.",
@@ -145,6 +182,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "500 rupaye 8% par 3 saal ka simple interest aur compound interest nikaalo.",

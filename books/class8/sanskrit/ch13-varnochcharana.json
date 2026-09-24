@@ -15,12 +15,44 @@
    "text": "Varnochcharana Shiksha (Uchcharan ke Sthaan) - shabd-arth, subhashit aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Uchcharan sthaan - ________, talavya, murdhanya, dantya, oshthya, nasikya.",
+     "a": "kanthya"
+    },
+    {
+     "q": "Table dekhkar batao: ka ka sthaan kya hai?",
+     "a": "kanth"
+    },
+    {
+     "q": "Sahi ya galat batao: Sahi sthaan se uchcharan - sahi ucharan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya, nasikya."
   },
   {
    "type": "p",
    "text": "\"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Ka\" kanth se, \"cha\" talav se, \"ta\" ________ se.",
+     "a": "murdhanya"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -126,6 +158,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -139,6 +172,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -152,6 +186,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

@@ -15,12 +15,50 @@
    "text": "Kitaabein bhi dost hain - bolti nahi, par sab kuch sikhati hain!"
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/kids-reading.jpg",
+   "caption": "Ped ke neeche baithkar padhna.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Come, little ________, and sit with me,",
+     "a": "friend"
+    },
+    {
+     "q": "Sahi ya galat batao: they keep the treasures in your mind.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Come, little friend, and sit with me,"
   },
   {
    "type": "p",
    "text": "open a book and you will see"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: a ship, a forest, a ________ high,",
+     "a": "mountain"
+    },
+    {
+     "q": "Sahi ya galat batao: Books are quiet, books are kind,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -46,12 +84,6 @@
     "rocket - rocket",
     "mind - dimaag"
    ]
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/kids-reading.jpg",
-   "caption": "Ped ke neeche baithkar padhna.",
-   "frac": 0.86
   },
   {
    "type": "qbox",
@@ -117,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why are books called friends?",
@@ -130,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Which book would you like to write one day? 4 lines.",

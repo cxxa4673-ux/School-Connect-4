@@ -15,12 +15,52 @@
    "text": "Nimbu khatta, sabun chikna, paani neutral - acid, base aur neutral!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jin ________ ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka.",
+     "a": "padarthon"
+    },
+    {
+     "q": "litmus kya hai? Apne shabdon me likho.",
+     "a": "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda."
+    },
+    {
+     "q": "Table dekhkar batao: Nimbu ka ras ka prakar kya hai?",
+     "a": "acid"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka."
   },
   {
    "type": "p",
    "text": "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "salt kya hai? Apne shabdon me likho.",
+     "a": "Acid aur base milne par lavan (salt) aur paani banta hai - ise udasinikaran kehte hain."
+    },
+    {
+     "q": "Khaali sthaan bharo: Jo na amliya na ________ hon, wo udasin (neutral) hain - paani, namak ka ghol.",
+     "a": "kshaariya"
+    },
+    {
+     "q": "Sahi ya galat batao: Natural indicators: haldi (base me laal), laal patta gobhi ka ras, gulab ki pankhudi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -129,6 +169,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do natural indicators ke naam likho.",
@@ -142,6 +183,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ghar ke 5 padarth acid/base me baanto aur ek test likhkar batao.",

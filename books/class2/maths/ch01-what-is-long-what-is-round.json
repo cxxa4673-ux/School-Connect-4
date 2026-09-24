@@ -135,6 +135,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Gol cheezein kyun luddhakti hain?",
@@ -148,6 +149,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Gend aur kitaab me farak likho.",
@@ -157,6 +159,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar ki 5 cheezein gino jo luddhak sakti hain.",

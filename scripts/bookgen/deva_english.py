@@ -289,6 +289,7 @@ EN_HI.update({
 # 2. tokens that stay in Latin even in a Hindi book (acronyms, brands)
 # ---------------------------------------------------------------------------
 EN_KEEP = {
+    'cbse', 'ncert', 'icse', 'sqp', 'hots', 'mcq', 'a-r',
     'cpu', 'gpu', 'ram', 'rom', 'usb', 'pdf', 'html', 'css', 'url', 'http', 'https',
     'www', 'os', 'pc', 'tv', 'ac', 'dc', 'cctv', 'atm', 'sms', 'gps', 'otp', 'qr',
     'wifi', 'wi-fi', 'lan', 'wan', 'sql', 'dbms', 'ms', 'ai', 'it', 'ict', 'gk',
@@ -554,3 +555,6 @@ EN_HI.update({
 
 EN_HI.update({'experience': 'अनुभव', 'experiences': 'अनुभव', 'meaning': 'अर्थ',
               'opposite': 'विलोम', 'synonym': 'समानार्थी', 'hard word': 'कठिन शब्द'})
+
+EN_HI.update({'mark': 'अंक', 'marks': 'अंक', 'objective': 'वस्तुनिष्ठ', 'case': 'प्रकरण',
+              'source': 'स्रोत', 'based': 'आधारित', 'competency': 'दक्षता', 'revision': 'पुनरावृत्ति'})

@@ -15,6 +15,26 @@
    "text": "Data ki kahani - dot plot, mean aur graph!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Data ko samajhne ke tarike: ________, bar graph, line graph aur infographic.",
+     "a": "dot plot"
+    },
+    {
+     "q": "Table dekhkar batao: 1 ka kitne pariwar kya hai?",
+     "a": "6"
+    },
+    {
+     "q": "Sahi ya galat batao: Data padhne me dhyan rakho - average ke saath range bhi dekho; warna galat nateeja nikalta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Range = sabse bada - sabse chhota aankda."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mode ________ zyada baar aane wala.",
+     "a": "sabse"
+    },
+    {
+     "q": "Sahi ya galat batao: Infographic me chitra aur numbers milkar kahani banate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -136,6 +172,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "3, 5, 5, 7, 10 ka median batao.",
@@ -149,6 +186,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek hafte ka apna padhai ka samay likho aur uska mean, median aur range nikaalo.",

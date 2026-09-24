@@ -15,18 +15,37 @@
    "text": "Application of Derivatives - board pattern: formula + method + solved example."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: application of derivatives",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Badhti (increasing) aur ghatti (decreasing) falan - dy/dx ka chinh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sthaniya adhiktam (local maximum) aur nyuntam (minimum) - first ________ test.",
+     "a": "derivative"
+    },
+    {
+     "q": "Table dekhkar batao: f'(x) = 0 aur f'' < 0 ka natija kya hai?",
+     "a": "maximum"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: sabse kam kharch, sabse bada kshetrafal, aur sabse kam samay.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: application of derivatives",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Second ________ test: f''(x) < 0 max, f''(x) > 0 min.",
+     "a": "derivative"
+    },
+    {
+     "q": "Sahi ya galat batao: Anumaan (approximation) - chhote parivartan ke liye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,17 +86,6 @@
   {
    "type": "p",
    "text": "Rate of change: dA/dt, dV/dt - sambandhit char badalte hain."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Local aur absolute max me farak?",
-    "Second derivative test likho.",
-    "Tangent ka sutra likho?",
-    "24 cm ka dhaaga se alag-alag aayat banao - sabse bada area kaun sa? 5 line."
-   ]
   },
   {
    "type": "p",
@@ -107,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Local aur absolute max me farak?",
+    "Second derivative test likho.",
+    "Tangent ka sutra likho?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Max area",
@@ -120,38 +143,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "f'(x) = 0 aur f'' < 0",
-     "maximum"
-    ],
-    [
-     "f'(x) = 0 aur f'' > 0",
-     "minimum"
-    ],
-    [
-     "f'(x) > 0",
-     "increasing"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Badh-ne-ghatne (increasing-decreasing) ka nirnay",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dy/dx > 0 hone par badhta, < 0 hone par ghatta; aavart (critical) bindu nikal kar antraal (interval) likho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Charam (maxima-minima) ke bindu",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dy/dx = 0 aur dviteey avkalan ka chinh dekhkar: < 0 uchchtam, > 0 nuntam; pehli avkalaj (derivative) pariksha bhi chalti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Nirpak (absolute) maxima-minima",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Band antraal [a, b] me charam bindu aur ans (endpoints) dono ki value nikalo - sabse bada nirpak uchchtam.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sparsh-rekha (tangent) aur abhilaamb (normal)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sparsh-rekha ki dhaal = dy/dx; abhilaamb ki dhaal = -1/(dy/dx); samikaran point-slope se likho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ekdhal falan (approximation) aur sambandh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dy = (dy/dx)dx se nikata (approximate) maan; isse (2.01)^4 jaisi ghat nikalte hain - board me aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gati sambandhi (rate of change) prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kis kshan cheez kitni tez badal rahi hai - gola (sphere), shanku (cone), ghanaab (cube) ke udaharan; dh/dt ki jagah dV/dt se jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Badh-ne-ghatne (increasing-decreasing) ka nirnay, Charam (maxima-minima) ke bindu, Nirpak (absolute) maxima-minima, Sparsh-rekha (tangent) aur abhilaamb (normal), Ekdhal falan (approximation) aur sambandh, Gati sambandhi (rate of change) prashn - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -202,23 +270,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek 10 cm ka taar se sabse bada varg banao - side nikaalo.",
-       "a": "Side = 2.5 cm."
+       "q": "Abhikathan (A): Badhti (increasing) aur ghatti (decreasing) falan - dy/dx ka chinh.\nKaaran (R): Kis kshan cheez kitni tez badal rahi hai - gola (sphere), shanku (cone), ghanaab (cube) ke udaharan; dh/dt ki jagah dV/dt se jodo.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "V = (4/3) pi r^3 - dr/dt = 2 cm/s ho to dV/dt nikaalo.",
-       "a": "dV/dt = 4 pi r^2 x 2."
+       "q": "Abhikathan (A): Sthaniya adhiktam (local maximum) aur nyuntam (minimum) - first derivative test.\nKaaran (R): dy = (dy/dx)dx se nikata (approximate) maan; isse (2.01)^4 jaisi ghat nikalte hain - board me aata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Second derivative test: f''(x) < 0 max, f''(x) > 0 min.\nKaaran (R): Vishisht (critical) bindu dhoondhne ka tarika.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Maxima ka matlab likho.",
@@ -235,46 +330,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Test: f'(x) = 0 aur f'' < 0 - maximum; f'(x) = 0 aur f'' > 0 - minimum; f'(x) > 0 - increasing",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar f'(x) = 0 aur f'' < 0 ka natija kya hai?",
-         "a": "maximum"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar f'(x) = 0 aur f'' > 0 ka natija kya hai?",
-         "a": "minimum"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Test ke aadhaar par test aur natija ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek box ka sabse bada ayatan kaise banega - soch kar likho (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "y = x^3 - 3x ka maxima/minima dhoondho.",
@@ -289,8 +346,44 @@
        "a": "dV/dt = 4 pi r^2 x 2."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Application of Derivatives",
+       "passage": "Badhti (increasing) aur ghatti (decreasing) falan - dy/dx ka chinh. Sthaniya adhiktam (local maximum) aur nyuntam (minimum) - first derivative test.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Anumaan (approximation) - chhote parivartan ke liye.",
+         "a": "Anumaan (approximation) - chhote parivartan ke liye."
+        },
+        {
+         "q": "Table ke aadhaar par batao: f'(x) = 0 aur f'' < 0 ke liye kya diya gaya hai?",
+         "a": "maximum"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek box ka sabse bada ayatan kaise banega - soch kar likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

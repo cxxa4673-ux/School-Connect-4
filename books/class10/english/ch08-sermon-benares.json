@@ -15,18 +15,37 @@
    "text": "First Flight - Prose 8"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Buddha, dukh, karuna, shanti",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gautam ________ ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam.",
+     "a": "Buddha"
+    },
+    {
+     "q": "Buddha kya hai? Apne shabdon me likho.",
+     "a": "Buddha ka updesh: karuna (compassion) aur mann ki shanti se dukh halka hota hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Yeh chapter \"life, death and peace\" par board me poochha jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Buddha, dukh, karuna, shanti",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Usne 25 saal ki umar me ghar ________ - dukh ka kaaran jaanne ke liye.",
+     "a": "chhoda"
+    },
+    {
+     "q": "Sahi ya galat batao: Kisa ko samajh aaya - mrityu sabke liye hai; dukh se bacha nahi ja sakta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Buddha ka updesh: karuna (compassion) aur mann ki shanti se dukh halka hota hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Buddha ka janm kahan hua?",
-    "Unhone gyaan kahan paya?",
-    "Kisa Gautami ko kya samajh aaya?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Buddha ka janm kahan hua?",
+    "Unhone gyaan kahan paya?",
+    "Kisa Gautami ko kya samajh aaya?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Kindness day",
@@ -123,42 +147,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Dukh",
-     "jeevan ka hissa"
-    ],
-    [
-     "Ichha",
-     "dukh ki jad"
-    ],
-    [
-     "Shanti",
-     "mann ko shaant rakhna"
-    ],
-    [
-     "Karuna",
-     "sab par daya"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -209,8 +202,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam.\nKaaran (R): Yeh chapter \"life, death and peace\" par board me poochha jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Saat saal ki tapasya ke baad usne Bodh Gaya me peepal ke ped ke neeche gyaan (enlightenment) paya.\nKaaran (R): Buddha ka updesh: karuna (compassion) aur mann ki shanti se dukh halka hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye.\nKaaran (R): Saat saal ki tapasya ke baad usne Bodh Gaya me peepal ke ped ke neeche gyaan (enlightenment) paya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Siddharth ne ghar kyun chhoda?",
@@ -227,50 +262,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Buddha ki baat: Dukh - jeevan ka hissa; Ichha - dukh ki jad; Shanti - mann ko shaant rakhna; Karuna - sab par daya",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Dukh ka matlab kya hai?",
-         "a": "jeevan ka hissa"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Ichha ka matlab kya hai?",
-         "a": "dukh ki jad"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Buddha ki baat ke aadhaar par buddha ki baat aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Kisi ek tyohaar ka mahatva likho (Buddha Purnima).",
-       "a": "Apne shabdon me likho: Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam. Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye."
-      },
-      {
-       "q": "Mann ki shanti ke 3 tarike likho.",
-       "a": "Dhyaan, sabra, madad karna."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Buddha ke updesh ka saar 100 shabdon me likho.",
@@ -281,8 +274,52 @@
        "a": "Apne shabdon me likho: Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam. Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Sermon at Benares",
+       "passage": "Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam. Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"Buddha\" shabd ka arth apne shabdon me likho.",
+         "a": "Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Yeh chapter \"life, death and peace\" par board me poochha jaata hai.",
+         "a": "Yeh chapter \"life, death and peace\" par board me poochha jaata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Dukh ke liye kya diya gaya hai?",
+         "a": "jeevan ka hissa"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kisi ek tyohaar ka mahatva likho (Buddha Purnima).",
+       "a": "Apne shabdon me likho: Gautam Buddha ka janm 563 BCE me Nepal ke ek shahriye parivar me hua - naam Siddharth Gautam. Usne 25 saal ki umar me ghar chhoda - dukh ka kaaran jaanne ke liye."
+      },
+      {
+       "q": "Mann ki shanti ke 3 tarike likho.",
+       "a": "Dhyaan, sabra, madad karna."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

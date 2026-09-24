@@ -15,12 +15,48 @@
    "text": "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kavita Bharat ke vividh roop ________ hai.",
+     "a": "dikhati"
+    },
+    {
+     "q": "Table dekhkar batao: Taj Mahal ka rajya kya hai?",
+     "a": "Uttar Pradesh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: rashtra prem, sanskriti aur ekta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kavita Bharat ke vividh roop dikhati hai."
   },
   {
    "type": "p",
    "text": "Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Himalaya, Ganga, Taj Mahal, ________ - vividhata.",
+     "a": "mandir-masjid"
+    },
+    {
+     "q": "Sahi ya galat batao: Yuvaon ka kartavya - desh ki seva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +154,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek rashtra-prateek likho.",
@@ -131,6 +168,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Bharat ka gaurav 6 line me likho.",
@@ -144,6 +182,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne kshetra ka ek darshniya sthal likho.",

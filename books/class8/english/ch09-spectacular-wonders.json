@@ -15,6 +15,26 @@
    "text": "Unit 3 - Mystery and Magic"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yeh adhyay hamein duniya ke anokhe ________ ki sair karata hai - jo prakriti aur manushya ne mil kar banaye.",
+     "a": "aashcharyon"
+    },
+    {
+     "q": "Table dekhkar batao: Great Wall ka desh kya hai?",
+     "a": "China"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj ke aashcharya: space station aur internet jaise achhe examples jo hamare samay ki kaanti (wonder) hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Yeh adhyay hamein duniya ke anokhe aashcharyon ki sair karata hai - jo prakriti aur manushya ne mil kar banaye."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Taj Mahal - safed marmar ka kamaal, jo Yamuna ke kinare dhoop ke saath rang badalta dikhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Great Wall of China - 21,000 km lambi, ________ par bani hui.",
+     "a": "pahadon"
+    },
+    {
+     "q": "Sahi ya galat batao: Colosseum (Rome) - 50,000 logon ka stadium, jahan se aaj bhi itihaas bolta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -141,6 +177,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Heritage\" ka matlab likho.",
@@ -154,6 +191,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Aashcharyon ko bachane ke 5 tarike likho.",

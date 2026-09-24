@@ -15,12 +15,44 @@
    "text": "Mera ek saathi hai jo hamesha mere saath chalta hai - mera saya!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: I have a little ________ that goes in and out with me,",
+     "a": "shadow"
+    },
+    {
+     "q": "Sahi ya galat batao: sometimes he shoots up tall, and sometimes he is so low!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "I have a little shadow that goes in and out with me,"
   },
   {
    "type": "p",
    "text": "and what can be the use of him is more than I can see."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: and what can be the use of him is ________ than I can see.",
+     "a": "more"
+    },
+    {
+     "q": "Sahi ya galat batao: The funniest thing about him is the way he likes to grow -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "When is our shadow the shortest?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines about where your shadow goes in a day.",

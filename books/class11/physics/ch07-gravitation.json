@@ -15,18 +15,37 @@
    "text": "Gravitation - concept + numerical, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: gravitation",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Derivation ke steps poore likho - final formula sahi hone par bhi steps chhootne se ank kat jaate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Newton ka ________ niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2.",
+     "a": "gravitation"
+    },
+    {
+     "q": "Table dekhkar batao: Gravitation bal ka sutra kya hai?",
+     "a": "G m1 m2 / r^2"
+    },
+    {
+     "q": "Sahi ya galat batao: Practical: GPS, mausam upgrah, TV telecast - sab isi niyam par.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "g unchai (h) par ghatta hai: g_h = g (1 - 2h/R); gehrai (depth) par bhi ghatta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: gravitation",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Kepler ke 3 niyam: (1) orbits elliptic, (2) barabar samay me barabar kshetrafal, (3) T^2 ~ a^3."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar.",
+     "a": "Gravitation"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhare (weightlessness) ka anubhav orbit me - free fall ki haalat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,17 +90,6 @@
   {
    "type": "p",
    "text": "Upgrah ki ku (total) urja rinatmak (negative) hoti hai - isi liye bandha rehta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Kepler ke 3 niyam likho.",
-    "Palan veg kya hai?",
-    "Geosthir upgrah kya hai?",
-    "Apni unchai uchhal note karo. Chand par kitni hoti? h ~ 1/g. 4 line."
-   ]
   },
   {
    "type": "p",
@@ -121,6 +135,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kepler ke 3 niyam likho.",
+    "Palan veg kya hai?",
+    "Geosthir upgrah kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Jump measure",
@@ -134,42 +157,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Sutra, ikai aur mahatvapurn results",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Gravitation bal",
-     "G m1 m2 / r^2"
-    ],
-    [
-     "g (dharti)",
-     "GM/R^2"
-    ],
-    [
-     "Palan veg",
-     "sqrt(2gR)"
-    ],
-    [
-     "Orbital veg",
-     "sqrt(GM/r)"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har numerical me \"Given / To find / Formula / Solution / Answer with unit\" likho. Aarekh pencil se, label ke saath. Derivations me har step ka kaaran likho."
+   "type": "h3",
+   "text": "Newton ka gurutvakarshan niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "F = G m1 m2 / r^2, G = 6.67 x 10^-11 N m^2/kg^2 - yeh universal hai, dono vastuon ke beech aakarshann.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gurutvakarshan tivrata (g)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "g = GM/R^2; unchai par g ghatta hai (g_h = g(1 - 2h/R)), gehrai me bhi ghatta hai (g_d = g(1 - d/R)); dharatal par sabse zyada.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kepler ke teen niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "1) Kshetriya niyam: barabar samay me barabar area (L sanrakshit). 2) T^2 proportional a^3. 3) Upagrah ke path ellipse hote hain - sooraj ek focus par.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Upagrah ki chaal aur bhagwan (orbital) chaal",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Orbital velocity v_o = sqrt(GM/r) = sqrt(gR^2/r); bhagwan (escape) velocity v_e = sqrt(2gR) = 11.2 km/s prithvi ke liye.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Prabhaavi (geostationary) upagrah",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "24 ghante ka aavartan, prithvi ke ghoomne ki disha me, unchai ~35,786 km - isse satellite TV aur mausam ke prashn hote hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Urja aur bhaarheenata",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Upagrah ki kul urja = -GMm/2r (rinatmak); bhaarheenata free fall ka anubhav hai - bal lagta hai par abhilamb bal nahi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Newton ka gurutvakarshan niyam, Gurutvakarshan tivrata (g), Kepler ke teen niyam, Upagrah ki chaal aur bhagwan (orbital) chaal, Prabhaavi (geostationary) upagrah, Urja aur bhaarheenata - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -220,19 +284,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Dharti par palan veg ka sutra se maan nikaalo (M = 6 x 10^24 kg, R = 6.4 x 10^6 m).",
-       "a": "v = 11.2 km/s (lagbhag)."
+       "q": "Abhikathan (A): Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2.\nKaaran (R): 24 ghante ka aavartan, prithvi ke ghoomne ki disha me, unchai ~35,786 km - isse satellite TV aur mausam ke prashn hote hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar.\nKaaran (R): 3) Upagrah ke path ellipse hote hain - sooraj ek focus par.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Gravitation tvaran g = GM/R^2; dharti par 9.8 m/s^2, chand par lagbhag 1.6 m/s^2.\nKaaran (R): g unchai (h) par ghatta hai: g_h = g (1 - 2h/R); gehrai (depth) par bhi ghatta hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Gravitation bal kaisa bal hai?",
@@ -249,62 +344,70 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Gravitation bal - G m1 m2 / r^2; g (dharti) - GM/R^2; Palan veg - sqrt(2gR); Orbital veg - sqrt(GM/r)",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Gravitation bal ka sutra kya hai?",
-         "a": "G m1 m2 / r^2"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar g (dharti) ka sutra kya hai?",
-         "a": "GM/R^2"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Chand par hamara bhaar kam kyun hota hai - 4 line likho.",
-       "a": "g kam hai, mass wahi."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "Dharti par palan veg ka sutra se maan nikaalo (M = 6 x 10^24 kg, R = 6.4 x 10^6 m).",
        "a": "v = 11.2 km/s (lagbhag)."
       },
       {
-       "q": "Kepler ke doosre niyam se samjhao ki upgrah ki chaal badalti kyun hai.",
-       "a": "Kendra ke paas tez, door dheemi."
-      },
-      {
        "q": "Upgrah ke upyog 5 likho.",
        "a": "Mausam, GPS, TV, internet, vaigyanik adhyayan."
       }
      ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kepler ke doosre niyam se samjhao ki upgrah ki chaal badalti kyun hai.",
+       "a": "Kendra ke paas tez, door dheemi."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Gravitation",
+       "passage": "Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2. Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"gravitation\" shabd ka arth apne shabdon me likho.",
+         "a": "Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upgrah ki ku (total) urja rinatmak (negative) hoti hai - isi liye bandha rehta hai.",
+         "a": "Upgrah ki ku (total) urja rinatmak (negative) hoti hai - isi liye bandha rehta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Gravitation bal ke liye kya diya gaya hai?",
+         "a": "G m1 m2 / r^2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chand par hamara bhaar kam kyun hota hai - 4 line likho.",
+       "a": "g kam hai, mass wahi."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

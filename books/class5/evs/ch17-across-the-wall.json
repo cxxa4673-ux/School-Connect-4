@@ -11,8 +11,36 @@
  "chapterTitle": "Across the Wall",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ deewar ke us paar dekhte hain - doosre ilaake ka mahaul, bhasha aur khana alag hota hai.",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Deewar sirf farsh nahi banati - soch ki deewar bhi banati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Deewar ke us paar kya hai? Chalo dekhte hain!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Deewar ke aar-paar logon me ________ zaroori hai - isi se dost bante hain aur jhagde kam hote hain.",
+     "a": "baat-cheet"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -90,6 +118,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Deewar ke paas rehne wale log kaise milte hain?",
@@ -103,6 +132,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Deewar todna\" par 4 line likho.",

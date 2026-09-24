@@ -19,6 +19,28 @@
    "text": "Mohan the milkman had a big cow called Lakshmi."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-pets-farm.jpg",
+   "caption": "Ghar ke janvar - gaay, bakri aur murge.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mohan the ________ had a big cow called Lakshmi.",
+     "a": "milkman"
+    },
+    {
+     "q": "Sahi ya galat batao: Mohan thanked the children and said sorry for the trouble.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "One day Lakshmi walked into the school gate and stopped near the playground."
   },
@@ -29,6 +51,22 @@
   {
    "type": "p",
    "text": "The teacher said, \"Do not shout. Animals get scared.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ shouted and waved sticks, but the cow did not move.",
+     "a": "Children"
+    },
+    {
+     "q": "Sahi ya galat batao: \"She was only thirsty!\" said Rita.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -45,12 +83,6 @@
   {
    "type": "p",
    "text": "Mohan thanked the children and said sorry for the trouble."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-pets-farm.jpg",
-   "caption": "Ghar ke janvar - gaay, bakri aur murge.",
-   "frac": 0.86
   },
   {
    "type": "qbox",
@@ -116,6 +148,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the cow not move?",
@@ -129,6 +162,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 5 lines on how we should treat street animals.",

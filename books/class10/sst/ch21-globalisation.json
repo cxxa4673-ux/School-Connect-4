@@ -15,18 +15,37 @@
    "text": "Part D - Economics"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: globalisation, MNC, WTO, LPG",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Globalisation matlab deshon ke beech vyapar aur nivesh ka judna - duniya ek bazaar ban gayi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ matlab deshon ke beech vyapar aur nivesh ka judna - duniya ek bazaar ban gayi.",
+     "a": "Globalisation"
+    },
+    {
+     "q": "Table dekhkar batao: Fayda ka udaharan kya hai?",
+     "a": "sasta mobile, IT jobs"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me IT, pharma aur auto-parts ne global bazaar me jagah banayi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: globalisation, MNC, WTO, LPG",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: MNC (________ corporation) apna kaam kaee deshon me failati hai - sasta shram aur bazaar dhoondhkar.",
+     "a": "multinational"
+    },
+    {
+     "q": "Sahi ya galat batao: WTO deshon ke vyapar ke niyam banata hai - par amir deshon ka daba bhi hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,17 +86,6 @@
   {
    "type": "p",
    "text": "Bharat me IT, pharma aur auto-parts ne global bazaar me jagah banayi."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Globalisation kya hai?",
-    "MNC kya karti hai?",
-    "LPG ke 3 ang likho.",
-    "Apne ghar ke 5 videshi brand aur 5 bharatiya brand likho. Kaun sa behter lagta hai aur kyun?"
-   ]
   },
   {
    "type": "p",
@@ -99,6 +113,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Globalisation kya hai?",
+    "MNC kya karti hai?",
+    "LPG ke 3 ang likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Global brand",
@@ -116,34 +139,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Fayda",
-     "sasta mobile, IT jobs"
-    ],
-    [
-     "Nuksaan",
-     "chhote udyog band, asuraksha"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -185,13 +185,51 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek MNC ka naam likho.",
-       "a": "Coca-Cola, Toyota, Infosys (bharatiya bhi)."
+       "q": "Abhikathan (A): Globalisation matlab deshon ke beech vyapar aur nivesh ka judna - duniya ek bazaar ban gayi.\nKaaran (R): Nuksaan: chhote udyog par daba, kaam me asuraksha, aur saanskrtik prabhav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
+      {
+       "q": "Abhikathan (A): 1991 me Bharat ne udarikaran (LPG - liberalisation, privatisation, globalisation) apnaya.\nKaaran (R): WTO deshon ke vyapar ke niyam banata hai - par amir deshon ka daba bhi hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): MNC (multinational corporation) apna kaam kaee deshon me failati hai - sasta shram aur bazaar dhoondhkar.\nKaaran (R): 1991 me Bharat ne udarikaran (LPG - liberalisation, privatisation, globalisation) apnaya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
       {
        "q": "Local udyog ko kya khatra hai?",
        "a": "Videshi saste maal se muqabla."
@@ -199,8 +237,18 @@
      ]
     },
     {
-     "name": "Section C. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Ek MNC ka naam likho.",
+       "a": "Coca-Cola, Toyota, Infosys (bharatiya bhi)."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Globalisation ke 3 fayde aur 3 nuksaan likho.",
@@ -211,8 +259,38 @@
        "a": "Skill, technology, export, local brand, mazdoor suraksha."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Globalisation and the Indian Economy",
+       "passage": "Globalisation matlab deshon ke beech vyapar aur nivesh ka judna - duniya ek bazaar ban gayi. MNC (multinational corporation) apna kaam kaee deshon me failati hai - sasta shram aur bazaar dhoondhkar.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"globalisation\" shabd ka arth apne shabdon me likho.",
+         "a": "Globalisation matlab deshon ke beech vyapar aur nivesh ka judna - duniya ek bazaar ban gayi."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat me IT, pharma aur auto-parts ne global bazaar me jagah banayi.",
+         "a": "Bharat me IT, pharma aur auto-parts ne global bazaar me jagah banayi."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Fayda ke liye kya diya gaya hai?",
+         "a": "sasta mobile, IT jobs"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

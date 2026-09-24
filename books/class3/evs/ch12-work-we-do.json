@@ -122,6 +122,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do kaam batao jo tum ghar me karte ho.",
@@ -135,6 +136,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisi ek kaam karne wale ki madad ke baare me 3 line likho.",

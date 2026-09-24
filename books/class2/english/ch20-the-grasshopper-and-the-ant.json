@@ -19,6 +19,22 @@
    "text": "It was summer. A grasshopper sang all day on a leaf."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A ________ sang all day on a leaf.",
+     "a": "grasshopper"
+    },
+    {
+     "q": "Sahi ya galat batao: From that day, the grasshopper worked every morning and sang every evening.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "An ant was busy carrying food to her home."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "\"I am storing food for the rainy days,\" said the ant. \"You should do the same.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: An ant was busy ________ food to her home.",
+     "a": "carrying"
+    },
+    {
+     "q": "Sahi ya galat batao: The grasshopper had nothing to eat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the ant work in summer?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write why we should do our work on time.",

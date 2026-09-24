@@ -15,18 +15,37 @@
    "text": "Limits and Derivatives - concept, formula aur solved examples ke saath."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: limits and derivatives",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Seema (limit) ________ hai ki phalan kisi bindu ke paas kis maan ke aa raha hai.",
+     "a": "batati"
+    },
+    {
+     "q": "Table dekhkar batao: x^n ka avkalaj kya hai?",
+     "a": "n x^(n-1)"
+    },
+    {
+     "q": "Sahi ya galat batao: Graaf par avkalaj dhalan (slope) batata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Anishchit roop (0/0, infinity/infinity) ho to saralikaran ya sugandhan (rationalisation) karo."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: limits and derivatives",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Vishesh limits: lim (x -> 0) sin x / x = 1; lim (x -> 0) (e^x - 1)/x = 1."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Left-hand aur ________ limit barabar ho to limit hoti hai.",
+     "a": "right-hand"
+    },
+    {
+     "q": "Sahi ya galat batao: Avkalaj ka upyog: veg (velocity) = sthaan ka avkalaj; tvaran = veg ka avkalaj.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +90,6 @@
   {
    "type": "p",
    "text": "Jod-ghatav: alag-alag avkalaj; guna: product rule; bhaag: quotient rule."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Limit aur avkalaj me sambandh?",
-    "d/dx (x^5) = ?",
-    "Derivative ka bhaotik matlab?"
-   ]
   },
   {
    "type": "p",
@@ -114,6 +129,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Limit aur avkalaj me sambandh?",
+    "d/dx (x^5) = ?",
+    "Derivative ka bhaotik matlab?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Speed graph",
@@ -127,42 +151,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "x^n",
-     "n x^(n-1)"
-    ],
-    [
-     "sin x",
-     "cos x"
-    ],
-    [
-     "cos x",
-     "-sin x"
-    ],
-    [
-     "e^x",
-     "e^x"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Seema (limit) ka vichar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "limit x -> a f(x) ka matlab: x, a ke paas jaaye to f(x) kis or badhta hai; a par f ki value maayne nahi rakhti.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Seema nikalne ke niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "x = a rakh kar pehle try karo; 0/0 na ho to kaam khatam; algebra se factorization ya rationalization se saral karo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Deeksh (standard) seemayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "lim (sin x)/x = 1 (x -> 0); lim (1 - cos x)/x^2 = 1/2; lim (e^x - 1)/x = 1; lim (1 + 1/n)^n = e.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bayi (left) aur daayi (right) seema",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "x -> a- aur x -> a+ alag-alag; dono barabar ho tabhi seema hoti hai - warna seema nahi hoti (square bracket function).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sattat (continuity)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "f, x = a par satat hai agar f(a) nirupit ho, seema ho aur dono barabar ho; isse \"k ka maan nikalo\" wale prashn hote hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Avkalaj (derivative) aur uski paribhasha",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "f'(x) = lim (f(x + h) - f(x))/h; sparsh-rekha (tangent) ki dhaal; pehle siddhant (first principle) se nikalna poochha jata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Deeksh falan ke avkalaj",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "d/dx (x^n) = n x^(n-1); sin, cos, tan, e^x, log x ke avkalaj; yojna (chain) niyam - andar ka falan bhi avakalit karo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Seema (limit) ka vichar, Seema nikalne ke niyam, Deeksh (standard) seemayein, Bayi (left) aur daayi (right) seema, Sattat (continuity), Avkalaj (derivative) aur uski paribhasha - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -213,35 +288,54 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "lim (x -> 3) (x^2 - 9)/(x - 3) nikaalo.",
-       "a": "x + 3 -> 6."
+       "q": "Abhikathan (A): Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai.\nKaaran (R): f'(x) = lim (f(x + h) - f(x))/h; sparsh-rekha (tangent) ki dhaal; pehle siddhant (first principle) se nikalna poochha jata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "f(x) = x^2 + 3x ka avkalaj pehle siddhant se nikaalo.",
-       "a": "f'(x) = 2x + 3."
+       "q": "Abhikathan (A): Left-hand aur right-hand limit barabar ho to limit hoti hai.\nKaaran (R): Graaf par avkalaj dhalan (slope) batata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "s = 5t^2 + 2t ho to t = 2 par veg aur tvaran nikaalo.",
-       "a": "v = 10t + 2 = 22; a = 10."
+       "q": "Abhikathan (A): Limit ke niyam: jod, ghatav, guna aur bhaag me alag-alag lagte hain.\nKaaran (R): Jod-ghatav: alag-alag avkalaj; guna: product rule; bhaag: quotient rule.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Limit ki paribhasha likho.",
        "a": "Phalan ka nazdeeki maan."
-      },
-      {
-       "q": "d/dx (5x^4) likho.",
-       "a": "20x^3."
       },
       {
        "q": "Avkalaj ka geometric matlab?",
@@ -250,46 +344,18 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Phalan: x^n - n x^(n-1); sin x - cos x; cos x - -sin x; e^x - e^x",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar x^n ka avkalaj kya hai?",
-         "a": "n x^(n-1)"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar sin x ka avkalaj kya hai?",
-         "a": "cos x"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Phalan ke aadhaar par phalan aur avkalaj ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Graaf par dhalan (slope) ko dikhao - ek rekha ka example.",
-       "a": "Apne shabdon me likho: Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai. Left-hand aur right-hand limit barabar ho to limit hoti hai."
+       "q": "d/dx (5x^4) likho.",
+       "a": "20x^3."
       }
      ]
     },
     {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "lim (x -> 3) (x^2 - 9)/(x - 3) nikaalo.",
@@ -304,8 +370,44 @@
        "a": "v = 10t + 2 = 22; a = 10."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Limits and Derivatives",
+       "passage": "Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai. Left-hand aur right-hand limit barabar ho to limit hoti hai.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: f'(x) = lim (f(x + h) - f(x))/h; sparsh-rekha (tangent) ki dhaal; pehle siddhant (first pr",
+         "a": "f'(x) = lim (f(x + h) - f(x))/h; sparsh-rekha (tangent) ki dhaal; pehle siddhant (first principle) se nikalna poochha jata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: x^n ke liye kya diya gaya hai?",
+         "a": "n x^(n-1)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Graaf par dhalan (slope) ko dikhao - ek rekha ka example.",
+       "a": "Apne shabdon me likho: Seema (limit) batati hai ki phalan kisi bindu ke paas kis maan ke aa raha hai. Left-hand aur right-hand limit barabar ho to limit hoti hai."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

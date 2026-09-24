@@ -11,12 +11,44 @@
  "chapterTitle": "Like Father, Like Daughter",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke ek gaon me Laxmi rehti thi.",
+     "a": "Rajasthan"
+    },
+    {
+     "q": "Sahi ya galat batao: Ek din camp me usne kaha, \"Main kheti kar sakti hoon.\" Ab wo khud fasal ugati hai aur doosri ladkiyon ko bhi sikhati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Papa ki tarah beti - aur ek din beti ne gaon ki soch badal di!"
   },
   {
    "type": "p",
    "text": "Rajasthan ke ek gaon me Laxmi rehti thi. Uske papa kheti karte the."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Laxmi unke saath khet jaa kar paani deti aur pashu ________ le jaati.",
+     "a": "charane"
+    },
+    {
+     "q": "Sahi ya galat batao: Gaon me kaha jaata tha ki ladkiyan kheti nahi kar sakti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -94,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Laxmi kis rajya ki rehne wali hai?",
@@ -107,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kisi ek aisi mahila/behen ke baare me likho jisne kuch naya kiya. 4 line.",

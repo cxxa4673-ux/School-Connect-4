@@ -15,18 +15,37 @@
    "text": "Footprints without Feet - 5 & 6"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: invisible, curiosity, hard work, science",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "\"Footprints without Feet\" - ek scientist Griffin ne dawa se khud ko adrishya (invisible) kar liya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Footprints without Feet\" - ek scientist Griffin ne dawa se khud ko adrishya (________) kar liya.",
+     "a": "invisible"
+    },
+    {
+     "q": "Table dekhkar batao: Footprints ka nayak kya hai?",
+     "a": "Griffin"
+    },
+    {
+     "q": "Sahi ya galat batao: Uske teen gun: curiosity, mehnat, aur himmat - yahi scientist banate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: invisible, curiosity, hard work, science",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Usne ek ________ ka paisa chura liya - chori aur maar-peet ki.",
+     "a": "dukaandaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne 22 nayi cheezein khoji; uske sah-karyakarta (team) ne mRNA ki khoj me madad ki.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Usne 22 nayi cheezein khoji; uske sah-karyakarta (team) ne mRNA ki khoj me madad ki."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Griffin ne kya kiya?",
-    "Adrishya hone ke baad bhi kaise pakda gaya?",
-    "Richard ke teen gun likho."
-   ]
   },
   {
    "type": "p",
@@ -102,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Griffin ne kya kiya?",
+    "Adrishya hone ke baad bhi kaise pakda gaya?",
+    "Richard ke teen gun likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Collection",
@@ -118,34 +142,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Footprints",
-     "Griffin"
-    ],
-    [
-     "Scientist",
-     "Richard Ebright"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -196,8 +197,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): \"Footprints without Feet\" - ek scientist Griffin ne dawa se khud ko adrishya (invisible) kar liya.\nKaaran (R): Usne 22 nayi cheezein khoji; uske sah-karyakarta (team) ne mRNA ki khoj me madad ki.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Usne ek dukaandaar ka paisa chura liya - chori aur maar-peet ki.\nKaaran (R): Uske teen gun: curiosity, mehnat, aur himmat - yahi scientist banate hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ant me wo pakda gaya - adrishya hone se bhi wo bacha nahi paaya.\nKaaran (R): Sabak: shakti ka galat istemal apne hi liye khatra hota hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Griffin ne chori kyun ki?",
@@ -214,22 +257,8 @@
      ]
     },
     {
-     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apna ek sapna likho aur uske liye 3 kadam likho.",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      },
-      {
-       "q": "Science hamare jeevan me kaise madad karti hai - 5 line.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Griffin ke galat kaam ka ant kaisa hua - 100 shabdon me likho.",
@@ -240,8 +269,52 @@
        "a": "Chhote kaam se bada; curiosity aur mehnat."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Footprints without Feet & The Making of a Scientist",
+       "passage": "\"Footprints without Feet\" - ek scientist Griffin ne dawa se khud ko adrishya (invisible) kar liya. Usne ek dukaandaar ka paisa chura liya - chori aur maar-peet ki.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"invisible\" shabd ka arth apne shabdon me likho.",
+         "a": "\"Footprints without Feet\" - ek scientist Griffin ne dawa se khud ko adrishya (invisible) kar liya."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Uske teen gun: curiosity, mehnat, aur himmat - yahi scientist banate hain.",
+         "a": "Uske teen gun: curiosity, mehnat, aur himmat - yahi scientist banate hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Footprints ke liye kya diya gaya hai?",
+         "a": "Griffin"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apna ek sapna likho aur uske liye 3 kadam likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Science hamare jeevan me kaise madad karti hai - 5 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

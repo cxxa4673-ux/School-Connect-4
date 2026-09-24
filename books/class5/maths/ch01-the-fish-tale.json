@@ -11,8 +11,40 @@
  "chapterTitle": "The Fish Tale",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ mandi me machhli kilo ke hisaab se bikti hai.",
+     "a": "Machhli"
+    },
+    {
+     "q": "Table dekhkar batao: Sardine ka lambai kya hai?",
+     "a": "10 cm"
+    },
+    {
+     "q": "Sahi ya galat batao: Machhliyan alag-alag aakaar ki hoti hain - chhoti sardine 10 cm, badi whale 30 metre tak!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Machhli wale bazaar me kitna bada hisaab chalta hai - wazan, keemat, raftaar!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek kilo ________ ka daam 120 rupaye ho to 5 kg ke 600 rupaye.",
+     "a": "machhli"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -129,6 +161,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "10,00,000 ko kya kehte hain?",
@@ -142,6 +175,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Machhli wale ki subah ki bikri ki table banao - 5 entry: wazan aur daam.",

@@ -15,12 +15,46 @@
    "text": "Bandar Gaya Khet Me Bhaag (Kavita) - kavita | padho, samjho aur khush ho jao."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-monkey.jpg",
+   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bandar ________ (field) me bhaagta hai.",
+     "a": "khet"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: kheti, mehnat aur hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bandar khet (field) me bhaagta hai."
   },
   {
    "type": "p",
    "text": "Khet me sabziyan aur fasal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Bandar ki shararat (mischief) - hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,12 +67,6 @@
   {
    "type": "p",
    "text": "Vishay: kheti, mehnat aur hasya."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-monkey.jpg",
-   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -119,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -132,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -145,6 +175,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

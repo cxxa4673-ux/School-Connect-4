@@ -15,6 +15,22 @@
    "text": "Raja poochhta hai - mera uttaradhikari kaun banega?"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He ________ his sons and gave each a grain of rice.",
+     "a": "called"
+    },
+    {
+     "q": "Sahi ya galat batao: The king smiled and made him the next Ningthou - for a good ruler grows what he is given.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Long ago in Manipur there was a wise king called Ningthou. He had three sons."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "He called his sons and gave each a grain of rice. \"Keep it safely for one year,\" he said."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Keep it ________ for one year,\" he said.",
+     "a": "safely"
+    },
+    {
+     "q": "Sahi ya galat batao: After one year the third son came with a whole basket of rice and said, \"Your grain has become many.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -106,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the king give a grain of rice?",
@@ -119,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "If you were given one seed, what would you do with it? 4 lines.",

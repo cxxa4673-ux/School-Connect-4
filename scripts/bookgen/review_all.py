@@ -28,10 +28,20 @@ def main():
         rel = os.path.relpath(d, ROOT)
         m = json.load(open(man, encoding='utf-8'))
         listed = m.get('chapters', [])
-        found = sorted(f for f in os.listdir(d) if f.startswith('ch') and f.endswith('.json'))
+        found = sorted(f for f in os.listdir(d) if f.endswith('.json')
+                       and (f.startswith('ch') or f.startswith('bx')))
+        def _exists(q):
+            if os.path.isabs(q):
+                return os.path.exists(q)
+            return (os.path.exists(os.path.join(ROOT, q))
+                    or os.path.exists(os.path.join(d, q)))
+
+        missing = [os.path.basename(q) for q in listed if not _exists(q)]
+        if missing:
+            problems.append('%s: manifest lists missing file(s) %s'
+                            % (rel, ', '.join(missing[:3])))
         stale = sorted(f for f in os.listdir(d) if f.startswith('stale-'))
-        pdfs = [f for f in glob.glob(os.path.join(d, '*.pdf'))
-                if not os.path.basename(f).startswith(('stale', 'ch'))]
+        pdfs = [f for f in glob.glob(os.path.join(d, '*.pdf')) if not os.path.basename(f).startswith('stale')]
         if not pdfs:
             problems.append('%s: PDF missing' % rel)
             continue
@@ -54,7 +64,8 @@ def main():
                 problems.append('%s/%s: non-cp1252 %s' % (rel, f, ''.join(bad)))
             if 'Accept ' in txt:
                 problems.append('%s/%s: placeholder answer' % (rel, f))
-        if nums != list(range(1, len(nums) + 1)):
+        main_nums = [n for n in nums if isinstance(n, int) and n < 90]   # 90/91 = end matter
+        if main_nums != list(range(1, len(main_nums) + 1)):
             problems.append('%s: chapterNo kram galat %s' % (rel, nums[:6]))
         if len(titles) != len(set(titles)):
             dupes = sorted({t for t in titles if titles.count(t) > 1})

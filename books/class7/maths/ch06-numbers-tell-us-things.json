@@ -11,12 +11,48 @@
  "chapterTitle": "Numbers Tell Us Things (Number Play)",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Data jama karne ke baad usse ________ ke jawaab milte hain.",
+     "a": "sawaalon"
+    },
+    {
+     "q": "data kya hai? Apne shabdon me likho.",
+     "a": "Jeev-vividhta, vaayu tatha mausam ka data har jagah istemaal hota hai."
+    },
+    {
+     "q": "Table dekhkar batao: 2, 4, 6, 8, 10 ka mean kya hai?",
+     "a": "6"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Aankde bolte hain - data ko padho, grap banao!"
   },
   {
    "type": "p",
    "text": "Data jama karne ke baad usse sawaalon ke jawaab milte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me chitra se sankhya dikhate hain; bar graph me patti ki unchai se.",
+     "a": "Pictograph"
+    },
+    {
+     "q": "Sahi ya galat batao: Mode = sabse zyada baar aane wala.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -124,6 +160,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Mean nikaalne ka formula likho.",
@@ -137,6 +174,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek hafte ka apna paani peene ka data likho aur mean nikaalo.",

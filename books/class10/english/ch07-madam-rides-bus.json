@@ -15,18 +15,37 @@
    "text": "First Flight - Prose 7"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: curiosity, journey, freedom, sensitivity",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Valli ek 8 saal ki ladki thi - uski sabse badi ________ bus me safar karne ki thi.",
+     "a": "icchha"
+    },
+    {
+     "q": "Table dekhkar batao: Bus me chadhna ka valli ka bhav kya hai?",
+     "a": "khushi"
+    },
+    {
+     "q": "Sahi ya galat batao: Yeh chapter board me \"growing up aur curiosity\" ke liye padha jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: curiosity, journey, freedom, sensitivity",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din ________ bus me chadh gayi.",
+     "a": "chhupkar"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani batati hai - bachche ki pehli azaadi aur anubhav ki keemat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Kahani batati hai - bachche ki pehli azaadi aur anubhav ki keemat."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Valli ki icchha kya thi?",
-    "Usne paise kaise jama kiye?",
-    "Ant me wo udaas kyun hui?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Valli ki icchha kya thi?",
+    "Usne paise kaise jama kiye?",
+    "Ant me wo udaas kyun hui?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "First trip",
@@ -122,42 +146,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Bus me chadhna",
-     "khushi"
-    ],
-    [
-     "Duniya dekhna",
-     "hairani"
-    ],
-    [
-     "\"Madam\" sunna",
-     "gussa"
-    ],
-    [
-     "Gauv ki maut",
-     "dukh"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -208,8 +201,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi.\nKaaran (R): Yeh chapter board me \"growing up aur curiosity\" ke liye padha jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi.\nKaaran (R): Kahani batati hai - bachche ki pehli azaadi aur anubhav ki keemat.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bus me usne duniya dekhi - khete, nadi, pahaad, aur musafiron ki baatein.\nKaaran (R): Ek budhi aurat ne usse \"Madam\" kaha - Valli ko bura laga.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Valli ne apna plan kaise banaya?",
@@ -226,50 +261,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Ghatna: Bus me chadhna - khushi; Duniya dekhna - hairani; \"Madam\" sunna - gussa; Gauv ki maut - dukh",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Bus me chadhna ka valli ka bhav kya hai?",
-         "a": "khushi"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Duniya dekhna ka valli ka bhav kya hai?",
-         "a": "hairani"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Ghatna ke aadhaar par ghatna aur valli ka bhav ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Bachche ko akela safar karne dena chahiye ya nahi - 5 line.",
-       "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
-      },
-      {
-       "q": "Curiosity kya hai? Ek udaharan do.",
-       "a": "Nayi cheez jaanne ki chah."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Valli ka charitran 100 shabdon me likho.",
@@ -280,8 +273,48 @@
        "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Madam Rides the Bus",
+       "passage": "Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Yeh chapter board me \"growing up aur curiosity\" ke liye padha jaata hai.",
+         "a": "Yeh chapter board me \"growing up aur curiosity\" ke liye padha jaata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Bus me chadhna ke liye kya diya gaya hai?",
+         "a": "khushi"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bachche ko akela safar karne dena chahiye ya nahi - 5 line.",
+       "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
+      },
+      {
+       "q": "Curiosity kya hai? Ek udaharan do.",
+       "a": "Nayi cheez jaanne ki chah."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

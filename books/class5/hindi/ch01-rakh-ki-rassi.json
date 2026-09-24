@@ -15,6 +15,22 @@
    "text": "Rakh ki Rassi (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek chatur vyakti ________ (ash) se rassi (rope) banane ki baat karta hai.",
+     "a": "rakh"
+    },
+    {
+     "q": "Sahi ya galat batao: Hasya (humour) aur vyang (satire) dono is kahani me.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ek chatur vyakti rakh (ash) se rassi (rope) banane ki baat karta hai."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Buddhi (cleverness) se bade se bada kaam ho jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Raja ki shart - rassi ________ par inaam, warna saza.",
+     "a": "banane"
+    },
+    {
+     "q": "Sahi ya galat batao: Raja ko apni galti samajh aati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Vyang ka matlab likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek shart banao jo dost poora kar sake - likho.",

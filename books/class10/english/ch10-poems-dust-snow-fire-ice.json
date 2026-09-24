@@ -15,18 +15,37 @@
    "text": "First Flight - Poems"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: symbol, imagery, rhyme, message",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "\"Dust of Snow\" - Robert Frost: ek kaale ped (hemlock) se barf ke kan gire aur kauve ne udaan bhari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Is ________ si ghatna ne kavi ka din badal diya - udaasi door ho gayi.",
+     "a": "chhoti"
+    },
+    {
+     "q": "Table dekhkar batao: Dust of Snow ka symbol kya hai?",
+     "a": "kaala ped + kaala kauva"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"symbolism\" aur \"message\" poochha jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: symbol, imagery, rhyme, message",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________: chhoti si achhi baat se bhi mann badal jaata hai.",
+     "a": "Sandesh"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita padhte waqt dohrao (rhyme) aur chitr (imagery) dhyan do.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Kavita padhte waqt dohrao (rhyme) aur chitr (imagery) dhyan do."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Kavi ka din kaise badla?",
-    "\"Fire and Ice\" me aag ka symbol kya hai?",
-    "Dono kavitaon ka saanjha vishay?"
-   ]
   },
   {
    "type": "p",
@@ -102,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavi ka din kaise badla?",
+    "\"Fire and Ice\" me aag ka symbol kya hai?",
+    "Dono kavitaon ka saanjha vishay?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Mood change",
@@ -118,34 +142,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Dust of Snow",
-     "kaala ped + kaala kauva"
-    ],
-    [
-     "Fire and Ice",
-     "aag aur barf"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -196,8 +197,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): \"Dust of Snow\" - Robert Frost: ek kaale ped (hemlock) se barf ke kan gire aur kauve ne udaan bhari.\nKaaran (R): Board me \"symbolism\" aur \"message\" poochha jaata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Is chhoti si ghatna ne kavi ka din badal diya - udaasi door ho gayi.\nKaaran (R): Kavita padhte waqt dohrao (rhyme) aur chitr (imagery) dhyan do.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sandesh: chhoti si achhi baat se bhi mann badal jaata hai.\nKaaran (R): \"Fire and Ice\" - Robert Frost: duniya ka ant aag (ichha, gussa) se ya barf (nafrat, thandak) se hoga.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"Dust of Snow\" ka sandesh?",
@@ -214,22 +257,8 @@
      ]
     },
     {
-     "name": "Section C. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apni ek 4-line kavita likho - kisi ek chhoti cheez par.",
-       "a": "Apne shabdon me likho: \"Dust of Snow\" - Robert Frost: ek kaale ped (hemlock) se barf ke kan gire aur kauve ne udaan bhari. Is chhoti si ghatna ne kavi ka din badal diya - udaasi door ho gayi."
-      },
-      {
-       "q": "\"Dust of Snow\" me imagery ki 2 line likho.",
-       "a": "Kaala kauva, barf ka dust."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "\"Fire and Ice\" ka saar 100 shabdon me likho.",
@@ -240,8 +269,48 @@
        "a": "Chhote chinh me bade vichaar."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Poems: Dust of Snow, Fire and Ice",
+       "passage": "\"Dust of Snow\" - Robert Frost: ek kaale ped (hemlock) se barf ke kan gire aur kauve ne udaan bhari. Is chhoti si ghatna ne kavi ka din badal diya - udaasi door ho gayi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"symbolism\" aur \"message\" poochha jaata hai.",
+         "a": "Board me \"symbolism\" aur \"message\" poochha jaata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Dust of Snow ke liye kya diya gaya hai?",
+         "a": "kaala ped + kaala kauva"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni ek 4-line kavita likho - kisi ek chhoti cheez par.",
+       "a": "Apne shabdon me likho: \"Dust of Snow\" - Robert Frost: ek kaale ped (hemlock) se barf ke kan gire aur kauve ne udaan bhari. Is chhoti si ghatna ne kavi ka din badal diya - udaasi door ho gayi."
+      },
+      {
+       "q": "\"Dust of Snow\" me imagery ki 2 line likho.",
+       "a": "Kaala kauva, barf ka dust."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

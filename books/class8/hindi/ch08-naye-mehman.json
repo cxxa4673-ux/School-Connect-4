@@ -15,12 +15,44 @@
    "text": "Naye Mehman (Ekanki) - ekanki | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ghar me naye ________ (guest) ka aana - ekanki.",
+     "a": "mehman"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: atithi satkar aur samajik jeevan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ghar me naye mehman (guest) ka aana - ekanki."
   },
   {
    "type": "p",
    "text": "Mehman ke saath vyavhaar aur seva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mehman ke saath ________ aur seva.",
+     "a": "vyavhaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Ekanki me samvad (dialogue) aur patra.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

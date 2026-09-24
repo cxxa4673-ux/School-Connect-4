@@ -15,12 +15,48 @@
    "text": "Sankhyaon ke puzzle, cryptarithm aur Fibonacci!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan.",
+     "a": "Cryptarithm"
+    },
+    {
+     "q": "Table dekhkar batao: 3 ka kis liye kya hai?",
+     "a": "ankon ka jod 3 se"
+    },
+    {
+     "q": "Sahi ya galat batao: Puzzle hal karne ke liye tark (logic) aur system ka istemaal karo - seedha andaaza nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan."
   },
   {
    "type": "p",
    "text": "Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13... har number pehle do ka jod hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ anukram: 1, 1, 2, 3, 5, 8, 13...",
+     "a": "Fibonacci"
+    },
+    {
+     "q": "Sahi ya galat batao: Sankhyaon ke jadu: kisi 2-ank wali sankhya ko ulta karke jodne par 9, 99 ya 1089 jaise jawaab aate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -128,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "9 se vibhajya hone ka niyam likho.",
@@ -141,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apna ek number puzzle banao aur uska hal likho.",

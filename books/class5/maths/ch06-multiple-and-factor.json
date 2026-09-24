@@ -127,6 +127,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "7 ke pehle 4 gune likho.",
@@ -140,6 +141,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "1 se 50 tak me wo numbers likho jo 3 aur 5 dono ke gune hain.",

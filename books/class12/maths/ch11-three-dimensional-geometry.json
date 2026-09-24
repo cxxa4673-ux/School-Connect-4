@@ -15,18 +15,37 @@
    "text": "Three Dimensional Geometry - board pattern: formula + method + solved example."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: three dimensional geometry",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Bindu ke nirdeshank (coordinates): (x, y, z)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rekha ki ________ aur samikaran: (x-x1)/a = (y-y1)/b = (z-z1)/c.",
+     "a": "disha-kosain"
+    },
+    {
+     "q": "Table dekhkar batao: Rekha ka sutra kya hai?",
+     "a": "(x-x1)/a = (y-y1)/b"
+    },
+    {
+     "q": "Sahi ya galat batao: Bindu se samtal ki doori = |ax1 + by1 + cz1 - d| / sqrt(a^2 + b^2 + c^2).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: three dimensional geometry",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ (plane) ka samikaran: ax + by + cz = d.",
+     "a": "Samaanantar"
+    },
+    {
+     "q": "Sahi ya galat batao: Rekha aur samtal ke beech ka kon.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Do samtalon ke beech ka kon aur doori."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Rekha ka samikaran likho.",
-    "Plane ka normal kya hai?",
-    "Bindu se samtal ki doori ka sutra?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rekha ka samikaran likho.",
+    "Plane ka normal kya hai?",
+    "Bindu se samtal ki doori ka sutra?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Room coordinates",
@@ -119,38 +143,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Rekha",
-     "(x-x1)/a = (y-y1)/b"
-    ],
-    [
-     "Plane",
-     "ax + by + cz = d"
-    ],
-    [
-     "Doori",
-     "|ax1+by1+cz1-d|/|n|"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Rekha ki disha-kosas (direction cosines)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "l, m, n; l^2 + m^2 + n^2 = 1; disha-anupat (direction ratios) a, b, c se l = a/sqrt(a^2+b^2+c^2).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rekha ka samikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bindu (x1, y1, z1) se guzarne wali: (x - x1)/a = (y - y1)/b = (z - z1)/c; do binduon wala roop bhi yahi se.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Do rekhayein ke beech kona",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "cos theta = |a1a2 + b1b2 + c1c2|/(|r1||r2|); samantar (parallel) ke liye ratios samaan; lambvat ke liye dot shunya.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Do rekhayein ke beech sabse chhoti doori",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Skew rekhayein ke liye sutra |(a2 - a1) . (b1 x b2)|/|b1 x b2|; samantar rekhayein ke liye alag sutra.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Satal (plane) ka samikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bindu se guzarne wala: a(x - x1) + b(y - y1) + c(z - z1) = 0; teen binduon wala samikaran bhi banana aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rekha aur satal ka sambandh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Rekha satal me ho, samantar ho ya kat-ti ho - teenon stithi ki shart; satal aur satal ke beech kona bhi poochha jaata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Rekha ki disha-kosas (direction cosines), Rekha ka samikaran, Do rekhayein ke beech kona, Do rekhayein ke beech sabse chhoti doori, Satal (plane) ka samikaran, Rekha aur satal ka sambandh - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,23 +270,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "(1,2,3) aur (4,6,9) ke beech doori nikaalo.",
-       "a": "sqrt(9+16+36) = sqrt61."
+       "q": "Abhikathan (A): Bindu ke nirdeshank (coordinates): (x, y, z).\nKaaran (R): (b1 x b2)|/|b1 x b2|; samantar rekhayein ke liye alag sutra.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Bindu (1,1,1) se plane x + y + z = 6 ki doori nikaalo.",
-       "a": "|3-6|/sqrt3 = sqrt3."
+       "q": "Abhikathan (A): Do binduon ke beech doori = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2).\nKaaran (R): Skew rekhayein ke liye sutra |(a2 - a1) .",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rekha ki disha-kosain aur samikaran: (x-x1)/a = (y-y1)/b = (z-z1)/c.\nKaaran (R): Do rekhayein: samantar, lambavat ya pratichchhedi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Direction ratios kya hain?",
@@ -234,46 +330,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Rekha - (x-x1)/a = (y-y1)/b; Plane - ax + by + cz = d; Doori - |ax1+by1+cz1-d|/|n|",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Rekha ka sutra kya hai?",
-         "a": "(x-x1)/a = (y-y1)/b"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Plane ka sutra kya hai?",
-         "a": "ax + by + cz = d"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne kamre ke corner ka (x, y, z) soch kar likho (5 line).",
-       "a": "Kaaran ke saath likho - 2-3 bindu do."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "(1,2,3) aur (4,6,9) ke beech doori nikaalo.",
@@ -288,8 +346,44 @@
        "a": "|3-6|/sqrt3 = sqrt3."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Three Dimensional Geometry",
+       "passage": "Bindu ke nirdeshank (coordinates): (x, y, z). Do binduon ke beech doori = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rekha aur samtal ke beech ka kon.",
+         "a": "Rekha aur samtal ke beech ka kon."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Rekha ke liye kya diya gaya hai?",
+         "a": "(x-x1)/a = (y-y1)/b"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kamre ke corner ka (x, y, z) soch kar likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

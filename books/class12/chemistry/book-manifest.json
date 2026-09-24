@@ -18,36 +18,9 @@
   "/home/user/School-Connect-4/books/class12/chemistry/ch07-alcohols-phenols-ethers.json",
   "/home/user/School-Connect-4/books/class12/chemistry/ch08-aldehydes-ketones-acids.json",
   "/home/user/School-Connect-4/books/class12/chemistry/ch09-amines.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/ch10-biomolecules.json"
+  "/home/user/School-Connect-4/books/class12/chemistry/ch10-biomolecules.json",
+  "/home/user/School-Connect-4/books/class12/chemistry/bx99-board-exam-special.json"
  ],
  "coverArt": "books/assets/senior-science-lab.jpg",
- "howToUse": "Reaction yaad karne se pehle mechanism samjho - likh kar dohrao. Numerical me unit aur sarthak ankon (significant figures) ka dhyan rakho; board tip box revision ke liye hai.",
- "boardPattern": [
-  [
-   "Section A",
-   "16 questions: MCQ + assertion-reason (1 mark)",
-   "16"
-  ],
-  [
-   "Section B",
-   "5 questions of 2 marks",
-   "10"
-  ],
-  [
-   "Section C",
-   "7 questions of 3 marks",
-   "21"
-  ],
-  [
-   "Section D",
-   "2 case-study based questions (4 marks)",
-   "8"
-  ],
-  [
-   "Section E",
-   "3 long answer questions (5 marks)",
-   "15"
-  ]
- ],
- "boardTotal": "70 marks theory + 30 practical  |  3 hours  |  33 questions"
+ "howToUse": "Reaction yaad karne se pehle mechanism samjho - likh kar dohrao. Numerical me unit aur sarthak ankon (significant figures) ka dhyan rakho; board tip box revision ke liye hai."
 }

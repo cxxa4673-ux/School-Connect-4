@@ -116,6 +116,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do jagah batao jahan paani milta hai.",
@@ -129,6 +130,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Agar ek din paani nahi mile to kya hoga? 3 line likho.",

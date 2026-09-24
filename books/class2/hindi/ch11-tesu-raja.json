@@ -15,12 +15,44 @@
    "text": "Tesu Raja Beech Bazar (Kavita) - kavita | padho, samjho aur maza karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me log khush hote hain.",
+     "a": "Tyohaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: tyohaar, rang aur sanskriti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Tesu (palash flower) raja bazaar me - rangon ka mel."
   },
   {
    "type": "p",
    "text": "Tesu ke phool se rang (colour) banta hai - holi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Tesu (palash flower) ________ bazaar me - rangon ka mel.",
+     "a": "raja"
+    },
+    {
+     "q": "Sahi ya galat batao: Bazaar (market) ki bheed aur mithaai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Tyohaar ke naam likho.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 3 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek tyohaar ka chitr banao aur likho.",

@@ -15,12 +15,48 @@
    "text": "Barf pighalna aur doodh khatta hona - dono change, par alag!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bhautik ________ (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna.",
+     "a": "parivartan"
+    },
+    {
+     "q": "Table dekhkar batao: Bhautik ka palat sakta? kya hai?",
+     "a": "haan"
+    },
+    {
+     "q": "Sahi ya galat batao: Aam ka pakna, khana pachna, malaai se makkhan - sabhi changes ka apna mahatva hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bhautik parivartan (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna."
   },
   {
    "type": "p",
    "text": "Rasayanik parivartan (chemical change) me naya padarth banta hai - doodh khatta hona, loha jang lagna, kagaz jalna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rasayanik ________ (chemical change) me naya padarth banta hai - doodh khatta hona, loha jang lagna, kagaz jalna.",
+     "a": "parivartan"
+    },
+    {
+     "q": "Sahi ya galat batao: Rasayanik parivartan aksar palat nahi sakta (irreversible); bhautik parivartan palat sakta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -123,6 +159,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do bhautik parivartan ke udaharan likho.",
@@ -136,6 +173,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar me roz hone wale 4 rasayanik parivartan likho aur unke sanket batao.",

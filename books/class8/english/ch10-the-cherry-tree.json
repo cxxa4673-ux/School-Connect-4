@@ -15,6 +15,22 @@
    "text": "Unit 4 - Environment"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rakesh ke ghar ke aangan me ek chhoti cherry ki guthli (________) giri thi - usne use hata diya.",
+     "a": "seed"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj bhi wahi tree gaon me khada hai - sabak: sangharsh ke baad hi phool aate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Rakesh ke ghar ke aangan me ek chhoti cherry ki guthli (seed) giri thi - usne use hata diya."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Baap ne kaha - \"Yeh cherry ka paudha hai. Iski dekh-bhal kar, ek din yeh phool dega.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Baap ne kaha - \"Yeh ________ ka paudha hai.",
+     "a": "cherry"
+    },
+    {
+     "q": "Sahi ya galat batao: Rakesh ne kaha - \"Yeh phool meri mehnat ka sabse acha inaam hai.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Patience\" ka matlab likho.",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ped lagane ke 4 fayde likho.",

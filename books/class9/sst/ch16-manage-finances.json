@@ -15,18 +15,33 @@
    "text": "Paisa samajhdaari se - bachat, budget aur nivesh!"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: aay, kharch, bachat, nivesh",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas ________ ki taakat aati hai.",
+     "a": "khareedne"
+    },
+    {
+     "q": "Sahi ya galat batao: Yojana: Jan Dhan khata, Atal Pension Yojana, aur sukanya samriddhi - sab ghar ki bachat ke liye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: aay, kharch, bachat, nivesh",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Aay (income) ke teen srot: kaam ki ________, vyapar ka labh aur nivesh se mila return.",
+     "a": "tankhwah"
+    },
+    {
+     "q": "Sahi ya galat batao: UDHAAR (loan) lete waqt byaaj (interest) dekho - byaaj ke saath paisa wapas karna padta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +82,6 @@
   {
    "type": "p",
    "text": "UDHAAR (loan) lete waqt byaaj (interest) dekho - byaaj ke saath paisa wapas karna padta hai."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Aay ke 3 srot likho.",
-    "Budget kyun zaroori hai?",
-    "Loan lete waqt kya dekhna chahiye?"
-   ]
   },
   {
    "type": "p",
@@ -116,6 +127,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aay ke 3 srot likho.",
+    "Budget kyun zaroori hai?",
+    "Loan lete waqt kya dekhna chahiye?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "My budget",
@@ -133,42 +153,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Aay",
-     "jo milta hai"
-    ],
-    [
-     "Kharch",
-     "jo kharch hota hai"
-    ],
-    [
-     "Bachat",
-     "jo bacha"
-    ],
-    [
-     "Nivesh",
-     "bachat ko badhana"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -210,8 +199,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai.\nKaaran (R): Yojana: Jan Dhan khata, Atal Pension Yojana, aur sukanya samriddhi - sab ghar ki bachat ke liye.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return.\nKaaran (R): UDHAAR (loan) lete waqt byaaj (interest) dekho - byaaj ke saath paisa wapas karna padta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Budget: aay ko khaarchon me baantna - zaroorat (need) pehle, phir ichha (want).\nKaaran (R): Bachat (saving) rozana thoda-thoda karke badi hoti hai - \"chhota chhota paisa bada ban jaata hai\".",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Need aur want me farak likho.",
@@ -224,36 +255,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Aay - jo milta hai; Kharch - jo kharch hota hai; Bachat - jo bacha; Nivesh - bachat ko badhana",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Aay ka matlab kya hai?",
-         "a": "jo milta hai"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Kharch ka matlab kya hai?",
-         "a": "jo kharch hota hai"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Ek mahine ka budget banao (3000 rupaye) aur 5 line me likho kya bachaya.",
@@ -264,8 +267,38 @@
        "a": "OTP gupt, PIN gupt, sahi app, link na kholo, bank ko batao."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Smart Ways to Manage Your Finances",
+       "passage": "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai. Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"aay\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Yojana: Jan Dhan khata, Atal Pension Yojana, aur sukanya samriddhi - sab ghar ki bachat ke",
+         "a": "Yojana: Jan Dhan khata, Atal Pension Yojana, aur sukanya samriddhi - sab ghar ki bachat ke liye."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Aay ke liye kya diya gaya hai?",
+         "a": "jo milta hai"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

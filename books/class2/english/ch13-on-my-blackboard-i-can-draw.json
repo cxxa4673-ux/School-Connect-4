@@ -19,6 +19,22 @@
    "text": "On my blackboard I can draw"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: a ________, a tree, a big cat’s paw.",
+     "a": "house"
+    },
+    {
+     "q": "Sahi ya galat batao: every line comes straight from my heart!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "a house, a tree, a big cat’s paw."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "a moon, a star so shiny and white."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A river, a boat, a ________ red kite,",
+     "a": "bright"
+    },
+    {
+     "q": "Sahi ya galat batao: Look at my board, look at my art -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -116,6 +148,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What two things in the sky does the child draw?",
@@ -129,6 +162,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Describe your favourite drawing in three lines.",

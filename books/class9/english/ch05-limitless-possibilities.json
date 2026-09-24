@@ -15,14 +15,29 @@
    "text": "Unit 5"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: dream, possibility, hard work, sportsmanship",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota ________ banaya - do kaanch aur ek pitaara.",
+     "a": "telescope"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka saar: jeet se bada hai saath.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,18 +48,24 @@
    "text": "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
   },
   {
-   "type": "p",
-   "text": "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: dream, possibility, hard work, sportsmanship",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum ________ ban sakti ho.\"",
+     "a": "scientist"
+    },
+    {
+     "q": "Sahi ya galat batao: POEM - \"Nine Gold Medals\": Ek daud me ek khiladi gira; baaki sab ruk gaye, usko uthaya, aur saath daud kar finish ki - sabne meda jeeta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\""
   },
   {
    "type": "p",
@@ -53,16 +74,6 @@
   {
    "type": "p",
    "text": "Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Sapna ne kya banaya?",
-    "Usne kya seekha?",
-    "Poem ka saar kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -98,6 +109,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sapna ne kya banaya?",
+    "Usne kya seekha?",
+    "Poem ka saar kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Dream map",
@@ -114,42 +134,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "limitless",
-     "anant, behad"
-    ],
-    [
-     "possibility",
-     "sambhavna"
-    ],
-    [
-     "scholarship",
-     "chhatravritti"
-    ],
-    [
-     "sportsmanship",
-     "khel-bhavna"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -182,8 +171,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara.\nKaaran (R): Kavita ka saar: jeet se bada hai saath.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\"\nKaaran (R): POEM - \"Nine Gold Medals\": Ek daud me ek khiladi gira; baaki sab ruk gaye, usko uthaya, aur saath daud kar finish ki - sabne meda jeeta.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi.\nKaaran (R): Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "\"Limitless\" ka matlab likho.",
@@ -196,36 +227,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Shabd: limitless - anant, behad; possibility - sambhavna; scholarship - chhatravritti; sportsmanship - khel-bhavna",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar limitless ka matlab kya hai?",
-         "a": "anant, behad"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar possibility ka matlab kya hai?",
-         "a": "sambhavna"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Shabd ke aadhaar par shabd aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Apne sapne ke bare me 8 line likho aur 3 koshish likho.",
@@ -236,8 +239,34 @@
        "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The World of Limitless Possibilities | Nine Gold Medals",
+       "passage": "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\"",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kavita ka saar: jeet se bada hai saath.",
+         "a": "Kavita ka saar: jeet se bada hai saath."
+        },
+        {
+         "q": "Table ke aadhaar par batao: limitless ke liye kya diya gaya hai?",
+         "a": "anant, behad"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

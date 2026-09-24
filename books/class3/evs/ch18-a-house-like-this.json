@@ -123,6 +123,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do jagahon ke naam likho aur wahan ke ghar ka khaas baat batao.",
@@ -136,6 +137,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne ghar ke baare me 4 line likho - kitne kamre, kaisa chhat, ghar ke aas-paas kya.",

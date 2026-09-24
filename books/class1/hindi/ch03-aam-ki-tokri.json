@@ -15,12 +15,46 @@
    "text": "Aam ki Tokri (Kahani) - kahani | padho, samjho aur khush ho jao."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-monkey.jpg",
+   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vishay: ginti, ________ aur khushi.",
+     "a": "baantna"
+    },
+    {
+     "q": "Sahi ya galat batao: Fal (fruit) baant kar khane me aanand.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Tokri (basket) me aam bhare jaate hain."
   },
   {
    "type": "p",
    "text": "Tokri me kitne aam? Ginti (counting) seekho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Tokri (basket) me aam bhare jaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -33,12 +67,6 @@
   {
    "type": "p",
    "text": "Vishay: ginti, baantna aur khushi."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-monkey.jpg",
-   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
-   "frac": 0.86
   },
   {
    "type": "table",
@@ -119,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -132,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -145,6 +175,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

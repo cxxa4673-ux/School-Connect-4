@@ -15,12 +15,44 @@
    "text": "Chhuk-Chhuk Gaadi (Kavita) - kavita | padho, samjho aur khush ho jao."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rail ________ (train) chhuk-chhuk karti chalti hai.",
+     "a": "gaadi"
+    },
+    {
+     "q": "Sahi ya galat batao: Safar me naye dost aur drishya (view).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Rail gaadi (train) chhuk-chhuk karti chalti hai."
   },
   {
    "type": "p",
    "text": "Gaadi me khidkiyaan, seat, aur log."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gaadi me ________, seat, aur log.",
+     "a": "khidkiyaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Station par gaadi rukti hai - log chadhte utarte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nam likh kar likho.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 2 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar me is tarah ki cheez dikhao.",

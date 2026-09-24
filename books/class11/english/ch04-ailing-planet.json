@@ -15,18 +15,37 @@
    "text": "Hornbill - Prose 4"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the ailing planet: the green movement's role",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Lekhak Nani ________ prithvi (earth) ko ek beemar (ailing) grah batate hain.",
+     "a": "Palkhivala"
+    },
+    {
+     "q": "Table dekhkar batao: Jangal katai ka kaaran kya hai?",
+     "a": "kapas/kheti aur nirmaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: the ailing planet: the green movement's role",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Manav ne ________ ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.",
+     "a": "paryavaran"
+    },
+    {
+     "q": "Sahi ya galat batao: Jansankhya (population) badhne se paryavaran par dabav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Bharat me paryavaran adalat, forest conservation act jaise kadam."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "\"Ailing planet\" ka matlab kya hai?",
-    "Green movement kya karta hai?",
-    "Sustainable development kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Ailing planet\" ka matlab kya hai?",
+    "Green movement kya karta hai?",
+    "Sustainable development kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Green audit",
@@ -119,38 +143,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Jangal katai",
-     "kapas/kheti aur nirmaan"
-    ],
-    [
-     "Pradushan",
-     "gaadi udyog"
-    ],
-    [
-     "Kilk lupt",
-     "shikar aur aawas"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,8 +198,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain.\nKaaran (R): Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat me paryavaran adalat, forest conservation act jaise kadam.\nKaaran (R): Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.\nKaaran (R): Green movement (paryavaran andolan) ka yogdan - kanoon aur jaagrukta.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Bharat me 2 paryavaran kanoon likho.",
@@ -219,46 +258,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Samashya: Jangal katai - kapas/kheti aur nirmaan; Pradushan - gaadi udyog; Kilk lupt - shikar aur aawas",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Jangal katai ka kaaran kya hai?",
-         "a": "kapas/kheti aur nirmaan"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Pradushan ka kaaran kya hai?",
-         "a": "gaadi udyog"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Samashya ke aadhaar par samashya aur kaaran ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne mohalle me 3 paryavaran samashya likho aur unka samadhan batao.",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "\"Hum prithvi ke uttaradhikari (custodian) hain, maalik nahi\" - 100 shabdon me likho.",
@@ -269,8 +270,44 @@
        "a": "Jaagrukta, kanoon, jungle bachav."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Ailing Planet: the Green Movement's Role",
+       "passage": "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain. Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi.",
+         "a": "Chapter kehta hai - dharti hamari hai par aane wali peedhi ki bhi."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Jangal katai ke liye kya diya gaya hai?",
+         "a": "kapas/kheti aur nirmaan"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne mohalle me 3 paryavaran samashya likho aur unka samadhan batao.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

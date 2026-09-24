@@ -15,6 +15,22 @@
    "text": "Gulliver ko sainkdon chhote log pakad lete hain - jo uski hatheli me khade hote hain!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A storm broke his ship and he swam to a ________ shore.",
+     "a": "strange"
+    },
+    {
+     "q": "Sahi ya galat batao: The little people called him \"Man-Mountain\" and became his friends.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Gulliver was a ship's doctor. A storm broke his ship and he swam to a strange shore."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Tiny people, no bigger than his finger, stood all around him."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: When he woke up, he was tied with thin ________!",
+     "a": "strings"
+    },
+    {
+     "q": "Sahi ya galat batao: He helped them in their work and even carried their biggest ship on his shoulder.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -106,6 +138,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "How did Gulliver reach the strange land?",
@@ -119,6 +152,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Imagine you reach a land of tiny people. What will you do? 4 lines.",

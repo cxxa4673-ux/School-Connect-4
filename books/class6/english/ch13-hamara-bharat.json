@@ -15,6 +15,26 @@
    "text": "Unit 5 - Culture and Tradition"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat ek ________ desh hai - pahad, nadiyaan, samundar, registan aur hare khet.",
+     "a": "aashcharya"
+    },
+    {
+     "q": "Table dekhkar batao: Bhasha ka khaas kya hai?",
+     "a": "22 + 1000 boliyaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Hamein \"Unity in Diversity\" par garv hai - alag hokar bhi ek.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bharat ek aashcharya desh hai - pahad, nadiyaan, samundar, registan aur hare khet."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Tyohaar: Diwali, Holi, Pongal, Bihu, Onam, Eid, Christmas - sab miljul kar manate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yahan 22 ________ aur 1000 se zyada boliyaan hain; har rajya ka apna khana, kapde aur tyohaar.",
+     "a": "bhashaein"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj Bharat chandrayaan, mangalyaan, UPI aur IT me aage hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Shunya ki khoj kis desh me hui?",
@@ -148,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne rajya ka parichay 6 line me likho (bhasha, khana, tyohaar, ek jagah).",

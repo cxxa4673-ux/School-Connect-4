@@ -19,6 +19,22 @@
    "text": "Be careful what you say or do"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: when you visit the ________ at the zoo.",
+     "a": "animals"
+    },
+    {
+     "q": "Sahi ya galat batao: the zoo is their home, keep that in mind.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "when you visit the animals at the zoo."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "don’t call the elephant slow and plump."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Don’t make fun of the ________’s hump -",
+     "a": "camel"
+    },
+    {
+     "q": "Sahi ya galat batao: Take your time, be gentle and kind -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why is the monkey sad?",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write three things you should not do at a zoo.",

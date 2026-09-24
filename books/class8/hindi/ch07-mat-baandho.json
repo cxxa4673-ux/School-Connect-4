@@ -15,12 +15,44 @@
    "text": "Mat Baandho (Kavita) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Mat baandho\" - ________ (bondage) se azaadi ka sandesh.",
+     "a": "bandhan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: swatantrata aur samajik sudhar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Mat baandho\" - bandhan (bondage) se azaadi ka sandesh."
   },
   {
    "type": "p",
    "text": "Riti-riwaz aur andhvishwas ka virodh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Riti-riwaz aur ________ ka virodh.",
+     "a": "andhvishwas"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavi yuvaon ko aage badhne ki prerna deta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -118,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -131,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6-8 line me likho.",
@@ -144,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Is vishay par apna anubhav likho.",

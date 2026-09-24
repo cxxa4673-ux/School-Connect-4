@@ -15,18 +15,37 @@
    "text": "Determinants - board pattern: formula + method + solved example."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: determinants",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Sarunik (determinant) - varg matrix se ek sankhya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vyutkram tabhi jab |A| != 0 (________ matrix).",
+     "a": "asinkular"
+    },
+    {
+     "q": "Table dekhkar batao: 2x2 ka sutra kya hai?",
+     "a": "ad - bc"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: geometry me area, economics me aur network analysis.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Sarunik ke gun: |A'| = |A|, |AB| = |A||B|, |kA| = k^n |A|."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: determinants",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Sarunik ke gun se area nikaalna - triangle ka kshetrafal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Cramer ke niyam se ________ hal karna.",
+     "a": "samikaran"
+    },
+    {
+     "q": "Sahi ya galat batao: Rekhik samikaran (linear equations) ka hal matrix method se.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +90,6 @@
   {
    "type": "p",
    "text": "Cramer ke niyam se samikaran hal karna."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Inverse kab hoga?",
-    "|AB| ka sutra?",
-    "Triangle ka area sarunik se kaise?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Inverse kab hoga?",
+    "|AB| ka sutra?",
+    "Triangle ka area sarunik se kaise?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Area check",
@@ -123,38 +147,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "2x2",
-     "ad - bc"
-    ],
-    [
-     "Inverse",
-     "adj A / |A|"
-    ],
-    [
-     "|AB|",
-     "|A||B|"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Sarnik (determinant) kya hai",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Square matrix ke liye ek sankhya; 2x2 me ad - bc; 3x3 me phailav (expansion) se - board me yaad karne wala sutra.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sarnik ke gun (properties)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Do row same ho to sarnik 0; ek row ko k se guna karne par sarnik k guna; row badal-ne se chinh badalta hai - prashn saral karne me kaam aate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kshetrafal (area) aur sarnik",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Tribhuj ka kshetrafal = (1/2)|sarnik|; samrekhiya (collinear) points ka sarnik 0 - geometry ke prashn yahin se.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Adjugait aur ulta (inverse) matrix",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "adj A = transpose of cofactor matrix; A^-1 = adj A/|A|, jahan |A| ka shunya nahi hona chahiye; (AB)^-1 = B^-1 A^-1.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samyik (consistent) aur asamyik samikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "|A| ka maan dekhkar solution ka prakar; |A| shunya nahi to unique solution, shunya to infinite ya no solution.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Matrix vidhi se samikaran hal karna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "AX = B likho, X = A^-1 B se hal; teen charachari (variables) wale samikaran ka sabse tez rasta.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Sarnik (determinant) kya hai, Sarnik ke gun (properties), Kshetrafal (area) aur sarnik, Adjugait aur ulta (inverse) matrix, Samyik (consistent) aur asamyik samikaran, Matrix vidhi se samikaran hal karna - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,27 +274,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "|A| = 4 aur |B| = 3 to |AB| nikaalo.",
-       "a": "12."
+       "q": "Abhikathan (A): Sarunik (determinant) - varg matrix se ek sankhya.\nKaaran (R): |A| ka maan dekhkar solution ka prakar; |A| shunya nahi to unique solution, shunya to infinite ya no solution.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Triangle ke shirsh (1,2), (3,4), (5,6) - area nikaalo.",
-       "a": "Sarunik = 0, so area 0 (collinear)."
+       "q": "Abhikathan (A): 3x3 ka sarunik - pehli pankti se expansion (asaar/cofactor).\nKaaran (R): Tribhuj ka kshetrafal = (1/2)|sarnik|; samrekhiya (collinear) points ka sarnik 0 - geometry ke prashn yahin se.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "A = [[2,3],[1,4]] ka inverse nikaalo.",
-       "a": "A^-1 = 1/5 [[4,-3],[-1,2]]."
+       "q": "Abhikathan (A): Sarunik ke gun se area nikaalna - triangle ka kshetrafal.\nKaaran (R): Adjoint (sahayak) aur vyutkram (inverse) matrix: A^-1 = adj A / |A|.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Singular matrix kya hai?",
@@ -242,46 +334,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: 2x2 - ad - bc; Inverse - adj A / |A|; |AB| - |A||B|",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar 2x2 ka sutra kya hai?",
-         "a": "ad - bc"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Inverse ka sutra kya hai?",
-         "a": "adj A / |A|"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Kisi 3 binduon se triangle ka area sarunik se nikaalo.",
-       "a": "Apne shabdon me likho: Sarunik (determinant) - varg matrix se ek sankhya. 2x2 ka sarunik = ad - bc."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "|A| = 4 aur |B| = 3 to |AB| nikaalo.",
@@ -296,8 +350,44 @@
        "a": "A^-1 = 1/5 [[4,-3],[-1,2]]."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Determinants",
+       "passage": "Sarunik (determinant) - varg matrix se ek sankhya. 3x3 ka sarunik - pehli pankti se expansion (asaar/cofactor).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: geometry me area, economics me aur network analysis.",
+         "a": "Upyog: geometry me area, economics me aur network analysis."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 2x2 ke liye kya diya gaya hai?",
+         "a": "ad - bc"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kisi 3 binduon se triangle ka area sarunik se nikaalo.",
+       "a": "Apne shabdon me likho: Sarunik (determinant) - varg matrix se ek sankhya. 2x2 ka sarunik = ad - bc."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -15,18 +15,37 @@
    "text": "Principles of Inheritance and Variation - board pattern: concept + diagram + short answer."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: principles of inheritance and variation",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Aanuvanshikta (inheritance) - gun (trait) ek peedhi se doosri me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (inheritance) - gun (trait) ek peedhi se doosri me.",
+     "a": "Aanuvanshikta"
+    },
+    {
+     "q": "Table dekhkar batao: Haemophilia ka kaaran kya hai?",
+     "a": "X-linked recessive"
+    },
+    {
+     "q": "Sahi ya galat batao: Mutation (utparyavartan) aur variation ke kaaran.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Monohybrid 3:1 aur dihybrid 9:3:3:1 ka anupat."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: principles of inheritance and variation",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Sah-prabhavita (co-dominance) aur apurna prabhavita (incomplete dominance)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Genotype aur ________ me farak.",
+     "a": "phenotype"
+    },
+    {
+     "q": "Sahi ya galat batao: Pedigree analysis - vansh-vriksh ka adhyayan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +90,6 @@
   {
    "type": "p",
    "text": "Chromosome vikriti (disorder): Down, Klinefelter, Turner."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Mendel ke 3 niyam likho.",
-    "Blood group ka gen kaisa?",
-    "Haemophilia kaisa rog hai?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mendel ke 3 niyam likho.",
+    "Blood group ka gen kaisa?",
+    "Haemophilia kaisa rog hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Trait survey",
@@ -123,38 +147,103 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Term aur unke karya",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Haemophilia",
-     "X-linked recessive"
-    ],
-    [
-     "Down",
-     "extra 21"
-    ],
-    [
-     "Colour blindness",
-     "X-linked"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+   "type": "h3",
+   "text": "Mendel ke prayog aur unke nishkarsh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Matar (pea) ke paudhon par prayog; ek-sankarat (monohybrid) me 3:1 aur dvi-sankarat (dihybrid) me 9:3:3:1 anupat - prabhavit (dominant) aur aprabhavi (recessive) gun.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Prabhavi aur aprabhavi (dominant-recessive) niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pehli santan (F1) me ek hi gun dikhta hai (prabhavi); chhipka gun doosri santan (F2) me wapas aata hai - isliye gen (gene) ka vichar bana.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Prakat (phenotype), gun-sutra (genotype) aur punnat varg",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Punnett varg me sambhavit sanyojan; TT, Tt, tt - pheno 3:1, geno 1:2:1; sanyukt (test cross) se punnat pata chalta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sankarat (linkage) aur punaryog (recombination)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ek hi gun-sutra (chromosome) par paas-paas wale gen saath chalte hain (linkage); Morgan ke prayog se iska pata chala.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Laingik nirdharan (sex determination)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Manav me XX (stree), XY (purush); pitaji ka X ya Y beej hi santan ka ling tay karta hai - isliye \"stree jimmedar nahi\".",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vanshik (hereditary) rog: Mendelian",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Haemophilia (khoon nahi jamta - X-linked), colour blindness, thalassaemia, sickle cell anaemia - board me pidi (pedigree) chart bana kar analisis.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vanshik rog: gun-sutriya vikar aur prabhav",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Down syndrome (trisomy 21), Klinefelter, Turner; karyotype se jaanch; samay par jaanch se paramarsh sambhav.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Manav vanshik (human genome) project",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Poora gen-set padhna; 3164 crore base pair, ~30,000 gen; isse rog ka jaanch aur dawa ke raste khule.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Mendel ke prayog aur unke nishkarsh, Prabhavi aur aprabhavi (dominant-recessive) niyam, Prakat (phenotype), gun-sutra (genotype) aur punnat varg, Sankarat (linkage) aur punaryog (recombination), Laingik nirdharan (sex determination), Vanshik (hereditary) rog: Mendelian - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -205,8 +294,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Pedigree analysis - vansh-vriksh ka adhyayan.\nKaaran (R): Mutation (utparyavartan) aur variation ke kaaran.",
+       "a": "a - Paath kehta hai: Mutation (utparyavartan) aur variation ke kaaran.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Aanuvanshikta (inheritance) - gun (trait) ek peedhi se doosri me.\nKaaran (R): Ek hi gun-sutra (chromosome) par paas-paas wale gen saath chalte hain (linkage); Morgan ke prayog se iska pata chala.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mendel ke niyam: prabhavita (dominance), viyojan (segregation), swatantra apvyanjan (independent assortment).\nKaaran (R): Genotype aur phenotype me farak.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Genotype kya hai?",
@@ -223,46 +354,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rog: Haemophilia - X-linked recessive; Down - extra 21; Colour blindness - X-linked",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Haemophilia ka kaaran kya hai?",
-         "a": "X-linked recessive"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Down ka kaaran kya hai?",
-         "a": "extra 21"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rog ke aadhaar par rog aur kaaran ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne parivar me kisi gun (jaise aankh ka rang) ka pedigree banao (5 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "Mendel ke 3 niyam likho aur samjhao.",
@@ -271,14 +364,56 @@
       {
        "q": "Dihybrid cross ka 9:3:3:1 anupat samjhao (6 line).",
        "a": "Apne shabdon me likho: Aanuvanshikta (inheritance) - gun (trait) ek peedhi se doosri me. Mendel ke niyam: prabhavita (dominance), viyojan (segregation), swatantra apvyanjan (independent assortment)."
-      },
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
       {
        "q": "Blood group A, B, AB, O ka genotype likho.",
        "a": "IAIA/IAi, IBIB/IBi, IAIB, ii."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Principles of Inheritance and Variation",
+       "passage": "Aanuvanshikta (inheritance) - gun (trait) ek peedhi se doosri me. Mendel ke niyam: prabhavita (dominance), viyojan (segregation), swatantra apvyanjan (independent assortment).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Chromosome vikriti (disorder): Down, Klinefelter, Turner.",
+         "a": "Chromosome vikriti (disorder): Down, Klinefelter, Turner."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Haemophilia ke liye kya diya gaya hai?",
+         "a": "X-linked recessive"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne parivar me kisi gun (jaise aankh ka rang) ka pedigree banao (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

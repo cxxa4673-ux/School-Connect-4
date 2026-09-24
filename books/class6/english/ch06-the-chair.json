@@ -15,12 +15,48 @@
    "text": "Unit 2 - Friendship"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dada ji ki purani kursi toot gayi thi - pariwar ne nayi kursi ________ chahi.",
+     "a": "kharidni"
+    },
+    {
+     "q": "quality kya hai? Apne shabdon me likho.",
+     "a": "Agle saal kursi waise hi mazboot thi aur bachche ne seekha - quality mehngi nahi, samajhdari hoti hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Bachche ne achhi kursi chuni aur dada ji ne usme baith kar kaha - \"Ab yeh meri dost hai.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Dada ji ki purani kursi toot gayi thi - pariwar ne nayi kursi kharidni chahi."
   },
   {
    "type": "p",
    "text": "Bachche ne kaha - \"Purani kursi phenk do.\" Dada ji ne kaha - \"Ek baar bajaar le chalo.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ne kaha - \"Purani kursi phenk do.\" Dada ji ne kaha - \"Ek baar bajaar le chalo.\"",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Dada ji ne kaha - \"Yeh sasti hai par kamzor bhi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Sturdy\" ka matlab likho.",
@@ -144,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Sasta ro kar, mehnga so kar\" - is kahani ke aadhar par 5 line likho.",

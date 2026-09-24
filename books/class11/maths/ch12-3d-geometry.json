@@ -15,18 +15,37 @@
    "text": "Introduction to Three Dimensional Geometry - concept, formula aur solved examples ke saath."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: introduction to three dimensional geometry",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "3D me bindu (x, y, z) se batate hain - teen aksh (axes) aur teen saal (planes)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Khandan (section formula): ek bindu do binduon ko m : n me ________ hai.",
+     "a": "baant-ta"
+    },
+    {
+     "q": "Table dekhkar batao: 2D ka doori ka sutra kya hai?",
+     "a": "sqrt((x2-x1)^2 + (y2-y1)^2)"
+    },
+    {
+     "q": "Sahi ya galat batao: Graaf par 3D bindu dikhane ke liye box (kokh) banate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Khandan (section formula): ek bindu do binduon ko m : n me baant-ta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: introduction to three dimensional geometry",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Madhya bindu (midpoint) ka sutra: ((x1+x2)/2, (y1+y2)/2, (z1+z2)/2)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Akshon par binduon ke ________: x-aksh par (x, 0, 0).",
+     "a": "nirdeshank"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: 3D printing, animation, architecture aur drone ki udaan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,16 +90,6 @@
   {
    "type": "p",
    "text": "Doori ka sutra 2D ka vistaar hai - Pythagoras do baar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "3D doori ka sutra likho.",
-    "Midpoint ka sutra?",
-    "Sthal (octant) kitne hote hain?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "3D doori ka sutra likho.",
+    "Midpoint ka sutra?",
+    "Sthal (octant) kitne hote hain?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Room 3D",
@@ -119,34 +143,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "2D",
-     "sqrt((x2-x1)^2 + (y2-y1)^2)"
-    ],
-    [
-     "3D",
-     "sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Tridiya (three dimensional) nirdeshank",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "x, y, z aksh aur octant (8 bhag); do binduon ke beech doori = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Tridiya me vibhajan (section) sutra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Andar ke vibhajan: ((mx2 + nx1)/(m + n), ...); bahari vibhajan me n rinatmak lete hain - chinh ka dhyan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rekha ke disha-anupat (direction ratios)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Rekha ke saath samantar vector ke ghatak = a, b, c; disha-kosas (direction cosines) l, m, n; l^2 + m^2 + n^2 = 1.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Do rekhayein ke beech kona",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "cos theta = |(a1 a2 + b1 b2 + c1 c2)|/sqrt(sum a1^2 . sum a2^2); samantar aur lambvat ki shartein isi se.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Satal (plane) ka parichay aur samikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "ax + by + cz + d = 0; bindu se guzar-ne wala, teen binduon wala, aur intercept wala roop - board me samikaran banana aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bindu se satal ki doori",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "|ax1 + by1 + cz1 + d|/sqrt(a^2 + b^2 + c^2); do satiyaan ke beech kona aur samantar satiyaan - graph se samajhna aasan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Tridiya (three dimensional) nirdeshank, Tridiya me vibhajan (section) sutra, Rekha ke disha-anupat (direction ratios), Do rekhayein ke beech kona, Satal (plane) ka parichay aur samikaran, Bindu se satal ki doori - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -197,28 +270,51 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "(1, 2, 3) aur (4, 6, 8) ke beech doori nikaalo.",
-       "a": "sqrt(9 + 16 + 25) = sqrt50 = 5 sqrt2."
+       "q": "Abhikathan (A): 3D me bindu (x, y, z) se batate hain - teen aksh (axes) aur teen saal (planes).\nKaaran (R): cos theta = |(a1 a2 + b1 b2 + c1 c2)|/sqrt(sum a1^2 .",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Bindu (2, 3, 4) aur (0, -1, 2) ka madhya bindu nikaalo.",
-       "a": "(1, 1, 3)."
+       "q": "Abhikathan (A): Do binduon ke beech doori: sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2).\nKaaran (R): Rekha ke saath samantar vector ke ghatak = a, b, c; disha-kosas (direction cosines) l, m, n; l^2 + m^2 + n^2 = 1.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sthal (octant) 8 hote hain - chinh ke aadhar par.\nKaaran (R): Khandan (section formula): ek bindu do binduon ko m : n me baant-ta hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
-      {
-       "q": "(1, 2, 3) aur (4, 6, 3) ke beech doori likho.",
-       "a": "5."
-      },
       {
        "q": "Centroid ka sutra likho.",
        "a": "Teen bindu ke nirdeshank ka ausat."
@@ -230,18 +326,18 @@
      ]
     },
     {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Ek box (kokh) banakar (2, 3, 4) bindu dikhao.",
-       "a": "Apne shabdon me likho: 3D me bindu (x, y, z) se batate hain - teen aksh (axes) aur teen saal (planes). Do binduon ke beech doori: sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)."
+       "q": "(1, 2, 3) aur (4, 6, 3) ke beech doori likho.",
+       "a": "5."
       }
      ]
     },
     {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "(1, 2, 3) aur (4, 6, 8) ke beech doori nikaalo.",
@@ -256,8 +352,44 @@
        "a": "Haan - yeh madhya bindu hai."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Introduction to Three Dimensional Geometry",
+       "passage": "3D me bindu (x, y, z) se batate hain - teen aksh (axes) aur teen saal (planes). Do binduon ke beech doori: sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Doori ka sutra 2D ka vistaar hai - Pythagoras do baar.",
+         "a": "Doori ka sutra 2D ka vistaar hai - Pythagoras do baar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 2D ke liye kya diya gaya hai?",
+         "a": "sqrt((x2-x1)^2 + (y2-y1)^2)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek box (kokh) banakar (2, 3, 4) bindu dikhao.",
+       "a": "Apne shabdon me likho: 3D me bindu (x, y, z) se batate hain - teen aksh (axes) aur teen saal (planes). Do binduon ke beech doori: sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

@@ -15,14 +15,33 @@
    "text": "Ek ghaat wale bahupad - rekha aur shunyak."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, linear, polynomial, shunyak, slope",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Raikhiya bahupad (________ polynomial) ka roop: ax + b (a != 0) - ghaat 1.",
+     "a": "linear"
+    },
+    {
+     "q": "slope kya hai? Apne shabdon me likho.",
+     "a": "Graaf hamesha seedhi rekha hoti hai - dhalan (slope) a se aata hai."
+    },
+    {
+     "q": "Table dekhkar batao: 2x - 6 ka shunyak kya hai?",
+     "a": "x = 3"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, linear, polynomial, shunyak, slope",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ (zero) wo maan hai jahan bahupad 0 ho jaata hai: x = -b/a.",
+     "a": "Shunyak"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: taxi ka kiraya, mobile plan, bijli ka bill - sab raikhiya sambandh hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,16 +82,6 @@
   {
    "type": "p",
    "text": "Hal nikaalne ke tarike: ek chalar alag karo, ya dono samikaran ko vilopan se hatao."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Raikhiya bahupad ka roop likho.",
-    "Shunyak kya hota hai?",
-    "Taxi ka kiraya kis sambandh se likha ja sakta hai?"
-   ]
   },
   {
    "type": "p",
@@ -113,6 +128,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Raikhiya bahupad ka roop likho.",
+    "Shunyak kya hota hai?",
+    "Taxi ka kiraya kis sambandh se likha ja sakta hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Taxi maths",
@@ -130,38 +154,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "2x - 6",
-     "x = 3"
-    ],
-    [
-     "x + 4",
-     "x = -4"
-    ],
-    [
-     "3x",
-     "x = 0"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -212,19 +209,60 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek mobile plan: 200 rupaye + 1.5 rupaye/minute. 300 minute ka bill nikaalo aur samikaran likho.",
-       "a": "y = 200 + 1.5x; x = 300 -> 650 rupaye."
+       "q": "Abhikathan (A): Raikhiya bahupad (linear polynomial) ka roop: ax + b (a != 0) - ghaat 1.\nKaaran (R): Hal nikaalne ke tarike: ek chalar alag karo, ya dono samikaran ko vilopan se hatao.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Shunyak (zero) wo maan hai jahan bahupad 0 ho jaata hai: x = -b/a.\nKaaran (R): Upyog: taxi ka kiraya, mobile plan, bijli ka bill - sab raikhiya sambandh hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Graaf hamesha seedhi rekha hoti hai - dhalan (slope) a se aata hai.\nKaaran (R): Do raikhiya bahupad barabar rakhne par raikhiya samikaran (linear equation) banta hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Shunyak ka doosra naam kya hai?",
+       "a": "Zero of polynomial."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "3x + 9 = 0 hal karo.",
@@ -237,58 +275,12 @@
       {
        "q": "Kya x^2 + 1 linear hai?",
        "a": "Nahi - ghaat 2 hai."
-      },
-      {
-       "q": "Shunyak ka doosra naam kya hai?",
-       "a": "Zero of polynomial."
       }
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bahupad: 2x - 6 - x = 3; x + 4 - x = -4; 3x - x = 0",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar 2x - 6 ka shunyak kya hai?",
-         "a": "x = 3"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar x + 4 ka shunyak kya hai?",
-         "a": "x = -4"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Bahupad ke aadhaar par bahupad aur shunyak ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek dukaan 5 rupaye me ek pen bechti hai aur 50 rupaye ki table lagati hai. Samikaran banao aur 20 pen par kharch batao.",
-       "a": "y = 50 + 5x; 20 pen par 150 rupaye."
-      },
-      {
-       "q": "Linear sambandh ka graaf seedha kyun hota hai - 4 line likho.",
-       "a": "Kyunki barabar antar par barabar badlav hota hai (constant slope)."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Ek mobile plan: 200 rupaye + 1.5 rupaye/minute. 300 minute ka bill nikaalo aur samikaran likho.",
@@ -299,8 +291,52 @@
        "a": "Jodne par 2x = 8, x = 4; y = 3."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Introduction to Linear Polynomials",
+       "passage": "Raikhiya bahupad (linear polynomial) ka roop: ax + b (a != 0) - ghaat 1. Shunyak (zero) wo maan hai jahan bahupad 0 ho jaata hai: x = -b/a.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"linear\" shabd ka arth apne shabdon me likho.",
+         "a": "Raikhiya bahupad (linear polynomial) ka roop: ax + b (a != 0) - ghaat 1."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: taxi ka kiraya, mobile plan, bijli ka bill - sab raikhiya sambandh hain.",
+         "a": "Upyog: taxi ka kiraya, mobile plan, bijli ka bill - sab raikhiya sambandh hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 2x - 6 ke liye kya diya gaya hai?",
+         "a": "x = 3"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek dukaan 5 rupaye me ek pen bechti hai aur 50 rupaye ki table lagati hai. Samikaran banao aur 20 pen par kharch batao.",
+       "a": "y = 50 + 5x; 20 pen par 150 rupaye."
+      },
+      {
+       "q": "Linear sambandh ka graaf seedha kyun hota hai - 4 line likho.",
+       "a": "Kyunki barabar antar par barabar badlav hota hai (constant slope)."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

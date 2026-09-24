@@ -15,6 +15,22 @@
    "text": "Ek Din ki Badshahat (Kahani) - kahani | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Adhikar (right) ke saath ________ (duty) bhi.",
+     "a": "kartavya"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka mool bhav: atirek (excess) bura hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ek din ke liye raja banne ka mauka - aur uska galat upyog."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Sahi nirnay (decision) lena kitna zaroori."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sahi ________ (decision) lena kitna zaroori.",
+     "a": "nirnay"
+    },
+    {
+     "q": "Sahi ya galat batao: Hasya aur vyang ke saath seekh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Nirnay ka matlab likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek din class ka monitor banne ka mauka mile to kya karoge - likho.",

@@ -15,6 +15,22 @@
    "text": "Unit 2 - Friendship"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Keep my ________ safe, O Lord, I pray,\nIn every step along the way.\"",
+     "a": "friend"
+    },
+    {
+     "q": "Sahi ya galat batao: Aise hi bhav se apni dosti nibhao.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Kavita - dost ke liye prarthana."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Kavita ka bachcha bhagwan se apne dost ke liye prarthana karta hai - safalta, himmat aur khushi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kavita ka bachcha bhagwan se apne dost ke liye ________ karta hai - safalta, himmat aur khushi.",
+     "a": "prarthana"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka saar: asli dosti doosre ke bhale ki ichha karti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Selfless\" ka matlab likho.",
@@ -144,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni 4 line ki \"dost\" kavita likho.",

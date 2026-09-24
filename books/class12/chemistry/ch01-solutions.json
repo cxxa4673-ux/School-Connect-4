@@ -15,18 +15,37 @@
    "text": "Solutions - board pattern: concept + equation + numerical."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: solutions",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Vilayan (solution) = vilayak (solvent) + vilay (solute); do ya zyada padarth ka sammishran."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke prakar: thos, drav aur gas me vilayan; 9 prakar ke vilayan.",
+     "a": "Sammishran"
+    },
+    {
+     "q": "Table dekhkar batao: Molarta ka sutra kya hai?",
+     "a": "mole / L"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: salting, blood me osmosis, aur anti-freeze.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: solutions",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Molarta M = mole solute / litre solution; ________ m = mole solute / kg solvent.",
+     "a": "molalata"
+    },
+    {
+     "q": "Sahi ya galat batao: Van't Hoff gunak (i) - dissociate/associate hone par theek karta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,17 +86,6 @@
   {
    "type": "p",
    "text": "Colligative gun (sankhya par nirbhar): vaashp dabav ka giraavat, kvaank badhna, himank girna, parishravan (osmosis)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Raoult ka niyam likho.",
-    "Colligative gun kya hain?",
-    "Molarta aur molalata me farak?",
-    "Aadha glass paani me 3 chammach namak/cheeni gholo - kaunsi jaldi ghulti hai? 5 line."
-   ]
   },
   {
    "type": "p",
@@ -111,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Raoult ka niyam likho.",
+    "Colligative gun kya hain?",
+    "Molarta aur molalata me farak?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Salt effect",
@@ -124,42 +147,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Molarta",
-     "mole / L"
-    ],
-    [
-     "Raoult",
-     "p = p0 x"
-    ],
-    [
-     "Himank giraavat",
-     "dTf = Kf m"
-    ],
-    [
-     "Osmotic dabav",
-     "pi = C R T"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+   "type": "h3",
+   "text": "Vileen (solution) aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Do ya adhik padarthon ka samguh (homogeneous) mishran; 9 prakar possible hain (thos/drav/gas ka mel); board me mool-ghatak (solute) aur vilayak (solvent) alag karna aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sadhan (concentration) ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Molarity (mol/L), molality (mol/kg), mole fraction, mass percentage aur ppm - molarity taapman par badalti hai, molality nahi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ghulanshilta (solubility) ke niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Thos ki ghulanshilta taapman ke saath badhti hai (aksar); gas ki ghulanshilta Henry ke niyam se: p = K_H x - dabav bade to gas zyada ghulti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vileen ka bhaap-dabav aur Raoult ka niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "P_total = p1 + p2; p1 = p1^0 x1; adarsh vileen me dono Roault ka niyam maante hain; bhaap-dabav ke graaf se ashuddhta pakdi jaati hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aadarsh aur anaadarsh vileen",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Aadarsh (ideal): DeltaH_mix = 0, DeltaV_mix = 0 (benzene-toluene); anaadarsh: dhanatmak ya rinatmak vichalan - chloroform-acetone ka udaharan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kaligh (colligative) gun",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kan (particle) sankhya par nirbhar: bhaap-dabav me kami, ubaal-bindu me badhna (DeltaT_b = K_b m), himap-bindu me ghatna (DeltaT_f = K_f m), parasarana dabav.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Van't Hoff gunank aur aankik prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "i = vaastavik kank sankhya / ganit sankhya; NaCl ke liye i ~ 2, glucose ke liye 1 - isliye 0.1 M NaCl ka ubaal-bindu zyada badhta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Vileen (solution) aur uske prakar, Sadhan (concentration) ke prakar, Ghulanshilta (solubility) ke niyam, Vileen ka bhaap-dabav aur Raoult ka niyam, Aadarsh aur anaadarsh vileen, Kaligh (colligative) gun - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -210,23 +284,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "18 g glucose 1 L paani me - molarta nikaalo.",
-       "a": "M = 0.1 mol/L (M = 180)."
+       "q": "Abhikathan (A): Vilayan (solution) = vilayak (solvent) + vilay (solute); do ya zyada padarth ka sammishran.\nKaaran (R): P_total = p1 + p2; p1 = p1^0 x1; adarsh vileen me dono Roault ka niyam maante hain; bhaap-dabav ke graaf se ashuddhta pakdi jaati hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Himank giraavat 1.86 K kg/mol, m = 0.5 - dTf nikaalo.",
-       "a": "dTf = 0.93 K."
+       "q": "Abhikathan (A): Sammishran ke prakar: thos, drav aur gas me vilayan; 9 prakar ke vilayan.\nKaaran (R): Molarity (mol/L), molality (mol/kg), mole fraction, mass percentage aur ppm - molarity taapman par badalti hai, molality nahi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sadrata (concentration) ke prakar: dravyaman pratishat, molarta, molalata, ppm.\nKaaran (R): Molarta M = mole solute / litre solution; molalata m = mole solute / kg solvent.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Anaadarsh vilayan kya hai?",
@@ -243,46 +344,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Rashi: Molarta - mole / L; Raoult - p = p0 x; Himank giraavat - dTf = Kf m; Osmotic dabav - pi = C R T",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Molarta ka sutra kya hai?",
-         "a": "mole / L"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Raoult ka sutra kya hai?",
-         "a": "p = p0 x"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Rashi ke aadhaar par rashi aur sutra ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Nimbu ka achaar me namak kyun - 4 line.",
-       "a": "Osmosis aur kharaapan roknna."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "18 g glucose 1 L paani me - molarta nikaalo.",
@@ -297,8 +360,44 @@
        "a": "dTb, dTf, pi, vaashp dabav."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Solutions",
+       "passage": "Vilayan (solution) = vilayak (solvent) + vilay (solute); do ya zyada padarth ka sammishran. Sammishran ke prakar: thos, drav aur gas me vilayan; 9 prakar ke vilayan.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Van't Hoff gunak (i) - dissociate/associate hone par theek karta hai.",
+         "a": "Van't Hoff gunak (i) - dissociate/associate hone par theek karta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Molarta ke liye kya diya gaya hai?",
+         "a": "mole / L"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Nimbu ka achaar me namak kyun - 4 line.",
+       "a": "Osmosis aur kharaapan roknna."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

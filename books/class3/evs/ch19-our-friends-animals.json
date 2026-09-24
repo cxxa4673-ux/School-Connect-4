@@ -117,6 +117,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Do janwar batao jo humare kaam aate hain.",
@@ -130,6 +131,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne paltu jaanwar ya kisi jaanwar ke baare me 4 line likho.",

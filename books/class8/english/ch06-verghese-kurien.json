@@ -15,6 +15,22 @@
    "text": "Unit 2 - Values and Dispositions"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Verghese Kurien (1921-2012) ne gaon ki ________ samiti ko joda - Amul brand bana, aur kisanon ko doodh ka poora daam mila.",
+     "a": "sahakari"
+    },
+    {
+     "q": "Sahi ya galat batao: Unka sapna tha - \"Main bhi ek sapna dekhta tha, par usse poora karne me kaam kaat (labour) laga.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Gujarat ke Anand gaon me ek aadmi ne sapna dekha - \"Doodh bechne wale kisan khud maalik banenge.\""
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Pehle beecholiye (middleman) daam kha jaate the. Kurien ne logon ko kaha - \"Aap sab mil kar apna doodh bechein.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pehle ________ (middleman) daam kha jaate the.",
+     "a": "beecholiye"
+    },
+    {
+     "q": "Sahi ya galat batao: Kurien ki soch: ekta me shakti, aur technology gaon tak pahunchana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Beecholiye ka nuksaan kya tha?",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Draught (kurien ke) soch ke 3 sabak likho.",

@@ -15,6 +15,22 @@
    "text": "Hudhud (Kavita/Jaanvar) - kavita | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pakshi ki aadat: keede ________, ped par rehna.",
+     "a": "dhoondhna"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka bhav: prakriti se pyaar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Hudhud (hoopoe) pakshi ka varnan - sundar pankh aur mukur (crest)."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Kavita me pakshi ki chaal aur mithaas (sweetness)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prakriti ke ________ ka jeevan.",
+     "a": "pakshiyon"
+    },
+    {
+     "q": "Sahi ya galat batao: Pakshi bhi ghar (ghoensla) banate hain - parivar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Pakshi ka ghoensla kisse?",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Hudhud ka varnan 5 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ghar ki chhat par ek pakshi ki kandh (bowl) rakho aur dekho.",

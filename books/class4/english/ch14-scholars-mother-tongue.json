@@ -15,12 +15,44 @@
    "text": "Panditji bade shabd bolte the - par chor unki hi bhasha me baat kar raha tha!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A ________ was proud of his Sanskrit.",
+     "a": "scholar"
+    },
+    {
+     "q": "Sahi ya galat batao: Next day he told his students, \"Learn many languages, but never forget your mother tongue.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "A scholar was proud of his Sanskrit. He used big words for everything."
   },
   {
    "type": "p",
    "text": "One night a thief came into his house. The scholar shouted in Sanskrit, \"Who are you?\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ tried other big words - still nothing.",
+     "a": "scholar"
+    },
+    {
+     "q": "Sahi ya galat batao: The scholar understood that simple sentence at once.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -102,6 +134,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why could the thief not understand the scholar?",
@@ -115,6 +148,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines on why your mother tongue is special to you.",

@@ -15,12 +15,44 @@
    "text": "Mujhe ye chahiye, mujhe wo chahiye! Par kya sab maangna theek hai?"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She picked up her old doll and ________ it.",
+     "a": "hugged"
+    },
+    {
+     "q": "Sahi ya galat batao: Her mother smiled and gave her a ripe mango.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Ria wanted many things. She wanted a new doll, a new bag, a new bicycle."
   },
   {
    "type": "p",
    "text": "Her mother said, \"You have a doll, a bag and a bicycle.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She put her ________ in the old bag.",
+     "a": "books"
+    },
+    {
+     "q": "Sahi ya galat batao: Then she said, \"I have so much!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -103,6 +135,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "What did Ria do with her old bag?",
@@ -116,6 +149,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two things you have and never forget to be thankful for.",

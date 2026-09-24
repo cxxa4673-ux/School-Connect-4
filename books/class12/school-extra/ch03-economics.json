@@ -15,16 +15,6 @@
    "text": "Economics (Arthashastra) - Class 12 board pattern: shabd, udaharan aur exam tip."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: economics (arthashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai."
   },
@@ -41,16 +31,6 @@
    "text": "Aay nirdharan (income determination) - mangi aur nivesh ka guna-karak (multiplier)."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: economics (arthashastra)",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Rajkiya budget - aay, vyay, ghaate (deficit) ke prakar."
   },
@@ -65,17 +45,6 @@
   {
    "type": "p",
    "text": "Gareebi, rojgar aur manav vikas ke sanket (indicators)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "GDP kya hai?",
-    "RBI ke 2 kaam likho.",
-    "Udarikaran kya hai?",
-    "Ek mahine ka parivar budget banao - bachat kaise badhegi?"
-   ]
   },
   {
    "type": "p",
@@ -111,6 +80,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "GDP kya hai?",
+    "RBI ke 2 kaam likho.",
+    "Udarikaran kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Family budget",
@@ -124,38 +102,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Yaad rakhne wali baatein",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "GDP",
-     "desh me utpadan"
-    ],
-    [
-     "Inflation",
-     "mehngai"
-    ],
-    [
-     "Budget",
-     "sarkar ki aay-vyay"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Practical ke steps aur sutra yaad rakho; viva me definition ek line me bolo aur ek udaharan do."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -206,8 +157,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai.\nKaaran (R): Sthai vikas (sustainable development) aur paryavaran.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay.\nKaaran (R): Bharat me krishi, udyog aur seva kshetra ka yogdan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Paisa aur banking - Reserve Bank ke kaam, credit creation.\nKaaran (R): Aay nirdharan (income determination) - mangi aur nivesh ka guna-karak (multiplier).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "National income ka matlab likho.",
@@ -224,46 +217,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sankalp: GDP - desh me utpadan; Inflation - mehngai; Budget - sarkar ki aay-vyay",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar GDP ka matlab kya hai?",
-         "a": "desh me utpadan"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Inflation ka matlab kya hai?",
-         "a": "mehngai"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Sankalp ke aadhaar par sankalp aur matlab ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Apne parivar ki mahine ki aay-vyay likho (5 line).",
-       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "GDP, GNP aur NNP me farak likho.",
@@ -278,8 +233,44 @@
        "a": "Gareebi, berozgari, pradushan."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Economics (Arthashastra)",
+       "passage": "Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai. Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gareebi, rojgar aur manav vikas ke sanket (indicators).",
+         "a": "Gareebi, rojgar aur manav vikas ke sanket (indicators)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: GDP ke liye kya diya gaya hai?",
+         "a": "desh me utpadan"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne parivar ki mahine ki aay-vyay likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

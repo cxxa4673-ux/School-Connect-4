@@ -15,12 +15,40 @@
    "text": "Birbal ki Khichdi (Kahani) - kahani | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________: buddhi, sabra aur hasya.",
+     "a": "Vishay"
+    },
+    {
+     "q": "Sahi ya galat batao: Raja ki shart aur Birbal ki upaay (trick).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Birbal ne khichdi (rice-lentil dish) bina aag ke kaise banayi?"
   },
   {
    "type": "p",
    "text": "Buddhi (cleverness) se mushkil kaam mumkin."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Sabra (patience) ka mazedaar sabak.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +141,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Khichdi kis se banti hai?",
@@ -126,6 +155,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kahani ka saar 5 line me likho.",
@@ -139,6 +169,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek paheli banao aur dost se poochho.",

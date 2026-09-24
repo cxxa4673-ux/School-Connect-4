@@ -15,6 +15,26 @@
    "text": "Unit 5 - Science and Curiosity"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aditi ko birthday par ek ________ glass mila - tab se duniya usse badal gayi.",
+     "a": "magnifying"
+    },
+    {
+     "q": "lens kya hai? Apne shabdon me likho.",
+     "a": "Madam ne samjhaya: lens prakash (light) ko ek bindu par jama karta hai - isse garmi badhti hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: chhote se dekho, bada seekho.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Aditi ko birthday par ek magnifying glass mila - tab se duniya usse badal gayi."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Jab usne kaagaz par dhoop me magnifying glass rakha, kaagaz jalne laga - \"Prakash ek jagah jama hota hai.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Usne apni hatheli ki ________ dekhi, patte ki naas, titli ke pankh ke rang, aur chawal ke daane ki shakal.",
+     "a": "lakeerein"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne ek \"Discovery Diary\" shuru ki - 30 cheezein zoom karke dekhna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "\"Focus\" ka matlab likho.",
@@ -148,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Observation ke 4 fayde likho.",

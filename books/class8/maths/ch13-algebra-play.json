@@ -15,12 +15,48 @@
    "text": "Akshar, pad aur saralikaran - algebra ka khel!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me pad (terms) hote hain: 5x + 3y - 7 me teen pad hain.",
+     "a": "Expression"
+    },
+    {
+     "q": "Table dekhkar batao: (a+b)^2 ka vistar kya hai?",
+     "a": "a^2 + 2ab + b^2"
+    },
+    {
+     "q": "Sahi ya galat batao: Algebra se geometry, bhautiki aur dhandha - sab me hisaab hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Expression me pad (terms) hote hain: 5x + 3y - 7 me teen pad hain."
   },
   {
    "type": "p",
    "text": "Samaan pad jodte hain: 4x + 7x = 11x. Alag akshar wale jod nahi sakte: 4x + 7y waise hi rehta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ pad jodte hain: 4x + 7x = 11x.",
+     "a": "Samaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Gunankhandan (factorisation) se expression todte hain: x^2 + 5x + 6 = (x+2)(x+3).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "(3x + 2y) + (5x - y) ko saral karo.",
@@ -144,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "x^2 + 7x + 12 ka gunankhandan karo.",

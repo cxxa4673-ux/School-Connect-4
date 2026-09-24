@@ -15,18 +15,37 @@
    "text": "Vistas - 3"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: journey to the end of the earth",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Tishani Doshi ki Antarctica yatra ka varnan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Tishani Doshi ki ________ yatra ka varnan.",
+     "a": "Antarctica"
+    },
+    {
+     "q": "Table dekhkar batao: Antarctica ka tathya kya hai?",
+     "a": "thanda mahadeep"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"travelling aur conservation\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: journey to the end of the earth",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ - dharti ka sabse thanda, sukha aur hawadar (windy) mahadeep.",
+     "a": "Antarctica"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: paryavaran, paryatan aur mansik jagriti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Hum Antarctica se kya seekh sakte hain - santulan."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Antarctica kaisa mahadeep hai?",
-    "Gondwana kya hai?",
-    "Paryavaran ka sandesh kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Antarctica kaisa mahadeep hai?",
+    "Gondwana kya hai?",
+    "Paryavaran ka sandesh kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Carbon diary",
@@ -119,38 +143,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Author, theme aur grammar point",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Antarctica",
-     "thanda mahadeep"
-    ],
-    [
-     "Gondwana",
-     "purana mahadeep"
-    ],
-    [
-     "Khatra",
-     "global warming"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Read the passage once for meaning, then answer in your own words. In writing tasks, keep the required format (letter/article/report) and word limit."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,8 +198,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Tishani Doshi ki Antarctica yatra ka varnan.\nKaaran (R): Board me \"travelling aur conservation\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Antarctica - dharti ka sabse thanda, sukha aur hawadar (windy) mahadeep.\nKaaran (R): Vishay: paryavaran, paryatan aur mansik jagriti.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Student group ka \"Journey to the end of the Earth\" - 3 week ka daora.\nKaaran (R): Gondwana - 650 million saal pehle ka mahadeep.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Antarctica ki 3 visheshata likho.",
@@ -219,46 +258,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bindu: Antarctica - thanda mahadeep; Gondwana - purana mahadeep; Khatra - global warming",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Antarctica ka tathya kya hai?",
-         "a": "thanda mahadeep"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Gondwana ka tathya kya hai?",
-         "a": "purana mahadeep"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Bindu ke aadhaar par bindu aur tathya ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Paryavaran ke liye apne 3 kadam likho (5 line).",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Lekhika ki yatra ka varnan likho (100 shabd).",
@@ -269,8 +270,44 @@
        "a": "Ice melt, samudra level, jeev khatra."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Journey to the End of the Earth",
+       "passage": "Tishani Doshi ki Antarctica yatra ka varnan. Antarctica - dharti ka sabse thanda, sukha aur hawadar (windy) mahadeep.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: paryavaran, paryatan aur mansik jagriti.",
+         "a": "Vishay: paryavaran, paryatan aur mansik jagriti."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Antarctica ke liye kya diya gaya hai?",
+         "a": "thanda mahadeep"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paryavaran ke liye apne 3 kadam likho (5 line).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

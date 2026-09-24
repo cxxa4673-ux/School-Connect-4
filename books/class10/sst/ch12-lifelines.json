@@ -1,273 +1,333 @@
 {
- "book": {
-  "series": "School-Connect Books",
-  "classLabel": "Class 10",
-  "subject": "Social Science",
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 10",
+    "subject": "Social Science",
+    "chapterNo": 12,
+    "chapterTitle": "Lifelines of National Economy",
+    "level": "senior"
+  },
   "chapterNo": 12,
   "chapterTitle": "Lifelines of National Economy",
-  "level": "senior"
- },
- "chapterNo": 12,
- "chapterTitle": "Lifelines of National Economy",
- "blocks": [
-  {
-   "type": "lead",
-   "text": "Part B - Geography"
-  },
-  {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: lifeline, national highway, bandargah, tourism",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Sadaq, rail, hawai, jal aur pipeline - yeh arthavyavastha ki lifelines (jeevan rekhaayein) hain."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me rail ka sabse bada network Asia me hai - 1853 me Mumbai se Thane tak pehli rail."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me 4 prakar ke raste: National Highway (NH), State Highway, District Road aur gramin (village) road."
-  },
-  {
-   "type": "p",
-   "text": "Bandargah (ports): Kandla, Mumbai, JNPT, Chennai, Kolkata, Paradip, Vizag, Kochi - vyapar ke dwar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: lifeline, national highway, bandargah, tourism",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Hawai: Indira Gandhi International (Delhi), Mumbai, Kolkata, Chennai - sabse vyast."
-  },
-  {
-   "type": "p",
-   "text": "Telecom aur internet aaj sabse tez badhne wali \"lifeline\" hai."
-  },
-  {
-   "type": "p",
-   "text": "Paryatan: sbi (tourism) se rozgaar aur paisa milta hai - Bharat me dharmik aur prakritik sthal."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Lifeline ka matlab kya hai?",
-    "Bharat me pehli rail kab aur kahan?",
-    "Bandargah ka kya kaam hai?"
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Digital India, UPI aur mobile ne vyapar ko aasan kiya."
-  },
-  {
-   "type": "table",
-   "head": [
-    "Sadh",
-    "Udaharan",
-    "Upyog"
-   ],
-   "rows": [
-    [
-     "Rail",
-     "Mumbai-Thane (1853)",
-     "safar, maal"
-    ],
-    [
-     "NH",
-     "NH-44",
-     "sadak vyapar"
-    ],
-    [
-     "Bandargah",
-     "JNPT, Kandla",
-     "samudri vyapar"
-    ],
-    [
-     "Hawai",
-     "Delhi airport",
-     "door safar"
-    ]
-   ],
-   "widths": [
-    130,
-    180,
-    173
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "activity",
-   "title": "Route plan",
-   "text": "Apne ghar se kisi ek sheher tak ka safar plan banao - rail/bus, samay, kharch. 6 line likho."
-  },
-  {
-   "type": "keywords",
-   "title": "Naye shabd",
-   "items": [
-    "lifeline",
-    "national highway",
-    "bandargah",
-    "tourism",
-    "telecom"
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Rail",
-     "Mumbai-Thane (1853)"
-    ],
-    [
-     "NH",
-     "NH-44"
-    ],
-    [
-     "Bandargah",
-     "JNPT, Kandla"
-    ],
-    [
-     "Hawai",
-     "Delhi airport"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
-   "type": "exercise",
-   "title": "Abhyas - board pattern",
-   "sections": [
+  "blocks": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
-     "type": "mcq",
-     "items": [
-      {
-       "q": "Pehli rail kab?",
-       "options": [
-        "1853",
-        "1900",
-        "1947"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "NH-44 kaunsa rasta?",
-       "options": [
-        "Srinagar-Kanyakumari",
-        "Delhi-Mumbai",
-        "Kolkata-Chennai"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Paryatan se kya milta hai?",
-       "options": [
-        "rozgaar",
-        "kar",
-        "kuch nahi"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "UPI kis se juda?",
-       "options": [
-        "digital payment",
-        "rail",
-        "bandargah"
-       ],
-       "answer": 0
-      }
-     ]
+      "type": "lead",
+      "text": "Part B - Geography"
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
-     "items": [
-      {
-       "q": "Bandargah ke 2 naam likho.",
-       "a": "Kandla aur JNPT."
-      },
-      {
-       "q": "Sadaq ke 2 fayde likho.",
-       "a": "Maal aur log pahunchte hain, rozgaar."
-      }
-     ]
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks board paper + 20 internal",
+      "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+      "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+      "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+      "tag": "board-extra"
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Sadh: Rail - Mumbai-Thane (1853); NH - NH-44; Bandargah - JNPT, Kandla; Hawai - Delhi airport",
-       "parts": [
+      "type": "p",
+      "text": "Sadaq, rail, hawai, jal aur pipeline - yeh arthavyavastha ki lifelines (jeevan rekhaayein) hain."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
         {
-         "label": "(a)",
-         "q": "Table ke anusaar Rail ka udaharan kya hai?",
-         "a": "Mumbai-Thane (1853)"
+          "q": "Khaali sthaan bharo: Sadaq, rail, hawai, jal aur pipeline - yeh ________ ki lifelines (jeevan rekhaayein) hain.",
+          "a": "arthavyavastha"
         },
         {
-         "label": "(b)",
-         "q": "Table ke anusaar NH ka udaharan kya hai?",
-         "a": "NH-44"
+          "q": "Table dekhkar batao: Rail ka udaharan kya hai?",
+          "a": "Mumbai-Thane (1853)"
         },
         {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Sadh ke aadhaar par sadh aur udaharan ka sambandh samajh aata hai."
+          "q": "Sahi ya galat batao: Digital India, UPI aur mobile ne vyapar ko aasan kiya.",
+          "a": "Sahi - ye baat paath me likhi hai."
         }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
+      ],
+      "tag": "intext-mined"
     },
     {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Bharat ki lifelines ke 5 prakar likho aur kaam batao.",
-       "a": "Rail, road, port, airport, pipeline/telecom."
-      },
-      {
-       "q": "Paryatan se hamein kya fayde hain - 5 line.",
-       "a": "Rozgaar, paisa, sanskriti ka prachar, sanrakshan."
-      }
-     ]
+      "type": "p",
+      "text": "Bharat me rail ka sabse bada network Asia me hai - 1853 me Mumbai se Thane tak pehli rail."
+    },
+    {
+      "type": "p",
+      "text": "Bharat me 4 prakar ke raste: National Highway (NH), State Highway, District Road aur gramin (village) road."
+    },
+    {
+      "type": "p",
+      "text": "Bandargah (ports): Kandla, Mumbai, JNPT, Chennai, Kolkata, Paradip, Vizag, Kochi - vyapar ke dwar."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Bharat me rail ka sabse bada ________ Asia me hai - 1853 me Mumbai se Thane tak pehli rail.",
+          "a": "network"
+        },
+        {
+          "q": "Sahi ya galat batao: Telecom aur internet aaj sabse tez badhne wali \"lifeline\" hai.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Hawai: Indira Gandhi International (Delhi), Mumbai, Kolkata, Chennai - sabse vyast."
+    },
+    {
+      "type": "p",
+      "text": "Telecom aur internet aaj sabse tez badhne wali \"lifeline\" hai."
+    },
+    {
+      "type": "p",
+      "text": "Paryatan: sbi (tourism) se rozgaar aur paisa milta hai - Bharat me dharmik aur prakritik sthal."
+    },
+    {
+      "type": "p",
+      "text": "Digital India, UPI aur mobile ne vyapar ko aasan kiya."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Sadh",
+        "Udaharan",
+        "Upyog"
+      ],
+      "rows": [
+        [
+          "Rail",
+          "Mumbai-Thane (1853)",
+          "safar, maal"
+        ],
+        [
+          "NH",
+          "NH-44",
+          "sadak vyapar"
+        ],
+        [
+          "Bandargah",
+          "JNPT, Kandla",
+          "samudri vyapar"
+        ],
+        [
+          "Hawai",
+          "Delhi airport",
+          "door safar"
+        ]
+      ],
+      "widths": [
+        130,
+        180,
+        173
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Lifeline ka matlab kya hai?",
+        "Bharat me pehli rail kab aur kahan?",
+        "Bandargah ka kya kaam hai?"
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Route plan",
+      "text": "Apne ghar se kisi ek sheher tak ka safar plan banao - rail/bus, samay, kharch. 6 line likho."
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "lifeline",
+        "national highway",
+        "bandargah",
+        "tourism",
+        "telecom"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Pehli rail kab?",
+              "options": [
+                "1853",
+                "1900",
+                "1947"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "NH-44 kaunsa rasta?",
+              "options": [
+                "Srinagar-Kanyakumari",
+                "Delhi-Mumbai",
+                "Kolkata-Chennai"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Paryatan se kya milta hai?",
+              "options": [
+                "rozgaar",
+                "kar",
+                "kuch nahi"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "UPI kis se juda?",
+              "options": [
+                "digital payment",
+                "rail",
+                "bandargah"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Sadaq, rail, hawai, jal aur pipeline - yeh arthavyavastha ki lifelines (jeevan rekhaayein) hain.\nKaaran (R): Digital India, UPI aur mobile ne vyapar ko aasan kiya.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Bharat me 4 prakar ke raste: National Highway (NH), State Highway, District Road aur gramin (village) road.\nKaaran (R): Telecom aur internet aaj sabse tez badhne wali \"lifeline\" hai.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Bharat me rail ka sabse bada network Asia me hai - 1853 me Mumbai se Thane tak pehli rail.\nKaaran (R): Bharat me 4 prakar ke raste: National Highway (NH), State Highway, District Road aur gramin (village) road.",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Bandargah ke 2 naam likho.",
+              "a": "Kandla aur JNPT."
+            },
+            {
+              "q": "Sadaq ke 2 fayde likho.",
+              "a": "Maal aur log pahunchte hain, rozgaar."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Bharat ki lifelines ke 5 prakar likho aur kaam batao.",
+              "a": "Rail, road, port, airport, pipeline/telecom."
+            },
+            {
+              "q": "Paryatan se hamein kya fayde hain - 5 line.",
+              "a": "Rozgaar, paisa, sanskriti ka prachar, sanrakshan."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Lifelines of National Economy",
+              "passage": "Sadaq, rail, hawai, jal aur pipeline - yeh arthavyavastha ki lifelines (jeevan rekhaayein) hain. Bharat me rail ka sabse bada network Asia me hai - 1853 me Mumbai se Thane tak pehli rail.",
+              "parts": [
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Digital India, UPI aur mobile ne vyapar ko aasan kiya.",
+                  "a": "Digital India, UPI aur mobile ne vyapar ko aasan kiya."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: Rail ke liye kya diya gaya hai?",
+                  "a": "Mumbai-Thane (1853)"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (Bharat ke bandargah): (i) Gujarat ka bada samudri bandargah; (ii) Odisha ka bada bandargah; (iii) Tamil Nadu ka bada bandargah.",
+              "a": "(i) Kandla (Deendayal), Gujarat (ii) Paradip, Odisha (iii) Chennai, Tamil Nadu",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) Marmagao bandargah ka raajya; (ii) Kochi bandargah ka raajya; (iii) Visakhapatnam bandargah ka raajya.",
+              "a": "(i) Goa (ii) Kerala (iii) Andhra Pradesh",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) Jawaharlal Nehru Port ka sthaan; (ii) Indira Gandhi International Airport; (iii) Golden Quadrilateral ke chaar metro shahron me se do ke naam likho.",
+              "a": "(i) Navi Mumbai, Maharashtra (ii) Delhi (iii) Delhi, Mumbai, Chennai, Kolkata (inme se do)",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 9
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Board tip: transport ke prakar aur bandargah ke naam - 3 mark pakke."
     }
-   ]
-  },
-  {
-   "type": "box",
-   "kind": "remember",
-   "title": "Yaad rakho",
-   "text": "Board tip: transport ke prakar aur bandargah ke naam - 3 mark pakke."
-  }
- ]
+  ]
 }

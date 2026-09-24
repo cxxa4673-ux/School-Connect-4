@@ -15,18 +15,37 @@
    "text": "Body Fluids and Circulation - NCERT base, apni writing, board pattern me."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: body fluids and circulation",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rakt (blood) - plasma (55%) aur ________ (45%): RBC, WBC, platelets.",
+     "a": "koshikayein"
+    },
+    {
+     "q": "Table dekhkar batao: RBC ka kaam kya hai?",
+     "a": "O2 parivahan"
+    },
+    {
+     "q": "Sahi ya galat batao: Lympt (lymph) - uttak taral (tissue fluid) ka bahav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: body fluids and circulation",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: RBC me ________ - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting).",
+     "a": "haemoglobin"
+    },
+    {
+     "q": "Sahi ya galat batao: Rakt chap (BP) 120/80 mmHg; ECG se hriday ka parikshan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Hriday ka cardiac cycle (0.8 s): systole aur diastole."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Rakt ke 3 koshikayein likho.",
-    "SA node kya karta hai?",
-    "BP ka saamaanya maan?"
-   ]
   },
   {
    "type": "p",
@@ -110,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rakt ke 3 koshikayein likho.",
+    "SA node kya karta hai?",
+    "BP ka saamaanya maan?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Heart model",
@@ -123,42 +147,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Term aur unke karya",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "RBC",
-     "O2 parivahan"
-    ],
-    [
-     "WBC",
-     "raksha"
-    ],
-    [
-     "Platelets",
-     "khun jamaav"
-    ],
-    [
-     "Plasma",
-     "poshan aur hormone"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Aarekh ka size bada rakho aur label seedhi line se lagao. Kathan likho, phir vyakhya - 5 mark ke prashn me 5 bindu likhna zaroori hai."
+   "type": "h3",
+   "text": "Khoon (blood) aur uske ghatak",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Plasma, RBC (O2 vahak), WBC (raksha), platelet (khoon jamna); RBC me kabhi kendra nahi hota, platelets ke kan (fragments) hote hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Khoon ke samooh (blood groups)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "ABO aur Rh factor; antigen-antibody se transfusion ka niyam; Rh-incompatibility se navjat shishu ka rog - board me prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hriday (heart) ki sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Char kaksha: dono atria aur dono ventricles; baaye ventricle ki deewar moti (poore sharer me khoon bhejta hai); valve ek-disha pravah.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hriday chakra aur dhadkan (cardiac cycle)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Systole (sankoche) aur diastole (failav); ek chakra ~0.8 s; SAN (pacemaker) se dhadkan shuru hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Khoon ka parivahan aur vighatan (circulation)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dohra parivahan: pulmonary (phephda) aur systemic (sharir); William Harvey ne bataya ki khoon ek disha me chalta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hriday rog aur ECG",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "ECG me P, QRS, T lehar; aarogyata ke liye vyayam, kam namak aur bina tambaku; hypertension aur atherosclerosis ke khatre.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Lymph (vaahiniya) tantra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Lymph plasma se banta hai, tissue se bhaari padarth le jaata hai; yahi sharir ki raksha (immunity) me bhi kaam aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Khoon (blood) aur uske ghatak, Khoon ke samooh (blood groups), Hriday (heart) ki sanrachna, Hriday chakra aur dhadkan (cardiac cycle), Khoon ka parivahan aur vighatan (circulation), Hriday rog aur ECG - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -209,19 +284,50 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Rakt ka pH kitna?",
-       "a": "lagbhag 7.4."
+       "q": "Abhikathan (A): Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets.\nKaaran (R): ECG me P, QRS, T lehar; aarogyata ke liye vyayam, kam namak aur bina tambaku; hypertension aur atherosclerosis ke khatre.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting).\nKaaran (R): Systole (sankoche) aur diastole (failav); ek chakra ~0.8 s; SAN (pacemaker) se dhadkan shuru hoti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Hriday (heart) ke 4 kaksh: do atrika (atria) aur do nilay (ventricles).\nKaaran (R): Hriday ki dhak-dhak (heartbeat) - SA node (pacemaker) se.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Rakt ka pH kitna?",
@@ -238,46 +344,8 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bhaag: RBC - O2 parivahan; WBC - raksha; Platelets - khun jamaav; Plasma - poshan aur hormone",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar RBC ka kaam kya hai?",
-         "a": "O2 parivahan"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar WBC ka kaam kya hai?",
-         "a": "raksha"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Bhaag ke aadhaar par bhaag aur kaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek ECG ka chitra dekho aur uske bhaag likho.",
-       "a": "P, QRS, T wave."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Manav hriday ka varnan likho (4 kaksh aur valve ke saath).",
@@ -288,8 +356,44 @@
        "a": "RBC, WBC, platelets."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Body Fluids and Circulation",
+       "passage": "Rakt (blood) - plasma (55%) aur koshikayein (45%): RBC, WBC, platelets. RBC me haemoglobin - O2 ka parivahan; WBC - raksha; platelets - khun ka jamaav (clotting).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Lympt (lymph) - uttak taral (tissue fluid) ka bahav.",
+         "a": "Lympt (lymph) - uttak taral (tissue fluid) ka bahav."
+        },
+        {
+         "q": "Table ke aadhaar par batao: RBC ke liye kya diya gaya hai?",
+         "a": "O2 parivahan"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek ECG ka chitra dekho aur uske bhaag likho.",
+       "a": "P, QRS, T wave."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

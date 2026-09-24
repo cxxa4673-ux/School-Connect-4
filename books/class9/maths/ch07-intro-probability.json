@@ -15,14 +15,33 @@
    "text": "Sambhavna - kitne chances? Ganit se jaancho."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: probability, event, outcome, experiment",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ (sambhavna) kisi ghatna ke hone ke chances batati hai.",
+     "a": "Probability"
+    },
+    {
+     "q": "Table dekhkar batao: Ek sikka ka kul parinaam kya hai?",
+     "a": "2 (H, T)"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: probability, event, outcome, experiment",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Experimental ________ = kitni baar ghati / kitni baar prayog (yeh theoretical se thoda alag ho sakti hai).",
+     "a": "probability"
+    },
+    {
+     "q": "Sahi ya galat batao: Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,16 +82,6 @@
   {
    "type": "p",
    "text": "Experimental probability = kitni baar ghati / kitni baar prayog (yeh theoretical se thoda alag ho sakti hai)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Probability ki range likho.",
-    "P(E) + P(not E) = ?",
-    "Ek dice par 6 aane ki sambhavna?"
-   ]
   },
   {
    "type": "p",
@@ -102,6 +117,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Probability ki range likho.",
+    "P(E) + P(not E) = ?",
+    "Ek dice par 6 aane ki sambhavna?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Dice 50 times",
@@ -118,42 +142,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Ek sikka",
-     "2 (H, T)"
-    ],
-    [
-     "Ek paasa",
-     "6"
-    ],
-    [
-     "Do paase",
-     "36"
-    ],
-    [
-     "Taash",
-     "52"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -204,28 +197,61 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Ek thaili me 5 laal, 4 neeli aur 1 hari gend hai - har rang ki sambhavna nikaalo.",
-       "a": "P(laal) = 1/2, P(neeli) = 2/5, P(hari) = 1/10."
+       "q": "Abhikathan (A): Probability (sambhavna) kisi ghatna ke hone ke chances batati hai.\nKaaran (R): Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ek factory ke 500 bulb me 25 kharab nikle. Kharab bulb ki sambhavna nikaalo.",
-       "a": "25/500 = 1/20."
+       "q": "Abhikathan (A): Roop: P(E) = anukool parinaam / kul parinaam.\nKaaran (R): Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit.\nKaaran (R): Experimental probability = kitni baar ghati / kitni baar prayog (yeh theoretical se thoda alag ho sakti hai).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Do sikke ke kul parinaam likho.",
        "a": "4 (HH, HT, TH, TT)."
-      },
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
       {
        "q": "Dice par 7 ki sambhavna?",
        "a": "0 (asambhav)."
@@ -233,41 +259,11 @@
       {
        "q": "Ek thaili me 3 laal aur 2 neeli gend - P(laal)?",
        "a": "3/5."
-      }
-     ]
-    },
-    {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
+      },
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prayog: Ek sikka - 2 (H, T); Ek paasa - 6; Do paase - 36; Taash - 52",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Ek sikka ka kul parinaam kya hai?",
-         "a": "2 (H, T)"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Ek paasa ka kul parinaam kya hai?",
-         "a": "6"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Prayog ke aadhaar par prayog aur kul parinaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Prayog / practical adharit prashn",
-     "marks": "2-3",
-     "items": [
+       "q": "Ek thaili me 5 laal, 4 neeli aur 1 hari gend hai - har rang ki sambhavna nikaalo.",
+       "a": "P(laal) = 1/2, P(neeli) = 2/5, P(hari) = 1/10."
+      },
       {
        "q": "Experimental aur theoretical probability me 4 farak likho.",
        "a": "Prayogatmak - asli ginti se; theoretical - soch se (assumption par)."
@@ -275,8 +271,47 @@
      ]
     },
     {
-     "name": "Section F. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Do sikke uchhaalne par kam se kam ek head ki sambhavna?",
+       "a": "3/4."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Mathematics of Maybe: Introduction to Probability",
+       "passage": "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai. Roop: P(E) = anukool parinaam / kul parinaam.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"probability\" shabd ka arth apne shabdon me likho.",
+         "a": "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test.",
+         "a": "Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ek sikka ke liye kya diya gaya hai?",
+         "a": "2 (H, T)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
      "items": [
       {
        "q": "Ek factory ke 500 bulb me 25 kharab nikle. Kharab bulb ki sambhavna nikaalo.",
@@ -287,26 +322,9 @@
        "a": "70% chance barish hone ka (ya 100 me 70 baar aisa hua)."
       }
      ]
-    },
-    {
-     "name": "Section G. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Ek thaili me 5 laal, 4 neeli aur 1 hari gend hai - har rang ki sambhavna nikaalo.",
-       "a": "P(laal) = 1/2, P(neeli) = 2/5, P(hari) = 1/10."
-      },
-      {
-       "q": "Do sikke uchhaalne par kam se kam ek head ki sambhavna?",
-       "a": "3/4."
-      },
-      {
-       "q": "Experimental aur theoretical probability me 4 farak likho.",
-       "a": "Prayogatmak - asli ginti se; theoretical - soch se (assumption par)."
-      }
-     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

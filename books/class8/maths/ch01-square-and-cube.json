@@ -15,12 +15,48 @@
    "text": "Varg aur ghan - square aur cube ke jaadu!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kisi ________ ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49.",
+     "a": "sankhya"
+    },
+    {
+     "q": "Table dekhkar batao: 2 ka varg kya hai?",
+     "a": "4"
+    },
+    {
+     "q": "Sahi ya galat batao: Varg-mool nikaalne ke tarike: abhajya gunankhandan aur lamba bhaag (long division).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Kisi sankhya ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49."
   },
   {
    "type": "p",
    "text": "Ghan (cube) usko do baar khud se guna karne par: 3 ka ghan 27."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (square root) nikaalne par wahi sankhya milti hai jiska varg diya ho.",
+     "a": "Varg-mool"
+    },
+    {
+     "q": "Sahi ya galat batao: Perfect square ke gun: unke ant me 0, 1, 4, 5, 6 ya 9 hota hai; negative sankhya ka varg-mool asli sankhya me nahi hota.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -137,6 +173,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "17 ka varg batao.",
@@ -150,6 +187,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Varg-mool nikaalo: 1024 (abhajya gunankhandan se). Steps likho.",

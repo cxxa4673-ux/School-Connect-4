@@ -19,6 +19,22 @@
    "text": "Kavita - ek boodhi maa aur ek chhote ladke ki mulakat."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"The woman was old and ________ and gray,\nAnd bent with the chill of the winter day.\"",
+     "a": "ragged"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka saar: doosron ke liye chhota sa kaam bhi bada hissa hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"The woman was old and ragged and gray,\nAnd bent with the chill of the winter day.\""
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "Ek chhota ladka aage badha, usne maa ka haath pakda aur seedhe raaste par chhoda - \"Aao, chaliye, ghar door nahi.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sardi ki shaam, ________ sadak par ek boodhi maa kaanpti khadi thi - log aa-ja rahe the, koi nahi ruka.",
+     "a": "bheegti"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghar pahunchkar boodhi maa ne bola - \"Bhagwan us ladke ko salaamat rakkhe, mera beta door hai, par aaj ek beta mila.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -139,6 +171,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kavita me \"gray\" kis ke liye use hua?",
@@ -152,6 +185,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apni kavita ki 4 line likho - kis ki madad par.",
@@ -165,6 +199,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "\"Chhoti madad bada badlav\" - 5 line me likho.",

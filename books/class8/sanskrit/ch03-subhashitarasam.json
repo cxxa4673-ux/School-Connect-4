@@ -15,12 +15,40 @@
    "text": "Subhashitarasam Pitva Jivanam Saphalm Kuru (Subhashit) - shabd-arth, subhashit aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Achhi baatein jeevan ko ________ hain.",
+     "a": "sudhaarti"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: niti, subhashit aur jeevan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Subhashitarasam pitva jivanam saphalm kuru\" - subhashit ka ras pi kar jeevan safal karo."
   },
   {
    "type": "p",
    "text": "Achhi baatein jeevan ko sudhaarti hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ se niti aur buddhi milti hai.",
+     "a": "Subhashit"
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -122,6 +150,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek shabd ka arth likho.",
@@ -135,6 +164,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Paath ka saar 6 line me likho.",
@@ -148,6 +178,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Paath zor se padho aur apne shabdon me sunao.",

@@ -15,6 +15,26 @@
    "text": "Pathar me likhi kahani - mandir se mahal tak!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharatiya architecture me ________ (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur.",
+     "a": "sthapatya"
+    },
+    {
+     "q": "Table dekhkar batao: Nagara ka khaas chinh kya hai?",
+     "a": "shikhra, mandap"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat ke 43 UNESCO World Heritage sites (jaise Taj, Konark, Hampi) - inki raksha hamari zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bharatiya architecture me sthapatya (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur."
   },
@@ -25,6 +45,22 @@
   {
    "type": "p",
    "text": "Mandir shaili: nagara (uttar - shikhra upar), dravida (dakshin - gopuram), aur vesara (donon ka mishran)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prachin: Mohenjodaro ke snanagar aur kaun, Sanchi ka stup, Mahabalipuram ke rath mandir, ________ ki gufaayein.",
+     "a": "Ellora-Ajanta"
+    },
+    {
+     "q": "Sahi ya galat batao: Architecture sirf imarat nahi - samay, mausam, dharm, samaj aur takneek ki kahani.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -142,6 +178,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Gopuram kya hai?",
@@ -155,6 +192,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne sheher ki ek purani imarat ke bare me 5 line likho.",

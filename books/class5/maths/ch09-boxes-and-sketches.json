@@ -11,8 +11,40 @@
  "chapterTitle": "Boxes and Sketches",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dabbe ko kaagaz se ________ ke liye uski \"jaal\" (net) banao - saare chehre ek hi kaagaz par.",
+     "a": "banane"
+    },
+    {
+     "q": "Table dekhkar batao: Cube ka chehre kya hai?",
+     "a": "6"
+    },
+    {
+     "q": "Sahi ya galat batao: Cube ke 6 chehre, 12 kinare aur 8 kone hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Dabba kholte hi pata chalta hai - 3D cheez ka naksha kaise banta hai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Dabba 3D hota hai - uske chehre (faces), kinare (edges) aur kone (vertices) hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -131,6 +163,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Cuboid aur cube me kya farak hai?",
@@ -144,6 +177,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek matchbox ka jaal banao aur likho usme kitne chehre hain.",

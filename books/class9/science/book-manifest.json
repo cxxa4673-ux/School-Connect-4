@@ -21,36 +21,9 @@
   "/home/user/School-Connect-4/books/class9/science/ch10-sound.json",
   "/home/user/School-Connect-4/books/class9/science/ch11-reproduction.json",
   "/home/user/School-Connect-4/books/class9/science/ch12-diversity-classification.json",
-  "/home/user/School-Connect-4/books/class9/science/ch13-earth-system.json"
+  "/home/user/School-Connect-4/books/class9/science/ch13-earth-system.json",
+  "/home/user/School-Connect-4/books/class9/science/bx99-board-exam-special.json"
  ],
  "coverArt": "books/assets/middle-science-lab.jpg",
- "howToUse": "Har chapter me concept padho, activity karo, phir Abhyas likho. Numerical me pehle diya hua likho. Answer key chapter ke ant me hai - pehle khud karo, phir jaancho.",
- "boardPattern": [
-  [
-   "Section A",
-   "MCQ + assertion-reason (1 mark)",
-   "20"
-  ],
-  [
-   "Section B",
-   "Very short answer (2 marks)",
-   "12"
-  ],
-  [
-   "Section C",
-   "Short answer (3 marks)",
-   "21"
-  ],
-  [
-   "Section D",
-   "Case / source based (4 marks)",
-   "12"
-  ],
-  [
-   "Section E",
-   "Long answer (5 marks)",
-   "15"
-  ]
- ],
- "boardTotal": "80 marks theory + 20 internal  |  3 hours  |  about 50% competency-based"
+ "howToUse": "Har chapter me concept padho, activity karo, phir Abhyas likho. Numerical me pehle diya hua likho. Answer key chapter ke ant me hai - pehle khud karo, phir jaancho."
 }

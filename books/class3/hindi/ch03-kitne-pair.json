@@ -15,12 +15,48 @@
    "text": "Kitne Pair? (Kavita) - kavita | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Manushya ke 2 ________ (pair = 2), jaanvaron ke 4.",
+     "a": "pair"
+    },
+    {
+     "q": "Table dekhkar batao: Manushya ka pair kya hai?",
+     "a": "2 pair"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: ginti, ganit aur jaanvar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Kitne pair?\" - jaanvaron ke pairon ki ginti."
   },
   {
    "type": "p",
    "text": "Manushya ke 2 pair (pair = 2), jaanvaron ke 4."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pair (jodi) ka matlab - do ________ saath.",
+     "a": "cheezein"
+    },
+    {
+     "q": "Sahi ya galat batao: Ginti (counting) ka mazedaar abhyas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +149,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Kisi ek jaanvar ke pair likho.",
@@ -126,6 +163,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "5 jaanvar aur unke pair likho.",
@@ -139,6 +177,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apne ghar ke saaman ki jodiyan likho (jootey, chappal).",

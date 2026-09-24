@@ -15,6 +15,22 @@
    "text": "Unit 5 - Science and Curiosity"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Class 6B me ek tota (parrot) aake baith gaya - ________ ne use \"Mitthu\" naam diya.",
+     "a": "bachchon"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: panchhi azaadi me hi geet gaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Class 6B me ek tota (parrot) aake baith gaya - bachchon ne use \"Mitthu\" naam diya."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Din bhar Mitthu class me rehta, par ek din ek bachche ne use pinjre me band kar diya - \"Sundar to lagta hai.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mitthu kuch bolta tha - \"Doodh piyo, padho, khelo.\" ________ usse roz baatein karte.",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Ab Mitthu azaad tha - par roz class me aata, bachchon ke saath.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Pakshiyon ko pinjre me rakhna achha kyun nahi?",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Pakshiyon ki madad ke 4 tarike likho.",

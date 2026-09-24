@@ -15,6 +15,26 @@
    "text": "Shudh padarth aur mishran - alag karne ke tarike!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Element ek hi tarah ke ________ (atoms) se bana padarth - jaise loha, taamba, oxygen.",
+     "a": "parmaanu"
+    },
+    {
+     "q": "element kya hai? Apne shabdon me likho.",
+     "a": "Compound do ya zyada element ek nishchit anupat me milkar banta hai - paani H2O, namak NaCl, chuna CaCO3."
+    },
+    {
+     "q": "Table dekhkar batao: Namak + paani ka kya hai kya hai?",
+     "a": "mixture"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Element ek hi tarah ke parmaanu (atoms) se bana padarth - jaise loha, taamba, oxygen."
   },
@@ -25,6 +45,26 @@
   {
    "type": "p",
    "text": "Compound do ya zyada element ek nishchit anupat me milkar banta hai - paani H2O, namak NaCl, chuna CaCO3."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "element kya hai? Apne shabdon me likho.",
+     "a": "Compound ke gun uske element se alag hote hain - hydrogen jalta hai aur oxygen jalaati hai, par paani aag bujhaata hai!"
+    },
+    {
+     "q": "Khaali sthaan bharo: Mixture me ________ kisi bhi anupat me mili hoti hain - hawa, samundar paani, chai.",
+     "a": "cheezein"
+    },
+    {
+     "q": "Sahi ya galat batao: Alloy (mishradhatu) bhi mixture hai - steel, brass, bronze.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -142,6 +182,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Compound ki ek pehchaan likho.",
@@ -155,6 +196,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Namak ke paani me se namak kaise nikaloge - steps likho.",

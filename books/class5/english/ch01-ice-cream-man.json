@@ -19,6 +19,22 @@
    "text": "When the sun is bright and the day is hot,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: When the sun is ________ and the day is hot,",
+     "a": "bright"
+    },
+    {
+     "q": "Sahi ya galat batao: cold sweet joy on a summer day!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "a little bell rings down our street."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "stops near our gate at the corner spot."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ man with his cart so neat",
+     "a": "ice-cream"
+    },
+    {
+     "q": "Sahi ya galat batao: One small coin and a happy face,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -123,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Write any three flavours from the poem.",
@@ -136,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write a 4-line poem about your favourite food.",

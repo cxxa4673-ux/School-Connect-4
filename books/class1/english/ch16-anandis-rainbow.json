@@ -19,6 +19,26 @@
    "text": "Anandi lived in a small green village."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One day the rain ________ and the sun came out.",
+     "a": "stopped"
+    },
+    {
+     "q": "Table dekhkar batao: Red ka where you can see it kya hai?",
+     "a": "tomato, rose"
+    },
+    {
+     "q": "Sahi ya galat batao: Now she sees a rainbow in her garden too.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "One day the rain stopped and the sun came out."
   },
@@ -29,6 +49,22 @@
   {
    "type": "p",
    "text": "She saw seven colours in the sky!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She saw seven ________ in the sky!",
+     "a": "colours"
+    },
+    {
+     "q": "Sahi ya galat batao: \"You can find these colours everywhere,\" said her grandmother.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",

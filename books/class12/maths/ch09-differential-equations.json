@@ -15,18 +15,37 @@
    "text": "Differential Equations - board pattern: formula + method + solved example."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: differential equations",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Avyavart samikaran (differential equation) - derivative wala samikaran."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Avyavart samikaran (________ equation) - derivative wala samikaran.",
+     "a": "differential"
+    },
+    {
+     "q": "Table dekhkar batao: Variable separable ka vidhi kya hai?",
+     "a": "alag karo aur integrate"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: jansankhya vriddhi, radioactive kshaya, cooling, aur circuit.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: differential equations",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Koti (order) - sabse zyada ________ ki koti; ghaat (degree) - us derivative ki ghaat.",
+     "a": "derivative"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me ganit ka itihaas - yeh adhyay hamari parampara se jodta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,16 +86,6 @@
   {
    "type": "p",
    "text": "Rekhik (linear) samikaran: dy/dx + Py = Q; IF = e^(int P dx)."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Order aur degree me farak?",
-    "IF ka sutra?",
-    "General aur particular hal me farak?"
-   ]
   },
   {
    "type": "p",
@@ -106,6 +121,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Order aur degree me farak?",
+    "IF ka sutra?",
+    "General aur particular hal me farak?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Cooling curve",
@@ -119,38 +143,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Variable separable",
-     "alag karo aur integrate"
-    ],
-    [
-     "Linear",
-     "IF = e^(int P dx)"
-    ],
-    [
-     "Homogeneous",
-     "y = vx rakho"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
+   "type": "h3",
+   "text": "Avatar samikaran (differential equation) kya hai",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jisme paschaat (derivative) ho; kram (order) = sabse oonchi paschaat; ghaat (degree) uske ghaat se.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kram aur ghaat nikalna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "d^2y/dx^2 + (dy/dx)^3 = 0 ka kram 2, ghaat 1; ghaat nikalne se pehle paschaat ko saral karna zaroori hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Charachari-vichchhedan (variable separable) vidhi",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dy/dx = f(x)g(y) ho to y wale ek or, x wale doosri or; phir dono taraf samkal - sabse aasan vidhi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samguh (homogeneous) samikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dy/dx = F(x, y) me x aur y ki ghaat same; y = vx rakho aur alag karo - board ka pramukh prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rekhiya (linear) avatar samikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "dy/dx + Py = Q; IF (Integrating factor) = e^Int P dx; y x IF = Int (Q x IF) dx + c - yahi sutra rat-lo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vishisht (particular) hal aur aarambhik (initial) shart",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Aam hal (general solution) me x, y ka maan rakho aur c nikal lo; shart ke saath hal likho - poore ank yahi se.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Avatar samikaran (differential equation) kya hai, Kram aur ghaat nikalna, Charachari-vichchhedan (variable separable) vidhi, Samguh (homogeneous) samikaran, Rekhiya (linear) avatar samikaran, Vishisht (particular) hal aur aarambhik (initial) shart - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,8 +270,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Avyavart samikaran (differential equation) - derivative wala samikaran.\nKaaran (R): Aam hal (general solution) me x, y ka maan rakho aur c nikal lo; shart ke saath hal likho - poore ank yahi se.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Koti (order) - sabse zyada derivative ki koti; ghaat (degree) - us derivative ki ghaat.\nKaaran (R): Upyog: jansankhya vriddhi, radioactive kshaya, cooling, aur circuit.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Samanya hal (general solution) - arbitrary constants ke saath.\nKaaran (R): Vishisht hal (particular solution) - constants ke maan milne par.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Degree kya hai?",
@@ -219,46 +330,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prakar: Variable separable - alag karo aur integrate; Linear - IF = e^(int P dx); Homogeneous - y = vx rakho",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Variable separable ka vidhi kya hai?",
-         "a": "alag karo aur integrate"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Linear ka vidhi kya hai?",
-         "a": "IF = e^(int P dx)"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Prakar ke aadhaar par prakar aur vidhi ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Aryabhata ka ek ganit yogdan likho - 3 line.",
-       "a": "Shunya, pi ka maan, sine tables."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "dy/dx = 2x hal karo.",
@@ -267,14 +340,56 @@
       {
        "q": "dy/dx + y = 1 hal karo.",
        "a": "IF = e^x; y = 1 + C e^-x."
-      },
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
       {
        "q": "Radioactive kshaya ka samikaran likho aur hal karo.",
        "a": "dN/dt = -kN; N = N0 e^-kt."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Differential Equations",
+       "passage": "Avyavart samikaran (differential equation) - derivative wala samikaran. Koti (order) - sabse zyada derivative ki koti; ghaat (degree) - us derivative ki ghaat.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat me ganit ka itihaas - yeh adhyay hamari parampara se jodta hai.",
+         "a": "Bharat me ganit ka itihaas - yeh adhyay hamari parampara se jodta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Variable separable ke liye kya diya gaya hai?",
+         "a": "alag karo aur integrate"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aryabhata ka ek ganit yogdan likho - 3 line.",
+       "a": "Shunya, pi ka maan, sine tables."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

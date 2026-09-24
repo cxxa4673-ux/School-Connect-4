@@ -15,12 +15,44 @@
    "text": "Seekho (Kavita) - kavita | padho, samjho aur abhyas karo."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chhoti ________ se bhi seekh milti hai.",
+     "a": "cheezon"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: shiksha, jigyasa aur prerna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "\"Seekho\" - seekhne ki bhavna wali kavita."
   },
   {
    "type": "p",
    "text": "Seekhna kabhi band nahi karna chahiye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jigyasa (curiosity) se ________ badhta hai.",
+     "a": "gyaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Seekhna kabhi band nahi karna chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -113,6 +145,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Ek cheez likho jo tumne nayi seekhi.",
@@ -126,6 +159,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Kavita ka saar 4 line me likho.",
@@ -139,6 +173,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Ek naya shabd seekho aur uska arth likho.",

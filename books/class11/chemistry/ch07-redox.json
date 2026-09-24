@@ -15,14 +15,13 @@
    "text": "Redox Reactions - concept, formula aur board pattern me sawaal."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: redox reactions",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
@@ -31,6 +30,26 @@
   {
    "type": "p",
    "text": "Oksidran: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna.",
+     "a": "Oksidran"
+    },
+    {
+     "q": "Table dekhkar batao: KMnO4 ka kaam kya hai?",
+     "a": "oksidran aabhaas (purple)"
+    },
+    {
+     "q": "Sahi ya galat batao: KMnO4 aur K2Cr2O7 - do pramukh oksidran aabhaas (acidic medium me).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -45,18 +64,24 @@
    "text": "Oksidran (oxidising) aabhaas (agent) electron leta hai; apchayan (reducing) aabhaas deta hai."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: redox reactions",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Santarpan (disproportionation): ek hi tatv ka oksidran aur apchayan - jaise H2O2 me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________: electron ka milna / oksidran sankhya ghatna / hydrogen badhna / oxygen ghatna.",
+     "a": "Redukshan"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me redox samikaran santulit karna aur oksidran sankhya nikaalna zaroori hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -69,16 +94,6 @@
   {
    "type": "p",
    "text": "Rozana ke udaharan: loha ka un (rusting), shvashan (respiration), dhatu ka nikala (extraction), aur photo."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Oksidran aur redukshan me farak likho.",
-    "Oksidran sankhya nikaalne ka ek niyam likho.",
-    "Santarpan kya hai?"
-   ]
   },
   {
    "type": "p",
@@ -118,6 +133,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Oksidran aur redukshan me farak likho.",
+    "Oksidran sankhya nikaalne ka ek niyam likho.",
+    "Santarpan kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Rust watch",
@@ -131,42 +155,83 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "KMnO4",
-     "oksidran aabhaas (purple)"
-    ],
-    [
-     "K2Cr2O7",
-     "oksidran aabhaas (orange)"
-    ],
-    [
-     "H2S",
-     "apchayan aabhaas"
-    ],
-    [
-     "H2O2",
-     "dono kaam"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+   "type": "h3",
+   "text": "Redox ki paribhasha",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jisme oxidation sankhya badalti hai; oxidation (electron nikalna) aur reduction (electron lena) dono saath - isliye \"redox\".",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Oxidation sankhya ke niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Free element 0; H aksar +1, O -2; ion ka kul aavesh barabar sum; isse kisi bhi panthu (atom) ka oxidation number nikalta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Oxidising aur reducing karak",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Oxidising karak khud reduce hota hai (KMnO4, K2Cr2O7); reducing karak khud oxidise hota hai (Zn, H2S).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Redox abhikriya ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan, viyojan (decomposition), visthapan (displacement) aur disproportionate - chaar prakar ka vargikaran.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ion-electron vidhi se santulan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Aayanik abhikriya ko do aadhe (half) abhikriyaon me todo; aavesh aur panthu (atoms) santulit karo - board me sahi vidhi yahi hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Redox ke upyog aur titration",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "KMnO4 titration (self-indicator), vidyut rasayanika (electrochemistry), dhatu nishkashan (extraction) aur jeev me shwaasan - sab redox hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Redox ki paribhasha, Oxidation sankhya ke niyam, Oxidising aur reducing karak, Redox abhikriya ke prakar, Ion-electron vidhi se santulan, Redox ke upyog aur titration - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -217,24 +282,51 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "KMnO4 me Mn ki oksidran sankhya nikaalo.",
-       "a": "K +1, O -2 x 4 = -8; Mn +7."
+       "q": "Abhikathan (A): KMnO4 aur K2Cr2O7 - do pramukh oksidran aabhaas (acidic medium me).\nKaaran (R): Jisme oxidation sankhya badalti hai; oxidation (electron nikalna) aur reduction (electron lena) dono saath - isliye \"redox\".",
+       "a": "a - Paath kehta hai: Jisme oxidation sankhya badalti hai; oxidation (electron nikalna) aur reduction (electron lena) dono saath - isliye \"redox\".",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Redox = redukshan (reduction) + oksidran (oxidation) - dono saath chalte hain.\nKaaran (R): Oxidising karak khud reduce hota hai (KMnO4, K2Cr2O7); reducing karak khud oxidise hota hai (Zn, H2S).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Oksidran: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna.\nKaaran (R): Redukshan: electron ka milna / oksidran sankhya ghatna / hydrogen badhna / oxygen ghatna.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
-      {
-       "q": "Oxidation number ke 2 niyam likho.",
-       "a": "Free element 0; group 1 metals +1."
-      },
       {
        "q": "Loha ka un (rusting) ka samikaran likho.",
        "a": "4Fe + 3O2 -> 2Fe2O3."
@@ -246,47 +338,13 @@
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Padarth: KMnO4 - oksidran aabhaas (purple); K2Cr2O7 - oksidran aabhaas (orange); H2S - apchayan aabhaas; H2O2 - dono kaam",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar KMnO4 ka kaam kya hai?",
-         "a": "oksidran aabhaas (purple)"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar K2Cr2O7 ka kaam kya hai?",
-         "a": "oksidran aabhaas (orange)"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Padarth ke aadhaar par padarth aur kaam ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Photo (photography) me redox ka kaam likho - 4 line.",
-       "a": "AgBr ka apchayan - silver kaale bindu."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
+       "q": "Oxidation number ke 2 niyam likho.",
+       "a": "Free element 0; group 1 metals +1."
+      },
       {
        "q": "KMnO4 me Mn ki oksidran sankhya nikaalo.",
        "a": "K +1, O -2 x 4 = -8; Mn +7."
@@ -294,14 +352,56 @@
       {
        "q": "Redox samikaran ko aayanan-electron vidhi se santulit karo (Fe2+ aur MnO4-).",
        "a": "5Fe2+ + MnO4- + 8H+ -> 5Fe3+ + Mn2+ + 4H2O."
-      },
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
       {
        "q": "Santarpan ka ek udaharan likho.",
        "a": "2H2O2 -> 2H2O + O2."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Redox Reactions",
+       "passage": "Redox = redukshan (reduction) + oksidran (oxidation) - dono saath chalte hain. Oksidran: electron ka hatna / oksidran sankhya badhna / hydrogen ghatna / oxygen badhna.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Redox aur vidyut-rasayan (electrochemistry) ka sambandh - galvanic cell me redox se bijli.",
+         "a": "Redox aur vidyut-rasayan (electrochemistry) ka sambandh - galvanic cell me redox se bijli."
+        },
+        {
+         "q": "Table ke aadhaar par batao: KMnO4 ke liye kya diya gaya hai?",
+         "a": "oksidran aabhaas (purple)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Photo (photography) me redox ka kaam likho - 4 line.",
+       "a": "AgBr ka apchayan - silver kaale bindu."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

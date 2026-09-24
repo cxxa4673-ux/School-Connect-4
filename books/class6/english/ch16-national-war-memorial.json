@@ -15,6 +15,22 @@
    "text": "Unit 5 - Culture and Tradition"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat me ek jagah hai jahan desh ke ________ ko yaad kiya jaata hai - National War Memorial, Delhi.",
+     "a": "shaheedon"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj bhi sena ke jawan sarhad par khade hain - unka samman karna hamara kartavya hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Bharat me ek jagah hai jahan desh ke shaheedon ko yaad kiya jaata hai - National War Memorial, Delhi."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Amar Chakra (immortal wheel) aur obelisk - jahan sab shaheedon ke naam likhe hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yeh India Gate ke paas 2019 me bana - 40 acre me, 4 ________ (circles) me.",
+     "a": "chakriya"
+    },
+    {
+     "q": "Sahi ya galat batao: Memorial ka matlab: hum unhe nahi bhoolte jo desh ke liye lade.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -135,6 +167,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Amar Chakra kya hai?",
@@ -148,6 +181,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "\"Desh ke liye ladne wale veer\" - 6 line likho.",

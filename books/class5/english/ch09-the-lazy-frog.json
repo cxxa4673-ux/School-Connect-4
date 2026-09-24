@@ -15,12 +15,50 @@
    "text": "Ek mendhak jo din bhar sota rehta hai - kaam se bhagna!"
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-fish-water.jpg",
+   "caption": "Talab me machhli, kachhua aur mendhak.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ was a frog who lived in a green pond.",
+     "a": "There"
+    },
+    {
+     "q": "Sahi ya galat batao: He jumped and jumped till he reached the new pond - and he was never lazy again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "There was a frog who lived in a green pond."
   },
   {
    "type": "p",
    "text": "Other frogs caught flies, jumped on lotus leaves and sang all day."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Other frogs ________ flies, jumped on lotus leaves and sang all day.",
+     "a": "caught"
+    },
+    {
+     "q": "Sahi ya galat batao: When he woke up, the pond was almost dry.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -37,12 +75,6 @@
   {
    "type": "p",
    "text": "When he woke up, the pond was almost dry. He jumped and jumped till he reached the new pond - and he was never lazy again."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-fish-water.jpg",
-   "caption": "Talab me machhli, kachhua aur mendhak.",
-   "frac": 0.86
   },
   {
    "type": "qbox",
@@ -108,6 +140,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did the other frogs leave?",
@@ -121,6 +154,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about a time you finished your work on time. 3 lines.",

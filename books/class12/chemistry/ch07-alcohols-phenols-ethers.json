@@ -15,18 +15,37 @@
    "text": "Alcohols, Phenols and Ethers - board pattern: concept + equation + numerical."
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: alcohols, phenols and ethers",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Alcohol (R-OH), phenol (Ar-OH), ether (R-O-R') - oxygen wale kriya-sheel group."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Alcohol (R-OH), phenol (Ar-OH), ether (R-O-R') - oxygen wale ________ group.",
+     "a": "kriya-sheel"
+    },
+    {
+     "q": "Table dekhkar batao: Alcohol ka khaas baat kya hai?",
+     "a": "H-bond, high bp"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: dawa (aspirin), antiseptic (phenyl), spirit, aur solvent.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -41,18 +60,24 @@
    "text": "Alcohol ke gun: H-bond ke karan uchch kvaank; paani me ghol."
   },
   {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (1)",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: alcohols, phenols and ethers",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
-  },
-  {
    "type": "p",
    "text": "Phenol ka rang aur aml (acidic) - resonance ke karan H+ dena."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Banane ke tarike: alkene se hydration, ________ se, aur carbonyl se reduction.",
+     "a": "haloalkane"
+    },
+    {
+     "q": "Sahi ya galat batao: Williamson synthesis se ether banta hai (SN2).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -65,17 +90,6 @@
   {
    "type": "p",
    "text": "Ether ke gun: kam kvaank, kam kriya-sheel, solvent ke roop me."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Alcohol ka kvaank zyada kyun?",
-    "Phenol acidic kyun?",
-    "Lucas test kya batata hai?",
-    "Gud/cheeni ke ghol me yeast daal kar 1 din rakh do - kya hota hai? 5 line."
-   ]
   },
   {
    "type": "p",
@@ -111,6 +125,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Alcohol ka kvaank zyada kyun?",
+    "Phenol acidic kyun?",
+    "Lucas test kya batata hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Fermentation",
@@ -124,38 +147,93 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Samikaran, naam aur numerical formulae",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Alcohol",
-     "H-bond, high bp"
-    ],
-    [
-     "Phenol",
-     "acidic"
-    ],
-    [
-     "Ether",
-     "inert solvent"
-    ]
-   ]
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
   },
   {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Samikaran santulit karo, IUPAC naam likho, aur mechanism/steps ke saath likho. Numerical me mole ka concept aur unit (mol/L, kJ/mol) likhna na bhoolo."
+   "type": "h3",
+   "text": "Alcohol, phenol aur ether ki sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Alcohol R-OH (sanyukta karbon), phenol Ar-OH (benzene se juda), ether R-O-R; sanrachna se hi acidta aur golanshilta tay hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Naamkaran aur vargikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Alcohol: 1, 2, 3 degree; IUPAC me -ol; phenol me -OH seedha ring par; ether me -oxy alkane (jaise ethoxyethane).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Alcohol ki banane ki vidhi",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Alkene ke hydration se, alkyl halide ke hydrolysis se, aur Grignard se; har vidhi ka udaharan aur shart yaad rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Alcohol ke gun aur abhikriyaayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "OH ki dhruviyata se ubaal bindu oonch; Lucas pariksha se 1/2/3 degree pehchaan; dehydration (H2SO4) se alkene; oxidation se aldehyde/ketone.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Phenol ki acidta aur uski abhikriyaayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Phenol alcohol se zyada amliya (resonance se phenoxide sthir); FeCl3 pariksha se phenol ki pehchaan (violet rang); bromination ring par hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ether ki abhikriyaayein aur upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ether kaam nahi karta (inert solvent), par hawa me ethoxide banta hai - isliye purana ether khatarnak; Williamson synthesis se banta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Alcohol ke upyog aur nasha ka khatra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ethanol (sanitizer, dawa, sharab - nashe ka khatra), methanol zehreela; aadhunik sadhan aur fuel (ethanol blending) me upyog.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Alcohol, phenol aur ether ki sanrachna, Naamkaran aur vargikaran, Alcohol ki banane ki vidhi, Alcohol ke gun aur abhikriyaayein, Phenol ki acidta aur uski abhikriyaayein, Ether ki abhikriyaayein aur upyog - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
   },
   {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -206,8 +284,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Banane ke tarike: alkene se hydration, haloalkane se, aur carbonyl se reduction.\nKaaran (R): Alcohol ke gun: H-bond ke karan uchch kvaank; paani me ghol.",
+       "a": "a - Paath kehta hai: Alcohol ke gun: H-bond ke karan uchch kvaank; paani me ghol.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Alcohol (R-OH), phenol (Ar-OH), ether (R-O-R') - oxygen wale kriya-sheel group.\nKaaran (R): OH ki dhruviyata se ubaal bindu oonch; Lucas pariksha se 1/2/3 degree pehchaan; dehydration (H2SO4) se alkene; oxidation se aldehyde/ketone.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Nomenclature: ethanol, propan-2-ol, phenol, methoxyethane.\nKaaran (R): Banane ke tarike: alkene se hydration, haloalkane se, aur carbonyl se reduction.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Esterification kya hai?",
@@ -224,51 +344,9 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Padarth: Alcohol - H-bond, high bp; Phenol - acidic; Ether - inert solvent",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Alcohol ka khaas baat kya hai?",
-         "a": "H-bond, high bp"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Phenol ka khaas baat kya hai?",
-         "a": "acidic"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Padarth ke aadhaar par padarth aur khaas baat ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ghar me 3 alcohol wali cheezein likho (sanitizer, perfume).",
-       "a": "Vyavharik upay likho - 3-4 bindu."
-      }
-     ]
-    },
-    {
-     "name": "Section E. Deergh uttariya prashn",
-     "marks": "5",
-     "items": [
-      {
-       "q": "Primary, secondary aur tertiary alcohol ke oxidation ke utpad likho.",
-       "a": "Aldehyde, ketone, kuch nahi."
-      },
       {
        "q": "Williamson synthesis likho aur samjhao (5 line).",
        "a": "R-X + R'O-Na+ -> R-O-R'."
@@ -278,8 +356,54 @@
        "a": "Aliphatic vs aromatic, reactivity, acidity."
       }
      ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Primary, secondary aur tertiary alcohol ke oxidation ke utpad likho.",
+       "a": "Aldehyde, ketone, kuch nahi."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Alcohols, Phenols and Ethers",
+       "passage": "Alcohol (R-OH), phenol (Ar-OH), ether (R-O-R') - oxygen wale kriya-sheel group. Nomenclature: ethanol, propan-2-ol, phenol, methoxyethane.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Williamson synthesis se ether banta hai (SN2).",
+         "a": "Williamson synthesis se ether banta hai (SN2)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Alcohol ke liye kya diya gaya hai?",
+         "a": "H-bond, high bp"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me 3 alcohol wali cheezein likho (sanitizer, perfume).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

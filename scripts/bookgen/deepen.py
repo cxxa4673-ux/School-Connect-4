@@ -1,33 +1,30 @@
 #!/usr/bin/env python3
 """
-deepen.py — chapter ko poori book jaisa banata hai.
+deepen.py — the textbook-depth layer.
 
-Problem: pehle har senior chapter me sirf 8-10 ek-line ke points the (lagbhag
-150-250 shabd). Board ke liye itna kaafi nahi hai - NCERT jaisa "padho aur
-samjho" hissa chahiye, jisme har topic ka matlab, sutra, udaharan, numerical
-aur board angle ho.
+The chapter generators write the skeleton of a chapter (lead, explanation,
+boxes, exercise).  A real book explains much more: the idea behind the formula,
+the derivation, solved examples, the places where students lose marks.  Those
+pages are authored here, chapter by chapter, as depth packs:
 
-Kaam kaise karta hai:
-  1. `deep_<class>_<subject>.py` modules me hand-written content hota hai:
-     DEEP[(class, subject, slug)] = [(kind, ...), ...]  (chhota DSL, neeche dekho)
-  2. Ye script us content ko asli blocks me badal kar chapter me daal deta hai -
-     purane ek-line points "Mukhya bindu (recap)" bullet list me chale jaate hain,
-     isliye kuch bhi kho nahi jaata.
-  3. `rebuild_all.py` me generators -> deepen -> board_pack -> illus_insert.
+    scripts/bookgen/deepen/class12_physics.py
 
-DSL (tuple ka pehla shabd = kind):
-  ('h2', 'Section ka naam')                 -> bada heading
-  ('h3', 'Up-heading')                      -> chhota heading
-  ('p',  'paragraph text', ...)             -> ek ya zyada paragraph (har arg = ek para)
-  ('ul', ['point', 'point'])                -> bullet list
-  ('tbl', ['Head1', 'Head2'], [[a, b], ...])-> table
-  ('sol', 'Sawaal', 'Hal')                  -> solved example (step-by-step box)
-  ('eg',  'Sawaal', 'Hal')                  -> "Numerical / udaharan"
-  ('note','Yaad rakho ka text')             -> remember box
-  ('warn','Yahan galti hoti hai')           -> mistake box
-  ('try', 'Try karo', 'text')               -> activity box
-  ('quiz','Sawaal', 'Uttar')                -> in-text quick question
-  ('img', 'assets/illus/x.jpg', 'caption')  -> picture (agar file mile)
+    PACKS = {
+      'ch01-charges-fields': {
+         'explain': [ 'para', 'para', ... ],          # extra explanation
+         'table':   (('head1', 'head2'), [[..], [..]]),
+         'bullets': ('Box title', ['point', ...]),
+         'examples': [ {'title': ..., 'q': ..., 'steps': [...], 'answer': ...} ],
+         'board_tips': ['...', '...'],                 # exam-hall advice
+      },
+    }
+
+The blocks are inserted after the chapter's own explanation, before the
+end-of-chapter material, so the reading flow stays: intro -> explanation ->
+worked examples -> notes -> exercise.
+
+    python3 scripts/bookgen/deepen.py --report
+    python3 scripts/bookgen/deepen.py --apply [--only class12]
 """
 import glob
 import importlib.util
@@ -38,206 +35,108 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-KIT = os.path.join(HERE, 'content')
+sys.path.insert(0, HERE)
+
+TAIL_TYPES = ('box', 'qbox', 'keywords', 'exercise', 'table', 'image', 'diagram',
+              'boardfocus', 'intext', 'mistakes', 'formula', 'revision', 'pyq', 'case')
 
 
-def _kit():
-    spec = importlib.util.spec_from_file_location('kit_deep', os.path.join(KIT, 'kit.py'))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def load_deep():
-    """Saare deep_*.py modules ka DEEP dict ek me mila do."""
-    kit = _kit()
+def packs():
+    """-> {'class12/physics': {'ch01-...': depth pack}}"""
     out = {}
-    for path in sorted(glob.glob(os.path.join(HERE, 'deep_*.py'))):
+    for path in sorted(glob.glob(os.path.join(HERE, 'deepen', 'class*.py'))):
         name = os.path.basename(path)[:-3]
-        spec = importlib.util.spec_from_file_location(name, path)
+        m = re.match(r'(class\d+)_(.+)', name)
+        if not m:
+            continue
+        cls, subject = m.group(1), m.group(2)
+        spec = importlib.util.spec_from_file_location('deepen_%s' % name, path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        data = getattr(mod, 'DEEP', {})
-        for k, v in data.items():
-            if k in out:
-                print('  !! duplicate deep key %s (%s)' % (k, name))
-            out[k] = v
-    return kit, out
-
-
-# Engelse (roman) kitaabon me Devanagari nahi chalti (PDF cp1252-safe hai).
-# Isliye deep content me agar galti se Devanagari aa jaaye to use roman me badal dete hain.
-_DEVA = {
-    'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'ee', 'उ': 'u', 'ऊ': 'oo', 'ऋ': 'ri', 'ए': 'e', 'ऐ': 'ai',
-    'ओ': 'o', 'औ': 'au', 'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'च': 'ch', 'छ': 'chh', 'ज': 'j',
-    'झ': 'jh', 'ट': 't', 'ठ': 'th', 'ड': 'd', 'ढ': 'dh', 'ण': 'n', 'त': 't', 'थ': 'th', 'द': 'd',
-    'ध': 'dh', 'न': 'n', 'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm', 'य': 'y', 'र': 'r',
-    'ल': 'l', 'व': 'v', 'श': 'sh', 'ष': 'sh', 'स': 's', 'ह': 'h', 'ळ': 'l', 'क': 'k',
-    'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri', 'े': 'e', 'ै': 'ai', 'ो': 'o',
-    'ौ': 'au', 'ं': 'n', 'ँ': 'n', 'ः': 'h', '्': '', '़': '',
-    '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
-    '।': '.', 'ऽ': "'", 'ॐ': 'om', 'ज': 'j', 'फ': 'ph',
-}
-DEVA_RE = re.compile(r'[\u0900-\u097F]+')
-
-
-LOOKALIKE = {
-    'о': 'o', 'а': 'a', 'е': 'e', 'к': 'k', 'н': 'n', 'с': 'c', 'р': 'p', 'х': 'x', 'у': 'y',
-    'і': 'i', 'ѕ': 's', 'Т': 'T', 'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H',
-    'О': 'O', 'Р': 'P', 'С': 'C', 'Х': 'X', 'ф': 'ph', 'б': 'b', 'г': 'g', 'д': 'd', 'ж': 'zh',
-    'з': 'z', 'и': 'i', 'й': 'i', 'л': 'l', 'м': 'm', 'п': 'p', 'т': 't', 'Ф': 'ph',
-    'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'θ': 'theta', 'λ': 'lambda',
-    'μ': 'mu', 'π': 'pi', 'σ': 'sigma', 'φ': 'phi', 'ω': 'omega', 'Ω': 'ohm',
-    '’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '—': '-', '…': '...', '×': 'x',
-    '÷': '/', '≈': '~', '≤': '<=', '≥': '>=', '→': '->', '−': '-', '·': '.', '°': ' degree',
-}
-
-
-def romanize(text):
-    """cp1252-safe rakho: Devanagari, Cyrillic lookalikes aur fancy punctuation hata do."""
-    if not isinstance(text, str) or text.isascii():
-        return text
-    text = DEVA_RE.sub(lambda m: ''.join(_DEVA.get(c, '') for c in m.group(0)), text)
-    out = []
-    for ch in text:
-        if ch in LOOKALIKE:
-            out.append(LOOKALIKE[ch])
-        elif ord(ch) > 127:
-            import unicodedata
-            dec = unicodedata.normalize('NFKD', ch)
-            dec = ''.join(c for c in dec if ord(c) < 128)
-            out.append(dec or '')
-        else:
-            out.append(ch)
-    return ''.join(out)
-
-
-def romanize_block(b):
-    out = {}
-    for k, v in b.items():
-        if isinstance(v, str):
-            out[k] = romanize(v)
-        elif isinstance(v, list):
-            out[k] = [romanize(x) if isinstance(x, str)
-                      else [romanize(y) if isinstance(y, str) else y for y in x] if isinstance(x, list)
-                      else x for x in v]
-        else:
-            out[k] = v
+        out['%s/%s' % (cls, subject)] = getattr(mod, 'PACKS', {})
     return out
 
 
-def blocks_for(kit, spec):
-    """DSL spec -> asli blocks."""
-    blocks = []
-    for item in spec:
-        if not item:
-            continue
-        kind = item[0]
-        if kind == 'h2':
-            blocks.append(kit.h2(item[1]))
-        elif kind == 'h3':
-            blocks.append(kit.h3(item[1]))
-        elif kind == 'p':
-            blocks.extend(kit.para(*item[1:]) if len(item) > 1 else [])
-        elif kind == 'ul':
-            blocks.append(kit.bullets(item[1]))
-        elif kind == 'tbl':
-            blocks.append(kit.table(item[1], item[2], item[3] if len(item) > 3 else None))
-        elif kind in ('sol', 'eg'):
-            title = 'Solved example' if kind == 'sol' else 'Numerical'
-            blocks.append(kit.box('solved', title, '%s\n%s' % (item[1], item[2])))
-        elif kind == 'note':
-            blocks.append(kit.remember(item[1]))
-        elif kind == 'warn':
-            blocks.append(kit.mistakes([item[1]]))
-        elif kind == 'try':
-            blocks.append(kit.activity(item[1], item[2]))
-        elif kind == 'quiz':
-            blocks.append(kit.qbox(['%s   (Uttar: %s)' % (item[1], item[2])], title='Turant jaancho'))
-        elif kind == 'img':
-            if os.path.exists(os.path.join(ROOT, item[1])):
-                blocks.append(kit.image(item[1], item[2]))
-        else:
-            raise ValueError('unknown deep kind: %r' % (kind,))
-    return [romanize_block(b) for b in blocks]
+def blocks_from(pack, chapter_title=''):
+    """Turn a depth pack into chapter blocks (build_book block schema)."""
+    blk = []
+    for para in pack.get('explain', []):
+        blk.append({'type': 'p', 'text': para})
+    for ex in pack.get('examples', []):
+        lines = [[ex.get('q', ''), '']]                     # the question comes first
+        lines += [list(s) if isinstance(s, (list, tuple)) else [s, ''] for s in ex.get('steps', [])]
+        if ex.get('answer'):
+            lines.append(['Uttar:', ex['answer']])
+        blk.append({'type': 'box', 'kind': 'example', 'title': ex.get('title', 'Hal kiya hua prashn'),
+                    'lines': lines})
+    if pack.get('table'):
+        head, rows = pack['table']
+        blk.append({'type': 'table', 'head': list(head), 'rows': [list(r) for r in rows]})
+    if pack.get('bullets'):
+        title, items = pack['bullets']
+        blk.append({'type': 'box', 'kind': 'remember', 'title': title, 'items': list(items)})
+    if pack.get('activity'):
+        blk.append({'type': 'box', 'kind': 'activity', 'title': pack.get('activity_title', 'Karke dekho'),
+                    'text': pack['activity']})
+    if pack.get('board_tips'):
+        blk.append({'type': 'box', 'kind': 'board', 'title': pack.get('tip_title', 'Board tip'),
+                    'items': list(pack['board_tips'])})
+    return blk
 
 
-LEAD_KINDS = ('lead', 'board')
-
-
-def _strip_deep(ch):
-    """Pehle jo deep content daala gaya tha use hata do (dobara chalane par duplicate na ho)."""
-    blocks = []
-    skip_recap = False
-    for b in ch.get('blocks') or []:
-        if b.get('deep'):
-            skip_recap = True
-            continue
-        if skip_recap and b.get('type') in ('h3', 'heading') and 'Mukhya bindu' in str(b.get('text', '')):
-            skip_recap = 'bullets'
-            continue
-        if skip_recap == 'bullets' and b.get('type') == 'bullets':
-            skip_recap = False
-            continue
-        skip_recap = False
-        blocks.append(b)
-    ch['blocks'] = blocks
-    return ch
-
-
-def deepen_chapter(kit, ch, spec):
-    """Chapter ke andar deep content daalo (ek hi baar)."""
-    ch = _strip_deep(ch)
-    blocks = ch.get('blocks') or []
-    body_start = 0
-    for i, b in enumerate(blocks):
-        if b.get('type') == 'p':
-            body_start = i
-            break
-    else:
-        body_start = len(blocks)
-
-    points = [b['text'] for b in blocks if b.get('type') == 'p' and b.get('text')]
-    rest = [b for b in blocks[body_start:] if b.get('type') != 'p']
-    deep = blocks_for(kit, spec)
-    if not deep:
+def insert_after_prose(ch, blocks):
+    """Put the deep blocks where the chapter's own explanation ends."""
+    if not blocks:
         return 0
-    new = [dict(b, deep=True) for b in deep]
-    if points:
-        new = new + [dict(kit.h3('Mukhya bindu - ek nazar me'), deep=True),
-                     dict(kit.bullets(points), deep=True)]
-    ch['blocks'] = blocks[:body_start] + new + rest
-    ch['deepened'] = True
-    return len(deep)
+    body = ch['blocks']
+    idx = 0
+    for i, b in enumerate(body):
+        if b.get('type') in ('lead', 'p'):
+            idx = i + 1
+    # never step over the end-matter of the chapter
+    for i, b in enumerate(body):
+        if b.get('type') in ('qbox', 'keywords', 'exercise'):
+            idx = min(idx, i)
+    body[idx:idx] = blocks
+    return len(blocks)
 
 
-def run(apply=False, only=None):
-    kit, deep = load_deep()
-    total = 0
-    files = 0
-    for f in sorted(glob.glob(os.path.join(ROOT, 'books', 'class*', '*', 'ch*.json'))):
-        rel = os.path.relpath(f, ROOT)
-        cls = int(re.search(r'class(\d+)', rel).group(1))
-        subject = rel.split('/')[2]
-        with open(f, encoding='utf-8') as fh:
-            probe = json.load(fh)
-        slug = probe.get('slug') or os.path.splitext(os.path.basename(f))[0]
-        key = (cls, subject, slug)
-        spec = deep.get(key)
-        if only and only not in rel:
+def main(argv):
+    only = argv[argv.index('--only') + 1] if '--only' in argv else None
+    apply_ = '--apply' in argv
+    table = packs()
+    done = pages = missing = 0
+    for cls in ['class%d' % n for n in range(1, 13)]:
+        if only and only != cls:
             continue
-        if not spec:
-            continue
-        n = deepen_chapter(kit, probe, spec)
-        if n and apply:
-            with open(f, 'w', encoding='utf-8') as fh:
-                json.dump(probe, fh, ensure_ascii=False, indent=1)
-        total += n
-        files += 1
-        print('  %-58s +%d blocks' % (rel, n))
-    print('# deep content: %d chapters, %d blocks' % (files, total))
+        for man in sorted(glob.glob(os.path.join(ROOT, 'books', cls, '*', 'book-manifest.json'))):
+            grp = os.path.basename(os.path.dirname(man))
+            pk = table.get('%s/%s' % (cls, grp))
+            if not pk:
+                continue
+            data = json.load(open(man, encoding='utf-8'))
+            for path in data.get('chapters', []):
+                slug = os.path.basename(path)[:-5]
+                ch = json.load(open(path, encoding='utf-8'))
+                if ch.get('deepened'):                       # already deepened
+                    done += 1
+                    continue
+                pack = pk.get(slug)
+                if not pack:
+                    missing += 1
+                    continue
+                n = insert_after_prose(ch, blocks_from(pack, ch.get('chapterTitle', '')))
+                ch['deepened'] = True
+                done += 1
+                pages += n
+                if apply_:
+                    json.dump(ch, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                if '--report' in argv or not apply_:
+                    print('%-10s %-16s %-34s +%d blocks' % (cls, grp, slug[:34], n))
+    print('deepened chapters: %d | new blocks: %d | chapters still without a depth pack: %d'
+          % (done, pages, missing))
+    return 0
 
 
 if __name__ == '__main__':
-    args = sys.argv[1:]
-    run(apply='--apply' in args, only=(args[args.index('--only') + 1] if '--only' in args else None))
+    sys.exit(main(sys.argv[1:]))

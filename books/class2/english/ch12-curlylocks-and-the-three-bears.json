@@ -19,6 +19,22 @@
    "text": "Curlylocks was a little girl with lovely curls."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ was a little girl with lovely curls.",
+     "a": "Curlylocks"
+    },
+    {
+     "q": "Sahi ya galat batao: She never went into a house without asking again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "One day she walked into the forest and found a house."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "She tasted the big bowl - too hot! The middle bowl - too cold!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One day she walked into the ________ and found a house.",
+     "a": "forest"
+    },
+    {
+     "q": "Sahi ya galat batao: Curlylocks woke up, jumped out of the window and ran home.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -115,6 +147,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why did Curlylocks enter the house?",
@@ -128,6 +161,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two rules for visiting a friend’s house.",

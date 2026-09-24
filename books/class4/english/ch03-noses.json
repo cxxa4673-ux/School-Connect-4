@@ -15,12 +15,44 @@
    "text": "Soonghne wali naak - sabse anokhi cheez!"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: that never stops and ________ goes.",
+     "a": "always"
+    },
+    {
+     "q": "Sahi ya galat batao: a nose to smell the coming train.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "I know a busy little nose"
   },
   {
    "type": "p",
    "text": "that never stops and always goes."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: It ________ the dal, it sniffs the rose,",
+     "a": "sniffs"
+    },
+    {
+     "q": "Sahi ya galat batao: A nose for flowers, a nose for rain,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -111,6 +143,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Name two things the nose smells.",
@@ -124,6 +157,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write about one smell you like and one you do not like. 3 lines.",

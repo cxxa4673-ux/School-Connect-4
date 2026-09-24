@@ -15,6 +15,22 @@
    "text": "Chunauti Himalaya ki (Yatra-vritant) - yatra-vritant | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ aur vishwas ka mahatva.",
+     "a": "Teamwork"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sahas, anushasan (discipline) aur prakriti prem.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "Himalaya par chadhne ka safar - chunauti (challenge) aur sahas."
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "Teamwork aur vishwas ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prakriti ka ________ aur uski savdhani.",
+     "a": "saundarya"
+    },
+    {
+     "q": "Sahi ya galat batao: Asafalta se bhi seekh - phir se koshish.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -132,6 +164,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Anushasan ka matlab likho.",
@@ -145,6 +178,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Himalaya ki yatra ka varnan 6 line me likho.",
@@ -158,6 +192,7 @@
     },
     {
      "name": "D. Sochne wale sawaal",
+     "type": "extra",
      "items": [
       {
        "q": "Apni kisi mushkil yatra ka varnan likho.",

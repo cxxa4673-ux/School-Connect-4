@@ -19,6 +19,28 @@
    "text": "Mittu was a green parrot. He loved mangoes."
   },
   {
+   "type": "image",
+   "path": "books/assets/illus/an-monkey.jpg",
+   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One day he saw a big ________ mango on a tree.",
+     "a": "yellow"
+    },
+    {
+     "q": "Sahi ya galat batao: Mittu took the mango and flew away.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "One day he saw a big yellow mango on a tree."
   },
@@ -29,6 +51,22 @@
   {
    "type": "p",
    "text": "He flew up, but a monkey was sitting near it."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He flew up, but a monkey was ________ near it.",
+     "a": "sitting"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Dear monkey, look at that big red banana!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -45,12 +83,6 @@
   {
    "type": "p",
    "text": "The monkey ran to look. Mittu took the mango and flew away."
-  },
-  {
-   "type": "image",
-   "path": "books/assets/illus/an-monkey.jpg",
-   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
-   "frac": 0.86
   },
   {
    "type": "qbox",

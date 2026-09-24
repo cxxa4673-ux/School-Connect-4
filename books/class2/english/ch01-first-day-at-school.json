@@ -15,6 +15,22 @@
    "text": "Naya school, naya bag, nayi dost - pehla din thoda dar wala par mazedaar hota hai."
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: with a new bag and a ________ smile.",
+     "a": "bright"
+    },
+    {
+     "q": "Sahi ya galat batao: The first day at school is not scary - it is fun!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "I am going to school today,"
   },
@@ -25,6 +41,22 @@
   {
    "type": "p",
    "text": "My mother says, \"Be brave, my child.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: I make a ________, we share a crayon.",
+     "a": "friend"
+    },
+    {
+     "q": "Sahi ya galat batao: She says, \"Come in, we have room for more.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -120,6 +152,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Who meets the child at the door?",
@@ -133,6 +166,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write two things you like in your school.",

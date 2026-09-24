@@ -15,14 +15,33 @@
    "text": "Nakshe par jagah dhoondhna - x, y aur quadrant."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
+   "kind": "intext",
+   "title": "Ruko aur socho",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, coordinate, quadrant, abscissa, ordinate",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Origin (0, 0) wahan hai jahan dono aksh milte hain; isse char ________ bante hain.",
+     "a": "quadrant"
+    },
+    {
+     "q": "Table dekhkar batao: A ka x kya hai?",
+     "a": "3"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: nakshe, GPS, cricket ka field, aur computer graph - sab coordinate par chalte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -39,12 +58,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: Solved example, coordinate, quadrant, abscissa, ordinate",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: ________ I (+, +), II (-, +), III (-, -), IV (+, -).",
+     "a": "Quadrant"
+    },
+    {
+     "q": "Sahi ya galat batao: Bindu x-aksh par ho to y = 0; y-aksh par ho to x = 0.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -57,16 +82,6 @@
   {
    "type": "p",
    "text": "Bindu x-aksh par ho to y = 0; y-aksh par ho to x = 0."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Origin ke coordinate kya hain?",
-    "Quadrant II me kon se chinh hote hain?",
-    "Doori ka sutra likho."
-   ]
   },
   {
    "type": "p",
@@ -124,6 +139,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Origin ke coordinate kya hain?",
+    "Quadrant II me kon se chinh hote hain?",
+    "Doori ka sutra likho."
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Map plotting",
@@ -141,42 +165,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Formula aur theorem",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "A",
-     "3"
-    ],
-    [
-     "B",
-     "-2"
-    ],
-    [
-     "C",
-     "-4"
-    ],
-    [
-     "D",
-     "6"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har step likho, \"Hence proved\" ya final answer box me. Diagram kaam ki ho to banao - marking scheme me diagram ke marks hote hain. Rationalise/simplify karke ant me likho."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -227,23 +220,60 @@
      ]
     },
     {
-     "name": "Section B. Sankhyatmak prashn",
-     "marks": "2-3",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
      "items": [
       {
-       "q": "Bindu P(x, y) dono akshon se barabar door hai aur (8, 6) se 10 unit door hai - P nikaalo.",
-       "a": "x = y maan kar: (x-8)^2 + (x-6)^2 = 100 -> x = 0 ya 14: P(0,0) ya P(14,14)."
+       "q": "Abhikathan (A): Coordinate system me do akhsh (axes) hote hain - x-aksh (horizontal) aur y-aksh (vertical).\nKaaran (R): Do binduon ke beech ki doori: d = sqrt((x2-x1)^2 + (y2-y1)^2).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       },
       {
-       "q": "Ek khiladi 3 m north aur 4 m east chala. Prarambhik bindu se doori nikaalo.",
-       "a": "5 m."
+       "q": "Abhikathan (A): Har bindu do sankhyaon se likha jaata hai: (x, y) - pehle x (abscissa), phir y (ordinate).\nKaaran (R): Upyog: nakshe, GPS, cricket ka field, aur computer graph - sab coordinate par chalte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Origin (0, 0) wahan hai jahan dono aksh milte hain; isse char quadrant bante hain.\nKaaran (R): Quadrant I (+, +), II (-, +), III (-, -), IV (+, -).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
       }
-     ],
-     "note": "Sutra likho, maan rakho, ikai ke saath uttar do."
+     ]
     },
     {
-     "name": "Section C. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "(a, b) ka ordinate kaun?",
+       "a": "b."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
      "items": [
       {
        "q": "(4, 0) kahan hai?",
@@ -256,58 +286,12 @@
       {
        "q": "(1, 2) aur (4, 6) ki doori?",
        "a": "5 units."
-      },
-      {
-       "q": "(a, b) ka ordinate kaun?",
-       "a": "b."
       }
      ]
     },
     {
-     "name": "Section D. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Bindu: A - 3; B - -2; C - -4; D - 6",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar A ka x kya hai?",
-         "a": "3"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar B ka x kya hai?",
-         "a": "-2"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Bindu ke aadhaar par bindu aur x ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section E. Kaushal (competency / HOTS) adharit prashn",
-     "marks": "3-4",
-     "items": [
-      {
-       "q": "Ek khiladi 3 m north aur 4 m east chala. Prarambhik bindu se doori nikaalo.",
-       "a": "5 m."
-      },
-      {
-       "q": "Kyun GPS ko coordinates chahiye - 4 line likho.",
-       "a": "Har jagah ka nishchit pata dene ke liye - nakshe aur raaste batane me madad."
-      }
-     ]
-    },
-    {
-     "name": "Section F. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Sidh karo ki (3, 4), (7, 4), (7, 8) ek samkon triangle banate hain.",
@@ -318,8 +302,52 @@
        "a": "x = y maan kar: (x-8)^2 + (x-6)^2 = 100 -> x = 0 ya 14: P(0,0) ya P(14,14)."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Orienting Yourself: The Use of Coordinates",
+       "passage": "Coordinate system me do akhsh (axes) hote hain - x-aksh (horizontal) aur y-aksh (vertical). Har bindu do sankhyaon se likha jaata hai: (x, y) - pehle x (abscissa), phir y (ordinate).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"coordinate\" shabd ka arth apne shabdon me likho.",
+         "a": "Coordinate system me do akhsh (axes) hote hain - x-aksh (horizontal) aur y-aksh (vertical)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: nakshe, GPS, cricket ka field, aur computer graph - sab coordinate par chalte hain.",
+         "a": "Upyog: nakshe, GPS, cricket ka field, aur computer graph - sab coordinate par chalte hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: A ke liye kya diya gaya hai?",
+         "a": "3"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek khiladi 3 m north aur 4 m east chala. Prarambhik bindu se doori nikaalo.",
+       "a": "5 m."
+      },
+      {
+       "q": "Kyun GPS ko coordinates chahiye - 4 line likho.",
+       "a": "Har jagah ka nishchit pata dene ke liye - nakshe aur raaste batane me madad."
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",

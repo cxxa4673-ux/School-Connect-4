@@ -11,12 +11,48 @@
  "chapterTitle": "Expressions using Letter-Numbers",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Algebra me sankhya ke liye akshar (________) use karte hain.",
+     "a": "variable"
+    },
+    {
+     "q": "Table dekhkar batao: 3x + 5y ka pad (terms) kya hai?",
+     "a": "3x, 5y"
+    },
+    {
+     "q": "Sahi ya galat batao: Expression ka maan nikaalne ke liye akshar ki jagah sankhya rakhi jaati hai: x = 4 rakho to 2x + 3 = 11.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "X, y aur z - maths me akshar bhi sankhya ban jaate hain!"
   },
   {
    "type": "p",
    "text": "Algebra me sankhya ke liye akshar (variable) use karte hain. Jaise x + 5, 3y, a - b."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pad (terms) jodne ke liye samaan akshar wale pad ho ne ________: 3x + 5x = 8x, par 3x + 5y waise hi rehta hai.",
+     "a": "chahiye"
+    },
+    {
+     "q": "Sahi ya galat batao: Akshar ke aage likhi sankhya gunank (coefficient) kehlati hai: 3y me 3 gunank hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +155,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Variable kya hota hai?",
@@ -132,6 +169,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Apne naam ke akshar ko variable maan kar 3 expression banao aur x = 2 par maan nikaalo.",

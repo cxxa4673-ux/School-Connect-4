@@ -115,6 +115,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "500 ml + 500 ml = kitna?",
@@ -128,6 +129,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Ek ghar roz 25 litre paani peeta hai. 7 din me kitna? Agar 1 litre 500 ml bachaye to kitna bachega?",

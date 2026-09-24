@@ -11,12 +11,44 @@
  "chapterTitle": "Nandita in Mumbai",
  "blocks": [
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ apne mama ke yahan aayi.",
+     "a": "Nandita"
+    },
+    {
+     "q": "Sahi ya galat batao: Nandita ko school me naye dost mil gaye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "lead",
    "text": "Nandita gaon se Mumbai aayi - bade shehar me naya ghar, naya school!"
   },
   {
    "type": "p",
    "text": "Nandita apne mama ke yahan aayi. Unka ghar chhota tha par saaf tha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unka ghar ________ tha par saaf tha.",
+     "a": "chhota"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne seekha: shehar me address yaad rakhna zaroori hai, aur signal par rukna chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -94,6 +126,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Shehar me raste kaise hote hain?",
@@ -107,6 +140,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Shehar aur gaon me 3 farak likho.",

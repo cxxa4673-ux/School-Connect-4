@@ -19,6 +19,22 @@
    "text": "Tom had many marbles bright,"
   },
   {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: but not a single ________ in sight.",
+     "a": "friend"
+    },
+    {
+     "q": "Sahi ya galat batao: a friend is made, not bought or tried!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
    "type": "p",
    "text": "but not a single friend in sight."
   },
@@ -29,6 +45,22 @@
   {
    "type": "p",
    "text": "and put his sweets on a high shelf."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He kept the best ones to ________,",
+     "a": "himself"
+    },
+    {
+     "q": "Sahi ya galat batao: One day alone he sat and cried -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -119,6 +151,7 @@
     },
     {
      "name": "B. Chhote jawab",
+     "type": "short",
      "items": [
       {
        "q": "Why was Tom alone?",
@@ -132,6 +165,7 @@
     },
     {
      "name": "C. Thode bade jawab",
+     "type": "long",
      "items": [
       {
        "q": "Write 4 lines on how you can be a better friend.",

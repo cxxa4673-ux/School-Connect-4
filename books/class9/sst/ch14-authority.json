@@ -15,18 +15,37 @@
    "text": "Satta aur adhikar - kaun chalata hai aur kaise?"
   },
   {
-   "type": "qbox",
-   "kind": "board",
-   "title": "Bharat ke board paper ki drishti se",
-   "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: authority, danda, nyaya, checks and balances",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+   "tag": "board-extra"
   },
   {
    "type": "p",
    "text": "Authority (adhikar/satta) ka matlab: kisi vyakti ya sanstha ka niyam banane aur lagu karne ka adhikar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (adhikar/satta) ka matlab: kisi vyakti ya sanstha ka niyam banane aur lagu karne ka adhikar.",
+     "a": "Authority"
+    },
+    {
+     "q": "Table dekhkar batao: Paramparik ka aadhar kya hai?",
+     "a": "virasat"
+    },
+    {
+     "q": "Sahi ya galat batao: Sahi authority wahi hai jo janta ke vishwas se bane aur kanoon ke andar kaam kare.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -43,12 +62,18 @@
   {
    "type": "qbox",
    "kind": "intext",
-   "title": "Jaancho apne aap (1)",
+   "title": "Paath ke beech ke prashn",
    "items": [
-    "Is chapter se aam taur par MCQ, short aur long answer ke prashn aate hain.",
-    "Zaroori: authority, danda, nyaya, checks and balances",
-    "Board me marks: 2-8 marks (chapter ka bhaar)"
-   ]
+    {
+     "q": "Khaali sthaan bharo: Authority ke prakar: paramparik (raja), kanooni (samvidhan se), aur ________ (vyakti ke gun se).",
+     "a": "charismatika"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me teen ang: vidhayika (kanoon), karyapalika (lagu), nyaypalika (insaaf) - ek doosre par nazar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
   },
   {
    "type": "p",
@@ -61,17 +86,6 @@
   {
    "type": "p",
    "text": "Bharat me teen ang: vidhayika (kanoon), karyapalika (lagu), nyaypalika (insaaf) - ek doosre par nazar."
-  },
-  {
-   "type": "qbox",
-   "kind": "intext",
-   "title": "Jaancho apne aap (2)",
-   "items": [
-    "Authority ke 3 prakar likho.",
-    "Kautilya ne kis par bal diya?",
-    "Checks and balances kya hai?",
-    "Apne school ki satta ka chart banao: principal, teacher, monitor, student council. Kaun kya faisla karta hai?"
-   ]
   },
   {
    "type": "p",
@@ -108,6 +122,15 @@
    ]
   },
   {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Authority ke 3 prakar likho.",
+    "Kautilya ne kis par bal diya?",
+    "Checks and balances kya hai?"
+   ]
+  },
+  {
    "type": "box",
    "kind": "activity",
    "title": "Authority chart",
@@ -124,38 +147,11 @@
    ]
   },
   {
-   "type": "qbox",
-   "kind": "revision",
-   "title": "Ek nazar me - Tithi, shabd aur avdharna",
-   "text": "Board se ek raat pehle sirf yahi table padho.",
-   "lines": [
-    [
-     "Paramparik",
-     "virasat"
-    ],
-    [
-     "Kanooni",
-     "samvidhan/niyam"
-    ],
-    [
-     "Charismatika",
-     "vyakti ke gun"
-    ]
-   ]
-  },
-  {
-   "type": "qbox",
-   "kind": "tip",
-   "title": "Board presentation tip",
-   "text": "Har uttar me \"kya, kyun, udaharan\" ka dhaancha rakho. Nakshe me chinh aur naam dono likho; source-based prashn me passage ke shabd quote karo."
-  },
-  {
    "type": "exercise",
-   "title": "Abhyas - board pattern",
+   "title": "Abhyas",
    "sections": [
     {
-     "name": "Section A. Bahuvikalpiya prashn (MCQ)",
-     "marks": "1",
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
      "type": "mcq",
      "items": [
       {
@@ -197,8 +193,50 @@
      ]
     },
     {
-     "name": "Section B. Laghu uttariya prashn",
-     "marks": "2",
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Authority (adhikar/satta) ka matlab: kisi vyakti ya sanstha ka niyam banane aur lagu karne ka adhikar.\nKaaran (R): Shukranitisara me naitik (ethical) shasan aur praja ke kalyan ki baat hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Authority ke prakar: paramparik (raja), kanooni (samvidhan se), aur charismatika (vyakti ke gun se).\nKaaran (R): Bharat me teen ang: vidhayika (kanoon), karyapalika (lagu), nyaypalika (insaaf) - ek doosre par nazar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Shukranitisara me naitik (ethical) shasan aur praja ke kalyan ki baat hai.\nKaaran (R): Bharat me samvidhan hi sabse bada adhikar ka srot hai - janta se satta aati hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
      "items": [
       {
        "q": "Zimmedari aur jawabdehi me farak likho.",
@@ -211,36 +249,8 @@
      ]
     },
     {
-     "name": "Section C. Case / source adharit prashn",
-     "marks": "4",
-     "type": "case",
-     "items": [
-      {
-       "q": "Neeche di gayi table padho aur uske aadhaar par prashnon ke uttar do. Prakar: Paramparik - virasat; Kanooni - samvidhan/niyam; Charismatika - vyakti ke gun",
-       "parts": [
-        {
-         "label": "(a)",
-         "q": "Table ke anusaar Paramparik ka aadhar kya hai?",
-         "a": "virasat"
-        },
-        {
-         "label": "(b)",
-         "q": "Table ke anusaar Kanooni ka aadhar kya hai?",
-         "a": "samvidhan/niyam"
-        },
-        {
-         "label": "(c)",
-         "q": "Is table se jo niyam sadhya hota hai, use ek line me likho.",
-         "a": "Prakar ke aadhaar par prakar aur aadhar ka sambandh samajh aata hai."
-        }
-       ]
-      }
-     ],
-     "note": "Passage/table padho, phir uttar do - sabhi up-prashn karna hai."
-    },
-    {
-     "name": "Section D. Deergh uttariya prashn",
-     "marks": "5",
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
      "items": [
       {
        "q": "Authority ke 4 gun likho (sahi satta ke).",
@@ -251,8 +261,38 @@
        "a": "Vidhayika - kanoon; Karyapalika - lagu; Nyaypalika - insaaf."
       }
      ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Authority",
+       "passage": "Authority (adhikar/satta) ka matlab: kisi vyakti ya sanstha ka niyam banane aur lagu karne ka adhikar. Authority ke prakar: paramparik (raja), kanooni (samvidhan se), aur charismatika (vyakti ke gun se).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"authority\" shabd ka arth apne shabdon me likho.",
+         "a": "Authority (adhikar/satta) ka matlab: kisi vyakti ya sanstha ka niyam banane aur lagu karne ka adhikar."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Sahi authority wahi hai jo janta ke vishwas se bane aur kanoon ke andar kaam kare.",
+         "a": "Sahi authority wahi hai jo janta ke vishwas se bane aur kanoon ke andar kaam kare."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Paramparik ke liye kya diya gaya hai?",
+         "a": "virasat"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
     }
-   ]
+   ],
+   "tag": "board-enriched"
   },
   {
    "type": "box",
