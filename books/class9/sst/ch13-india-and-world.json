@@ -15,6 +15,15 @@
    "text": "Bharat ka duniya se jod - vyapar, vichaar aur safar!"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se."
   },

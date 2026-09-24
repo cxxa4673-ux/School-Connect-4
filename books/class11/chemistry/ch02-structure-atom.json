@@ -15,6 +15,15 @@
    "text": "Structure of Atom - concept, formula aur board pattern me sawaal."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui."
   },

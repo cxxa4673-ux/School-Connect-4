@@ -15,6 +15,15 @@
    "text": "Mahavir Prasad Dwivedi - Stri Shiksha ke Virodhi Kutarkon ka Khandan - nibandh | bhav-arth, shabd aur board-style abhyas."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (14); Vyakaran (16); Pathya-pustak (30); Lekhan (20)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Rachna (lekhan) me sanket binduon ko kram me jodo - anuchhed ki ek hi disha rakhna.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",

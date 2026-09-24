@@ -15,6 +15,15 @@
    "text": "Ek se do, do se chaar - jeevan aage badhta hai."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "1 MCQ/AR + ek 3-ank — plus case study (contraception, pregnancy)",
+   "asked": "Asexual reproduction ke prakar, flower ke bhaag, human reproductive system, contraception ke tarike, STI",
+   "tip": "Diagram (flower, male/female system) aur contraception ke tarike - dono har saal poochhe jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -138,6 +147,129 @@
     "zygote",
     "contraception"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Asexual reproduction ke prakar list karte waqt \"vegetative propagation\" ko bhool jaana.",
+    "Flower ke male (androecium - stamen) aur female (gynoecium - pistil) bhaag ulta likh dena.",
+    "Fertilisation (nishchan) kahan hota hai - yahi sabse zyada gaddi hoti hai: oviduct/fallopian tube me, uterus me nahi.",
+    "IUDs (Copper-T) ka kaam galat likhna - ye sperm ko rokta hai/shukranu nikalna rokta hai, aur poori tarah pregnancy nahi rok paate (surgical method ka option).",
+    "Placenta ka kaam sirf \"khana dena\" likhna - gas aur kachre ka adan-pradan bhi likhna chahiye."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Asexual ke prakar: fission, budding, fragmentation, regeneration, spore, vegetative propagation",
+    "Vegetative: patta se (bryophyllum), jad se (sweet potato), tana se (potato/ginger)",
+    "Flower ke bhaag: sepal, petal, stamen (anther + filament), pistil (stigma + style + ovary)",
+    "Human male: testis me sperm + testosterone",
+    "Human female: ovary me egg (ovum) + estrogen/progesterone",
+    "Nishchan (fertilisation): oviduct me; zygote banta hai",
+    "Contraception: barrier, hormonal, IUD, surgical (vasectomy/tubectomy)"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Asexual reproduction",
+     "ek parent, clone jaise santan (bina gamete)"
+    ],
+    [
+     "Fission",
+     "amoeba, bacteria - binary/multiple"
+    ],
+    [
+     "Budding",
+     "yeast, hydra"
+    ],
+    [
+     "Fragmentation",
+     "spirogyra (kadam-kadam me toot kar)"
+    ],
+    [
+     "Vegetative propagation",
+     "potato (tana), bryophyllum (patti), sweet potato (jad)"
+    ],
+    [
+     "Tissue culture",
+     "lab me naya paudha - bina beej"
+    ],
+    [
+     "Pollen",
+     "male gamete - paraganu"
+    ],
+    [
+     "Ovule",
+     "female gamete - andan"
+    ],
+    [
+     "Pollination",
+     "pollen ka stigma tak pahunchna (self/cross)"
+    ],
+    [
+     "Fertilisation",
+     "ovule + pollen = beej aur phal (ovary se phal)"
+    ],
+    [
+     "Puberty",
+     "12-14 saal me; hormone ke kaaran badlav"
+    ],
+    [
+     "Male system",
+     "testis, vas deferens, semical vesicle, prostate, urethra"
+    ],
+    [
+     "Female system",
+     "ovary, oviduct, uterus, cervix, vagina"
+    ],
+    [
+     "Menstrual cycle",
+     "28 din, ovulation 14ve din - na nishchan par rakt srav"
+    ],
+    [
+     "Contraception",
+     "barrier (condom), hormonal (goli), IUD (Copper-T), surgical"
+    ],
+    [
+     "STI",
+     "HIV, syphilis, gonorrhoea - condom se bachav"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Vegetative propagation ke do tarike likho. (b) Iska ek labh likho.",
+     "a": "(a) Tana se (potato, ginger) aur patta se (bryophyllum). (b) Beej ke bina ek hi prakar ke gun wale paudhe milte hain, aur beej ke bina ugne se jaldi.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Nishchan kahan hota hai? (b) Zygote aur bhrun me farak likho.",
+     "a": "(a) Oviduct (fallopian tube) me testis/sperm + ovum = zygote. (b) Zygote ek single cell hai; bhrun barabar baar-baar bantne se bana padarth hai.",
+     "marks": 3
+    },
+    {
+     "q": "Contraception ke do tarike likho aur batao kaise kaam karte hain.",
+     "a": "Barrier: condom sperm ko rokta hai; hormonal: goli/incision ovulation ya nishchan rokta hai (IUD aur vasectomy/tubectomy bhi).",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",

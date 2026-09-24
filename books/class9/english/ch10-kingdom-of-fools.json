@@ -15,6 +15,15 @@
    "text": "Unit 10"
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "lead",
    "text": "Murkhon ka rajya - ek mazedaar lok-katha."
   },

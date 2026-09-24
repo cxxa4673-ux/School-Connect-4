@@ -15,6 +15,15 @@
    "text": "Dhatu aur adhatu - gun, abhikriya aur dhatukarma."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 1 - Chemical Substances: 25 marks ka bhaag",
+   "marks": "2-3 sawaal: 1 MCQ + ek 2/3-ank aur aksar ek case study (amphoteric oxides, ionic yogik, dhatu-nishkarshan)",
+   "asked": "Dhatu/non-metal ke gun, ionic bonding, reactivity series, nishkarshan, mishradhatu (alloy), corrosion",
+   "tip": "Table se padho - dhatu/non-metal ke gun aur reactive series ka table gine hue ank ka kaam deta hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -139,6 +148,105 @@
     "dhatukarma",
     "mishradhatu"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Dhatu ke saare gun ek hi line me likh dena - exam me at least 4 gun (chamek, tarwad, aaghat-sthithi, aushmiya-vidyut chalakta) likhna chahiye.",
+    "Ionic bond me electron ka adan-pradan aur coulombic attraction dono likhna zaroori hai - sirf \"electron transfer\" likhne se poora ank nahi milta.",
+    "Reactif series me H2 ka sthan bhool jaana - H2 se upar wali dhatuyein HCl/H2SO4 se hydrogen nikaal deti hain, neeche wali nahi.",
+    "Alloy ke naam aur unke ghatak theek na likhna: brass = Cu + Zn, bronze = Cu + Sn, solder = Pb + Sn.",
+    "Non-metal ka \"chamak\" aur \"vidyut chalakta\" ek jaisa maan lena - graphite vidyut ka chalak hai, heera nahi."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Dhatu + O2 -> dhatu oxide   (4Na + O2 -> 2Na2O)",
+    "Dhatu + paani -> hydroxide + H2   (2Na + 2H2O -> 2NaOH + H2)",
+    "Dhatu + acid -> salt + H2   (Zn + 2HCl -> ZnCl2 + H2)",
+    "Amphoteric oxide: Al2O3, ZnO (acid aur base dono se)",
+    "Thermit: Fe2O3 + 2Al -> 2Fe + Al2O3",
+    "Ionic yogik: Na (2,8,1) + Cl (2,8,7) -> Na+ Cl-",
+    "Alloy: brass Cu+Zn, bronze Cu+Sn, solder Pb+Sn, steel Fe+C"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Dhatu ke gun",
+     "chamek, tarwad, aaghat-sthithi, aushmiya-vidyut chalak, sonorous"
+    ],
+    [
+     "Non-metal ke gun",
+     "bhurbhura, kam ghanatva, kharab chalak (graphite apwaad), brittleness"
+    ],
+    [
+     "Metal + water",
+     "Na/K bahut kriyashil, Mg bhaap se, Fe/Al acid se, Cu/Au se nahi"
+    ],
+    [
+     "Reactivity series",
+     "K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Hg > Ag > Au"
+    ],
+    [
+     "Ionic bond",
+     "electron transfer + electrostatic attraction - strong bond, high m.p."
+    ],
+    [
+     "Nishkarshan",
+     "sulphide/oxide ko carbon se reduce karna (roasting/calcination)"
+    ],
+    [
+     "Amphoteric",
+     "Al2O3, ZnO - acid aur base dono ke saath salt"
+    ],
+    [
+     "Aqua regia",
+     "3 HCl : 1 HNO3 - sona ghul jaata hai"
+    ],
+    [
+     "Alloy",
+     "dhatu me doosre tatva milakar gun badhana (stainless steel, brass)"
+    ],
+    [
+     "Corrosion",
+     "loha par jang; rokne ke liye paint/galvanisation/alloy"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Ek dhatu \"X\" hawa me jal kar safed rang ka churn banati hai, jo paani me ghul kar halka kshareeya ghol deti hai. X kaun hai? Samikaran likho.",
+     "a": "Magnesium: 2Mg + O2 -> 2MgO; MgO + H2O -> Mg(OH)2 (kshareeya).",
+     "marks": 3
+    },
+    {
+     "q": "(a) Ionic yogik ke do gun likho. (b) Ionic yogik ka melting point zyada kyun hota hai?",
+     "a": "(a) Sthai, kshareeya/dravyein me ghulne wale, kristallin. (b) Ions ke beech strong electrostatic attraction hota hai - todne ke liye zyada energy chahiye.",
+     "marks": 2
+    },
+    {
+     "q": "Aluminium ka oxide amphoteric hai - ek udaharan se samjhao.",
+     "a": "Al2O3 + 6HCl -> 2AlCl3 + 3H2O (acid); Al2O3 + 2NaOH -> 2NaAlO2 + H2O (base). Isliye ye dono ke saath kriyakriya karta hai.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",

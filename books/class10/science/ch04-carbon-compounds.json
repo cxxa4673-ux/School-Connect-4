@@ -15,6 +15,15 @@
    "text": "Carbon - jeevan ka tatva, chaar bond ka jaadu."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 1 - Chemical Substances: 25 marks ka bhaag",
+   "marks": "Carbon ke yogik se 1 MCQ/AR + ek 3-ank ka sawaal + case study ka hissa",
+   "asked": "Catenation, homologous series, functional group, isomer, soaps aur detergents, ethanol aur ethanoic acid ke gun",
+   "tip": "Functional group ka table yaad kar lo - exam me sawaal isi ke aas-paas ghoomta hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Carbon ki valence 4 hoti hai - isliye wo 4 bond banaata hai: 4 single, 2 double, 1 triple ya 1 double + 2 single."
   },
@@ -147,6 +156,105 @@
     "functional group",
     "sabun"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Saturated aur unsaturated hydrocarbon me gaddi - saturated me sirf single bond (alkane), unsaturated me double/triple (alkene/alkyne).",
+    "Homologous series me sirf \"CH2 ka farak\" likhna; saath me \"same functional group aur samanya sutra\" likhna zaroori hai.",
+    "Ethanoic acid aur ethanol ke nirmaan ke samikaran aage-peeche likh dena.",
+    "Sabun aur detergent ka antar: sabun hard paani me jhaag nahi deta, detergent deta hai - yahi ek line sabse zyada poochhi jaati hai.",
+    "Micelle ka diagram banate waqt tail (hydrophobic) aur head (hydrophilic) ulta likh dena."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Alkane CnH2n+2: CH4, C2H6, C3H8  |  Alkene CnH2n: C2H4  |  Alkyne CnH2n-2: C2H2",
+    "Ethanol banana: C2H5OH (fermentation se glucose)",
+    "Ethanol ka oxidation: C2H5OH + O2 -> CH3COOH + H2O",
+    "Esterification: CH3COOH + C2H5OH + acid -> CH3COOC2H5 + H2O",
+    "Saponification: ester + NaOH -> alcohol + sodium salt (sabun)",
+    "CH3COOH + NaHCO3 -> CH3COONa + H2O + CO2",
+    "Sabun: sodium stearate (C17H35COONa)"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Carbon",
+     "tetravalent - 4 bond, catenation se lambi shrankhla"
+    ],
+    [
+     "Saturated",
+     "sirf single bond, alkane, kam kriyashil (butane)"
+    ],
+    [
+     "Unsaturated",
+     "double/triple bond, alkene/alkyne, jalti hai (bromine paani ka rang ud jaata hai)"
+    ],
+    [
+     "Homologous series",
+     "same functional group, CH2 ka farak, gunon me kram badlav"
+    ],
+    [
+     "Functional group",
+     "alcohol -OH, aldehyde -CHO, ketone -CO-, acid -COOH, halo -Cl/Br"
+    ],
+    [
+     "Isomer",
+     "same sutra, alag sanrachna (butane ke 2, pentane ke 3)"
+    ],
+    [
+     "Ethanol",
+     "C2H5OH - nasha, fuel, dawai me; 21+ ki umar se pehle nahi"
+    ],
+    [
+     "Ethanoic acid",
+     "CH3COOH - sirka (5-8%), neela litmus laal, esterification"
+    ],
+    [
+     "Sabun",
+     "tel/ghrit + NaOH; hard paani me kam jhaag"
+    ],
+    [
+     "Detergent",
+     "sulphonic acid ke sodium salt; hard paani me bhi jhaag deta hai"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Homologous series ke do gun likho. (b) CH4 se agla sadasya likho.",
+     "a": "(a) Same functional group, lagataar sadasyaon me CH2 (14 u) ka farak, gunon me kram-baddh badlav. (b) C2H6 (ethane).",
+     "marks": 2
+    },
+    {
+     "q": "Ethanol ko garam kupric oxide (CuO) ke upar se guzara jaata hai - kya banta hai? Samikaran likho aur abhikriya ka naam batao.",
+     "a": "Ethanal (aldehyde) + Cu + H2O: CH3CH2OH + CuO -> CH3CHO + Cu + H2O (oxidation).",
+     "marks": 3
+    },
+    {
+     "q": "Sabun aur detergent me 3 antar likho.",
+     "a": "Sabun: fatty acid ka sodium salt, hard paani me jhaag kam, biodegradable zyada. Detergent: sodium salt of sulphonic acid, hard paani me achha jhaag, biodegradable kam.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",

@@ -15,6 +15,15 @@
    "text": "Prakash ka niyam, darpan ka jadu aur lens ka hisaab."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 3 - Natural Phenomena: 12 marks ka bhaag",
+   "marks": "1 MCQ/AR + ek 3-ank ka numerical + aksar case study (lens/mirror formula)",
+   "asked": "Mirror aur lens formula ke numerical, magnification, sign convention, refractive index, power of lens, ray diagram",
+   "tip": "Sign convention (-u, +v, +f) likhna kabhi na bhoolo - numerical me aadhe ank isi ek line se milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Prakash seedhi line me chalta hai. Reflection ke niyam: aapattan kone = paravartan kone; kiran, normal aur paravartit kiran ek hi tal me."
   },
@@ -147,6 +156,109 @@
     "lens sutra",
     "dioptre"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Sign convention galat lagana - u hamesha negative, aur concave ke liye f negative.",
+    "Magnification me chinh bhoolna: m negative ka matlab image ulti (inverted) hai.",
+    "Concave mirror aur convex mirror ka upyog ulta likh dena (concave: shaving/dentist; convex: rear-view/security mirror).",
+    "Power of lens ki ikai na likhna - dioptre (D), aur f metre me lena.",
+    "Ray diagram me sahi path na banana - pole se jaane wali ray wahi se reflect hoti hai, centre of curvature se jaane wali wapas usi path par."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Mirror formula: 1/v + 1/u = 1/f   (f = R/2)",
+    "Lens formula: 1/v - 1/u = 1/f",
+    "Magnification (mirror): m = -v/u  |  (lens): m = v/u",
+    "Power: P = 1/f (metre me), ikai dioptre (D)",
+    "Refractive index: n = c/v = sin i / sin r",
+    "Relative RI: n21 = n2/n1; 1/f = (n-1)(1/R1 - 1/R2)",
+    "Critical angle: sin C = 1/n"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Plane mirror",
+     "image virtual, seedhi, same size, lateral inversion"
+    ],
+    [
+     "Concave mirror",
+     "converging - use: shaving, dentist, headlight"
+    ],
+    [
+     "Convex mirror",
+     "diverging - use: rear-view, security; hamesha virtual-chhoti image"
+    ],
+    [
+     "Mirror formula",
+     "1/v + 1/u = 1/f"
+    ],
+    [
+     "Magnification",
+     "m = -v/u (mirror), m = v/u (lens)"
+    ],
+    [
+     "Refraction",
+     "light ka jhukna - ghanatva badalne par"
+    ],
+    [
+     "Refractive index",
+     "n = c/v; heera 2.42, kanch ~1.5, paani 1.33"
+    ],
+    [
+     "Convex lens",
+     "converging, P positive, camera/aankh me"
+    ],
+    [
+     "Concave lens",
+     "diverging, P negative, chashme me"
+    ],
+    [
+     "Lens formula",
+     "1/v - 1/u = 1/f; m = v/u"
+    ],
+    [
+     "Power",
+     "P = 1/f (D); contact lens ka power add hota hai (P1 + P2)"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Ek concave mirror ki focal length 15 cm hai. Object 30 cm dur rakha hai. Image ki sthiti aur prakriti batao.",
+     "a": "u = -30, f = -15: 1/v = 1/f - 1/u = -1/15 + 1/30 = -1/30 -> v = -30 cm. m = -v/u = -1 - image same size, ulti, real, 30 cm par.",
+     "marks": 3
+    },
+    {
+     "q": "Ek convex lens ki power +2.5 D hai. Iski focal length batao aur iska upyog likho.",
+     "a": "f = 1/P = 1/2.5 = 0.4 m = 40 cm (positive - converging). Use: chhota magnifier / reading lens.",
+     "marks": 2
+    },
+    {
+     "q": "Siraj me total internal reflection kyun hota hai?",
+     "a": "Heere ka RI 2.4 hai isliye critical angle bahut chhota (~24 degree) hai - zyada tar kirnen andar hi reflect hoti hain aur chamak dikhti hai.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",

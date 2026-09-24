@@ -15,6 +15,15 @@
    "text": "Board exam ka pehla adhyay - reaction pehchaano, equation balance karo."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 1 - Chemical Substances (Nature and Behaviour): 25 marks ka bhaag",
+   "marks": "Is adhyay se aam taur par 1 MCQ + 1 assertion-reason + ek 2 ya 3 ank ka sawaal + case study ka ek hissa (kul 5-7 ank)",
+   "asked": "Reaction ka prakar pehchaanna, samikaran santulit karna, oxidation-reduction alag karna, corrosion/rancidity ke upay",
+   "tip": "Samikaran me state symbol (s)(l)(g)(aq) likhna kabhi na bhoolo - 1 ank wahin milta hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -157,6 +166,101 @@
     "corrosion",
     "rancidity"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Samikaran likhne ke baad dono taraf parmaanu ginna bhool jaana - yahi sabse zyada ank katwata hai.",
+    "Viyojan aur visthapan me gaddi ho jaana: viyojan me EK padarth tootta hai, visthapan me zyada kriyashil tatva kam kriyashil ko hataata hai.",
+    "Redox me \"jisne oxygen liya wo oxidise hua\" likhna - sahi baat electron ki hai: electron chhodna = oxidation.",
+    "Rancidity ke liye sirf \"fridge me rakho\" likhna - exam me antioxidant, nitrogen flushing aur air-tight packing teenon likhne se poore ank milte hain.",
+    "Displacement reaction me tatvon ki kriyashilta shreni (reactivity series) ka zikr na karna."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "2Mg(s) + O2(g) -> 2MgO(s)   (sanyojan, utkraman)",
+    "CaCO3(s) --heat--> CaO(s) + CO2(g)   (viyojan)",
+    "2FeSO4(s) --heat--> Fe2O3(s) + SO2(g) + SO3(g)",
+    "Fe(s) + CuSO4(aq) -> FeSO4(aq) + Cu(s)   (visthapan, loha zyada kriyashil)",
+    "AgNO3(aq) + NaCl(aq) -> AgCl(s) + NaNO3(aq)   (dvivishthapan, safed avastha)",
+    "NaOH(aq) + HCl(aq) -> NaCl(aq) + H2O(l)   (ushmakshepi)",
+    "2Pb(NO3)2(s) --heat--> 2PbO(s) + 4NO2(g) + O2(g)   (bhoora gas)"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Abhikriya ki 5 nishaniyan",
+     "rang badalna, gas nikalna, avastha banana, taapman badalna, gandh"
+    ],
+    [
+     "Sanyojan",
+     "do ya zyada padarth se ek naya padarth (CaO + H2O)"
+    ],
+    [
+     "Viyojan",
+     "ek padarth se do ya zyada (CaCO3, Pb(NO3)2, FeSO4)"
+    ],
+    [
+     "Visthapan",
+     "zyada kriyashil tatva dusre ko hataata hai (Fe + CuSO4)"
+    ],
+    [
+     "Dvivishthapan",
+     "ionon ka aadan-pradan, avastha banti hai (AgNO3 + NaCl)"
+    ],
+    [
+     "Redox",
+     "oxidation (electron chhodna) + reduction (electron lena) saath"
+    ],
+    [
+     "Utkraman / ushmakshepi",
+     "heat deta hai (CaO + H2O) / heat leta hai (CaCO3)"
+    ],
+    [
+     "Corrosion rokna",
+     "paint, tel-greasing, galvanisation, alloy banana"
+    ],
+    [
+     "Rancidity rokna",
+     "antioxidant, nitrogen flushing, air-tight packing, thanda rakhna"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Fe ki keel CuSO4 ke ghol me rakhi gayi. 20 minute baad do parivartan likho aur samikaran likho. kaaran batao.",
+     "a": "Ghol ka neela rang halka hara; keel par Cu ki laal-bhoori parat. Kaaran: Fe zyada kriyashil hai - Fe + CuSO4 -> FeSO4 + Cu.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Rancidity kya hai? (b) Chips ke packet me nitrogen kyun bharte hain?",
+     "a": "(a) Tel/ghrit ke oxidise hone se gandh aur swad kharab hona. (b) Nitrogen sukriya (unreactive) gas hai - oxygen ko hawa se hata deta hai, isliye oxidation rukti hai.",
+     "marks": 2
+    },
+    {
+     "q": "Ek abhikriya me rangheen lead nitrate ka ghol potassium iodide ke ghol se milta hai. (a) Kaun sa prakar? (b) Kaun sa rang ka avastha banta hai?",
+     "a": "(a) Dvivishthapan. (b) Peela avastha (PbI2): Pb(NO3)2 + 2KI -> PbI2 + 2KNO3.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",

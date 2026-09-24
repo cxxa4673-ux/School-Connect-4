@@ -15,6 +15,15 @@
    "text": "Nadi ka signal aur hormone ka ishara - sab kontrol me."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "Aam taur par 1 MCQ + ek 3-ank ka sawaal (reflex arc, hormone, tropism)",
+   "asked": "Reflex arc ka path, neuron ki sanrachna, pituitary/thyroid/adrenaline ke kaam, plant hormones aur tropism",
+   "tip": "Reflex action aur voluntary action ka farak table bana kar yaad karo - yahi sabse zyada poochha jaata hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -143,6 +152,109 @@
     "auxin",
     "goitre"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Reflex arc me brain ko pehla sthan dena - reflex spinal cord se chalti hai.",
+    "Hormones ke naam aage-peeche likhna: insulin (pancreas), thyroxine (thyroid), adrenaline (adrenal), growth hormone (pituitary).",
+    "Nervous aur hormonal control ka antar na likhna: nervous - bijli ki tarah tez aur short-lived; hormonal - chemical, dheema par lamba asar.",
+    "Tropism aur nastic movement ko mila dena (chhui-mui ka patta Tropism nahi, turgor pressure ka nastic movement hai).",
+    "Pituitary aur pineal gland ka kaam ulta likh dena."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Reflex arc: receptor -> sensory neuron -> spinal cord -> motor neuron -> effector",
+    "Neuron ke bhaag: dendrite, cell body, axon, myelin sheath, nerve ending",
+    "Thyroxine: metabolism aur growth; iodine chahiye",
+    "Insulin: blood sugar kam karta hai (pancreas)",
+    "Adrenaline: emergency hormone - heart rate, saans badhata hai",
+    "Growth hormone (pituitary): body ka badhav",
+    "Plant hormone: auxin (light ki taraf), gibberellin (stem), cytokinin (cell division), abscisic acid (patti girna, dormancy)"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Nervous tissue",
+     "neuron - suchna ka transport (electrical + chemical)"
+    ],
+    [
+     "Reflex action",
+     "spinal cord se, bahut tez, protective"
+    ],
+    [
+     "Cerebrum",
+     "sochna, yaad, bhaav - sabse bada hissa"
+    ],
+    [
+     "Cerebellum",
+     "santulan aur body posture"
+    ],
+    [
+     "Medulla",
+     "saans, dil ki dhadkan, khoon ka dabaav"
+    ],
+    [
+     "Pons",
+     "saans ki gati aur neend"
+    ],
+    [
+     "Endocrine gland",
+     "duct ke bina hormone seedha khoon me - pituitary, thyroid, adrenal, pancreas"
+    ],
+    [
+     "Feedback",
+     "hormone ki matra balance rakhna (insulin-glucose cycle)"
+    ],
+    [
+     "Plant hormone",
+     "auxin, gibberellin, cytokinin, abscisic acid"
+    ],
+    [
+     "Tropism",
+     "phototropism, geotropism, hydrotropism, thigmotropism, chemotropism"
+    ],
+    [
+     "Nastic movement",
+     "chhui-mui - touch se patta band, turgor se"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Reflex arc ka path banayein aur ek udaharan do.",
+     "a": "Stimulus -> receptor -> sensory neuron -> spinal cord -> motor neuron -> effector (muscle). Udaharan: garam bartan chhoo kar haath hatana.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Insulin kahan banta hai? (b) Iska kaam likho. (c) Kami hone par kaun sa rog hota hai?",
+     "a": "(a) Pancreas (beta cells). (b) Blood me glucose kam karta hai. (c) Diabetes.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Phototropism kya hai? (b) Iski ek udaharan do.",
+     "a": "(a) Light ki taraf badhna (positive) ya ulta (negative). (b) Sunflower ka phool sooraj ki taraf.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",

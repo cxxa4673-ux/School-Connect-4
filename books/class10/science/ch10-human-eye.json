@@ -15,6 +15,15 @@
    "text": "Aankh ka camera, indradhanush aur taro ka jhilmil."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 3 - Natural Phenomena: 12 marks ka bhaag",
+   "marks": "1 MCQ/AR + 2 ya 3-ank ka sawaal (dosh aur upay)",
+   "asked": "Eye ke bhaag, power of accommodation, myopia/hypermetropia/presbyopia aur unke lens, prism dispersion, atmosphere ka scattering, twilight",
+   "tip": "Dosh ka lens aur uski wajah likhna zaroori hai - \"myopia = concave\" bina kaaran likhne se aadhe ank jaate hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Aankh ke bhaag: cornea (praksh andar), iris (putli ka aakar), lens (focus), retina (pratibimb), optic nerve (signal brain tak)."
   },
@@ -142,6 +151,121 @@
     "scattering",
     "Tyndall"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Myopia aur hypermetropia ka lens ulta likh dena: myopia - concave, hypermetropia - convex.",
+    "Retina aur cornea ka kaam mila dena: cornea light ko andar pahunchata hai (max refraction), retina par image banti hai.",
+    "Dispersion aur scattering ko ek maan lena - dispersion prism me hota hai, scattering vaayu ke kanon se.",
+    "Presbyopia ko sirf \"budhapa\" likhna; iska kaaran ciliary muscle ki kamzori aur lens ki lachilta kam hona likhna chahiye.",
+    "Twilight (sunset ke baad roshni) ka kaaran atmospheric refraction likhna bhool jaana."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Cornea (sabse zyada refraction) -> pupil (roshni control) -> lens -> retina (image)",
+    "Power of accommodation: 25 cm se anant tak",
+    "Myopia: dur ki cheezein dhundhli; lens = concave (negative power)",
+    "Hypermetropia: paas ki cheezein dhundhli; lens = convex (positive power)",
+    "Presbyopia: budhape me dono; bifocal lens",
+    "Dispersion: safed light se 7 rang (VIBGYOR)",
+    "Scattering: chhoti wavelength zyada scatter (Rayleigh)"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Cornea",
+     "sabse aage, light ka max refraction yahin"
+    ],
+    [
+     "Iris",
+     "aankh ka rang; pupil ka aakaar badalta hai"
+    ],
+    [
+     "Pupil",
+     "roshni ka dwar - kam roshni me failta hai"
+    ],
+    [
+     "Lens",
+     "ciliary muscle se focal length badalta hai"
+    ],
+    [
+     "Retina",
+     "image banta hai - rods (roshni) aur cones (rang)"
+    ],
+    [
+     "Optic nerve",
+     "image ka signal brain tak"
+    ],
+    [
+     "Myopia",
+     "dur ki cheez dhundhli - concave lens"
+    ],
+    [
+     "Hypermetropia",
+     "paas ki cheez dhundhli - convex lens"
+    ],
+    [
+     "Presbyopia",
+     "budhape me dono - bifocal"
+    ],
+    [
+     "Cataract",
+     "lens ka dhundhla hona - operation se theek"
+    ],
+    [
+     "Prism",
+     "safed light 7 rangon me - dispersion"
+    ],
+    [
+     "Sky neeli",
+     "blue ka scattering zyada"
+    ],
+    [
+     "Sunset laal",
+     "blue scatter, laal seedha aankh tak"
+    ],
+    [
+     "Twilight",
+     "atmospheric refraction se sooraj dikhta rehta hai"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Myopia ka kaaran likho. (b) Iska sanshodhan kaun sa lens se hota hai? (c) Ek line me samjhao.",
+     "a": "(a) Lens ki converging power zyada (ya aksh (eyeball) lamba) - image retina se pehle ban jaati hai. (b) Concave lens. (c) Ye dur ki cheezein kamzor dikhata hai.",
+     "marks": 3
+    },
+    {
+     "q": "Aakash neela aur sunset ke waqt sooraj laal dikhta hai - kyun?",
+     "a": "Chhoti wavelength (blue) zyada scatter hoti hai; shaam ko light ki doori zyada hone se blue-violet scatter ho jaate hain aur laal bachta hai.",
+     "marks": 3
+    },
+    {
+     "q": "Presbyopia kya hai? Bifocal lens kyun istemal hota hai?",
+     "a": "Budhape me ciliary muscle kamzor aur lens lachilta kam - paas aur dur dono dhundhle. Bifocal lens me upar se dur (concave) aur niche se paas (convex) dekhne ka hissa hota hai.",
+     "marks": 3
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",

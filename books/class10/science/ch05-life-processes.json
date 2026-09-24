@@ -15,6 +15,15 @@
    "text": "Khaana, saans, khoon aur safai - jeevan ke 4 kaam."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "Sabse zyada poochha jaane wala jeev-vigyan adhyay - 1 MCQ/AR + ek 3-ank + aksar ek 5-ank ka sawaal",
+   "asked": "Photosynthesis ka samikaran, saans aur pachan ke enzyme, dil ki 4 kaksh, nephron, transport in plants, stomata",
+   "tip": "Diagram ke saath likho - dil, nephron aur stomata ka naama-nishan (labelling) se poore ank milte hain.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Pachan (nutrition): autotrophic (paudhe - photosynthesis) aur heterotrophic (humans) - dono me energy milti hai."
   },
@@ -142,6 +151,116 @@
     "utsarjan",
     "nephron"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Photosynthesis ka samikaran likhne me light aur chlorophyll ki jagah nahi dena.",
+    "Aerobic aur anaerobic respiration ke product mila dena: aerobic - CO2 + H2O + 38 ATP, anaerobic - ethanol/lactic acid + 2 ATP.",
+    "Dil ke chaar kaksh ke naam aur unka khoon ka rasta theek na likhna (left ventricle sabse moty wall - kyunki poore sharir me khoon bhejna hai).",
+    "Nephron ke hisson me dialyseed (glomelus + Bowman capsule) ka zikr na karna.",
+    "Paudhon me translocation aur transpiration ko ek hi maan lena: translocation khana le jaata hai (phloem), transpiration paani bhaap bankar nikalta hai (xylem)."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Photosynthesis: 6CO2 + 6H2O --sunlight/chlorophyll--> C6H12O6 + 6O2",
+    "Aerobic respiration: C6H12O6 + 6O2 -> 6CO2 + 6H2O + energy (38 ATP)",
+    "Anaerobic (yeast): C6H12O6 -> 2C2H5OH + 2CO2 + energy (2 ATP)",
+    "Anaerobic (muscle): C6H12O6 -> 2C3H6O3 (lactic acid) + energy",
+    "Xylem: paani aur minerals (sirf ek taraf); Phloem: khana (dono taraf)",
+    "Khoon ka pH ~7.4, WBC = defence, platelet = clot"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Autotrophic",
+     "khud khana banane wale - hara paudha"
+    ],
+    [
+     "Heterotrophic",
+     "doosron par nirbhar - ameba, mushroom, janvar"
+    ],
+    [
+     "Holozoic",
+     "poora khana nigalna - ameba (pseudopodia)"
+    ],
+    [
+     "Saprophytic",
+     "sade-galey padarth par - mushroom, yeast"
+    ],
+    [
+     "Parasitic",
+     "doosre se khana - cuscuta, tapeworm"
+    ],
+    [
+     "Stomata",
+     "patti par gas exchange, guard cells se control"
+    ],
+    [
+     "Digestion",
+     "muh - amylase, pet - HCl + pepsin, chhoti aant - bile + trypsin + lipase"
+    ],
+    [
+     "Villi",
+     "chhoti aant ki bhit par chhote ungli jaisi - absorption badhata hai"
+    ],
+    [
+     "Respiration",
+     "mitochondria me; aerobic 38 ATP, anaerobic 2 ATP"
+    ],
+    [
+     "Transport (plant)",
+     "xylem - paani; phloem - khana"
+    ],
+    [
+     "Human heart",
+     "4 kaksh - 2 atria, 2 ventricle; valve blood ka backflow rokta hai"
+    ],
+    [
+     "Excretion",
+     "nephron kidney ki ikai - muth (urea, salts, extra paani)"
+    ],
+    [
+     "Dialyseed",
+     "glomelus + Bowman capsule - chhanne wala hissa"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Photosynthesis ke liye zaroori cheezein likho. (b) Samikaran likho.",
+     "a": "(a) CO2, paani, chlorophyll, sunlight aur ubhar (taapman). (b) 6CO2 + 6H2O --sunlight/chlorophyll--> C6H12O6 + 6O2.",
+     "marks": 3
+    },
+    {
+     "q": "Insaan ke dil ka varnan karo: kaksh, valve aur double circulation.",
+     "a": "4 kaksh (2 atrium, 2 ventricle); valve backflow rokte hain; khoon do baar dil se guzarta hai (pulmonary + systemic) - isse oxygen ka efficient transport hota hai.",
+     "marks": 3
+    },
+    {
+     "q": "Villi kya hote hain? Unka kaam likho.",
+     "a": "Chhoti aant ki bhit ki ungli-numa protrusions; surface area badhakar ghule hue poshak tatvon ka absorption fast karte hain.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",

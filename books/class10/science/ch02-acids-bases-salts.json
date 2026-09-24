@@ -15,6 +15,15 @@
    "text": "Khatta, kadwa aur pH - rasayan ka rozana kaam."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 1 - Chemical Substances (Nature and Behaviour): 25 marks ka bhaag",
+   "marks": "Har saal 2-3 sawaal (1 ank MCQ/AR + 2 ya 3 ank) aur ek case study",
+   "asked": "pH ka mahatva, indikator, neutralisation, baking soda/washing soda/plaster of paris ke formula aur upyog, chlor-alkali process",
+   "tip": "pH ka number aur uske rozmarra ke udaharan (dant, acid rain, pet) yaad rakho - is ek topic se har saal sawaal aata hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -138,6 +147,113 @@
     "neutralisation",
     "water of crystallisation"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Acid ko paani me daalne ke bajay paani ko acid me daalna - bhautik suraksha ka usool bhoolna mat: ACID ko paani me, hamesha.",
+    "pH paper ko ghol me doobana - use ghol par sirf sehlana chahiye (contamination se galat rang).",
+    "Baking soda aur washing soda ke formula aage-peeche likh dena: baking soda NaHCO3, washing soda Na2CO3.10H2O.",
+    "Plaster of Paris ko do-baari giroh kar likh dena: aadha paani (CaSO4.1/2H2O), poora paani CaSO4.2H2O hone se POP jam jaata hai.",
+    "Plaster of paris aur cement ke upyog mila dena."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "HCl(aq) -> H+(aq) + Cl-(aq)   (acid sirf jal me)",
+    "NaOH(aq) -> Na+(aq) + OH-(aq)   (base)",
+    "NaOH + HCl -> NaCl + H2O   (neutralisation)",
+    "Baking soda: NaHCO3  |  Washing soda: Na2CO3.10H2O",
+    "Bleaching powder: Ca(OCl)Cl  |  POP: CaSO4.1/2H2O",
+    "Chlor-alkali: 2NaCl(aq) + 2H2O(l) --bijli--> 2NaOH(aq) + Cl2(g) + H2(g)",
+    "pH: 7 neutral, 7 se kam acid, 7 se zyada base"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Strong acid",
+     "HCl, H2SO4, HNO3 - paani me poora ionise"
+    ],
+    [
+     "Weak acid",
+     "CH3COOH, H2CO3 - halka ionise"
+    ],
+    [
+     "Indicators",
+     "litmus, methyl orange, phenolphthalein"
+    ],
+    [
+     "Olfactory indicator",
+     "vanaspati tel se bane - pyaz ki gandh wale indikator"
+    ],
+    [
+     "pH ka matlab",
+     "H+ ion ki sadrata ka map - pH paper / universal indikator"
+    ],
+    [
+     "pH 7 se kam",
+     "Neem, sirka, doodhiya dahi, tamatar, Coca-Cola"
+    ],
+    [
+     "pH 7 se zyada",
+     "sabun, soap, baking soda, milk of magnesia"
+    ],
+    [
+     "Dant ka kyadnapn",
+     "pH 5.5 se kam par enamel corrode; toothpast halka basic (pH ~8)"
+    ],
+    [
+     "Baking soda",
+     "NaHCO3 - sodhe ki tarah, antacid, CO2 ke liye"
+    ],
+    [
+     "Washing soda",
+     "Na2CO3.10H2O - kapda dhone, kanch saaf, paani ki kathorta hatana"
+    ],
+    [
+     "POP",
+     "CaSO4.1/2H2O - plaster, tooti haddi jodna, khilone"
+    ],
+    [
+     "Bleaching powder",
+     "Ca(OCl)Cl - paani saaf karne, kapde safed karne, oxidising agent"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "Ek namak X, jo ek strong acid aur strong base se bana hai, paani me ghul kar pH 7 deta hai. X ka naam batao aur samikaran likho.",
+     "a": "NaCl (2 marks); NaOH + HCl -> NaCl + H2O. Kyunki dono strong hain, ghol neutral hai.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Plaster of Paris ka formula likho. (b) Ek upyog likho. (c) Isse paani ke sampark me kyun nahi rakhte?",
+     "a": "(a) CaSO4.1/2H2O. (b) Tooti haddi par plaster / khilone / sajjan. (c) Paani milne par CaSO4.2H2O banata hai aur jam jaata hai.",
+     "marks": 2
+    },
+    {
+     "q": "Neem ke ras ka pH 2 hai. Iska matlab samjhao aur batao is ghol me pheynolphthein ka rang kya hoga.",
+     "a": "pH 2 means strong acidic - H+ ion bahut zyada. Phenolphthalein rangheen rehta hai (base me pink hota hai).",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",

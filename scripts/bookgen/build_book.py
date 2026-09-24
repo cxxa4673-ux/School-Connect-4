@@ -42,6 +42,10 @@ bookgen.BOX_STYLES.update({
     'remember': {'fill': (0.96, 0.98, 0.93), 'stroke': (0.45, 0.62, 0.20), 'title': (0.28, 0.40, 0.10)},
     'fun': {'fill': (1.0, 0.95, 0.97), 'stroke': (0.85, 0.35, 0.55), 'title': (0.62, 0.18, 0.36)},
     'note': {'fill': (0.97, 0.97, 0.94), 'stroke': (0.55, 0.55, 0.45), 'title': (0.36, 0.36, 0.28)},
+    'mistake': {'fill': (1.0, 0.95, 0.95), 'stroke': (0.78, 0.24, 0.22), 'title': (0.58, 0.13, 0.12)},
+    'formula': {'fill': (0.94, 0.98, 0.97), 'stroke': (0.10, 0.48, 0.44), 'title': (0.04, 0.30, 0.28)},
+    'revision': {'fill': (0.96, 0.98, 0.93), 'stroke': (0.42, 0.58, 0.18), 'title': (0.25, 0.36, 0.08)},
+    'pyq': {'fill': (1.0, 0.97, 0.90), 'stroke': (0.80, 0.52, 0.10), 'title': (0.52, 0.33, 0.02)},
 })
 
 SHAPES = ('ball', 'apple', 'star', 'flower', 'kite', 'leaf', 'pencil', 'mango')
@@ -55,6 +59,18 @@ UI = {'Paath ke beech ke prashnon ke uttar': 'In-text questions - answers',
 
 def t(s):
     return UI.get(s, s)
+
+
+def mark_words(n):
+    """(2 marks) / (1 mark) - a printed book spells it out."""
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        return str(n)
+    unit_word = t('marks')
+    if unit_word == 'marks':            # English UI
+        return '%d %s' % (n, 'mark' if n == 1 else 'marks')
+    return '%d %s' % (n, unit_word)
 
 
 MODERN_FONTS = ('DR', 'DB')          # Mukta: the friendly school-book face
@@ -349,9 +365,44 @@ class SchoolBook(Book):
                 self.y += self.body_size + 3
         self.y += 8
 
+    # ---------- board-layer blocks (classes 9-12) ----------
+    def board_focus(self, block):
+        """What the chapter is worth in the board paper, and how it is asked."""
+        rows = []
+        if block.get('unit'):
+            rows.append(('Unit', block['unit']))
+        if block.get('marks'):
+            rows.append(('Ank', block['marks']))
+        if block.get('asked'):
+            rows.append(('Paper me kaise', block['asked']))
+        if block.get('tip'):
+            rows.append(('Tip', block['tip']))
+        self.box('board', block.get('title', 'Board ki nazar me'), '',
+                 items=['%s: %s' % r for r in rows])
+
+    def pyq_block(self, block):
+        self.box('pyq', block.get('title', 'Board me aise poochha jaata hai'), '',
+                 items=['%s%s' % (it.get('q', ''), ' [%s]' % mark_words(it.get('marks', 1)))
+                        for it in block.get('items', [])])
+
+    def mistakes_block(self, block):
+        self.box('mistake', block.get('title', 'Yahan galti hoti hai'), '', items=block.get('items'))
+
+    def formula_block(self, block):
+        self.box('formula', block.get('title', 'Yaad rakhne wale sutra'), '', items=block.get('items'))
+
+    def revision_block(self, block):
+        """'Ek nazar me' - a compact revision table."""
+        self.heading(block.get('title', 'Ek nazar me'), 3)
+        rows = block.get('rows', [])
+        head = block.get('head') or ['Bindu', 'Yaad rakhne wali baat']
+        self.table(head, rows, block.get('widths'))
+
     # ---------- dispatch ----------
     EXTRA = {'qbox': 'question_box', 'keywords': 'word_bank', 'exercise': 'exercise',
-             'objects': 'objects', 'numberline': 'number_line', 'clock': 'clock'}
+             'objects': 'objects', 'numberline': 'number_line', 'clock': 'clock',
+             'boardfocus': 'board_focus', 'pyq': 'pyq_block', 'mistakes': 'mistakes_block',
+             'formula': 'formula_block', 'revision': 'revision_block'}
 
     def render_block(self, block):
         kind = block.get('type')

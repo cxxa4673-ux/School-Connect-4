@@ -28,10 +28,12 @@ def main(only=None):
         print('  FAIL', n, '->', e)
 
     # the generators rewrite the chapter JSON, so post-processing runs after them
-    steps = [('intext_insert.py', ['--apply']),      # questions through the chapter
+    steps = [('board_extra.py', ['--apply']),        # hand-authored board blocks
+             ('intext_insert.py', ['--apply']),      # questions through the chapter
              ('explain_expand.py', ['--apply']),     # topic-wise Vistaar for PCMB
              ('board_enrich.py', ['--apply']),       # CBSE pattern for classes 9-12
              ('board_pack.py', ['--apply']),         # exam pack at the end of the book
+             ('deepen.py', ['--apply']),             # textbook-depth packs
              ('illus_insert.py', ['--apply'])]
     for script, args in steps:
         r = subprocess.run([sys.executable, os.path.join(HERE, script)] + args,

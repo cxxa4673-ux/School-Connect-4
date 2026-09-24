@@ -15,6 +15,15 @@
    "text": "Taar ke aas-paas magnet - motor se generator tak."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 4 - Effects of Current: 13 marks ka bhaag",
+   "marks": "1-2 sawaal: 1 MCQ + 2 ya 3-ank (right-hand thumb rule, AC/DC, fuse, electromagnetic induction) + case study",
+   "asked": "Magnetic field lines ke gun, right-hand thumb rule, Fleming ka left-hand rule, solenoid/electromagnet, AC aur DC ka farak, domestic circuit",
+   "tip": "Diagram ke saath rule ka naam likho - rule ke naam ke bina jawab adhoora hota hai.",
+   "tag": "board-extra"
+  },
+  {
    "type": "p",
    "text": "Chumbak ke gun: swatantra latkane par north-south me rukna; saman dhruv vikarshit (repel), viprit dhruv aakarshit (attract)."
   },
@@ -142,6 +151,117 @@
     "induced current",
     "earthing"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Fleming ka left-hand rule (motor) aur right-hand rule (generator) ulta likh dena.",
+    "Magnetic field ka SI ikai tesla likhna bhool jaana, aur field lines ko seedhi lines batana.",
+    "AC aur DC ka farak: AC me dish badalti hai (50 Hz India me), DC ek hi disha.",
+    "Domestic circuit me fuse, live, neutral aur earth ka kaam mila dena.",
+    "Solenoid ke andar field ek jaisa (uniform) hota hai - ye point likhna bhool jaana."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Right-hand thumb rule: taar me current ki disha thumb, field lines ungliyon ki taraf",
+    "Fleming ka left-hand rule: motor me (thumb = force, forefinger = field, middle = current)",
+    "Fleming ka right-hand rule: generator me",
+    "Magnetic field (taar): B = mu0.I / (2.pi.r)",
+    "Solenoid ke andar: field uniform, chumbak jaisa",
+    "India me AC: 220 V, 50 Hz",
+    "Domestic circuit: live (laal), neutral (kaala), earth (hara)"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Magnet",
+     "freedom me uttar-dakshin rukh karta hai; dhruv (poles) alag nahi hote"
+    ],
+    [
+     "Field lines",
+     "closed loop, ghani lines = zyada field"
+    ],
+    [
+     "Taar me current",
+     "uske chaaron taraf magnetic field (Oersted)"
+    ],
+    [
+     "Right-hand thumb rule",
+     "current ki disha se field ki disha"
+    ],
+    [
+     "Solenoid",
+     "andar uniform field; bahar chumbak jaisa"
+    ],
+    [
+     "Electromagnet",
+     "soft iron + solenoid; current se magnet"
+    ],
+    [
+     "Force",
+     "current-carrying conductor par field me force (Fleming left-hand)"
+    ],
+    [
+     "Electric motor",
+     "bijli se gati (mechanical energy)"
+    ],
+    [
+     "Generator",
+     "gati se bijli (electromagnetic induction)"
+    ],
+    [
+     "AC",
+     "disha badalti hai - 50 Hz India"
+    ],
+    [
+     "DC",
+     "ek disha - battery, cell"
+    ],
+    [
+     "Domestic circuit",
+     "parallel; fuse live wire me; earth safety"
+    ],
+    [
+     "Short circuit",
+     "live aur neutral ka seedha mel - bahut zyada current"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "(a) Electric motor aur generator me 2 antar likho. (b) Har ek me kaun sa rule lagta hai?",
+     "a": "(a) Motor bijli se gati deta hai; generator gati se bijli banata hai. (b) Motor - Fleming ka left-hand rule; generator - right-hand rule.",
+     "marks": 3
+    },
+    {
+     "q": "Magnetic field lines ke do gun likho.",
+     "a": "1. Ye closed loop banati hain (bahar N se S). 2. Do field lines ek doosre ko nahi kaatti (zyada ghanatva = zyada field).",
+     "marks": 2
+    },
+    {
+     "q": "(a) Short circuit kya hai? (b) Iske do kaaran likho.",
+     "a": "(a) Live aur neutral ka seedha sampark - resistance kam hone se current bahut zyada. (b) Insulation toot na, paani ka sampark, purane taar.",
+     "marks": 2
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",

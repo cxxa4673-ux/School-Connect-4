@@ -15,6 +15,15 @@
    "text": "Mendel ke matar se DNA tak - gun kaise milte hain."
   },
   {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Unit 2 - World of Living: 25 marks ka bhaag",
+   "marks": "1-2 sawaal: 1 MCQ/AR + ek 3-ank ka genetic cross ka sawaal",
+   "asked": "Mendel ke niyam, monohybrid/dihybrid cross ka Punnett square, dominant-recessive, sex determination, acquired vs inherited traits",
+   "tip": "Punnett square ke bina uttar adhoora maana jaata hai - hamesha table banao aur phenotypic ratio likho.",
+   "tag": "board-extra"
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -133,6 +142,112 @@
     "recessive",
     "phenotype"
    ]
+  },
+  {
+   "type": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Gametes ki sankhya galat likhna - Tt se do gamete (T aur t) bante hain, aadhe-aadhe.",
+    "Monohybrid aur dihybrid ka ratio mila dena: mono 3:1 (phenotypic), dihybrid 9:3:3:1.",
+    "Galati: \"chhota paudha F1 me nahi dikha, isliye gaya ho gaya\" - recessive gun sirf chhupa hota hai.",
+    "Acquired trait ko inherited batana (jaise weight, warna - ye lifetime me badalte hain isliye santan me nahi jaate).",
+    "Sex determination me XX (female) aur XY (male) ulta likh dena; ladka/ladki ka faisla pita ke sperm (X ya Y) se hota hai."
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "formula",
+   "title": "Yaad rakhne wale sutra",
+   "items": [
+    "Monohybrid: TT x tt -> F1 sab Tt; F2 = 3 lamba : 1 chhota (1 TT : 2 Tt : 1 tt)",
+    "Dihybrid: RRYY x rryy -> F1 sab RrYy; F2 = 9:3:3:1",
+    "Genotype vs phenotype: Tt = hetero (phenotype lamba), tt = homo recessive",
+    "Test cross: Tt x tt -> 1 lamba : 1 chhota (1:1)",
+    "Sex: mother XX, father XY -> 50% ladka, 50% ladki",
+    "Mendel ke niyam: dominance ka niyam, segregation ka niyam, independent assortment"
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "revision",
+   "title": "Ek nazar me (revision)",
+   "head": [
+    "Bindu",
+    "Yaad rakhne wali baat"
+   ],
+   "rows": [
+    [
+     "Variation",
+     "same prajati me antar - sexual reproduction se"
+    ],
+    [
+     "Acquired trait",
+     "lifetime me mila - santan me nahi (weight, khoon)"
+    ],
+    [
+     "Inherited trait",
+     "DNA me - santan me jaata hai (aankh ka rang)"
+    ],
+    [
+     "Dominant",
+     "jo dikhta hai - T (lamba)"
+    ],
+    [
+     "Recessive",
+     "jo chhup jaata hai - t (chhota)"
+    ],
+    [
+     "F1",
+     "pehli peedhi - sab hybrid (Tt)"
+    ],
+    [
+     "F2",
+     "F1 x F1 se - 3:1 (phenotypic), 1:2:1 (genotypic)"
+    ],
+    [
+     "Punnett square",
+     "gametes ko table me rakhna"
+    ],
+    [
+     "Mendel",
+     "matar ke paudhon par 7 saal ka prayog"
+    ],
+    [
+     "Dihybrid ratio",
+     "9:3:3:1 (free combinations)"
+    ],
+    [
+     "Sex determination",
+     "XX maa, XY pita; pita ka sperm ladka/ladki tay karta hai"
+    ],
+    [
+     "Genetic drift",
+     "chhoti aabadi me random badlav (selection se nahi)"
+    ]
+   ],
+   "tag": "board-extra"
+  },
+  {
+   "type": "pyq",
+   "title": "Board me aise poochha jaata hai",
+   "items": [
+    {
+     "q": "TT (lamba) x tt (chhota) ka cross karo: (a) F1 ka genotype (b) F2 ka ratio",
+     "a": "(a) Sab Tt (lamba). (b) F2 me 3 lamba : 1 chhota, genotype 1 TT : 2 Tt : 1 tt.",
+     "marks": 3
+    },
+    {
+     "q": "(a) Kya acquired trait santan me jaate hain? (b) Kaaran likho.",
+     "a": "(a) Nahi. (b) Ye sharir ki cells/vartav me hote hain, DNA me nahi - isliye gametes se aage nahi jaate (jaise jaise muscular body ya weight kam karna).",
+     "marks": 2
+    },
+    {
+     "q": "Punnett square banakar batao ki RrYy x RrYy se kaun se ratio milte hain.",
+     "a": "9 (round-yellow) : 3 (round-green) : 3 (wrinkled-yellow) : 1 (wrinkled-green).",
+     "marks": 3
+    }
+   ],
+   "tag": "board-extra"
   },
   {
    "type": "exercise",
