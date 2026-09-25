@@ -4539,6 +4539,10 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
       await signupOtpStore.delete(cleanEmail);
     }
 
+    // The identity the visitor typed, from the parked record (or, when a cold
+    // start lost it, from the payload the device sent along with the code).
+    const recoveredMeta = entry?.meta ?? sanitizeSignupMeta(metaSource, cleanEmail);
+
     const privileged = hasPrivilegedBackend();
     const profileLookup = getProfileLookup();
     const existingProfile = profileLookup ? await profileLookup.getProfileByEmail(cleanEmail) : null;
@@ -4549,7 +4553,22 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
     // auth user (and its RLS policies) could never use. There the browser's
     // ensureProfile() creates the row against the authenticated session.
     if (!privileged) {
-      const resolved = await resolveLoginUser({ lookup: profileLookup }, cleanEmail);
+      // The parked identity rides along: without it this branch built a STUDENT
+      // profile named after the email local part, whatever the visitor had typed
+      // (a teacher signup became a student account — see resolveLoginUser).
+      const resolved = await resolveLoginUser({ lookup: profileLookup }, cleanEmail, Date.now(), {
+        name: recoveredMeta.name,
+        role: recoveredMeta.role,
+        accountType: recoveredMeta.accountType,
+        targetExam: recoveredMeta.targetExam,
+        standardClass: recoveredMeta.standardClass,
+        subject: recoveredMeta.subject,
+        qualifications: recoveredMeta.qualifications,
+        experience: recoveredMeta.experience,
+        designation: recoveredMeta.designation,
+        city: recoveredMeta.city,
+        institutionName: recoveredMeta.institutionName,
+      });
       const supabaseSession = await mintSupabaseSession(cleanEmail);
       return res.json({
         ok: true,
@@ -4575,7 +4594,6 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
     }
 
     const authAdmin = supabase.auth.admin as any;
-    const recoveredMeta = entry?.meta ?? sanitizeSignupMeta(metaSource, cleanEmail);
     const metadata = signupUserMetadata(recoveredMeta);
     const knownUserId = (await getAdminAuth()?.findUserIdByEmail(cleanEmail)) ?? null;
     let confirmedUserId: string | null = knownUserId;
