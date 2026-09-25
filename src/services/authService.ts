@@ -2328,6 +2328,10 @@ export async function requestSignupCode(
 /** POST /api/auth/confirm-signup-otp — confirm the account + open a session. */
 async function confirmSignupOtpViaServer(email: string, code: string): Promise<AuthResult> {
   const cleanEmail = email.trim().toLowerCase();
+  // The device parks the typed identity at sign-up (`sc_pending_signup`). Send it
+  // with the code so a server instance that lost the code record (serverless
+  // cold start) can still stamp the account with the name/role the user typed.
+  const parked = readPendingSignupFor(cleanEmail);
   const data = await postJson<{
     ok: boolean;
     error?: string;
@@ -2339,7 +2343,11 @@ async function confirmSignupOtpViaServer(email: string, code: string): Promise<A
     appToken?: string | null;
     appRefreshToken?: string | null;
     appTokenExpiresAt?: number | null;
-  }>('/api/auth/confirm-signup-otp', { email: cleanEmail, otp: code });
+  }>('/api/auth/confirm-signup-otp', {
+    email: cleanEmail,
+    otp: code,
+    ...(parked ? { profile: { name: parked.name, role: parked.role, accountType: parked.accountType } } : {}),
+  });
 
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
   if (data.ok === false) {

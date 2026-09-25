@@ -4489,33 +4489,55 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
     if (!code) {
       return res.status(400).json({ ok: false, error: 'Enter the 6-digit code from your email.' });
     }
+    // A recovering device re-sends the identity it parked at sign-up (name/role),
+    // so a confirm that could not read the local record still stamps the account
+    // with what the visitor typed instead of leaving it blank. The stored record
+    // wins whenever it exists — this is only the fallback.
+    const metaSource = body.profile && typeof body.profile === 'object' ? body.profile : body;
 
-    const entry = await signupOtpStore.get(cleanEmail);
+    const stored = await signupOtpStore.get(cleanEmail);
+    let entry: SignupOtpEntry | null = stored ?? null;
+
     if (!entry) {
-      return res
-        .status(400)
-        .json({ ok: false, error: 'That code is invalid or has expired. Request a new one.' });
-    }
-
-    if (entry.delivery === 'supabase') {
-      // Supabase mailed this one, so only Supabase can verify it — same rule as
-      // /api/auth/verify-login-otp's fallback.
-      if (entry.expiresAt < Date.now()) {
-        await signupOtpStore.delete(cleanEmail);
-        return res.status(400).json({ ok: false, error: 'That code has expired. Request a new one.' });
-      }
+      // Cold start / a different serverless instance. Without REDIS_URL the code
+      // store is per-instance, so a code the visitor really did receive can reach
+      // an instance that never minted it — and "That code is invalid" for a
+      // CORRECT code is the worst failure this screen can produce. When the
+      // Supabase mail service delivered the code, Supabase itself can vouch for
+      // it, so ask directly instead of rejecting.
       const verdict = await verifyOtpEmailViaSupabase(cleanEmail, code);
       if (!verdict.ok) {
-        return res.status(400).json({ ok: false, error: verdict.error });
+        return res
+          .status(400)
+          .json({ ok: false, error: 'That code is invalid or has expired. Request a new one.' });
       }
-    } else {
-      const check = await consumeOtpAsync(signupOtpStore, cleanEmail, code);
-      if (!check.ok) {
-        return res.status(check.status).json({ ok: false, error: check.error });
-      }
+      console.info(
+        '[confirm-signup-otp] no local code record — the Supabase mail service verified the code ' +
+          '(cold start or a different instance; set REDIS_URL to keep the record shared)'
+      );
     }
-    // Verified → burn the code. One code proves one email exactly once.
-    await signupOtpStore.delete(cleanEmail);
+
+    if (entry) {
+      if (entry.delivery === 'supabase') {
+        // Supabase mailed this one, so only Supabase can verify it — same rule as
+        // /api/auth/verify-login-otp's fallback.
+        if (entry.expiresAt < Date.now()) {
+          await signupOtpStore.delete(cleanEmail);
+          return res.status(400).json({ ok: false, error: 'That code has expired. Request a new one.' });
+        }
+        const verdict = await verifyOtpEmailViaSupabase(cleanEmail, code);
+        if (!verdict.ok) {
+          return res.status(400).json({ ok: false, error: verdict.error });
+        }
+      } else {
+        const check = await consumeOtpAsync(signupOtpStore, cleanEmail, code);
+        if (!check.ok) {
+          return res.status(check.status).json({ ok: false, error: check.error });
+        }
+      }
+      // Verified → burn the code. One code proves one email exactly once.
+      await signupOtpStore.delete(cleanEmail);
+    }
 
     const privileged = hasPrivilegedBackend();
     const profileLookup = getProfileLookup();
@@ -4553,7 +4575,8 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
     }
 
     const authAdmin = supabase.auth.admin as any;
-    const metadata = signupUserMetadata(entry.meta);
+    const recoveredMeta = entry?.meta ?? sanitizeSignupMeta(metaSource, cleanEmail);
+    const metadata = signupUserMetadata(recoveredMeta);
     const knownUserId = (await getAdminAuth()?.findUserIdByEmail(cleanEmail)) ?? null;
     let confirmedUserId: string | null = knownUserId;
 
@@ -4618,8 +4641,8 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
         {
           id: confirmedUserId || cleanEmail,
           email: cleanEmail,
-          role: entry.meta.role,
-          name: entry.meta.name,
+          role: recoveredMeta.role,
+          name: recoveredMeta.name,
         },
         'signup-otp'
       ),
