@@ -243,9 +243,19 @@ export function buildSignupCodeEmail(opts: {
  * point of view — no provider, env var or template name ever appears here (see
  * `deployerDetail` in server.ts for the operator-facing half).
  */
-export function signupDeliveryMessage(delivery: SignupOtpDelivery | null, email: string): string {
+export function signupDeliveryMessage(
+  delivery: SignupOtpDelivery | null,
+  email: string,
+  /** True when the caller is also handing the visitor the code itself. */
+  devCodeOnScreen = false
+): string {
   if (delivery === 'provider' || delivery === 'supabase') {
     return `A 6-digit sign-up code has been sent to ${email}. Enter it below to finish — check the spam folder too if it is not there in a minute.`;
+  }
+  if (devCodeOnScreen) {
+    // Telling someone "we could not send a code" while the code sits right there
+    // on screen is the kind of half-truth that keeps them waiting by the inbox.
+    return `No email could be delivered in this session, so the code is on this screen — enter it below to finish.`;
   }
   return `We could not send a sign-up code to ${email} right now. Please try again in a little while.`;
 }

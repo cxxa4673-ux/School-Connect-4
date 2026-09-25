@@ -180,7 +180,16 @@ describe('visitor-facing delivery copy', () => {
     expect(signupDeliveryMessage('supabase', 'riya@example.com')).toBe(msg);
   });
 
-  it('tells the truth when nothing could be sent', () => {
+  it('separates "nothing could be sent" from "the code is on screen"', () => {
+    const devMsg = signupDeliveryMessage(null, 'riya@example.com', true);
+    expect(devMsg).toMatch(/on this screen/i);
+    // Never claim a code was sent when only the dev echo exists…
+    expect(devMsg).not.toMatch(/has been sent/i);
+    // …and never name internals on the visitor's screen either.
+    for (const leak of ['Supabase', 'Brevo', 'EMAIL_API_KEY', 'provider', 'deployment']) {
+      expect(devMsg).not.toContain(leak);
+    }
+
     const msg = signupDeliveryMessage(null, 'riya@example.com');
     expect(msg).toMatch(/could not send/i);
     expect(msg).toContain('riya@example.com');

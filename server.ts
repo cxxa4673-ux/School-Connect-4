@@ -4452,7 +4452,7 @@ app.post('/api/auth/send-signup-otp', authMailLimiter, async (req: Request, res:
       emailSent: signupCodeWasDelivered(delivery),
       deliveredVia: delivery,
       devOtp,
-      message: signupDeliveryMessage(delivery, cleanEmail),
+      message: signupDeliveryMessage(delivery, cleanEmail, Boolean(devOtp)),
       ...deployerDetail(
         req,
         'send-signup-otp',

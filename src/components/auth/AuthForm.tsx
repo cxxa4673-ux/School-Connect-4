@@ -359,7 +359,16 @@ export const AuthForm: React.FC<{
           setCrossDeviceStatus('idle');
           setCrossDeviceSeconds(0);
           setResendCooldown(45);
-          setSuccessMsg(result.message || result.error || 'Account created! Please verify your email to unlock your dashboard.');
+          // Say what actually happened. The flat "check your email" line left a
+          // visitor staring at an inbox when NO channel had produced a mail (or
+          // when the code was sitting on this very screen).
+          setSuccessMsg(
+            result.devOtp
+              ? 'Account created. Code neeche screen par diya gaya hai — use karke confirm karein.'
+              : result.otpMail === 'none'
+                ? 'Account created — but the confirmation email could not be sent just yet. Tap "Resend code" below.'
+                : result.message || result.error || 'Account created! A 6-digit code is on its way to your email.'
+          );
           return;
         }
         done();
