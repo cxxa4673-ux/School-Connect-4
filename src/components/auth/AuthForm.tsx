@@ -9,6 +9,7 @@ import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
   requestPasswordReset,
   confirmPasswordReset,
+  pendingEmailOtpChallenge,
   requestLoginOtp,
   verifyLoginOtp,
   resendVerificationEmail,
@@ -57,7 +58,15 @@ export const AuthForm: React.FC<{
   const { registerAccount, loginAccount, loginWithGoogle, applyAuthResult } = useApp();
 
   type AuthMode = 'login' | 'signup' | 'forgot' | 'reset' | 'otp_login' | 'verify_email';
-  const [mode, setMode] = useState<AuthMode>('signup');
+  /**
+   * A login code may already be on its way for this tab: the visitor reloaded
+   * (or came back later) between "send me a code" and typing it. Restoring the
+   * step keeps a code they are holding usable instead of showing them the start
+   * of the flow again — and a re-request inside the cooldown would just answer
+   * "please wait Ns" with no way to use what they already have.
+   */
+  const [restoredEmailOtp] = useState(() => pendingEmailOtpChallenge());
+  const [mode, setMode] = useState<AuthMode>(restoredEmailOtp ? 'otp_login' : 'signup');
   const [googleLoading, setGoogleLoading] = useState(false);
   const [entryType, setEntryType] = useState<'independent' | 'institution'>('independent');
   const [selectedRole, setSelectedRole] = useState<UserRole>('student');
@@ -79,9 +88,9 @@ export const AuthForm: React.FC<{
 
   // OTP Login States (Email or SMS)
   const [otpChannel, setOtpChannel] = useState<'email' | 'phone'>('email');
-  const [otpIdentifier, setOtpIdentifier] = useState('');
+  const [otpIdentifier, setOtpIdentifier] = useState(restoredEmailOtp?.email || '');
   const [otpLoginCode, setOtpLoginCode] = useState('');
-  const [otpSent, setOtpSent] = useState(false);
+  const [otpSent, setOtpSent] = useState(Boolean(restoredEmailOtp));
   const [devLoginOtp, setDevLoginOtp] = useState<string | null>(null);
   /**
    * The server answered "no SMS channel exists on this deployment" for the

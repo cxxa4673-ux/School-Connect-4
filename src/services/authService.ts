@@ -2173,6 +2173,35 @@ export function emailOtpDeliveryFor(email: string): EmailOtpDelivery | null {
   return parse(stored) ?? parse(lastEmailDelivery ? JSON.stringify(lastEmailDelivery) : null);
 }
 
+/**
+ * The still-fresh pending EMAIL login code, for restoring the code step after a
+ * reload — same idea as lib/phoneOtpPending for SMS. Verification already
+ * follows this record (`emailOtpDeliveryFor`); this only lets a form put the
+ * visitor back on the step they were on instead of the start.
+ */
+export function pendingEmailOtpChallenge(): { email: string; delivery: EmailOtpDelivery; at: number } | null {
+  const parse = (raw: string | null): { email: string; delivery: EmailOtpDelivery; at: number } | null => {
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw) as { email?: string; delivery?: string; at?: number };
+      const email = (parsed?.email || '').trim().toLowerCase();
+      const at = typeof parsed?.at === 'number' && Number.isFinite(parsed.at) ? parsed.at : 0;
+      if (!email || !at || Date.now() - at > EMAIL_DELIVERY_TTL_MS) return null;
+      if (parsed.delivery !== 'server' && parsed.delivery !== 'supabase') return null;
+      return { email, delivery: parsed.delivery, at };
+    } catch {
+      return null;
+    }
+  };
+  let stored: string | null = null;
+  try {
+    stored = sessionStorage.getItem(EMAIL_DELIVERY_KEY);
+  } catch {
+    stored = null;
+  }
+  return parse(stored) ?? parse(lastEmailDelivery ? JSON.stringify(lastEmailDelivery) : null);
+}
+
 /** Drop the record once the code has been spent (or the flow was abandoned). */
 export function clearEmailOtpDelivery(): void {
   lastEmailDelivery = null;
