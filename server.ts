@@ -4433,9 +4433,11 @@ app.post('/api/auth/send-signup-otp', authMailLimiter, async (req: Request, res:
     }
 
     // A Supabase-delivered code is verified at Supabase, so there is no local
-    // code to hand back in development; anything else follows the login-OTP
-    // dev-echo rule (non-production + no mail provider only).
-    const devOtp = delivery === 'provider' ? devOtpForResponse('login', cleanEmail, otp) : undefined;
+    // code to hand back; anything else follows the login-OTP dev-echo rule
+    // (non-production + no mail provider only — `devOtpForResponse` decides).
+    // Same shape as /api/auth/send-login-otp: a sandbox preview with no mailer
+    // stays usable end-to-end, and a real deployment never sees this field.
+    const devOtp = delivery === 'supabase' ? undefined : devOtpForResponse('login', cleanEmail, otp);
     if (!signupCodeWasDelivered(delivery) && !devOtp) {
       await signupOtpStore.delete(cleanEmail);
       return res.status(503).json({

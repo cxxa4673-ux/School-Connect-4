@@ -286,9 +286,13 @@ export const AuthCard: React.FC = () => {
       // `otpMail`: 'server' | 'supabase' = a code mail went out, 'none' = it did
       // not, and the honest next step is Resend / the password sign-in.
       setNotice(
-        res.otpMail === 'none'
-          ? 'Account created — but the confirmation email could not be sent just yet. Tap “Send the code again” below.'
-          : 'Account created. A 6-digit code is on its way to your email — enter it below to continue.'
+        // A code on screen (local mode, or a preview with no mail provider):
+        // no mail is coming, so pointing at the inbox would be a lie.
+        res.devOtp
+          ? 'Account created. Code neeche screen par diya gaya hai — use karke confirm karein.'
+          : res.otpMail === 'none'
+            ? 'Account created — but the confirmation email could not be sent just yet. Tap “Send the code again” below.'
+            : 'Account created. A 6-digit code is on its way to your email — enter it below to continue.'
       );
       setDevCode(res.devOtp || '');
       setView('confirm');

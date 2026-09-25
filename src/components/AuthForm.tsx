@@ -214,7 +214,18 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
           // unverified address — move to the confirmation step instead.
           write(setConfirmFor, email.trim().toLowerCase());
           write(setDevCode, data.devOtp || '');
-          write(setSuccessMsg, 'Account created. Enter the 6-digit confirmation code to unlock your dashboard.');
+          // Say what actually happened: a code mail went out, a code is on
+          // screen (no mailbox in this session), or nothing could be sent at all
+          // — the old flat "enter the 6-digit code" left people waiting for a
+          // mail no channel had produced.
+          write(
+            setSuccessMsg,
+            data.devOtp
+              ? 'Account created. Code neeche screen par diya gaya hai — use karke confirm karein.'
+              : data.otpMail === 'none'
+                ? 'Account created — but the confirmation email could not be sent just yet. Tap "Send the code again" below.'
+                : 'Account created. A 6-digit code is on its way to your email — enter it below to unlock your dashboard.'
+          );
         } else {
           finish(data.profile, 'Signup successful! Please check your email for confirmation link.');
         }

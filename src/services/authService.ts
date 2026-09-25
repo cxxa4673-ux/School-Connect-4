@@ -3504,8 +3504,12 @@ export interface SupabaseAuthData {
    * auth identity. Callers should pass it to `applyAuthResult`.
    */
   profile?: UserProfile;
-  /** Demo/local mode only: the confirmation code for the "demo inbox" chip. */
+  /** The confirmation code, only when no mailbox could deliver one. */
   devOtp?: string;
+  /** Which mailer carried the sign-up code — see `AuthResult.otpMail`. */
+  otpMail?: 'server' | 'supabase' | 'none';
+  /** Why no code mail went out (visitor-safe sentence). */
+  otpMailError?: string;
 }
 
 /** Everything the create-account form can carry, so the helper is usable alone. */
@@ -3662,7 +3666,32 @@ export async function signUpWithEmail(
   // the confirmation device can repair a placeholder name (same as signup()).
   if (!data.session || !data.user) {
     if (input.name) writePendingSignup(cleanEmail, input.name, input.role, input.accountType);
-    return { session: null, user: data.user ?? null, needsEmailConfirmation: true };
+    // PERMANENT FIX, same as signup(): ask OUR server to mail the 6-digit code
+    // too. Otherwise this second signup door would still depend on Supabase's
+    // rate-limited mailer and its `{{ .Token }}`-less default template — the
+    // exact reason the confirm screen used to sit empty. Best-effort: if the
+    // server cannot send, Supabase's own confirmation mail is still in flight.
+    const codeMail = await requestSignupCode(cleanEmail, {
+      name: input.name,
+      role: input.role,
+      accountType: input.accountType,
+      targetExam: typeof input.targetExam === 'string' ? input.targetExam : undefined,
+      standardClass: input.standardClass,
+      institutionName: input.institutionName,
+      subject: input.subject,
+      qualifications: input.qualifications,
+      experience: input.experience,
+      designation: input.designation,
+      city: input.city,
+    });
+    return {
+      session: null,
+      user: data.user ?? null,
+      needsEmailConfirmation: true,
+      devOtp: codeMail.devOtp || undefined,
+      otpMail: codeMail.ok ? codeMail.delivery ?? 'server' : 'none',
+      otpMailError: codeMail.ok ? undefined : codeMail.error,
+    };
   }
 
   const profile = await ensureProfile(
