@@ -228,11 +228,23 @@ export interface AuthResult {
    */
   message?: string;
   /**
-   * Demo/local mode ONLY: the confirmation code itself, so the UI can show a
-   * "demo inbox" chip (there is no real mailbox without an email provider).
-   * Never set in supabase mode.
+   * The confirmation/sign-in code itself, so the UI can show a "demo inbox"
+   * chip. Returned by the server ONLY outside production and only when no mail
+   * provider is configured (see `shouldExposeDevOtp` server-side), so a real
+   * deployment never sees this field.
    */
   devOtp?: string;
+  /**
+   * Sign-up only — which mailer carried the 6-digit confirmation code:
+   *  • 'server'   — this deployment's own mailer (the reliable path),
+   *  • 'supabase' — Supabase's mail service (the fallback),
+   *  • 'none'     — nothing could be sent; see `otpMailError`.
+   * The confirm screen uses it to say what to expect ("check your inbox" vs
+   * "resend"), instead of leaving the visitor to guess.
+   */
+  otpMail?: 'server' | 'supabase' | 'none';
+  /** Sign-up only — why no code mail went out (visitor-safe sentence). */
+  otpMailError?: string;
 }
 
 export interface SignupPayload {
@@ -866,7 +878,23 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
         // (no conflict above, no duplicate here), so a failed/duplicate
         // signup can never overwrite another attempt's name.
         writePendingSignup(email, payload.name, payload.role, payload.accountType);
-        return { ok: true, needsConfirmation: true };
+        // PERMANENT FIX for "Gmail par OTP hi nahi aata": also ask OUR server to
+        // mail its own 6-digit code. Supabase's built-in mailer is rate-limited
+        // and its default "Confirm signup" template has no `{{ .Token }}`, so
+        // the mail either never arrives or carries no code to type. This is
+        // best-effort on purpose — if the server cannot send, Supabase's own
+        // confirmation mail (with its link) is still the fallback, so a mail
+        // hiccup must never block a sign-up. The confirm screen shows what
+        // happened via `otpMail` / `otpMailError`.
+        const codeMail = await requestSignupCode(email, payload);
+        return {
+          ok: true,
+          needsConfirmation: true,
+          message: codeMail.ok ? codeMail.message : undefined,
+          devOtp: codeMail.devOtp,
+          otpMail: codeMail.ok ? codeMail.delivery ?? 'server' : 'none',
+          otpMailError: codeMail.ok ? undefined : codeMail.error,
+        };
       }
 
       const profile = buildProfile(payload, data.user.id);
@@ -2206,6 +2234,175 @@ async function sendEmailOtpViaServer(email: string): Promise<EmailSendAttempt> {
   return { ok: true, message: data.message, devOtp: data.devOtp };
 }
 
+// ---------------------------------------------------------------------------
+// SIGN-UP CONFIRMATION CODES
+//
+// THE PERMANENT FIX for "Gmail par OTP hi nahi aata": on a Supabase deployment
+// the sign-up step used to depend entirely on Supabase's own confirmation mail —
+// a mailer that is hard-rate-limited (~2/hour/project) and whose DEFAULT
+// "Confirm signup" template carries no `{{ .Token }}`, so the 6-digit code this
+// app's confirm screen asks for is not even in the message. Both fixes used to
+// be dashboard homework for the owner (custom SMTP + template editing).
+//
+// Instead, the server now mints the code itself and mails it through whatever
+// transport the deployment already has (`POST /api/auth/send-signup-otp`, backed
+// by EMAIL_API_KEY with Supabase's mailer as the fallback), and the code is
+// redeemed at `POST /api/auth/confirm-signup-otp`, which marks the account
+// confirmed through the Supabase admin API. No link to click, no template to
+// edit, no mailer quota to fight — the same machinery the login-code flow has
+// used since 2026-09-17.
+// ---------------------------------------------------------------------------
+
+/** The sign-up identity parked with a code request (mirrors SignupPayload). */
+export interface SignupCodeMeta {
+  name?: string;
+  role?: string;
+  accountType?: string;
+  targetExam?: string;
+  standardClass?: string;
+  institutionName?: string;
+  subject?: string;
+  qualifications?: string;
+  experience?: string;
+  designation?: string;
+  city?: string;
+}
+
+/**
+ * Defensive read of `channels.email`: unit tests (and any older config module)
+ * mock `src/lib/config` without this field, and a `TypeError` there would break
+ * sign-up itself. A missing answer means "no signal" → the caller keeps both
+ * routes available.
+ */
+function serverEmailChannelAvailable(): boolean {
+  try {
+    return isServerEmailAvailable() === true;
+  } catch {
+    return false;
+  }
+}
+
+/** POST /api/auth/send-signup-otp — mint + mail a 6-digit confirmation code. */
+async function sendSignupOtpViaServer(
+  email: string,
+  meta?: SignupCodeMeta
+): Promise<EmailSendAttempt & { delivery?: EmailOtpDelivery }> {
+  const data = await postJson<{
+    ok: boolean;
+    error?: string;
+    message?: string;
+    devOtp?: string;
+    deliveredVia?: string | null;
+  }>('/api/auth/send-signup-otp', { email, profile: meta ?? {} });
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) {
+    return { ok: false, error: data.error || 'Could not send the sign-up code.' };
+  }
+  return {
+    ok: true,
+    message: data.message,
+    devOtp: data.devOtp,
+    // `deliveredVia: null` (development code, no provider) is still OUR code,
+    // and our code is verified at our own endpoint.
+    delivery: data.deliveredVia === 'supabase' ? 'supabase' : 'server',
+  };
+}
+
+/**
+ * Ask the server for a sign-up code and remember which mailer produced it —
+ * the confirm screen verifies against that mailer (a code only exists at the
+ * one that sent it). Best-effort by design: Supabase's own confirmation mail
+ * still works when this fails, so a mail hiccup must never block sign-up.
+ */
+export async function requestSignupCode(
+  email: string,
+  meta?: SignupCodeMeta
+): Promise<{ ok: boolean; delivery?: EmailOtpDelivery; message?: string; devOtp?: string; error?: string }> {
+  const cleanEmail = email.trim().toLowerCase();
+  const attempt = await sendSignupOtpViaServer(cleanEmail, meta);
+  if (!attempt.ok) return { ok: false, error: attempt.error };
+  if (attempt.delivery) rememberEmailOtpDelivery(cleanEmail, attempt.delivery);
+  return { ok: true, delivery: attempt.delivery, message: attempt.message, devOtp: attempt.devOtp };
+}
+
+/** POST /api/auth/confirm-signup-otp — confirm the account + open a session. */
+async function confirmSignupOtpViaServer(email: string, code: string): Promise<AuthResult> {
+  const cleanEmail = email.trim().toLowerCase();
+  const data = await postJson<{
+    ok: boolean;
+    error?: string;
+    message?: string;
+    user?: UserProfile | null;
+    newAccount?: boolean;
+    supabaseTokenHash?: string | null;
+    supabaseRedirectTo?: string | null;
+    appToken?: string | null;
+    appRefreshToken?: string | null;
+    appTokenExpiresAt?: number | null;
+  }>('/api/auth/confirm-signup-otp', { email: cleanEmail, otp: code });
+
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) {
+    return { ok: false, error: data.error || 'That code is invalid or has expired.' };
+  }
+
+  // Store the server-signed app session BEFORE the Supabase exchange, which can
+  // fail silently — the API credential must not depend on it (same order as the
+  // login-code flow).
+  absorbLoginServerSession(data, data.user ?? null);
+
+  let supabaseSessionReady = false;
+  if (data.supabaseTokenHash && getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (supabase) {
+      const exchange = await exchangeMintedTokenHash(supabase, data.supabaseTokenHash);
+      if (exchange.ok) supabaseSessionReady = true;
+      else console.warn('[auth] sign-up code: Supabase session exchange failed:', exchange.error);
+    }
+  }
+
+  // With a real session in place, build/repair the profile row through the SAME
+  // path every other confirmation uses — the server stamped name/role/exam onto
+  // the account's metadata, so this produces the identical profile a
+  // link-confirmed sign-up would have.
+  let profile: UserProfile | null = data.user ?? null;
+  if (supabaseSessionReady) {
+    const supabase = getSupabase();
+    if (supabase) {
+      try {
+        const { data: userData } = await supabase.auth.getUser();
+        const authUser = userData?.user;
+        if (authUser) {
+          const ensured = await ensureProfile(
+            authUser.id,
+            authUser.email || cleanEmail,
+            authUser.user_metadata
+          );
+          if (ensured) profile = ensured;
+        }
+      } catch (err) {
+        console.warn('[auth] sign-up code: profile hydration failed:', err);
+      }
+    }
+  } else if (getStorageMode() === 'supabase' && data.user?.id) {
+    // No Supabase session yet — keep a device session so a refresh does not drop
+    // a user who just proved ownership of the inbox (upgrade retries on boot).
+    try {
+      writeFallbackSession(data.user, data.user.email || cleanEmail);
+    } catch (err) {
+      console.warn('[auth] sign-up code: could not persist the device session:', err);
+    }
+  }
+
+  clearPendingSignup(cleanEmail);
+  return {
+    ok: true,
+    user: profile ?? undefined,
+    newAccount: data.newAccount,
+    message: data.message,
+  };
+}
+
 /** Supabase's own mailer (native OTP flow). */
 async function sendEmailOtpViaSupabase(
   supabase: NonNullable<ReturnType<typeof getSupabase>>,
@@ -2322,13 +2519,24 @@ export async function requestLoginOtp(
 async function verifyEmailOtpViaSupabase(
   supabase: NonNullable<ReturnType<typeof getSupabase>>,
   email: string,
-  code: string
+  code: string,
+  /**
+   * Which Supabase mail the code came from:
+   *  • 'signup' — the "Confirm signup" template (what `auth.signUp` sends, and
+   *               what a `{{ .Token }}` in that template delivers),
+   *  • 'email'  — the "Magic Link" template, which is what GoTrue's
+   *               `/auth/v1/otp` endpoint mails (the server's fallback).
+   * The same 6-digit code is rejected by the wrong type, so the signup confirm
+   * screen tries both rather than stranding a user whose mail came from the
+   * other template.
+   */
+  type: 'signup' | 'email' = 'signup'
 ): Promise<AuthResult> {
   try {
     const { data, error } = await supabase.auth.verifyOtp({
       email,
       token: code.trim(),
-      type: 'email',
+      type,
     });
     if (error) return { ok: false, error: error.message || 'Invalid or expired login code.' };
     if (!data.user) return { ok: false, error: 'Verification failed. Please try again.' };
@@ -2339,6 +2547,10 @@ async function verifyEmailOtpViaSupabase(
       data.user.email || email,
       data.user.user_metadata
     );
+    // The account is verified, so a parked sign-up payload for this address has
+    // done its job — left in place it could rename the account on the next
+    // hydration (there is exactly one account per email).
+    clearPendingSignup(email.trim().toLowerCase());
     return { ok: true, user: profile || undefined };
   } catch (err) {
     return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
@@ -2479,17 +2691,45 @@ export async function verifyEmailOtp(email: string, code: string): Promise<AuthR
   if (getStorageMode() === 'supabase') {
     const supabase = getSupabase();
     if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
-    try {
-      const { data, error } = await supabase.auth.verifyOtp({ email: cleanEmail, token: code, type: 'signup' });
-      if (error) return { ok: false, error: error.message };
-      const user = data.user;
-      if (!user) return { ok: false, error: 'Verification failed. Please try again.' };
-      const profile = await ensureProfile(user.id, user.email || cleanEmail, user.user_metadata);
-      if (profile) clearPendingSignup(cleanEmail);
-      return { ok: true, user: profile || undefined };
-    } catch (err) {
-      return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
+
+    /**
+     * A sign-up can legitimately have TWO mails in flight: ours (a 6-digit code
+     * the confirm screen accepts, minted by /api/auth/send-signup-otp) and
+     * Supabase's own confirmation mail. Each is verified by a different route,
+     * and a code from one is rejected by the other — so try the recorded route
+     * FIRST (never spend the wrong provider's rate limit on the common path) and
+     * then the remaining ones. Unlike the login flow, a "wrong code" answer does
+     * NOT end the chain: here the user has been told to check their inbox, and a
+     * flat "invalid code" for a code that arrived is exactly the dead end this
+     * whole flow exists to remove.
+     */
+    const supabaseAttempt = (type: 'signup' | 'email') => () =>
+      verifyEmailOtpViaSupabase(supabase, cleanEmail, code, type);
+    const serverAttempt = () => confirmSignupOtpViaServer(cleanEmail, code);
+
+    const recorded = emailOtpDeliveryFor(cleanEmail);
+    const attempts: Array<() => Promise<AuthResult>> =
+      recorded === 'server'
+        ? [serverAttempt, supabaseAttempt('signup'), supabaseAttempt('email')]
+        : recorded === 'supabase'
+          ? [supabaseAttempt('email'), supabaseAttempt('signup'), serverAttempt]
+          : [supabaseAttempt('signup'), supabaseAttempt('email'), serverAttempt];
+
+    let firstFailure: AuthResult | null = null;
+    for (const attempt of attempts) {
+      const res = await attempt();
+      if (res.ok) {
+        clearEmailOtpDelivery();
+        return res;
+      }
+      if (!firstFailure) firstFailure = res;
     }
+    return (
+      firstFailure ?? {
+        ok: false,
+        error: 'Could not verify the confirmation code. Please request a new one.',
+      }
+    );
   }
 
   // Local/demo mode: validate the code minted at sign-up (or by a resend).
@@ -2587,13 +2827,46 @@ export async function resendVerificationEmail(
     };
   }
 
-  const data = await postJson<{ ok: boolean; message?: string; error?: string }>(
-    '/api/auth/resend-verification',
-    { email }
-  );
-  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
-  if (data.ok === false) return { ok: false, error: data.error || 'Could not resend email.' };
-  return { ok: true, message: data.message };
+  // Supabase mode: two mailers can send a confirmation code — ours (a 6-digit
+  // code the confirm screen accepts, via /api/auth/send-signup-otp) and
+  // Supabase's own resend (the link mail). Whichever route sent the FIRST code
+  // stays first, so a resend replaces the mail the user is actually looking at;
+  // the other is the fallback when one refuses.
+  const recorded = emailOtpDeliveryFor(cleanEmail);
+  const order: EmailOtpDelivery[] =
+    recorded === 'supabase'
+      ? ['supabase', 'server']
+      : serverEmailChannelAvailable() || recorded === 'server'
+        ? ['server', 'supabase']
+        : ['supabase', 'server'];
+
+  const errors: string[] = [];
+  for (const route of order) {
+    if (route === 'server') {
+      const res = await requestSignupCode(cleanEmail);
+      if (res.ok) return { ok: true, message: res.message, devOtp: res.devOtp };
+      errors.push(String(res.error || ''));
+      continue;
+    }
+    const data = await postJson<{ ok: boolean; message?: string; error?: string }>(
+      '/api/auth/resend-verification',
+      { email: cleanEmail }
+    );
+    if (!data) {
+      errors.push('Could not reach the server. Please try again.');
+      continue;
+    }
+    if (data.ok === false) {
+      errors.push(String(data.error || 'Could not resend email.'));
+      continue;
+    }
+    return { ok: true, message: data.message };
+  }
+
+  return {
+    ok: false,
+    error: pickEmailOtpError(errors) || 'Could not resend the confirmation code.',
+  };
 }
 
 // ---------------------------------------------------------------------------

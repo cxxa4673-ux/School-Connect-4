@@ -279,7 +279,16 @@ export const AuthCard: React.FC = () => {
     }
     setBusy('');
     if (res.ok && res.needsConfirmation) {
-      setNotice('Account created. Confirm your email to continue — enter the 6-digit code.');
+      // Say what actually happened, instead of the old blanket "enter the
+      // 6-digit code" — which is how a student ended up waiting for a mail that
+      // no channel had sent (the "Gmail par OTP hi nahi aata" report).
+      // `otpMail`: 'server' | 'supabase' = a code mail went out, 'none' = it did
+      // not, and the honest next step is Resend / the password sign-in.
+      setNotice(
+        res.otpMail === 'none'
+          ? 'Account created — but the confirmation email could not be sent just yet. Tap “Send the code again” below.'
+          : 'Account created. A 6-digit code is on its way to your email — enter it below to continue.'
+      );
       setDevCode(res.devOtp || '');
       setView('confirm');
       return;
@@ -912,7 +921,13 @@ export const AuthCard: React.FC = () => {
       {/* ------------------------------------------------------ confirm ----- */}
       {view === 'confirm' && (
         <form onSubmit={handleConfirm} className="space-y-4">
-          {devCode && getStorageMode() === 'local' && (
+          {/* Shown whenever a code was handed back WITHOUT a mailbox behind it.
+              `devCode` is only ever populated in local mode or when the server
+              deliberately returned a development code (never production, never
+              with a configured mail provider), so a real deployment never sees
+              this chip. It matters in Supabase mode too: a preview deployment
+              with no EMAIL_API_KEY can confirm a sign-up with it end-to-end. */}
+          {devCode && (
             <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
               <span>
                 {isDevPanelEnabled()
