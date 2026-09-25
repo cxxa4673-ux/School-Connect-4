@@ -13,10 +13,12 @@ for (let pass = 0; pass < 2; pass++)
   for (const file of [
     "20260920090000_preparation_records.sql",
     "20260920100000_preparation_sync_guard.sql",
+    "20260921090000_weak_topic_pack.sql",
+    "20260922120000_remove_preparation_stages.sql",
   ])
     await db.exec(readFileSync(`${repo}/supabase/migrations/${file}`, "utf8"));
 console.log(
-  "PASS: both migrations apply twice (idempotent), real PostgreSQL engine",
+  "PASS: all migrations apply twice (idempotent), real PostgreSQL engine",
 );
 const a = "11111111-1111-4111-8111-111111111111",
   b = "22222222-2222-4222-8222-222222222222";
@@ -90,6 +92,14 @@ assert.equal(
 console.log(
   "PASS: account B cannot read, insert, update or delete account A records",
 );
+await assert.rejects(
+  () => put("stage-row", "stages", {}, "2026-09-22T10:00:00Z", b),
+  /check constraint/,
+);
+console.log("PASS: retired 'stages' kind rejected by tightened CHECK constraint");
+await put("weakpack", "weakpack", {}, "2026-09-22T10:00:00Z", b);
+console.log("PASS: 'weakpack' kind still accepted after 'stages' removal");
+await db.query(`DELETE FROM public.preparation_records WHERE id='weakpack'`);
 await db.exec("RESET ROLE; SET ROLE anon;");
 await assert.rejects(
   () => db.query("SELECT * FROM public.preparation_records"),

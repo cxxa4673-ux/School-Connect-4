@@ -34,8 +34,17 @@ type Context = {
     questions: Question[],
     title: string,
     minutes?: number,
+    options?: PracticeOptions,
   ) => void;
 };
+/** Optional labelling for a personal practice test (defaults = chapter drill). */
+export interface PracticeOptions {
+  testType?: Test["testType"];
+  subject?: Test["subject"];
+  chapter?: string;
+  instructions?: string[];
+  difficulty?: Test["difficulty"];
+}
 const PreparationContext = createContext<Context | null>(null);
 export function PreparationProvider({
   children,
@@ -224,6 +233,7 @@ function AccountPreparation({
     questions: Question[],
     title: string,
     minutes = Math.min(360, Math.max(5, questions.length * 2)),
+    options: PracticeOptions = {},
   ) => {
     if (!questions.length || questions.length > 200)
       throw new Error("Choose between 1 and 200 questions.");
@@ -240,14 +250,17 @@ function AccountPreparation({
       id: `practice_${crypto.randomUUID()}`,
       title: title.slice(0, 120),
       targetExam: questions[0].examType,
-      testType: "Chapter Test",
+      testType: options.testType || "Chapter Test",
+      ...(options.subject ? { subject: options.subject } : {}),
+      ...(options.chapter ? { chapter: options.chapter.slice(0, 160) } : {}),
       durationMinutes: minutes,
       totalMarks: questions.length * 4,
       marksPerQuestion: 4,
       negativeMarks: 1,
       questions,
-      difficulty: "Moderate",
+      difficulty: options.difficulty || "Moderate",
       instructions: [
+        ...(options.instructions || []).map((line) => line.slice(0, 240)),
         "Personal practice drill, not an official exam or ranked attempt.",
         "+4 correct; −1 incorrect; 0 unattempted.",
       ],

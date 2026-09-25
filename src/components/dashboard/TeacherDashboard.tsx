@@ -37,6 +37,7 @@ import {
   Award,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+import { QuestionBankManager } from '../admin/QuestionBankManager';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
@@ -611,7 +612,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   // nothing at all. Default to empty, which the validator documents as free.
   const [resPrice, setResPrice] = useState('');
   const [resType, setResType] = useState<
-    'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set'
+    'Notes' | 'Guide' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set' | 'Concept Map'
   >('Notes');
   const [showAddResource, setShowAddResource] = useState(false);
   // F11: submitting-guard — bina iske tez double-click par do paper bante the.
@@ -822,11 +823,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       createdAt: new Date().toISOString(),
       contentType: resType,
       url: resUrl.trim() || undefined,
+      // Teacher-authored material is scoped to THEIR institute's students.
+      // Platform-authored items (audience 'all') are the ones that reach
+      // everyone — teachers ke content school ke bahar nahi jaata.
+      audience: 'institution',
+      institutionId: currentUser.institutionId || '',
     };
     addMarketplaceItem(item);
     sayResource(
       'success',
-      `✅ "${item.title}" published to the Content Marketplace.`,
+      `✅ "${item.title}" published — aapke institute ke students ko Content Marketplace me dikhega.`,
     );
     setResTitle('');
     setResUrl('');
@@ -1998,6 +2004,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </span>
             </div>
 
+            {/* Ready-made papers (official JEE Main PYQs with solutions, NEET
+                practice sets) — one click fills the bank below with them. */}
+            <QuestionBankManager />
+
             {/* FIX(M9): same hardcoded-green problem as the question banner. */}
             {createTestMsg && (
               <div
@@ -2683,10 +2693,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
                     >
                       <option>Notes</option>
-                      <option>Course</option>
-                      <option>Test Series</option>
+                      <option>Guide</option>
+                      <option>Concept Map</option>
                       <option>Formula Sheet</option>
                       <option>Practice Set</option>
+                      <option>Course</option>
+                      <option>Test Series</option>
                     </select>
                   </div>
                 </div>

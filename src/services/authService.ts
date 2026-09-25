@@ -33,7 +33,7 @@
  */
 
 import type { Session, User } from '@supabase/supabase-js';
-import { UserProfile, UserRole, ExamType, ChildLinkRequest } from '../types';
+import { UserProfile, UserRole, ExamType, ChildLinkRequest, SubjectName, Institution } from '../types';
 import {
   getStorageMode,
   isFirebaseConfigured,
@@ -242,7 +242,58 @@ export interface SignupPayload {
   role: UserRole;
   accountType: 'independent' | 'institution';
   targetExam?: ExamType | string;
+  /** Student's class at sign-up (Class 6 … 12 / Dropper / Graduate) — drives NCERT / syllabus defaults. */
+  standardClass?: string;
   institutionName?: string;
+  /** Teacher: primary subject, qualifications, experience (same fields as onboarding). */
+  subject?: SubjectName;
+  qualifications?: string;
+  experience?: string;
+  /** Institution admin: their designation + the institution's basics. */
+  designation?: string;
+  city?: string;
+  institutionType?: Institution['type'];
+  establishedYear?: number;
+}
+
+/** Sign-up extras that ride along as Supabase user metadata (and the local profile). */
+function signupMetadata(p: SignupPayload): Record<string, unknown> {
+  const out: Record<string, unknown> = { name: p.name, role: p.role, accountType: p.accountType };
+  const extras: Record<string, unknown> = {
+    targetExam: p.targetExam,
+    standardClass: p.standardClass,
+    institutionName: p.institutionName,
+    subject: p.subject,
+    qualifications: p.qualifications,
+    experience: p.experience,
+    designation: p.designation,
+    city: p.city,
+  };
+  for (const [k, v] of Object.entries(extras)) {
+    if (typeof v === 'string' && v.trim()) out[k] = v.trim();
+  }
+  return out;
+}
+
+/** Read the optional profile strings a sign-up parked in user metadata. */
+function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): Partial<UserProfile> {
+  const str = (...keys: string[]): string | undefined => {
+    for (const k of keys) {
+      const v = userMetadata?.[k];
+      if (typeof v === 'string' && v.trim()) return v.trim();
+    }
+    return undefined;
+  };
+  const subject = str('subject');
+  return {
+    standardClass: str('standardClass', 'standard_class'),
+    institutionName: str('institutionName', 'institution_name'),
+    subject: subject && ['Physics', 'Chemistry', 'Mathematics', 'Biology'].includes(subject) ? (subject as SubjectName) : undefined,
+    qualifications: str('qualifications'),
+    experience: str('experience'),
+    designation: str('designation'),
+    city: str('city'),
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -591,6 +642,12 @@ function buildProfile(p: SignupPayload, id?: string): UserProfile {
     schoolConnectId: `SC-${roleCode(p.role)}-${randomSuffix}`,
     avatar: defaultAvatarFor(p.email),
     targetExam: (p.targetExam || 'JEE Main') as ExamType,
+    standardClass: p.role === 'student' ? p.standardClass || undefined : undefined,
+    subject: p.role === 'teacher' ? p.subject : undefined,
+    qualifications: p.role === 'teacher' ? p.qualifications?.trim() || undefined : undefined,
+    experience: p.role === 'teacher' ? p.experience?.trim() || undefined : undefined,
+    designation: p.role === 'institution_admin' ? p.designation?.trim() || undefined : undefined,
+    city: p.city?.trim() || undefined,
     institutionName: p.institutionName,
     institutionId: p.accountType === 'institution' ? `SC-INS-${randomSuffix}` : undefined,
     createdAt: new Date().toISOString(),
@@ -613,6 +670,8 @@ function mapProfileRow(p: Record<string, unknown>): UserProfile {
     institutionId: p.institution_id ? String(p.institution_id) : undefined,
     linkedChildIds: Array.isArray(p.linked_child_ids) ? (p.linked_child_ids as string[]) : undefined,
     sentChildRequests: Array.isArray(p.sent_child_requests) ? (p.sent_child_requests as ChildLinkRequest[]) : undefined,
+    sentInstitutionRequest: p.sent_institution_request as UserProfile['sentInstitutionRequest'],
+    incomingInstitutionInvites: p.incoming_institution_invites as UserProfile['incomingInstitutionInvites'],
     incomingChildRequests: Array.isArray(p.incoming_child_requests) ? (p.incoming_child_requests as ChildLinkRequest[]) : undefined,
     purchasedItems: Array.isArray(p.purchased_items) ? (p.purchased_items as string[]) : undefined,
     bio: p.bio ? String(p.bio) : undefined,
@@ -622,6 +681,8 @@ function mapProfileRow(p: Record<string, unknown>): UserProfile {
     bloodGroup: p.blood_group ? String(p.blood_group) : undefined,
     phone: p.phone ? String(p.phone) : undefined,
     city: p.city ? String(p.city) : undefined,
+    attemptYear: p.attempt_year ? String(p.attempt_year) : undefined,
+    attemptStatus: p.attempt_status ? String(p.attempt_status) : undefined,
     createdAt: String(p.created_at ?? new Date().toISOString()),
     enrolledBatches: Array.isArray(p.enrolled_batches) ? (p.enrolled_batches as string[]) : undefined,
   };
@@ -767,7 +828,9 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
         email,
         password: payload.password,
         options: {
-          data: { name: payload.name, role: payload.role },
+          // Exam / class / subject etc. ride along as metadata so the profile
+          // row created after e-mail confirmation carries what was typed here.
+          data: signupMetadata(payload),
           // The confirm link returns to THIS app's origin (preview or live
           // Vercel domain alike) instead of only the configured Site URL.
           emailRedirectTo: window.location.origin + '/',
@@ -1715,7 +1778,7 @@ export function buildProfileHydrationFallback(
     schoolConnectId: metadataScId || `SC-${roleCode(role)}-${fallbackSchoolConnectSuffix(userId)}`,
     avatar: String(userMetadata?.avatar || userMetadata?.avatar_url || '') || defaultAvatarFor(cleanEmail || userId),
     targetExam: targetExam || 'JEE Main',
-    standardClass: String(userMetadata?.standardClass || userMetadata?.standard_class || '') || undefined,
+    ...metadataProfileExtras(userMetadata),
     createdAt: String(userMetadata?.createdAt || userMetadata?.created_at || '') || new Date().toISOString(),
     profileHydrationPending: true,
   };
@@ -1802,6 +1865,7 @@ export async function ensureProfile(
       schoolConnectId: `SC-${roleCode(((userMetadata?.role as UserRole) || 'student'))}-${Math.floor(1000 + Math.random() * 9000)}`,
       avatar: defaultAvatarFor(existingEmail || userId),
       targetExam: ((userMetadata?.targetExam as ExamType) || 'JEE Main'),
+      ...metadataProfileExtras(userMetadata),
       createdAt: new Date().toISOString(),
     };
     await upsertCollection('currentUser', [profile as unknown as Record<string, unknown>]);
@@ -3177,7 +3241,13 @@ export interface SignUpInput {
   role?: UserRole;
   accountType?: 'independent' | 'institution';
   targetExam?: ExamType | string;
+  standardClass?: string;
   institutionName?: string;
+  subject?: SubjectName;
+  qualifications?: string;
+  experience?: string;
+  designation?: string;
+  city?: string;
 }
 
 /** Auth failure with the UI-relevant flags already parsed out of the message. */
@@ -3233,7 +3303,13 @@ export async function signUpWithEmail(
       role: input.role || 'student',
       accountType: input.accountType || 'independent',
       targetExam: input.targetExam,
+      standardClass: input.standardClass,
       institutionName: input.institutionName,
+      subject: input.subject,
+      qualifications: input.qualifications,
+      experience: input.experience,
+      designation: input.designation,
+      city: input.city,
     });
     if (!res.ok) {
       throw new AuthError(res.error || 'Sign up failed.', {
@@ -3278,7 +3354,13 @@ export async function signUpWithEmail(
         role: input.role,
         account_type: input.accountType,
         target_exam: input.targetExam,
+        standard_class: input.standardClass,
         institution_name: input.institutionName,
+        subject: input.subject,
+        qualifications: input.qualifications,
+        experience: input.experience,
+        designation: input.designation,
+        city: input.city,
       },
       // Confirm link comes back to this app's origin, not just the Site URL.
       emailRedirectTo: window.location.origin + '/',

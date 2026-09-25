@@ -2,7 +2,7 @@ import React from 'react';
 import { useApp, AppView } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
-import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare, ListChecks } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
 import { seesPYQ, seesClassroomTests } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { getStorageMode } from '../../lib/config';
@@ -34,6 +34,7 @@ export const Sidebar: React.FC = () => {
     channels,
     childDisplayName,
     childMirror,
+    platformAdmin,
   } = useApp();
 
   // Study-layer badges come from the real saved data (decks, maps, requests,
@@ -113,6 +114,7 @@ export const Sidebar: React.FC = () => {
   // Student Core Navigation Items
   const studentPrimaryItems: NavItem[] = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'institutes', label: 'Explore Institutes', icon: Compass },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'syllabus', label: 'Syllabus Tracker', icon: MapPin, badge: syllabusBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'revise', label: 'Revise & Flashcards', icon: RotateCcw, badge: dueCount > 0 ? `${dueCount} due` : 'Up to date', badgeColor: dueCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
@@ -158,6 +160,7 @@ export const Sidebar: React.FC = () => {
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
     { id: 'study-groups', label: 'Study Groups', icon: Users },
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare },
+    { id: 'institutes', label: 'Explore Institutes', icon: Compass },
   ];
 
   // Teacher Role Navigation Items
@@ -178,6 +181,7 @@ export const Sidebar: React.FC = () => {
     { id: 'study-groups', label: 'Study Groups', icon: Users, badge: studyGroups.length > 0 ? studyGroups.length : undefined },
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : undefined },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
+    { id: 'institutes', label: 'Explore Institutes', icon: Compass },
   ];
 
   // Institution Admin Navigation Items
@@ -187,6 +191,9 @@ export const Sidebar: React.FC = () => {
     { id: 'institution-students', label: 'Enrolled Students', icon: Users, badge: institutionStudentBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'institution-faculty', label: 'Faculty Showcase', icon: GraduationCap, badge: institutionTeacherBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'institution-tests', label: 'Campus CBT Exams & Ranks', icon: Award, badge: 'Sync', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'institution-public-profile', label: 'Public Profile', icon: Globe, badge: (institution.listingStatus || 'off') === 'approved' ? 'LIVE' : (institution.listingStatus || 'off') === 'pending' ? '⏳' : 'New', badgeColor: (institution.listingStatus || 'off') === 'approved' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
+    { id: 'institution-join-requests', label: 'Join Requests', icon: UserPlus },
+    { id: 'institutes', label: 'Explore Institutes', icon: Compass },
     { id: 'institution-settings', label: 'Exams & Classes', icon: Settings, badge: 'Edit', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: 'Exam prep', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'ncert', label: 'Library', icon: Library, badge: 'Upload / manage', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
@@ -391,6 +398,33 @@ export const Sidebar: React.FC = () => {
               <Building2 className="w-3.5 h-3.5 text-amber-400" />
             </div>
             {renderNavList(institutionMenuItems, 'amber')}
+          </div>
+        )}
+
+        {/* 5. PLATFORM ADMIN — rendered ONLY when the server confirmed this
+            account's email matches PLATFORM_ADMIN_EMAIL(S). Everyone else never
+            learns this section exists, and the API re-verifies on every call. */}
+        {platformAdmin && (
+          <div className="space-y-1">
+            <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 flex items-center justify-between">
+              <span>Platform</span>
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+            </div>
+            <div className="space-y-0.5">
+              <button
+                onClick={() => handleNavClick('admin-console')}
+                className={`w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-medium transition ${
+                  currentView === 'admin-console'
+                    ? 'bg-emerald-600 text-white font-semibold shadow-sm'
+                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4" />
+                  Admin Console
+                </span>
+              </button>
+            </div>
           </div>
         )}
       </div>

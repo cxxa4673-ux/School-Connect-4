@@ -31,6 +31,12 @@ export const ALL_APP_VIEWS = [
   'institution-faculty', 'institution-tests', 'institution-settings', 'ai-tools',
   'mind-maps', 'analytics', 'friends', 'study-groups', 'forum',
   'book-store', 'seller-panel',
+  // Institute Discovery (main): the public directory + one institute's public
+  // profile (open for every signed-in role AND for logged-out visitors), the
+  // two institution-admin screens that feed the directory, and the platform
+  // owner's console (render-gated on the platformAdmin capability).
+  'institutes', 'institute-profile', 'institution-public-profile',
+  'institution-join-requests', 'admin-console',
 ] as const satisfies readonly AppView[];
 
 /* -------------------------------------------------------------------------- */
@@ -94,16 +100,34 @@ const LEGAL_VIEWS: AppView[] = ['tos', 'privacy'];
  */
 const SHARED_TOOLS: AppView[] = ['ai-tools', 'study-groups'];
 
+/**
+ * Institute Discovery screens every role (and a logged-out visitor) may open:
+ * the public directory and one institute's public profile. Gated for real at
+ * the data layer — the public endpoints simply return nothing about
+ * unapproved/unlisted institutes.
+ */
+const PUBLIC_DIRECTORY: AppView[] = ['institutes', 'institute-profile'];
+/**
+ * The platform owner's console. VIEW_ROLES is keyed by UserRole and this app
+ * deliberately has NO fifth role string — the platform admin is a capability
+ * (server-verified email match) carried by an ordinary account, so the view is
+ * router-allowed for every role and gated at render + by the API itself. The
+ * sidebar only offers it when the capability flag is true, so no role ever sees
+ * a dead button.
+ */
+const CAPABILITY_VIEWS: AppView[] = ['admin-console'];
+
 export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   // Test views stay open so teachers/admins keep today's flows (previewing the
   // series, opening a scorecard); the portals and composers are locked down.
-  student: [...STUDENT_ONLY, ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'syllabus'],
+  student: [...STUDENT_ONLY, ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'syllabus', ...PUBLIC_DIRECTORY, ...CAPABILITY_VIEWS],
   // Parent test views are the NH4-framed screens (note + Mirror link), never
   // the live engine; syllabus is the NH1 child tracker.
   parent: [
     'parent-mirror', 'parent-reports', 'parent-link', 'parent-tests',
     'test-series', 'history', 'test-result', 'syllabus',
     ...SOCIAL_VIEWS, ...LEGAL_VIEWS, ...SHARED_TOOLS,
+    ...PUBLIC_DIRECTORY, ...CAPABILITY_VIEWS,
   ],
   teacher: [
     'teacher-portal', 'teacher-batches', 'teacher-create-question',
@@ -114,16 +138,20 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
     // yahin se Book Store me bhi publish hota hai).
     'ncert',
     ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, ...SHARED_TOOLS, 'syllabus',
+    ...PUBLIC_DIRECTORY, ...CAPABILITY_VIEWS,
   ],
   institution_admin: [
     'institution-portal', 'institution-batches', 'institution-students',
     'institution-faculty', 'institution-tests', 'institution-settings',
     // Admins live on the independent-candidate side: PYQ yes, Classroom
     // Tests (the school's scheduled series) no. Scorecards + engine stay so
-    // their own practice attempts still open.
+    // their own practice attempts still open. (test-series deliberately nahi.)
     'pyq', 'history', 'test-result', 'cbt-engine', 'cbt-live',
     'book-store', 'seller-panel', 'ncert',
+    // Institute Discovery: apni public listing + student join requests.
+    'institution-public-profile', 'institution-join-requests',
     ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'ai-tools',
+    ...PUBLIC_DIRECTORY, ...CAPABILITY_VIEWS,
   ],
 };
 

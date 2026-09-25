@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useStudy } from '../../context/StudyContext';
+import { useStudy, MAX_CARDS_TOTAL } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { Flashcard, ReviewGrade } from '../../types';
 import { isDue, studyQueue, timeAgo } from '../../lib/studyKit';
 import { copyText } from '../../lib/clipboard';
 import {
   Layers,
+  BookOpen,
   Plus,
   Sparkles,
   Loader2,
@@ -25,6 +26,7 @@ import {
   Copy,
 } from 'lucide-react';
 import { isDevPanelEnabled } from '../../lib/devPanel';
+import { DeckLibrary } from './DeckLibrary';
 
 /**
  * Flashcard Studio — real decks with spaced repetition.
@@ -48,9 +50,18 @@ const GRADES: { key: ReviewGrade; label: string; hint: string; cls: string }[] =
   { key: 'easy', label: 'Easy', hint: '×ease·1.3', cls: 'bg-emerald-600 hover:bg-emerald-500' },
 ];
 
-type Mode = 'study' | 'browse';
+type Mode = 'study' | 'browse' | 'library';
 
-export const FlashcardStudio: React.FC = () => {
+export interface FlashcardStudioProps {
+  /** Open the deck library focused on this chapter (knowledge id) — used by cross-links. */
+  focusKnowledgeId?: string | null;
+  /** Open in a specific mode on mount. */
+  initialMode?: Mode;
+  /** Let the Revise screen switch tabs for a chapter (formula sheet / short notes). */
+  onOpenTab?: (tab: 'formulas' | 'shortnotes', knowledgeId: string) => void;
+}
+
+export const FlashcardStudio: React.FC<FlashcardStudioProps> = ({ focusKnowledgeId, initialMode, onOpenTab }) => {
   const {
     flashcards,
     decks,
@@ -68,7 +79,10 @@ export const FlashcardStudio: React.FC = () => {
   } = useStudy();
   const { bookmarks, triggerAIQuickPrompt } = useApp();
 
-  const [mode, setMode] = useState<Mode>('study');
+  const [mode, setMode] = useState<Mode>(initialMode || 'study');
+  useEffect(() => {
+    if (focusKnowledgeId) setMode('library');
+  }, [focusKnowledgeId]);
   const [deck, setDeck] = useState<string>('All');
   const [query, setQuery] = useState('');
   const [flipped, setFlipped] = useState(false);
@@ -244,7 +258,7 @@ export const FlashcardStudio: React.FC = () => {
         difficulty: draft.difficulty,
       });
       if (!created) {
-        setToast({ kind: 'err', text: 'That is 500 cards in total — delete a few before adding more.' });
+        setToast({ kind: 'err', text: `That is ${MAX_CARDS_TOTAL} cards in total — delete a few before adding more.` });
         return;
       }
       setToast({ kind: 'ok', text: `Saved to “${created.deck}”.` });
@@ -330,6 +344,14 @@ export const FlashcardStudio: React.FC = () => {
             >
               <Layers className="w-3 h-3 inline mr-1" />
               Manage decks
+            </button>
+            <button
+              onClick={() => setMode('library')}
+              className={`px-3 py-1.5 rounded-md text-[11px] font-bold transition ${mode === 'library' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+              data-testid="deck-library-tab"
+            >
+              <BookOpen className="w-3 h-3 inline mr-1" />
+              Deck library
             </button>
           </div>
 
@@ -495,14 +517,29 @@ export const FlashcardStudio: React.FC = () => {
               )}
               <p className="text-[11px] text-slate-400 max-w-md mx-auto leading-relaxed">
                 {scoped.length === 0
-                  ? 'Add a card above, import your bookmarks, or generate a topic deck with the AI.'
+                  ? 'Pick a ready-made chapter deck from the library, add a card above, import your bookmarks, or generate a topic deck with the AI.'
                   : `Next reviews are scheduled by each card’s interval. Come back when they are due, or study ahead from Manage decks.`}
               </p>
-              {scoped.length > 0 && (
-                <button className={btnPrimary} onClick={() => setMode('browse')}>
-                  Browse {scoped.length} card{scoped.length === 1 ? '' : 's'} anyway
-                </button>
-              )}
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {scoped.length === 0 && (
+                  <button className={btnPrimary} onClick={() => setMode('library')}>
+                    <BookOpen className="w-4 h-4" /> Open deck library
+                  </button>
+                )}
+                {scoped.length > 0 && (
+                  <button className={btnPrimary} onClick={() => setMode('browse')}>
+                    Browse {scoped.length} card{scoped.length === 1 ? '' : 's'} anyway
+                  </button>
+                )}
+                {scoped.length > 0 && (
+                  <button
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 transition"
+                    onClick={() => setMode('library')}
+                  >
+                    <BookOpen className="w-3.5 h-3.5" /> Add another chapter deck
+                  </button>
+                )}
+              </div>
             </div>
           ) : (
             <>
@@ -617,6 +654,20 @@ export const FlashcardStudio: React.FC = () => {
       )}
 
       {/* ---------------- BROWSE MODE ---------------- */}
+      {mode === 'library' && (
+        <DeckLibrary
+          focusKnowledgeId={focusKnowledgeId}
+          onOpenTab={onOpenTab}
+          onStudyDeck={(name) => {
+            setStudyAheadCardId(null);
+            setDeck(name);
+            setIndex(0);
+            setFlipped(false);
+            setMode('study');
+          }}
+        />
+      )}
+
       {mode === 'browse' && (
         <div className="space-y-3">
           <div className="flex flex-col sm:flex-row gap-2 p-3 rounded-xl bg-slate-900 border border-slate-800">

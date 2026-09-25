@@ -100,6 +100,19 @@ const ForumView = lazy(() => import('./components/forum/ForumView').then((m) => 
 const ConnectAIAssistant = lazy(() =>
   import('./components/ai/ConnectAIAssistant').then((m) => ({ default: m.ConnectAIAssistant }))
 );
+// Institute Discovery: the public directory + profile work for LOGGED-OUT
+// visitors too (rendered before the login gate), and the admin console is the
+// platform owner's review queue.
+const PublicInstitutesView = lazy(() =>
+  import('./components/discovery/PublicInstitutesView').then((m) => ({ default: m.PublicInstitutesView }))
+);
+const PublicInstituteProfileView = lazy(() =>
+  import('./components/discovery/PublicInstituteProfileView').then((m) => ({ default: m.PublicInstituteProfileView }))
+);
+
+const AdminConsoleView = lazy(() =>
+  import('./components/admin/AdminConsoleView').then((m) => ({ default: m.AdminConsoleView }))
+);
 
 /** Centered spinner shown while a lazy view loads. */
 const ViewFallback: React.FC<{ fill?: boolean }> = ({ fill }) => (
@@ -151,7 +164,7 @@ const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
  * should fill the main content area. Called unconditionally (hooks rule).
  */
 const useActiveViewElement = (): React.ReactNode => {
-  const { currentView, currentUser } = useApp();
+  const { currentView, currentUser, platformAdmin } = useApp();
 
   // Role gate FIRST: a URL that belongs to another role is not this user's
   // portal. `institutionViewCoverage.test.tsx` accepts the 404 card or the role
@@ -263,6 +276,9 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'institution-faculty':
     case 'institution-tests':
     case 'institution-settings':
+    // Institute Discovery admin screens (same dashboard, different initial tab)
+    case 'institution-public-profile':
+    case 'institution-join-requests':
       return (
         <InstitutionDashboard
           initialTab={
@@ -276,10 +292,23 @@ const useActiveViewElement = (): React.ReactNode => {
               ? 'settings'
               : currentView === 'institution-batches'
               ? 'batches'
+              : currentView === 'institution-public-profile'
+              ? 'public-profile'
+              : currentView === 'institution-join-requests'
+              ? 'join-requests'
               : 'overview'
           }
         />
       );
+    // ----- Institute Discovery (public) + Platform Admin -----
+    case 'institutes':
+      return <PublicInstitutesView />;
+    case 'institute-profile':
+      return <PublicInstituteProfileView />;
+    case 'admin-console':
+      // Router-level VIEW_ROLES allows every signed-in role through; the REAL
+      // gate is the server-verified capability (and the API re-checks anyway).
+      return platformAdmin ? <AdminConsoleView /> : <NotFoundView />;
     default:
       return <NotFoundView />;
   }
@@ -369,6 +398,19 @@ const AppShell: React.FC = () => {
     return (
       <main className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8">
         <LegalPage kind={currentView === 'tos' ? 'terms' : 'privacy'} />
+      </main>
+    );
+  }
+
+  // Institute Discovery: a visitor straight from Google may browse the PUBLIC
+  // directory (and one institute's profile) without an account — discovery is
+  // the feature's whole point. Everything else still lands on the login gate.
+  if ((!isAuthenticated || needsOnboarding) && (currentView === 'institutes' || currentView === 'institute-profile')) {
+    return (
+      <main className="min-h-screen bg-slate-950 text-slate-100 px-4 py-6 sm:px-8">
+        <Suspense fallback={<ViewFallback />}>
+          {currentView === 'institutes' ? <PublicInstitutesView /> : <PublicInstituteProfileView />}
+        </Suspense>
       </main>
     );
   }

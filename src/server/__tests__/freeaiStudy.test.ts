@@ -363,3 +363,89 @@ describe('runFreeaiStudy', () => {
     expect(calls).toHaveLength(0);
   });
 });
+
+
+describe('automatic subject and text tools', () => {
+  it.each([
+    ['explain', 'Photosynthesis', 'Biology', '## Idea\nPlants make glucose.'],
+    ['solve', 'Solve 2x + 4 = 10', 'Mathematics', '## Steps\n1. Subtract 4.\n2. Divide by 2.\n## Final answer\n$x = 3$.'],
+  ] as const)('returns a usable %s answer and inferred subject in one provider call', async (task, topic, subject, text) => {
+    const calls = stubChain(() => fakeResponse(200, { choices: [{ message: { content: `STUDY_SUBJECT: ${subject}\n${text}` } }] }));
+    const result = await runFreeaiStudy({ task, topic });
+    expect(result).toMatchObject({ kind: 'text', task, subject, text });
+    expect(calls).toHaveLength(1);
+    expect(calls[0].body.messages[0].content).toContain('Infer the subject from this question');
+    expect(calls[0].body.messages[0].content).not.toContain("Student's subject: Physics");
+  });
+
+  it('never overrides an explicitly selected subject', async () => {
+    stubChain(() => fakeResponse(200, { choices: [{ message: { content: 'STUDY_SUBJECT: Biology\nAn explanation.' } }] }));
+    expect(await runFreeaiStudy({ task: 'explain', subject: 'Chemistry', topic: 'Chemical reactions in plants' }))
+      .toMatchObject({ subject: 'Chemistry', text: 'An explanation.' });
+  });
+
+  it('reads the inferred subject for structured tools too', async () => {
+    stubChain(() => fakeResponse(200, { choices: [{ message: { content: JSON.stringify({ subject: 'Biology', flashcards: [{ front: 'What is DNA?', back: 'Genetic material.' }] }) } }] }));
+    expect(await runFreeaiStudy({ task: 'flashcards', topic: 'DNA' }))
+      .toMatchObject({ kind: 'flashcards', subject: 'Biology' });
+  });
+
+  it('keeps answers from providers that omit optional subject metadata', async () => {
+    stubChain(() => fakeResponse(200, { choices: [{ message: { content: 'A useful explanation.' } }] }));
+    expect(await runFreeaiStudy({ task: 'explain', topic: 'Binary search' }))
+      .toMatchObject({ kind: 'text', subject: '', text: 'A useful explanation.' });
+  });
+
+  it('does not render subject metadata alone as a completed explanation', async () => {
+    stubChain(() => fakeResponse(200, { choices: [{ message: { content: 'STUDY_SUBJECT: Biology' } }] }));
+    await expect(runFreeaiStudy({ task: 'explain', topic: 'DNA' })).rejects.toThrow(/empty answer/);
+  });
+
+  it.each(['headers', 'body'])('leaves time for a backup when the first provider stalls at %s on a solve', async (phase) => {
+    vi.useFakeTimers();
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.AI_PROVIDER_ORDER = 'nvidia,freeai';
+    process.env.NVIDIA_AUTO_MODEL = 'false';
+    const fetcher = vi.fn(async (url: string, init: RequestInit) => {
+      if (url === NVIDIA_URL) {
+        const stalled = new Promise<Response>((_, reject) => {
+          init.signal!.addEventListener('abort', () => reject(new Error('timed out')), { once: true });
+        });
+        if (phase === 'headers') return await stalled;
+        return { ok: true, status: 200, text: () => stalled } as unknown as Response;
+      }
+      return fakeResponse(200, { choices: [{ message: { content: 'STUDY_SUBJECT: Mathematics\nThe answer is 3.' } }] });
+    });
+    vi.stubGlobal('fetch', fetcher);
+    try {
+      const pending = runFreeaiStudy({ task: 'solve', topic: '2x = 6', deadlineMs: Date.now() + 45_000 });
+      await vi.advanceTimersByTimeAsync(30_001);
+      expect(await pending).toMatchObject({ provider: 'freeai', text: 'The answer is 3.' });
+      expect(fetcher).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+
+it('does not shorten a study request when there is no configured backup', async () => {
+  vi.useFakeTimers();
+  process.env.AI_PROVIDER_ORDER = 'freeai';
+  vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => {
+    return await new Promise<Response>((resolve, reject) => {
+      const timer = setTimeout(() => resolve(fakeResponse(200, { choices: [{ message: { content: 'A complete explanation.' } }] })), 35_000);
+      init.signal!.addEventListener('abort', () => {
+        clearTimeout(timer);
+        reject(new Error('timed out'));
+      }, { once: true });
+    });
+  }));
+  try {
+    const pending = runFreeaiStudy({ task: 'explain', topic: 'Photosynthesis', deadlineMs: Date.now() + 45_000 });
+    await vi.advanceTimersByTimeAsync(35_001);
+    expect(await pending).toMatchObject({ text: 'A complete explanation.' });
+  } finally {
+    vi.useRealTimers();
+  }
+});

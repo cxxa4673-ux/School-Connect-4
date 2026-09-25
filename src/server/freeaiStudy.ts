@@ -280,7 +280,11 @@ function taskInstruction(req: StudyRequest): string {
 }
 
 export function buildStudyPrompt(req: StudyRequest): { system: string; user: string } {
-  return { system: systemPrompt(req), user: taskInstruction(req) };
+  const autoSubject = !req.subject?.trim();
+  const metadata = !autoSubject ? '' : studyTaskDef(req.task).kind === 'text'
+    ? '\nInfer the subject from this question, not from a default curriculum. Start the reply with exactly one metadata line: STUDY_SUBJECT: <short subject name>. Then write the requested answer normally. Use General only if the subject is genuinely unclear.'
+    : '\nInfer the subject from this question and include a top-level "subject" string in the JSON object alongside the requested questions/flashcards. Use General only if the subject is genuinely unclear.';
+  return { system: systemPrompt(req) + metadata, user: taskInstruction(req) };
 }
 
 /** Turn a model reply into quiz questions, dropping anything malformed. */
@@ -380,10 +384,15 @@ function finalise(
   truncated = false
 ): StudyResult {
   const def = studyTaskDef(req.task);
+  // Auto is per question, not a sticky selection. Keep metadata out of the
+  // rendered/copied answer; an explicit student choice always wins.
+  const subjectLine = text.match(/^\s*STUDY_SUBJECT:[ \t]*([^\r\n]+)(?:\r?\n|$)/i);
+  const inferredSubject = subjectLine ? safeField(subjectLine[1], 80) : '';
+  if (subjectLine) text = text.slice(subjectLine[0].length);
   const wanted = Math.min(15, Math.max(3, Math.round(req.count || 5)));
   const base = {
     task: req.task,
-    subject: req.subject || '',
+    subject: req.subject?.trim() || inferredSubject,
     level: req.level || '',
     model,
     provider,
@@ -395,6 +404,9 @@ function finalise(
     let parsed: any = null;
     try {
       parsed = JSON.parse(tightenJson(text));
+      if (!req.subject?.trim() && typeof parsed?.subject === 'string') {
+        base.subject = safeField(parsed.subject, 80);
+      }
     } catch {
       parsed = null;
     }
@@ -464,6 +476,7 @@ export async function runFreeaiStudy(req: StudyRequest): Promise<StudyResult> {
       maxTokens,
       deadlineMs,
       label: 'study',
+      reserveFallbackMs: 15_000,
     });
 
   let res = await attempt(user);

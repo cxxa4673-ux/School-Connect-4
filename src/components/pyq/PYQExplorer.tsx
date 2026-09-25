@@ -13,7 +13,8 @@ import {
   timeSpentSeconds,
   formatDuration,
 } from '../../lib/pyqStats';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
+import { consumePyqOpen } from '../../lib/studyHandoff';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   AnimatedCard,
@@ -144,7 +145,23 @@ export const PYQExplorer: React.FC = () => {
   const bank = useMemo(() => mergeDemoQuestions(questions), [questions]);
 
   const [tab, setTab] = useState<'subjects' | 'mocks'>('subjects');
-  const [level, setLevel] = useState<Level>({ t: 'home' });
+  /**
+   * Cross-screen handoff: revision deck / formula sheet / mistake notebook
+   * "isi chapter ke PYQ kholo" bol sakte hain. Request ek baar mount par
+   * padhi jaati hai aur seedha usi chapter (ya subject) par le jaati hai —
+   * warna user home par land karke khud dhoondhta rehta tha.
+   */
+  const pendingOpen = useRef(consumePyqOpen());
+  const [level, setLevel] = useState<Level>(() => {
+    const req = pendingOpen.current;
+    const subject =
+      req?.subject && (SUBJECTS as string[]).includes(req.subject)
+        ? (req.subject as SubjectName)
+        : null;
+    if (subject && req?.chapter) return { t: 'chapter', subject, chapter: req.chapter };
+    if (subject) return { t: 'subject', subject };
+    return { t: 'home' };
+  });
   const [menuOpen, setMenuOpen] = useState<SubjectName | null>(null);
   const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
   const [builderOpen, setBuilderOpen] = useState(false);

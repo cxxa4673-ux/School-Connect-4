@@ -59,6 +59,9 @@ const state = vi.hoisted(() => ({
 
 vi.mock('../../context/AppContext', () => ({
   useApp: () => ({
+    refreshInstitutionLinks: async () => ({ ok: true, message: 'Refreshed' }),
+    lookupInstitutionByCode: async (code: string) => /^SC-INS-\d{3,6}$/.test(code) ? { ok: true, institutionName: 'Verified School', message: 'Found' } : { ok: false, message: 'That does not look like a School-Connect institution ID.' },
+    requestInstitutionLink: async () => ({ ok: true, message: 'Request sent. Waiting for approval.' }),
     isProfileModalOpen: state.isOpen,
     setIsProfileModalOpen: state.setIsProfileModalOpen,
     currentUser: state.currentUser,
@@ -162,17 +165,17 @@ describe('ProfileModal', () => {
     expect(screen.getByText('SC-STU-4821')).toBeTruthy();
   });
 
-  it('rejects a malformed institution code instead of linking it', () => {
+  it('rejects a malformed institution code instead of linking it', async () => {
     state.isOpen = true;
     render(<ProfileModal />);
     const input = screen.getByPlaceholderText(/SC-INS/i);
     fireEvent.change(input, { target: { value: 'garbage' } });
     fireEvent.submit(input.closest('form')!);
     expect(state.updateUserProfile).not.toHaveBeenCalled();
-    expect(screen.getByText(/does not look like a School-Connect institution ID/i)).toBeTruthy();
+    expect(await screen.findByText(/does not look like a School-Connect institution ID/i)).toBeTruthy();
   });
 
-  it('does not hardcode a demo institution name when linking', () => {
+  it('previews a verified institution and requests approval without direct linking', async () => {
     // `handleLinkInstitution` used to stamp "Apex Science Academy Kota" onto
     // whoever typed any code at all.
     state.isOpen = true;
@@ -180,10 +183,11 @@ describe('ProfileModal', () => {
     const input = screen.getByPlaceholderText(/SC-INS/i);
     fireEvent.change(input, { target: { value: 'SC-INS-7777' } });
     fireEvent.submit(input.closest('form')!);
-    const arg = state.updateUserProfile.mock.calls[0][0];
-    // The ID is stored; no institution name is invented.
-    expect(arg.institutionId).toBe('SC-INS-7777');
-    expect(arg.institutionName).toBeUndefined();
+    expect(await screen.findByText('Institution: Verified School')).toBeTruthy();
+    expect(state.updateUserProfile).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Send join request' }));
+    expect(await screen.findByText(/Request sent. Waiting for approval/)).toBeTruthy();
+    expect(state.updateUserProfile).not.toHaveBeenCalled();
   });
 
   // Regression for "the profile button does nothing when I click it".
@@ -444,6 +448,26 @@ describe('ProfileModal', () => {
       }
     });
   });
+  it('collects optional attempt status separately from exam year and saves real student details', () => {
+    state.isOpen = true;
+    render(<ProfileModal />);
+    fireEvent.click(screen.getByText('Edit'));
+    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Kolkata' } });
+    fireEvent.change(screen.getByLabelText('Class'), { target: { value: 'Class 11' } });
+    fireEvent.change(screen.getByLabelText('Attempt status (optional)'), { target: { value: 'First attempt' } });
+    const year = String(new Date().getFullYear() + 1);
+    fireEvent.change(screen.getByLabelText('Attempt Year'), { target: { value: year } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
+    expect(state.updateUserProfile).toHaveBeenCalledWith(expect.objectContaining({ city: 'Kolkata', standardClass: 'Class 11', attemptStatus: 'First attempt', attemptYear: year }));
+  });
+
+  it('shows member-since from the real account creation date', () => {
+    state.isOpen = true;
+    render(<ProfileModal />);
+    expect(screen.getByText('Member since')).toBeTruthy();
+    expect(screen.getByText(new Date(state.currentUser.createdAt).toLocaleDateString())).toBeTruthy();
+  });
+
   it('associates edit fields and disables unchanged saves', () => {
     state.isOpen = true; render(<ProfileModal />);
     fireEvent.click(screen.getByText('Edit'));

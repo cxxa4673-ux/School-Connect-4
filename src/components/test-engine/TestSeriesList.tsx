@@ -16,10 +16,14 @@ export const TestSeriesList: React.FC<{
   const isParent = currentUser.role === 'parent';
 
   const [selectedType, setSelectedType] = useState<'All' | 'Full Mock' | 'Chapter Test' | 'Topic Test' | 'Part Test' | 'PYQ Paper' | 'AI Booster'>('All');
+  const [visibility, setVisibility] = useState('All');
+  const affiliated = !!currentUser.institutionId && currentUser.institutionId !== 'indep';
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredTests = tests.filter((t) => {
     if (t.id.startsWith('practice_') || t.targetExam !== currentExam) return false;
+    if (affiliated && visibility === 'My Institution' && t.institutionId !== currentUser.institutionId) return false;
+    if (affiliated && visibility === 'Public' && t.isPublic !== true) return false;
     if (selectedType !== 'All' && t.testType !== selectedType) return false;
     if (searchQuery) {
       const text = (t.title + ' ' + t.targetExam).toLowerCase();
@@ -92,6 +96,7 @@ export const TestSeriesList: React.FC<{
         </div>
       )}
 
+      {affiliated && <div className="flex gap-2" role="group" aria-label="Test visibility">{['All', 'My Institution', 'Public'].map(v => <button type="button" key={v} aria-pressed={visibility === v} onClick={() => setVisibility(v)} className={`rounded-full px-4 py-2 text-xs border ${visibility === v ? 'bg-amber-950 border-amber-400 text-amber-200' : 'border-slate-700 text-slate-300'}`}>{v}</button>)}</div>}
       {context === 'prep' && <CustomTestBuilder />}
       <StructuredSeries />
       {/* Filter & Search Bar */}
@@ -125,8 +130,13 @@ export const TestSeriesList: React.FC<{
         </div>
       </div>
 
-      {/* Test Cards Grid */}
-      {/* ✨ Animation: test cards stagger in one-by-one + lift on hover (spring 300) */}
+      {/* Test Cards Grid — ZERO-FAKE */}
+      {filteredTests.length === 0 ? (
+        <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+          <p className="text-slate-200 text-sm font-bold">Test Series khali hai — koi fake test nahi</p>
+          <p className="text-slate-500 text-xs">Aapne koi test publish nahi kiya. Admin console → Test Composer se test publish hote hi yahan dikhega. Fresh deploy = 0.</p>
+        </div>
+      ) : (
       <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredTests.map((test) => {
           const isAIBooster = test.testType === 'AI Booster';
@@ -154,6 +164,7 @@ export const TestSeriesList: React.FC<{
                 </div>
 
                 <h3 className="text-sm font-bold text-white leading-snug">{test.title}</h3>
+                {affiliated && <div className="flex gap-2 text-[10px] mt-1">{test.institutionId === currentUser.institutionId && <span className="rounded bg-amber-950 text-amber-200 px-2 py-1">🏫 Your Institution</span>}{test.isPublic === true && <span className="rounded bg-slate-700 text-slate-200 px-2 py-1">Public</span>}</div>}
 
                 <p className="text-xs text-slate-400 line-clamp-2">
                   {test.instructions || 'Standard examination format with real-time timer countdown.'}
@@ -203,6 +214,7 @@ export const TestSeriesList: React.FC<{
           );
         })}
       </StaggerList>
+      )}
     </div>
     </PageLoadFade>
   );

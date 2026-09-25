@@ -1,3 +1,4 @@
+import { ExamTrackPicker } from './ExamTrackPicker';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { UserRole, ExamType, SubjectName, Institution } from '../../types';
@@ -195,7 +196,8 @@ export const OnboardingPage: React.FC = () => {
     }, 350);
   };
 
-  const CLASS_6_TO_12 = [
+  const CLASS_1_TO_12 = [
+    'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5',
     'Class 6',
     'Class 7',
     'Class 8',
@@ -206,9 +208,12 @@ export const OnboardingPage: React.FC = () => {
   ];
   const classOptions = React.useMemo(() => {
     if (currentUser.accountType === 'institution') return classes;
-    const extras = classes.filter((c) => !CLASS_6_TO_12.includes(c));
+    // Poori 1–12 list (main) + Dropper hamesha available, kyunki exam track
+    // Class 9–12/Dropper ke liye khulta hai (trackRules.canSelectExam) aur
+    // Dropper wale bachon ko apni class chunni padti hai.
+    const extras = classes.filter((c) => !CLASS_1_TO_12.includes(c));
     const withDropper = extras.includes('Dropper') ? extras : [...extras, 'Dropper'];
-    return [...CLASS_6_TO_12, ...withDropper];
+    return [...CLASS_1_TO_12, ...withDropper];
   }, [classes, currentUser.accountType]);
 
   const inputCls =
@@ -364,18 +369,7 @@ export const OnboardingPage: React.FC = () => {
                     >
                       Target Exam
                     </label>
-                    <select
-                      id="onboarding-field-2"
-                      value={targetExam}
-                      onChange={(e: any) => setTargetExam(e.target.value)}
-                      className={inputCls}
-                    >
-                      {exams.map((ex) => (
-                        <option key={ex} value={ex}>
-                          {ex}
-                        </option>
-                      ))}
-                    </select>
+                    <ExamTrackPicker id="onboarding-field-2" value={targetExam} onChange={setTargetExam} className={inputCls} />
                     <p className="mt-1 text-[11px] text-slate-500">
                       Exam prep (PYQ) isi exam ke liye khulega.
                     </p>

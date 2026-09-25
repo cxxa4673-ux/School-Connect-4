@@ -18,7 +18,7 @@ import { joinStudyGroup, deleteRow, fetchCollection, upsertCollection, findProfi
 import { CLASSMATE_DIRECTORY } from '../data/mockData';
 import { getStorageMode } from '../lib/config';
 import { isDemoUser, stripDemoRecords } from '../lib/userScope';
-import { generateStudyContent, type GeneratedMindNode } from '../services/aiService';
+import { generateStudyContent } from '../services/aiService';
 import {
   dayKey,
   isDue,
@@ -31,6 +31,8 @@ import {
 } from '../lib/studyKit';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
 import { buildLocalMindMapOutline } from '../lib/mindMapStarter';
+import { loadChapterKnowledge, type ChapterKnowledge } from '../data/chapterKnowledge';
+import { findChapterKnowledge, knowledgeOutlineText, knowledgeToOutline, type OutlineNode } from '../lib/chapterContent';
 
 /**
  * StudyContext — the state behind the study-layer features:
@@ -49,7 +51,7 @@ import { buildLocalMindMapOutline } from '../lib/mindMapStarter';
  * can be uploaded, so nobody's data is seeded into somebody else's.
  */
 
-const MAX_CARDS_TOTAL = 500;
+export const MAX_CARDS_TOTAL = 1500;
 const MAX_MAPS = 60;
 const MAX_SESSIONS_KEPT = 1200;
 
@@ -71,6 +73,8 @@ interface StudyContextType {
   flashcards: Flashcard[];
   decks: { name: string; total: number; due: number; mastered: number }[];
   dueCount: number;
+  /** False while this account's cards are still being fetched from the backend (always true in local mode). */
+  cardsHydrated: boolean;
   addFlashcard: (input: {
     front: string;
     back: string;
@@ -89,6 +93,17 @@ interface StudyContextType {
   /** Reset only `deck` when supplied; "All"/undefined resets every deck. */
   resetScheduling: (deck?: string) => void;
   importQuestionAsCard: (question: Question, deck?: string) => boolean;
+  /**
+   * Adds ready-made library cards (chapter decks built from the bundled study
+   * material) under `deck`. Ids are deterministic per user + card key, so
+   * importing the same deck twice never duplicates. Returns how many were
+   * added, how many already existed and how many did not fit under the cap.
+   */
+  importLibraryCards: (
+    cards: { key: string; front: string; back: string; formula?: string; subject: Flashcard['subject']; difficulty: Flashcard['difficulty'] }[],
+    deck: string,
+    deckId: string
+  ) => { added: number; existing: number; skipped: number };
   generateCardsWithAI: (topic: string, subject: Flashcard['subject'], deck?: string) => Promise<{ ok: boolean; added: number; message: string }>;
 
   // ---- Mind maps ----
@@ -99,7 +114,13 @@ interface StudyContextType {
   addMindMapNode: (mapId: string, parentId: string, label: string) => void;
   updateMindMapNode: (mapId: string, nodeId: string, patch: Partial<MindMapNode>) => void;
   deleteMindMapNode: (mapId: string, nodeId: string) => void;
-  generateMindMapWithAI: (topic: string, subject: MindMap['subject']) => Promise<{ ok: boolean; mapId?: string; message: string }>;
+  generateMindMapWithAI: (
+    topic: string,
+    subject: MindMap['subject'],
+    options?: { baseKnowledgeId?: string }
+  ) => Promise<{ ok: boolean; mapId?: string; message: string; source?: 'ai' | 'editorial' | 'scaffold' }>;
+  /** Opens a bundled School-Connect chapter map as an editable, persisted map of the user's own. */
+  importEditorialMindMap: (knowledgeId: string) => Promise<{ ok: boolean; mapId?: string; message: string }>;
   refetchMindMaps?: () => Promise<void>;
   invalidateMindMapCache?: () => void;
 
@@ -158,6 +179,13 @@ export const useStudy = () => {
   if (!ctx) throw new Error('useStudy must be used within a StudyProvider');
   return ctx;
 };
+
+/**
+ * Same store, but tolerant of a missing provider — for screens whose core job
+ * is not study data (the PYQ explorer only offers "save as flashcard") and that
+ * are also rendered on their own in tests / embeds.
+ */
+export const useStudyOptional = (): StudyContextType | null => useContext(StudyContext) ?? null;
 
 /** Curated, subject-agnostic starter cards — reference content, not anyone's progress. */
 const STARTER_CARDS: Omit<Flashcard, 'id' | 'userId' | 'dueAt' | 'intervalDays' | 'repetitions' | 'ease' | 'lapses' | 'mastered' | 'createdAt'>[] = [
@@ -544,6 +572,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // ------------------------------------------------------------- hydration
   const hydratedFor = useRef<string>('');
+  const [hydratedUid, setHydratedUid] = useState<string>(() => (getStorageMode() === 'supabase' ? '' : uid));
+  const cardsHydrated = getStorageMode() !== 'supabase' || hydratedUid === uid;
   useEffect(() => {
     if (getStorageMode() !== 'supabase') return;
     if (hydratedFor.current === uid) return;
@@ -579,6 +609,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (threadsDb.length) setForumThreads(scoped(threadsDb));
       } catch {
         /* localStorage remains the render cache; sync is best-effort */
+      } finally {
+        if (!cancelled) setHydratedUid(uid);
       }
     })();
 
@@ -796,6 +828,51 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [uid, commitCards]
   );
 
+  const importLibraryCards: StudyContextType['importLibraryCards'] = useCallback(
+    (cards, deck, deckId) => {
+      const prev = flashcardsRef.current;
+      const have = new Set(prev.map((c) => c.id));
+      const deckName = (deck || 'General').trim().slice(0, 60) || 'General';
+      const room = Math.max(0, MAX_CARDS_TOTAL - prev.length);
+      const fresh: Flashcard[] = [];
+      let existing = 0;
+      for (const card of cards) {
+        const id = `fc_lib_${uid}_${deckId}_${card.key}`;
+        if (have.has(id)) {
+          existing += 1;
+          continue;
+        }
+        if (fresh.length >= room) break;
+        const front = (card.front || '').trim();
+        const back = (card.back || '').trim();
+        if (!front || !back) continue;
+        have.add(id);
+        fresh.push({
+          id,
+          userId: uid,
+          deck: deckName,
+          subject: card.subject || 'General',
+          front: front.slice(0, 600),
+          back: back.slice(0, 2000),
+          formula: card.formula?.slice(0, 300) || undefined,
+          examTag: currentExam,
+          difficulty: card.difficulty || 'High Yield',
+          dueAt: null,
+          intervalDays: 0,
+          repetitions: 0,
+          ease: 2.5,
+          lapses: 0,
+          mastered: false,
+          createdAt: nowIso(),
+        });
+      }
+      if (fresh.length) commitCards([...fresh, ...prev]);
+      const skipped = Math.max(0, cards.length - existing - fresh.length);
+      return { added: fresh.length, existing, skipped };
+    },
+    [uid, currentExam, commitCards]
+  );
+
   const generateCardsWithAI = useCallback<StudyContextType['generateCardsWithAI']>(
     async (topic, subject, deck) => {
       // Default to 10 cards — matches the "10-card revision deck" students ask for
@@ -992,10 +1069,17 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [currentUser, uid, loadLocal]);
 
   const flattenGenerated = useCallback(
-    (nodes: GeneratedMindNode[], parentId: string, depth: number, out: MindMapNode[], palette: MindMap['nodes'][number]['color'][]) => {
+    (nodes: OutlineNode[], parentId: string, depth: number, out: MindMapNode[], palette: MindMap['nodes'][number]['color'][]) => {
       for (const n of nodes.slice(0, depth === 0 ? 8 : 6)) {
         const id = rid('n');
-        out.push({ id, label: String(n.label || '').slice(0, 120) || 'Idea', parentId, color: depth === 0 ? palette[out.length % palette.length] : undefined });
+        const parentColor = out.find((x) => x.id === parentId)?.color;
+        out.push({
+          id,
+          label: String(n.label || '').slice(0, 120) || 'Idea',
+          parentId,
+          color: depth === 0 ? palette[out.filter((x) => x.parentId === 'root').length % palette.length] : parentColor,
+          ...(n.note ? { note: String(n.note).slice(0, 600) } : {}),
+        });
         if (Array.isArray(n.children) && n.children.length && depth < 2) {
           flattenGenerated(n.children, id, depth + 1, out, palette);
         }
@@ -1004,53 +1088,141 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     []
   );
 
-  const generateMindMapWithAI = useCallback<StudyContextType['generateMindMapWithAI']>(
-    async (topic, subject) => {
-      const cleanTopic = topic.trim().replace(/\s+/g, ' ').slice(0, 90) || 'Untitled topic';
-      const res = await generateStudyContent({ topic: cleanTopic, subject, examType: currentExam, kind: 'mindmap', count: 6 });
-
-      // Provider/network/auth failures must not make concept mapping a dead end.
-      // The fallback is deliberately a scaffold (prompts to fill), not fabricated
-      // facts, and its name/note/message all identify it as local content.
-      const hasProviderTree = Boolean(res.ok && res.mindmap && res.mindmap.nodes.length);
-      const generated = hasProviderTree && res.mindmap
-        ? res.mindmap
-        : buildLocalMindMapOutline(cleanTopic, subject);
-      const isLocalFallback = !hasProviderTree;
-
+  /**
+   * Builds a persisted map from an outline tree. Shared by the AI draft, the
+   * editorial import and the fallback scaffold so all three land in storage the
+   * same way `createMindMap` does (the AI draft used to live only in memory).
+   */
+  const commitOutlineMap = useCallback(
+    (input: { title: string; subject: MindMap['subject']; chapter: string; rootLabel: string; nodes: OutlineNode[]; rootNote?: string }) => {
       const stamp = nowIso();
-      const palette = ['blue', 'emerald', 'amber', 'rose', 'purple', 'cyan'] as const;
       const nodes: MindMapNode[] = [
-        {
-          id: 'root',
-          label: generated.title || cleanTopic,
-          parentId: null,
-          note: isLocalFallback
-            ? 'Local starter outline created because the AI provider was unavailable. Replace these prompts with your own branch details.'
-            : undefined,
-        },
+        { id: 'root', label: input.rootLabel.slice(0, 80), name: input.rootLabel.slice(0, 80), parentId: null, ...(input.rootNote ? { note: input.rootNote } : {}) },
       ];
-      flattenGenerated(generated.nodes, 'root', 0, nodes, [...palette]);
+      flattenGenerated(input.nodes, 'root', 0, nodes, [...MAP_COLORS]);
       const map: MindMap = {
         id: rid('mm'),
         userId: uid,
-        title: isLocalFallback ? `${cleanTopic} — Local Starter` : cleanTopic,
-        subject,
-        chapter: cleanTopic,
+        title: input.title.slice(0, 90),
+        subject: input.subject,
+        chapter: input.chapter.slice(0, 90),
         nodes,
         createdAt: stamp,
         updatedAt: stamp,
       };
-      setMindMaps((prev) => [map, ...prev].slice(0, MAX_MAPS));
+      setMindMaps((prev) => {
+        const next = [map, ...prev].slice(0, MAX_MAPS);
+        const scopedNext = stripDemoRecords(next, currentUser);
+        saveLocal(storageKey('mindMaps'), scopedNext);
+        if (!currentUser.profileHydrationPending) {
+          upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
+        }
+        return next;
+      });
+      return map;
+    },
+    [currentUser, flattenGenerated, saveLocal, storageKey, uid]
+  );
+
+  const editorialMap = useCallback(
+    (k: ChapterKnowledge, titleSuffix = '') => {
+      const outline = knowledgeToOutline(k);
+      return commitOutlineMap({
+        title: `${k.chapter}${titleSuffix}`,
+        subject: k.subject,
+        chapter: k.chapter,
+        rootLabel: outline.title,
+        nodes: outline.nodes,
+        rootNote: `School-Connect editorial map for ${k.chapter} (${k.classLevel}). ${k.summary}`,
+      });
+    },
+    [commitOutlineMap]
+  );
+
+  const importEditorialMindMap = useCallback<StudyContextType['importEditorialMindMap']>(
+    async (knowledgeId) => {
+      const all = await loadChapterKnowledge().catch(() => [] as ChapterKnowledge[]);
+      const k = all.find((x) => x.id === knowledgeId);
+      if (!k) return { ok: false, message: 'That chapter map is not available in this version.' };
+      const map = editorialMap(k);
+      return { ok: true, mapId: map.id, message: `Opened the School-Connect map for “${k.chapter}” — every branch is now yours to edit.` };
+    },
+    [editorialMap]
+  );
+
+  const generateMindMapWithAI = useCallback<StudyContextType['generateMindMapWithAI']>(
+    async (topic, subject, options) => {
+      const cleanTopic = topic.trim().replace(/\s+/g, ' ').slice(0, 90) || 'Untitled topic';
+
+      // The bundled chapter map (if this topic has one) is the AI's starting
+      // point: it is sent along so the model improves a correct skeleton instead
+      // of inventing one, and it is also the fallback when no provider answers.
+      const all = await loadChapterKnowledge().catch(() => [] as ChapterKnowledge[]);
+      const baseKnowledge =
+        (options?.baseKnowledgeId ? all.find((k) => k.id === options.baseKnowledgeId) : undefined) ??
+        findChapterKnowledge(all, subject === 'General' ? undefined : subject, cleanTopic);
+
+      const res = await generateStudyContent({
+        topic: cleanTopic,
+        subject,
+        examType: currentExam,
+        kind: 'mindmap',
+        count: 6,
+        baseOutline: baseKnowledge ? knowledgeOutlineText(baseKnowledge) : undefined,
+      });
+
+      const hasProviderTree = Boolean(res.ok && res.mindmap && res.mindmap.nodes.length);
+      if (hasProviderTree && res.mindmap) {
+        const map = commitOutlineMap({
+          title: baseKnowledge ? `${baseKnowledge.chapter} — AI enhanced` : cleanTopic,
+          subject,
+          chapter: baseKnowledge?.chapter || cleanTopic,
+          rootLabel: res.mindmap.title || cleanTopic,
+          nodes: res.mindmap.nodes,
+          rootNote: baseKnowledge
+            ? `AI-enhanced version of the School-Connect editorial map for ${baseKnowledge.chapter}. Compare with the bundled map and keep what helps you.`
+            : undefined,
+        });
+        return {
+          ok: true,
+          mapId: map.id,
+          source: 'ai',
+          message: baseKnowledge
+            ? `AI improved the School-Connect map for “${baseKnowledge.chapter}” and opened it.`
+            : `Mind map for “${cleanTopic}” created and opened.`,
+        };
+      }
+
+      if (baseKnowledge) {
+        const map = editorialMap(baseKnowledge);
+        return {
+          ok: true,
+          mapId: map.id,
+          source: 'editorial',
+          message: `AI is unavailable right now, so the School-Connect map for “${baseKnowledge.chapter}” was opened instead — it is complete and fully editable.`,
+        };
+      }
+
+      // Provider/network/auth failures must not make concept mapping a dead end.
+      // The fallback is deliberately a scaffold (prompts to fill), not fabricated
+      // facts, and its name/note/message all identify it as local content.
+      const generated = buildLocalMindMapOutline(cleanTopic, subject);
+      const map = commitOutlineMap({
+        title: `${cleanTopic} — Local Starter`,
+        subject,
+        chapter: cleanTopic,
+        rootLabel: generated.title || cleanTopic,
+        nodes: generated.nodes,
+        rootNote: 'Local starter outline created because the AI provider was unavailable. Replace these prompts with your own branch details.',
+      });
       return {
         ok: true,
         mapId: map.id,
-        message: isLocalFallback
-          ? `AI is unavailable, so an editable local starter map for “${cleanTopic}” was created and opened.`
-          : `Mind map for “${cleanTopic}” created and opened.`,
+        source: 'scaffold',
+        message: `AI is unavailable, so an editable local starter map for “${cleanTopic}” was created and opened.`,
       };
     },
-    [currentExam, flattenGenerated, uid]
+    [commitOutlineMap, currentExam, editorialMap]
   );
 
   /* ======================= TIME TRACKING ======================= */
@@ -1679,6 +1851,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       flashcards,
       decks,
       dueCount,
+      cardsHydrated,
       addFlashcard,
       updateFlashcard,
       deleteFlashcard,
@@ -1688,6 +1861,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       toggleMastered,
       resetScheduling,
       importQuestionAsCard,
+      importLibraryCards,
       generateCardsWithAI,
       mindMaps,
       createMindMap,
@@ -1697,6 +1871,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       updateMindMapNode,
       deleteMindMapNode,
       generateMindMapWithAI,
+      importEditorialMindMap,
       refetchMindMaps,
       invalidateMindMapCache,
       studySessions,
@@ -1735,9 +1910,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       registerThreadView,
     }),
     [
-      flashcards, decks, dueCount, addFlashcard, updateFlashcard, deleteFlashcard, reviewFlashcard, undoLastReview,
+      flashcards, decks, dueCount, cardsHydrated, addFlashcard, updateFlashcard, deleteFlashcard, reviewFlashcard, undoLastReview,
       canUndo,
-      toggleMastered, resetScheduling, importQuestionAsCard, generateCardsWithAI, mindMaps, createMindMap,
+      toggleMastered, resetScheduling, importQuestionAsCard, importLibraryCards, generateCardsWithAI, mindMaps, createMindMap,
       deleteMindMap, renameMindMap, addMindMapNode, updateMindMapNode, deleteMindMapNode, generateMindMapWithAI,
       refetchMindMaps, invalidateMindMapCache, studySessions,
       allSessions, logSession, deleteSession, focus, startFocus, pauseFocus, resumeFocus, stopFocus, friendRows, friends,

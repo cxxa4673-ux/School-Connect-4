@@ -15,14 +15,16 @@ export interface PrepRecord {
   id: string;
   userId: string;
   /** `session` / `reset` / `note` back the PYQ chapter flow: resumable
-   *  practice sessions, scoped progress resets and per-question notes. */
+   *  practice sessions, scoped progress resets and per-question notes.
+   *  `weakpack` = weak-topic pack. 'stages' (four-stage tracker) retire ho
+   *  chuka hai — dekho migration 20260922120000_remove_preparation_stages. */
   kind:
     | "practice"
-    | "stages"
     | "collection"
     | "template"
     | "reading"
     | "goal"
+    | "weakpack"
     | "session"
     | "reset"
     | "note";

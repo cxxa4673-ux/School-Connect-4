@@ -21,6 +21,7 @@ import {
   StudentSyllabusProgress,
   ResourceItem,
   ChildLinkRequest,
+  InstitutionLinkRequest,
   EnrolledStudent,
   EnrolledTeacher,
   ParentRelationship,
@@ -47,10 +48,13 @@ import {
 } from '../data/mockData';
 import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, buildProfileHydrationFallback, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, purgeLinkCounterparts, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, listLocalProfilesByRole, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLink } from '../services/parentLinkService';
+import { fetchPlatformAdminStatus } from '../services/discoveryService';
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
-import { enrollStudentOnServer, moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
+import { moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
+import { institutionLinkPost, requestInstitutionJoinOnServer, respondInstitutionJoinOnServer, inviteStudentOnServer, respondInstitutionInviteOnServer } from '../services/institutionLinkService';
+import { DEFAULT_EXAM_CATALOG, DEFAULT_CLASS_CATALOG, mergeCatalogWithDefaults } from '../lib/examCatalog';
 import {
   canAccessView,
   isViewAllowedForRole,
@@ -185,6 +189,11 @@ export type AppView =
   | 'institution-faculty'
   | 'institution-tests'
   | 'institution-settings'
+  | 'institution-public-profile'
+  | 'institution-join-requests'
+  | 'institutes'
+  | 'institute-profile'
+  | 'admin-console'
   | 'ai-tools'
   | 'mind-maps'
   | 'analytics'
@@ -247,6 +256,14 @@ interface AppContextType {
    *   'none'     → signed out.
    */
   sessionBacking: 'supabase' | 'local' | 'none';
+  /**
+   * Institute Discovery: true when the signed-in account's email matches the
+   * deployment's PLATFORM_ADMIN_EMAIL(S). The server is the single source of
+   * truth — the client only mirrors its verdict, and every admin API answers
+   * for itself regardless of what this flag says. Default false; it only turns
+   * true after the status endpoint says so.
+   */
+  platformAdmin: boolean;
   /**
    * True while a signed-in shell has no Supabase session behind it, i.e. the
    * repair attempts have not succeeded yet. The UI says so honestly instead of
@@ -342,6 +359,34 @@ interface AppContextType {
   /** Write an entry to the admin audit trail (institution actions). */
   logInstitutionEvent: (action: string, entityId: string, before?: unknown, after?: unknown) => void;
 
+  // ─── Institution ↔ student affiliation (approval-gated, both directions) ──
+  /**
+   * Resolve a School-Connect institution code (SC-INS-xxxx) to a real
+   * institution BEFORE anything is filed. Returns the display name so the UI
+   * can preview it; `{ ok: false }` means no institution exists with that
+   * code (a typo can no longer silently "link" a student to nothing).
+   */
+  refreshInstitutionLinks: () => Promise<{ ok: boolean; message: string }>;
+  lookupInstitutionByCode: (code: string) => Promise<{ ok: boolean; institutionName?: string; message: string }>;
+  /**
+   * Student files a join request toward an institution. Nothing is linked —
+   * the request stays pending until an admin approves it. Validates the code
+   * exists first (see `lookupInstitutionByCode`).
+   */
+  requestInstitutionLink: (code: string, note?: string) => Promise<{ ok: boolean; message: string }>;
+  /** Student withdraws their still-pending join request (both sides cleaned). */
+  cancelInstitutionRequest: () => Promise<{ ok: boolean; message: string }>;
+  /** Student dismisses a REJECTED join-request notice so it stops showing. */
+  dismissRejectedInstitutionRequest: () => void;
+  /** Student accepts/declines an admin's enrollment invite. */
+  respondToInstitutionInvite: (inviteId: string, accept: boolean) => Promise<{ ok: boolean; message: string }>;
+  /** Admin approves a pending student join request (optionally into a batch). */
+  approveStudentJoinRequest: (requestId: string, batchId?: string) => Promise<{ ok: boolean; message: string }>;
+  /** Admin rejects a pending student join request. */
+  rejectStudentJoinRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
+  /** Admin withdraws a still-pending enrollment invite they sent. */
+  withdrawInstitutionInvite: (inviteId: string) => Promise<{ ok: boolean; message: string }>;
+
   // Tests & CBT Engine
   tests: Test[];
   activeTest: Test | null;
@@ -377,6 +422,15 @@ interface AppContextType {
    * kept and hidden via `deleted_at`, mirroring `deleteTest`).
    */
   deleteQuestion: (questionId: string) => boolean;
+  /**
+   * Merge an installed question bank (papers + their questions) into state.
+   *
+   * Used by the "Question banks" installer. In Supabase mode the server has
+   * already written the rows and the caller re-hydrates instead; this path is
+   * for local/demo mode, where the browser is the only store. Existing rows
+   * with the same id are replaced, so re-installing refreshes a bank in place.
+   */
+  importQuestionBank: (payload: { tests: Test[]; questions: Question[] }) => void;
 
   // Content creation (teacher / institution)
   createTest: (test: Test) => void;
@@ -623,6 +677,94 @@ function normalizeInstitution(row: unknown, fallback: Institution): Institution 
   };
 }
 
+// ─── Local-mode institution record helpers ────────────────────────────────
+// In local mode every account's institution record lives in its own bucket
+// (`sc_institution_${uid}`). The approval flows must read/write ANOTHER
+// account's bucket (a student filing a request into an admin's list and vice
+// versa), which the per-user `loadLocal/saveLocal` inside the provider cannot
+// do — those always act on the CURRENT user's key. These helpers address any
+// bucket by institution id or School-Connect code.
+
+const LOCAL_INSTITUTION_KEY_PREFIX = 'sc_institution_';
+
+function readLocalInstitutionBucket(key: string): (Institution & { __ownerUid?: string }) | null {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Institution;
+    if (!parsed || typeof parsed !== 'object') return null;
+    return { ...parsed, __ownerUid: key.slice(LOCAL_INSTITUTION_KEY_PREFIX.length) };
+  } catch {
+    return null;
+  }
+}
+
+/** Scan every local institution bucket for one whose SC-INS code matches. */
+function findLocalInstitutionByCode(code: string): (Institution & { __ownerUid?: string }) | null {
+  const clean = code.trim().toUpperCase();
+  if (typeof localStorage === 'undefined') return null;
+  for (let i = 0; i < localStorage.length; i += 1) {
+    const key = localStorage.key(i);
+    if (!key || !key.startsWith(LOCAL_INSTITUTION_KEY_PREFIX)) continue;
+    const inst = readLocalInstitutionBucket(key);
+    if (inst && (inst.schoolConnectId || '').toUpperCase() === clean) return inst;
+  }
+  return null;
+}
+
+/** Read an institution bucket by its own id. */
+function readLocalInstitutionById(institutionId: string): (Institution & { __ownerUid?: string }) | null {
+  if (typeof localStorage === 'undefined') return null;
+  for (let i = 0; i < localStorage.length; i += 1) {
+    const key = localStorage.key(i);
+    if (!key || !key.startsWith(LOCAL_INSTITUTION_KEY_PREFIX)) continue;
+    const inst = readLocalInstitutionBucket(key);
+    if (inst && inst.id === institutionId) return inst;
+  }
+  return null;
+}
+
+/** Write a full institution record back to its owner's bucket. */
+function writeLocalInstitution(institutionId: string, next: Institution & { __ownerUid?: string }): boolean {
+  try {
+    const ownerUid = next.__ownerUid;
+    if (!ownerUid || typeof localStorage === 'undefined') return false;
+    const { __ownerUid: _omit, ...rest } = next;
+    localStorage.setItem(`${LOCAL_INSTITUTION_KEY_PREFIX}${ownerUid}`, JSON.stringify(rest));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Append a join request to an institution's local bucket. */
+function writeLocalInstitutionJoinRequest(institutionId: string, request: InstitutionLinkRequest): boolean {
+  const inst = readLocalInstitutionById(institutionId);
+  if (!inst) return false;
+  const existing = (inst.joinRequests || []).filter((r) => r.id !== request.id);
+  return writeLocalInstitution(institutionId, { ...inst, joinRequests: [...existing, request] });
+}
+
+/** Remove a join request from an institution's local bucket. */
+function removeLocalInstitutionJoinRequest(institutionId: string, requestId: string): void {
+  const inst = readLocalInstitutionById(institutionId);
+  if (!inst) return;
+  writeLocalInstitution(institutionId, {
+    ...inst,
+    joinRequests: (inst.joinRequests || []).filter((r) => r.id !== requestId),
+  });
+}
+
+/** Remove a pending invite from an institution's local bucket. */
+function removeLocalInstitutionInvite(institutionId: string, inviteId: string): void {
+  const inst = readLocalInstitutionById(institutionId);
+  if (!inst) return;
+  writeLocalInstitution(institutionId, {
+    ...inst,
+    pendingInvites: (inst.pendingInvites || []).filter((i) => i.id !== inviteId),
+  });
+}
+
 /**
  * Stable 32-bit string hash, used to derive a numeric School-Connect suffix
  * from an account id so the same account always gets the same code.
@@ -731,6 +873,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   /** Signed in on this device but no Supabase session behind it (yet). */
   const [isSessionDegraded, setIsSessionDegraded] = useState(false);
 
+  /**
+   * Institute Discovery: does THIS account hold the platform-admin capability?
+   * Asked once per signed-in identity from GET /api/platform-admin/status — the
+   * server compares the session email against PLATFORM_ADMIN_EMAIL(S). The
+   * flag only ever drives UI visibility (the sidebar entry, the console view);
+   * every admin endpoint re-verifies server-side, so a stale or missed fetch
+   * can never grant anything.
+   */
+  const [platformAdmin, setPlatformAdmin] = useState(false);
+
   /** One place sets all three, so they can never disagree. */
   const noteSessionBacking = (kind: 'supabase' | 'local' | 'none') => {
     // Ref first: a watchdog tick can run before React re-renders.
@@ -783,9 +935,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // exam — and every exam-filtered list they opened was filtered by it. Same
   // per-account rule as `institution` above: real users get their own bucket,
   // the demo profile keeps the shared key so the sandbox is unchanged.
-  const [currentExam, setCurrentExam] = useState<ExamType>(() =>
+  const [currentExam, setCurrentExamState] = useState<ExamType>(() =>
     loadLocal(bootIsDemo || !bootProfile ? 'currentExam' : `currentExam_${bootProfile.id}`, 'JEE Main')
   );
+  /**
+   * The exam a learner works in is the one on their profile (chosen at
+   * sign-up / onboarding, or set by their batch) — not a separate device-side
+   * setting that silently stayed on "JEE Main" for a NEET student. Switching
+   * exams from the navbar therefore writes the profile, so every screen (Test
+   * Series, PYQ Explorer, Study, syllabus) follows the same value everywhere.
+   */
+  const setCurrentExam = (exam: ExamType) => {
+    setCurrentExamState(exam);
+    if (currentUser?.role === 'student' && currentUser.targetExam !== exam) {
+      updateUserProfile({ targetExam: exam });
+    }
+  };
 
   const [institution, setInstitution] = useState<Institution>(() =>
     loadLocal(
@@ -870,13 +1035,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const [syllabus, setSyllabus] = useState<SyllabusChapter[]>(() =>
-    // A real user gets the curriculum with the progress wiped. The seed carries
-    // Aarav's `status: 'Completed'` and 21 topics flagged complete; the tracker,
-    // study plan and weak-topic analytics all read those, so leaving them in
-    // would plan a new user's preparation around someone else's finished work.
+    // ZERO-FAKE POLICY: real users start with EMPTY syllabus — no demo chapters.
+    // Demo accounts keep INITIAL_SYLLABUS for sandbox. Real curriculum is
+    // expected to come from platform content or admin uploads; if none, tracker
+    // shows honest empty state instead of fake progress.
     loadLocal(
       bootIsDemo ? 'syllabus' : `syllabus_${bootProfile?.id}`,
-      bootIsDemo ? INITIAL_SYLLABUS : resetSyllabusProgress(INITIAL_SYLLABUS)
+      seedIfDemo(INITIAL_SYLLABUS, [] as SyllabusChapter[])
     )
   );
 
@@ -949,7 +1114,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     loadLocal(bootIsDemo ? 'dailyGoals' : `dailyGoals_${bootProfile?.id}`, seedIfDemo(INITIAL_DAILY_GOALS, [] as DailyGoal[]))
   );
 
-  const [ncertResources] = useState<NCERTResource[]>(INITIAL_NCERT_RESOURCES);
+  const [ncertResources] = useState<NCERTResource[]>(() => seedIfDemo(INITIAL_NCERT_RESOURCES, [] as NCERTResource[]));
 
   // Teacher-authored marketplace items (real, persisted; NOT a hardcoded stub).
   const [marketplaceItems, setMarketplaceItems] = useState<ResourceItem[]>(() =>
@@ -961,15 +1126,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Admin-managed lists (exams & classes). Defaults defined here so the app
   // works with no external config; admin can add/remove via Institution portal.
-  const DEFAULT_EXAMS: ExamType[] = ['JEE Main', 'JEE Advanced', 'NEET UG', 'SSC CGL', 'UPSC CSE', 'CBSE Class 12', 'CBSE Class 10', 'NDA / CDS'];
-  // B2: independent candidates study from Class 6 upwards, so the full 6–12 range
-  // must be selectable (institution batches keep whatever the admin configures).
-  const DEFAULT_CLASSES: string[] = [
-    'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12',
-    'Dropper Batch', 'Graduate / Other',
-  ];
-  const [exams, setExams] = useState<ExamType[]>(() => loadLocal('exams', DEFAULT_EXAMS));
-  const [classes, setClasses] = useState<string[]>(() => loadLocal('classes', DEFAULT_CLASSES));
+  // Curated catalog (see src/lib/examCatalog.ts): a single "Boards" option
+  // replaces the per-class CBSE splits, 12th-level entrances are limited to
+  // the ones students actually sit, and "Other" is the admin-extensible slot.
+  const DEFAULT_EXAMS: ExamType[] = DEFAULT_EXAM_CATALOG;
+  // B2 (extended): every school class is selectable — Class 1 through 12 —
+  // plus Dropper/Graduate (institution batches keep whatever the admin
+  // configures). Loaded catalogs merge ADDITIVELY with the defaults so old
+  // accounts also see the new options without losing admin-added entries.
+  const DEFAULT_CLASSES: string[] = DEFAULT_CLASS_CATALOG;
+  const [exams, setExams] = useState<ExamType[]>(() =>
+    mergeCatalogWithDefaults(loadLocal<ExamType[]>('exams', DEFAULT_EXAMS), DEFAULT_EXAMS)
+  );
+  const [classes, setClasses] = useState<string[]>(() =>
+    mergeCatalogWithDefaults(loadLocal<string[]>('classes', DEFAULT_CLASSES), DEFAULT_CLASSES)
+  );
 
   const addExam = (exam: string) => {
     const trimmed = exam.trim();
@@ -1095,7 +1266,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setChatMessages(loadLocal('chatMessages', INITIAL_CHAT_MESSAGES));
       setTests(loadLocal('tests', INITIAL_TESTS));
       setInstitution(loadLocal('institution', INITIAL_INSTITUTION));
-      setCurrentExam(loadLocal<ExamType>('currentExam', 'JEE Main'));
+      setCurrentExamState(loadLocal<ExamType>('currentExam', 'JEE Main'));
       setActiveChannelId(loadLocal<string>('activeChannelId', 'chan_stu_tch_phy'));
     } else {
       // Real user: strictly isolate mock data!
@@ -1115,7 +1286,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // switching accounts kept the PREVIOUS student's exam and open channel in
       // state, and the save effects below wrote them into the new account's
       // bucket on the first render.
-      setCurrentExam(loadLocal<ExamType>(`currentExam_${currentUser.id}`, 'JEE Main'));
+      // The profile's exam wins over the device key (raw setter: this is a
+      // re-read, not a user choice, so it must never write back to the profile).
+      setCurrentExamState(
+        (currentUser.role === 'student' && (currentUser.targetExam as ExamType)) ||
+          loadLocal<ExamType>(`currentExam_${currentUser.id}`, 'JEE Main')
+      );
       setActiveChannelId(loadLocal<string>(`activeChannelId_${currentUser.id}`, 'chan_stu_tch_phy'));
       // Clear the preselected demo channel unless it is one this user actually
       // owns, so a new account opens the chat on a clean empty state.
@@ -1152,7 +1328,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // Syllabus: the chapter/topic structure is shared curriculum and stays,
       // but any progress on it belongs to whoever earned it. A fresh account
       // (empty bucket) starts at 0%; a returning account keeps its completions.
-      setSyllabus(loadLocal<SyllabusChapter[]>(`syllabus_${currentUser.id}`, resetSyllabusProgress(INITIAL_SYLLABUS)));
+      setSyllabus(loadLocal<SyllabusChapter[]>(`syllabus_${currentUser.id}`, [] as SyllabusChapter[]));
 
       // Scoped institution representation
       //
@@ -1171,10 +1347,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (savedInstitution && savedInstitution.id === instId) {
           setInstitution(normalizeInstitution(savedInstitution, EMPTY_INSTITUTION));
         } else {
+          const parked = loadLocal<{ type?: Institution['type']; city?: string; establishedYear?: number } | null>(
+            `pendingInstitution_${String(currentUser.email || '').toLowerCase()}`,
+            null
+          );
           setInstitution({
             id: instId,
             name: currentUser.institutionName || '',
-            type: 'School',
+            type: parked?.type || 'School',
             // The code an admin shares with students MUST be the one the scoping
             // filters compare against (`profiles.institution_id`). It used to be
             // a hash of the uid, which looked like a real Org ID but matched
@@ -1186,7 +1366,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             // No borrowed stock photo: an institution with no logo renders the
             // Building2 placeholder instead of a fake building.
             logo: '',
-            city: currentUser.city || '',
+            city: currentUser.city || parked?.city || '',
             contactEmail: currentUser.email,
             contactPhone: currentUser.phone || '',
             // A brand-new institution is EMPTY. It used to claim 1 student,
@@ -1194,7 +1374,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             // the sidebar, the banner and the tabs show three different counts.
             totalStudents: 0,
             totalTeachers: 0,
-            establishedYear: 0,
+            establishedYear: parked?.establishedYear || 0,
             batches: [],
             teachers: [],
             enrolledStudents: [],
@@ -1258,6 +1438,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (isDemoUser(currentUser)) saveLocal('currentExam', currentExam);
     else if (currentUser?.id) saveLocal(`currentExam_${currentUser.id}`, currentExam);
   }, [currentExam, currentUser.id, accountDataReady]);
+
+  // Profile is the source of truth for the exam: a student's targetExam (or,
+  // for an enrolled student, the batch's exam) becomes the working exam the
+  // moment the profile is known — no second "pick your exam" anywhere.
+  useEffect(() => {
+    if (!currentUser?.id || currentUser.role !== 'student') return;
+    let fromProfile: string | undefined = currentUser.targetExam;
+    if (!fromProfile && currentUser.institutionId) {
+      const enrolled = institution?.enrolledStudents?.find(
+        (e) => e.studentId === currentUser.schoolConnectId
+      );
+      const batch = enrolled ? institution?.batches?.find((b) => b.id === enrolled.batchId) : undefined;
+      fromProfile = batch?.targetExam;
+    }
+    if (!fromProfile) return;
+    const next = fromProfile as ExamType;
+    // Functional form: runs after the account-isolation re-read above, so the
+    // profile value is what survives regardless of what the device key held.
+    setCurrentExamState((prev) => (prev === next ? prev : next));
+  }, [currentUser.id, currentUser.role, currentUser.targetExam, currentUser.schoolConnectId, currentUser.institutionId, institution?.enrolledStudents, institution?.batches]);
   useEffect(() => {
     if (!accountDataReady) return;
     // Per-account key for real users: the shared `institution` key belongs to
@@ -1379,8 +1579,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Write-through to the real backend (Supabase) whenever data changes. These are
   // fire-and-forget — localStorage remains the instant render cache and Supabase
   // is the durable store, so the two stay in sync across devices.
+  // FIX: Demo accounts must NEVER write their seeded rows to Supabase — otherwise
+  // those rows become "real" data for every user (the 57 students / 8 questions bug).
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, a fresh boot with no signed-in user would attempt upserts
     // that RLS rejects (new row violates row-level security policy), flooding
@@ -1391,6 +1594,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, tests, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, a fresh boot with no signed-in user would attempt upserts
     // that RLS rejects (new row violates row-level security policy), flooding
@@ -1407,6 +1611,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
@@ -1416,6 +1621,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, testAttempts, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
@@ -1425,6 +1631,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, bookmarks, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
@@ -1434,6 +1641,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, dailyGoals, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, the initial demo profile would be upserted on every boot,
     // causing RLS rejects since the demo profile has no owning user.
@@ -1493,6 +1701,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     hashes: new Map(),
   });
   useEffect(() => {
+    if (isDemoUser(currentUser)) return;
     if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || currentUser.profileHydrationPending) return;
     const seq = ++chatWriteSeqRef.current;
     let cancelled = false;
@@ -1683,7 +1892,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // --- Sync the remaining collections that were localStorage-only (issue #1) ---
   // marketplaceItems: ensure each row carries the author id for RLS ownership.
+  // FIX: Demo data must never reach Supabase
   useEffect(() => {
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
@@ -1716,6 +1927,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
   }, [institution, currentUser, isAuthenticated]);
   useEffect(() => {
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
@@ -2090,9 +2302,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (testsDb.length) setTests(testsDb as Test[]);
           if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
           if (marketplaceDb.length) setMarketplaceItems(marketplaceDb as unknown as ResourceItem[]);
-          if (examsDb.length) setExams(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[]);
-          if (classesDb.length) setClasses(classesDb.map((r: unknown) => (r as { label: string }).label));
-          if (institutionDb.length) setInstitution(normalizeInstitution(institutionDb[0], institution));
+          if (examsDb.length) setExams(mergeCatalogWithDefaults(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[], DEFAULT_EXAMS));
+          if (classesDb.length) setClasses(mergeCatalogWithDefaults(classesDb.map((r: unknown) => (r as { label: string }).label), DEFAULT_CLASSES));
+          if (institutionDb.length) setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
           if (ssrDb.length) setStudentSyllabusRecords(ssrDb as StudentSyllabusProgress[]);
         } else {
           // Real user mode: strictly enforce role- and organization-scoped boundaries.
@@ -2105,12 +2317,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const scopedMarketplace = filterScopedMarketplace(marketplaceDb as unknown as ResourceItem[], currentUser);
           setMarketplaceItems(scopedMarketplace);
 
-          if (examsDb.length) setExams(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[]);
-          if (classesDb.length) setClasses(classesDb.map((r: unknown) => (r as { label: string }).label));
+          if (examsDb.length) setExams(mergeCatalogWithDefaults(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[], DEFAULT_EXAMS));
+          if (classesDb.length) setClasses(mergeCatalogWithDefaults(classesDb.map((r: unknown) => (r as { label: string }).label), DEFAULT_CLASSES));
 
           // Set real organization details if available from the backend
           if (institutionDb.length && currentUser.institutionId) {
-            setInstitution(normalizeInstitution(institutionDb[0], institution));
+            setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
           }
 
           const scopedSsr = filterScopedSyllabusRecords(ssrDb as StudentSyllabusProgress[], currentUser);
@@ -2890,6 +3102,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [isAuthenticated, needsOnboarding, currentUser.role, currentView, setCurrentView]);
 
+  // Institute Discovery: ask the server, once per signed-in identity, whether
+  // this account holds the platform-admin capability. Failures stay silent and
+  // keep the flag false — the capability is invisible-by-default, and every
+  // admin API re-verifies regardless of what this UI flag says.
+  React.useEffect(() => {
+    if (!isAuthenticated || !currentUser?.id) {
+      setPlatformAdmin(false);
+      return;
+    }
+    let alive = true;
+    fetchPlatformAdminStatus({ id: currentUser.id, email: currentUser.email })
+      .then((isAdmin) => {
+        if (alive) setPlatformAdmin(isAdmin);
+      })
+      .catch(() => {
+        if (alive) setPlatformAdmin(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [isAuthenticated, currentUser?.id, currentUser?.email]);
+
   // B3: the name to show when a parent/teacher screen refers to "the child".
   // Derived from the linked child directory; falls back to the signed-in user so
   // nothing renders a hardcoded demo name.
@@ -3312,6 +3546,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const registerAccount = async (payload: SignupPayload): Promise<AuthResult> => {
     const result = await signup(payload);
+    // Institution basics typed at sign-up (type / city / established year) are
+    // parked per e-mail: the institution record itself is only scaffolded once
+    // the admin is signed in (after confirmation), see the DATA ISOLATION effect.
+    if (result.ok && payload.role === 'institution_admin') {
+      saveLocal(`pendingInstitution_${payload.email.trim().toLowerCase()}`, {
+        type: payload.institutionType,
+        city: payload.city?.trim() || undefined,
+        establishedYear: payload.establishedYear,
+      });
+    }
 
     if (result.ok && result.user) {
       applyAuthResult(result);
@@ -3336,7 +3580,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         role: payload.role,
         accountType: payload.accountType,
         targetExam: (payload.targetExam || prev.targetExam) as ExamType,
+        standardClass: payload.standardClass || prev.standardClass,
         institutionName: payload.institutionName,
+        subject: payload.subject || prev.subject,
+        qualifications: payload.qualifications || prev.qualifications,
+        experience: payload.experience || prev.experience,
+        designation: payload.designation || prev.designation,
+        city: payload.city || prev.city,
         schoolConnectId: `SC-${roleCode}-0000`,
       }));
       setIsAuthenticated(false);
@@ -3665,7 +3915,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setTestAttempts([]);
     setBookmarks([]);
     setDailyGoals([]);
-    setSyllabus(resetSyllabusProgress(INITIAL_SYLLABUS));
+    setSyllabus([] as SyllabusChapter[]);
     setQuestions([]);
     setMarketplaceItems([]);
     setChannels([]);
@@ -4144,9 +4394,116 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id, currentUser.role, currentUser.notificationPrefs, testAttempts, childMirror, chatMessages, channels]);
 
-  // Real enrollment: the student ID is verified against a real profile,
-  // duplicates are rejected, and one roster row is written (plus the legacy
-  // counters). The roster syncs to Supabase via the institution effect below.
+  // ─── Institution ↔ student affiliation helpers (approval-gated) ──────────
+  //
+  // NOTHING links instantly any more. Admin "Add Student" sends an INVITE the
+  // student must accept; a student's join request stays PENDING until an
+  // admin approves it. These helpers carry the shared machinery for both
+  // directions (validation, snapshots, cross-profile stamping).
+
+  const refreshInstitutionLinks = async (): Promise<{ ok: boolean; message: string }> => {
+    if (getStorageModeFromConfig() === 'supabase') {
+      const result = await institutionLinkPost('/api/institution-link/refresh', {}, currentUser as unknown as Record<string, unknown>);
+      if (!result.ok) return result;
+      const p = result.profile;
+      if (p) updateUserProfile({ institutionId: p.institution_id || undefined, institutionName: p.institution_name || undefined,
+        enrolledBatches: p.enrolled_batches || [], sentInstitutionRequest: p.sent_institution_request,
+        incomingInstitutionInvites: p.incoming_institution_invites || [] });
+      if (result.institution) {
+        const row = Object.fromEntries(Object.entries(result.institution).map(([k,v]) => [k.replace(/_([a-z])/g, (_, c) => c.toUpperCase()), v]));
+        setInstitution(normalizeInstitution({ ...row, id: p.institution_id || `inst_${currentUser.id}` }, institution));
+      }
+      return result;
+    }
+    const p = findLocalProfileById(currentUser.id);
+    if (p) updateUserProfile({ institutionId: p.institutionId, institutionName: p.institutionName, enrolledBatches: p.enrolledBatches,
+      sentInstitutionRequest: p.sentInstitutionRequest, incomingInstitutionInvites: p.incomingInstitutionInvites });
+    if (currentUser.role === 'institution_admin') {
+      const inst = readLocalInstitutionById(institution.id);
+      if (inst) setInstitution(inst);
+    }
+    return { ok: true, message: 'Status refreshed.' };
+  };
+
+  /** Snapshot of a student used to render the admin's approval decision.
+   * Deliberately identity + fit only — never scores/attempts/chats. */
+  const buildStudentSnapshot = (p: Partial<UserProfile>): Partial<InstitutionLinkRequest> => ({
+    studentName: p.name,
+    studentSchoolConnectId: p.schoolConnectId,
+    studentClass: p.standardClass,
+    studentTargetExam: p.targetExam,
+    studentCity: p.city,
+    studentAvatar: p.avatar,
+    studentAttemptYear: p.attemptYear,
+    studentAttemptStatus: p.attemptStatus,
+    studentMemberSince: p.createdAt,
+    studentMaskedEmail: p.email?.replace(/^(.).*(@.*)$/, "$1***$2"),
+  });
+
+  /**
+   * Finalize an enrollment once EITHER side has approved: write the roster
+   * row (this admin's own institution record) and stamp the student's
+   * profile. In Supabase mode the cross-profile stamp goes through the
+   * existing service-role enroll endpoint; locally we patch the registry.
+   */
+  const finalizeStudentEnrollment = async (
+    req: InstitutionLinkRequest,
+    batchId?: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    const cleanId = (req.studentSchoolConnectId || '').toUpperCase();
+    if (!cleanId) return { ok: false, message: 'This request is missing the student ID.' };
+    const freshStudent = req.studentId ? findLocalProfileById(req.studentId) : null;
+    if (!freshStudent || freshStudent.sentInstitutionRequest?.id !== req.id || freshStudent.sentInstitutionRequest.status !== 'pending') return { ok: false, message: 'Request no longer pending. Refresh status.' };
+    if (freshStudent.institutionId && freshStudent.institutionId !== 'indep') return { ok: false, message: 'Student is already linked.' };
+    const roster = institution.enrolledStudents || [];
+    if (roster.find((r) => (r.studentId || '').toUpperCase() === cleanId)) {
+      return { ok: false, message: `${cleanId} is already enrolled.` };
+    }
+    const batch = institution.batches.find((b) => b.id === (batchId || req.batchId));
+    const record: EnrolledStudent = {
+      studentId: cleanId,
+      studentName: req.studentName || cleanId,
+      batchId: batch?.id || '',
+      batchName: batch?.name,
+      enrolledAt: new Date().toISOString(),
+    };
+    const prev = readLocalInstitutionById(institution.id) || institution;
+    const next = {
+      ...prev,
+      enrolledStudents: [...(prev.enrolledStudents || []), record],
+      totalStudents: (prev.enrolledStudents || []).length + 1,
+      batches: batch
+        ? prev.batches.map((b) =>
+            b.id === batch.id ? { ...b, studentCount: b.studentCount + 1 } : b
+          )
+        : prev.batches,
+      joinRequests: (prev.joinRequests || []).filter((r) => r.id !== req.id),
+      pendingInvites: (prev.pendingInvites || []).filter((r) => r.id !== req.id),
+    };
+    if (!writeLocalInstitution(institution.id, next)) return { ok: false, message: 'Could not save enrollment. Please retry.' };
+    setInstitution(next);
+
+    if (req.studentId) {
+      const local = findLocalProfileById(req.studentId);
+      if (local) patchLocalProfileById(req.studentId, {
+        institutionId: institution.id, institutionName: institution.name,
+        enrolledBatches: batch ? [batch.id] : [], sentInstitutionRequest: null,
+        incomingInstitutionInvites: (local.incomingInstitutionInvites || []).filter(i => i.id !== req.id),
+      });
+    }
+
+    logAdminAction('add_student', 'institution_profile', institution.id, undefined, record, currentUser.id, currentUser.role);
+    return {
+      ok: true,
+      message: `✅ ${record.studentName} (${cleanId}) joined${batch ? ` ${batch.name}` : ' your institution'}.`,
+    };
+  };
+
+  /**
+   * ADMIN → STUDENT (invite direction). "Add Student" no longer links
+   * instantly: it verifies the ID, then sends an enrollment INVITE that stays
+   * pending until the student accepts it from their dashboard.
+   */
   const addStudentToInstitution = async (
     studentId: string,
     batchId: string
@@ -4156,12 +4513,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { ok: false, message: 'Only an institution admin can enroll students.' };
     }
     const cleanId = studentId.trim().toUpperCase();
-    // Role gate: the router now hides the institution portal from other roles,
-    // but this function is also reachable from the context itself, so it must
-    // refuse on its own — a teacher must never write to a school's roster.
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can enrol students.' };
-    }
     const batch = institution.batches.find((b) => b.id === batchId);
     if (!batch) return { ok: false, message: 'Please choose a valid batch first.' };
     const roster = institution.enrolledStudents || [];
@@ -4170,13 +4521,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const where = dupe.batchName || dupe.batchId;
       return { ok: false, message: `${cleanId} is already enrolled (${where}).` };
     }
+    const alreadyInvited = (institution.pendingInvites || []).some(
+      (i) => (i.studentSchoolConnectId || '').toUpperCase() === cleanId && i.status === 'pending'
+    );
+    if (alreadyInvited) {
+      return { ok: false, message: `Invite already sent to ${cleanId} — waiting for them to accept.` };
+    }
 
     // Verify the student exists. Local mode checks the on-device registry;
-    // demo sessions may also enroll from the showcase directory; Supabase
-    // mode checks the real profiles table.
+    // Supabase mode checks the real profiles table.
     let studentName: string | null = null;
-    /** The student's own account id — needed to stamp their profile below. */
+    /** The student's own account id — needed to deliver the invite. */
     let studentUid: string | null = null;
+    let studentProfile: Partial<UserProfile> = {};
     if (getStorageModeFromConfig() === 'supabase') {
       const hit = await findProfileBySchoolConnectId(cleanId);
       if (!hit) return { ok: false, message: `No account found with ID ${cleanId}.` };
@@ -4185,6 +4542,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       studentName = hit.name;
       studentUid = (hit as { id?: string }).id || null;
+      studentProfile = hit as Partial<UserProfile>;
     } else {
       const local = findLocalProfileBySchoolConnectId(cleanId);
       if (local) {
@@ -4193,72 +4551,386 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
         studentName = local.name;
         studentUid = local.id;
+        studentProfile = local;
+        if (local.institutionId && local.institutionId !== 'indep') {
+          return { ok: false, message: `${cleanId} is already part of your institution.` };
+        }
       } else if (isDemoUser(currentUser)) {
         const dirHit =
           CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === cleanId)?.name ||
           STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === cleanId)?.studentName;
         if (!dirHit) return { ok: false, message: `No account found with ID ${cleanId}.` };
-        studentName = dirHit;
+        return {
+          ok: false,
+          message: `${dirHit} is a showcase student — invites need a real registered account that can accept them.`,
+        };
       } else {
         return { ok: false, message: `No account found with ID ${cleanId}. The student must register on this device first.` };
       }
     }
 
-    const record: EnrolledStudent = {
-      studentId: cleanId,
-      studentName: studentName || cleanId,
+    const invite: InstitutionLinkRequest = {
+      id: `inv_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+      studentId: studentUid || undefined,
+      ...buildStudentSnapshot(studentProfile),
+      institutionId: institution.id,
+      institutionCode: institution.schoolConnectId,
+      institutionName: institution.name,
+      institutionCity: institution.city,
+      institutionType: institution.type,
+      institutionBatchCount: institution.batches.length,
+      institutionStudentCount: (institution.enrolledStudents || []).length,
+      adminId: currentUser.id,
+      adminName: currentUser.name,
       batchId: batch.id,
       batchName: batch.name,
-      enrolledAt: new Date().toISOString(),
+      requestedAt: new Date().toISOString(),
+      status: 'pending',
     };
-    setInstitution((prev) => ({
-      ...prev,
-      enrolledStudents: [...(prev.enrolledStudents || []), record],
-      totalStudents: (prev.enrolledStudents || []).length + 1,
-      batches: prev.batches.map((b) =>
-        b.id === batchId ? { ...b, studentCount: b.studentCount + 1 } : b
-      ),
-    }));
 
-    // --- Stamp the STUDENT's profile with this institution -------------------
-    // The roster row above is only half of the link. Every campus number
-    // (accuracy, tests taken, "Appeared", campus average, top score) is derived
-    // from attempts, and an attempt only reaches an admin when the author's
-    // `profiles.institution_id` equals the admin's — both in the database
-    // (`attempt_select_staff`, migration 016) and in the client twin
-    // (`filterScopedAttempts`). Without this write the roster filled up but
-    // every analytics cell stayed "—" / 0 forever.
-    try {
-      if (getStorageModeFromConfig() === 'supabase') {
-        // Cross-profile write: RLS keeps every `profiles` row owner-only, so it
-        // goes through the server's service role (same shape as parent-link).
-        const res = await enrollStudentOnServer(
-          cleanId,
-          institution.id,
-          batch.id,
-          currentUser as unknown as Record<string, unknown>
-        );
-        if (!res.ok) {
-          console.warn('[institution] could not link the student profile:', res.message);
-        }
-      } else if (studentUid) {
-        // Local mode: patch the on-device account registry directly.
-        const local = findLocalProfileById(studentUid);
-        const batches = local?.enrolledBatches || [];
+    if (getStorageModeFromConfig() === 'supabase') {
+      // Cross-profile write: the invite lands on the STUDENT's row, which RLS
+      // keeps owner-only — so it goes through the service-role endpoint.
+      const res = await inviteStudentOnServer(
+        currentUser.id,
+        cleanId,
+        invite as unknown as Record<string, unknown>,
+        currentUser as unknown as Record<string, unknown>
+      );
+      if (!res.ok) return { ok: false, message: res.message };
+      await refreshInstitutionLinks();
+      return res;
+    } else if (studentUid) {
+      const local = findLocalProfileById(studentUid);
+      if (local) {
         patchLocalProfileById(studentUid, {
-          institutionId: institution.id,
-          enrolledBatches: batches.includes(batch.id) ? batches : [...batches, batch.id],
+          incomingInstitutionInvites: [...(local.incomingInstitutionInvites || []), invite],
         });
       }
-    } catch {
-      // Never fail the enrollment because the mirror write could not run — the
-      // roster row is already written and the admin can retry the sync later.
     }
 
-    // Mirror of `remove_student` in the audit trail — an enrollment is the most
-    // consequential thing an admin does, and it used to leave no trace.
-    logAdminAction('add_student', 'institution_profile', institution.id, undefined, record, currentUser.id, currentUser.role);
-    return { ok: true, message: `Enrolled ${record.studentName} (${cleanId}) into ${batch.name}.` };
+    setInstitution((prev) => ({
+      ...prev,
+      pendingInvites: [...(prev.pendingInvites || []), invite],
+    }));
+    logAdminAction('invite_student', 'institution_profile', institution.id, undefined, invite, currentUser.id, currentUser.role);
+    return {
+      ok: true,
+      message: `⏳ Invite sent to ${studentName || cleanId} (${cleanId}) for ${batch.name} — they join once they accept it.`,
+    };
+  };
+
+  /**
+   * Resolve an institution code to a real institution before anything is
+   * filed — a typo must never silently "link" a student to nothing.
+   * Local mode scans this device's institution records; Supabase mode asks
+   * the join-request endpoint to resolve it (it validates anyway).
+   */
+  const lookupInstitutionByCode = async (
+    code: string
+  ): Promise<{ ok: boolean; institutionName?: string; message: string }> => {
+    const cleanCode = code.trim().toUpperCase();
+    if (!/^SC-INS-\d{3,6}$/.test(cleanCode)) {
+      return { ok: false, message: 'That does not look like a School-Connect institution ID (format: SC-INS-1234).' };
+    }
+    if (getStorageModeFromConfig() === 'supabase') {
+      return institutionLinkPost('/api/institution-link/lookup', { institutionCode: cleanCode }, currentUser as unknown as Record<string, unknown>);
+    }
+    const hit = findLocalInstitutionByCode(cleanCode);
+    if (!hit) {
+      return { ok: false, message: `No institution found with ID ${cleanCode}. Ask your admin for the exact code shown in their Campus console.` };
+    }
+    return { ok: true, institutionName: hit.name || cleanCode, message: `Found: ${hit.name}` };
+  };
+
+  /**
+   * STUDENT → INSTITUTION (join-request direction). Files a PENDING request;
+   * the student stays independent until an admin approves it.
+   */
+  const requestInstitutionLink = async (
+    code: string,
+    note?: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    if (currentUser.role !== 'student') {
+      return { ok: false, message: 'Only a student account can join an institution.' };
+    }
+    if (currentUser.institutionId && currentUser.institutionId !== 'indep') {
+      return { ok: false, message: 'You are already linked to an institution. Unlink it first to join a different one.' };
+    }
+    const cleanCode = code.trim().toUpperCase();
+    if (!/^SC-INS-\d{3,6}$/.test(cleanCode)) {
+      return { ok: false, message: 'That does not look like a School-Connect institution ID (format: SC-INS-1234).' };
+    }
+    const pending = currentUser.sentInstitutionRequest;
+    if (pending && pending.status === 'pending') {
+      return { ok: false, message: `You already have a request waiting with ${pending.institutionName || 'an institution'}.` };
+    }
+
+    const cleanNote = (note || '').trim().slice(0, 140);
+    const base: InstitutionLinkRequest = {
+      id: `jreq_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+      studentId: currentUser.id,
+      ...buildStudentSnapshot(currentUser),
+      studentName: currentUser.name,
+      studentSchoolConnectId: currentUser.schoolConnectId,
+      studentClass: currentUser.standardClass,
+      studentTargetExam: currentUser.targetExam,
+      studentCity: currentUser.city,
+      studentAvatar: currentUser.avatar,
+      studentNote: cleanNote || undefined,
+      institutionCode: cleanCode,
+      requestedAt: new Date().toISOString(),
+      status: 'pending',
+    };
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await requestInstitutionJoinOnServer(
+        cleanCode,
+        currentUser.id,
+        base as unknown as Record<string, unknown>,
+        currentUser as unknown as Record<string, unknown>
+      );
+      if (!res.ok) return { ok: false, message: res.message };
+      updateUserProfile({
+        sentInstitutionRequest: res.request || { ...base, institutionName: res.institutionName },
+      });
+      return {
+        ok: true,
+        message: `⏳ Request sent to ${res.institutionName || cleanCode} — you'll be linked once they approve it.`,
+      };
+    }
+
+    // Local mode: the institution record must exist ON THIS DEVICE.
+    const hit = findLocalInstitutionByCode(cleanCode);
+    if (!hit) {
+      return { ok: false, message: `No institution found with ID ${cleanCode}. Ask your admin for the exact code shown in their Campus console.` };
+    }
+    const adminUid = hit.__ownerUid as string | undefined;
+    const request: InstitutionLinkRequest = {
+      ...base,
+      institutionId: hit.id,
+      institutionName: hit.name,
+      institutionCity: hit.city,
+      institutionType: hit.type,
+      adminId: adminUid,
+    };
+    if (!writeLocalInstitutionJoinRequest(hit.id, request)) {
+      return { ok: false, message: 'Could not deliver the request to that institution record. Please retry.' };
+    }
+    updateUserProfile({ sentInstitutionRequest: request });
+    return {
+      ok: true,
+      message: `⏳ Request sent to ${hit.name} — you'll be linked once they approve it.`,
+    };
+  };
+
+  /** Student withdraws their pending join request — cleaned on both sides. */
+  const cancelInstitutionRequest = async (): Promise<{ ok: boolean; message: string }> => {
+    const req = currentUser.sentInstitutionRequest;
+    if (!req || req.status !== 'pending') {
+      return { ok: false, message: 'There is no pending request to cancel.' };
+    }
+    if (getStorageModeFromConfig() !== 'supabase') {
+      // Remove it from the institution's local record (if reachable).
+      if (req.institutionId) removeLocalInstitutionJoinRequest(req.institutionId, req.id);
+    }
+    if (getStorageModeFromConfig() === 'supabase') {
+      const result = await institutionLinkPost('/api/institution-link/cancel', {}, currentUser as unknown as Record<string, unknown>);
+      if (!result.ok) return result;
+    }
+    updateUserProfile({ sentInstitutionRequest: null });
+    return { ok: true, message: 'Request cancelled.' };
+  };
+
+  /** Student dismisses the "your request was declined" notice. */
+  const dismissRejectedInstitutionRequest = () => {
+    if (currentUser.sentInstitutionRequest && currentUser.sentInstitutionRequest.status !== 'pending') {
+      updateUserProfile({ sentInstitutionRequest: null });
+    }
+  };
+
+  /**
+   * STUDENT answers an admin's enrollment invite. Accept → the enrollment is
+   * finalized (roster + profile stamp); decline → both sides cleaned.
+   */
+  const respondToInstitutionInvite = async (
+    inviteId: string,
+    accept: boolean
+  ): Promise<{ ok: boolean; message: string }> => {
+    if (currentUser.role !== 'student') return { ok: false, message: 'Only the student can respond.' };
+    if (accept && currentUser.institutionId && currentUser.institutionId !== 'indep') return { ok: false, message: 'Already linked to an institution.' };
+    const invite = (currentUser.incomingInstitutionInvites || []).find((i) => i.id === inviteId);
+    if (!invite) return { ok: false, message: 'This invite no longer exists. It may already be handled.' };
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await respondInstitutionInviteOnServer(
+        currentUser.id,
+        inviteId,
+        accept,
+        currentUser as unknown as Record<string, unknown>
+      );
+      if (!res.ok) return { ok: false, message: res.message };
+      await refreshInstitutionLinks();
+      return res;
+    }
+
+    if (accept) {
+      // Local mode: finalize here — stamp own profile and write the admin's
+      // institution record (roster row), both via this device's storage.
+      const inst = invite.institutionId ? readLocalInstitutionById(invite.institutionId) : null;
+      const record: EnrolledStudent = {
+        studentId: (currentUser.schoolConnectId || '').toUpperCase(),
+        studentName: currentUser.name,
+        batchId: invite.batchId || '',
+        batchName: invite.batchName,
+        enrolledAt: new Date().toISOString(),
+      };
+      if (!inst) return { ok: false, message: 'Institution no longer exists.' };
+      if (!(inst.pendingInvites || []).some(i => i.id === inviteId)) return { ok: false, message: 'Invite was withdrawn.' };
+      if (currentUser.sentInstitutionRequest?.institutionId) removeLocalInstitutionJoinRequest(currentUser.sentInstitutionRequest.institutionId, currentUser.sentInstitutionRequest.id);
+      if (inst) {
+        if (currentUser.sentInstitutionRequest?.institutionId === inst.id) inst.joinRequests = (inst.joinRequests || []).filter(r => r.id !== currentUser.sentInstitutionRequest?.id);
+        const already = (inst.enrolledStudents || []).some(
+          (r) => (r.studentId || '').toUpperCase() === record.studentId
+        );
+        if (!already) {
+          const batch = (inst.batches || []).find((b) => b.id === invite.batchId);
+          const saved = writeLocalInstitution(inst.id, {
+            ...inst,
+            enrolledStudents: [...(inst.enrolledStudents || []), record],
+            totalStudents: (inst.enrolledStudents || []).length + 1,
+            batches: batch
+              ? inst.batches.map((b) => (b.id === batch.id ? { ...b, studentCount: b.studentCount + 1 } : b))
+              : inst.batches,
+            pendingInvites: (inst.pendingInvites || []).filter((i) => i.id !== inviteId),
+          });
+          if (!saved) return { ok: false, message: 'Could not save enrollment. Please retry.' };
+        }
+      }
+      updateUserProfile({
+        sentInstitutionRequest: null,
+        institutionId: invite.institutionId,
+        institutionName: invite.institutionName,
+        enrolledBatches: invite.batchId
+          ? Array.from(new Set([...(currentUser.enrolledBatches || []), invite.batchId]))
+          : currentUser.enrolledBatches,
+        incomingInstitutionInvites: (currentUser.incomingInstitutionInvites || []).filter((i) => i.id !== inviteId),
+      });
+      return { ok: true, message: `🎉 You are now enrolled at ${invite.institutionName || 'the institution'}!` };
+    }
+
+    // Decline — remove from own list and from the institution's pending list.
+    if (invite.institutionId) removeLocalInstitutionInvite(invite.institutionId, inviteId);
+    updateUserProfile({
+      incomingInstitutionInvites: (currentUser.incomingInstitutionInvites || []).filter((i) => i.id !== inviteId),
+    });
+    return { ok: true, message: 'Invite declined.' };
+  };
+
+  /** ADMIN approves a pending student join request. */
+  const approveStudentJoinRequest = async (
+    requestId: string,
+    batchId?: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institution admin can approve join requests.' };
+    }
+    const req = (institution.joinRequests || []).find((r) => r.id === requestId);
+    if (!req) return { ok: false, message: 'This request no longer exists. It may already be handled.' };
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      // Cross-profile stamp (student's institution_id) goes through the
+      // service-role endpoint; the roster row is written below client-side.
+      const res = await respondInstitutionJoinOnServer(
+        currentUser.id,
+        requestId,
+        true,
+        batchId,
+        institution.batches.find((b) => b.id === batchId)?.name,
+        currentUser as unknown as Record<string, unknown>
+      );
+      if (!res.ok) return { ok: false, message: res.message };
+      await refreshInstitutionLinks();
+      return res;
+    }
+
+    return finalizeStudentEnrollment(req, batchId);
+  };
+
+  /** ADMIN rejects a pending student join request. */
+  const rejectStudentJoinRequest = async (
+    requestId: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institution admin can reject join requests.' };
+    }
+    const req = (institution.joinRequests || []).find((r) => r.id === requestId);
+    if (!req) return { ok: false, message: 'This request no longer exists.' };
+
+    // Tell the student their request was declined (so the UI can say so).
+    try {
+      if (getStorageModeFromConfig() !== 'supabase' && req.studentId) {
+        const student = findLocalProfileById(req.studentId);
+        if (student?.sentInstitutionRequest?.id === req.id) {
+          patchLocalProfileById(req.studentId, {
+            sentInstitutionRequest: { ...student.sentInstitutionRequest, status: 'rejected', decidedAt: new Date().toISOString() },
+          });
+        }
+      }
+      // Supabase mode: the student re-reads their profile; the reject route
+      // marks their copy there.
+      if (getStorageModeFromConfig() === 'supabase') {
+        const res = await respondInstitutionJoinOnServer(
+          currentUser.id,
+          requestId,
+          false,
+          undefined,
+          undefined,
+          currentUser as unknown as Record<string, unknown>
+        );
+        if (!res.ok) return { ok: false, message: res.message };
+      }
+    } catch {
+      // The roster-side cleanup below still proceeds.
+    }
+
+    setInstitution((prev) => ({
+      ...prev,
+      joinRequests: (prev.joinRequests || []).filter((r) => r.id !== requestId),
+    }));
+    logAdminAction('reject_join_request', 'institution_profile', institution.id, req, undefined, currentUser.id, currentUser.role);
+    return { ok: true, message: `Request from ${req.studentName || 'the student'} declined.` };
+  };
+
+  /** ADMIN withdraws an enrollment invite they sent. */
+  const withdrawInstitutionInvite = async (
+    inviteId: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institution admin can withdraw invites.' };
+    }
+    const invite = (institution.pendingInvites || []).find((i) => i.id === inviteId);
+    if (!invite) return { ok: false, message: 'This invite no longer exists.' };
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      const result = await institutionLinkPost('/api/institution-link/withdraw', { inviteId }, currentUser as unknown as Record<string, unknown>);
+      if (!result.ok) return result;
+      await refreshInstitutionLinks();
+      return result;
+    }
+    if (getStorageModeFromConfig() !== 'supabase' && invite.studentId) {
+      const student = findLocalProfileById(invite.studentId);
+      if (student) {
+        patchLocalProfileById(invite.studentId, {
+          incomingInstitutionInvites: (student.incomingInstitutionInvites || []).filter((i) => i.id !== inviteId),
+        });
+      }
+    }
+    setInstitution((prev) => ({
+      ...prev,
+      pendingInvites: (prev.pendingInvites || []).filter((i) => i.id !== inviteId),
+    }));
+    return { ok: true, message: `Invite to ${invite.studentName || invite.studentSchoolConnectId || 'the student'} withdrawn.` };
   };
 
   /**
@@ -4609,6 +5281,50 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       currentUser.role
     );
     return true;
+  };
+
+  // Backend-less deployments: pull the bundled papers (JEE Main PYQ, NEET) into
+  // this device once per session so the Test Series / PYQ Explorer are not
+  // empty. The server only answers this route when it has no Supabase.
+  const localSeedDoneRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!isAuthenticated || !currentUser?.id || getStorageModeFromConfig() !== 'local') return;
+    if (typeof fetch !== 'function' || localSeedDoneRef.current === currentUser.id) return;
+    localSeedDoneRef.current = currentUser.id;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/question-banks/local-seed');
+        if (!res.ok) return;
+        const data = (await res.json()) as { ok?: boolean; tests?: Test[]; questions?: Question[] };
+        const tests = Array.isArray(data?.tests) ? data.tests.filter((t) => t && typeof t.id === 'string' && Array.isArray(t.questions)) : [];
+        const questions = Array.isArray(data?.questions) ? data.questions.filter((q) => q && typeof q.id === 'string' && typeof q.questionText === 'string') : [];
+        if (cancelled || data?.ok !== true || (!tests.length && !questions.length)) return;
+        importQuestionBank({ tests, questions });
+      } catch {
+        /* offline or not a backend-less deployment — nothing to seed */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, currentUser?.id]);
+
+  const importQuestionBank = (payload: { tests: Test[]; questions: Question[] }) => {
+    const incomingTests = Array.isArray(payload?.tests) ? payload.tests : [];
+    const incomingQuestions = Array.isArray(payload?.questions) ? payload.questions : [];
+    if (incomingQuestions.length) {
+      const ids = new Set(incomingQuestions.map((q) => q.id));
+      setQuestions((prev) => [...incomingQuestions, ...prev.filter((q) => !ids.has(q.id))]);
+    }
+    if (incomingTests.length) {
+      const ids = new Set(incomingTests.map((t) => t.id));
+      // Platform content: public, no institution — the same shape the server
+      // writes, so `filterScopedTests` keeps it for every role.
+      const owned = incomingTests.map((t) => ({ ...t, isPublic: true, institutionId: undefined }));
+      setTests((prev) => [...owned, ...prev.filter((t) => !ids.has(t.id))]);
+    }
   };
 
   // Create a new test (teacher/institution). Adds to the shared test list so it
@@ -6501,6 +7217,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         isAuthLoading,
         isAuthenticated,
         sessionBacking,
+        platformAdmin,
         isSessionDegraded,
         retrySessionUpgrade,
         registerAccount,
@@ -6534,6 +7251,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         removeStudentFromInstitution,
         moveStudentToBatch,
         logInstitutionEvent,
+        refreshInstitutionLinks,
+        lookupInstitutionByCode,
+        requestInstitutionLink,
+        cancelInstitutionRequest,
+        dismissRejectedInstitutionRequest,
+        respondToInstitutionInvite,
+        approveStudentJoinRequest,
+        rejectStudentJoinRequest,
+        withdrawInstitutionInvite,
         tests: accountDataReady ? tests : [],
         activeTest,
         startCBTTest,
@@ -6547,6 +7273,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addNewQuestion,
         updateQuestion,
         deleteQuestion,
+        importQuestionBank,
         createTest,
         deleteTest,
         updateTest,

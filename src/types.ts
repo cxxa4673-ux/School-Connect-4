@@ -3,15 +3,18 @@ export type UserRole = 'student' | 'parent' | 'teacher' | 'institution_admin';
 export type AccountType = 'independent' | 'institution';
 
 export type ExamType =
+  | 'Boards'
   | 'JEE Main'
   | 'JEE Advanced'
   | 'NEET UG'
+  | 'CUET UG'
   | 'SSC CGL'
   | 'UPSC CSE'
   | 'CBSE Class 12'
   | 'CBSE Class 11'
   | 'CBSE Class 10'
-  | 'NDA / CDS';
+  | 'NDA / CDS'
+  | 'Other';
 
 export type SubjectName =
   | 'Physics'
@@ -35,6 +38,54 @@ export interface ChildLinkRequest {
   childName?: string; // parent side: stamped on accept so the parent sees WHO linked
   requestedAt?: string;
   status?: 'pending' | 'accepted' | 'rejected';
+}
+
+/**
+ * A pending institution↔student affiliation. Used BOTH directions:
+ *
+ *  • Student → institution ("join request"): the student files it from their
+ *    profile; it stays `pending` on the institution's `joinRequests` list
+ *    until an admin approves or rejects it. Nothing is linked before that.
+ *  • Institution → student ("enrollment invite"): an admin invites a student
+ *    by School-Connect ID; it stays `pending` on the student's
+ *    `incomingInstitutionInvites` list until the student accepts or declines.
+ *
+ * Only the snapshot fields needed to RENDER the decision are carried here —
+ * scores, attempts, chats and syllabus progress are deliberately NOT part of
+ * a pending request (they only become visible after approval).
+ */
+export interface InstitutionLinkRequest {
+  id: string;
+  /** Student snapshot (identity + academic fit, nothing more). */
+  studentId?: string; // student's account uid
+  studentName?: string;
+  studentSchoolConnectId?: string;
+  studentClass?: string; // e.g. "Class 12"
+  studentTargetExam?: ExamType;
+  studentCity?: string;
+  studentAttemptYear?: string;
+  studentAttemptStatus?: string;
+  studentMemberSince?: string;
+  studentMaskedEmail?: string;
+  institutionBatchCount?: number;
+  institutionStudentCount?: number;
+  studentAvatar?: string;
+  /** Free-text note the student attaches to a join request (~140 chars). */
+  studentNote?: string;
+  /** Institution side. */
+  institutionId?: string; // join key stamped on approval (institution.id)
+  institutionCode?: string; // SC-INS-xxxx
+  institutionName?: string;
+  institutionCity?: string;
+  institutionType?: string;
+  adminId?: string; // inviting admin's uid (invite direction)
+  adminName?: string;
+  /** Batch chosen by the admin (invite) or at approval time (join request). */
+  batchId?: string;
+  batchName?: string;
+  requestedAt?: string;
+  decidedAt?: string;
+  status?: 'pending' | 'approved' | 'rejected' | 'cancelled';
 }
 
 export interface UserProfile {
@@ -65,7 +116,8 @@ export interface UserProfile {
   department?: string;
   designation?: string;
   availability?: string;
-  attemptYear?: string; // e.g. "1st attempt" / "Dropper"
+  attemptYear?: string; // Target exam year, e.g. "2027"
+  attemptStatus?: string; // Optional: First attempt / Repeat attempt / Dropper
   relationship?: ParentRelationship;
   notificationPrefs?: Record<string, boolean>;
   purchasedItems?: string[]; // marketplace item ids a student bought
@@ -73,6 +125,14 @@ export interface UserProfile {
   profileHydrationPending?: boolean;
   sentChildRequests?: ChildLinkRequest[]; // parent → child
   incomingChildRequests?: ChildLinkRequest[]; // student side: parents who asked to link
+  /**
+   * Student → institution join request the student filed, still waiting for an
+   * admin's decision. `null`/absent means no pending request. A `rejected`
+   * status survives until the student dismisses it, so the UI can say so.
+   */
+  sentInstitutionRequest?: InstitutionLinkRequest | null;
+  /** Institution → student enrollment invites waiting for THIS student's call. */
+  incomingInstitutionInvites?: InstitutionLinkRequest[];
 }
 
 export interface Institution {
@@ -102,7 +162,117 @@ export interface Institution {
    * name, so a real institution's Faculty tab rendered empty).
    */
   enrolledTeachers?: EnrolledTeacher[];
+  /**
+   * ── Institute Discovery (migration 032) ──────────────────────────────────
+   * Fields the admin fills in the dashboard's "Public Profile" tab so the
+   * institute can appear in the student-facing directory. Everything except
+   * these five blocks was ALREADY collected (name, type, city, contacts, logo,
+   * batches, faculty) — the public layer only re-publishes it.
+   */
+  /** District + state complete the location line the directory searches on. */
+  district?: string;
+  state?: string;
+  /** Street-level address parents need to actually find the campus. */
+  fullAddress?: string;
+  /** 2–3 line description the admin writes for the profile's About tab. */
+  about?: string;
+  /** Comma-separated facilities list (library, doubt counter, transport…). */
+  facilities?: string[];
+  /** Comma-separated results / achievements shown on the profile. */
+  results?: string[];
+  /** Public listing lifecycle — see InstitutionListingStatus. */
+  listingStatus?: InstitutionListingStatus;
+  /** Rejection reason (or an approval note) written by the platform admin. */
+  listingNote?: string;
+  /** When the admin last asked for a Go-Live review (ISO timestamp). */
+  listingSubmittedAt?: string;
+  /** When the platform admin last approved/rejected (ISO timestamp). */
+  listingReviewedAt?: string;
+  /** Platform admin ne isse directory me FEATURED kiya (top pe dikhta hai). */
+  featured?: boolean;
+  /**
+   * Student → institution join requests waiting for this admin's decision.
+   * Rendered in the Campus console's "Join Requests" panel; a request only
+   * becomes a roster row when an admin approves it here.
+   */
+  joinRequests?: InstitutionLinkRequest[];
+  /**
+   * Institution → student enrollment invites this admin has sent, kept until
+   * the student accepts/declines so the console can show their status and let
+   * the admin withdraw one.
+   */
+  pendingInvites?: InstitutionLinkRequest[];
 }
+
+/** One student/parent "let me in" request filed from a public profile page. */
+export interface InstitutionJoinRequest {
+  id: string;
+  institutionId: string; // the institution_profile row id (= admin's uid)
+  institutionScId: string; // the institute's public SC-INS-… id
+  institutionName: string;
+  studentId: string; // requesting account's uid
+  studentScId: string; // requester's SC-STU-…
+  studentName: string;
+  studentRole: 'student' | 'parent';
+  standardClass?: string;
+  targetExam?: string;
+  message?: string;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt: string;
+  respondedAt?: string;
+}
+
+/** A verified (enrolled) student/parent review on a public institute profile. */
+export interface InstitutionReview {
+  id: string;
+  institutionId: string;
+  authorId: string;
+  authorName: string;
+  authorRole: 'student' | 'parent';
+  authorClass?: string;
+  rating: number; // 1..5
+  text: string;
+  createdAt: string;
+}
+
+/**
+ * What the PUBLIC directory endpoint returns per institute — a sanitised
+ * projection of `Institution`. Deliberately NO contact email, NO enrolled
+ * student roster, NO teacher account ids: those stay private. The public gets
+ * what a parent choosing a coaching needs and nothing more.
+ */
+export interface PublicInstitutionListing {
+  id: string;
+  name: string;
+  type: string;
+  schoolConnectId: string;
+  logo: string;
+  banner?: string;
+  city: string;
+  district?: string;
+  state?: string;
+  fullAddress?: string;
+  contactPhone: string;
+  establishedYear?: number;
+  totalStudents?: number;
+  totalTeachers?: number;
+  about?: string;
+  facilities?: string[];
+  results?: string[];
+  /** ReviewedAt drives the VERIFIED badge; the endpoint only returns approved rows. */
+  listingReviewedAt?: string;
+  /** Directory me sabse upar pinned (platform admin choose karta hai). */
+  featured?: boolean;
+  batches: Array<{
+    id: string;
+    name: string;
+    targetExam?: string;
+    standardClass?: string;
+    schedule?: string;
+    studentCount?: number;
+    totalSeats?: number;
+    fees?: string;
+  }>;}
 
 /** One row of an institution's faculty roster. */
 export interface EnrolledTeacher {
@@ -140,7 +310,27 @@ export interface Batch {
    * such field — callers must treat a missing value as "nothing assigned".
    */
   assignedTests?: string[];
+  /**
+   * Institute Discovery (migration 032): what the batch costs and how many
+   * seats it runs. Optional — batches created before the public-profile feature
+   * have neither, and fees are deliberately optional even going forward (an
+   * institute may not want to publish pricing). Empty string / undefined means
+   * "not published", never ₹0.
+   */
+  fees?: string;
+  totalSeats?: number;
 }
+
+/**
+ * Lifecycle of an institute's PUBLIC search listing (Institute Discovery).
+ *
+ *   'off'      → not public, nobody outside the campus can see the profile.
+ *   'pending'  → admin filled the mandatory fields and asked for a Go-Live
+ *                review; the platform admin has not answered yet.
+ *   'approved' → live in the public directory with the VERIFIED badge.
+ *   'rejected' → the platform admin said no; `listingNote` carries the reason.
+ */
+export type InstitutionListingStatus = 'off' | 'pending' | 'approved' | 'rejected';
 
 export interface Question {
   id: string;
@@ -436,11 +626,23 @@ export interface ResourceItem {
   /** Chapter jisme ye material padha jata hai (NCERT chapter title). */
   chapter?: string;
   chapterNumber?: number;
-  /** 'school' = kisi school ne apne bachon ke liye daala; undefined/global =
-   *  platform-wide (admin) material, jo independent learners ko bhi dikhega. */
-  audience?: 'school' | 'global';
+  /**
+   * Kis ko dikhega. Do generation ke values ek hi field me chalte hain:
+   *   • 'school' / 'institution' → sirf usi school ke bachon ko (teacher ka
+   *     apna upload). `schoolId`/`institutionId` se scope hota hai.
+   *   • 'global' / 'all' / undefined → platform-wide (admin/official), sabko.
+   * Scoping helpers (libraryScope/storeScope) dono spelling samajhte hain,
+   * isliye purani rows aur main ki "real marketplace" rows dono chalte hain.
+   */
+  audience?: 'school' | 'global' | 'all' | 'institution';
   /** Owning school (school uploads ko dusre school ke bachon se chhupata hai). */
   schoolId?: string;
+  /** Owning institute (teacher-published rows main wale flow se is par stamp hote hain). */
+  institutionId?: string;
+  /** Platform-authoritative content — "✓ Official" badge. */
+  isOfficial?: boolean;
+  /** Featured row (main ki migration 033 se). */
+  featured?: boolean;
   /** Kitne logon ne rating di (avg `rating` me hota hai). */
   totalRatings?: number;
 

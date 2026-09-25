@@ -1,0 +1,1893 @@
+[
+ {
+  "id": "phy-units-measurements",
+  "subject": "Physics",
+  "chapter": "Units and Measurements",
+  "aliases": [
+   "Units & Measurement",
+   "Units & Measurements"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main",
+   "NEET UG"
+  ],
+  "weightage": "JEE Main 1 Q · NEET 1 Q (almost every year)",
+  "summary": "Every physical quantity = number × unit. The chapter tests three skills: dimensional analysis (checking/deriving relations), significant figures, and error propagation. Questions are short and formula-driven — full marks are expected here.",
+  "map": {
+   "label": "Units & Measurements",
+   "children": [
+    {
+     "label": "SI base units",
+     "note": "7 base: m, kg, s, A, K, mol, cd; 2 supplementary: rad, sr",
+     "children": [
+      {
+       "label": "Derived units from base"
+      },
+      {
+       "label": "Prefixes: nano 10⁻⁹ … giga 10⁹"
+      }
+     ]
+    },
+    {
+     "label": "Dimensional analysis",
+     "children": [
+      {
+       "label": "[Force] = MLT⁻², [Energy] = ML²T⁻²"
+      },
+      {
+       "label": "Principle of homogeneity"
+      },
+      {
+       "label": "Derive relation: T ∝ l^a g^b"
+      },
+      {
+       "label": "Same dimensions: work/torque/energy; h/angular momentum; pressure/stress/modulus"
+      }
+     ]
+    },
+    {
+     "label": "Significant figures",
+     "children": [
+      {
+       "label": "Non-zero digits always count"
+      },
+      {
+       "label": "Trailing zeros count only with decimal point"
+      },
+      {
+       "label": "Add/subtract → least decimal places; multiply/divide → least sig figs"
+      }
+     ]
+    },
+    {
+     "label": "Errors",
+     "children": [
+      {
+       "label": "Absolute, relative, percentage"
+      },
+      {
+       "label": "Sum/difference: Δz = Δa + Δb"
+      },
+      {
+       "label": "Product/quotient: Δz/z = Δa/a + Δb/b"
+      },
+      {
+       "label": "Power: z = aⁿ → Δz/z = n·Δa/a"
+      }
+     ]
+    },
+    {
+     "label": "Instruments",
+     "children": [
+      {
+       "label": "Vernier: LC = 1 MSD − 1 VSD"
+      },
+      {
+       "label": "Screw gauge: LC = pitch / divisions"
+      },
+      {
+       "label": "Zero error correction"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Percentage error",
+    "expr": "% error = (Δa/a) × 100",
+    "note": "Δa = mean absolute error"
+   },
+   {
+    "name": "Error in product/quotient",
+    "expr": "z = a·b or a/b ⇒ Δz/z = Δa/a + Δb/b",
+    "note": "Errors always ADD (worst case)"
+   },
+   {
+    "name": "Error in power",
+    "expr": "z = aᵐbⁿ/cᵖ ⇒ Δz/z = m(Δa/a) + n(Δb/b) + p(Δc/c)",
+    "note": "Maximum fractional error"
+   },
+   {
+    "name": "Least count (vernier)",
+    "expr": "LC = 1 MSD − 1 VSD = 1 MSD / n",
+    "note": "n vernier divisions coincide with (n−1) MSD"
+   },
+   {
+    "name": "Least count (screw gauge)",
+    "expr": "LC = pitch / number of circular-scale divisions",
+    "note": "Typical 0.01 mm"
+   },
+   {
+    "name": "Dimensions of constants",
+    "expr": "[G] = M⁻¹L³T⁻², [h] = ML²T⁻¹, [ε₀] = M⁻¹L⁻³T⁴A², [μ₀] = MLT⁻²A⁻²",
+    "note": "Memorise these four"
+   },
+   {
+    "name": "Dimensionless combinations",
+    "expr": "angle, strain, refractive index, relative density, ratios",
+    "note": "Arguments of sin, log, exp are dimensionless"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Dimensional homogeneity",
+    "points": [
+     "Both sides of a valid equation (and every added term) have the same dimensions.",
+     "Use it to find unknown exponents: e.g. v = k·λ^a·g^b ⇒ a = b = 1/2.",
+     "Cannot find dimensionless constants (2π etc.) or check equations with more than 3 unknown exponents."
+    ]
+   },
+   {
+    "heading": "Reading instruments",
+    "points": [
+     "Vernier reading = MSR + (VSD coincidence × LC) − zero error.",
+     "Screw gauge reading = PSR + (CSR × LC) − zero error; positive zero error is subtracted.",
+     "In an experiment the least-count error is the minimum absolute error."
+    ]
+   },
+   {
+    "heading": "Significant-figure rules that are actually asked",
+    "points": [
+     "0.00340 has 3 sig figs; 3400 has 2 (ambiguous) but 3400. has 4.",
+     "Round 4.5 → 4 and 5.5 → 6 (round to even) when the dropped digit is exactly 5 — NCERT convention.",
+     "The final answer carries the precision of the least precise measurement."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Subtracting errors in a difference — errors add even when quantities subtract.",
+   "Forgetting to multiply the fractional error by the power (g = 4π²l/T² has 2×ΔT/T).",
+   "Treating angular quantities as having dimensions of length."
+  ],
+  "strategy": [
+   "Do this chapter in 2 days: one for dimensions, one for errors + instruments.",
+   "Solve the last 10 years' questions — patterns repeat (pair with same dimensions, % error of g or resistance).",
+   "Keep a one-page table of dimensions of 25 common quantities and revise it weekly."
+  ]
+ },
+ {
+  "id": "phy-motion-straight-line",
+  "subject": "Physics",
+  "chapter": "Motion in a Straight Line",
+  "aliases": [
+   "Kinematics",
+   "Motion in One Dimension"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main",
+   "NEET UG"
+  ],
+  "weightage": "JEE Main 1 Q · NEET 1–2 Q (with Motion in a Plane)",
+  "summary": "Describe motion with position, velocity and acceleration, read graphs correctly, and apply the constant-acceleration equations — including the special case of free fall. Relative motion and graph interpretation are the favourite question types.",
+  "map": {
+   "label": "Motion in a Straight Line",
+   "children": [
+    {
+     "label": "Basic quantities",
+     "children": [
+      {
+       "label": "Distance (scalar) vs displacement (vector)"
+      },
+      {
+       "label": "Average speed = total distance / total time"
+      },
+      {
+       "label": "Instantaneous velocity = dx/dt"
+      },
+      {
+       "label": "Acceleration = dv/dt = v·dv/dx"
+      }
+     ]
+    },
+    {
+     "label": "Constant acceleration",
+     "children": [
+      {
+       "label": "v = u + at"
+      },
+      {
+       "label": "s = ut + ½at²"
+      },
+      {
+       "label": "v² = u² + 2as"
+      },
+      {
+       "label": "sₙ = u + a(2n−1)/2  (nth second)"
+      }
+     ]
+    },
+    {
+     "label": "Free fall",
+     "children": [
+      {
+       "label": "Time of flight = 2u/g"
+      },
+      {
+       "label": "Max height = u²/2g"
+      },
+      {
+       "label": "Same speed at same height (up & down)"
+      }
+     ]
+    },
+    {
+     "label": "Graphs",
+     "children": [
+      {
+       "label": "Slope of x–t = velocity"
+      },
+      {
+       "label": "Slope of v–t = acceleration"
+      },
+      {
+       "label": "Area under v–t = displacement"
+      },
+      {
+       "label": "Area under a–t = change in velocity"
+      }
+     ]
+    },
+    {
+     "label": "Relative motion",
+     "children": [
+      {
+       "label": "v_AB = v_A − v_B"
+      },
+      {
+       "label": "Trains/boats/rain problems"
+      }
+     ]
+    },
+    {
+     "label": "Variable acceleration",
+     "children": [
+      {
+       "label": "Integrate: v = ∫a dt"
+      },
+      {
+       "label": "a = f(x): use v dv = a dx"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Equations of motion",
+    "expr": "v = u + at;  s = ut + ½at²;  v² = u² + 2as",
+    "note": "Only for constant a; choose sign convention first"
+   },
+   {
+    "name": "Displacement in nth second",
+    "expr": "sₙ = u + (a/2)(2n − 1)",
+    "note": "Dimensionally it is a displacement per second interval"
+   },
+   {
+    "name": "Average velocity (constant a)",
+    "expr": "v_avg = (u + v)/2",
+    "note": "Only when acceleration is uniform"
+   },
+   {
+    "name": "Average speed, two equal distances",
+    "expr": "v_avg = 2v₁v₂/(v₁ + v₂)",
+    "note": "Harmonic mean, not arithmetic"
+   },
+   {
+    "name": "Average speed, two equal times",
+    "expr": "v_avg = (v₁ + v₂)/2",
+    "note": "Arithmetic mean"
+   },
+   {
+    "name": "Free fall from rest",
+    "expr": "h = ½gt²;  v = √(2gh)",
+    "note": "Distances in successive seconds are 1:3:5:…"
+   },
+   {
+    "name": "Acceleration as function of x",
+    "expr": "a = v·dv/dx",
+    "note": "Use when a depends on position"
+   },
+   {
+    "name": "Stopping distance",
+    "expr": "s = u²/(2a)",
+    "note": "Doubling speed quadruples stopping distance"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Setting up a problem",
+    "points": [
+     "Fix origin and positive direction; write u, a, and t with signs before touching equations.",
+     "For a ball thrown up, g is negative throughout if up is positive — even at the top where v = 0.",
+     "Displacement can be zero while distance is not (return to start)."
+    ]
+   },
+   {
+    "heading": "Reading graphs",
+    "points": [
+     "A curved x–t graph means acceleration; a straight sloping x–t graph means constant velocity.",
+     "A v–t graph crossing the time axis means the body reversed direction.",
+     "Distance from a v–t graph = total area counted positive; displacement = signed area."
+    ]
+   },
+   {
+    "heading": "Relative motion",
+    "points": [
+     "Overtaking/meeting problems: work in the frame of one body so it is at rest.",
+     "Time to cross a train of length L at relative speed v_rel: t = L/v_rel.",
+     "Rain–man: velocity of rain relative to man = v_rain − v_man; the umbrella tilts along this vector."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using v_avg = (v₁ + v₂)/2 for equal distances instead of the harmonic mean.",
+   "Plugging u = 0 for a body 'dropped from a moving balloon' — it has the balloon's velocity.",
+   "Mixing distance and displacement when the body reverses direction."
+  ],
+  "strategy": [
+   "Practise 20 graph questions; NEET loves 'which graph is impossible' items.",
+   "Memorise the 1:3:5 and 1:4:9 free-fall patterns to save time.",
+   "Always ask: is acceleration constant? If not, integrate — never use the SUVAT equations."
+  ]
+ },
+ {
+  "id": "phy-laws-of-motion",
+  "subject": "Physics",
+  "chapter": "Laws of Motion",
+  "aliases": [
+   "Newton's Laws of Motion"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main",
+   "NEET UG"
+  ],
+  "weightage": "JEE Main 1–2 Q · NEET 1–2 Q",
+  "summary": "Draw a free-body diagram, apply ΣF = ma along chosen axes, and handle constraints (strings, pulleys, wedges), friction and circular motion. Marks are lost on friction direction and pseudo-force sign, not on the physics.",
+  "map": {
+   "label": "Laws of Motion",
+   "children": [
+    {
+     "label": "Newton's laws",
+     "children": [
+      {
+       "label": "1st: inertia, defines inertial frame"
+      },
+      {
+       "label": "2nd: F = dp/dt = ma"
+      },
+      {
+       "label": "3rd: action–reaction on different bodies"
+      }
+     ]
+    },
+    {
+     "label": "Free-body diagrams",
+     "children": [
+      {
+       "label": "Weight, normal, tension, friction, applied"
+      },
+      {
+       "label": "Resolve along/perpendicular to surface"
+      },
+      {
+       "label": "Connected bodies: common acceleration"
+      }
+     ]
+    },
+    {
+     "label": "Friction",
+     "children": [
+      {
+       "label": "Static ≤ μₛN (self-adjusting)"
+      },
+      {
+       "label": "Kinetic = μₖN (opposes relative motion)"
+      },
+      {
+       "label": "Angle of repose: tanθ = μₛ"
+      },
+      {
+       "label": "Block on block: check slipping limit"
+      }
+     ]
+    },
+    {
+     "label": "Circular dynamics",
+     "children": [
+      {
+       "label": "Centripetal force = mv²/r toward centre"
+      },
+      {
+       "label": "Banking: tanθ = v²/rg"
+      },
+      {
+       "label": "Vertical circle: v_top ≥ √(gr), v_bottom ≥ √(5gr)"
+      },
+      {
+       "label": "Conical pendulum"
+      }
+     ]
+    },
+    {
+     "label": "Impulse & momentum",
+     "children": [
+      {
+       "label": "J = FΔt = Δp"
+      },
+      {
+       "label": "Area under F–t graph"
+      },
+      {
+       "label": "Conservation when F_ext = 0"
+      }
+     ]
+    },
+    {
+     "label": "Non-inertial frames",
+     "children": [
+      {
+       "label": "Pseudo-force = −ma_frame"
+      },
+      {
+       "label": "Lift problems: apparent weight m(g ± a)"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Second law",
+    "expr": "F_net = ma = dp/dt",
+    "note": "Vector equation; apply per axis"
+   },
+   {
+    "name": "Apparent weight in lift",
+    "expr": "N = m(g + a) going up accelerating; N = m(g − a) going down accelerating; N = 0 in free fall",
+    "note": "'Accelerating downward' includes decelerating while going up"
+   },
+   {
+    "name": "Atwood machine",
+    "expr": "a = (m₁ − m₂)g/(m₁ + m₂);  T = 2m₁m₂g/(m₁ + m₂)",
+    "note": "Massless string, frictionless pulley"
+   },
+   {
+    "name": "Block on rough incline",
+    "expr": "a = g(sinθ − μcosθ) sliding down; needed force up the plane F = mg(sinθ + μcosθ)",
+    "note": "Friction flips direction with motion"
+   },
+   {
+    "name": "Limiting friction",
+    "expr": "f_max = μₛN;  kinetic f = μₖN",
+    "note": "Static friction takes only the value needed, up to f_max"
+   },
+   {
+    "name": "Banked road (no friction)",
+    "expr": "tanθ = v²/(rg)",
+    "note": "With friction, v_max² = rg(μ + tanθ)/(1 − μtanθ)"
+   },
+   {
+    "name": "Vertical circle minimum speeds",
+    "expr": "v_top(min) = √(gr);  v_bottom(min) = √(5gr);  T_bottom − T_top = 6mg",
+    "note": "For a string; for a rod v_top can be 0"
+   },
+   {
+    "name": "Impulse",
+    "expr": "J = ∫F dt = Δp = m(v − u)",
+    "note": "Direction of J is the direction of Δp"
+   },
+   {
+    "name": "Rocket thrust",
+    "expr": "F = u·(dm/dt)",
+    "note": "u = exhaust speed relative to rocket"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "FBD discipline",
+    "points": [
+     "Isolate ONE body, draw only forces acting ON it, never the forces it exerts.",
+     "Normal force is not always mg: it changes with incline angle, applied vertical forces and lift acceleration.",
+     "For connected bodies, write one equation per body; the string tension is the same only if the pulley is massless and frictionless."
+    ]
+   },
+   {
+    "heading": "Friction decisions",
+    "points": [
+     "First assume no slipping, compute the friction required; if it exceeds μₛN, slipping occurs and use μₖN.",
+     "Friction on the driving wheel of a car acts forward; on a block pushed along the floor it acts backward.",
+     "On a rough incline at rest, friction = mg sinθ (not μmg cosθ) until the limiting angle."
+    ]
+   },
+   {
+    "heading": "Circular motion",
+    "points": [
+     "Centripetal force is the NET inward force, never an extra force added to the FBD.",
+     "At the top of a vertical circle both weight and tension point down; at the bottom they oppose.",
+     "In a rotating frame add the outward centrifugal pseudo-force m ω² r."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Drawing the 'reaction' to weight on the same body — the reaction acts on Earth.",
+   "Using μN for friction when the body is static and not on the verge of slipping.",
+   "Forgetting to change the sign of the pseudo-force when the frame accelerates in the negative direction."
+  ],
+  "strategy": [
+   "Master 6 standard set-ups: Atwood, incline, block-on-block, lift, banked turn, vertical circle.",
+   "Solve every problem twice: once in the ground frame, once with a pseudo-force — answers must match.",
+   "In exams, check limiting cases (θ = 0, μ = 0) to catch sign errors in 10 seconds."
+  ]
+ },
+ {
+  "id": "phy-work-energy-power",
+  "subject": "Physics",
+  "chapter": "Work, Energy and Power",
+  "aliases": [
+   "Work, Energy & Power",
+   "Work Energy Power"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main",
+   "NEET UG"
+  ],
+  "weightage": "JEE Main 1–2 Q · NEET 1–2 Q",
+  "summary": "The work–energy theorem converts force problems into scalar bookkeeping. Know when mechanical energy is conserved, how to handle springs and variable forces, and the kinematics of elastic and inelastic collisions.",
+  "map": {
+   "label": "Work, Energy & Power",
+   "children": [
+    {
+     "label": "Work",
+     "children": [
+      {
+       "label": "W = F·s = Fs cosθ"
+      },
+      {
+       "label": "Variable force: W = ∫F dx = area under F–x"
+      },
+      {
+       "label": "Work by spring = −½k(x₂² − x₁²)"
+      },
+      {
+       "label": "Zero work: centripetal, normal (usually), static friction on rolling"
+      }
+     ]
+    },
+    {
+     "label": "Energy",
+     "children": [
+      {
+       "label": "KE = ½mv² = p²/2m"
+      },
+      {
+       "label": "PE: mgh, ½kx², −GMm/r"
+      },
+      {
+       "label": "Work–energy theorem: W_net = ΔKE"
+      },
+      {
+       "label": "Conservative ⇔ path-independent, F = −dU/dx"
+      }
+     ]
+    },
+    {
+     "label": "Conservation",
+     "children": [
+      {
+       "label": "KE + PE = const if only conservative forces work"
+      },
+      {
+       "label": "Friction/air drag: ΔE = −W_friction"
+      },
+      {
+       "label": "Equilibrium: dU/dx = 0; stable if d²U/dx² > 0"
+      }
+     ]
+    },
+    {
+     "label": "Power",
+     "children": [
+      {
+       "label": "P = dW/dt = F·v"
+      },
+      {
+       "label": "1 hp = 746 W"
+      },
+      {
+       "label": "Constant power: v ∝ √t, x ∝ t^(3/2)"
+      }
+     ]
+    },
+    {
+     "label": "Collisions",
+     "children": [
+      {
+       "label": "Momentum always conserved (no external impulse)"
+      },
+      {
+       "label": "Elastic: KE conserved, e = 1"
+      },
+      {
+       "label": "Perfectly inelastic: stick together, e = 0"
+      },
+      {
+       "label": "e = separation speed / approach speed"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Work by constant force",
+    "expr": "W = F s cosθ",
+    "note": "Negative when θ > 90° (friction, gravity while rising)"
+   },
+   {
+    "name": "Work–energy theorem",
+    "expr": "W_all forces = ½mv² − ½mu²",
+    "note": "Includes work of friction and pseudo-forces in accelerating frames"
+   },
+   {
+    "name": "Spring energy",
+    "expr": "U = ½kx²;  W_by spring = ½k(x₁² − x₂²)",
+    "note": "x measured from natural length"
+   },
+   {
+    "name": "KE–momentum link",
+    "expr": "KE = p²/(2m);  p = √(2m·KE)",
+    "note": "Same p ⇒ lighter body has more KE"
+   },
+   {
+    "name": "Power",
+    "expr": "P = F·v = Fv cosθ;  P_avg = W/t",
+    "note": "Engine on incline: P = (mg sinθ + f) v at constant speed"
+   },
+   {
+    "name": "Elastic collision (1-D)",
+    "expr": "v₁' = [(m₁−m₂)u₁ + 2m₂u₂]/(m₁+m₂);  v₂' = [(m₂−m₁)u₂ + 2m₁u₁]/(m₁+m₂)",
+    "note": "Equal masses exchange velocities"
+   },
+   {
+    "name": "Coefficient of restitution",
+    "expr": "e = (v₂ − v₁)/(u₁ − u₂)",
+    "note": "Ball dropped from h rebounds to e²h"
+   },
+   {
+    "name": "KE loss, perfectly inelastic",
+    "expr": "ΔKE = ½·[m₁m₂/(m₁+m₂)]·(u₁ − u₂)²",
+    "note": "Maximum possible loss consistent with momentum conservation"
+   },
+   {
+    "name": "Vertical circle energy",
+    "expr": "½mv_bottom² = ½mv_top² + 2mgr",
+    "note": "Combine with tension conditions from Laws of Motion"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Choosing the tool",
+    "points": [
+     "Force/acceleration asked at an instant → Newton's laws. Speed after a displacement → work–energy. Time involved → kinematics or impulse.",
+     "Work–energy is valid even for curved paths and variable forces; only the net work matters.",
+     "Potential energy is defined only for conservative forces; friction has none."
+    ]
+   },
+   {
+    "heading": "Potential-energy curves",
+    "points": [
+     "Force = −slope of U(x); the body accelerates toward lower U.",
+     "Turning points: where E = U(x) (KE = 0).",
+     "Minimum of U → stable equilibrium; maximum → unstable; flat → neutral."
+    ]
+   },
+   {
+    "heading": "Collisions",
+    "points": [
+     "Momentum is conserved in every collision; kinetic energy only in elastic ones.",
+     "In 2-D elastic collision of equal masses (one at rest) the final velocities are perpendicular.",
+     "During collision the internal forces are huge, so external forces (gravity) can be ignored for the instant."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Taking work by friction as +μmgd instead of −μmgd.",
+   "Using ½kx² with x measured from the compressed position rather than natural length.",
+   "Assuming KE is conserved in 'sticks together' collisions."
+  ],
+  "strategy": [
+   "Learn to read F–x and U–x graphs — one question almost every year.",
+   "Practise chain problems: spring → block → incline → collision, tracking energy at each stage.",
+   "Memorise the elastic-collision special cases (equal masses, heavy target, light target)."
+  ]
+ },
+ {
+  "id": "phy-rotational-motion",
+  "subject": "Physics",
+  "chapter": "System of Particles and Rotational Motion",
+  "aliases": [
+   "Rotational Motion",
+   "Rotational Dynamics",
+   "Systems of Particles and Rotational Motion"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main",
+   "NEET UG"
+  ],
+  "weightage": "JEE Main 2 Q · NEET 1–2 Q (high-yield)",
+  "summary": "Translate every linear idea to its rotational twin: mass → moment of inertia, force → torque, momentum → angular momentum. The three exam pillars are moment of inertia (with parallel/perpendicular axes), torque–angular acceleration problems, and rolling without slipping.",
+  "map": {
+   "label": "Rotational Motion",
+   "children": [
+    {
+     "label": "Centre of mass",
+     "children": [
+      {
+       "label": "r_cm = Σmᵢrᵢ / Σmᵢ"
+      },
+      {
+       "label": "Semicircular ring 2R/π, disc 4R/3π, cone h/4 from base"
+      },
+      {
+       "label": "Moves as if all external force acts there"
+      }
+     ]
+    },
+    {
+     "label": "Moment of inertia",
+     "children": [
+      {
+       "label": "I = Σmr² = ∫r² dm"
+      },
+      {
+       "label": "Ring MR², Disc ½MR², Solid sphere ⅖MR², Shell ⅔MR², Rod ML²/12"
+      },
+      {
+       "label": "Parallel axis: I = I_cm + Md²"
+      },
+      {
+       "label": "Perpendicular axis (laminae): I_z = I_x + I_y"
+      },
+      {
+       "label": "Radius of gyration k = √(I/M)"
+      }
+     ]
+    },
+    {
+     "label": "Torque & dynamics",
+     "children": [
+      {
+       "label": "τ = r × F = Iα"
+      },
+      {
+       "label": "Rotational KE = ½Iω²"
+      },
+      {
+       "label": "Work = τθ, Power = τω"
+      },
+      {
+       "label": "Pulley with mass: T₁ − T₂ = Iα/R"
+      }
+     ]
+    },
+    {
+     "label": "Angular momentum",
+     "children": [
+      {
+       "label": "L = r × p = Iω"
+      },
+      {
+       "label": "τ_ext = dL/dt"
+      },
+      {
+       "label": "Conserved when τ_ext = 0 (skater, planet)"
+      }
+     ]
+    },
+    {
+     "label": "Rolling",
+     "children": [
+      {
+       "label": "v_cm = ωR, a_cm = αR"
+      },
+      {
+       "label": "KE = ½mv²(1 + k²/R²)"
+      },
+      {
+       "label": "Incline: a = g sinθ/(1 + k²/R²)"
+      },
+      {
+       "label": "Friction needed = mg sinθ·k²/(R² + k²)"
+      }
+     ]
+    },
+    {
+     "label": "Equilibrium",
+     "children": [
+      {
+       "label": "ΣF = 0 and Στ = 0"
+      },
+      {
+       "label": "Toppling vs sliding"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Rotational analogues",
+    "expr": "τ = Iα;  L = Iω;  KE = ½Iω²;  W = τθ;  P = τω",
+    "note": "Use radians"
+   },
+   {
+    "name": "Parallel-axis theorem",
+    "expr": "I = I_cm + M d²",
+    "note": "Always from the centre-of-mass axis"
+   },
+   {
+    "name": "Perpendicular-axis theorem",
+    "expr": "I_z = I_x + I_y (planar body only)",
+    "note": "z perpendicular to the lamina"
+   },
+   {
+    "name": "Standard moments",
+    "expr": "Ring MR²; Disc ½MR²; Solid sphere ⅖MR²; Hollow sphere ⅔MR²; Rod (centre) ML²/12, (end) ML²/3; Solid cylinder ½MR²",
+    "note": "About the symmetry axis unless stated"
+   },
+   {
+    "name": "Rolling on incline",
+    "expr": "a = g sinθ / (1 + I/MR²);  v = √[2gh/(1 + I/MR²)]",
+    "note": "Order reaching bottom: sphere > disc > shell > ring"
+   },
+   {
+    "name": "Rolling kinetic energy",
+    "expr": "KE = ½Mv²(1 + k²/R²)",
+    "note": "Fraction rotational = (k²/R²)/(1 + k²/R²): ½ for ring, ⅓ for disc"
+   },
+   {
+    "name": "Angular momentum conservation",
+    "expr": "I₁ω₁ = I₂ω₂",
+    "note": "Skater pulling arms: ω up, KE up (work done by muscles)"
+   },
+   {
+    "name": "Torque of a couple",
+    "expr": "τ = F × d",
+    "note": "Independent of pivot"
+   },
+   {
+    "name": "Angular impulse",
+    "expr": "∫τ dt = ΔL",
+    "note": "Sudden blows on rods"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Moment of inertia strategy",
+    "points": [
+     "Identify the axis first; the same body has different I about different axes.",
+     "For composite bodies add I of parts about the SAME axis (parallel-axis to shift each).",
+     "Removing a piece: I_remaining = I_whole − I_piece (both about the same axis)."
+    ]
+   },
+   {
+    "heading": "Rolling without slipping",
+    "points": [
+     "Contact point is instantaneously at rest; friction does no work in pure rolling.",
+     "On a rough incline, static friction acts UP the incline for a body rolling down freely.",
+     "On a smooth incline nothing rolls — every body slides with a = g sinθ."
+    ]
+   },
+   {
+    "heading": "Angular momentum problems",
+    "points": [
+     "A particle moving in a straight line still has L = mvd about a point not on the line.",
+     "Gravity is a central force about a planet's centre, so it exerts no torque there — that is why a satellite's angular momentum is conserved.",
+     "Collision of a bullet with a pivoted rod: conserve L about the pivot, not linear momentum."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Applying the perpendicular-axis theorem to a sphere or cylinder (it is for flat laminae only).",
+   "Using I = ML²/12 for a rod rotating about its end.",
+   "Assuming friction is kinetic (μN) in rolling; it is static and takes whatever value is required."
+  ],
+  "strategy": [
+   "Memorise the moment-of-inertia table with radius-of-gyration ratios k²/R²: ring 1, disc ½, sphere ⅖, shell ⅔.",
+   "Solve every rolling problem by energy first, then check with torque about the contact point.",
+   "Expect one PYQ per year on 'rod hinged at one end released from horizontal': α = 3g/2L, a_end = 3g/2."
+  ]
+ },
+ {
+  "id": "phy-gravitation",
+  "subject": "Physics",
+  "chapter": "Gravitation",
+  "aliases": [],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main",
+   "NEET UG"
+  ],
+  "weightage": "JEE Main 1 Q · NEET 1 Q",
+  "summary": "Newton's inverse-square law, variation of g, gravitational potential energy and orbital mechanics (satellites, escape speed, Kepler's laws). Almost all questions are ratio problems — set up the formula and cancel constants.",
+  "map": {
+   "label": "Gravitation",
+   "children": [
+    {
+     "label": "Newton's law",
+     "children": [
+      {
+       "label": "F = Gm₁m₂/r²"
+      },
+      {
+       "label": "Shell theorem: inside shell F = 0"
+      },
+      {
+       "label": "Superposition for many masses"
+      }
+     ]
+    },
+    {
+     "label": "Acceleration due to gravity",
+     "children": [
+      {
+       "label": "g = GM/R² = (4/3)πGρR"
+      },
+      {
+       "label": "Height h: g' ≈ g(1 − 2h/R) for h ≪ R"
+      },
+      {
+       "label": "Depth d: g' = g(1 − d/R)"
+      },
+      {
+       "label": "Rotation: g' = g − ω²R cos²λ"
+      }
+     ]
+    },
+    {
+     "label": "Potential & energy",
+     "children": [
+      {
+       "label": "V = −GM/r, U = −GMm/r"
+      },
+      {
+       "label": "Field E = −dV/dr"
+      },
+      {
+       "label": "Inside solid sphere V = −GM(3R² − r²)/2R³"
+      }
+     ]
+    },
+    {
+     "label": "Satellites",
+     "children": [
+      {
+       "label": "v_orbital = √(GM/r)"
+      },
+      {
+       "label": "T² = 4π²r³/GM"
+      },
+      {
+       "label": "Total energy = −GMm/2r"
+      },
+      {
+       "label": "Geostationary: T = 24 h, r ≈ 42,000 km"
+      }
+     ]
+    },
+    {
+     "label": "Escape speed",
+     "children": [
+      {
+       "label": "v_e = √(2GM/R) = √(2gR) ≈ 11.2 km/s"
+      },
+      {
+       "label": "v_e = √2 × v_orbital (near surface)"
+      },
+      {
+       "label": "Independent of mass and direction"
+      }
+     ]
+    },
+    {
+     "label": "Kepler's laws",
+     "children": [
+      {
+       "label": "Ellipse with Sun at focus"
+      },
+      {
+       "label": "Equal areas ⇔ L conserved"
+      },
+      {
+       "label": "T² ∝ a³"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Gravitational force",
+    "expr": "F = G m₁ m₂ / r²",
+    "note": "G = 6.67 × 10⁻¹¹ N m² kg⁻²"
+   },
+   {
+    "name": "g at height / depth",
+    "expr": "g_h = g R²/(R+h)² ≈ g(1 − 2h/R);  g_d = g(1 − d/R)",
+    "note": "Both decrease; depth linear, height inverse square"
+   },
+   {
+    "name": "Potential energy",
+    "expr": "U = −G M m / r;  ΔU (surface → h) = mgh R/(R + h)",
+    "note": "mgh valid only for h ≪ R"
+   },
+   {
+    "name": "Orbital speed & period",
+    "expr": "v = √(GM/r);  T = 2π√(r³/GM)",
+    "note": "Independent of satellite mass"
+   },
+   {
+    "name": "Energies in orbit",
+    "expr": "KE = GMm/2r;  PE = −GMm/r;  E = −GMm/2r",
+    "note": "Binding energy = GMm/2r"
+   },
+   {
+    "name": "Escape speed",
+    "expr": "v_e = √(2GM/R) = √(2gR)",
+    "note": "Earth: 11.2 km/s; Moon ≈ 2.4 km/s"
+   },
+   {
+    "name": "Kepler's third law",
+    "expr": "T² = (4π²/GM) a³",
+    "note": "Ratio problems: (T₁/T₂)² = (a₁/a₂)³"
+   },
+   {
+    "name": "Speeds at perihelion/aphelion",
+    "expr": "v_p r_p = v_a r_a",
+    "note": "Angular momentum conservation"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Variation of g",
+    "points": [
+     "g is maximum at the poles (no rotation effect, smaller radius) and minimum at the equator.",
+     "If Earth stopped rotating, g at the equator would increase by ω²R ≈ 0.034 m/s².",
+     "At depth d = R/2, g halves; at height h = R, g becomes g/4."
+    ]
+   },
+   {
+    "heading": "Energy bookkeeping",
+    "points": [
+     "Energy to raise a satellite to orbit = ΔPE + KE_orbit = GMm(1/R − 1/2r).",
+     "A satellite losing energy (air drag) spirals inward and speeds up — KE increases while total E decreases.",
+     "Escape condition: total mechanical energy ≥ 0."
+    ]
+   },
+   {
+    "heading": "Kepler and conservation",
+    "points": [
+     "Areal velocity dA/dt = L/2m is constant because gravity is central.",
+     "Planet is fastest at perihelion, slowest at aphelion.",
+     "A geostationary satellite must orbit in the equatorial plane, west to east."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using mgh for large heights instead of −GMm/r differences.",
+   "Writing g' = g(1 − 2d/R) for depth — the depth formula is linear (1 − d/R).",
+   "Forgetting the negative sign of gravitational potential energy and getting the wrong sign of total energy."
+  ],
+  "strategy": [
+   "Turn every question into a ratio; constants like G and M cancel.",
+   "Remember three numbers: 11.2 km/s, 7.9 km/s, 42,000 km (geostationary radius).",
+   "Combine with Rotational Motion: angular momentum conservation is the bridge to Kepler's second law."
+  ]
+ },
+ {
+  "id": "phy-thermodynamics",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "aliases": [
+   "Thermodynamics (Physics)",
+   "Thermodynamics & KTG"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main",
+   "NEET UG"
+  ],
+  "weightage": "JEE Main 1–2 Q · NEET 1–2 Q",
+  "summary": "First law bookkeeping (ΔQ = ΔU + W), the four named processes on P–V diagrams, specific heats of gases and heat engines/refrigerators. Sign conventions decide the answer.",
+  "map": {
+   "label": "Thermodynamics",
+   "children": [
+    {
+     "label": "Zeroth & first law",
+     "children": [
+      {
+       "label": "Temperature via thermal equilibrium"
+      },
+      {
+       "label": "ΔQ = ΔU + W (W by gas)"
+      },
+      {
+       "label": "ΔU depends only on T for ideal gas: nC_vΔT"
+      }
+     ]
+    },
+    {
+     "label": "Processes",
+     "children": [
+      {
+       "label": "Isothermal: W = nRT ln(V₂/V₁), ΔU = 0"
+      },
+      {
+       "label": "Isochoric: W = 0, Q = nC_vΔT"
+      },
+      {
+       "label": "Isobaric: W = PΔV = nRΔT, Q = nC_pΔT"
+      },
+      {
+       "label": "Adiabatic: Q = 0, PV^γ = const, W = (P₁V₁ − P₂V₂)/(γ−1)"
+      },
+      {
+       "label": "Polytropic PVⁿ = const: C = C_v + R/(1−n)"
+      }
+     ]
+    },
+    {
+     "label": "Specific heats",
+     "children": [
+      {
+       "label": "C_p − C_v = R"
+      },
+      {
+       "label": "γ = C_p/C_v: 5/3 mono, 7/5 diatomic"
+      },
+      {
+       "label": "C_v = fR/2"
+      }
+     ]
+    },
+    {
+     "label": "P–V diagrams",
+     "children": [
+      {
+       "label": "Area under curve = work"
+      },
+      {
+       "label": "Cyclic: W = enclosed area, ΔU = 0"
+      },
+      {
+       "label": "Adiabat steeper than isotherm by factor γ"
+      }
+     ]
+    },
+    {
+     "label": "Second law",
+     "children": [
+      {
+       "label": "Heat engine η = 1 − Q₂/Q₁"
+      },
+      {
+       "label": "Carnot η = 1 − T₂/T₁"
+      },
+      {
+       "label": "Refrigerator COP = Q₂/W = T₂/(T₁ − T₂)"
+      },
+      {
+       "label": "Entropy: reversible processes conserve total S"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "First law",
+    "expr": "Q = ΔU + W,  W = ∫P dV (work done BY the gas)",
+    "note": "Q in and W by gas are positive"
+   },
+   {
+    "name": "Internal energy change",
+    "expr": "ΔU = n C_v ΔT (any process, ideal gas)",
+    "note": "C_v = fR/2"
+   },
+   {
+    "name": "Isothermal work",
+    "expr": "W = nRT ln(V₂/V₁) = nRT ln(P₁/P₂)",
+    "note": "ΔU = 0 so Q = W"
+   },
+   {
+    "name": "Adiabatic relations",
+    "expr": "PV^γ = C;  TV^(γ−1) = C;  T^γ P^(1−γ) = C",
+    "note": "Slope of adiabat = γ × slope of isotherm"
+   },
+   {
+    "name": "Adiabatic work",
+    "expr": "W = (P₁V₁ − P₂V₂)/(γ − 1) = nR(T₁ − T₂)/(γ − 1)",
+    "note": "Positive in expansion (gas cools)"
+   },
+   {
+    "name": "Mayer's relation",
+    "expr": "C_p − C_v = R;  γ = 1 + 2/f",
+    "note": "f = 3, 5, 6 for mono, diatomic, polyatomic"
+   },
+   {
+    "name": "Efficiency",
+    "expr": "η = W/Q₁ = 1 − Q₂/Q₁;  η_Carnot = 1 − T₂/T₁",
+    "note": "Temperatures in kelvin"
+   },
+   {
+    "name": "Coefficient of performance",
+    "expr": "COP_ref = Q₂/W = T₂/(T₁ − T₂);  COP_heat pump = T₁/(T₁ − T₂)",
+    "note": "COP_HP = COP_ref + 1"
+   },
+   {
+    "name": "Mixture γ",
+    "expr": "n C_v(mix) = n₁C_v1 + n₂C_v2",
+    "note": "Then γ_mix = C_p(mix)/C_v(mix)"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Sign convention (NCERT)",
+    "points": [
+     "W is work done BY the gas: expansion positive, compression negative.",
+     "Q positive when heat enters the system.",
+     "In a cycle traversed clockwise on P–V, net work is positive (engine); anticlockwise is a refrigerator."
+    ]
+   },
+   {
+    "heading": "Comparing processes",
+    "points": [
+     "From the same state, for the same volume expansion: W_isobaric > W_isothermal > W_adiabatic.",
+     "Free expansion: Q = 0, W = 0, ΔU = 0 → temperature of an ideal gas unchanged.",
+     "Molar heat capacity can be negative (e.g. PV² = const gas heated while doing more work than heat supplied)."
+    ]
+   },
+   {
+    "heading": "Carnot cycle facts",
+    "points": [
+     "Two isotherms + two adiabats; efficiency depends only on reservoir temperatures.",
+     "No engine between the same reservoirs can beat Carnot (second law).",
+     "Efficiency 100% would need T₂ = 0 K — impossible."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using Q = nC_pΔT for a process that is not isobaric.",
+   "Taking ΔU = 0 for an adiabatic process (it is Q that is zero).",
+   "Plugging °C into the Carnot formula."
+  ],
+  "strategy": [
+   "Draw the P–V diagram for every question — even verbal ones.",
+   "For cycles, compute W as area and get Q from ΔU = 0.",
+   "Keep a process table (Q, W, ΔU for the 4 processes) on one card and rewrite it from memory before the exam."
+  ]
+ },
+ {
+  "id": "phy-electric-charges-fields",
+  "subject": "Physics",
+  "chapter": "Electric Charges and Fields",
+  "aliases": [
+   "Electrostatics",
+   "Electrostatics & Electric Potential"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1–2 Q · NEET 1–2 Q · Boards 5–8 marks",
+  "summary": "Coulomb's law with superposition, electric field lines, dipoles, and Gauss's law for symmetric charge distributions. The exam reward is for choosing the right Gaussian surface and remembering the dipole formulas with their angle dependence.",
+  "map": {
+   "label": "Electric Charges & Fields",
+   "children": [
+    {
+     "label": "Charge",
+     "children": [
+      {
+       "label": "Quantised q = ne, conserved"
+      },
+      {
+       "label": "Induction vs conduction"
+      },
+      {
+       "label": "Coulomb: F = kq₁q₂/r², k = 9×10⁹"
+      }
+     ]
+    },
+    {
+     "label": "Electric field",
+     "children": [
+      {
+       "label": "E = F/q₀ = kq/r²"
+      },
+      {
+       "label": "Superposition (vector)"
+      },
+      {
+       "label": "Field lines: start +, end −, never cross"
+      },
+      {
+       "label": "Ring axis: E = kqx/(x² + R²)^(3/2), max at x = R/√2"
+      }
+     ]
+    },
+    {
+     "label": "Dipole",
+     "children": [
+      {
+       "label": "p = q × 2a (− to +)"
+      },
+      {
+       "label": "Axial E = 2kp/r³; equatorial E = kp/r³"
+      },
+      {
+       "label": "Torque τ = p × E; U = −p·E"
+      },
+      {
+       "label": "Net force zero in uniform E"
+      }
+     ]
+    },
+    {
+     "label": "Gauss's law",
+     "children": [
+      {
+       "label": "Φ = ∮E·dA = q_enc/ε₀"
+      },
+      {
+       "label": "Line charge: E = λ/(2πε₀r)"
+      },
+      {
+       "label": "Infinite sheet: E = σ/(2ε₀)"
+      },
+      {
+       "label": "Shell: outside kq/r², inside 0"
+      },
+      {
+       "label": "Solid sphere inside: E = kqr/R³"
+      }
+     ]
+    },
+    {
+     "label": "Conductors",
+     "children": [
+      {
+       "label": "E = 0 inside, charge on surface"
+      },
+      {
+       "label": "Surface E = σ/ε₀, normal to surface"
+      },
+      {
+       "label": "Cavity shielding"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Coulomb's law",
+    "expr": "F = (1/4πε₀)·q₁q₂/r²,  1/4πε₀ = 9 × 10⁹ N m² C⁻²",
+    "note": "In a medium divide by K (dielectric constant)"
+   },
+   {
+    "name": "Field of point charge",
+    "expr": "E = kq/r² (radially outward for +q)",
+    "note": "Force on charge q₀: F = q₀E"
+   },
+   {
+    "name": "Dipole fields",
+    "expr": "E_axial = 2kp/r³;  E_equatorial = kp/r³ (opposite to p)",
+    "note": "Valid for r ≫ a; axial is twice equatorial"
+   },
+   {
+    "name": "Dipole in uniform field",
+    "expr": "τ = pE sinθ;  U = −pE cosθ;  W(θ₁→θ₂) = pE(cosθ₁ − cosθ₂)",
+    "note": "Stable at θ = 0, unstable at 180°"
+   },
+   {
+    "name": "Gauss's law",
+    "expr": "Φ_E = ∮E·dA = q_inside/ε₀",
+    "note": "Flux through a closed surface depends only on enclosed charge"
+   },
+   {
+    "name": "Standard fields",
+    "expr": "Line: λ/(2πε₀r);  Sheet: σ/(2ε₀);  Conductor surface: σ/ε₀;  Sphere inside: ρr/(3ε₀)",
+    "note": "Two parallel oppositely charged sheets: σ/ε₀ between, 0 outside"
+   },
+   {
+    "name": "Charge at cube corner",
+    "expr": "Flux through cube = q/(8ε₀); through each face touching charge = 0; each far face = q/(24ε₀)",
+    "note": "Symmetry trick"
+   },
+   {
+    "name": "Ring on axis",
+    "expr": "E = kQx/(R² + x²)^(3/2)",
+    "note": "Zero at centre, maximum at x = R/√2"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Superposition set-ups",
+    "points": [
+     "Resolve each field vector; charges at the vertices of an equilateral triangle or square give clean symmetric sums.",
+     "Point of zero net field between two like charges lies closer to the smaller charge; for unlike charges it lies outside, near the smaller one.",
+     "Test charge q₀ must be small so it does not disturb the source distribution."
+    ]
+   },
+   {
+    "heading": "Gauss's law technique",
+    "points": [
+     "Use only when E is constant in magnitude and normal (or parallel) on the chosen surface: sphere, cylinder, pillbox.",
+     "Charges outside contribute to E on the surface but not to net flux.",
+     "Flux is a scalar: SI unit N m² C⁻¹ = V m."
+    ]
+   },
+   {
+    "heading": "Conductors and cavities",
+    "points": [
+     "Charge placed inside a cavity induces −q on the cavity wall and +q on the outer surface.",
+     "Field inside the metal is zero even in an external field (electrostatic shielding).",
+     "Sharp points have higher σ and higher E — corona discharge."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Forgetting that dipole field falls as 1/r³ (not 1/r²).",
+   "Using Gauss's law to find E for a finite line or a dipole — symmetry fails.",
+   "Adding field magnitudes instead of vectors."
+  ],
+  "strategy": [
+   "Memorise the Gauss's-law results table; derivations are asked in Boards, results in JEE/NEET.",
+   "Practise dipole angle questions: torque maximum at 90°, potential energy minimum at 0°.",
+   "This chapter feeds Potential & Capacitance — study them back-to-back."
+  ]
+ },
+ {
+  "id": "phy-current-electricity",
+  "subject": "Physics",
+  "chapter": "Current Electricity",
+  "aliases": [],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 2 Q · NEET 2 Q (top-5 chapter)",
+  "summary": "Ohm's law and resistivity, series–parallel and bridge reductions, Kirchhoff's rules, cells with internal resistance, and measuring instruments (metre bridge, potentiometer). Long circuits reward calm bookkeeping.",
+  "map": {
+   "label": "Current Electricity",
+   "children": [
+    {
+     "label": "Current & drift",
+     "children": [
+      {
+       "label": "I = nAev_d"
+      },
+      {
+       "label": "J = σE, σ = ne²τ/m"
+      },
+      {
+       "label": "Mobility μ = v_d/E"
+      }
+     ]
+    },
+    {
+     "label": "Resistance",
+     "children": [
+      {
+       "label": "R = ρL/A; ρ metals rises with T"
+      },
+      {
+       "label": "R_T = R₀(1 + αΔT)"
+      },
+      {
+       "label": "Stretched wire: R ∝ L² (volume const)"
+      },
+      {
+       "label": "Colour code"
+      }
+     ]
+    },
+    {
+     "label": "Combinations",
+     "children": [
+      {
+       "label": "Series add; parallel add reciprocals"
+      },
+      {
+       "label": "Wheatstone: P/Q = R/S ⇒ no current in galvanometer"
+      },
+      {
+       "label": "Symmetry & infinite ladders"
+      }
+     ]
+    },
+    {
+     "label": "Cells",
+     "children": [
+      {
+       "label": "V = E − Ir"
+      },
+      {
+       "label": "Max power when R = r"
+      },
+      {
+       "label": "n cells series: nE/(R + nr); parallel: E/(R + r/n)"
+      },
+      {
+       "label": "Mixed grouping optimum R = nr/m"
+      }
+     ]
+    },
+    {
+     "label": "Kirchhoff",
+     "children": [
+      {
+       "label": "KCL: charge conservation"
+      },
+      {
+       "label": "KVL: energy conservation"
+      },
+      {
+       "label": "Sign rules for EMF & IR"
+      }
+     ]
+    },
+    {
+     "label": "Heating & power",
+     "children": [
+      {
+       "label": "P = VI = I²R = V²/R"
+      },
+      {
+       "label": "Bulbs in series: lower wattage glows brighter"
+      },
+      {
+       "label": "Fuse: I ∝ r^(3/2)"
+      }
+     ]
+    },
+    {
+     "label": "Instruments",
+     "children": [
+      {
+       "label": "Metre bridge: R = S·l/(100 − l)"
+      },
+      {
+       "label": "Potentiometer: E₁/E₂ = l₁/l₂, r = R(l₁/l₂ − 1)"
+      },
+      {
+       "label": "Galvanometer → ammeter (shunt), voltmeter (series R)"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Drift velocity",
+    "expr": "I = n e A v_d;  v_d = eEτ/m",
+    "note": "v_d is only ~mm/s"
+   },
+   {
+    "name": "Resistance",
+    "expr": "R = ρL/A;  ρ = m/(ne²τ);  R_T = R₀(1 + αΔT)",
+    "note": "α negative for semiconductors"
+   },
+   {
+    "name": "Terminal voltage",
+    "expr": "V = E − Ir (discharging);  V = E + Ir (charging)",
+    "note": "Open circuit: V = E"
+   },
+   {
+    "name": "Maximum power transfer",
+    "expr": "R = r ⇒ P_max = E²/(4r)",
+    "note": "Efficiency at max power = 50%"
+   },
+   {
+    "name": "Wheatstone balance",
+    "expr": "P/Q = R/S",
+    "note": "Galvanometer can be removed/replaced by any resistor"
+   },
+   {
+    "name": "Metre bridge",
+    "expr": "R/S = l/(100 − l)",
+    "note": "Interchange to cancel end errors"
+   },
+   {
+    "name": "Potentiometer",
+    "expr": "E₁/E₂ = l₁/l₂;  internal resistance r = R(l₁ − l₂)/l₂",
+    "note": "Draws no current at balance — measures true EMF"
+   },
+   {
+    "name": "Ammeter / voltmeter conversion",
+    "expr": "Shunt S = I_g G/(I − I_g);  series R = V/I_g − G",
+    "note": "Ideal ammeter R = 0, ideal voltmeter R = ∞"
+   },
+   {
+    "name": "Power & energy",
+    "expr": "P = VI = I²R = V²/R;  1 kWh = 3.6 × 10⁶ J",
+    "note": "Heater coils cut to half length: power doubles"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Reducing circuits",
+    "points": [
+     "Look for balanced Wheatstone bridges and symmetry before writing Kirchhoff equations.",
+     "Points connected by a zero-resistance wire are the same node — redraw the circuit.",
+     "For infinite ladders let the equivalent resistance be x and write x in terms of itself."
+    ]
+   },
+   {
+    "heading": "Kirchhoff sign rules",
+    "points": [
+     "Traverse each loop in a fixed direction; crossing a resistor along the current gives −IR, against gives +IR.",
+     "Crossing a cell from − to + gives +E regardless of current direction.",
+     "Assume current directions; a negative answer just means the true direction is opposite."
+    ]
+   },
+   {
+    "heading": "Instruments",
+    "points": [
+     "Potentiometer sensitivity increases with longer wire (smaller potential gradient).",
+     "Metre bridge is least error-prone when the null point is near the middle.",
+     "A voltmeter across a cell reads slightly less than E because it draws a small current."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using V = E + Ir while discharging.",
+   "Adding resistances in parallel like series (or forgetting to invert at the end).",
+   "Comparing bulb brightness by wattage rating without checking series vs parallel."
+  ],
+  "strategy": [
+   "Make the 5 standard reductions second nature: series, parallel, bridge, symmetry, delta–star (rare).",
+   "Practise 15 Kirchhoff problems with two loops — the JEE staple.",
+   "Learn the potentiometer and metre-bridge formulas with their error analyses; NEET repeats them."
+  ]
+ },
+ {
+  "id": "phy-ray-optics",
+  "subject": "Physics",
+  "chapter": "Ray Optics and Optical Instruments",
+  "aliases": [
+   "Ray Optics",
+   "Ray Optics & Optical Instruments"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 2–3 Q · NEET 2 Q (top-3 chapter)",
+  "summary": "Mirrors and lenses with the Cartesian sign convention, refraction and total internal reflection, prisms and dispersion, then microscopes and telescopes. Precision with signs and the sequence of refractions wins the marks.",
+  "map": {
+   "label": "Ray Optics",
+   "children": [
+    {
+     "label": "Reflection",
+     "children": [
+      {
+       "label": "Mirror formula 1/v + 1/u = 1/f, f = R/2"
+      },
+      {
+       "label": "m = −v/u"
+      },
+      {
+       "label": "Concave: real inverted except inside f"
+      },
+      {
+       "label": "Convex: always virtual, erect, diminished"
+      }
+     ]
+    },
+    {
+     "label": "Refraction",
+     "children": [
+      {
+       "label": "Snell: n₁ sin i = n₂ sin r"
+      },
+      {
+       "label": "Apparent depth = real depth / n"
+      },
+      {
+       "label": "Lateral shift in slab"
+      },
+      {
+       "label": "Spherical surface: n₂/v − n₁/u = (n₂ − n₁)/R"
+      }
+     ]
+    },
+    {
+     "label": "Total internal reflection",
+     "children": [
+      {
+       "label": "sin C = 1/n (denser → rarer)"
+      },
+      {
+       "label": "Optical fibre, diamond brilliance, mirage"
+      }
+     ]
+    },
+    {
+     "label": "Lenses",
+     "children": [
+      {
+       "label": "1/v − 1/u = 1/f, m = v/u"
+      },
+      {
+       "label": "Lens maker: 1/f = (n−1)(1/R₁ − 1/R₂)"
+      },
+      {
+       "label": "Power P = 1/f (D); contact: P = P₁ + P₂"
+      },
+      {
+       "label": "Displacement method: f = (D² − d²)/4D"
+      },
+      {
+       "label": "Lens in liquid: f changes, may flip sign"
+      }
+     ]
+    },
+    {
+     "label": "Prism",
+     "children": [
+      {
+       "label": "δ = i + e − A"
+      },
+      {
+       "label": "Min deviation: n = sin[(A + δ_m)/2] / sin(A/2)"
+      },
+      {
+       "label": "Thin prism: δ = (n − 1)A"
+      },
+      {
+       "label": "Dispersion: violet deviates most"
+      }
+     ]
+    },
+    {
+     "label": "Instruments",
+     "children": [
+      {
+       "label": "Simple microscope: m = 1 + D/f (near point), D/f (relaxed)"
+      },
+      {
+       "label": "Compound: m = (L/f_o)(1 + D/f_e)"
+      },
+      {
+       "label": "Telescope: m = f_o/f_e, length f_o + f_e"
+      },
+      {
+       "label": "Resolving power ∝ aperture"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Mirror formula",
+    "expr": "1/v + 1/u = 1/f;  m = −v/u = h'/h",
+    "note": "f negative for concave, positive for convex (Cartesian)"
+   },
+   {
+    "name": "Thin-lens formula",
+    "expr": "1/v − 1/u = 1/f;  m = v/u",
+    "note": "f positive for convex, negative for concave"
+   },
+   {
+    "name": "Lens maker's formula",
+    "expr": "1/f = (n_lens/n_medium − 1)(1/R₁ − 1/R₂)",
+    "note": "Convex lens in liquid of higher n becomes diverging"
+   },
+   {
+    "name": "Refraction at spherical surface",
+    "expr": "n₂/v − n₁/u = (n₂ − n₁)/R",
+    "note": "Light travels from medium 1 to 2"
+   },
+   {
+    "name": "Critical angle",
+    "expr": "sin C = n_rarer/n_denser",
+    "note": "Glass–air C ≈ 42°, water–air ≈ 49°"
+   },
+   {
+    "name": "Prism",
+    "expr": "δ = i + e − A;  n = sin[(A + δ_m)/2]/sin(A/2);  δ_thin = (n − 1)A",
+    "note": "At minimum deviation ray passes symmetrically, r₁ = r₂ = A/2"
+   },
+   {
+    "name": "Power and combinations",
+    "expr": "P = 1/f(m) dioptre;  P = P₁ + P₂ − d P₁P₂",
+    "note": "Lenses in contact: d = 0"
+   },
+   {
+    "name": "Compound microscope",
+    "expr": "m = (v_o/u_o)(1 + D/f_e) ≈ (L/f_o)(D/f_e)",
+    "note": "D = 25 cm"
+   },
+   {
+    "name": "Astronomical telescope",
+    "expr": "m = f_o/f_e (normal adjustment), length = f_o + f_e",
+    "note": "Large f_o, small f_e for high magnification"
+   },
+   {
+    "name": "Apparent depth",
+    "expr": "d_apparent = d_real/n;  shift = d(1 − 1/n)",
+    "note": "Slab shifts image toward the observer"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Sign convention checklist",
+    "points": [
+     "Light travels left to right; distances measured from pole/optical centre; against the light negative.",
+     "Object distance u is negative for real objects in every formula.",
+     "Virtual images: for a mirror v is positive (behind the mirror, opposite sign to u); for a lens v is negative (same side as the object, same sign as u)."
+    ]
+   },
+   {
+    "heading": "Image tracking",
+    "points": [
+     "For lens–mirror combinations, treat each element in sequence; the image of one is the object of the next (may be virtual object).",
+     "Silvered lens acts as a mirror with P = 2P_lens + P_mirror.",
+     "Cutting a lens along the principal axis keeps f; cutting perpendicular doubles f."
+    ]
+   },
+   {
+    "heading": "Instruments",
+    "points": [
+     "Magnifying power compares angles subtended, not sizes.",
+     "Telescope objective should have large aperture for brightness and resolution.",
+     "Myopia → concave lens (far point); hypermetropia → convex lens (near point)."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using the mirror formula with a plus sign for lenses (or vice versa).",
+   "Forgetting to convert focal length to metres before computing power.",
+   "Treating the minimum-deviation prism formula as valid for every angle of incidence."
+  ],
+  "strategy": [
+   "Draw a quick ray diagram and predict image nature BEFORE calculating; catch sign slips.",
+   "Drill 10 'lens in liquid' and 'silvered lens' problems — JEE Main favourites.",
+   "Memorise the instruments table (m and length) with the normal-adjustment vs near-point variants."
+  ]
+ }
+]

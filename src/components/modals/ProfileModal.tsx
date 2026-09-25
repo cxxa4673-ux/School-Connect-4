@@ -1,3 +1,4 @@
+import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { AccessibleDialog } from '../ui/AccessibleDialog';
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import {
@@ -92,7 +93,6 @@ const INSTITUTION_TYPES: Institution['type'][] = [
 ];
 
 /** `SC-INS-1234` — the shape every institution ID is issued in. */
-const INSTITUTION_ID_RE = /^SC-INS-\d{3,6}$/i;
 
 const labelCls =
   'block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1';
@@ -126,11 +126,8 @@ export const ProfileModal: React.FC = () => {
   // never appeared. Keep this block above the guard.
   // -------------------------------------------------------------------------
   const [copied, setCopied] = useState(false);
-  const [instCodeInput, setInstCodeInput] = useState('');
-  const [linkError, setLinkError] = useState('');
   /** QA-STU-12: format feedback for the profile phone field, which had none. */
   const [phoneError, setPhoneError] = useState('');
-  const [linkSuccess, setLinkSuccess] = useState(false);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   // Verification method the user picked for the deletion proof.
   const [deleteMethod, setDeleteMethod] = useState<
@@ -538,22 +535,6 @@ export const ProfileModal: React.FC = () => {
    * the display name resolves from the institution record instead of being
    * invented here.
    */
-  const handleLinkInstitution = (e: React.FormEvent) => {
-    e.preventDefault();
-    setLinkError('');
-    const code = instCodeInput.trim().toUpperCase();
-    if (!INSTITUTION_ID_RE.test(code)) {
-      setLinkError(
-        'That does not look like a School-Connect institution ID (format: SC-INS-1234).',
-      );
-      return;
-    }
-    updateUserProfile({ institutionId: code });
-    setLinkSuccess(true);
-    setInstCodeInput('');
-    setTimeout(() => setLinkSuccess(false), 3000);
-  };
-
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setPwError('');
@@ -1044,6 +1025,7 @@ export const ProfileModal: React.FC = () => {
               <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
                 <ReadOnlyField label="Phone" value={currentUser.phone} />
                 <ReadOnlyField label="City" value={currentUser.city} />
+                {currentUser.createdAt && Number.isFinite(Date.parse(currentUser.createdAt)) && <ReadOnlyField label="Member since" value={new Date(currentUser.createdAt).toLocaleDateString()} />}
                 {/* FIX(m11): blood group is a student/parent field — asking a
                   teacher or an institution admin for it is meaningless. */}
                 {(role === 'student' || role === 'parent') && (
@@ -1067,6 +1049,7 @@ export const ProfileModal: React.FC = () => {
                       label="Attempt Year"
                       value={currentUser.attemptYear}
                     />
+                    <ReadOnlyField label="Attempt status" value={currentUser.attemptStatus} />
                   </>
                 )}
 
@@ -1493,6 +1476,14 @@ export const ProfileModal: React.FC = () => {
                       ))}
                     </select>
                   </div>
+                  <p className="col-span-2 text-xs text-slate-400">For school studies, choose Boards and your actual class (1–12). Choose JEE/NEET or another entrance only if you are preparing for it. Attempt details are optional.</p>
+                  <div className="col-span-2">
+                    <label htmlFor="profile-attempt-status" className={labelCls}>Attempt status (optional)</label>
+                    <select id="profile-attempt-status" className={inputCls} value={draft.attemptStatus || ''} onChange={e => set('attemptStatus', e.target.value)}>
+                      <option value="">Not applicable / Not set</option>
+                      {['First attempt', 'Repeat attempt', 'Dropper'].map(status => <option key={status} value={status}>{status}</option>)}
+                    </select>
+                  </div>
                   <div className="col-span-2">
                     <label htmlFor="profile-field-7" className={labelCls}>
                       Attempt Year
@@ -1504,6 +1495,7 @@ export const ProfileModal: React.FC = () => {
                       onChange={(e) => set('attemptYear', e.target.value)}
                     >
                       <option value="">Not set</option>
+                      {draft.attemptYear && !ATTEMPT_YEARS.includes(draft.attemptYear) && <option value={draft.attemptYear}>{draft.attemptYear}</option>}
                       {ATTEMPT_YEARS.map((y) => (
                         <option key={y} value={y}>
                           {y}
@@ -2124,69 +2116,7 @@ export const ProfileModal: React.FC = () => {
           </div>
         )}
 
-        {/* Link Institution Code */}
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <Building2 className="w-4 h-4 text-amber-400" />
-            <span>Institution / Coaching Affiliation</span>
-          </div>
-
-          {currentUser.institutionId ? (
-            <div className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/30 text-xs text-emerald-300 space-y-1">
-              <p>
-                Linked to institution ID{' '}
-                <strong className="font-mono">
-                  {currentUser.institutionId}
-                </strong>
-              </p>
-              {currentUser.institutionName ? (
-                <p>
-                  Name: <strong>{currentUser.institutionName}</strong>
-                </p>
-              ) : (
-                <p className="text-[11px] text-slate-400">
-                  The institution name appears here once the record is synced.
-                </p>
-              )}
-            </div>
-          ) : (
-            <form
-              onSubmit={handleLinkInstitution}
-              className="space-y-2 text-xs"
-            >
-              <p className="text-[11px] text-slate-400">
-                Enter your coaching or school ID (e.g. <code>SC-INS-9812</code>)
-                to sync batch assignments.
-              </p>
-              <div className="flex items-center gap-2">
-                <input
-                  aria-label="Institution School-Connect ID"
-                  type="text"
-                  placeholder="e.g. SC-INS-9812"
-                  value={instCodeInput}
-                  onChange={(e) => setInstCodeInput(e.target.value)}
-                  className="flex-1 p-2 rounded-lg bg-slate-800 border border-slate-700 text-white font-mono uppercase focus:outline-none focus:border-blue-500"
-                />
-                <button
-                  type="submit"
-                  className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold"
-                >
-                  Link
-                </button>
-              </div>
-              {linkError && (
-                <p className="text-[11px] text-rose-400">{linkError}</p>
-              )}
-            </form>
-          )}
-
-          {linkSuccess && (
-            <div className="text-[11px] text-emerald-400 flex items-center gap-1 mt-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Institution ID linked.</span>
-            </div>
-          )}
-        </div>
+        <AffiliationPanel allowRequest />
 
         {/* Account Security / Change Password Section */}
         <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">

@@ -117,6 +117,24 @@ const Harness = () => {
       </button>
       <button
         onClick={() => {
+          void s.generateMindMapWithAI('Zorbian Flux Theory', 'Physics').then((result) => {
+            document.title = `${result.ok}:${result.mapId || 'none'}:${result.message}`;
+          });
+        }}
+      >
+        generate unknown map
+      </button>
+      <button
+        onClick={() => {
+          void s.importEditorialMindMap('chem-coordination').then((result) => {
+            document.title = `${result.ok}:${result.mapId || 'none'}:${result.message}`;
+          });
+        }}
+      >
+        import editorial map
+      </button>
+      <button
+        onClick={() => {
           const first = s.importQuestionAsCard(question('qq1'), 'Probe');
           const second = s.importQuestionAsCard(question('qq1'), 'Probe');
           document.title = `${first}:${second}`;
@@ -124,6 +142,21 @@ const Harness = () => {
       >
         import
       </button>
+      <button
+        onClick={() => {
+          const cards = [
+            { key: 'f0', front: 'Lens formula?', back: '1/v − 1/u = 1/f', formula: '1/v − 1/u = 1/f', subject: 'Physics' as const, difficulty: 'High Yield' as const },
+            { key: 'n0', front: 'Sign convention', back: '• Cartesian\n• Left negative', subject: 'Physics' as const, difficulty: 'Frequently Asked' as const },
+          ];
+          const first = s.importLibraryCards(cards, 'Ray Optics', 'lib_phy-ray-optics');
+          const second = s.importLibraryCards(cards, 'Ray Optics', 'lib_phy-ray-optics');
+          document.title = `${first.added}/${first.existing}:${second.added}/${second.existing}`;
+        }}
+      >
+        import library
+      </button>
+      <span data-testid="library-ids">{s.flashcards.filter((c) => c.id.startsWith('fc_lib_')).map((c) => c.id).join(',')}</span>
+      <span data-testid="hydrated">{String(s.cardsHydrated)}</span>
       <button
         onClick={() => {
           const target = s.flashcards[0];
@@ -169,6 +202,23 @@ const mount = async () => {
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
 describe('study store return contract', () => {
+  it('imports library decks idempotently under deterministic per-user ids', async () => {
+    await mount();
+    expect(screen.getByTestId('hydrated').textContent).toBe('true');
+    const before = Number(screen.getByTestId('cards').textContent);
+    document.title = '';
+    click('import library');
+    await waitFor(() => expect(document.title).toBe('2/0:0/2'));
+    expect(Number(screen.getByTestId('cards').textContent)).toBe(before + 2);
+    const ids = screen.getByTestId('library-ids').textContent!.split(',');
+    expect(ids).toEqual(['fc_lib_user_stu_1_lib_phy-ray-optics_f0', 'fc_lib_user_stu_1_lib_phy-ray-optics_n0']);
+    // A second click must not add anything (StrictMode double-invocation included).
+    document.title = '';
+    click('import library');
+    await waitFor(() => expect(document.title).toBe('0/2:0/2'));
+    expect(Number(screen.getByTestId('cards').textContent)).toBe(before + 2);
+  });
+
   it('scopes starter flashcard primary keys to their owner', async () => {
     await mount();
     expect(screen.getByTestId('first-card-id').textContent).toMatch(/^fc_starter_user_stu_1_\d+$/);
@@ -276,16 +326,42 @@ describe('study store return contract', () => {
     expect(merged[0].nodes.find((n) => n.id === 'b1')?.name).toBe('Carnot Cycle (Renamed)');
   });
 
-  it('opens a clearly labelled editable local map when the AI provider fails', async () => {
+  it('falls back to the bundled School-Connect chapter map when the AI provider fails for a known chapter', async () => {
     await mount();
     const before = Number(screen.getByTestId('maps').textContent);
     click('generate map');
 
     await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
     expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1);
-    expect(screen.getByTestId('newest-map-title').textContent).toBe('Ray Optics — Local Starter');
+    // "Ray Optics" has an editorial map, so the student gets real content, not a scaffold.
+    expect(screen.getByTestId('newest-map-title').textContent).toBe('Ray Optics and Optical Instruments');
+    expect(screen.getByTestId('newest-map-root-note').textContent).toMatch(/School-Connect editorial map/i);
+    expect(document.title).toMatch(/School-Connect map/i);
+  });
+
+  it('opens a clearly labelled editable local map when the AI fails for an unknown topic', async () => {
+    await mount();
+    const before = Number(screen.getByTestId('maps').textContent);
+    document.title = '';
+    click('generate unknown map');
+
+    await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
+    expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1);
+    expect(screen.getByTestId('newest-map-title').textContent).toBe('Zorbian Flux Theory — Local Starter');
     expect(screen.getByTestId('newest-map-root-note').textContent).toMatch(/local starter outline/i);
     expect(document.title).toMatch(/editable local starter map/i);
+  });
+
+  it('imports a bundled chapter map as a persisted, editable map with branch notes', async () => {
+    await mount();
+    const before = Number(screen.getByTestId('maps').textContent);
+    document.title = '';
+    click('import editorial map');
+
+    await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
+    expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1);
+    expect(screen.getByTestId('newest-map-title').textContent).toBe('Coordination Compounds');
+    expect(document.title).toMatch(/Coordination Compounds/);
   });
 
   it('importQuestionAsCard is true once and false for the duplicate', async () => {

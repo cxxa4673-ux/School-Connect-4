@@ -576,13 +576,13 @@ describe('RevisionHub tabs', () => {
     study.flashcards = [card];
     study.decks = [{ name: 'Ray Optics', total: 1, due: 1 }];
     study.dueCount = 1;
-    render(<RevisionHub />);
+    render(<PreparationProvider><RevisionHub /></PreparationProvider>);
     // TAB A is the studio now (persisted decks), not a hardcoded list.
     expect(screen.getByText(/Interactive Flashcards/i)).toBeTruthy();
     const before = document.body.textContent || '';
     expect(before).toContain('Lens maker formula?');
 
-    for (const label of [/Formula & Mnemonics Deck/i, /Mistake Notebook/i, /5-Min Rapid Drill/i, /High-Yield Short Notes/i]) {
+    for (const label of [/Formula Sheets/i, /Mistake Notebook/i, /5-Min Rapid Drill/i, /Short Notes \(/i]) {
       fireEvent.click(screen.getByRole('button', { name: label }));
       const text = document.body.textContent || '';
       expect(text.length).toBeGreaterThan(200);

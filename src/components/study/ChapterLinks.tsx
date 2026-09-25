@@ -1,0 +1,69 @@
+import React, { useMemo } from 'react';
+import { BookOpen, Brain, Network, Sigma, Sparkles, Target } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { findChapterKnowledge } from '../../lib/chapterContent';
+import { requestPyqOpen, requestRevisionOpen, requestStudyOpen } from '../../lib/studyHandoff';
+
+interface ChapterLinksProps {
+  subject?: string;
+  chapter?: string;
+  /** Compact = icon buttons only (for dense rows). */
+  compact?: boolean;
+  className?: string;
+}
+
+/**
+ * One row of cross-links for a chapter: study guide, short notes, formula
+ * sheet, mind map, flashcard deck and the previous-year questions from the
+ * installed bank. Renders nothing when the chapter has neither a bundled
+ * guide nor bank questions, so it is safe to drop into any chapter row.
+ */
+export const ChapterLinks: React.FC<ChapterLinksProps> = ({ subject, chapter, compact, className }) => {
+  const { items } = useChapterKnowledge();
+  const { questions, currentExam, setCurrentView } = useApp();
+  const knowledge = useMemo(() => findChapterKnowledge(items, subject, chapter), [items, subject, chapter]);
+
+  const pyq = useMemo(() => {
+    if (!chapter) return { count: 0, bankChapter: '' };
+    const wanted = knowledge ? knowledge : null;
+    const matches = questions.filter((q) => {
+      if (currentExam && q.examType !== currentExam) return false;
+      if (subject && q.subject !== subject) return false;
+      if (q.chapter === chapter) return true;
+      return wanted ? findChapterKnowledge(items, q.subject, q.chapter)?.id === wanted.id : false;
+    });
+    return { count: matches.length, bankChapter: matches[0]?.chapter || chapter };
+  }, [questions, currentExam, subject, chapter, knowledge, items]);
+
+  if (!knowledge && pyq.count === 0) return null;
+
+  const btn = 'inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200 transition';
+  const go = (kind: 'guide' | 'notes' | 'formulas' | 'map') => {
+    if (!knowledge) return;
+    requestStudyOpen({ knowledgeId: knowledge.id, kind });
+    setCurrentView(kind === 'map' ? 'mind-maps' : 'study');
+  };
+
+  return (
+    <div className={`flex flex-wrap items-center gap-1.5 ${className || ''}`} data-testid="chapter-links">
+      {!compact && <span className="text-[10px] uppercase tracking-wide font-bold text-slate-500 mr-0.5">Revise:</span>}
+      {knowledge && (
+        <>
+          <button type="button" className={btn} onClick={() => go('guide')} title="Study guide"><BookOpen className="w-3.5 h-3.5 text-emerald-300" />{!compact && 'Guide'}</button>
+          <button type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'shortnotes', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Short notes"><Sparkles className="w-3.5 h-3.5 text-amber-300" />{!compact && 'Notes'}</button>
+          <button type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'formulas', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Formula sheet"><Sigma className="w-3.5 h-3.5 text-cyan-300" />{!compact && 'Formulas'}</button>
+          <button type="button" className={btn} onClick={() => go('map')} title="Mind map"><Network className="w-3.5 h-3.5 text-purple-300" />{!compact && 'Mind map'}</button>
+          <button type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'flashcards', knowledgeId: knowledge.id, deck: knowledge.chapter }); setCurrentView('revise'); }} title="Flashcard deck"><Brain className="w-3.5 h-3.5 text-rose-300" />{!compact && 'Flashcards'}</button>
+        </>
+      )}
+      {pyq.count > 0 && (
+        <button type="button" className={btn} onClick={() => { requestPyqOpen({ subject, chapter: pyq.bankChapter }); setCurrentView('pyq'); }} title={`${pyq.count} previous-year questions`}>
+          <Target className="w-3.5 h-3.5 text-orange-300" />{compact ? pyq.count : `${pyq.count} PYQs`}
+        </button>
+      )}
+    </div>
+  );
+};
+
+export default ChapterLinks;

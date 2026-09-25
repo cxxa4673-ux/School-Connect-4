@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
+import { SolutionPanel } from '../study/SolutionPanel';
 import { useApp } from '../../context/AppContext';
 import { TestAttempt } from '../../types';
 import { CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, RotateCcw, BookOpen, ArrowRight, MessageSquare, Circle as HelpCircle, MessageCircle, Play } from 'lucide-react';
 import { SAMPLE_SCORECARD_TEST } from '../../data/sampleScorecard';
+import { fetchOptionStats, type OptionStats } from '../../services/platformContentService';
 import { buildTargetedPracticeTest, deriveScorecardInsights } from '../../lib/scorecardInsights';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { exportTestResults } from '../../utils/pdfExport';
+import { RichText } from '../../utils/mathRenderer';
+import { requestRevisionOpen } from '../../lib/studyHandoff';
 
 export const TestResultView: React.FC = () => {
   const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, viewAttemptResult, triggerAIQuickPrompt, openChatWithTeacher, openDirectChat, currentUser } = useApp();
@@ -17,6 +21,26 @@ export const TestResultView: React.FC = () => {
   const [doubtErr, setDoubtErr] = useState<string | null>(null);
 
   const latestAttempt: TestAttempt | undefined = currentAttempt || testAttempts[0];
+
+  // ExamGoal-style peer stats: "kitne % logo ne kaunsa option chuna". Aggregate
+  // only (server counts every attempt of this paper, no user ids). Bahut kam
+  // attempts pe distribution misleading hoti hai, isliye MIN ke neeche hidden.
+  const [optionStats, setOptionStats] = useState<OptionStats | null>(null);
+  const OPTION_STATS_MIN_ATTEMPTS = 3;
+  React.useEffect(() => {
+    const testId = latestAttempt?.testId;
+    if (!testId || !currentUser) return;
+    let alive = true;
+    void (async () => {
+      const res = await fetchOptionStats(testId, currentUser as unknown as Record<string, unknown>);
+      if (alive && res.ok && res.data) {
+        setOptionStats(res.data.attempts >= OPTION_STATS_MIN_ATTEMPTS ? res.data : null);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [latestAttempt?.testId, currentUser]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!latestAttempt) {
     return (
@@ -375,6 +399,21 @@ export const TestResultView: React.FC = () => {
                 <span>Start Targeted Practice on Mistakes</span>
               </button>
             )}
+            {!isParentViewer && !latestAttempt.isSample && (
+              <button
+                type="button"
+                onClick={() => {
+                  requestRevisionOpen({ tab: 'weak', autoBuild: true });
+                  setCurrentView('revise');
+                }}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-lg shadow-violet-600/20 transition"
+                data-testid="scorecard-weak-pack"
+                title="Flashcards, mind map, revision notes, 7-day plan and a booster test for the chapters you lost marks in — saved in Revise & Flashcards"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Build Weak-Topic AI Pack</span>
+              </button>
+            )}
             <button
               onClick={() => triggerAIQuickPrompt(`Give me a 1-page formula and trick revision sheet for ${latestAttempt.aiAnalysis?.weakTopics?.[0] || 'the topics I missed in this test'}`)}
               className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition"
@@ -516,7 +555,7 @@ export const TestResultView: React.FC = () => {
 
                 {/* Statement */}
                 <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text">
-                  {q.questionText}
+                  <RichText text={q.questionText} />
                 </p>
 
                 {/* Options */}
@@ -537,13 +576,46 @@ export const TestResultView: React.FC = () => {
                         <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center font-mono text-[10px] font-bold">
                           {String.fromCharCode(65 + optIdx)}
                         </span>
-                        <span className="flex-1">{opt}</span>
+                        <span className="flex-1"><RichText text={opt} /></span>
                         {isRight && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
                         {isChosen && !isRight && <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />}
                       </div>
                     );
                   })}
                 </div>
+
+                {/* Peer stats: ExamGoal jaisa "kaunsa option kitne % logo ne chuna".
+                    Distribution ek learning signal hai — popular trap options
+                    dikhte hain. Chhote attempt counts pe hidden. */}
+                {!isNumerical && optionStats && optionStats.distribution[q.id] && (
+                  <div className="pt-2.5 mt-0.5 border-t border-slate-800/70 space-y-1.5">
+                    <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                      📊 {optionStats.attempts} attempts — kaunsa option kitne % logo ne chuna
+                    </p>
+                    {q.options.map((opt, i) => {
+                      const counts: Record<string, number> = optionStats.distribution[q.id] || {};
+                      const totalChoices = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
+                      const c = counts[String(i)] || 0;
+                      const pct = Math.round((c / totalChoices) * 100);
+                      return (
+                        <div key={i} className="flex items-center gap-2 text-[11px]">
+                          <span className={`w-4 font-mono font-bold ${i === correctIdx ? 'text-emerald-400' : 'text-slate-500'}`}>
+                            {String.fromCharCode(65 + i)}
+                          </span>
+                          <div className="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
+                            <div
+                              className={`h-full rounded-full ${i === correctIdx ? 'bg-emerald-500/70' : 'bg-slate-600'}`}
+                              style={{ width: `${Math.max(2, pct)}%` }}
+                            />
+                          </div>
+                          <span className={`w-9 text-right font-mono ${i === userChoice ? 'text-indigo-300 font-bold' : 'text-slate-400'}`}>
+                            {pct}%
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {/* Numerical: show your answer next to the correct value (was hidden). */}
                 {isNumerical && (
@@ -628,11 +700,23 @@ export const TestResultView: React.FC = () => {
                         the local question bank carries no answer keys (safe view), so
                         the review screen showed an empty solution even though the
                         server's post-submit snapshot had one. */}
-                    {explanation ? (
-                      <p className="whitespace-pre-line leading-relaxed">{explanation}</p>
-                    ) : (
-                      <p className="italic text-slate-400">No written solution is available for this question yet.</p>
-                    )}
+                    <SolutionPanel
+                      subject={q.subject}
+                      chapter={q.chapter}
+                      topic={q.topic}
+                      questionText={q.questionText}
+                      explanation={explanation}
+                      finalAnswer={
+                        isNumerical
+                          ? correctNum !== undefined
+                            ? String(correctNum)
+                            : undefined
+                          : correctIdx !== undefined && q.options?.[correctIdx] !== undefined
+                            ? `Option ${String.fromCharCode(65 + correctIdx)} — ${q.options[correctIdx]}`
+                            : undefined
+                      }
+                      tone="dark"
+                    />
                     {q.formulaUsed && (
                       <span className="inline-block text-[11px] font-mono bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800 mt-1">
                         Formula: {q.formulaUsed}

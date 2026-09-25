@@ -42,6 +42,7 @@ npm install      # install deps
 npm run dev      # dev server http://0.0.0.0:3000
 npm run lint     # tsc --noEmit type-check
 npm test         # vitest unit tests
+npm run check:schema   # schema drift + auth-schema DDL guard + setup-SQL sync
 npm run build    # production build -> dist/
 npm start        # serve production build
 ```
@@ -55,6 +56,17 @@ npm start        # serve production build
    add the view id to the `AppView` union in `AppContext.tsx`
 5. **DB table** → migration in `supabase/migrations/`, add table to `TABLE_MAP`
    + `WRITABLE_COLUMNS` in `src/services/dataService.ts`
+   - **Never DDL the `auth` schema.** On hosted Supabase `auth.users` is owned by
+     `supabase_auth_admin` while migrations and the SQL editor run as the
+     non-superuser `postgres`, so `ALTER TABLE auth.users …` fails the Supabase
+     Preview check with `must be owner of table users (42501)` — and a scratch
+     engine (superuser runner) cannot reproduce it. Reading `auth.users` inside a
+     `DO` block that catches `insufficient_privilege` is fine (027). Expose
+     operator data as a `security_invoker` view over `public` tables instead
+     (`public.user_roles`, migration 20260920120000). `npm run check:auth-schema`
+     enforces this; see `docs/FIX_SUPABASE_PREVIEW_AUTH_USERS_ROLE.md`.
+   - Fold any new migration into `supabase/dashboard_setup.sql` and run
+     `npm run sync:setup-sql` so the in-app setup page stays in sync.
 
 ## Routing / nav
 

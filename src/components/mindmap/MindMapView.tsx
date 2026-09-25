@@ -4,6 +4,9 @@ import { useApp } from '../../context/AppContext';
 import type { MindMap } from '../../types';
 import { edgePath, layoutRadialTree, nodeSize, paddingFor } from '../../lib/mindMapLayout';
 import { copyText } from '../../lib/clipboard';
+import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { consumeStudyOpen } from '../../lib/studyHandoff';
+import { LibraryBig } from 'lucide-react';
 import {
   Network,
   Plus,
@@ -59,10 +62,13 @@ export const MindMapView: React.FC = () => {
     updateMindMapNode,
     deleteMindMapNode,
     generateMindMapWithAI,
+    importEditorialMindMap,
     refetchMindMaps,
     invalidateMindMapCache,
   } = useStudy();
   const { currentExam, triggerAIQuickPrompt } = useApp();
+
+  const [handoffTick, setHandoffTick] = useState(0);
 
   const [activeId, setActiveId] = useState<string | null>(mindMaps[0]?.id ?? null);
   const [selectedNode, setSelectedNode] = useState<string>('root');
@@ -80,6 +86,91 @@ export const MindMapView: React.FC = () => {
   const [aiTopic, setAiTopic] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+
+  // ---- Ready-made chapter maps (School-Connect editorial library) ----
+  const { items: knowledge } = useChapterKnowledge();
+  const [libSubject, setLibSubject] = useState<string>('Physics');
+  const [libChapterId, setLibChapterId] = useState<string>('');
+  const [libBusy, setLibBusy] = useState<'open' | 'ai' | null>(null);
+  const libChapters = useMemo(() => knowledge.filter((k) => k.subject === libSubject), [knowledge, libSubject]);
+  const libSubjects = useMemo(() => Array.from(new Set(knowledge.map((k) => k.subject))), [knowledge]);
+  useEffect(() => {
+    if (libChapters.length && !libChapters.some((k) => k.id === libChapterId)) setLibChapterId(libChapters[0].id);
+  }, [libChapters, libChapterId]);
+
+  const openEditorial = useCallback(
+    async (knowledgeId: string) => {
+      setLibBusy('open');
+      try {
+        const res = await importEditorialMindMap(knowledgeId);
+        if (res.ok && res.mapId) setActiveId(res.mapId);
+        setToast({ kind: res.ok ? 'ok' : 'err', text: res.message });
+      } finally {
+        setLibBusy(null);
+      }
+    },
+    [importEditorialMindMap]
+  );
+
+  const improveEditorial = useCallback(
+    async (knowledgeId: string) => {
+      const k = knowledge.find((x) => x.id === knowledgeId);
+      if (!k) return;
+      setLibBusy('ai');
+      try {
+        const res = await generateMindMapWithAI(k.chapter, k.subject, { baseKnowledgeId: k.id });
+        if (res.ok && res.mapId) setActiveId(res.mapId);
+        setToast({ kind: res.ok ? 'ok' : 'err', text: res.message });
+      } finally {
+        setLibBusy(null);
+      }
+    },
+    [generateMindMapWithAI, knowledge]
+  );
+
+  // Another screen (solution panel, repository card, weak-topic pack) asked for
+  // a chapter map. A request naming a saved `mapId` selects that map once the
+  // collection holds it; only if it never shows up (deleted, other device)
+  // does the request fall back to opening the bundled chapter map.
+  const handoffDone = useRef(false);
+  const pendingHandoff = useRef<ReturnType<typeof consumeStudyOpen>>(null);
+  const handoffWaitedSince = useRef<number | null>(null);
+  useEffect(() => {
+    if (handoffDone.current || !knowledge.length) return;
+    if (!pendingHandoff.current) {
+      pendingHandoff.current = consumeStudyOpen();
+      if (!pendingHandoff.current) {
+        handoffDone.current = true;
+        return;
+      }
+    }
+    const req = pendingHandoff.current;
+    const k = knowledge.find((x) => x.id === req.knowledgeId);
+    if (req.mapId) {
+      if (mindMaps.some((m) => m.id === req.mapId)) {
+        handoffDone.current = true;
+        setActiveId(req.mapId);
+        if (k) {
+          setLibSubject(k.subject);
+          setLibChapterId(k.id);
+        }
+        return;
+      }
+      // Give hydration a moment before giving up on the saved map.
+      const now = Date.now();
+      if (handoffWaitedSince.current === null) handoffWaitedSince.current = now;
+      if (now - handoffWaitedSince.current < 2500) {
+        const timer = window.setTimeout(() => setHandoffTick((n) => n + 1), 400);
+        return () => window.clearTimeout(timer);
+      }
+    }
+    handoffDone.current = true;
+    if (!k) return;
+    setLibSubject(k.subject);
+    setLibChapterId(k.id);
+    void (req.improveWithAI ? improveEditorial(k.id) : openEditorial(k.id));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [knowledge, mindMaps, improveEditorial, openEditorial, handoffTick]);
   const dragRef = useRef<{ x: number; y: number; ox: number; oy: number; moved?: boolean } | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
 
@@ -287,6 +378,45 @@ export const MindMapView: React.FC = () => {
     }
   };
 
+  const libraryPanel = (
+    <>
+        {knowledge.length > 0 && (
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3 space-y-2" data-testid="editorial-map-library">
+            <div className="flex items-center gap-2 text-xs font-bold text-emerald-200">
+              <LibraryBig className="w-4 h-4" />
+              Ready-made chapter maps ({knowledge.length} chapters)
+            </div>
+            <p className="text-[11px] text-slate-400 leading-relaxed">
+              Open the School-Connect map for a chapter as your own editable copy, or let the AI improve it — the AI
+              starts from this map, not from a blank page.
+            </p>
+            <div className="grid gap-2 sm:grid-cols-[150px_1fr]">
+              <select className={inputCls} value={libSubject} onChange={(e) => setLibSubject(e.target.value)} aria-label="Library subject">
+                {libSubjects.map((sub) => (
+                  <option key={sub} value={sub}>{sub}</option>
+                ))}
+              </select>
+              <select className={inputCls} value={libChapterId} onChange={(e) => setLibChapterId(e.target.value)} aria-label="Library chapter">
+                {libChapters.map((k) => (
+                  <option key={k.id} value={k.id}>{k.chapter} · {k.classLevel}</option>
+                ))}
+              </select>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <button className={btnPrimary} disabled={!libChapterId || libBusy !== null} onClick={() => void openEditorial(libChapterId)}>
+                {libBusy === 'open' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Network className="w-4 h-4" />}
+                Open editorial map
+              </button>
+              <button className={btnGhost} disabled={!libChapterId || libBusy !== null} onClick={() => void improveEditorial(libChapterId)}>
+                {libBusy === 'ai' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-purple-300" />}
+                Improve it with AI
+              </button>
+            </div>
+          </div>
+        )}
+    </>
+  );
+
   return (
     <div className="space-y-5 max-w-[1500px] mx-auto pb-10">
       {/* Header */}
@@ -442,6 +572,7 @@ export const MindMapView: React.FC = () => {
                   <Sparkles className="w-3.5 h-3.5" /> Generate with AI
                 </button>
               </div>
+              <div className="text-left pt-2">{libraryPanel}</div>
             </div>
           ) : (
             <>
@@ -840,6 +971,8 @@ export const MindMapView: React.FC = () => {
                     <CornerDownRight className="w-4 h-4" /> Add branch
                   </button>
                 </div>
+
+                {libraryPanel}
 
                 <div className="flex flex-col sm:flex-row gap-2 pt-1 border-t border-slate-800">
                   <input

@@ -5,6 +5,9 @@ import type { ResourceItem, SubjectName } from '../../types';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { contentUrlFor } from '../../services/storeService';
 import { itemMatchesShelf, LIBRARY_SHELVES, visibleLibraryItems } from '../../lib/libraryScope';
+import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { buildAllChapterResources } from '../../lib/chapterContent';
+import { consumeStudyOpen } from '../../lib/studyHandoff';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { storeBadge } from '../../lib/storeScope';
 import { loadOrders } from '../../services/storeService';
@@ -69,6 +72,38 @@ export const StudyHub: React.FC = () => {
   const [openFileNote, setOpenFileNote] = useState('');
   const [ownedIds, setOwnedIds] = useState<string[]>([]);
 
+  // Bundled chapter library (main): JSON se ek baar load hote hain.
+  const { items: chapterKnowledge } = useChapterKnowledge();
+  const chapterItems = useMemo<StudyItem[]>(
+    () => buildAllChapterResources(chapterKnowledge) as StudyItem[],
+    [chapterKnowledge],
+  );
+
+  /**
+   * Cross-screen handoff: mind map / chapter links / revision deck ne "Study me
+   * kholo" bheja ho to us shelf par khulo aur (mil jaye to) wahi item kholo —
+   * `sc_<knowledgeId>_<kind>` id se match hota hai.
+   */
+  useEffect(() => {
+    if (!chapterItems.length) return;
+    const req = consumeStudyOpen();
+    if (!req) return;
+    const suffix =
+      req.kind === 'formulas' ? '_formulas' : req.kind === 'map' ? '_map' : req.kind === 'notes' ? '_notes' : '_guide';
+    const shelfForKind: Record<string, string> = {
+      guide: 'Guides',
+      notes: 'Notes',
+      formulas: 'Formula Sheets',
+      map: 'Concept Maps',
+    };
+    setTab('explore');
+    setShelf(shelfForKind[req.kind] || 'All');
+    const item = allItems.find((it) => it.id === `sc_${req.knowledgeId}${suffix}`);
+    if (item) setOpenItem(item);
+    // Sirf ek baar — request consume ho chuki hai.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chapterItems]);
+
   const shelfUsage = useMemo(
     () => readShelfUsage(currentUser?.id),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -94,11 +129,16 @@ export const StudyHub: React.FC = () => {
     const raw = Array.isArray(marketplaceItems) ? marketplaceItems : [];
     const authored = visibleLibraryItems(raw, currentUser || {});
     const authoredIds = new Set(authored.map((i) => i.id));
+    // Main ka bundled chapter library (39 chapters × guide/notes/formula/map)
+    // yahin wali shelves me aata hai — isliye merge ke baad kuch bhi chhupa
+    // nahi rehta, aur handoff (`sc_<chapter>_<kind>`) bhi isi list se khulta hai.
+    const chapterIds = new Set(chapterItems.map((i) => i.id));
     return [
-      ...STUDY_REPOSITORY_ITEMS.filter((i) => !authoredIds.has(i.id)),
+      ...STUDY_REPOSITORY_ITEMS.filter((i) => !authoredIds.has(i.id) && !chapterIds.has(i.id)),
+      ...chapterItems,
       ...authored,
     ] as StudyItem[];
-  }, [marketplaceItems, currentUser]);
+  }, [marketplaceItems, currentUser, chapterItems]);
 
   const subjects = useMemo(() => {
     const found = new Set<string>();
