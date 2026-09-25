@@ -53,10 +53,15 @@ standalone card (`?auth=standalone`, plus in-app re-auth modal). Dono ko same
 server code flow par laaya gaya — `signUpWithEmail()` bhi ab
 `/api/auth/send-signup-otp` se code mangata hai aur confirm screen par sach likhta
 hai (`devOtp` → code screen par hai, `otpMail: 'none'` → dobara bhejne ka message,
-warna \"code raaste me hai\"). Pehle sirf pehla form theek hua tha, isliye
-\"ek jagah chalta hai, doosri jagah mail hi nahi aata\" jaisa lag sakta tha.
+warna "code raaste me hai"). 
 
-### 1.3 Serverless cold start par bhi sahi code \"invalid\" nahi lagta
+Aur standalone card ka code-chip bhi ab **storage mode** par nahi, code aane par
+dikhta hai — pehle `Supabase mode + mailer down` me server code de raha tha, screen
+likh rahi thi "code neeche diya gaya hai", aur chip chhupi hui thi (user guess ke
+alawa kuch nahi kar sakta tha). Pehle sirf pehla form theek hua tha, isliye
+"ek jagah chalta hai, doosri jagah mail hi nahi aata" jaisa lag sakta tha.
+
+### 1.3 Serverless cold start par bhi sahi code "invalid" nahi lagta
 
 `REDIS_URL` ke bina code record ek instance ki memory me hota hai, aur Vercel
 alag-alag instance par bhej sakta hai — matlab *verify* karne wali request us code
@@ -64,7 +69,7 @@ ko dhoondh hi nahi paati jo mint karne wali request ne banaya tha. Ab:
 
 - record na mile to `confirm-signup-otp` seedha Supabase se poochta hai (jab
   Supabase ke mailer ne code bheja tha, wahi us code ka sach jaanta hai) — sahi
-  code par \"invalid or expired\" wala jhooth nahi milta;
+  code par "invalid or expired" wala jhooth nahi milta;
 - device par park ki hui identity (`sc_pending_signup`) confirm request ke saath
   jaati hai, to record miss hone par bhi naam/role account par stamp ho jaate hain;
 - `REDIS_URL` phir bhi **poora** fix hai (shared store + shared rate limits) — §2.4.
