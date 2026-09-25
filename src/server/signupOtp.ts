@@ -257,14 +257,3 @@ export function signupDeliveryMessage(delivery: SignupOtpDelivery | null, email:
 export function signupCodeWasDelivered(delivery: SignupOtpDelivery | null): boolean {
   return delivery === 'provider' || delivery === 'supabase';
 }
-
-/**
- * School-Connect ID prefix for a role (the app's validator wants exactly four
- * digits after `SC-<CODE>-`, and each portal has its own code).
- */
-export function schoolConnectRoleCode(role: SignupOtpRole): 'STU' | 'PAR' | 'TCH' | 'INS' {
-  if (role === 'parent') return 'PAR';
-  if (role === 'teacher') return 'TCH';
-  if (role === 'institution_admin') return 'INS';
-  return 'STU';
-}

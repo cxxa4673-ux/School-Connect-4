@@ -406,7 +406,16 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
       {/* Email confirmation step — the gate between "account created" and a session */}
       {authType === 'email' && confirmFor && (
         <form onSubmit={handleConfirmEmail} className="space-y-4">
-          {devCode && getStorageMode() === 'local' && (
+          {/* Shown whenever a code was handed back WITHOUT a mailbox behind it.
+              The old gate (`getStorageMode() === 'local'`) hid the code on a
+              Supabase-mode deployment whose mail provider is down — the server
+              still answers with a development code there, so the notice above
+              said "code neeche screen par diya gaya hai" while the chip that
+              SHOWS it stayed invisible. Same rule as AuthCard: the presence of
+              the code decides, never the storage mode. `devCode` is empty on
+              every real deployment (the server never returns one in
+              production), so this cannot leak a code to a visitor. */}
+          {devCode && (
             <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
               <span>
                 {isDevPanelEnabled()
