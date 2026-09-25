@@ -74,6 +74,41 @@ ko dhoondh hi nahi paati jo mint karne wali request ne banaya tha. Ab:
   jaati hai, to record miss hone par bhi naam/role account par stamp ho jaate hain;
 - `REDIS_URL` phir bhi **poora** fix hai (shared store + shared rate limits) — §2.4.
 
+### 1.4 Reload ke baad code chalta rehta hai (SMS + email dono)
+
+Asli phone par reload **normal** hai: visitor SMS padhne ke liye browser chhodta
+hai, Android tab wapas le leta hai. Pehle us pal me flow sab bhool jaata tha —
+form wapas number maangta tha, aur jo code haath me tha wo enter hi nahi ho sakta
+tha ("No code is pending. Request one first.").
+
+- `src/lib/phoneOtpPending.ts` — SMS challenge (number + jis channel ne bheja) ab
+  sessionStorage me, 15 min ceiling. `verifySmsOtp` usse restore karta hai,
+  `usePhoneOtp` (aur standalone card) usi se **code step** wapas dikhata hai.
+  Firebase ka challenge reload ke baad wapas nahi ban sakta (SDK per-page hai) —
+  wahan pehle jaisa honest "naya code mangao" hi rehta hai.
+- Email login code ke liye `pendingEmailOtpChallenge()` — wahi record jo
+  verification pehle se follow karta hai, ab step restore karne ke liye bhi.
+- Cooldown reload par reset nahi hota (30s wahi chalta hai), to ek hi number par
+  galti se do SMS nahi jaate.
+
+### 1.5 Signup par type kiya hua role/naam zinda rehta hai
+
+Confirm route ka local branch profile banate waqt **student** hard-code kar deta
+tha, naam email se guess karta tha, aur `SC-STU-…` ID deta tha — chaahe visitor ne
+teacher/parent/institution chuna ho (aur saath me park ki hui identity bhi thi).
+Ab `resolveLoginUser` ko optional identity patch milta hai: role/naam/exam/class/
+subject waghairah typed values se, ID prefix role ke hisaab se (SC-TCH / SC-PAR /
+SC-INS / SC-STU) — aur **existing** account kabhi rename/re-role nahi hota.
+
+### 1.6 Teen signup surfaces, ek hi sach
+
+App me signup ke teen darwaze hain: `auth/AuthCard` (default dark card),
+`auth/AuthForm` (in-app re-auth modal) aur `AuthForm` (standalone card,
+`?auth=standalone`). Teeno ab devOtp / `otpMail: 'none'` / "code raaste me hai"
+wahi sach bolte hain, aur teeno ka code-chip code ke aane par dikhta hai. Server
+ka message bhi ab "bhej nahi paaye" nahi kehta jab wahi response code screen par
+de raha ho.
+
 ### 1.4 Purane address ka notice
 
 `src/components/auth/DeploymentNotice.tsx` — sirf tab dikhta hai jab boot probe ko
@@ -172,12 +207,15 @@ khatam karte hain.
 - `src/lib/__tests__/deploymentNotice.test.tsx` — notice sirf backend-missing par,
   sahi link, koi dev leak nahi (5 tests)
 
-Auth subset (12 files: bugSweep, signupCodeRouting, duplicateSignup, pendingIdentity,
-emailOtpDeliveryRouting, smsDeadEnd, googleRedirectFallback, authDiagnostics, appUrl,
-devTextHidden, deploymentNotice, signupOtp) = **182 pass / 1 fail**, aur wo 1 fail
-`devTextHidden` ka pehle se maujood `[demo-talk]` sweep hai (4 offenders, alag files).
-Poora suite: **1730 pass / 5 fail** — sabhi 5 pehle se the (3 × `studyRepositoryView`,
-1 × `authPersistence`, 1 × wahi sweep), auth se koi taalluq nahi.
+- `src/lib/__tests__/phoneOtpPending.test.tsx` — reload-safe SMS challenge (9 tests)
+- `src/lib/__tests__/emailOtpReload.test.tsx` — email step restore (7 tests)
+- `src/server/__tests__/signupIdentity.test.ts` — typed identity + route wiring (6 tests)
+
+Auth subset (17 files) **validated green** except the one pre-existing
+`devTextHidden` `[demo-talk]` sweep (4 offenders in files this branch never
+touches). Poora suite ki latest run neeche PR me lagi hui hai; baseline ke 5
+failures (`3 × studyRepositoryView`, `1 × authPersistence`, `1 × sweep`) hi
+bache hue hain — sab auth se bahar.
 
 Purane pins jo isi behaviour ko pakde rakhte hain:
 `emailOtpDeliveryRouting.test.ts`, `duplicateSignup.test.ts`, `pendingIdentity.test.ts`,
