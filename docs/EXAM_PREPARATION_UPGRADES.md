@@ -7,7 +7,7 @@ Nine extensions to existing School-Connect pages, inspired by the supplied flow 
 | Upgrade                | Existing destination                  | Behaviour                                                                                                                                                                         |
 | ---------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Guided PYQ navigation  | Previous Year Questions (`?view=pyq`) | Exam/subject → chapter/topic; counts, actual coverage and accuracy; 20-question pagination; timed selection tests; numerical self-check                                           |
-| Automatic daily goals  | Daily Goals                           | Recurring per-exam question/test targets, computed from recorded checks and submitted attempts. Existing manually completed goals remain separate.                                |
+| Automatic daily goals  | Daily Goals & Targets                 | Recurring per-exam question/test targets, computed from recorded checks and submitted attempts. Manual goals live in the **same card** and the same row/progress design — see "One Daily Targets page" below. |
 | Four-stage preparation | Syllabus Tracker (student)            | Theory, practice and revision checkboxes per exam/subject/chapter; automatic PYQ coverage from the available bank                                                                 |
 | Custom-test builder    | Test Series                           | Multi-subject/chapter filters, difficulty/type, 1–200 questions, 1–360 minutes; reusable saved setups and shuffled questions                                                      |
 | Structured test series | Test Series; teacher Compose Test     | Named teacher series (scoped by author) or exam/type collections; topic/chapter/part/full filters, instructions/syllabus, optional recommended dates, attempt status and progress |
@@ -56,3 +56,27 @@ Books are linked to NCERT, not hosted or scraped into the repository. PDFs can c
 - TypeScript, production build, schema drift/setup-copy synchronization and `git diff --check` pass. Production build has the existing large-chunk advisory.
 - NCERT availability probes were attempted but this sandbox's TLS connection to ncert.nic.in failed; live PDF availability remains unverified.
 - `npm run check:preparation` correctly reports **NOT READY** here because no cloud environment is configured. No production SQL or live scoring claims are made.
+
+## One Daily Targets page (merge)
+
+`Daily Goals` par pehle do alag designs the — `Automatic daily targets` (app khud
+ginta hai: checked questions + submitted tests) aur `Daily Study Goals & Streak`
+(student khud tick karta hai). Dono ek doosre se alag dikhte the, isliye ek page
+me merge kar diya:
+
+| Pehle | Ab |
+| --- | --- |
+| Alag blue panel (PrepUI `Panel`) + amber banner | Ek hero card (`#daily-targets-page`) + ek merged card (`#daily-targets-card`) |
+| Do alag progress bars/grids | `GoalRow` + `ProgressBar` + `RadialProgress` (`src/components/goals/GoalUI.tsx`) |
+| Do "kitna hua" numbers | Ek overall % = auto targets + aaj ke manual goals |
+
+- Farq sirf itna dikhaya jaata hai ki **kaun ginta hai**: auto targets par `auto`
+  pill aur cyan tone, manual goals par amber tone.
+- Streak aur din ka hisaab `src/lib/dailyGoals.ts` se — dashboard card aur
+  reminder scheduler bhi wahi use karte hain, isliye kabhi disagree nahi karte.
+- Dashboard ka "Today's Preparation Goals" preview bhi ab `todaysGoals()` par
+  hai, yaani kal ke adhoore goals wahan nahi dikhte.
+- `fireGoalConfetti` pehle canvas 2D na hone par async frame me
+  `Cannot read properties of null (reading 'clearRect')` throw karta tha —
+  goal save hota tha par console me error aata tha. Ab canvas support pehle
+  check hota hai; na ho to celebration skip, goal completion normal.

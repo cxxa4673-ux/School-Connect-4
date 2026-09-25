@@ -812,7 +812,9 @@ export const StudentDashboard: React.FC = () => {
 
             {/* ✨ Animation: goals list staggers in one-by-one (0.1s, slide from left) */}
             <StaggerList className="space-y-2">
-              {dailyGoals.slice(0, 4).map((goal) => (
+              {/* Sirf AAJ ke goals (Daily Goals page bhi yahi helper use karta
+                  hai) — warna kal ka adhoora goal bhi yahan dikh jata tha. */}
+              {todaysGoals(dailyGoals).slice(0, 4).map((goal) => (
                 <StaggerItem
                   key={goal.id}
                   // ✨ Animation: completing a goal fires the confetti burst (spec #6)

@@ -201,9 +201,32 @@ export const StreakCounter: React.FC<
  * ✨ Animation: fireGoalConfetti — celebratory burst fired the moment a
  * daily goal is completed. 100 particles, 70° spread, originating at 60%
  * of the viewport height, with a 2-second animation duration.
+ *
+ * Canvas 2D available hai ya nahi — isse pehle check karte hain.
+ *
+ * canvas-confetti apna drawing `requestAnimationFrame` ke andar karta hai, isliye
+ * context na hone par error humare try/catch se bahar (async frame me) nikalta
+ * tha — "Cannot read properties of null (reading 'clearRect')". Wo error dekhte
+ * hi lagta hai ki goal save nahi hua, jabki sirf decoration fail hui thi.
+ *
+ * Probe har call par hota hai (ek canvas element banana sasta hai) — goal
+ * completion din me ginti ki baar hi hoti hai, aur state yaad rakhne se
+ * "support badal gaya" jaise cases chup-chaap galat behave karte hain.
  */
+const confettiSupported = (): boolean => {
+  try {
+    const probe = document.createElement('canvas');
+    return typeof probe.getContext === 'function' && Boolean(probe.getContext('2d'));
+  } catch {
+    return false;
+  }
+};
+
 export const fireGoalConfetti = (): void => {
   try {
+    // Canvas na ho (purana browser / test env) to chhod do — celebration
+    // optional hai, goal completion nahi.
+    if (!confettiSupported()) return;
     // A short side burst plus the central fan keeps the celebration alive for
     // the full 2 seconds while honouring the exact spec (100 / 70 / y 0.6).
     confetti({

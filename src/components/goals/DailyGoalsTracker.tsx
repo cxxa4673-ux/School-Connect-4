@@ -1,10 +1,26 @@
-import { AutomaticGoals } from '../preparation/AutomaticGoals';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { localDayKey, todaysGoals, todayGoalProgress } from '../../lib/dailyGoals';
+import { usePreparation } from '../../context/PreparationContext';
+import {
+  currentStreakDays,
+  localDayKey,
+  todaysGoals,
+  todayGoalProgress,
+} from '../../lib/dailyGoals';
+import { dailyActivity, ownAttempts } from '../../lib/preparation';
 import { DailyGoal } from '../../types';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
-import { Plus, Flame, CircleCheck as CheckCircle2, Trash2 } from 'lucide-react';
+import { AutomaticGoals } from '../preparation/AutomaticGoals';
+import {
+  Flame,
+  Target,
+  Plus,
+  Trash2,
+  CalendarDays,
+  Zap,
+  ListChecks,
+  X,
+} from 'lucide-react';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
   PageLoadFade,
@@ -14,9 +30,27 @@ import {
   StreakCounter,
   fireGoalConfetti,
 } from '../ui/animations';
+import { GoalCard, GoalRow, Pill, ProgressBar, RadialProgress, SectionHead } from './GoalUI';
 
+/**
+ * Daily Targets — EK page, EK design.
+ *
+ * Pehle is page par do alag cheezein apne-apne design me thi:
+ *   1. "Automatic daily targets" — PrepUI ka plain blue panel (app khud count
+ *      karta hai: checked questions + submitted tests).
+ *   2. "Daily Study Goals & Streak" — amber gradient banner + apni list
+ *      (tum khud tick karte ho).
+ * User ko wo do page lagte the. Ab dono ek hi hero, ek hi card aur ek hi row
+ * design me hain — farq sirf ye batata hai ki **kaun ginta hai** (app ya tum),
+ * isliye 'auto' pill aur cyan/amber tone.
+ *
+ * Streak aur din ka hisaab `lib/dailyGoals` se aata hai (dashboard card bhi
+ * wahi helpers use karta hai, taaki dono kabhi disagree na karein).
+ */
 export const DailyGoalsTracker: React.FC = () => {
-  const { dailyGoals, toggleGoal, addDailyGoal, deleteDailyGoal, currentUser, testAttempts } = useApp();
+  const { dailyGoals, toggleGoal, addDailyGoal, deleteDailyGoal, currentUser, testAttempts, currentExam } =
+    useApp();
+  const { rows, events } = usePreparation();
 
   const [title, setTitle] = useState('');
   const [targetCount, setTargetCount] = useState(20);
@@ -36,11 +70,8 @@ export const DailyGoalsTracker: React.FC = () => {
       unit,
       category,
       isDone: false,
-      // A LOCAL day key, matching how `todaysGoals` / `todayGoalProgress` scope
-      // "today". Storing the UTC day (`new Date().toISOString().split('T')[0]`)
-      // rolled over hours before local midnight, so an evening goal was stamped
-      // with TOMORROW's date and vanished from today's list & progress until
-      // the next morning.
+      // Local day key — UTC key shaam 5:30 IST ke baad "kal" ban jati thi aur
+      // aaj ka goal list se gayab ho jata tha.
       date: localDayKey(),
     };
     addDailyGoal(newGoal);
@@ -48,32 +79,28 @@ export const DailyGoalsTracker: React.FC = () => {
     setIsAdding(false);
   };
 
-  // Scope to today. `DailyGoal.date` was written on create but never read, so
-  // this counted every goal ever made and a week-old unfinished goal dragged
-  // today's percentage down forever.
+  // Sirf aaj ke goals (purane goals aaj ka % neeche nahi kheenchte).
   const visibleGoals = todaysGoals(dailyGoals);
-  const { done: completedGoalsCount, pct: progressPct } = todayGoalProgress(dailyGoals);
+  const { done: completedGoalsCount, pct: goalsPct } = todayGoalProgress(dailyGoals);
 
-  /** Consecutive days (ending today or yesterday) with a completed daily goal. */
-  const currentStreakDays = (() => {
-    const doneDays = new Set(
-      dailyGoals.filter((g) => g.isDone && g.date).map((g) => String(g.date).slice(0, 10))
-    );
-    if (doneDays.size === 0) return 0;
-    let streak = 0;
-    const cursor = new Date();
-    // Use the same LOCAL day key the goals are now stamped with — a UTC key
-    // here disagreed with the (local) stored dates and could count a streak
-    // day one shift late/early.
-    if (!doneDays.has(localDayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
-    while (doneDays.has(localDayKey(cursor))) {
-      streak += 1;
-      cursor.setDate(cursor.getDate() - 1);
-    }
-    return streak;
-  })();
+  const streakDays = currentStreakDays(dailyGoals);
 
-  // ✨ Animation: completing a goal fires the 100-particle confetti burst, then toggles state
+  // ---- Auto targets ka aaj ka hisaab (wahi maths jo AutomaticGoals dikhata hai)
+  const today = localDayKey();
+  const savedAuto = rows.find((r) => r.kind === 'goal' && r.data.exam === currentExam);
+  const autoProgress = dailyActivity(events, ownAttempts(testAttempts, currentUser.id), today, currentExam);
+  const autoTargets = [
+    { key: 'questions' as const, label: 'Questions', value: autoProgress.questions, max: Number(savedAuto?.data.questions || 0) },
+    { key: 'tests' as const, label: 'Tests', value: autoProgress.tests, max: Number(savedAuto?.data.tests || 0) },
+  ].filter((t) => t.max > 0);
+  const autoMet = autoTargets.filter((t) => t.value >= t.max).length;
+
+  // ---- Ek hi "aaj kitna hua" — auto + manual dono milake
+  const totalItems = autoTargets.length + visibleGoals.length;
+  const doneItems = autoMet + completedGoalsCount;
+  const overallPct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+
+  // ✨ Animation: goal complete hone par confetti burst
   const handleToggleGoal = (goalId: string) => {
     const goal = dailyGoals.find((g) => g.id === goalId);
     if (goal && !goal.isDone) fireGoalConfetti();
@@ -83,200 +110,323 @@ export const DailyGoalsTracker: React.FC = () => {
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
-    <div className="space-y-6 max-w-7xl mx-auto pb-10">
-      <AutomaticGoals />
-      {/* Banner */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
-              Daily Target Tracker
-            </span>
-            <span className="text-xs text-slate-400 font-mono">Daily Disciplines</span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-            <span>Daily Study Goals & Streak</span>
-            <Flame className="w-6 h-6 text-amber-400 fill-amber-400" />
-          </h1>
-          <p className="text-xs text-slate-300">
-            Set daily question targets, maintain study streaks, and build consistent exam readiness.
-          </p>
-        </div>
-
-        {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setIsAdding(!isAdding)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md"
-        >
-          <Plus className="w-4 h-4" />
-          <span>{isAdding ? 'Close Goal Creator' : 'Add New Daily Goal'}</span>
-        </AnimatedButton>
-      </div>
-
-      {/* Progress Bar & Streak Card */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {/* ✨ Animation: streak card lifts on hover (spring 300) */}
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-            {/* ✨ Animation: 🔥 flame pops (scale+spin, spring 200) when the streak changes */}
-            <StreakCounter value={currentStreakDays}>
-              <Flame className="w-6 h-6 fill-amber-400" />
-            </StreakCounter>
-          </div>
-          <div>
-            <span className="text-xs text-slate-400">Current Study Streak</span>
-            {/* ✨ Animation: streak number spins/scales on change (spring stiffness 200) */}
-            <div className="text-xl font-black text-white">
-              <StreakCounter value={currentStreakDays}>
-                {currentStreakDays} Day{currentStreakDays === 1 ? '' : 's'} in a Row
-              </StreakCounter>
-            </div>
-            <span className="text-[10px] text-emerald-400 font-semibold">
-              {completedGoalsCount > 0 ? `${completedGoalsCount} goal${completedGoalsCount === 1 ? '' : 's'} done today` : 'Complete a goal today'}
-            </span>
-          </div>
-        </div>
-
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-4 sm:col-span-2">
-          <div className="flex-1 space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-300">Today's Goal Completion</span>
-              <span className="font-mono text-emerald-400 font-bold">{completedGoalsCount} of {visibleGoals.length} Done ({progressPct}%)</span>
-            </div>
-            <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-              <div
-                className="bg-emerald-500 h-full rounded-full transition-all duration-300"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Study-consistency heatmap built from real goals + test activity */}
-      <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={24} />
-
-      {/* New Goal Creator Form */}
-      {isAdding && (
-        <form onSubmit={handleAddGoal} className="p-5 rounded-xl bg-slate-900 border border-slate-700 space-y-4 text-xs animate-scaleUp">
-          <h2 className="text-sm font-bold text-white uppercase tracking-wide">Create Custom Daily Target</h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="sm:col-span-2">
-              <label className="block text-slate-400 mb-1">Goal Description</label>
-              <input
-                type="text"
-                maxLength={140}
-                placeholder="e.g. Solve 25 Organic Chemistry PYQs"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-slate-400 mb-1">Category</label>
-              <select
-                value={category}
-                onChange={(e: any) => setCategory(e.target.value)}
-                className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
-              >
-                <option value="PYQs">PYQ Practice</option>
-                <option value="Mock Test">Mock Test</option>
-                <option value="Revision">Revision</option>
-                <option value="NCERT Reading">NCERT Reading</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-slate-400 mb-1">Target Quantity</label>
-              <input
-                type="number"
-                value={targetCount}
-                onChange={(e) => setTargetCount(Number(e.target.value))}
-                className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white"
-              />
-            </div>
-
-            <div>
-              <label className="block text-slate-400 mb-1">Unit</label>
-              <input
-                type="text"
-                maxLength={24}
-                value={unit}
-                onChange={(e) => setUnit(e.target.value)}
-                className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white"
-              />
-            </div>
-          </div>
-
-          {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-          <AnimatedButton
-            type="submit"
-            className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs"
-          >
-            Save Target
-          </AnimatedButton>
-        </form>
-      )}
-
-      {/* Goals List */}
-      {/* ✨ Animation: goals stagger in one-by-one (0.1s, slide from left); completing one fires confetti */}
-      <StaggerList className="space-y-3">
-        {visibleGoals.map((goal) => (
-          <StaggerItem
-            key={goal.id}
-            onClick={() => handleToggleGoal(goal.id)}
-            className={`p-4 rounded-xl border flex items-center justify-between cursor-pointer transition ${
-              goal.isDone
-                ? 'bg-slate-900/60 border-slate-800 text-slate-500'
-                : 'bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-200'
-            }`}
-          >
-            <div className="flex items-center gap-3.5">
-              <div
-                className={`w-6 h-6 rounded-lg flex items-center justify-center border transition ${
-                  goal.isDone
-                    ? 'bg-emerald-500 border-emerald-500 text-white'
-                    : 'border-slate-600 bg-slate-800'
-                }`}
-              >
-                {goal.isDone && <CheckCircle2 className="w-4 h-4" />}
+      <div className="space-y-5 max-w-6xl mx-auto pb-10" id="daily-targets-page">
+        {/* ---------------------------------------------------------- HERO */}
+        <div className="relative overflow-hidden rounded-2xl border border-amber-500/25 bg-gradient-to-br from-amber-950/50 via-slate-900 to-slate-900 p-4 sm:p-5 shadow-lg">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-5">
+            <div className="flex-1 min-w-0 space-y-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                <Pill tone="amber">Daily Target Tracker</Pill>
+                <Pill tone="slate" className="font-mono">
+                  <CalendarDays className="w-3 h-3 inline -mt-0.5 mr-1" aria-hidden="true" />
+                  {today}
+                </Pill>
+                <Pill tone="slate">{currentExam}</Pill>
               </div>
+              <h1 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                Daily Targets &amp; Streak
+                <Flame className="w-6 h-6 text-amber-400 fill-amber-400" aria-hidden="true" />
+              </h1>
+              <p className="text-xs text-slate-300 max-w-xl">
+                Auto targets (app khud ginta hai) aur apne daily goals (tum tick karte ho) — dono ek
+                jagah, ek hi progress me.
+              </p>
 
-              <div>
-                <span className={`text-sm font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-white'}`}>
-                  {goal.title}
-                </span>
-                <span className="block text-xs text-slate-400 font-mono mt-0.5">
-                  Target: {goal.completedCount}/{goal.targetCount} {goal.unit}
-                </span>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 max-w-lg">
+                <HeroStat
+                  icon={<Zap className="w-3.5 h-3.5" aria-hidden="true" />}
+                  label="Auto targets"
+                  value={autoTargets.length ? `${autoMet}/${autoTargets.length}` : 'set nahi'}
+                  tone="cyan"
+                />
+                <HeroStat
+                  icon={<ListChecks className="w-3.5 h-3.5" aria-hidden="true" />}
+                  label="Mere goals"
+                  value={visibleGoals.length ? `${completedGoalsCount}/${visibleGoals.length}` : 'koi nahi'}
+                  tone="amber"
+                />
+                <HeroStat
+                  icon={<Flame className="w-3.5 h-3.5" aria-hidden="true" />}
+                  label="Streak"
+                  value={`${streakDays} din`}
+                  tone="emerald"
+                  className="col-span-2 sm:col-span-1"
+                />
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="text-xs px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">
-                {goal.category}
-              </span>
-              {/* ✨ Animation: spring icon button (hover 1.05 / tap 0.95) */}
+            <div className="flex items-center gap-4 shrink-0">
+              <RadialProgress
+                pct={overallPct}
+                tone={overallPct >= 100 ? 'emerald' : 'amber'}
+                label={`Aaj ka overall target ${overallPct}% pura`}
+              >
+                <StreakCounter value={overallPct}>
+                  <span className="text-lg font-black text-white leading-none">{overallPct}%</span>
+                </StreakCounter>
+                <span className="text-[10px] text-slate-400 mt-0.5">aaj</span>
+              </RadialProgress>
+              <div className="text-xs space-y-1">
+                <p className="text-slate-300 font-semibold">
+                  {totalItems === 0
+                    ? 'Aaj koi target set nahi hai.'
+                    : doneItems >= totalItems
+                      ? 'Sab pura! Aaj ka din set hai 🔥'
+                      : `${totalItems - doneItems} cheez baaki hai.`}
+                </p>
+                <p className="text-slate-500">
+                  {doneItems} / {totalItems} target items complete
+                </p>
+                <div className="w-40 pt-0.5">
+                  <ProgressBar value={doneItems} max={totalItems} tone={overallPct >= 100 ? 'emerald' : 'amber'} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ---------------------------------------- MERGED: auto + manual */}
+        <GoalCard id="daily-targets-card">
+          <SectionHead
+            tone="cyan"
+            icon={<Zap className="w-4 h-4" aria-hidden="true" />}
+            title="Automatic targets"
+            hint="Roz repeat hote hain · progress app khud bharta hai (checked questions + submitted tests)"
+            right={<Pill tone="cyan">app ginta hai</Pill>}
+          />
+          <AutomaticGoals />
+
+          <div className="border-t border-slate-800" />
+
+          <SectionHead
+            tone="amber"
+            icon={<Target className="w-4 h-4" aria-hidden="true" />}
+            title="Mere daily goals"
+            hint="Jo tum khud tick karte ho — category, quantity aur unit tumhare haath me"
+            right={
               <AnimatedButton
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  deleteDailyGoal(goal.id);
-                }}
-                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800/80"
-                title="Delete Goal"
+                onClick={() => setIsAdding((v) => !v)}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                {isAdding ? (
+                  <>
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    Band karo
+                  </>
+                ) : (
+                  <>
+                    <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                    Naya goal
+                  </>
+                )}
               </AnimatedButton>
-            </div>
-          </StaggerItem>
-        ))}
-      </StaggerList>
-    </div>
+            }
+          />
+
+          <ProgressBar
+            value={completedGoalsCount}
+            max={visibleGoals.length}
+            tone="amber"
+            label="Aaj ke goals"
+            right={
+              <span className="font-mono text-[11px] font-bold text-amber-300">
+                {completedGoalsCount} of {visibleGoals.length} ({goalsPct}%)
+              </span>
+            }
+          />
+
+          {isAdding && (
+            <form
+              onSubmit={handleAddGoal}
+              className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3 text-xs animate-scaleUp"
+            >
+              <h3 className="text-sm font-bold text-white uppercase tracking-wide">
+                Naya daily goal
+              </h3>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="sm:col-span-2">
+                  <label className="block text-slate-400 mb-1" htmlFor="goal-title">
+                    Goal description
+                  </label>
+                  <input
+                    id="goal-title"
+                    type="text"
+                    maxLength={140}
+                    placeholder="jaise: 25 Organic Chemistry PYQ solve karo"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-slate-400 mb-1" htmlFor="goal-category">
+                    Category
+                  </label>
+                  <select
+                    id="goal-category"
+                    value={category}
+                    onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+                      setCategory(e.target.value as typeof category)
+                    }
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                  >
+                    <option value="PYQs">PYQ Practice</option>
+                    <option value="Mock Test">Mock Test</option>
+                    <option value="Revision">Revision</option>
+                    <option value="NCERT Reading">NCERT Reading</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-slate-400 mb-1" htmlFor="goal-target">
+                    Target quantity
+                  </label>
+                  <input
+                    id="goal-target"
+                    type="number"
+                    value={targetCount}
+                    onChange={(e) => setTargetCount(Number(e.target.value))}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-slate-400 mb-1" htmlFor="goal-unit">
+                    Unit
+                  </label>
+                  <input
+                    id="goal-unit"
+                    type="text"
+                    maxLength={24}
+                    value={unit}
+                    onChange={(e) => setUnit(e.target.value)}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white"
+                  />
+                </div>
+              </div>
+
+              {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
+              <AnimatedButton
+                type="submit"
+                className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs"
+              >
+                Goal save karo
+              </AnimatedButton>
+            </form>
+          )}
+
+          {visibleGoals.length === 0 ? (
+            <p className="text-xs text-slate-400 p-3 rounded-xl border border-dashed border-slate-700 bg-slate-900/40">
+              Aaj koi manual goal nahi hai. `Naya goal` dabao — jaise "25 PYQ" ya "2 chapters NCERT
+              reading".
+            </p>
+          ) : (
+            /* ✨ Animation: goals stagger in one-by-one; completing one fires confetti */
+            <StaggerList className="space-y-2.5">
+              {visibleGoals.map((goal) => (
+                <StaggerItem
+                  key={goal.id}
+                  onClick={() => handleToggleGoal(goal.id)}
+                  className={`p-3.5 rounded-xl border flex items-center justify-between cursor-pointer transition ${
+                    goal.isDone
+                      ? 'bg-slate-900/60 border-slate-800 text-slate-500'
+                      : 'bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-200'
+                  }`}
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div
+                      className={`w-6 h-6 rounded-lg flex items-center justify-center border shrink-0 transition ${
+                        goal.isDone
+                          ? 'bg-emerald-500 border-emerald-500 text-white'
+                          : 'border-slate-600 bg-slate-800'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {goal.isDone && <CheckMark />}
+                    </div>
+
+                    <div className="min-w-0">
+                      <span
+                        className={`block text-sm font-semibold truncate ${
+                          goal.isDone ? 'line-through text-slate-500' : 'text-white'
+                        }`}
+                        title={goal.title}
+                      >
+                        {goal.title}
+                      </span>
+                      <span className="block text-xs text-slate-400 font-mono mt-0.5">
+                        Target: {goal.completedCount}/{goal.targetCount} {goal.unit}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Pill tone="slate">{goal.category}</Pill>
+                    {/* ✨ Animation: spring icon button (hover 1.05 / tap 0.95) */}
+                    <AnimatedButton
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        deleteDailyGoal(goal.id);
+                      }}
+                      className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800/80"
+                      title="Goal delete karo"
+                      aria-label={`Delete goal ${goal.title}`}
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </AnimatedButton>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerList>
+          )}
+        </GoalCard>
+
+        {/* ------------------------------------------------------- heatmap */}
+        <GoalCard>
+          <SectionHead
+            tone="emerald"
+            icon={<Flame className="w-4 h-4" aria-hidden="true" />}
+            title="Consistency"
+            hint="Pichle 24 hafte — goals complete + tests submit hone ke hisaab se"
+          />
+          <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={24} />
+        </GoalCard>
+      </div>
     </PageLoadFade>
   );
 };
+
+/** Hero ke chhote stat tiles — teeno ek hi shape me. */
+const HeroStat: React.FC<{
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  tone: 'cyan' | 'amber' | 'emerald';
+  className?: string;
+}> = ({ icon, label, value, tone, className = '' }) => {
+  const toneCls = {
+    cyan: 'text-cyan-300 border-cyan-500/25 bg-cyan-500/10',
+    amber: 'text-amber-300 border-amber-500/25 bg-amber-500/10',
+    emerald: 'text-emerald-300 border-emerald-500/25 bg-emerald-500/10',
+  }[tone];
+  return (
+    <div className={`rounded-xl border px-3 py-2 ${toneCls} ${className}`}>
+      <span className="flex items-center gap-1 text-[10px] uppercase tracking-wide font-bold opacity-90">
+        {icon}
+        {label}
+      </span>
+      <span className="block text-sm font-black text-white mt-0.5">{value}</span>
+    </div>
+  );
+};
+
+const CheckMark: React.FC = () => (
+  <svg viewBox="0 0 20 20" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.5}>
+    <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);

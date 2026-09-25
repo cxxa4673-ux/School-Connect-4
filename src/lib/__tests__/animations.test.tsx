@@ -81,11 +81,43 @@ describe('animation primitives', () => {
   });
 
   it('fireGoalConfetti triggers a 100-particle burst at origin y 0.6', () => {
-    fireGoalConfetti();
+    // jsdom me canvas 2D nahi hota; asli browser jaisa context shim kar rahe
+    // hain taaki burst ki spec assert ho sake.
+    withCanvas2d(() => fireGoalConfetti());
     expect(confetti).toHaveBeenCalled();
     const firstCall = vi.mocked(confetti).mock.calls[0][0] as Record<string, unknown>;
     expect(firstCall.particleCount).toBe(100);
     expect(firstCall.spread).toBe(70);
     expect((firstCall.origin as { y: number }).y).toBe(0.6);
   });
+
+  it('canvas na ho to confetti chup-chaap skip hoti hai, error nahi', () => {
+    // Wahi case jo asli duniya me crash karta tha: canvas-confetti ka
+    // requestAnimationFrame context null par clearRect call karta tha.
+    vi.mocked(confetti).mockClear();
+    withoutCanvas2d(() => expect(() => fireGoalConfetti()).not.toThrow());
+    expect(confetti).not.toHaveBeenCalled();
+  });
 });
+
+/** Asli browser jaisa 2D context do (jsdom me nahi hota). */
+const withCanvas2d = (run: () => void) => {
+  const original = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = (() => ({ clearRect: () => {} })) as never;
+  try {
+    run();
+  } finally {
+    HTMLCanvasElement.prototype.getContext = original;
+  }
+};
+
+/** Context HATA do — "canvas support nahi hai" wala case. */
+const withoutCanvas2d = (run: () => void) => {
+  const original = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = (() => null) as never;
+  try {
+    run();
+  } finally {
+    HTMLCanvasElement.prototype.getContext = original;
+  }
+};
