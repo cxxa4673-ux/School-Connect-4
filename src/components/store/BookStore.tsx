@@ -18,11 +18,13 @@ import {
   createOrder,
   cancelledOrderFor,
   entitledItemIds,
+  loadAllOrders,
   loadOrders,
   loadReviews,
   reviewsForItem,
   pendingOrderFor,
   ratingForItem,
+  fetchOrders,
   saveOrders,
   saveReviews,
   updateOrderStatus,
@@ -135,19 +137,27 @@ export const BookStore: React.FC = () => {
       // Gateway ka checkout (Razorpay) — gateway configured hone par.
       if (checkout && String(checkout.provider) === 'razorpay') {
         const launched = launchGatewayCheckout(checkout.payload, async (payload) => {
-          const verified = await verifyThroughServer(payload);
-          const next = updateOrderStatus(
-            [...orders, order],
-            order.id,
-            verified.ok ? 'paid' : 'failed',
-            new Date().toISOString(),
-            { gatewayPaymentId: verified.paymentId },
-          );
-          commitOrders(next);
+          const verified = await verifyThroughServer({ ...(payload as object), orderId: order.id });
+          if (!verified.ok) {
+            const next = updateOrderStatus(
+              [...orders, order],
+              order.id,
+              'failed',
+              new Date().toISOString(),
+            );
+            commitOrders(next);
+            setNotice(`Payment verify nahi ho paya: ${verified.error || 'try again'}`);
+            return;
+          }
+
+          // Access **server** ke record se aata hai. Cloud on ho to wahan se
+          // taaza orders padho (wahi asli sach hai — RLS ab buyer ko khud
+          // 'paid' likhne nahi deta); cloud band ho to local mark chalta hai.
+          const synced = await syncAfterVerified(order.id, verified.paymentId);
           setNotice(
-            verified.ok
+            synced
               ? `Ho gaya! "${item.title}" ab Meri Study me hai.`
-              : `Payment verify nahi ho paya: ${verified.error || 'try again'}`,
+              : `Ho gaya! "${item.title}" ab Meri Study me hai (offline mode).`,
           );
         });
         if (!launched) {
@@ -178,6 +188,38 @@ export const BookStore: React.FC = () => {
     }
   };
 
+  /**
+   * Payment verify hone ke baad: cloud se taaza orders laao (asli source of
+   * truth), warna local par 'paid' mark karo. Dono rasto me entitlement
+   * (purchasedItems) update hota hai, isliye Meri Study turant badal jati hai.
+   */
+  const syncAfterVerified = async (orderId: string, paymentId?: string): Promise<boolean> => {
+    try {
+      const fresh = await fetchOrders();
+      if (fresh.length > 0) {
+        setOrders(fresh);
+        saveOrders(currentUser?.id || 'guest', fresh, { cloud: false });
+        const owned = entitledItemIds(fresh);
+        updateUserProfile({
+          purchasedItems: Array.from(
+            new Set([...(currentUser?.purchasedItems || []), ...owned]),
+          ),
+        });
+        return true;
+      }
+    } catch {
+      /* cloud off — neeche local mark */
+    }
+    // Local fallback: order state me ho ya device log me (checkout ke waqt
+    // commit ho chuka hota hai) — dono me se jahan mile wahan 'paid' mark karo.
+    const known = orders.some((o) => o.id === orderId) ? orders : loadAllOrders();
+    const next = updateOrderStatus(known, orderId, 'paid', new Date().toISOString(), {
+      gatewayPaymentId: paymentId,
+    });
+    commitOrders(next);
+    return false;
+  };
+
   /** Order list save karo; paid hone par item Meri Study (library) me chala jata hai. */
   const commitOrders = (next: StoreOrder[]) => {
     setOrders(next);
@@ -194,8 +236,9 @@ export const BookStore: React.FC = () => {
     const next = [...reviews, review];
     setReviews(next);
     saveReviews(currentUser?.id || 'guest', next);
-    const agg = ratingForItem(next, item.id);
-    updateMarketplaceItem(item.id, { rating: agg.rating, totalRatings: agg.count });
+    // Item ka average rating client se NAHI likhte: cloud par ye trigger se
+    // banta hai (sc_sync_item_rating) — warna koi author apni rating khud
+    // badha kar dikha sakta tha. Yahan sirf apni local list update hoti hai.
     setStars(0);
     setReviewText('');
     setNotice('Rating de di — dhanyavaad!');

@@ -158,7 +158,19 @@ describe('Rating sirf kharidne wale ki', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Dekho' }));
     fireEvent.click(screen.getByRole('button', { name: '5 star' }));
     fireEvent.click(screen.getByRole('button', { name: /Rating bhejo/ }));
-    expect(state.updateMarketplaceItem).toHaveBeenCalledWith('bk-1', { rating: 5, totalRatings: 1 });
+    await waitFor(() => expect(screen.getByText(/Rating de di/)).toBeTruthy());
+
+    // Rating device log me gayi (doosre student bhi padh saken).
+    const saved = JSON.parse(localStorage.getItem('sc_store_reviews_v1_all') || '[]');
+    expect(saved).toHaveLength(1);
+    expect(saved[0]).toMatchObject({ itemId: 'bk-1', rating: 5, userId: 'stu-1' });
+
+    // Item ka average rating client se NAHI likha jata — wo cloud par trigger se
+    // banta hai (sc_sync_item_rating), warna koi author apni rating badha leta.
+    expect(state.updateMarketplaceItem).not.toHaveBeenCalledWith(
+      'bk-1',
+      expect.objectContaining({ rating: expect.anything() }),
+    );
   });
 });
 

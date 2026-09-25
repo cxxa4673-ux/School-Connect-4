@@ -179,7 +179,87 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       if (!valid) {
         return res.status(400).json({ ok: false, error: 'signature_mismatch' });
       }
-      return res.json({ ok: true, paymentId, gatewayOrderId: orderId });
+
+      // Signature sahi hai — ab order ko **server par** paid karo.
+      //
+      // Pehle client khud apne order ko 'paid' mark karta tha, matlab browser
+      // console se koi bhi bina paise ke access le sakta tha aur seller ki
+      // kamai bhi jhoothi ban jati thi. RLS bhi ab buyer ko 'paid' nahi likhne
+      // deta, isliye sirf yahi (service-role) rasta bacha hai.
+      const orderKey = String(body.orderId || '').trim();
+      const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+      const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
+      const serviceKey = env('SUPABASE_SERVICE_ROLE_KEY');
+      if (!url || !serviceKey) {
+        // Cloud band hai: local/demo mode me client apni cache me mark karta hai.
+        return res.json({
+          ok: true,
+          paymentId,
+          gatewayOrderId: orderId,
+          cloudUpdated: false,
+        });
+      }
+
+      const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` };
+      const select = async (path: string) => {
+        const r = await fetch(`${url}/rest/v1/${path}`, { headers });
+        if (!r.ok) return null;
+        const rows = (await r.json().catch(() => [])) as Record<string, unknown>[];
+        return Array.isArray(rows) ? rows : null;
+      };
+
+      // Order dhundo: pehle hamara orderId (client ne bheja), warna gateway
+      // order id se — dono me se jo mile.
+      const filter = orderKey
+        ? `or=(id.eq.${encodeURIComponent(orderKey)},gateway_order_id.eq.${encodeURIComponent(orderKey)})`
+        : `gateway_order_id=eq.${encodeURIComponent(orderId)}`;
+      const found = await select(
+        `store_orders?${filter}&select=id,status,buyer_id&limit=1`,
+      );
+      const order = found?.[0];
+      if (!order) {
+        // Signature sahi par order nahi mila — paisa aaya hai, order record
+        // cloud par nahi. Client ko batao taaki wo local cache se access de.
+        return res.json({ ok: true, paymentId, gatewayOrderId: orderId, cloudUpdated: false });
+      }
+      if (callerId && String(order.buyer_id || '') !== callerId) {
+        // Kisi aur ke order par verify nahi chala sakte.
+        return res.status(403).json({ ok: false, error: 'not_your_order' });
+      }
+      if (String(order.status || '') === 'paid') {
+        return res.json({ ok: true, paymentId, gatewayOrderId: orderId, cloudUpdated: true, status: 'paid' });
+      }
+
+      const patch = await fetch(
+        `${url}/rest/v1/store_orders?id=eq.${encodeURIComponent(String(order.id))}`,
+        {
+          method: 'PATCH',
+          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            status: 'paid',
+            gateway: 'razorpay',
+            gateway_order_id: orderId,
+            gateway_payment_id: paymentId,
+            updated_at: new Date().toISOString(),
+          }),
+        },
+      );
+      if (!patch.ok) {
+        return res.status(502).json({
+          ok: false,
+          error: 'update_failed',
+          message: `Payment verify hua par order cloud par save nahi hua (HTTP ${patch.status}) — dobara koshish karo.`,
+        });
+      }
+
+      return res.json({
+        ok: true,
+        paymentId,
+        gatewayOrderId: orderId,
+        orderId: String(order.id),
+        cloudUpdated: true,
+        status: 'paid',
+      });
     },
   );
 

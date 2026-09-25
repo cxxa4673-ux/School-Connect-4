@@ -5752,36 +5752,130 @@ ALTER TABLE store_orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE store_reviews ENABLE ROW LEVEL SECURITY;
 ALTER TABLE store_payouts ENABLE ROW LEVEL SECURITY;
 
+-- Price text se "free hai ya nahi" — sirf isi faisle ke liye (₹299 -> 299,
+-- 'Free'/'' -> 0). Rupaye-paise ka poora hisaab app me integer paise me hota
+-- hai; ye function sirf itna batata hai ki item free hai ya paid.
+CREATE OR REPLACE FUNCTION sc_price_paise(p text) RETURNS integer
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT CASE
+    WHEN p IS NULL THEN 0
+    WHEN lower(btrim(p)) IN ('', 'free', '0', '₹0', 'rs 0', 'rs.0') THEN 0
+    ELSE COALESCE(
+      NULLIF(regexp_replace(p, '[^0-9]', '', 'g'), '')::bigint,
+      0
+    )::integer
+  END;
+$$;
+
 -- Orders: sirf apne (buyer) ya apni bikri (seller) dikhte hain.
 DROP POLICY IF EXISTS "so_select_own" ON store_orders;
 CREATE POLICY "so_select_own" ON store_orders FOR SELECT
   TO authenticated USING (buyer_id = auth.uid()::text OR seller_id = auth.uid()::text);
 
+-- SECURITY (2026-09-25): buyer join kar sakta hai, par **paid khud nahi bana
+-- sakta**. Pehle insert me sirf buyer_id check hota tha aur update me buyer ko
+-- chhoot thi — matlab student browser console se apna order 'paid' kar leta aur
+-- usko bina paise ke book mil jati (+ seller ki kamai jhoothi ban jati).
+-- Ab: client sirf 'pending'/'created' order bana sakta hai; 'paid' sirf tab
+-- jab item waqai free ho (price 0/Free). Baaki 'paid' sirf server (service
+-- role) se ya seller ke offline settle se aata hai.
 DROP POLICY IF EXISTS "so_insert_buyer" ON store_orders;
 CREATE POLICY "so_insert_buyer" ON store_orders FOR INSERT
-  TO authenticated WITH CHECK (buyer_id = auth.uid()::text);
+  TO authenticated
+  WITH CHECK (
+    buyer_id = auth.uid()::text
+    AND (
+      status IN ('pending', 'created')
+      OR (
+        status = 'paid'
+        AND amount_paise = 0
+        AND COALESCE(
+          (SELECT sc_price_paise(m.price) FROM marketplace_items m WHERE m.id = item_id),
+          0
+        ) = 0
+      )
+    )
+  );
 
--- Status update dono kar sakte hain: buyer (payment confirm) aur seller (offline settle).
+-- Status update sirf bechne wale ka haq hai (offline/UPI settle, ya cancel).
+-- Buyer ki taraf ka 'paid' server route se hota hai: gateway verify
+-- (/api/payments/razorpay/verify) ya seller ka mark-paid — dono service role
+-- se likhte hain, isliye buyer ko UPDATE ki zarurat hi nahi.
 DROP POLICY IF EXISTS "so_update_parties" ON store_orders;
-CREATE POLICY "so_update_parties" ON store_orders FOR UPDATE
-  TO authenticated USING (buyer_id = auth.uid()::text OR seller_id = auth.uid()::text)
-  WITH CHECK (buyer_id = auth.uid()::text OR seller_id = auth.uid()::text);
+DROP POLICY IF EXISTS "so_update_seller" ON store_orders;
+CREATE POLICY "so_update_seller" ON store_orders FOR UPDATE
+  TO authenticated USING (seller_id = auth.uid()::text)
+  WITH CHECK (seller_id = auth.uid()::text);
 
--- Reviews: sab padh sakte hain (store par rating dikhti hai), likhne wala
--- sirf apne order par — app us se pehle paid order check karti hai.
+-- Reviews: sab padh sakte hain (store par rating dikhti hai), par likhne ke
+-- liye us item ka **paid order** hona chahiye — warna koi bhi kisi bhi book par
+-- jhoothi 1-star/5-star barsa sakta tha (fake rating + review bombing).
 DROP POLICY IF EXISTS "sr_select_all" ON store_reviews;
 CREATE POLICY "sr_select_all" ON store_reviews FOR SELECT
   TO authenticated USING (true);
 
 DROP POLICY IF EXISTS "sr_insert_own" ON store_reviews;
 CREATE POLICY "sr_insert_own" ON store_reviews FOR INSERT
-  TO authenticated WITH CHECK (user_id = auth.uid()::text);
+  TO authenticated
+  WITH CHECK (
+    user_id = auth.uid()::text
+    AND EXISTS (
+      SELECT 1 FROM store_orders o
+      WHERE o.item_id = store_reviews.item_id
+        AND o.buyer_id = auth.uid()::text
+        AND o.status = 'paid'
+    )
+  );
+
+-- Item par average rating + kitni ratings — ye aggregate server par banta hai
+-- (neeche trigger), client se nahi likha jata. Isse koi author apni hi rating
+-- badha kar nahi dikha sakta.
+CREATE OR REPLACE FUNCTION sc_sync_item_rating() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  target text := COALESCE(NEW.item_id, OLD.item_id);
+BEGIN
+  UPDATE marketplace_items m
+     SET rating = COALESCE(
+           (SELECT ROUND(AVG(r.rating)::numeric, 2) FROM store_reviews r WHERE r.item_id = target),
+           0
+         ),
+         total_ratings = (SELECT COUNT(*)::integer FROM store_reviews r WHERE r.item_id = target)
+   WHERE m.id = target;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_store_reviews_sync ON store_reviews;
+CREATE TRIGGER trg_store_reviews_sync
+  AFTER INSERT OR UPDATE OR DELETE ON store_reviews
+  FOR EACH ROW EXECUTE FUNCTION sc_sync_item_rating();
 
 -- Payouts: seller apna record dekh sakta hai; banata admin/payout process hai.
 DROP POLICY IF EXISTS "sp_select_own" ON store_payouts;
 CREATE POLICY "sp_select_own" ON store_payouts FOR SELECT
   TO authenticated USING (seller_id = auth.uid()::text);
 
+-- Claim sirf apni asli kamai tak: paid orders ki earning minus jo pending
+-- claims ho chuki hain. Pehle koi bhi seller manmaani rakam claim kar sakta tha
+-- (chahe ek bhi book na biki ho).
 DROP POLICY IF EXISTS "sp_insert_own" ON store_payouts;
 CREATE POLICY "sp_insert_own" ON store_payouts FOR INSERT
-  TO authenticated WITH CHECK (seller_id = auth.uid()::text);
+  TO authenticated
+  WITH CHECK (
+    seller_id = auth.uid()::text
+    AND amount_paise > 0
+    AND amount_paise <= GREATEST(
+      COALESCE(
+        (SELECT SUM(o.seller_earning_paise) FROM store_orders o
+          WHERE o.seller_id = auth.uid()::text AND o.status = 'paid'),
+        0
+      )
+      - COALESCE(
+        (SELECT SUM(p.amount_paise) FROM store_payouts p
+          WHERE p.seller_id = auth.uid()::text AND p.status = 'pending'),
+        0
+      ),
+      0
+    )
+  );

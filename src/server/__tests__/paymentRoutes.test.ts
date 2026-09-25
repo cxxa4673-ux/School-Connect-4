@@ -347,3 +347,141 @@ describe('POST /store/orders/cancel', () => {
     }
   });
 });
+
+/**
+ * Gateway verify ke baad order **server par** paid hota hai.
+ *
+ * Pehle client khud 'paid' likhta tha — browser console se koi bhi bina paise
+ * ke access le sakta tha. Ab RLS bhi buyer ko rokta hai, isliye ye route hi
+ * paisa confirm hone ka asli rasta hai.
+ */
+describe('POST /razorpay/verify — order server par paid karta hai', () => {
+  const realFetch = globalThis.fetch;
+  const startWithServiceKey = (callerId: string) =>
+    new Promise<{ server: http.Server; base: string }>((resolve) => {
+      const app = express();
+      app.use(express.json());
+      app.use(
+        '/api/payments',
+        createPaymentRouter({
+          requireAuth: (req: any, _res: any, next: () => void) => {
+            req.user = { id: callerId };
+            next();
+          },
+          limiter: noopLimiter,
+          env: (n) =>
+            n === 'RAZORPAY_KEY_ID'
+              ? KEY_ID
+              : n === 'RAZORPAY_KEY_SECRET'
+                ? KEY_SECRET
+                : n === 'SUPABASE_URL'
+                  ? 'https://db.example'
+                  : n === 'SUPABASE_SERVICE_ROLE_KEY'
+                    ? 'svc_key'
+                    : '',
+          fetchImpl: (() => undefined) as never,
+        }),
+      );
+      const server = app.listen(0, '127.0.0.1', () => {
+        const addr = server.address() as { port: number };
+        resolve({ server, base: `http://127.0.0.1:${addr.port}/api/payments` });
+      });
+    });
+
+  const stubCloud = (respond: (url: string, init?: { method?: string; body?: string }) => unknown) => {
+    const calls: { url: string; method?: string; body?: string }[] = [];
+    vi.stubGlobal('fetch', (input: unknown, init?: { method?: string; body?: string }) => {
+      const url = String(input);
+      if (!url.includes('db.example')) {
+        return (realFetch as unknown as typeof fetch)(input as never, init as never);
+      }
+      calls.push({ url, method: init?.method, body: init?.body });
+      return Promise.resolve(respond(url, init) as never);
+    });
+    return calls;
+  };
+
+  const signatureFor = (orderId: string, paymentId: string) =>
+    crypto.createHmac('sha256', KEY_SECRET).update(`${orderId}|${paymentId}`).digest('hex');
+
+  it('signature valid → order cloud par paid + payment id save', async () => {
+    const calls = stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (url.includes('store_orders')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{ id: 'ord-1', status: 'pending', buyer_id: 'stu-1' }],
+        };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startWithServiceKey('stu-1');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_1',
+        razorpay_payment_id: 'pay_1',
+        razorpay_signature: signatureFor('order_rzp_1', 'pay_1'),
+        orderId: 'ord-1',
+      });
+      expect(res.status).toBe(200);
+      expect(res.body.cloudUpdated).toBe(true);
+      expect(res.body.status).toBe('paid');
+      const patch = calls.find((c) => c.method === 'PATCH');
+      expect(patch).toBeTruthy();
+      const saved = JSON.parse(String(patch!.body));
+      expect(saved.status).toBe('paid');
+      expect(saved.gateway_payment_id).toBe('pay_1');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('dusre student ke order par verify nahi chalta (403)', async () => {
+    stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (url.includes('store_orders')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{ id: 'ord-9', status: 'pending', buyer_id: 'stu-9' }],
+        };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startWithServiceKey('stu-1');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_9',
+        razorpay_payment_id: 'pay_9',
+        razorpay_signature: signatureFor('order_rzp_9', 'pay_9'),
+        orderId: 'ord-9',
+      });
+      expect(res.status).toBe(403);
+      expect(res.body.error).toBe('not_your_order');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('galat signature par kuch nahi likha jata', async () => {
+    const calls = stubCloud(() => ({ ok: true, status: 200, json: async () => [] }));
+    const { server, base } = await startWithServiceKey('stu-1');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_2',
+        razorpay_payment_id: 'pay_2',
+        razorpay_signature: 'deadbeef',
+        orderId: 'ord-2',
+      });
+      expect(res.status).toBe(400);
+      expect(res.body.error).toBe('signature_mismatch');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+});
