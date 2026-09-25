@@ -35,6 +35,16 @@ aata hai, isliye ek jagah ka badlav poore app me dikhta hai.
 School ka material (`audience: 'school'` + `schoolId`) **kabhi** dusre school ke
 bachon ko nahi dikhta — Library, Study, PYQ strip, dashboard count, sab jagah.
 
+### Mobile bottom bar
+
+Mobile par neeche wala bar **Home · Study & PYQ · AI Mentor · Chat · Library** hai.
+Pehle wahan *Profile* tab tha, par wo bekaar tha — profile top-bar ke avatar aur
+sidebar dono se ek tap me khulta hai, aur bottom bar me ek hi jagah bachti hai to
+wahan asli destination honi chahiye. Wahi jagah ab **Library** ko mili (yahi base
+hai). Tab role-allow-list se bandha hai: `ncert` view jinke paas hai (student,
+teacher, institution admin) unhe dikhta hai; **parents** ko nahi (unke paas
+Library page hi nahi, aur unka profile bhi top bar me hai).
+
 ## Material ka shape
 
 `ResourceItem` (src/types.ts) — Library/Store ke liye ye extra fields:
@@ -152,6 +162,7 @@ yahi dikhata hai).
 | `src/lib/libraryScope.ts` | class/subject/chapter + school scoping + shelves |
 | `src/lib/storeScope.ts` | store listing rules, filters, publish checklist |
 | `src/lib/libraryFocus.ts` | "Library me kholo" hand-off |
+| `src/components/layout/MobileBottomNavigation.tsx` | mobile bottom bar (Library tab, role-gated) |
 | `src/services/storeService.ts` | order, entitlement, rating, earning, payout |
 | `src/services/payments/` | gateway contract + registry + manual + Razorpay |
 | `src/server/paymentRoutes.ts` | server-side order/verify/refund/mark-paid/cancel |

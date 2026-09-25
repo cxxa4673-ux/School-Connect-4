@@ -6,10 +6,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, fireEvent, cleanup } from '@testing-library/react';
 import type { UserProfile } from '../../types';
 
-// Regression: the mobile profile tab used to open the ROLE SWITCHER directly
-// (in demo sessions) and did nothing otherwise. It must open the real profile
-// modal for everyone, and never open the role sheet itself — role switching
-// for admins/dev sessions lives inside the profile.
+// Bottom bar me pehle ek PROFILE tab tha — wo bekaar tha (profile top-bar ke
+// avatar aur sidebar dono se khulta hai) aur ek qeemti jagah kha raha tha.
+// Ab wahan **Library** hai ("Library is the base"): NCERT books + school
+// material, aur wahin se Book Store / Meri Study bhi khulte hain. Parents ke
+// paas Library nahi hoti, isliye unke liye ye tab dikhta hi nahi.
 const state = vi.hoisted(() => ({
   currentView: 'dashboard',
   setCurrentView: vi.fn(),
@@ -44,7 +45,7 @@ const makeUser = (over: Partial<UserProfile> = {}): UserProfile => ({
   ...over,
 });
 
-describe('MobileBottomNavigation profile tab', () => {
+describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => {
   beforeEach(() => {
     cleanup();
     state.currentView = 'dashboard';
@@ -55,21 +56,59 @@ describe('MobileBottomNavigation profile tab', () => {
     state.setIsRoleSheetOpen = vi.fn();
   });
 
-  it.each<UserProfile['role']>(['student', 'parent', 'teacher', 'institution_admin'])(
-    'opens the real profile modal for role: %s',
+  it.each<UserProfile['role']>(['student', 'teacher', 'institution_admin'])(
+    'Library kholta hai role: %s ke liye',
     (role) => {
       state.currentUser = makeUser({ role });
       render(<MobileBottomNavigation />);
-      fireEvent.click(document.getElementById('mobile-nav-profile-tab')!);
-      expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
+      const tab = document.getElementById('mobile-nav-library-tab');
+      expect(tab).toBeTruthy();
+      expect(tab!.textContent).toContain('Library');
+      fireEvent.click(tab!);
+      expect(state.setCurrentView).toHaveBeenCalledWith('ncert');
     }
   );
 
-  it('never opens the role sheet directly from the profile tab', () => {
+  it('parents ke liye Library tab nahi (wo page unke liye nahi hai)', () => {
+    state.currentUser = makeUser({ role: 'parent' });
     render(<MobileBottomNavigation />);
-    fireEvent.click(document.getElementById('mobile-nav-profile-tab')!);
-    expect(state.setIsRoleSheetOpen).not.toHaveBeenCalled();
+    expect(document.getElementById('mobile-nav-library-tab')).toBeNull();
   });
+
+  it('profile tab hata diya gaya — koi dead/duplicate entry nahi', () => {
+    render(<MobileBottomNavigation />);
+    expect(document.getElementById('mobile-nav-profile-tab')).toBeNull();
+  });
+
+  it('Library active view par highlight hota hai (book-store/seller-panel bhi)', () => {
+    for (const view of ['ncert', 'book-store', 'seller-panel']) {
+      cleanup();
+      state.currentView = view;
+      render(<MobileBottomNavigation />);
+      const tab = document.getElementById('mobile-nav-library-tab')!;
+      expect(tab.className, view).toContain('text-cyan-400');
+    }
+  });
+
+  it('profile phir bhi ek tap me milta hai — top bar ke avatar se', () => {
+    // Library tab aane ka matlab ye nahi ki profile gaya: navbar ka avatar
+    // wahi modal kholta hai (mobile par bhi dikhta hai).
+    const fs = require('node:fs') as typeof import('node:fs');
+    const navbar = fs.readFileSync('src/components/layout/Navbar.tsx', 'utf8');
+    expect(navbar).toMatch(/setIsProfileModalOpen\(true\)/);
+    expect(navbar).toContain('(top bar)');
+  });
+});
+
+describe('MobileBottomNavigation — AI tab availability', () => {
+  beforeEach(() => {
+    cleanup();
+    state.currentView = 'dashboard';
+    state.currentUser = makeUser();
+    state.setCurrentView = vi.fn();
+    state.setIsAIAssistantOpen = vi.fn();
+  });
+
   it.each(['doubt-chat', 'chat', 'teacher-doubts', 'cbt-engine', 'cbt-live'])('does not offer an unavailable AI action on %s', (view) => {
     state.currentView = view;
     render(<MobileBottomNavigation />);
