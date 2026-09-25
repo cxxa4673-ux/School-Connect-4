@@ -138,7 +138,7 @@ export const Sidebar: React.FC = () => {
 
   const studentToolsItems: NavItem[] = [
     { id: 'daily-goals', label: 'Daily Goals & Targets', icon: CheckSquare, badge: activeGoalsCount > 0 ? `${activeGoalsCount} Left` : 'Done', badgeColor: activeGoalsCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'analytics', label: 'Study Analytics', icon: BarChart3, badge: 'Heatmap', badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
+    { id: 'analytics', label: 'Study Analytics & Readiness', icon: BarChart3, badge: 'Heatmap', badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
   ];
 

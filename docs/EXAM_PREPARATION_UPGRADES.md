@@ -80,3 +80,26 @@ me merge kar diya:
   `Cannot read properties of null (reading 'clearRect')` throw karta tha —
   goal save hota tha par console me error aata tha. Ab canvas support pehle
   check hota hai; na ho to celebration skip, goal completion normal.
+
+## One Study Analytics page (readiness merge)
+
+`Study Analytics` par bhi do designs the: upar **PrepUI ka blue `Panel`
+"Exam readiness overview"**, aur uske neeche indigo hero + slate tiles. Dono ek
+hi baat ke do shakal the. Ab:
+
+| Pehle | Ab |
+| --- | --- |
+| Alag blue panel (readiness) + indigo banner (analytics) | Ek hero: `Study Analytics` + `Exam Readiness` pills, exam/badges ek hi line me |
+| Chaar readiness numbers apne box me, chhe study numbers apne grid me, do design | `analytics/AnalyticsUI.tsx` ka ek `StatTile`/`TileGroup`: `#readiness-tiles` (4) + `#study-time-tiles` (6) |
+| Readiness ka reporting period alag panel me chhupa | Wahi selector page ke hero ke paas, dono groups ko chalata hai |
+| Readiness ke chapters/next-action apne blue card me | Wahi `card` design (AnalyticsCard) — page ke baaki cards jaise |
+
+- Readiness ka hisaab `src/lib/readiness.ts` (`computeReadiness`) me — coverage
+  sirf available bank ke against, accuracy latest verdict per question, koi
+  predicted percentile/rank nahi. `null` values UI me "—" dikhte hain.
+- `ReadinessTiles` / `ReadinessDetails` (`preparation/ReadinessOverview.tsx`) ko
+  Study Analytics compose karta hai; `ReadinessOverview` wrapper akela bhi
+  use ho sakta hai.
+- Storage/sync ki halat (`PrepSyncNotice`) analytics page par bani rahti hai.
+- Footnote ("Coverage refers only… Small samples are not proof of mastery.") ab
+  `ReadinessDetails` ke andar hai, isliye dono jagah same line.
