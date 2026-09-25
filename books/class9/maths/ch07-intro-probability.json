@@ -1,0 +1,336 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "The Mathematics of Maybe: Introduction to Probability",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "The Mathematics of Maybe: Introduction to Probability",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sambhavna - kitne chances? Ganit se jaancho."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (sambhavna) kisi ghatna ke hone ke chances batati hai.",
+     "a": "Probability"
+    },
+    {
+     "q": "Table dekhkar batao: Ek sikka ka kul parinaam kya hai?",
+     "a": "2 (H, T)"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai."
+  },
+  {
+   "type": "p",
+   "text": "Roop: P(E) = anukool parinaam / kul parinaam."
+  },
+  {
+   "type": "p",
+   "text": "Range: 0 <= P(E) <= 1. P(E) = 0 matlab asambhav, P(E) = 1 matlab nishchit."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Experimental ________ = kitni baar ghati / kitni baar prayog (yeh theoretical se thoda alag ho sakti hai).",
+     "a": "probability"
+    },
+    {
+     "q": "Sahi ya galat batao: Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "P(E) + P(not E) = 1."
+  },
+  {
+   "type": "p",
+   "text": "Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit."
+  },
+  {
+   "type": "p",
+   "text": "Experimental probability = kitni baar ghati / kitni baar prayog (yeh theoretical se thoda alag ho sakti hai)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prayog",
+    "Kul parinaam"
+   ],
+   "rows": [
+    [
+     "Ek sikka",
+     "2 (H, T)"
+    ],
+    [
+     "Ek paasa",
+     "6"
+    ],
+    [
+     "Do paase",
+     "36"
+    ],
+    [
+     "Taash",
+     "52"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Probability ki range likho.",
+    "P(E) + P(not E) = ?",
+    "Ek dice par 6 aane ki sambhavna?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dice 50 times",
+   "text": "Ek paasa 50 baar uchhaalo aur har number ki baar likho. Experimental probability nikaalo aur 1/6 se tulo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "probability",
+    "event",
+    "outcome",
+    "experiment"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ek sikka - P(tail)?",
+       "options": [
+        "1/2",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dice par 4 aane ki sambhavna?",
+       "options": [
+        "1/6",
+        "1/4",
+        "4/6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P(E) = 1 ka matlab?",
+       "options": [
+        "nishchit",
+        "asambhav",
+        "mushkil"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taash me 52 me se heart?",
+       "options": [
+        "13",
+        "26",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P(E) + P(not E)?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Probability (sambhavna) kisi ghatna ke hone ke chances batati hai.\nKaaran (R): Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Roop: P(E) = anukool parinaam / kul parinaam.\nKaaran (R): Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit.\nKaaran (R): Experimental probability = kitni baar ghati / kitni baar prayog (yeh theoretical se thoda alag ho sakti hai).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do sikke ke kul parinaam likho.",
+       "a": "4 (HH, HT, TH, TT)."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Dice par 7 ki sambhavna?",
+       "a": "0 (asambhav)."
+      },
+      {
+       "q": "Ek thaili me 3 laal aur 2 neeli gend - P(laal)?",
+       "a": "3/5."
+      },
+      {
+       "q": "Ek thaili me 5 laal, 4 neeli aur 1 hari gend hai - har rang ki sambhavna nikaalo.",
+       "a": "P(laal) = 1/2, P(neeli) = 2/5, P(hari) = 1/10."
+      },
+      {
+       "q": "Experimental aur theoretical probability me 4 farak likho.",
+       "a": "Prayogatmak - asli ginti se; theoretical - soch se (assumption par)."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Do sikke uchhaalne par kam se kam ek head ki sambhavna?",
+       "a": "3/4."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Mathematics of Maybe: Introduction to Probability",
+       "passage": "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai. Roop: P(E) = anukool parinaam / kul parinaam.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"probability\" shabd ka arth apne shabdon me likho.",
+         "a": "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test.",
+         "a": "Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ek sikka ke liye kya diya gaya hai?",
+         "a": "2 (H, T)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek factory ke 500 bulb me 25 kharab nikle. Kharab bulb ki sambhavna nikaalo.",
+       "a": "25/500 = 1/20."
+      },
+      {
+       "q": "Mausam vibhag 70% barish batata hai - iska matlab kya hai?",
+       "a": "70% chance barish hone ka (ya 100 me 70 baar aisa hua)."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Probability 0 se 1 ke beech - chance ki bhasha."
+  }
+ ]
+}

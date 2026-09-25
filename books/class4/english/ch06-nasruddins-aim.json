@@ -1,0 +1,164 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "Nasruddin's Aim",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Nasruddin's Aim",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nasruddin ki nishana dekh kar sab hairan!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ Hodja was a clever and funny man.",
+     "a": "Nasruddin"
+    },
+    {
+     "q": "Sahi ya galat batao: Most people let the arrow go first.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nasruddin Hodja was a clever and funny man."
+  },
+  {
+   "type": "p",
+   "text": "One day he went to a shooting match. Everybody had to hit a target with an arrow."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One day he went to a ________ match.",
+     "a": "shooting"
+    },
+    {
+     "q": "Sahi ya galat batao: Nasruddin took the bow, closed one eye, took a deep breath and shot - the arrow hit the middle!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nasruddin took the bow, closed one eye, took a deep breath and shot - the arrow hit the middle!"
+  },
+  {
+   "type": "p",
+   "text": "A boy asked, \"How did you aim so well?\""
+  },
+  {
+   "type": "p",
+   "text": "Nasruddin smiled. \"First I aim at the target. Most people let the arrow go first.\""
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nasruddin kaun the?",
+    "Usne nishana kaise lagaya?",
+    "Usne ladke ko kya samjhaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Aim game",
+   "text": "Kagaz par gola banao aur 5 kadam door se kagaz ki gend maaro. Pehle nishana dekho, phir maaro."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aim",
+    "target",
+    "arrow",
+    "clever"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nasruddin hit the ___ of the target",
+       "options": [
+        "middle",
+        "corner",
+        "top"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Before shooting he took a deep ___",
+       "options": [
+        "breath",
+        "sleep",
+        "bath"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nasruddin was a ___ man.",
+       "options": [
+        "clever",
+        "lazy",
+        "rude"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What did the boy ask?",
+       "a": "How Nasruddin aimed so well."
+      },
+      {
+       "q": "What is his advice?",
+       "a": "Aim first, then let the arrow go."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write a short funny story about a clever person. 4 lines.",
+       "a": "Apne shabdon me likho: Nasruddin Hodja was a clever and funny man. One day he went to a shooting match. Everybody had to hit a target with an arrow."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kaam se pehle sochna - phir mehnat karna."
+  }
+ ]
+}

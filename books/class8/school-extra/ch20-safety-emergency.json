@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 20,
+  "chapterTitle": "Safety and Emergency Response",
+  "level": "middle"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Safety and Emergency Response",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Safety and Emergency Response (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Emergency number - 112 (sabhi aapda)."
+  },
+  {
+   "type": "p",
+   "text": "Aag se bachav - stoop low aur go (jhuk kar niklo)."
+  },
+  {
+   "type": "p",
+   "text": "Bijli ke jhatke se bachav - rubber/wood se bachao."
+  },
+  {
+   "type": "p",
+   "text": "Baadh me saaf paani aur ORS."
+  },
+  {
+   "type": "p",
+   "text": "Panic (ghabrahat) ke bina madad karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Karo"
+   ],
+   "rows": [
+    [
+     "Aag",
+     "jhuk kar niklo"
+    ],
+    [
+     "Jhatka",
+     "lakdi se bachao"
+    ],
+    [
+     "Baadh",
+     "unchi jagah"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Emergency number kya hai?",
+    "Bijli ke jhatke par kya karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Emergency card",
+   "text": "Ghar ke liye emergency number card banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "emergency",
+    "112",
+    "ors",
+    "safety"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Safety and Emergency Response ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Emergency number - 112 (sabhi aapda)",
+        "Ye baat paath me nahi aati",
+        "Iska Safety and Emergency Response se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Safety and Emergency Response ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Aag se bachav - stoop low aur go (jhuk kar niklo)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Safety and Emergency Response ke bare me ek line likho.",
+       "a": "Emergency number - 112 (sabhi aapda)"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: emergency"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Safety and Emergency Response par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

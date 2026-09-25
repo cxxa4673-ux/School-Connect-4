@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 1,
+  "chapterTitle": "Vande Bharatamataram (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Vande Bharatamataram (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vande Bharatamataram (Kavita) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Vande ________\" - Bharat ki stuti ka shlok.",
+     "a": "Bharatamataram"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: desh prem aur stuti kavya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Vande Bharatamataram\" - Bharat ki stuti ka shlok."
+  },
+  {
+   "type": "p",
+   "text": "Matribhumi ki vandana aur samman."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki vandana aur samman.",
+     "a": "Matribhumi"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - vande (namaskar), mataram (maa ko).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavita me desh prem aur shraddha."
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit shlok lay me padho."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - vande (namaskar), mataram (maa ko)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: desh prem aur stuti kavya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "vande",
+     "namaskar karta hoon"
+    ],
+    [
+     "mataram",
+     "maa ko"
+    ],
+    [
+     "bharatam",
+     "Bharat"
+    ],
+    [
+     "sundaram",
+     "sundar"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Vande\" ka arth kya hai?",
+    "Kavita ka bhav kya hai?",
+    "Shlok lay me padho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Daily vandana",
+   "text": "Shlok roz bolo - subah ek baar."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vande",
+    "mataram",
+    "bharatam",
+    "deshah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "vande ka matlab kya hai?",
+       "options": [
+        "vande - namaskar karta hoon",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "\"Vande Bharatamataram\" - Bharat ki stuti ka shlok",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Vande Bharatamataram\" - Bharat ki stuti ka shlok. Matribhumi ki vandana aur samman."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Vande Bharatamataram\" - Bharat ki stuti ka shlok. Matribhumi ki vandana aur samman."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: \"Vande Bharatamataram\" - Bharat ki stuti ka shlok. Matribhumi ki vandana aur samman."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Vande Bharatamataram\" - Bharat ki stuti ka shlok. Matribhumi ki vandana aur samman."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: shlok roz 5 baar zor se padho."
+  }
+ ]
+}

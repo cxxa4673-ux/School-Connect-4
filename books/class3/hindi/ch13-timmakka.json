@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Pedon ki Amma - Timmakka (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Pedon ki Amma - Timmakka (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pedon ki Amma - Timmakka (Kahani) - kahani | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ - pedon ki amma kahlane wali mahila.",
+     "a": "Timmakka"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: paryavaran, seva aur prerna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Timmakka - pedon ki amma kahlane wali mahila."
+  },
+  {
+   "type": "p",
+   "text": "Unhone saikdon ped lagaye aur unki dekhbhal ki."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unhone saikdon ped lagaye aur unki ________ ki.",
+     "a": "dekhbhal"
+    },
+    {
+     "q": "Sahi ya galat batao: Ek vyakti bhi badlav la sakta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran ke liye unka yogdan."
+  },
+  {
+   "type": "p",
+   "text": "Ek vyakti bhi badlav la sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: paryavaran, seva aur prerna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Dekhbhal",
+     "care"
+    ],
+    [
+     "Yogdan",
+     "contribution"
+    ],
+    [
+     "Prerna",
+     "inspiration"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Timmakka ne kya kiya?",
+    "Unhe kya naam mila?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tree diary",
+   "text": "Ek ped ka 5 din ka record likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "timmakka",
+    "ped",
+    "paryavaran",
+    "seva"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Timmakka ko kya kehte hain?",
+       "options": [
+        "pedon ki amma",
+        "phool raani",
+        "jal devi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unhone kya lagaye?",
+       "options": [
+        "ped",
+        "ghan",
+        "mandir"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek vyakti badlav kaise la sakta hai?",
+       "a": "Apne kaam se."
+      },
+      {
+       "q": "Paryavaran ke 2 fayde likho.",
+       "a": "Hawa saaf, barish."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Timmakka ki kahani 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Paryavaran bachane ke 4 upay likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek ped lagao aur uska naam rakho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: prerna wale logon ke naam yaad karo."
+  }
+ ]
+}

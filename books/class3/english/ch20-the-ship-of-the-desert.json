@@ -1,0 +1,214 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 20,
+  "chapterTitle": "The Ship of the Desert",
+  "level": "primary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "The Ship of the Desert",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Registaan ki ship? Wo hai oont - jo bina paani door tak chalta hai!"
+  },
+  {
+   "type": "p",
+   "text": "A camel is called the ship of the desert."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: It can walk on hot sand for many days ________ water.",
+     "a": "without"
+    },
+    {
+     "q": "Table dekhkar batao: hump ka work kya hai?",
+     "a": "fat store - energy"
+    },
+    {
+     "q": "Sahi ya galat batao: The camel is slow but it is very strong and patient.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "It can walk on hot sand for many days without water."
+  },
+  {
+   "type": "p",
+   "text": "It stores fat in its hump - not water. From the fat, it gets energy."
+  },
+  {
+   "type": "p",
+   "text": "Its long eyelashes keep the sand out of its eyes."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: It ________ fat in its hump - not water.",
+     "a": "stores"
+    },
+    {
+     "q": "Sahi ya galat batao: A camel can drink 100 litres of water in ten minutes!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Its wide feet do not sink in the sand."
+  },
+  {
+   "type": "p",
+   "text": "A camel can drink 100 litres of water in ten minutes!"
+  },
+  {
+   "type": "p",
+   "text": "In Rajasthan, camels carry people and goods to far villages."
+  },
+  {
+   "type": "p",
+   "text": "The camel is slow but it is very strong and patient."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Camel’s part",
+    "Work"
+   ],
+   "rows": [
+    [
+     "hump",
+     "fat store - energy"
+    ],
+    [
+     "eyelashes",
+     "sand se aankh bachana"
+    ],
+    [
+     "wide feet",
+     "sand me dhasna nahi"
+    ],
+    [
+     "nostrils",
+     "sand rokna"
+    ],
+    [
+     "stomach",
+     "zyada paani peena"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Oont ko registaan ki ship kyun kehte hain?",
+    "Oont ke hump me kya hota hai?",
+    "Oont ke pair kaise hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Camel facts",
+   "text": "Oont ke baare me 5 mazedaar baatein likho aur drawing banao. Class me \"camel quiz\" rakho - dost se poochho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "camel (oont)",
+    "desert (registaan)",
+    "hump",
+    "sand",
+    "patient"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The camel is called the ship of the ___",
+       "options": [
+        "desert",
+        "sea",
+        "river"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A camel stores fat in its ___",
+       "options": [
+        "hump",
+        "legs",
+        "ears"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A camel can drink ___ litres in ten minutes.",
+       "options": [
+        "100",
+        "10",
+        "1"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "How do a camel’s eyelashes help?",
+       "a": "They keep sand out of its eyes."
+      },
+      {
+       "q": "Where do camels carry goods in India?",
+       "a": "In Rajasthan (deserts)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write four lines about a camel - what it looks like and what it can do.",
+       "a": "Apne shabdon me likho: A camel is called the ship of the desert. It can walk on hot sand for many days without water."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Oont ki tarah sabra rakho - dheere chalna kamzori nahi, taakat hai."
+  }
+ ]
+}

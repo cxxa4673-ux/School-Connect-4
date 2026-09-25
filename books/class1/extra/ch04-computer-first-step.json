@@ -1,0 +1,183 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Fun & Skills (GK + Drawing + Rhymes + Computers)",
+  "chapterNo": 4,
+  "chapterTitle": "Computer ka Pehla Kadam",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Computer ka Pehla Kadam",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek machine jo humari baat maanti hai - computer!"
+  },
+  {
+   "type": "h2",
+   "text": "Computer ke bhaag"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Monitor",
+     "screen - yahan tasveer dikhti hai"
+    ],
+    [
+     "CPU",
+     "dimaag - saara kaam karta hai"
+    ],
+    [
+     "Keyboard",
+     "likhne ke liye"
+    ],
+    [
+     "Mouse",
+     "screen par nishaan (cursor) chalane ke liye"
+    ],
+    [
+     "Speaker",
+     "awaaz sunne ke liye"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Computer kaise use karein"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Hamesha saaf haath se chhuo.",
+    "Khane-peene ke samay computer ke paas mat jao.",
+    "Mummy-papa ke kehne par hi on/off karo.",
+    "Kehni sambhal kar bolo - \"kholna\", \"band karna\", \"mat dabao\"."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Mouse se practice"
+  },
+  {
+   "type": "p",
+   "text": "1. Mouse ko halke se pakdo."
+  },
+  {
+   "type": "p",
+   "text": "2. Bina dabaye screen par nishaan chalao (move)."
+  },
+  {
+   "type": "p",
+   "text": "3. Ek baar halka dabao - click."
+  },
+  {
+   "type": "p",
+   "text": "4. Click ka kaam bade log karte hain, hum sirf seekh rahe hain."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Computer ke kis bhaag par tasveer dikhti hai?",
+    "Keyboard kis kaam aata hai?",
+    "Computer chhune se pehle kya karna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "On-off drill",
+   "text": "Ek vaar bade ke saath computer on karo, mouse se nishaan chalao, phir band karo. Har kadam likho kya hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "computer",
+    "monitor",
+    "keyboard",
+    "mouse",
+    "button"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Screen wala bhaag?",
+       "options": [
+        "monitor",
+        "mouse",
+        "speaker"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Likhne ke liye kaun sa bhaag?",
+       "options": [
+        "keyboard",
+        "monitor",
+        "CPU"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mouse kis liye hai?",
+       "options": [
+        "screen par nishaan chalane",
+        "likhne",
+        "awaaz sunne"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Computer ke 2 bhaag ke naam likho.",
+       "a": "Monitor aur keyboard."
+      },
+      {
+       "q": "Computer use karte samay ek niyam batao.",
+       "a": "Saaf haath, ya bade ke kehne par."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Computer kis kaam aata hai - 3 line likho.",
+       "a": "Apne shabdon me likho: 1. Mouse ko halke se pakdo. 2. Bina dabaye screen par nishaan chalao (move)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Computer ek auzaar hai - samajh se use karo, na ki shor se."
+  }
+ ]
+}

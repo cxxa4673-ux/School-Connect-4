@@ -1,0 +1,418 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 9,
+  "chapterTitle": "Hydrocarbons",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Hydrocarbons",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hydrocarbons - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Numerical me ikai (unit) aur significant figures likhna mat bhoolo.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Hydrocarbon = karbon + hydrogen; prakar: alkane, alkene, alkyne aur arene."
+  },
+  {
+   "type": "p",
+   "text": "Alkane (CnH2n+2): satu (saturated) - keval ek baandh; sp3; substitution kriya dete hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ = karbon + hydrogen; prakar: alkane, alkene, alkyne aur arene.",
+     "a": "Hydrocarbon"
+    },
+    {
+     "q": "Table dekhkar batao: Alkane ka sutra kya hai?",
+     "a": "CnH2n+2"
+    },
+    {
+     "q": "Sahi ya galat batao: Pradushan: hydrocarbon ka adhura jalan se karbon monoxide aur dhuaan - saaf idhan zaroori.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Alkene (CnH2n): ek dvi baandh; sp2; addition kriya - Markovnikov ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Alkyne (CnH2n-2): tri baandh; sp; addition aur acidity."
+  },
+  {
+   "type": "p",
+   "text": "Arenes (benzene): sugandhi (aromatic) - resonance se sthir; electrophilic substitution."
+  },
+  {
+   "type": "p",
+   "text": "Benzene ki sanrachna: 6 karbon ka chakra, baiju (delocalised) 6 pi electron."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Alkane (CnH2n+2): satu (saturated) - keval ek baandh; sp3; ________ kriya dete hain.",
+     "a": "substitution"
+    },
+    {
+     "q": "Sahi ya galat batao: Rozana upyog: LPG (butane/propane), CNG (methane), petrol, diesel, aur plastic ka kachcha maal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kriya ke prakar: substitution (alkane), addition (alkene/alkyne), elimination."
+  },
+  {
+   "type": "p",
+   "text": "Markovnikov ka niyam: hydrogen us karbon par jaata hai jahan pehle se zyada hydrogen ho."
+  },
+  {
+   "type": "p",
+   "text": "Peroksaid prabhav (peroxide effect) - antipar Markovnikov (Kharasch)."
+  },
+  {
+   "type": "p",
+   "text": "Cracking aur reforming se petroleum se hydrocarbon milte hain."
+  },
+  {
+   "type": "p",
+   "text": "Rozana upyog: LPG (butane/propane), CNG (methane), petrol, diesel, aur plastic ka kachcha maal."
+  },
+  {
+   "type": "p",
+   "text": "Pradushan: hydrocarbon ka adhura jalan se karbon monoxide aur dhuaan - saaf idhan zaroori."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Sutra",
+    "Bandh"
+   ],
+   "rows": [
+    [
+     "Alkane",
+     "CnH2n+2",
+     "single"
+    ],
+    [
+     "Alkene",
+     "CnH2n",
+     "double"
+    ],
+    [
+     "Alkyne",
+     "CnH2n-2",
+     "triple"
+    ]
+   ],
+   "widths": [
+    140,
+    180,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Alkane aur alkene me farak likho.",
+    "Markovnikov ka niyam likho.",
+    "Benzene sthir kyun hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fuel check",
+   "text": "Ghar me LPG cylinder ka label dekho - kis gais ka naam likha hai? 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hydrocarbons"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hydrocarbon aur uske varg",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Alkane (sanyukta bond, CnH2n+2), Alkene (doub bond, CnH2n), Alkyne (triple, CnH2n-2) aur aromaaitik; petroleum aur coal ka pramukh srot.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Alkane ke gun aur abhikriya",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sanyukta (saturated): substitution abhikriya (halogenation) sunlight me; combustion se urja; free radical mechanism.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Alkene ke gun aur sanyojan abhikriya",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Doub bond par hydrogen, halogen, water jud-ta hai; Markovnikov ka niyam: H us karbon par jaata hai jahan H zyada ho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Alkyne aur uski visheshtayein",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Triple bond; terminal alkyne acidic hota hai (sodium ke saath salt banta hai); hydration se acetaldehyde/ketone banta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aromaitik hydrocarbon: benzene",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Benzene ka hexagonal ring, resonance se sthir; aromatic character ke liye Huckel ka niyam (4n+2 pi electron).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Petroleum aur uske prashodhan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Fractional distillation se LPG, petrol, kerosene, diesel, lubriating oil; cracking se bhaari se halke; octane/CNG aur paryavaran.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Hydrocarbon aur uske varg, Alkane ke gun aur abhikriya, Alkene ke gun aur sanyojan abhikriya, Alkyne aur uski visheshtayein, Aromaitik hydrocarbon: benzene, Petroleum aur uske prashodhan - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Methane ka sutra?",
+       "options": [
+        "CH4",
+        "C2H6",
+        "C2H4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Alkene me bandh?",
+       "options": [
+        "double",
+        "single",
+        "triple"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Benzene me kitne karbon?",
+       "options": [
+        "6",
+        "5",
+        "7"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LPG me kaun?",
+       "options": [
+        "butane/propane",
+        "methane",
+        "ethane"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Markovnikov ka niyam kis me?",
+       "options": [
+        "addition",
+        "substitution",
+        "elimination"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Hydrocarbon = karbon + hydrogen; prakar: alkane, alkene, alkyne aur arene.\nKaaran (R): Sanyukta (saturated): substitution abhikriya (halogenation) sunlight me; combustion se urja; free radical mechanism.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Alkane (CnH2n+2): satu (saturated) - keval ek baandh; sp3; substitution kriya dete hain.\nKaaran (R): Pradushan: hydrocarbon ka adhura jalan se karbon monoxide aur dhuaan - saaf idhan zaroori.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Alkene (CnH2n): ek dvi baandh; sp2; addition kriya - Markovnikov ka niyam.\nKaaran (R): Alkyne (CnH2n-2): tri baandh; sp; addition aur acidity.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "CNG ka mukhya gais kaun?",
+       "a": "Methane."
+      },
+      {
+       "q": "Cracking kya hai?",
+       "a": "Bade hydrocarbon ko todkar chhote banana."
+      },
+      {
+       "q": "Alkyne ka ek udaharan likho.",
+       "a": "Ethyne (C2H2)."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Hydrocarbon ke 3 pradushan ki jaanch likho.",
+       "a": "CO, unburnt HC, dhuaan."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Alkene ki addition kriya samjhao (ethene + HBr).",
+       "a": "Markovnikov ke hisaab se product banta hai."
+      },
+      {
+       "q": "Benzene ki sanrachna banao aur resonance samjhao.",
+       "a": "6 pi electron delocalised."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Hydrocarbons",
+       "passage": "Hydrocarbon = karbon + hydrogen; prakar: alkane, alkene, alkyne aur arene. Alkane (CnH2n+2): satu (saturated) - keval ek baandh; sp3; substitution kriya dete hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Markovnikov ka niyam: hydrogen us karbon par jaata hai jahan pehle se zyada hydrogen ho.",
+         "a": "Markovnikov ka niyam: hydrogen us karbon par jaata hai jahan pehle se zyada hydrogen ho."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Alkane ke liye kya diya gaya hai?",
+         "a": "CnH2n+2"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "LPG aur CNG me farak likho - 4 line.",
+       "a": "LPG butane/propane (bhaari), CNG methane (halka)."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: alkane/alkene/alkyne ke sutra aur Markovnikov - bahut poochha jaata hai."
+  }
+ ]
+}

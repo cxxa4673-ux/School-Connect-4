@@ -1,0 +1,168 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "The Little Bully",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "The Little Bully",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bade bachche chhote ko chidhate the - par ek din sabak mila!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He pulled their bags, ________ at their shoes and ate their tiffin.",
+     "a": "laughed"
+    },
+    {
+     "q": "Sahi ya galat batao: The little ones began to smile at him and he became their favourite \"bada bhai\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "In a school there was a big boy, Hari, who troubled the little ones."
+  },
+  {
+   "type": "p",
+   "text": "He pulled their bags, laughed at their shoes and ate their tiffin."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The little ________ were afraid.",
+     "a": "children"
+    },
+    {
+     "q": "Sahi ya galat batao: Hari had to serve, share and clean.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The little children were afraid. They did not know what to do."
+  },
+  {
+   "type": "p",
+   "text": "One day the teacher saw everything from the door and said, \"Hari, you will help the little ones eat their lunch for one week.\""
+  },
+  {
+   "type": "p",
+   "text": "Hari had to serve, share and clean. At first he was angry. Then he understood."
+  },
+  {
+   "type": "p",
+   "text": "The little ones began to smile at him and he became their favourite \"bada bhai\"."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hari kis tarah ke bachchon ko pareshan karta tha?",
+    "Teacher ne Hari se kya karwaya?",
+    "Chidhane se kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kindness pledge",
+   "text": "Ek hafte tak kisi ek chhote bachche ki madad karo (bag uthana, paani laana). Roz likho kya kiya."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bully",
+    "kind",
+    "tease - chidhana",
+    "help"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Hari troubled the ___ children.",
+       "options": [
+        "little",
+        "big",
+        "old"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The teacher asked Hari to ___",
+       "options": [
+        "serve and share",
+        "go home",
+        "play alone"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In the end Hari became a ___",
+       "options": [
+        "helper",
+        "bully",
+        "teacher"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Why were the little children afraid?",
+       "a": "Hari used to tease and trouble them."
+      },
+      {
+       "q": "What did Hari learn?",
+       "a": "That helping feels better than teasing."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write 4 lines on why we should never tease anyone.",
+       "a": "Apne shabdon me likho: In a school there was a big boy, Hari, who troubled the little ones. He pulled their bags, laughed at their shoes and ate their tiffin."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kisi ko chidhana bahaduri nahi - madad karna hai."
+  }
+ ]
+}

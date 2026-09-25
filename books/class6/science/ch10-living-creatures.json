@@ -1,0 +1,210 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Science",
+  "chapterNo": 10,
+  "chapterTitle": "Living Creatures: Exploring their Characteristics",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Living Creatures: Exploring their Characteristics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jeevit aur nirjeev - kaise pehchanein?"
+  },
+  {
+   "type": "p",
+   "text": "Jeevit (living) cheezein badhti hain, khaati hain, saans leti hain, hil-ti hain aur santaan banati hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jeevit (living) ________ badhti hain, khaati hain, saans leti hain, hil-ti hain aur santaan banati hain.",
+     "a": "cheezein"
+    },
+    {
+     "q": "jeevit kya hai? Apne shabdon me likho.",
+     "a": "Cell se hi jeevan chalta hai - jeevit cheezein cellon se bani hoti hain."
+    },
+    {
+     "q": "Table dekhkar batao: Vikas (growth) ka udaharan kya hai?",
+     "a": "paudha bada hona"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nirjeev (non-living) me ye gun nahi hote - jaise pathar, kursi, paani."
+  },
+  {
+   "type": "p",
+   "text": "Paudhe: khud khana banate hain (photosynthesis) - isliye utpadak kehlate hain."
+  },
+  {
+   "type": "p",
+   "text": "Jantu: khaana khojte hain - herbivore (ghaas), carnivore (maans), omnivore (dono), aur decomposer."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jeev aur unke aas-paas ka rishta - ________ ka aadhar.",
+     "a": "khadyashreni"
+    },
+    {
+     "q": "Sahi ya galat batao: Jeevon ke gun: vikas, shwasan, utsarjan, prajanan, gati, anukoolan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jeevon ke gun: vikas, shwasan, utsarjan, prajanan, gati, anukoolan."
+  },
+  {
+   "type": "p",
+   "text": "Kuch cheezein confusion paida karti hain: beej sota hai, sookha ped hai par phir bhi jeevit tha; bulb jal raha par nirjeev."
+  },
+  {
+   "type": "p",
+   "text": "Cell se hi jeevan chalta hai - jeevit cheezein cellon se bani hoti hain."
+  },
+  {
+   "type": "p",
+   "text": "Jeev aur unke aas-paas ka rishta - khadyashreni ka aadhar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jeevit ke gun",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Vikas (growth)",
+     "paudha bada hona"
+    ],
+    [
+     "Shwasan",
+     "saans lena"
+    ],
+    [
+     "Prajanan",
+     "beej/anda dena"
+    ],
+    [
+     "Gati",
+     "chalna, udna"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jeevit cheezon ke 4 gun likho.",
+    "Herbivore kya khaate hain?",
+    "Beej jeevit hai ya nirjeev - kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Living or not",
+   "text": "Ghar ke 15 samaan likho aur \"jeevit/nirjeev\" column bharo. Kaun se 2 confusing the? Kyun?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jeevit",
+    "nirjeev",
+    "utpadak",
+    "decomposer",
+    "anukoolan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paudhe kya hain?",
+       "options": [
+        "utpadak",
+        "upbhokta",
+        "nirjeev"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghaas khane wala?",
+       "options": [
+        "herbivore",
+        "carnivore",
+        "omnivore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nirjeev ka udaharan?",
+       "options": [
+        "pathar",
+        "ped",
+        "gaay"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Decomposer ke 2 naam likho.",
+       "a": "Bacteria, fungi."
+      },
+      {
+       "q": "Jeevit hone ka ek pakka gun likho.",
+       "a": "Badhna ya prajanan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Jeevit aur nirjeev me 5 farak likho.",
+       "a": "Vikas, shwasan, prajanan, gati, anukoolan - jeevit me; nirjeev me nahi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jeevan ke gun pehchaano - science ka pehla sabak."
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "The Address",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Address",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 2"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Marga Minco ki kahani - ek ladki apni maa ki purani dost (Mrs. Dorling) ke ghar jaati hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Marga Minco ki ________ - ek ladki apni maa ki purani dost (Mrs.",
+     "a": "kahani"
+    },
+    {
+     "q": "Table dekhkar batao: Ghar jaana ka bhaav kya hai?",
+     "a": "umeed"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"theme of loss aur identity\" par sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Yudhh ke samay Mrs. Dorling ne unke ghar se saamaan lekar \"rakh\" liya tha."
+  },
+  {
+   "type": "p",
+   "text": "Ladki ko pata chalta hai - wo saamaan ab unke ghar ki shaan ban gaya hai."
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Dorling ne usse pehchaana nahi - aur ladki ka bharama (trust) toot jaata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ne unke ghar se saamaan lekar \"rakh\" liya tha.",
+     "a": "Dorling"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani vishwasghaat (betrayal), yaadein aur aatm-samman ki baat karti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ladki samajh jaati hai - yaadein saamaan me nahi hoti."
+  },
+  {
+   "type": "p",
+   "text": "Ant me wo saamaan lene se inkaar kar deti hai - apne aap ko azaad (free) karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani vishwasghaat (betrayal), yaadein aur aatm-samman ki baat karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"theme of loss aur identity\" par sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Bhaav"
+   ],
+   "rows": [
+    [
+     "Ghar jaana",
+     "umeed"
+    ],
+    [
+     "Saamaan dekhna",
+     "dukh"
+    ],
+    [
+     "Pehchan na hona",
+     "vishwasghaat"
+    ],
+    [
+     "Chhod dena",
+     "azaadi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ladki kis se milne gayi?",
+    "Mrs. Dorling ne kya kiya?",
+    "Ladki ne ant me kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Memory box",
+   "text": "Ek purani cheez chuno aur usse judi yaad likho (6 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the address"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Marga Minco",
+        "Saroyan",
+        "A.J. Cronin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Saamaan kis ka tha?",
+       "options": [
+        "ladki ke parivar ka",
+        "Dorling ka",
+        "sarkar ka"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mrs. Dorling ne pehchaana?",
+       "options": [
+        "nahi",
+        "haan",
+        "shayad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladki ne ant me kya kiya?",
+       "options": [
+        "saamaan chhod diya",
+        "sab le liya",
+        "shikayat ki"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "yaadein aur vishwasghaat",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Marga Minco ki kahani - ek ladki apni maa ki purani dost (Mrs.\nKaaran (R): Board me \"theme of loss aur identity\" par sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Dorling ne unke ghar se saamaan lekar \"rakh\" liya tha.\nKaaran (R): Kahani vishwasghaat (betrayal), yaadein aur aatm-samman ki baat karti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ladki ko pata chalta hai - wo saamaan ab unke ghar ki shaan ban gaya hai.\nKaaran (R): Dorling ne usse pehchaana nahi - aur ladki ka bharama (trust) toot jaata hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ladki ko address kaise mila?",
+       "a": "Maa ke saaman/purane kagazon se."
+      },
+      {
+       "q": "Yaadein saamaan me kyun nahi hoti?",
+       "a": "Yaadein mann me hoti hain."
+      },
+      {
+       "q": "Mrs. Dorling ka vyavhaar kaisa tha?",
+       "a": "Lalchi aur dhokhebaaz."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Cheezein rishton se badhkar nahi hoti\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ladki ka manobhaav (psychological state) likho.",
+       "a": "Umeed se vishwasghaat, phir mukti."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Address",
+       "passage": "Marga Minco ki kahani - ek ladki apni maa ki purani dost (Mrs. Dorling ne unke ghar se saamaan lekar \"rakh\" liya tha.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"theme of loss aur identity\" par sawaal.",
+         "a": "Board me \"theme of loss aur identity\" par sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ghar jaana ke liye kya diya gaya hai?",
+         "a": "umeed"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni koi purani cheez dekh kar kya yaad aata hai - 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: yaadein vs saamaan aur vishwasghaat - 5 mark ka sawaal."
+  }
+ ]
+}

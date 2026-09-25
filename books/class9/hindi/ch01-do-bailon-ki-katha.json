@@ -1,0 +1,283 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Do Bailon ki Katha (Kahani)",
+  "level": "secondary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Do Bailon ki Katha (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Do Bailon ki Katha (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Premchand ki kahani - do ________ Hira aur Moti.",
+     "a": "bail"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: swatantrata, dosti aur karuna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Premchand ki kahani - do bail Hira aur Moti."
+  },
+  {
+   "type": "p",
+   "text": "Bailon ki dosti aur azaadi ki chah."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron me bhi bhaav aur samajh hoti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki dosti aur azaadi ki chah.",
+     "a": "Bailon"
+    },
+    {
+     "q": "Sahi ya galat batao: Manushya aur pashu ke rishte ki gehrai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bandi (slavery) me rahna unhe manzoor nahi."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ke prati daya (kindness) ka sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Manushya aur pashu ke rishte ki gehrai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: swatantrata, dosti aur karuna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bail",
+     "bullock"
+    ],
+    [
+     "Bandi",
+     "captivity"
+    ],
+    [
+     "Karuna",
+     "compassion"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kahani ke do pramukh patra kaun hain?",
+    "Bail bhaage kyun?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal care",
+   "text": "Ek jaanvar ki madad karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bail",
+    "dosti",
+    "azaadi",
+    "daya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Premchand ki kahani - do bail Hira aur Moti",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Bailon ki dosti aur azaadi ki chah",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Premchand ki kahani - do bail Hira aur Moti.\nKaaran (R): Vishay: swatantrata, dosti aur karuna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bailon ki dosti aur azaadi ki chah.\nKaaran (R): Manushya aur pashu ke rishte ki gehrai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jaanvaron me bhi bhaav aur samajh hoti hai.\nKaaran (R): Bandi (slavery) me rahna unhe manzoor nahi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Premchand ki kahani - do bail Hira aur Moti. Bailon ki dosti aur azaadi ki chah."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Premchand ki kahani - do bail Hira aur Moti. Bailon ki dosti aur azaadi ki chah."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Premchand ki kahani - do bail Hira aur Moti. Bailon ki dosti aur azaadi ki chah."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Do Bailon ki Katha (Kahani)",
+       "passage": "Premchand ki kahani - do bail Hira aur Moti. Bailon ki dosti aur azaadi ki chah.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"bail\" shabd ka arth apne shabdon me likho.",
+         "a": "Premchand ki kahani - do bail Hira aur Moti."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: swatantrata, dosti aur karuna.",
+         "a": "Vishay: swatantrata, dosti aur karuna."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Bail ke liye kya diya gaya hai?",
+         "a": "bullock"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: patra ki bhaavna (emotion) likhna na bhoolo."
+  }
+ ]
+}

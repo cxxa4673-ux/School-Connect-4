@@ -1,0 +1,332 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 20,
+  "chapterTitle": "Bholi & The Book that Saved the Earth",
+  "level": "senior"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Bholi & The Book that Saved the Earth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Footprints without Feet - 9 & 10"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "\"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere samajhti thi."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/kids-reading.jpg",
+   "caption": "Ped ke neeche baithkar padhna.",
+   "frac": 0.74
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere ________ thi.",
+     "a": "samajhti"
+    },
+    {
+     "q": "Table dekhkar batao: Bholi ka nayak kya hai?",
+     "a": "Sulekha"
+    },
+    {
+     "q": "Sahi ya galat batao: Dono kahaniyan batati hain - gyaan aur himmat ki taakat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ghar me sab usko \"bewakoof\" kehte; school jaana shuru kiya to usne bolna-padhna seekha."
+  },
+  {
+   "type": "p",
+   "text": "Shaadi ke din pata chala - dulha usse umar (age) me bada aur mansik (disabled) hai."
+  },
+  {
+   "type": "p",
+   "text": "Bholi ne himmat se shaadi se mana kar diya - \"main padh-likh kar apna jeevan banaungi\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ghar me sab usko \"bewakoof\" kehte; school jaana shuru kiya to usne ________ seekha.",
+     "a": "bolna-padhna"
+    },
+    {
+     "q": "Sahi ya galat batao: Aakhir me Mars wale darr kar bhaag jaate hain - chhoti si kitaab ne Earth bacha liya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sabak: shiksha se himmat aati hai; nazarandaz ki gayi ladki bhi khud ka faisla le sakti hai."
+  },
+  {
+   "type": "p",
+   "text": "\"The Book that Saved the Earth\" - 2040 me ek \"Think-Tank\" (Mars) duniya ko bachane ki sochta hai."
+  },
+  {
+   "type": "p",
+   "text": "Uski team Earth par aati hai - library me \"Mother Goose\" kitaab milti hai; wo usko shastra samajhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Aakhir me Mars wale darr kar bhaag jaate hain - chhoti si kitaab ne Earth bacha liya."
+  },
+  {
+   "type": "p",
+   "text": "Dono kahaniyan batati hain - gyaan aur himmat ki taakat."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kahani",
+    "Nayak",
+    "Sabak"
+   ],
+   "rows": [
+    [
+     "Bholi",
+     "Sulekha",
+     "shiksha = himmat"
+    ],
+    [
+     "Book that Saved the Earth",
+     "Think-Tank",
+     "kitaab ki taakat"
+    ]
+   ],
+   "widths": [
+    220,
+    130,
+    133
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bholi ka asli naam kya tha?",
+    "Usne shaadi se kyun mana kar diya?",
+    "Kitaab ne Earth ko kaise bachaaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Book power",
+   "text": "Ek kitaab likho jisne tumhe badla. Kya seekha - 6 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "education",
+    "courage",
+    "knowledge",
+    "satire"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bholi ka asli naam?",
+       "options": [
+        "Sulekha",
+        "Bholi",
+        "Ramla"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bholi ko chot kab lagi?",
+       "options": [
+        "bachpan me",
+        "school me",
+        "shaadi me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bholi ne kya kiya?",
+       "options": [
+        "shaadi se mana",
+        "haan kahi",
+        "chhip gayi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Think-Tank kahan ka?",
+       "options": [
+        "Mars",
+        "Moon",
+        "Earth"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kitaab kaun si thi?",
+       "options": [
+        "Mother Goose",
+        "Ramayan",
+        "Science"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Bholi ne himmat se shaadi se mana kar diya - \"main padh-likh kar apna jeevan banaungi\".\nKaaran (R): Sabak: shiksha se himmat aati hai; nazarandaz ki gayi ladki bhi khud ka faisla le sakti hai.",
+       "a": "a - Paath kehta hai: Sabak: shiksha se himmat aati hai; nazarandaz ki gayi ladki bhi khud ka faisla le sakti hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): \"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere samajhti thi.\nKaaran (R): Dono kahaniyan batati hain - gyaan aur himmat ki taakat.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ghar me sab usko \"bewakoof\" kehte; school jaana shuru kiya to usne bolna-padhna seekha.\nKaaran (R): Shaadi ke din pata chala - dulha usse umar (age) me bada aur mansik (disabled) hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Bholi ne himmat kaise payi?",
+       "a": "Shiksha aur adhyapak ke sahara se."
+      },
+      {
+       "q": "Mars walon ne kya samjha?",
+       "a": "Kitaab ko shastra (pooja ki cheez)."
+      },
+      {
+       "q": "Dono kahaniyon ka saanjha bhav?",
+       "a": "Gyaan aur himmat."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bholi ke charitran ka vikas likho - 100 shabdon me.",
+       "a": "Dheere se aatm-vishwasi tak."
+      },
+      {
+       "q": "\"Shiksha sabse badi taakat hai\" - 6 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Bholi & The Book that Saved the Earth",
+       "passage": "\"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere samajhti thi. Ghar me sab usko \"bewakoof\" kehte; school jaana shuru kiya to usne bolna-padhna seekha.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Aakhir me Mars wale darr kar bhaag jaate hain - chhoti si kitaab ne Earth bacha liya.",
+         "a": "Aakhir me Mars wale darr kar bhaag jaate hain - chhoti si kitaab ne Earth bacha liya."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Bholi ke liye kya diya gaya hai?",
+         "a": "Sulekha"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ladkiyon ki shiksha kyun zaroori hai - 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "\"Books are our best friends\" - 4 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Bholi ka badlav (character development) aur play ka vyang - dono note karo."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# build + QA dependencies for the book factory (install once per sandbox):
+#   pip install -r scripts/bookgen/requirements.txt
+uharfbuzz      # Devanagari shaping
+fonttools      # font subsetting for the embedded Unicode fonts
+wordfreq       # Hindi frequency model (spelling decisions + audits)
+pypdf          # read back the built PDFs (image/QA checks)
+pypdfium2      # render pages to PNG for visual QA
+pillow         # image handling

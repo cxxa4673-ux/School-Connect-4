@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 2,
+  "chapterTitle": "The Invisible Living World: Beyond Our Naked Eye",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "The Invisible Living World: Beyond Our Naked Eye",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aankh se na dikhne wale jeev - hamare dost aur kabhi dushman!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain.",
+     "a": "Microorganisms"
+    },
+    {
+     "q": "Table dekhkar batao: Bacteria ka upyog kya hai?",
+     "a": "dahi, achaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Food preservation: pasteurisation, drying, salting, sugar, oil, canning aur refrigerator.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Microorganisms wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Prakaar: bacteria, virus, fungi (kavak), algae (shaiwal), protozoa."
+  },
+  {
+   "type": "p",
+   "text": "Upyogi microorganisms: dahi aur achaar ke liye bacteria, bread aur idli ke liye yeast, antibiotic penicillin se, sewage saaf karne me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Upyogi ________: dahi aur achaar ke liye bacteria, bread aur idli ke liye yeast, antibiotic penicillin se, sewage saaf karne me.",
+     "a": "microorganisms"
+    },
+    {
+     "q": "Sahi ya galat batao: Vaccination se sharir me antibody bante hain - Edward Jenner ne pehla vaccine (smallpox) banaya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hanikarak: kuch bacteria aur virus bimari dete hain - jaise typhoid, malaria (plasmodium), dengue."
+  },
+  {
+   "type": "p",
+   "text": "Bachav: safai, ublaa hua paani, dhang se pakaya khaana, vaccination."
+  },
+  {
+   "type": "p",
+   "text": "Vaccination se sharir me antibody bante hain - Edward Jenner ne pehla vaccine (smallpox) banaya."
+  },
+  {
+   "type": "p",
+   "text": "Food preservation: pasteurisation, drying, salting, sugar, oil, canning aur refrigerator."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Microorganism",
+    "Upyog",
+    "Nuksaan"
+   ],
+   "rows": [
+    [
+     "Bacteria",
+     "dahi, achaar",
+     "typhoid, TB"
+    ],
+    [
+     "Yeast (fungi)",
+     "bread, cake",
+     "bimari nahi"
+    ],
+    [
+     "Algae",
+     "oxygen, food",
+     "water bloom"
+    ],
+    [
+     "Virus",
+     "vaccine bana",
+     "dengue, polio"
+    ]
+   ],
+   "widths": [
+    170,
+    160,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Microorganisms ko kaise dekhte hain?",
+    "Dahi kis se banti hai?",
+    "Pasteurisation kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yeast test",
+   "text": "Ek chammach yeast, cheeni aur garam paani bottle me daalo, gubbara bottle ke munh par chadhao. 15 minute baad kya hua?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "microorganism",
+    "bacteria",
+    "virus",
+    "vaccination",
+    "pasteurisation"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bread banane me kaun sa microorganism?",
+       "options": [
+        "yeast",
+        "virus",
+        "algae"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Malaria kis se hoti hai?",
+       "options": [
+        "plasmodium",
+        "yeast",
+        "dahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Doodh surakshit karne ka tarika?",
+       "options": [
+        "pasteurisation",
+        "jamana",
+        "bhigona"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Microorganism ke 3 naam likho.",
+       "a": "Bacteria, virus, fungi."
+      },
+      {
+       "q": "Vaccine kaise bachaata hai?",
+       "a": "Shrir me antibody banta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bimari se bachne ke 5 tarike likho.",
+       "a": "Safai, ubla paani, vaccination, dhang se pakaya khaana, makkhi se bachav."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Microorganisms chhote hain par unse badi cheezein hoti hain."
+  }
+ ]
+}

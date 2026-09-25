@@ -1,0 +1,152 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 10,
+  "chapterTitle": "What is Cooking",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "What is Cooking",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Khana banate waqt kya-kya hota hai? Pakna, chhanana, talu, sekna!"
+  },
+  {
+   "type": "p",
+   "text": "Khana banane ke kaee tarike hain - ubaalna (boiling), talna (frying), sekna (roasting), bhaap dena (steaming)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Udaharan",
+    "Kya chahiye"
+   ],
+   "rows": [
+    [
+     "Ubaalna",
+     "chawal, ande",
+     "paani aur aag"
+    ],
+    [
+     "Talna",
+     "pakode, puri",
+     "tel"
+    ],
+    [
+     "Sekna",
+     "roti, bhutta",
+     "aanch"
+    ],
+    [
+     "Bhaap",
+     "idli, dhokla",
+     "bhaap wala bartan"
+    ]
+   ],
+   "widths": [
+    140,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghar me aaj kya bana? Kaise bana?",
+    "Kya khaana bina aag ke ban sakta hai?",
+    "Kaun sa khaana sehat ke liye achha hai - tala hua ya ubla hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Salad banao",
+   "text": "Ghar (ya class) me bina aag ke ek salad banao - khira, tamatar, gajar, nimbu, namak. Likho kaun-kaun se saman lage."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pakna (cook)",
+    "ubaalna (boil)",
+    "talna (fry)",
+    "sekna (roast)",
+    "salad"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chawal kaise pakte hain?",
+       "options": [
+        "ubaal kar",
+        "tal kar",
+        "sek kar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Idli kis tarike se banti hai?",
+       "options": [
+        "bhaap se",
+        "tal kar",
+        "sek kar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sehat ke liye achha hai:",
+       "options": [
+        "uba hua khaana",
+        "tala hua khaana",
+        "sirf mithai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Talne me kya chahiye?",
+       "a": "Tel aur aanch."
+      },
+      {
+       "q": "Bina aag banne wala khaana batao.",
+       "a": "Salad, dahi, fal."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne pasandeeda khaane ka tarika 4 line me likho.",
+       "a": "Apne shabdon me likho: Khana banane ke kaee tarike hain - ubaalna (boiling), talna (frying), sekna (roasting), bhaap dena (steaming)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ghar ka khaana sabse achha - kam tel, kam mirch, zyada pyaar."
+  }
+ ]
+}

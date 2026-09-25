@@ -1,0 +1,771 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Hindi",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "tagline": "Class 9 Hindi (Kshitij 1 + Kritika 1) - 22 paath, board-level abhyas ke saath",
+  "level": "secondary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Bahuvikalpiya prashn (MCQ)",
+    "20",
+    "1",
+    "20"
+   ],
+   "rows": [
+    [
+     "B",
+     "Laghu uttariya",
+     "6",
+     "2",
+     "12"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "E",
+     "Strotaadharit (case-based) prashn",
+     "3",
+     "4",
+     "12"
+    ],
+    [
+     "",
+     "Kul",
+     "39",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Ras khan ke savaiye - Krishna bhakti ka shikhar",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Jeevan aur mrityu ke beech ke aarth (meaning)",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Chandrakant Devtale ki kavita - mrityu (death) ka vichaar. Jeevan aur mrityu ke beech ke aarth (meaning)."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": []
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Savaiye (Raskhan)",
+       "passage": "Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"krishna\" shabd ka arth apne shabdon me likho.",
+         "a": "Ras khan ke savaiye - Krishna bhakti ka shikhar."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: bhakti, bhasha aur chhand.",
+         "a": "Vishay: bhakti, bhasha aur chhand."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Savaiya ke liye kya diya gaya hai?",
+         "a": "a metre"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Yamaraj ki Disha (Kavita)",
+       "passage": "Chandrakant Devtale ki kavita - mrityu (death) ka vichaar. Jeevan aur mrityu ke beech ke aarth (meaning).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"mrityu\" shabd ka arth apne shabdon me likho.",
+         "a": "Chandrakant Devtale ki kavita - mrityu (death) ka vichaar."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: jeevan darshan, dukh aur chintan.",
+         "a": "Vishay: jeevan darshan, dukh aur chintan."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Disha ke liye kya diya gaya hai?",
+         "a": "direction"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Gram Shri (Kavita)",
+       "passage": "Sumitranandan Pant ka gaon ka chitr. Gaon ki subah, dhool, khet aur jeevan.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"gaon\" shabd ka arth apne shabdon me likho.",
+         "a": "Sumitranandan Pant ka gaon ka chitr."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: gaon, prakriti aur sanskriti.",
+         "a": "Vishay: gaon, prakriti aur sanskriti."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Chitran ke liye kya diya gaya hai?",
+         "a": "imagery"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) Ras khan ke savaiye - Krishna bhakti ka shikhar   [1]",
+    "Q2. (a) Jeevan aur mrityu ke beech ke aarth (meaning)   [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q3. Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad.   [2]",
+    "Q4. Apne shabdon me likho: Chandrakant Devtale ki kavita - mrityu (death) ka vichaar. Jeevan aur mrityu ke beech ke aarth (m   [2]",
+    "",
+    "C. Laghu uttariya",
+    "",
+    "D. Deergh uttariya",
+    "Q5. Saar: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad.   [5]",
+    "Q6. Kaaran ke saath likho - 2-3 bindu do.   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q7. Aadhaar paath: Savaiye (Raskhan)",
+    "    - Ras khan ke savaiye - Krishna bhakti ka shikhar.  [1]",
+    "    - Vishay: bhakti, bhasha aur chhand.  [1]",
+    "    - a metre  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q8. Aadhaar paath: Yamaraj ki Disha (Kavita)",
+    "    - Chandrakant Devtale ki kavita - mrityu (death) ka vichaar.  [1]",
+    "    - Vishay: jeevan darshan, dukh aur chintan.  [1]",
+    "    - direction  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q9. Aadhaar paath: Gram Shri (Kavita)",
+    "    - Sumitranandan Pant ka gaon ka chitr.  [1]",
+    "    - Vishay: gaon, prakriti aur sanskriti.  [1]",
+    "    - imagery  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Ras khan ke savaiye - Krishna bhakti ka shikhar",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Vigyapan (advertisement) se nayi zaruratein banti hain",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Upbhoktavad (consumerism) ki sanskriti ka vishleshan. Vigyapan (advertisement) se nayi zaruratein banti hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": []
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Savaiye (Raskhan)",
+       "passage": "Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"krishna\" shabd ka arth apne shabdon me likho.",
+         "a": "Ras khan ke savaiye - Krishna bhakti ka shikhar."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: bhakti, bhasha aur chhand.",
+         "a": "Vishay: bhakti, bhasha aur chhand."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Savaiya ke liye kya diya gaya hai?",
+         "a": "a metre"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Upbhoktavad ki Sanskriti (Nibandh)",
+       "passage": "Upbhoktavad (consumerism) ki sanskriti ka vishleshan. Vigyapan (advertisement) se nayi zaruratein banti hain.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"upbhoktavad\" shabd ka arth apne shabdon me likho.",
+         "a": "Upbhoktavad (consumerism) ki sanskriti ka vishleshan."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: samajshastra, sanyam aur vichar.",
+         "a": "Vishay: samajshastra, sanyam aur vichar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Upbhoktavad ke liye kya diya gaya hai?",
+         "a": "consumerism"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Vaakh (Laldyad)",
+       "passage": "Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi. Shiv bhagti (Shaivism) aur atm-gyaan.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"vaakh\" shabd ka arth apne shabdon me likho.",
+         "a": "Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: bhakti, atm-gyaan aur sant kavya.",
+         "a": "Vishay: bhakti, atm-gyaan aur sant kavya."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vaakh ke liye kya diya gaya hai?",
+         "a": "saying"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) Ras khan ke savaiye - Krishna bhakti ka shikhar   [1]",
+    "Q2. (a) Vigyapan (advertisement) se nayi zaruratein banti hain   [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q3. Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad.   [2]",
+    "Q4. Apne shabdon me likho: Upbhoktavad (consumerism) ki sanskriti ka vishleshan. Vigyapan (advertisement) se nayi zaruratein   [2]",
+    "",
+    "C. Laghu uttariya",
+    "",
+    "D. Deergh uttariya",
+    "Q5. Saar: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad.   [5]",
+    "Q6. Kaaran ke saath likho - 2-3 bindu do.   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q7. Aadhaar paath: Savaiye (Raskhan)",
+    "    - Ras khan ke savaiye - Krishna bhakti ka shikhar.  [1]",
+    "    - Vishay: bhakti, bhasha aur chhand.  [1]",
+    "    - a metre  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q8. Aadhaar paath: Upbhoktavad ki Sanskriti (Nibandh)",
+    "    - Upbhoktavad (consumerism) ki sanskriti ka vishleshan.  [1]",
+    "    - Vishay: samajshastra, sanyam aur vichar.  [1]",
+    "    - consumerism  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q9. Aadhaar paath: Vaakh (Laldyad)",
+    "    - Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi.  [1]",
+    "    - Vishay: bhakti, atm-gyaan aur sant kavya.  [1]",
+    "    - saying  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Do Bailon ki Katha (Kahani)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Do Bailon ki Katha (Kahani) - kahani | bhav-arth, shabd aur abhyas.",
+    "Premchand ki kahani - do bail Hira aur Moti.",
+    "Bailon ki dosti aur azaadi ki chah.",
+    "Yaad rakho: bail, dosti, azaadi, daya"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Lhasa ki Or (Yatra-vritant)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Lhasa ki Or (Yatra-vritant) - yatra-vritant | bhav-arth, shabd aur abhyas.",
+    "Rahul Sankrityayan ka Tibet yatra ka varnan.",
+    "Pahad, barf aur unchai ka safar.",
+    "Yaad rakho: lhasa, tibet, yatra, pahad"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Upbhoktavad ki Sanskriti (Nibandh)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Upbhoktavad ki Sanskriti (Nibandh) - nibandh | bhav-arth, shabd aur abhyas.",
+    "Upbhoktavad (consumerism) ki sanskriti ka vishleshan.",
+    "Vigyapan (advertisement) se nayi zaruratein banti hain.",
+    "Yaad rakho: upbhoktavad, vigyapan, aavashyakta, sanyam"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Sanwle Sapno ki Yaad (Sansmaran)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sanwle Sapno ki Yaad (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas.",
+    "Bhai-behan ka rishta aur parivar ki sthiti.",
+    "Ghar ki aarthik (economic) mushkilein.",
+    "Yaad rakho: yaad, bachpan, parivar, sangharsh"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Nana Saheb ki Putri Devi Maina ko Bhasm kar Diya Gaya (Kavita)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Nana Saheb ki Putri Devi Maina ko Bhasm kar Diya Gaya (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "1857 ke swatantrata sangram ki ghata ka varnan.",
+    "Angrezon ki nirdayta (cruelty) aur unka atyachar.",
+    "Yaad rakho: 1857, nana saheb, swatantrata, balidan"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Premchand ke Phate Joote (Vyang)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Premchand ke Phate Joote (Vyang) - vyang | bhav-arth, shabd aur abhyas.",
+    "Harishankar Parsai ka vyang (satire) - \"phate joote\".",
+    "Premchand ki saadgi (simplicity) par tippani.",
+    "Yaad rakho: vyang, parsai, saadgi, premchand"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Mere Bachpan ke Din (Rekhachitr)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mere Bachpan ke Din (Rekhachitr) - rekhachitr | bhav-arth, shabd aur abhyas.",
+    "Mahadevi Verma apne bachpan ka varnan karti hain.",
+    "Bachpan me swatantrata, khel aur jigyasa.",
+    "Yaad rakho: bachpan, smriti, shiksha, lekhika"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Ek Kutta aur Ek Maina (Kavita)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan.",
+    "Jaanvaron me bhi bhaav aur jealousi.",
+    "Yaad rakho: kutta, maina, bhaav, vyang"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Sakhiyan evam Sabad (Kabir)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sakhiyan evam Sabad (Kabir) - pad | bhav-arth, shabd aur abhyas.",
+    "Kabir ki sakhiyan (doha) aur sabad (pad) - nirgun bhakti.",
+    "Sadguru, satsang aur mann ki shuddhi.",
+    "Yaad rakho: kabir, sabad, sakhi, bhakti"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Vaakh (Laldyad)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Vaakh (Laldyad) - vaakh | bhav-arth, shabd aur abhyas.",
+    "Laldyad (Lalleshwari) ke vaakh - Kashmir ki bhakt kavi.",
+    "Shiv bhagti (Shaivism) aur atm-gyaan.",
+    "Yaad rakho: vaakh, laldyad, shiv, aatma"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Savaiye (Raskhan)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Savaiye (Raskhan) - kavita | bhav-arth, shabd aur abhyas.",
+    "Ras khan ke savaiye - Krishna bhakti ka shikhar.",
+    "Braj bhasha ki mithaas aur bhava-bhare pad.",
+    "Yaad rakho: raskhan, savaiya, krishna, bhakti"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Kaidi aur Kokila (Kavita)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kaidi aur Kokila (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Jail me kaidi (prisoner) aur kokila (cuckoo) ka samvad.",
+    "Swatantrata ka dukh aur aakash ki chah.",
+    "Yaad rakho: kaidi, kokila, azaadi, karuna"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Gram Shri (Kavita)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Gram Shri (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Sumitranandan Pant ka gaon ka chitr.",
+    "Gaon ki subah, dhool, khet aur jeevan.",
+    "Yaad rakho: gaon, prakriti, khet, chitran"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Chandra Gahna se Lautati Ber (Kavita)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chandra Gahna se Lautati Ber (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Kedarnath Agrawal ki kavita - shaam (evening) ka varnan.",
+    "Shaam ke rang, chidiya aur gaon ka drishya.",
+    "Yaad rakho: shaam, chidiya, gaon, kalpana"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Megh Aaye (Kavita)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Megh Aaye (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Sarveshwar Dayal Saxena ki kavita - badal (clouds) ka aana.",
+    "Barish se pehle ka mahaul aur khushi.",
+    "Yaad rakho: megh, barish, prakriti, alankar"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Yamaraj ki Disha (Kavita)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Yamaraj ki Disha (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Chandrakant Devtale ki kavita - mrityu (death) ka vichaar.",
+    "Jeevan aur mrityu ke beech ke aarth (meaning).",
+    "Yaad rakho: mrityu, jeevan, chintan, disha"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Bachche Kaam par ja Rahe Hain (Kavita)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bachche Kaam par ja Rahe Hain (Kavita) - kavita | bhav-arth, shabd aur abhyas.",
+    "Rajesh Joshi ki kavita - bachpan aur shram (labour).",
+    "Baal majdoori (child labour) ki samasya.",
+    "Yaad rakho: bachche, kaam, shiksha, adhikar"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Is Jal Pralay Mein (Nibandh - Kritika)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Is Jal Pralay Mein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas.",
+    "Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav.",
+    "Nadi, baadh (flood) aur kisan ka jeevan.",
+    "Yaad rakho: samaj, sahitya, kisan, sangharsh"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Mere Sang ki Auratein (Nibandh - Kritika)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mere Sang ki Auratein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas.",
+    "Mridula Garg ka nibandh - stri ki sthiti aur samaj.",
+    "Stri-vimarsh (feminist thought) ka parichay.",
+    "Yaad rakho: aurat, samaj, adhikar, vimarsh"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Reedh ki Haddi (Ekanki - Kritika)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Reedh ki Haddi (Ekanki - Kritika) - ekanki | bhav-arth, shabd aur abhyas.",
+    "Jagdish Chandra Mathur ki ekanki - dahej (dowry) ki samasya.",
+    "Ladki ki shiksha aur swatantrata.",
+    "Yaad rakho: dahej, ekanki, shiksha, sudhar"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Maati Wali (Kahani - Kritika)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Maati Wali (Kahani - Kritika) - kahani | bhav-arth, shabd aur abhyas.",
+    "Vidyasagar Nautiyal ki kahani - Maati Wali.",
+    "Pahadi gaon ki stri ka jeevan aur mehnat.",
+    "Yaad rakho: maati, shram, samman, gaon"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Kis Tarah Aakhir Zinda Hoon (Kavita - Kritika)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kis Tarah Aakhir Zinda Hoon (Kavita - Kritika) - kavita | bhav-arth, shabd aur abhyas.",
+    "Aadhunik kavita - sahitya aur jeevan ka sangharsh.",
+    "Kavi ki atm-chintaa (introspection).",
+    "Yaad rakho: jeevan, sahitya, aasha, chintan"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

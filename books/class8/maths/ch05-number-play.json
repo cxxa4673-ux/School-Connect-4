@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Number Play",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Number Play",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sankhyaon ke puzzle, cryptarithm aur Fibonacci!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan.",
+     "a": "Cryptarithm"
+    },
+    {
+     "q": "Table dekhkar batao: 3 ka kis liye kya hai?",
+     "a": "ankon ka jod 3 se"
+    },
+    {
+     "q": "Sahi ya galat batao: Puzzle hal karne ke liye tark (logic) aur system ka istemaal karo - seedha andaaza nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan."
+  },
+  {
+   "type": "p",
+   "text": "Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13... har number pehle do ka jod hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ anukram: 1, 1, 2, 3, 5, 8, 13...",
+     "a": "Fibonacci"
+    },
+    {
+     "q": "Sahi ya galat batao: Sankhyaon ke jadu: kisi 2-ank wali sankhya ko ulta karke jodne par 9, 99 ya 1089 jaise jawaab aate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Divisibility ke niyam: 2 (joda), 3 (ankon ka jod 3 se), 5 (ant me 0/5), 9 (ankon ka jod 9 se), 11 (ekantarit ankon ka farak)."
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaon ke jadu: kisi 2-ank wali sankhya ko ulta karke jodne par 9, 99 ya 1089 jaise jawaab aate hain."
+  },
+  {
+   "type": "p",
+   "text": "Puzzle hal karne ke liye tark (logic) aur system ka istemaal karo - seedha andaaza nahi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Kis liye",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "3",
+     "ankon ka jod 3 se",
+     "417 - 4+1+7=12"
+    ],
+    [
+     "9",
+     "ankon ka jod 9 se",
+     "243 - 2+4+3=9"
+    ],
+    [
+     "11",
+     "ekantarit ankon ka farak",
+     "2728 (2+2+8)-(7+2)=3 (nahi)"
+    ]
+   ],
+   "widths": [
+    100,
+    190,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Fibonacci anukram ke agle 2 number likho (1,1,2,3,5,8,...).",
+    "Divisibility by 3 ka niyam kya hai?",
+    "Cryptarithm kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Magic number",
+   "text": "Koi bhi 3-ank wali sankhya lo, ulta karo, ghatavo, phir ulta karke jodo - jawaab 1089 aata hai. 3 baar test karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cryptarithm",
+    "Fibonacci",
+    "divisibility",
+    "puzzle"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Fibonacci anukram ka agla: 1,1,2,3,5,8,?",
+       "options": [
+        "13",
+        "11",
+        "10"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "417 kis se vibhajya hai?",
+       "options": [
+        "3",
+        "5",
+        "9"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5 se vibhajya hone ke liye ant me kya ho?",
+       "options": [
+        "0 ya 5",
+        "sirf 0",
+        "koi bhi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "9 se vibhajya hone ka niyam likho.",
+       "a": "Ankon ka jod 9 se vibhajya ho."
+      },
+      {
+       "q": "Ek number 15, 20 aur 25 se vibhajya hai - kya 5 se bhi hoga?",
+       "a": "Haan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apna ek number puzzle banao aur uska hal likho.",
+       "a": "Apne shabdon me likho: Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan. Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13... har number pehle do ka jod hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sankhyaon ke niyam jaano - puzzles aasan ho jaate hain."
+  }
+ ]
+}

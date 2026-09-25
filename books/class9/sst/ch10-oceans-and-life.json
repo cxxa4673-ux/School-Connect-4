@@ -1,0 +1,325 @@
+{
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 9",
+    "subject": "Social Science",
+    "chapterNo": 10,
+    "chapterTitle": "Oceans and Life",
+    "level": "senior"
+  },
+  "chapterNo": 10,
+  "chapterTitle": "Oceans and Life",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Samundar - duniya ka sabse bada jeevan kendra!"
+    },
+    {
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+      "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+      "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+      "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+      "tag": "board-extra"
+    },
+    {
+      "type": "p",
+      "text": "Prithvi ki 71% satah samundar hai; Panch mahasagar: Pacific (sabse bada), Atlantic, Indian, Arctic, Southern."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Prithvi ki 71% satah samundar hai; Panch ________: Pacific (sabse bada), Atlantic, Indian, Arctic, Southern.",
+          "a": "mahasagar"
+        },
+        {
+          "q": "salinity kya hai? Apne shabdon me likho.",
+          "a": "Samudra ka taapman upar garam aur neeche thanda; lavaniya (salinity) alag-alag hoti hai."
+        },
+        {
+          "q": "Table dekhkar batao: Pacific ka khaas baat kya hai?",
+          "a": "sabse bada aur gehra"
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Samudra ki gehrai me alag-alag kshetra: shelf, slope, abyssal plain aur trench (sabse gehra)."
+    },
+    {
+      "type": "p",
+      "text": "Samudra ka taapman upar garam aur neeche thanda; lavaniya (salinity) alag-alag hoti hai."
+    },
+    {
+      "type": "p",
+      "text": "Samundar se milta hai: machhli, namak, khanij, oil, aur oxygen."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Samudra ki gehrai me ________ kshetra: shelf, slope, abyssal plain aur trench (sabse gehra).",
+          "a": "alag-alag"
+        },
+        {
+          "q": "Sahi ya galat batao: Bharat ke tat: Gujarat, Maharashtra, Goa, Karnataka, Kerala, Tamil Nadu, Andhra, Odisha, Bengal - machhli pakadna rozgaar hai.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Samudra ki dhaarayein (currents) mausam ko badalti hain - garam dhaara aur thandi dhaara."
+    },
+    {
+      "type": "p",
+      "text": "Samudra pradushan: plastic, oil spill aur tezabikaran (acidification) - jeevon ko khatra."
+    },
+    {
+      "type": "p",
+      "text": "Samudra sanrakshan: plastic kam, sahi machhli (over-fishing rokna), aur samudri sanrakshit chetre."
+    },
+    {
+      "type": "p",
+      "text": "Bharat ke tat: Gujarat, Maharashtra, Goa, Karnataka, Kerala, Tamil Nadu, Andhra, Odisha, Bengal - machhli pakadna rozgaar hai."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Mahasagar",
+        "Khaas baat"
+      ],
+      "rows": [
+        [
+          "Pacific",
+          "sabse bada aur gehra"
+        ],
+        [
+          "Atlantic",
+          "vyapar ke raste"
+        ],
+        [
+          "Indian",
+          "Bharat ke charon taraf"
+        ],
+        [
+          "Arctic",
+          "sabse thanda"
+        ]
+      ],
+      "widths": [
+        150,
+        333
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Kitne mahasagar hain?",
+        "Samudra se kya-kya milta hai?",
+        "Samudra pradushan ke 2 kaaran likho."
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Ocean map",
+      "text": "Duniya ke naksha par 5 mahasagar aur 3 bade bandargah ke naam likho (Bharat ke 2 bandargah bhi)."
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "mahasagar",
+        "currents",
+        "salinity",
+        "pradushan",
+        "sanrakshan"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Sabse bada mahasagar?",
+              "options": [
+                "Pacific",
+                "Atlantic",
+                "Arctic"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Samudra ki satah ka hissa?",
+              "options": [
+                "71%",
+                "50%",
+                "29%"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Samudri pradushan?",
+              "options": [
+                "plastic",
+                "hawa",
+                "mitti"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Trench kya hai?",
+              "options": [
+                "gehri jagah",
+                "pahad",
+                "kinara"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Prithvi ki 71% satah samundar hai; Panch mahasagar: Pacific (sabse bada), Atlantic, Indian, Arctic, Southern.\nKaaran (R): Bharat ke tat: Gujarat, Maharashtra, Goa, Karnataka, Kerala, Tamil Nadu, Andhra, Odisha, Bengal - machhli pakadna rozgaar hai.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Samudra ki dhaarayein (currents) mausam ko badalti hain - garam dhaara aur thandi dhaara.\nKaaran (R): Prithvi ki 71% satah samundar hai; Panch mahasagar: Pacific (sabse bada), Atlantic, Indian, Arctic, Southern.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Samudra ki gehrai me alag-alag kshetra: shelf, slope, abyssal plain aur trench (sabse gehra).\nKaaran (R): Samudra ka taapman upar garam aur neeche thanda; lavaniya (salinity) alag-alag hoti hai.",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Salinity kya hai?",
+              "a": "Paani me namak ki matra."
+            },
+            {
+              "q": "Samudri dhaarayein kya karti hain?",
+              "a": "Mausam aur taapman ko prabhavit karti hain."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Samudra ke mahatva ke 5 point likho.",
+              "a": "Machhli, namak, khanij, mausam, oxygen."
+            },
+            {
+              "q": "Samudra bachane ke 5 tarike likho.",
+              "a": "Plastic kam, sahi machhli, saafai, sanrakshit chetre, pradushan rokna."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Oceans and Life",
+              "passage": "Prithvi ki 71% satah samundar hai; Panch mahasagar: Pacific (sabse bada), Atlantic, Indian, Arctic, Southern. Samudra ki gehrai me alag-alag kshetra: shelf, slope, abyssal plain aur trench (sabse gehra).",
+              "parts": [
+                {
+                  "q": "Passage me aaye \"mahasagar\" shabd ka arth apne shabdon me likho.",
+                  "a": "Prithvi ki 71% satah samundar hai; Panch mahasagar: Pacific (sabse bada), Atlantic, Indian, Arctic, Southern."
+                },
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Bharat ke tat: Gujarat, Maharashtra, Goa, Karnataka, Kerala, Tamil Nadu, Andhra, Odisha, B",
+                  "a": "Bharat ke tat: Gujarat, Maharashtra, Goa, Karnataka, Kerala, Tamil Nadu, Andhra, Odisha, Bengal - machhli pakadna rozgaar hai."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: Pacific ke liye kya diya gaya hai?",
+                  "a": "sabse bada aur gehra"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (vishva ke mahasagar): (i) sabse gehra samudri khadda (trench); (ii) saragasso sagar (Sargasso Sea) kis mahasagar me hai; (iii) Gulf Stream garam jaldhara kis mahasagar me hai.",
+              "a": "(i) Mariana Trench (Prashant Mahasagar) (ii) Atlantic Mahasagar (iii) Atlantic Mahasagar",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) Bharat ke pashchim tatiya kshetra ka naam; (ii) Lakshadweep kis samudra me hai; (iii) Andaman-Nicobar dwarip samuh kis samudra me hai.",
+              "a": "(i) Konkan, Malabar (pashchimi tatiya maidan) (ii) Arab Sagar (iii) Bengal ki Khaadi (Bay of Bengal)",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 6
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Samundar jeevan ka srot hai - saaf rakho."
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 8,
+  "chapterTitle": "Unity in Diversity, or 'Many in the One'",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Unity in Diversity, or 'Many in the One'",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat me 22 se zyada ________ aur sainkdon boliyan hain.",
+     "a": "bhashayein"
+    },
+    {
+     "q": "Table dekhkar batao: Bhasha ka alag-alag udaharan kya hai?",
+     "a": "Hindi, Tamil, Bangla, Marathi"
+    },
+    {
+     "q": "Sahi ya galat batao: Tyohaaron me sab milkar shaamil hote hain - Diwali, Eid, Christmas, Onam, Bihu, Pongal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Alag-alag bhasha, khana, kapde aur tyohaar - par ek rashtra!"
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 22 se zyada bhashayein aur sainkdon boliyan hain. Har rajya ka khana, kapda aur tyohaar alag hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Har rajya ka khana, kapda aur ________ alag hai.",
+     "a": "tyohaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Ekta ke prateek: tiranga, rashtragaan, samvidhaan, chunav aur mela-bazaar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Phir bhi sab ek desh ke nagrik hain - yahi \"vividhta me ekta\" hai."
+  },
+  {
+   "type": "p",
+   "text": "Ekta ke prateek: tiranga, rashtragaan, samvidhaan, chunav aur mela-bazaar."
+  },
+  {
+   "type": "p",
+   "text": "Tyohaaron me sab milkar shaamil hote hain - Diwali, Eid, Christmas, Onam, Bihu, Pongal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Alag-alag udaharan"
+   ],
+   "rows": [
+    [
+     "Bhasha",
+     "Hindi, Tamil, Bangla, Marathi"
+    ],
+    [
+     "Khana",
+     "roti-sabzi, idli-sambar, machhli-bhaat"
+    ],
+    [
+     "Tyohaar",
+     "Diwali, Onam, Bihu, Pongal"
+    ],
+    [
+     "Kapde",
+     "saree, dhoti, salwar, phanek"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vividhta ke 4 udaharan do.",
+    "Ekta ke prateek kaun-kaun se hain?",
+    "Do tyohaar likho jo tum manate ho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Festival card",
+   "text": "Ek tyohaar chuno jo tum nahi manate. Uske baare me 5 line likho aur ek card banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vividhta (diversity)",
+    "ekta (unity)",
+    "samvidhaan",
+    "nagrik (citizen)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bharat me kitni bhashayein manayi gayi hain?",
+       "options": [
+        "22 se zyada",
+        "5",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ekta ka prateek?",
+       "options": [
+        "tiranga",
+        "dukan",
+        "gaadi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Onam kis rajya ka tyohaar hai?",
+       "options": [
+        "Kerala",
+        "Punjab",
+        "Bihar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Vividhta me ekta ka matlab kya?",
+       "a": "Alag hote hue bhi ek desh ke nagrik hona."
+      },
+      {
+       "q": "Do tyohaar likho jo sab milkar manate hain.",
+       "a": "Diwali, Eid, Christmas (koi bhi do)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kisi doosre rajya ke tyohaar ke baare me 4 line likho.",
+       "a": "Tyohaar ka arth: Diwali, Onam, Bihu, Pongal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Alag-alag phoolon ka ek hi bagicha - yahi Bharat hai."
+  }
+ ]
+}

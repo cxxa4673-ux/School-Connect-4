@@ -1,0 +1,315 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "Should Wizard Hit Mommy",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Should Wizard Hit Mommy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 5"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "John Updike ki kahani - Jack apni beti Jo ko kahani sunata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: John ________ ki kahani - Jack apni beti Jo ko kahani sunata hai.",
+     "a": "Updike"
+    },
+    {
+     "q": "Table dekhkar batao: Jo ka soch kya hai?",
+     "a": "badlav chahti hai"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"child psychology aur generation gap\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kahani me Roger Skunk (badbu wala skunk) ki durgandh ka ilaaj."
+  },
+  {
+   "type": "p",
+   "text": "Wizard ki madad se who gulab jaisi khushbu milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ma (mommy) ne khushbu wapas badal di - \"asli khushbu\" theek hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kahani me Roger Skunk (badbu wala skunk) ki ________ ka ilaaj.",
+     "a": "durgandh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bachche ka nazariya, maa-baap ka ghamand, aur kahani ki shakti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jo ko gussa - \"wizard should hit mommy\" chahati hai."
+  },
+  {
+   "type": "p",
+   "text": "Jack kahani badal nahi paata - uski apni maa ki yaad."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bachche ka nazariya, maa-baap ka ghamand, aur kahani ki shakti."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"child psychology aur generation gap\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Soch"
+   ],
+   "rows": [
+    [
+     "Jo",
+     "badlav chahti hai"
+    ],
+    [
+     "Jack",
+     "maa ka samman"
+    ],
+    [
+     "Ma",
+     "asli pehchaan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Roger Skunk ki samashya kya thi?",
+    "Jo ne kya kaha?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Story time",
+   "text": "Ek chhoti kahani banao jisme ek jaanvar hero ho (6 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "should wizard hit mommy"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "John Updike",
+        "Kalki",
+        "Buck"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Roger kaun tha?",
+       "options": [
+        "skunk",
+        "wizard",
+        "owl"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ma ne kya kiya?",
+       "options": [
+        "khushbu badal di",
+        "kuch nahi",
+        "madad ki"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jo ne kya kaha?",
+       "options": [
+        "wizard should hit mommy",
+        "thank you",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "bachche ka nazariya",
+        "vyapar",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): John Updike ki kahani - Jack apni beti Jo ko kahani sunata hai.\nKaaran (R): Board me \"child psychology aur generation gap\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kahani me Roger Skunk (badbu wala skunk) ki durgandh ka ilaaj.\nKaaran (R): Jo ko gussa - \"wizard should hit mommy\" chahati hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Wizard ki madad se who gulab jaisi khushbu milti hai.\nKaaran (R): Ma (mommy) ne khushbu wapas badal di - \"asli khushbu\" theek hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Skunk ka kya matlab?",
+       "a": "Badbu wala jaanvar."
+      },
+      {
+       "q": "Jo ka kaaran kya tha?",
+       "a": "Wo maa ko galat samajhti hai."
+      },
+      {
+       "q": "Jack ki kahani ka ant kaisa?",
+       "a": "Maa ki jeet, Jo ka gussa."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Jo aur Jack ke rishte ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Bachche aur maa-baap ke farak (generation gap) samjhao.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Should Wizard Hit Mommy",
+       "passage": "John Updike ki kahani - Jack apni beti Jo ko kahani sunata hai. Kahani me Roger Skunk (badbu wala skunk) ki durgandh ka ilaaj.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"child psychology aur generation gap\" ka sawaal.",
+         "a": "Board me \"child psychology aur generation gap\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Jo ke liye kya diya gaya hai?",
+         "a": "badlav chahti hai"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne chhote bhai/behen ko ek kahani sunao aur 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Jo ka gussa aur Jack ki majboori - 5 mark me."
+  }
+ ]
+}

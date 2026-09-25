@@ -1,0 +1,401 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 5,
+  "chapterTitle": "Morphology of Flowering Plants",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Morphology of Flowering Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Morphology of Flowering Plants - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Morphology ka matlab bahari aakar aur uske bhaag."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka matlab bahari aakar aur uske bhaag.",
+     "a": "Morphology"
+    },
+    {
+     "q": "Table dekhkar batao: Jad ka khaas kya hai?",
+     "a": "sinchai ke liye"
+    },
+    {
+     "q": "Sahi ya galat batao: Podhon ke khane yogya bhaag: jad (gaajar), tana (aloo), patta (palak), phool (gobhi).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad."
+  },
+  {
+   "type": "p",
+   "text": "Tanabind (stem): kaanv (node), antara (internode), kalika (bud); sanchit bhandar - alu (potato)."
+  },
+  {
+   "type": "p",
+   "text": "Patra (leaf): pattra-dand (petiole), blade, shirika (venation) - jalmagg (reticulate) aur samantr (parallel)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jad (root): mool jad, ________ (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad.",
+     "a": "apradhan"
+    },
+    {
+     "q": "Sahi ya galat batao: Phal (fruit) ke prakar: saras (fleshy) aur sookhe; beej (seed) ke bhaag.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Phool (flower) ke chaar chakra: bahiryad (calyx), dal (corolla), pumang (androecium), mool-ya (gynoecium)."
+  },
+  {
+   "type": "p",
+   "text": "Phool ka aadhar par vargikaran - purn (complete), apurn, eklingi (unisexual) aur ubhaylingi."
+  },
+  {
+   "type": "p",
+   "text": "Phal (fruit) ke prakar: saras (fleshy) aur sookhe; beej (seed) ke bhaag."
+  },
+  {
+   "type": "p",
+   "text": "Podhon ke khane yogya bhaag: jad (gaajar), tana (aloo), patta (palak), phool (gobhi)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Jad",
+     "sinchai ke liye"
+    ],
+    [
+     "Tanabind",
+     "khada rakhta hai"
+    ],
+    [
+     "Patra",
+     "bhojan banaata hai"
+    ],
+    [
+     "Phool",
+     "janan ke liye"
+    ],
+    [
+     "Phal",
+     "beej ki raksha"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jad ke 2 prakar likho.",
+    "Phool ke 4 chakra likho.",
+    "Patra ka mukhya kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flower dissection",
+   "text": "Ek phool ke bhaag alag karo aur naam likho (bade ki madad se)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "morphology of flowering plants"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Mool (root) aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Tap root (dvibeeji), fibrous root (ikabeeji); khaas roots: pneumatophores (mangrove), stilt root, tuberous root.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Tana (stem) aur uske roop",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Runners, stolons (jamun), bulbs, rhizome (adrak); tana par nod, internode, kali (bud) aur usse hi pattta, pushp nikalte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Patte (leaf) ki sanrachna aur venation",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Reticulate (jaal jaisi - dvibeeji) aur parallel (ikabeeji); petiole, lamina, stipules, compound leaf aur phyllotaxy.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pushp ki sanrachna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chaar chakka (whorls): calyx, corolla, androecium (pumang), gynoecium (stree-keshar); pushp dono ya aikalingi, samatal ya vishatal.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Phal aur beej ka vikas",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Fertilisation ke baad ovule se beej, ovary se phal; fal ke prakar: shakh (legume), panchang, berry, drupe.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Paudh panchang (plant parts) ka sankshep",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Patte ka rupantar (modification): tendril (chadhne ke liye), spine (kactus ki raksha), aur patte wale keele (Opuntia) - sab pariksh me aate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Mool (root) aur uske prakar, Tana (stem) aur uske roop, Patte (leaf) ki sanrachna aur venation, Pushp ki sanrachna, Phal aur beej ka vikas, Paudh panchang (plant parts) ka sankshep - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gaajar kya hai?",
+       "options": [
+        "jad",
+        "tana",
+        "patta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Alu kya hai?",
+       "options": [
+        "tanabind",
+        "jad",
+        "phool"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Phool ka chakra kitne?",
+       "options": [
+        "4",
+        "3",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parallel venation kis me?",
+       "options": [
+        "monocot",
+        "dicot",
+        "gymnosperm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhojan banana kis me?",
+       "options": [
+        "patra",
+        "jad",
+        "phool"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Morphology ka matlab bahari aakar aur uske bhaag.\nKaaran (R): Fertilisation ke baad ovule se beej, ovary se phal; fal ke prakar: shakh (legume), panchang, berry, drupe.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad.\nKaaran (R): Chaar chakka (whorls): calyx, corolla, androecium (pumang), gynoecium (stree-keshar); pushp dono ya aikalingi, samatal ya vishatal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Tanabind (stem): kaanv (node), antara (internode), kalika (bud); sanchit bhandar - alu (potato).\nKaaran (R): Patra (leaf): pattra-dand (petiole), blade, shirika (venation) - jalmagg (reticulate) aur samantr (parallel).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Stambh jad ka udaharan do.",
+       "a": "Banyan (bargad) ki jad."
+      },
+      {
+       "q": "Ubhaylingi phool kya hai?",
+       "a": "Jisme pumang aur mool-ya dono hon."
+      },
+      {
+       "q": "Sookhe phal ka udaharan do.",
+       "a": "Mungfali, badam."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Podh ke khane wale 5 bhaag likho (udaharan ke saath).",
+       "a": "Jad - gaajar; tana - aloo; patta - palak; phool - gobhi; phal - seb."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Phool ke chaar chakra aur unka kaam likho.",
+       "a": "Calyx - raksha; corolla - aakarshan; androecium - nar; gynoecium - maada."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Morphology of Flowering Plants",
+       "passage": "Morphology ka matlab bahari aakar aur uske bhaag. Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Podhon ke khane yogya bhaag: jad (gaajar), tana (aloo), patta (palak), phool (gobhi).",
+         "a": "Podhon ke khane yogya bhaag: jad (gaajar), tana (aloo), patta (palak), phool (gobhi)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Jad ke liye kya diya gaya hai?",
+         "a": "sinchai ke liye"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne bagiche ke podhe ka ek patta le kar shirika (venation) dekho.",
+       "a": "Apne shabdon me likho: Morphology ka matlab bahari aakar aur uske bhaag. Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: jad, tana, patra, phool ke udaharan - table bana kar yaad karo."
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 20,
+  "chapterTitle": "Bhagdad (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Bhagdad (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bhagdad (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Bhagdad (rush) - bheed me bhaag-daud."
+  },
+  {
+   "type": "p",
+   "text": "Bheed me savdhani (care) rakho."
+  },
+  {
+   "type": "p",
+   "text": "Kisi ko chot na lage - dhyan rakho."
+  },
+  {
+   "type": "p",
+   "text": "Milk kar khelna hi acha hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: savdhani, niyam aur suraksha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bheed",
+     "crowd"
+    ],
+    [
+     "Savdhani",
+     "care"
+    ],
+    [
+     "Suraksha",
+     "safety"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bheed me kya karna chahiye?",
+    "Suraksha ke niyam likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safety rules",
+   "text": "Ghar ke 3 suraksha niyam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bheed",
+    "savdhani",
+    "suraksha",
+    "niyam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Bhagdad (rush) - bheed me bhaag-daud. Bheed me savdhani (care) rakho."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Bhagdad (rush) - bheed me bhaag-daud. Bheed me savdhani (care) rakho."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Bhagdad (rush) - bheed me bhaag-daud. Bheed me savdhani (care) rakho."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: suraksha ke 3 niyam yaad karo."
+  }
+ ]
+}

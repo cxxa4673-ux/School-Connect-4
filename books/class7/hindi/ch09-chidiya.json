@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Chidiya (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Chidiya (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chidiya (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Chidiya ka ________, dana aur udaan.",
+     "a": "ghoensla"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: swatantrata, prakriti aur daya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chidiya ka jeevan aur uski swatantrata."
+  },
+  {
+   "type": "p",
+   "text": "Chidiya ka ghoensla, dana aur udaan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pinjre me ________ udas rehti hai.",
+     "a": "chidiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Upma aur punarukti (repetition) ka prayog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pinjre me chidiya udas rehti hai."
+  },
+  {
+   "type": "p",
+   "text": "Prakriti ke jeevon ke saath daya."
+  },
+  {
+   "type": "p",
+   "text": "Upma aur punarukti (repetition) ka prayog."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: swatantrata, prakriti aur daya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Pinjra",
+     "cage"
+    ],
+    [
+     "Swatantrata",
+     "freedom"
+    ],
+    [
+     "Udaan",
+     "flight"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chidiya kaise rehti hai?",
+    "Pinjre me kaisa lagta hai?",
+    "Kavita ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird feeder",
+   "text": "Chhat par paani/dana rakho aur observe karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chidiya",
+    "pinjra",
+    "udaan",
+    "swatantrata"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chidiya kahan udas rehti hai?",
+       "options": [
+        "pinjre me",
+        "khet me",
+        "ped par"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chidiya ka ghar?",
+       "options": [
+        "ghoensla",
+        "bil",
+        "gufa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Swatantrata ka matlab likho.",
+       "a": "Azaadi."
+      },
+      {
+       "q": "Chidiyon ko kya dena chahiye?",
+       "a": "Dana aur paani."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kavita ka saar 6 line me likho.",
+       "a": "Saar: Chidiya ka jeevan aur uski swatantrata. Chidiya ka ghoensla, dana aur udaan."
+      },
+      {
+       "q": "Swatantrata par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek chidiya ke liye paani rakho aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita me dohraye gaye shabd pehchan kar likho."
+  }
+ ]
+}

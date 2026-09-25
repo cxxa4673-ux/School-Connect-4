@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 19,
+  "chapterTitle": "Abdul in the Garden",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Abdul in the Garden",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Abdul ne dekha ki neem ke ped ke niche kuch ________ ug nahi rahe the.",
+     "a": "paudhe"
+    },
+    {
+     "q": "Table dekhkar batao: Beej se ka kaise usta hai kya hai?",
+     "a": "anjeer, tamatar"
+    },
+    {
+     "q": "Sahi ya galat batao: Abdul ne paudhe alag-alag jagah lagaye - dhoop wali jagah me surajmukhi, chhaya me tulsi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Abdul ne bagiche me dekha - paudhe kaise ugte hain!"
+  },
+  {
+   "type": "p",
+   "text": "Abdul ne dekha ki neem ke ped ke niche kuch paudhe ug nahi rahe the."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/scene-garden.jpg",
+   "caption": "School ki bagiya me paudhe sinchna.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Maa ne bataya, \"Neem ki jadd paani ________ leti hai aur patte chhaya dete hain.\"",
+     "a": "kheench"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Maa ne bataya, \"Neem ki jadd paani kheench leti hai aur patte chhaya dete hain.\""
+  },
+  {
+   "type": "p",
+   "text": "Abdul ne paudhe alag-alag jagah lagaye - dhoop wali jagah me surajmukhi, chhaya me tulsi."
+  },
+  {
+   "type": "p",
+   "text": "Kuch hafte baad usne dekha ki dono jagah paudhe ug rahe hain - bas paani sahi chahiye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Paudha",
+    "Kaise usta hai"
+   ],
+   "rows": [
+    [
+     "Beej se",
+     "anjeer, tamatar"
+    ],
+    [
+     "Tane se",
+     "gudda - jaise aalu"
+    ],
+    [
+     "Patte se",
+     "gulab, tulsi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Abdul ne kya notice kiya?",
+    "Maa ne kya bataya?",
+    "Paudhe kis-kis tarah se ug sakte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Beej se paudha",
+   "text": "Ek paudha 10 din tak roz dekho aur likho - kitne cm badha. Table banao: din, lambai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paudha (plant)",
+    "jadd (root)",
+    "chhaya (shade)",
+    "dhoop (sunlight)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Neem ke niche paudhe kyun nahi ug rahe the?",
+       "options": [
+        "jadd paani kheenchti hai",
+        "mitti kharab",
+        "dhool"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Surajmukhi kis jagah achha ugta hai?",
+       "options": [
+        "dhoop me",
+        "chhaya me",
+        "paani me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aalu kis se uthta hai?",
+       "options": [
+        "gudda",
+        "beej",
+        "patte"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Paudhe ko kya-kya chahiye?",
+       "a": "Paani, dhoop, hawa, mitti."
+      },
+      {
+       "q": "Ghar me kaun sa paudha chhaya me rakhte hain?",
+       "a": "Tulsi / money plant."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne bagiche ka plan 4 line me likho - kya lagayenge, kahan, kaise dekhbhal.",
+       "a": "Apne shabdon me likho: Abdul ne dekha ki neem ke ped ke niche kuch paudhe ug nahi rahe the. Maa ne bataya, \"Neem ki jadd paani kheench leti hai aur patte chhaya dete hain.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paudhe ki dekhbhal dhyaan se - paani aur dhoop ka sahi hisaab."
+  }
+ ]
+}

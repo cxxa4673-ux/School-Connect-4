@@ -1,0 +1,153 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 12,
+  "chapterTitle": "What if it Finishes...?",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "What if it Finishes...?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Petrol khatam ho gaya to? Socho - gaadiyan, karkhane, bijli!"
+  },
+  {
+   "type": "p",
+   "text": "Petrol, diesel, koyla aur gas - inhe jeevashm eendhan (fossil fuels) kehte hain. Ye zameen ke andar se nikalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Ye ek din khatam ho jayenge, kyunki ye lakhon saal me bane hain."
+  },
+  {
+   "type": "p",
+   "text": "Isliye dhoop, hawa aur paani se bijli banayi jaati hai - inhe naveekaraniya (renewable) kehte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Eendhan",
+    "Kahan se"
+   ],
+   "rows": [
+    [
+     "Petrol/diesel",
+     "kacche tel se"
+    ],
+    [
+     "Koyla",
+     "khaan se"
+    ],
+    [
+     "CNG/LPG",
+     "gas kuan se"
+    ],
+    [
+     "Solar/wind",
+     "dhoop aur hawa se"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Petrol kahan se aata hai?",
+    "Khatam hone wale eendhan kinhe kehte hain?",
+    "Bijli banane ke naye tarike kya hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Save fuel list",
+   "text": "Ek din me kitni baar gaadi/bijli use hoti hai - list banao. 4 tarike likho jisse eendhan bache."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "eendhan (fuel)",
+    "solar",
+    "renewable",
+    "bachat (saving)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Petrol kis se banta hai?",
+       "options": [
+        "kacche tel se",
+        "paani se",
+        "hawa se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Solar bijli kis se banti hai?",
+       "options": [
+        "dhoop se",
+        "koyle se",
+        "gas se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fossil fuel ek din ___",
+       "options": [
+        "khatam ho jayega",
+        "badh jayega",
+        "paani banega"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Renewable energy ke 2 udaharan do.",
+       "a": "Solar aur wind (hawa)."
+      },
+      {
+       "q": "Eendhan bachane ka ek tarika batao.",
+       "a": "Cycle se jaana, bijli band rakhna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Socho agar 10 saal me petrol khatam ho jaye to kya hoga? 5 line likho.",
+       "a": "Apne shabdon me likho: Petrol, diesel, koyla aur gas - inhe jeevashm eendhan (fossil fuels) kehte hain. Ye zameen ke andar se nikalte hain. Ye ek din khatam ho jayenge, kyunki ye lakhon saal me bane hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Eendhan bachao - warna aane wale ke paas kuch nahi bachega."
+  }
+ ]
+}

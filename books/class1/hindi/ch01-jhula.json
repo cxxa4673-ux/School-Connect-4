@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Jhula (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Jhula (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jhula (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/story-swing.jpg",
+   "caption": "Jhule par jhoolti bacchi aur dadi.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ jhule (swing) par jhoolte hain.",
+     "a": "Bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Jhule par baith kar bachche gaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bachche jhule (swing) par jhoolte hain."
+  },
+  {
+   "type": "p",
+   "text": "Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jhula ________ jaata hai - pavan (wind) ka sahara.",
+     "a": "upar-neeche"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jhule par baith kar bachche gaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me aanand aur hansi."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: khel aur khushi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Jhula",
+     "swing"
+    ],
+    [
+     "Pavan",
+     "hawaa"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jhula kis cheez ka hota hai?",
+    "Jhule par kaun baithta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Swing fun",
+   "text": "Aaj jhule par jhoolo aur likho kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jhula",
+    "khel",
+    "khushi",
+    "pavan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Bachche jhule (swing) par jhoolte hain. Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Bachche jhule (swing) par jhoolte hain. Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Bachche jhule (swing) par jhoolte hain. Jhula upar-neeche jaata hai - pavan (wind) ka sahara."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ko gaakar padho - maza aayega."
+  }
+ ]
+}

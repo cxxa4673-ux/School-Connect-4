@@ -1,0 +1,25 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Mathematics",
+  "tagline": "Pattern se zero ke us paar tak - Ganita Prakash 6 ke adhyayon par apni writing",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class6/maths/ch01-patterns-in-mathematics.json",
+  "/home/user/School-Connect-4/books/class6/maths/ch02-lines-and-angles.json",
+  "/home/user/School-Connect-4/books/class6/maths/ch03-number-play.json",
+  "/home/user/School-Connect-4/books/class6/maths/ch04-data-handling.json",
+  "/home/user/School-Connect-4/books/class6/maths/ch05-prime-time.json",
+  "/home/user/School-Connect-4/books/class6/maths/ch06-perimeter-and-area.json",
+  "/home/user/School-Connect-4/books/class6/maths/ch07-fractions.json",
+  "/home/user/School-Connect-4/books/class6/maths/ch08-playing-with-constructions.json",
+  "/home/user/School-Connect-4/books/class6/maths/ch09-symmetry.json",
+  "/home/user/School-Connect-4/books/class6/maths/ch10-the-other-side-of-zero.json"
+ ],
+ "coverArt": "books/assets/class1-maths-shapes-cover.jpg",
+ "howToUse": "Har chapter me pehle \"Socho aur batao\" muh se karo, phir activity, phir Abhyas likho. Sankhya line aur pattern ke kaam likh kar karo - maths behtar samajh aayegi. Answer key chapter ke ant me hai."
+}

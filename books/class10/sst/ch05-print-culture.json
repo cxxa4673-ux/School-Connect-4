@@ -1,0 +1,332 @@
+{
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 10",
+    "subject": "Social Science",
+    "chapterNo": 5,
+    "chapterTitle": "Print Culture and the Modern World",
+    "level": "senior"
+  },
+  "chapterNo": 5,
+  "chapterTitle": "Print Culture and the Modern World",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Part A - History"
+    },
+    {
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks board paper + 20 internal",
+      "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+      "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+      "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+      "tag": "board-extra"
+    },
+    {
+      "type": "p",
+      "text": "Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye)."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Chhapai (print) se gyaan sabke paas pahuncha - pehle ________ haath se likhi jaati thi (khaas logon ke liye).",
+          "a": "kitaabein"
+        },
+        {
+          "q": "Table dekhkar batao: Handwritten ka kaam kya hai?",
+          "a": "haath se lekh"
+        },
+        {
+          "q": "Sahi ya galat batao: Aaj internet ne print ka roop badal diya, par padhai ka aadhar wahi hai.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe)."
+    },
+    {
+      "type": "p",
+      "text": "Print se kitabein sasti hui - padhne wale badhe, naye vichaar phaile."
+    },
+    {
+      "type": "p",
+      "text": "1857 ke baad Bharat me bhi press badhe - akhbaar, patrika aur upanyas (novels) chhape."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: China me pehle chhapai hui, phir Gutenberg ne 1430s me ________ banaya (Europe).",
+          "a": "printing press"
+        },
+        {
+          "q": "Sahi ya galat batao: Censor (niyantran) bhi aaya - angrezi sarkar ne galat khabrein rokne ke liye kanoon banaye.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Print ne reform (sudhar) kaam badhaya - Raja Ram Mohan Roy aur Ishwar Chandra Vidyasagar ke lekhe."
+    },
+    {
+      "type": "p",
+      "text": "Print se andolan (national movement) ko sandesh phailane me madad mili."
+    },
+    {
+      "type": "p",
+      "text": "Censor (niyantran) bhi aaya - angrezi sarkar ne galat khabrein rokne ke liye kanoon banaye."
+    },
+    {
+      "type": "p",
+      "text": "Aaj internet ne print ka roop badal diya, par padhai ka aadhar wahi hai."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Daur",
+        "Kaam",
+        "Asar"
+      ],
+      "rows": [
+        [
+          "Handwritten",
+          "haath se lekh",
+          "kam log padh sakte"
+        ],
+        [
+          "Gutenberg",
+          "press",
+          "kitab sasti"
+        ],
+        [
+          "Bharat 1857+",
+          "akhbaar, novel",
+          "jaagrukta"
+        ]
+      ],
+      "widths": [
+        140,
+        170,
+        183
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Gutenberg ne kya banaya?",
+        "Print se sudhar kaam kaise badha?",
+        "Censor kya hai?"
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Class newspaper",
+      "text": "Class ka ek chhota akhbaar banao - 3 khabrein, ek sawaal, ek chitr. 10 line me likho."
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "printing press",
+        "Gutenberg",
+        "akhbaar",
+        "censor",
+        "novel"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Printing press kisne banaya?",
+              "options": [
+                "Gutenberg",
+                "Newton",
+                "Mazzini"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Print se kitabein?",
+              "options": [
+                "sasti",
+                "mehngi",
+                "gayab"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Censor ka matlab?",
+              "options": [
+                "niyantran",
+                "chhapai",
+                "khushi"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Bharat me press ka daur?",
+              "options": [
+                "1857 ke baad",
+                "1500",
+                "1900 ke baad"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye).\nKaaran (R): 1857 ke baad Bharat me bhi press badhe - akhbaar, patrika aur upanyas (novels) chhape.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe).\nKaaran (R): Aaj internet ne print ka roop badal diya, par padhai ka aadhar wahi hai.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): 1857 ke baad Bharat me bhi press badhe - akhbaar, patrika aur upanyas (novels) chhape.\nKaaran (R): Print ne reform (sudhar) kaam badhaya - Raja Ram Mohan Roy aur Ishwar Chandra Vidyasagar ke lekhe.",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Print ne andolan me kaise madad ki?",
+              "a": "Sandesh door-door pahunchaya."
+            }
+          ]
+        },
+        {
+          "name": "E. Sankhyatmak prashn (2-3 ank)",
+          "type": "num",
+          "items": [
+            {
+              "q": "Akhbaar ke 2 fayde likho.",
+              "a": "Khabar aur vichaar sab tak pahunchna."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Print culture ke 5 asar likho.",
+              "a": "Shiksha, jaagrukta, sudhar, andolan, bhasha ka vikas."
+            },
+            {
+              "q": "Digital daur me akhbaar ka bhavishya - 5 line likho.",
+              "a": "Online news, par padhne ki aadat ka mahatva."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Print Culture and the Modern World",
+              "passage": "Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye). China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe).",
+              "parts": [
+                {
+                  "q": "Passage me aaye \"printing press\" shabd ka arth apne shabdon me likho.",
+                  "a": "Paath me likha hai: Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye)."
+                },
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Aaj internet ne print ka roop badal diya, par padhai ka aadhar wahi hai.",
+                  "a": "Aaj internet ne print ka roop badal diya, par padhai ka aadhar wahi hai."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: Handwritten ke liye kya diya gaya hai?",
+                  "a": "haath se lekh"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (Europe): (i) Gutenberg ki printing press ka desh; (ii) 16vi sadi ka printing ka pehla bada kendra.",
+              "a": "(i) Germany (ii) Venice, Italy",
+              "marks": 2,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (vishva): (i) woodblock printing ki shuruat ka desh; (ii) Ukiyo printing ka desh.",
+              "a": "(i) China (ii) Japan",
+              "marks": 2,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 4
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Board tip: print ke fayde aur censor - dono yaad rakho."
+    }
+  ]
+}

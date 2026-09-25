@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "Good Morning",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Good Morning",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Subah ki pehli kiran ke saath \"Good morning\" kehna kitna achha lagta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Good morning, sky, so blue and high,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Good ________, sky, so blue and high,",
+     "a": "morning"
+    },
+    {
+     "q": "Sahi ya galat batao: can make a heavy day feel light.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "good morning, sun, that climbs the sky."
+  },
+  {
+   "type": "p",
+   "text": "Good morning, trees with leaves so green,"
+  },
+  {
+   "type": "p",
+   "text": "good morning, birds, the sweetest seen."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: good ________, sun, that climbs the sky.",
+     "a": "morning"
+    },
+    {
+     "q": "Sahi ya galat batao: A morning wish, so small and bright,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Good morning, mother, father too,"
+  },
+  {
+   "type": "p",
+   "text": "good morning, friends, I say to you."
+  },
+  {
+   "type": "p",
+   "text": "A morning wish, so small and bright,"
+  },
+  {
+   "type": "p",
+   "text": "can make a heavy day feel light."
+  },
+  {
+   "type": "h2",
+   "text": "New words"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "climb - chadhna",
+    "leaves - patte",
+    "bright - chamakdar",
+    "wish - shubhkamna"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me kis-kis ko good morning kaha gaya?",
+    "Good morning kehne se kya hota hai?",
+    "Tum subah kisko good morning kehte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Morning wish",
+   "text": "Kal subah uthte hi 5 logon ko \"Good morning\" bolo (ghar me ya school me). Shaam ko likho kitna achha laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "morning",
+    "sky",
+    "sun",
+    "bright",
+    "wish"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The sun climbs the ___",
+       "options": [
+        "sky",
+        "sea",
+        "road"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem says good morning to ___",
+       "options": [
+        "birds",
+        "cars",
+        "trains"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A morning wish can make a day feel ___",
+       "options": [
+        "light",
+        "heavy",
+        "dark"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Who does the child wish after mother and father?",
+       "a": "Friends."
+      },
+      {
+       "q": "What colour is the sky in the poem?",
+       "a": "Blue."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write four lines of your own morning greeting.",
+       "a": "Apne shabdon me likho: Good morning, sky, so blue and high, good morning, sun, that climbs the sky."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ek chhota \"good morning\" kisi ka pura din badal sakta hai."
+  }
+ ]
+}

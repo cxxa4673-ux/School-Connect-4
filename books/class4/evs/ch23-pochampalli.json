@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 23,
+  "chapterTitle": "Pochampalli",
+  "level": "primary"
+ },
+ "chapterNo": 23,
+ "chapterTitle": "Pochampalli",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ Telangana ka ek gaon hai jahan log ek khaas kapda bunate hain - ikat pattern wala.",
+     "a": "Pochampalli"
+    },
+    {
+     "q": "pattern kya hai? Apne shabdon me likho.",
+     "a": "Phir bunai hoti hai aur pattern banta hai."
+    },
+    {
+     "q": "Table dekhkar batao: Dhaaga ka kaam kya hai?",
+     "a": "baandh kar rangna"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Pochampalli - Telangana ka kapda jise log haath se bunate hain!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pehle dhaage ko gaddi me ________ kar rangte hain.",
+     "a": "baandh"
+    },
+    {
+     "q": "Sahi ya galat batao: Is kaam me poora parivaar lagta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pochampalli Telangana ka ek gaon hai jahan log ek khaas kapda bunate hain - ikat pattern wala."
+  },
+  {
+   "type": "p",
+   "text": "Pehle dhaage ko gaddi me baandh kar rangte hain. Jahan baandha hota hai wahan rang nahi chadhta."
+  },
+  {
+   "type": "p",
+   "text": "Phir bunai hoti hai aur pattern banta hai. Is kaam me poora parivaar lagta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kadam",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Dhaaga",
+     "baandh kar rangna"
+    ],
+    [
+     "Bunai",
+     "haath se bunna"
+    ],
+    [
+     "Katna",
+     "kapde katna"
+    ],
+    [
+     "Silna",
+     "kurta-saree banana"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pochampalli kis rajya me hai?",
+    "Kapde me pattern kaise banta hai?",
+    "Is kaam me kaun-kaun lagta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Haath se bunai",
+   "text": "Kagaz ki rangeen pattiyan le kar ek chhoti chatai buno. Kapde ka pattern kaise banta hai - samjho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kapda (cloth)",
+    "bunkar (weaver)",
+    "pattern",
+    "rangna (dye)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pochampalli kis rajya me hai?",
+       "options": [
+        "Telangana",
+        "Gujarat",
+        "Bihar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pattern kaise banta hai?",
+       "options": [
+        "dhaage ko baandh kar rangne se",
+        "machine se",
+        "chhapai se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is kaam me kaun lagta hai?",
+       "options": [
+        "poora parivaar",
+        "sirf ek aadmi",
+        "sirf bachche"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Pochampalli ka kapda kyun mashhoor hai?",
+       "a": "Uske khaas ikat pattern ke liye."
+      },
+      {
+       "q": "Haath se bunai karne me kya lagta hai?",
+       "a": "Samay aur mehnat."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne rajya ke kisi haath se bane kapde/product ke baare me 4 line likho.",
+       "a": "Jaise Banarasi saree, bandhani, sambalpuri."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Haath se bani cheezon ka mol zyada hota hai - unki kadar karo."
+  }
+ ]
+}

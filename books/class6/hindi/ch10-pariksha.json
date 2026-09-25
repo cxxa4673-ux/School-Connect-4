@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Pariksha (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Pariksha (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pariksha (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mehnat aur ________ se darr kam hota hai.",
+     "a": "taiyari"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: pariksha, imaandaari aur atm-vishwas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pariksha ka darr aur usse ladna."
+  },
+  {
+   "type": "p",
+   "text": "Mehnat aur taiyari se darr kam hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sachchai aur imaandaari ki ________.",
+     "a": "pariksha"
+    },
+    {
+     "q": "Sahi ya galat batao: Asafalta se ghabrana nahi - seekhna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sachchai aur imaandaari ki pariksha."
+  },
+  {
+   "type": "p",
+   "text": "Dost ki madad aur sahyog."
+  },
+  {
+   "type": "p",
+   "text": "Asafalta se ghabrana nahi - seekhna."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: pariksha, imaandaari aur atm-vishwas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Pariksha",
+     "exam"
+    ],
+    [
+     "Taiyari",
+     "preparation"
+    ],
+    [
+     "Imaandaari",
+     "honesty"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kahani me darr kyun tha?",
+    "Imaandaari kaise dikhayi?",
+    "Taiyari ka mahatva?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Study plan",
+   "text": "Aaj ka 3 ghante ka study plan banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pariksha",
+    "taiyari",
+    "imaandaari",
+    "samay"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pariksha ka darr kam kaise hota hai?",
+       "options": [
+        "taiyari se",
+        "bhaagne se",
+        "rote se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sachcha vidyarthi kaisa?",
+       "options": [
+        "imaandaar",
+        "cheating karta",
+        "ghabrata"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Taiyari ka matlab likho.",
+       "a": "Padhai ki taiyari."
+      },
+      {
+       "q": "Pariksha me kya nahi karna chahiye?",
+       "a": "Nakal karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ka saar 6 line me likho.",
+       "a": "Saar: Pariksha ka darr aur usse ladna. Mehnat aur taiyari se darr kam hota hai."
+      },
+      {
+       "q": "Pariksha ki taiyari ke 5 tarike likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apna ek din ka samay-chart likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: samay-prabandhan (time management) ke tips answers me likho."
+  }
+ ]
+}

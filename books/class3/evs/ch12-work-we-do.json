@@ -1,0 +1,156 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 12,
+  "chapterTitle": "Work We Do",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Work We Do",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Doctor, driver, dhobi, mali - sab kaam zaroori hai!"
+  },
+  {
+   "type": "p",
+   "text": "Har kaam ki apni ahmiyat hai. Badhai (carpenter) kursi banata hai, dhobi kapde dhota hai, mali paudhon ko paani deta hai, doctor bimaron ko theek karta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kaun",
+    "Kaam ka natija"
+   ],
+   "rows": [
+    [
+     "Rotii banana",
+     "halwai / maa",
+     "khana"
+    ],
+    [
+     "Makan banana",
+     "mistry",
+     "ghumne ki jagah"
+    ],
+    [
+     "Kapde silna",
+     "darzi",
+     "kapde"
+    ],
+    [
+     "Bimari theek karna",
+     "doctor",
+     "sehat"
+    ],
+    [
+     "Padhana",
+     "teacher",
+     "seekhna"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare ghar ke paas kaun-kaun kaam karte hain?",
+    "Bina safai wale kya hoga?",
+    "Tum badhkar kya banna chaahte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ek din ek kaam",
+   "text": "Class me batao ki tum ghar me kaun sa kaam karte ho. Phir ek dost ka kaam likho aur uski taareef karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kaam (work)",
+    "mazdoor (worker)",
+    "kaarigar (craftsman)",
+    "madad (help)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Makan kaun banata hai?",
+       "options": [
+        "mistry",
+        "doctor",
+        "dhobi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kapde kaun dhota hai?",
+       "options": [
+        "dhobi",
+        "mali",
+        "darzi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Har kaam kaisa hai?",
+       "options": [
+        "zaroori",
+        "chhota",
+        "bekaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do kaam batao jo tum ghar me karte ho.",
+       "a": "Jhadu lagana, kapde teh karna."
+      },
+      {
+       "q": "Mali kya karta hai?",
+       "a": "Paudhon ko paani deta hai aur unki dekhbhal karta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kisi ek kaam karne wale ki madad ke baare me 3 line likho.",
+       "a": "Apne shabdon me likho: Har kaam ki apni ahmiyat hai. Badhai (carpenter) kursi banata hai, dhobi kapde dhota hai, mali paudhon ko paani deta hai, doctor bimaron ko theek karta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har kaam ka samman karo - chhota-bada kuch nahi hota."
+  }
+ ]
+}

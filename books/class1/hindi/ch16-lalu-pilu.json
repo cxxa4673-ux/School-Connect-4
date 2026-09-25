@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 16,
+  "chapterTitle": "Lalu aur Pilu (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Lalu aur Pilu (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Lalu aur Pilu (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dono mil kar khelte aur ________ hain.",
+     "a": "seekhte"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: dosti, madad aur vishwas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Lalu aur Pilu - do mitra (friends)."
+  },
+  {
+   "type": "p",
+   "text": "Dono mil kar khelte aur seekhte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Lalu aur Pilu - do mitra (friends).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek doosre ki madad karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Dosti me vishwas zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: dosti, madad aur vishwas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Mitra",
+     "friend"
+    ],
+    [
+     "Vishwas",
+     "trust"
+    ],
+    [
+     "Madad",
+     "help"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lalu aur Pilu kaise the?",
+    "Doston me kya hona chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friendship band",
+   "text": "Dost ke liye ek card banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lalu",
+    "pilu",
+    "dosti",
+    "vishwas"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Lalu aur Pilu - do mitra (friends). Dono mil kar khelte aur seekhte hain."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Lalu aur Pilu - do mitra (friends). Dono mil kar khelte aur seekhte hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Lalu aur Pilu - do mitra (friends). Dono mil kar khelte aur seekhte hain."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: \"dost\" par 2 line likho."
+  }
+ ]
+}

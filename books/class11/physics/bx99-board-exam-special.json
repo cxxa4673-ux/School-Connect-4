@@ -1,0 +1,1047 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Physics",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "tagline": "Class 11 Physics - NCERT base par apni writing, formulas ki table, board tips aur numericals ke saath",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Bahuvikalpiya prashn (MCQ)",
+    "12",
+    "1",
+    "12"
+   ],
+   "rows": [
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "4",
+     "1",
+     "4"
+    ],
+    [
+     "B",
+     "Ati laghu uttariya",
+     "5",
+     "2",
+     "10"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Strotaadharit (case-based) prashn",
+     "2",
+     "4",
+     "8"
+    ],
+    [
+     "E",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "",
+     "Kul",
+     "33",
+     "",
+     "70"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 70 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "Kul 33 prashn, 70 ank. Khand A me 12 MCQ aur 4 assertion-reason (1 ank), Khand B me 5 prashn (2 ank), Khand C me 7 prashn (3 ank), Khand D me 2 strotaadharit prashn (4 ank) aur Khand E me 3 deergh uttariya prashn (5 ank). Andar hi vikalp (internal choice) B ke 2, C ke 1 aur E ke teenon prashnon me milta hai. Calculator ki anumati nahi hoti."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Paper par diye jane wale sthirank",
+   "text": "CBSE paper ke pehle page par ye values milti hain: c = 3 x 10^8 m/s, e = 1.6 x 10^-19 C, me = 9.1 x 10^-31 kg, mp = 1.7 x 10^-27 kg, mu0 = 4 pi x 10^-7 T m/A, h = 6.63 x 10^-34 J s, epsilon0 = 8.854 x 10^-12 C^2/N m^2, Avogadro = 6.023 x 10^23. Inhe ratne ki zaroorat nahi - paper par mil jaate hain, par kahan lagana hai woh aana chahiye."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pehla niyam?",
+       "options": [
+        "delta Q = delta U + delta W",
+        "F = ma",
+        "P V = nRT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "R ka maan?",
+       "options": [
+        "8.314",
+        "9.8",
+        "3.14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "G ka maan?",
+       "options": [
+        "6.67 x 10^-11",
+        "9.8",
+        "3.14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "v = ?",
+       "options": [
+        "f lambda",
+        "f/lambda",
+        "lambda/f"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paris ka sutra?",
+       "options": [
+        "u^2 sin 2theta/g",
+        "u^2/g",
+        "2u/g"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Visthapan kaisa rashi?",
+       "options": [
+        "vector",
+        "scalar",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaam ka sutra?",
+       "options": [
+        "F s cos theta",
+        "F s",
+        "F/t"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SHM me tvaran?",
+       "options": [
+        "-omega^2 x",
+        "omega x",
+        "g"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SI me mool rashiyein kitni?",
+       "options": [
+        "7",
+        "5",
+        "9"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pratibal ka sutra?",
+       "options": [
+        "F/A",
+        "A/F",
+        "F L"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Torque = ?",
+       "options": [
+        "I alpha",
+        "ma",
+        "mv"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dabav ka sutra?",
+       "options": [
+        "rho g h",
+        "rho v",
+        "F v"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh.\nKaaran (R): Samtapman (isothermal): PV = constant.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek-anviya: 3 (translation), dvyanviya: 5, tryanviya: 6; f = 3 + rotation ke ansh.\nKaaran (R): Har swatantrata ke ansh ko (1/2)kT urja milti hai; Kul U = (f/2)nRT - isliye Cv = (f/2)R.",
+       "a": "a - Paath kehta hai: Har swatantrata ke ansh ko (1/2)kT urja milti hai; Kul U = (f/2)nRT - isliye Cv = (f/2)R.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2.\nKaaran (R): 24 ghante ka aavartan, prithvi ke ghoomne ki disha me, unchai ~35,786 km - isse satellite TV aur mausam ke prashn hote hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Anupraasthik (transverse) me kanp kiran ke lambvat (rope, light); anupraasthik (longitudinal) me kanp kiran ke samaanantar (sound in air).\nKaaran (R): Hawa me 343 m/s (0 C par 331 m/s); thos me sabse tez, gas me sabse dheemi - isliye patthar ki patri par train ki aahat door se pehle sunai deti hai.",
+       "a": "a - Paath kehta hai: Hawa me 343 m/s (0 C par 331 m/s); thos me sabse tez, gas me sabse dheemi - isliye patthar ki patri par train ki aahat door se pehle sunai deti hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Doosra niyam kya kehta hai?",
+       "a": "Ooshma khud se thande se garam nahi ja sakti."
+      },
+      {
+       "q": "Boyle ka niyam likho.",
+       "a": "T sthir par P V = sthir."
+      },
+      {
+       "q": "Gravitation bal kaisa bal hai?",
+       "a": "Aakarshan (attractive)."
+      },
+      {
+       "q": "Thos me dhwani tez kyun?",
+       "a": "Anu paas-paas hote hain."
+      },
+      {
+       "q": "Dot product ka sutra?",
+       "a": "AB cos theta."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Internal energy kya hai?",
+       "a": "Andar ki kinetik + sthitij urja ka sum."
+      },
+      {
+       "q": "Mean free path kya hai?",
+       "a": "Do takraav ke beech ausat doori."
+      },
+      {
+       "q": "Unchai par g kyun ghatta hai?",
+       "a": "Doori r badhne se."
+      },
+      {
+       "q": "Doppler prabhav kya hai?",
+       "a": "Chaal ke karan aavritti me badlav."
+      },
+      {
+       "q": "Vritt gati me bal kis taraf?",
+       "a": "Kendra ki taraf."
+      },
+      {
+       "q": "Ausat veg ka sutra likho.",
+       "a": "Visthapan / samay."
+      },
+      {
+       "q": "Zero kaam ka udaharan do.",
+       "a": "Cheez ko utha kar chalna - bal upar, visthapan aage."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Thermodynamics",
+       "passage": "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh. Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"thermodynamics\" shabd ka arth apne shabdon me likho.",
+         "a": "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Carnot chakra (cycle) - sabse achha sambhavit engine; Kelvin scale isi par.",
+         "a": "Carnot chakra (cycle) - sabse achha sambhavit engine; Kelvin scale isi par."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Samshiti (isothermal) ke liye kya diya gaya hai?",
+         "a": "taap"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Kinetic Theory",
+       "passage": "Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain. Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishesh (specific) ooshma gais ke liye: Cp - Cv = R (Mayer ka sambandh).",
+         "a": "Vishesh (specific) ooshma gais ke liye: Cp - Cv = R (Mayer ka sambandh)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ek-parmanu (He) ke liye kya diya gaya hai?",
+         "a": "1.67"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek engine 500 K aur 300 K ke beech chalta hai - Carnot kshamta nikaalo.",
+       "a": "eta = 1 - 300/500 = 0.4 (40%)."
+      },
+      {
+       "q": "Taap badhne par anu ki chaal kaise badalti hai - samjhao.",
+       "a": "v_rms ~ sqrt(T)."
+      },
+      {
+       "q": "Kepler ke doosre niyam se samjhao ki upgrah ki chaal badalti kyun hai.",
+       "a": "Kendra ke paas tez, door dheemi."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) delta Q = delta U + delta W   [1]",
+    "Q2. (a) 8.314   [1]",
+    "Q3. (a) 6.67 x 10^-11   [1]",
+    "Q4. (a) f lambda   [1]",
+    "Q5. (a) u^2 sin 2theta/g   [1]",
+    "Q6. (a) vector   [1]",
+    "Q7. (a) F s cos theta   [1]",
+    "Q8. (a) -omega^2 x   [1]",
+    "Q9. (a) 7   [1]",
+    "Q10. (a) F/A   [1]",
+    "Q11. (a) I alpha   [1]",
+    "Q12. (a) rho g h   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q13. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q14. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. Ooshma khud se thande se garam nahi ja sakti.   [2]",
+    "Q18. T sthir par P V = sthir.   [2]",
+    "Q19. Aakarshan (attractive).   [2]",
+    "Q20. Anu paas-paas hote hain.   [2]",
+    "Q21. AB cos theta.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. Andar ki kinetik + sthitij urja ka sum.   [3]",
+    "Q23. Do takraav ke beech ausat doori.   [3]",
+    "Q24. Doori r badhne se.   [3]",
+    "Q25. Chaal ke karan aavritti me badlav.   [3]",
+    "Q26. Kendra ki taraf.   [3]",
+    "Q27. Visthapan / samay.   [3]",
+    "Q28. Cheez ko utha kar chalna - bal upar, visthapan aage.   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Thermodynamics",
+    "    - Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh.  [1]",
+    "    - Carnot chakra (cycle) - sabse achha sambhavit engine; Kelvin scale isi par.  [1]",
+    "    - taap  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q30. Aadhaar paath: Kinetic Theory",
+    "    - Vishesh (specific) ooshma gais ke liye: Cp - Cv = R (Mayer ka sambandh).  [1]",
+    "    - 1.67  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. eta = 1 - 300/500 = 0.4 (40%).   [5]",
+    "Q32. v_rms ~ sqrt(T).   [5]",
+    "Q33. Kendra ke paas tez, door dheemi.   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 70. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kaam ka sutra?",
+       "options": [
+        "F s cos theta",
+        "F s",
+        "F/t"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paris ka sutra?",
+       "options": [
+        "u^2 sin 2theta/g",
+        "u^2/g",
+        "2u/g"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Visthapan kaisa rashi?",
+       "options": [
+        "vector",
+        "scalar",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "K = C + ?",
+       "options": [
+        "273.15",
+        "100",
+        "32"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SI me mool rashiyein kitni?",
+       "options": [
+        "7",
+        "5",
+        "9"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "R ka maan?",
+       "options": [
+        "8.314",
+        "9.8",
+        "3.14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Torque = ?",
+       "options": [
+        "I alpha",
+        "ma",
+        "mv"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dabav ka sutra?",
+       "options": [
+        "rho g h",
+        "rho v",
+        "F v"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "F = ma kaunsa niyam?",
+       "options": [
+        "doosra",
+        "pehla",
+        "teesra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "v = ?",
+       "options": [
+        "f lambda",
+        "f/lambda",
+        "lambda/f"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pratibal ka sutra?",
+       "options": [
+        "F/A",
+        "A/F",
+        "F L"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pehla niyam?",
+       "options": [
+        "delta Q = delta U + delta W",
+        "F = ma",
+        "P V = nRT"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): W = F s cos theta; bal aur displacement ke beech 90 ho to karya shunya; 180 ho to karya rinatmak.\nKaaran (R): KE = (1/2)mv^2; karya-energy pramey: kul karya = KE me parivartan - gharshann wale prashn me sabse zyada use hota hai.",
+       "a": "a - Paath kehta hai: KE = (1/2)mv^2; karya-energy pramey: kul karya = KE me parivartan - gharshann wale prashn me sabse zyada use hota hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): A vector ko x, y (aur z) ghatakon me todo: A_x = A cos theta, A_y = A sin theta; components se jodna aasan hota hai.\nKaaran (R): Chaal constant, par disha badalti hai - isliye acceleration hota hai: a_c = v^2/r, kendra ki or.",
+       "a": "a - Paath kehta hai: Chaal constant, par disha badalti hai - isliye acceleration hota hai: a_c = v^2/r, kendra ki or.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle.\nKaaran (R): a = dv/dt; velocity-time graaf ki dhaal acceleration deti hai; area displacement deta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15.\nKaaran (R): Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai.",
+       "a": "a - Paath kehta hai: Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "B. Ati laghu uttariya (5 x 2 = 10 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Zero kaam ka udaharan do.",
+       "a": "Cheez ko utha kar chalna - bal upar, visthapan aage."
+      },
+      {
+       "q": "Dot product ka sutra?",
+       "a": "AB cos theta."
+      },
+      {
+       "q": "Ausat veg ka sutra likho.",
+       "a": "Visthapan / samay."
+      },
+      {
+       "q": "Anomalous vistar kya hai?",
+       "a": "Pani 4°C par sabse ghana."
+      },
+      {
+       "q": "Napu ke prakar likho.",
+       "a": "Vyavasthit, yadrichh, vyaktigat (gross)."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Work-energy theorem likho.",
+       "a": "W = KE(final) - KE(initial)."
+      },
+      {
+       "q": "Vritt gati me bal kis taraf?",
+       "a": "Kendra ki taraf."
+      },
+      {
+       "q": "Retardation kya hai?",
+       "a": "Veg ka ghatna - tvaran rit me."
+      },
+      {
+       "q": "Baf se jalan kyun zyada?",
+       "a": "Latent ooshma chhupi hoti hai."
+      },
+      {
+       "q": "Sarthak ankh ke 3 niyam likho.",
+       "a": "Non-zero sab sarthak; zero ke niyam; guna/division me kam ankh."
+      },
+      {
+       "q": "Boyle ka niyam likho.",
+       "a": "T sthir par P V = sthir."
+      },
+      {
+       "q": "Kendra ka matlab kya hai?",
+       "a": "Jahan kul mass kendrit maana jaaye."
+      }
+     ]
+    },
+    {
+     "name": "D. Strotaadharit (case-based) prashn (2 x 4 = 8 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Work, Energy and Power",
+       "passage": "Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta. Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Elastic takraav me samveg sanrakshan aur gati urja sanrakshan - dono lagao.",
+         "a": "Elastic takraav me samveg sanrakshan aur gati urja sanrakshan - dono lagao."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Kaam ke liye kya diya gaya hai?",
+         "a": "F s cos theta"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Motion in a Plane",
+       "passage": "Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan. Vector jodne ka niyam: triangle aur parallelogram law.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kandraabhimukhi bal kendra ki taraf lagta hai - iske bina vastu seedhi chali jaayegi.",
+         "a": "Kandraabhimukhi bal kendra ki taraf lagta hai - iske bina vastu seedhi chali jaayegi."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Projectile samay ke liye kya diya gaya hai?",
+         "a": "T = 2u sin(theta)/g"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "E. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "2 kg ki vastu 3 m uchi se girti hai - niche pahunchne par gati urja nikaalo (g = 10).",
+       "a": "KE = mgh = 2 x 10 x 3 = 60 J."
+      },
+      {
+       "q": "Ek ball 20 m/s se 30° par uchhaali gayi. Udaan samay, unchai aur paris nikaalo (g = 10).",
+       "a": "T = 2 s, H = 5 m, R = 20 sqrt(3) = 34.6 m."
+      },
+      {
+       "q": "Ek car 20 m/s se chalti hai aur 5 s me ruk jaati hai - mandan nikaalo.",
+       "a": "a = (0 - 20)/5 = -4 m/s^2 (mandan 4 m/s^2)."
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) F s cos theta   [1]",
+    "Q2. (a) u^2 sin 2theta/g   [1]",
+    "Q3. (a) vector   [1]",
+    "Q4. (a) 273.15   [1]",
+    "Q5. (a) 7   [1]",
+    "Q6. (a) 8.314   [1]",
+    "Q7. (a) I alpha   [1]",
+    "Q8. (a) rho g h   [1]",
+    "Q9. (a) doosra   [1]",
+    "Q10. (a) f lambda   [1]",
+    "Q11. (a) F/A   [1]",
+    "Q12. (a) delta Q = delta U + delta W   [1]",
+    "",
+    "A. Abhikathan aur kaaran",
+    "Q13. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q14. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "Q15. (b) Dono sahi hain, par R, A ki vyakhya nahi hai   [1]",
+    "Q16. (a) Dono sahi hain aur R, A ki sahi vyakhya hai   [1]",
+    "",
+    "B. Ati laghu uttariya",
+    "Q17. Cheez ko utha kar chalna - bal upar, visthapan aage.   [2]",
+    "Q18. AB cos theta.   [2]",
+    "Q19. Visthapan / samay.   [2]",
+    "Q20. Pani 4°C par sabse ghana.   [2]",
+    "Q21. Vyavasthit, yadrichh, vyaktigat (gross).   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q22. W = KE(final) - KE(initial).   [3]",
+    "Q23. Kendra ki taraf.   [3]",
+    "Q24. Veg ka ghatna - tvaran rit me.   [3]",
+    "Q25. Latent ooshma chhupi hoti hai.   [3]",
+    "Q26. Non-zero sab sarthak; zero ke niyam; guna/division me kam ankh.   [3]",
+    "Q27. T sthir par P V = sthir.   [3]",
+    "Q28. Jahan kul mass kendrit maana jaaye.   [3]",
+    "",
+    "D. Strotaadharit (case-based) prashn",
+    "Q29. Aadhaar paath: Work, Energy and Power",
+    "    - Elastic takraav me samveg sanrakshan aur gati urja sanrakshan - dono lagao.  [1]",
+    "    - F s cos theta  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q30. Aadhaar paath: Motion in a Plane",
+    "    - Kandraabhimukhi bal kendra ki taraf lagta hai - iske bina vastu seedhi chali jaayegi.  [1]",
+    "    - T = 2u sin(theta)/g  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "",
+    "E. Deergh uttariya",
+    "Q31. KE = mgh = 2 x 10 x 3 = 60 J.   [5]",
+    "Q32. T = 2 s, H = 5 m, R = 20 sqrt(3) = 34.6 m.   [5]",
+    "Q33. a = (0 - 20)/5 = -4 m/s^2 (mandan 4 m/s^2).   [5]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Units and Measurements"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Units and Measurements - concept + numerical, board pattern me.",
+    "Maap ke liye ek ittefaqee (standard) rashi (unit) chahiye - isi ko SI system kehte hain.",
+    "SI me 7 mool rashiyein (base quantities): length (metre), mass (kg), time (second), current (ampere), temperature (kelvin), amount (mole), luminous...",
+    "Yaad rakho: units and measurements"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Motion in a Straight Line"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Motion in a Straight Line - concept + numerical, board pattern me.",
+    "Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle.",
+    "Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector).",
+    "Yaad rakho: motion in a straight line"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Motion in a Plane"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Motion in a Plane - concept + numerical, board pattern me.",
+    "Do-ayami (2D) gati me sthaan ko (x, y) se batate hain - projectile aur vritt (circular motion) iske udaharan.",
+    "Vector jodne ka niyam: triangle aur parallelogram law.",
+    "Yaad rakho: motion in a plane"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Laws of Motion"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Laws of Motion - concept + numerical, board pattern me.",
+    "Newton ka pehla niyam (jaedta / inertia): vastu apni avastha nahi badalti jab tak bahri bal na lage.",
+    "Doosra niyam: F = ma; bal, tvaran ki disha me lagta hai; a = F / m.",
+    "Yaad rakho: laws of motion"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Work, Energy and Power"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Work, Energy and Power - concept + numerical, board pattern me.",
+    "Kaam (work) = bal x visthapan x cos(theta); W = F s cos theta.",
+    "Kaam ke prakar: dhanatmak (curve me aage badhna), rinatmak (gharshap ka kaam), aur zero (theta = 90° ya visthapan 0).",
+    "Yaad rakho: work, energy and power"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: System of Particles and Rotational Motion"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "System of Particles and Rotational Motion - concept + numerical, board pattern me.",
+    "Kendra (centre of mass) - jahan saara mass ek bindu par maana ja sakta hai.",
+    "Ghumav (rotational) gati me konik veg (omega), konik tvaran (alpha) aur torque kaam karte hain.",
+    "Yaad rakho: system of particles and rotational motion"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Gravitation"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Gravitation - concept + numerical, board pattern me.",
+    "Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2.",
+    "Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar.",
+    "Yaad rakho: gravitation"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Mechanical Properties of Solids"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mechanical Properties of Solids - concept + numerical, board pattern me.",
+    "Thos (solid) me pratyastata (elasticity) - bal hatane par aakar wapas.",
+    "Pratibal (stress) = bal / kshetrafal (F/A); vikriti (strain) = lambai me badlav / mool lambai.",
+    "Yaad rakho: mechanical properties of solids"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Mechanical Properties of Fluids"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mechanical Properties of Fluids - concept + numerical, board pattern me.",
+    "Drav (fluid) me saila (dam) aur dabav (pressure) - dabav P = F/A; gehrai par dabav P = rho g h.",
+    "Pascal ka niyam: dabav har disha me barabar - hydraulic lift isi par chalti hai.",
+    "Yaad rakho: mechanical properties of fluids"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Thermal Properties of Matter"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Thermal Properties of Matter - concept + numerical, board pattern me.",
+    "Taap (temperature) aur ooshma (heat) alag hain - taap kinetik urja ka maap, ooshma urja ka.",
+    "Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15.",
+    "Yaad rakho: thermal properties of matter"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Thermodynamics"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Thermodynamics - concept + numerical, board pattern me.",
+    "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh.",
+    "Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi.",
+    "Yaad rakho: thermodynamics"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Kinetic Theory"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kinetic Theory - concept + numerical, board pattern me.",
+    "Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain.",
+    "Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K).",
+    "Yaad rakho: kinetic theory"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Oscillations"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Oscillations - concept + numerical, board pattern me.",
+    "Dolan (oscillation) - bar-bar aage-peeche gati, ek samay (period T) me.",
+    "Aavart kaal (period) T, aavritti (frequency) f = 1/T; konik aavritti omega = 2 pi f.",
+    "Yaad rakho: oscillations"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Waves"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Waves - concept + numerical, board pattern me.",
+    "Tarang (wave) - urja aur sandesh ek sthaan se doosre tak bina padarth ke.",
+    "Anupreshi (longitudinal) aur anuprasth (transverse) tarang: dhwani anupreshi, prakash anuprasth.",
+    "Yaad rakho: waves"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

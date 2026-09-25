@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 14,
+  "chapterTitle": "Cyber Safety Rules",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Cyber Safety Rules",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Cyber Safety Rules (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Password kisi ko na do."
+  },
+  {
+   "type": "p",
+   "text": "Personal jaankari share na karo."
+  },
+  {
+   "type": "p",
+   "text": "Anjaan link aur download se bacho."
+  },
+  {
+   "type": "p",
+   "text": "Screen time seemit rakho - aankh aur neend."
+  },
+  {
+   "type": "p",
+   "text": "Kuch galat lage to bado ko batakar turant ruk jao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khatra",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Password",
+     "secret rakho"
+    ],
+    [
+     "Link",
+     "click nahi"
+    ],
+    [
+     "Privacy",
+     "share nahi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Safe password kaisa?",
+    "Screen time kyun seemit?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rule chart",
+   "text": "6 cyber safety niyam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "password",
+    "privacy",
+    "screen time",
+    "report"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Cyber Safety Rules ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Password kisi ko na do",
+        "Ye baat paath me nahi aati",
+        "Iska Cyber Safety Rules se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cyber Safety Rules ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Personal jaankari share na karo",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Cyber Safety Rules ke bare me ek line likho.",
+       "a": "Password kisi ko na do"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: password"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Cyber Safety Rules par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

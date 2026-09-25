@@ -1,0 +1,425 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 5,
+  "chapterTitle": "Molecular Basis of Inheritance",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Molecular Basis of Inheritance",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Molecular Basis of Inheritance - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Anuvanshikta ka aadhar DNA; DNA ek polymer - nucleotide se banta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka aadhar DNA; DNA ek polymer - nucleotide se banta.",
+     "a": "Anuvanshikta"
+    },
+    {
+     "q": "Table dekhkar batao: Replication ka natija kya hai?",
+     "a": "DNA se DNA"
+    },
+    {
+     "q": "Sahi ya galat batao: DNA fingerprinting - khoj aur adalat me upyog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "DNA ka dhanch (Watson-Crick): double helix, antiparallel, base pairing A-T aur G-C."
+  },
+  {
+   "type": "p",
+   "text": "DNA ka aakar 2 nm chauda; ek chakkar me 10 base pair."
+  },
+  {
+   "type": "p",
+   "text": "DNA ki dvitva-kriya (replication) - semi-conservative."
+  },
+  {
+   "type": "p",
+   "text": "DNA se RNA (transcription) - RNA polymerase; promoter aur terminator."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: DNA ka aakar 2 nm chauda; ek ________ me 10 base pair.",
+     "a": "chakkar"
+    },
+    {
+     "q": "Sahi ya galat batao: Human Genome Project (HGP) - goal aur natije.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Genetic code - triplet, 64 codons, AUG start aur UAA/UAG/UGA stop."
+  },
+  {
+   "type": "p",
+   "text": "Translation (protein synthesis) - ribosome aur tRNA."
+  },
+  {
+   "type": "p",
+   "text": "Gene regulation - lac operon ka udaharan."
+  },
+  {
+   "type": "p",
+   "text": "Human Genome Project (HGP) - goal aur natije."
+  },
+  {
+   "type": "p",
+   "text": "DNA fingerprinting - khoj aur adalat me upyog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Natija"
+   ],
+   "rows": [
+    [
+     "Replication",
+     "DNA se DNA"
+    ],
+    [
+     "Transcription",
+     "DNA se RNA"
+    ],
+    [
+     "Translation",
+     "RNA se protein"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "DNA aur RNA me farak?",
+    "Genetic code kya hai?",
+    "DNA fingerprinting kaise kaam karti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Code breaker",
+   "text": "DNA ka ek tukda likho (A-T-G-C) aur uska mRNA aur protein banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "molecular basis of inheritance"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "DNA anuvaanshik padarth hai - khoj",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Griffith ka transformation prayog, Avery-MacLeod-McCarty aur Hershey-Chase ke prayog se siddh hua ki DNA hi suchna le jaata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "DNA ki sanrachna (Watson-Crick model)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Do helix, base pair A-T aur G-C (hydrogen bond se judte); 10 base pair per chakkar, 3.4 nm pitch; anti-parallel strands - board me chitra.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "DNA ka dvi-gunana (replication)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ardha-sanrakshit (semi-conservative) - Meselson aur Stahl ke prayog se siddh; DNA polymerase 5'-3' disha me kaam karta hai; leading aur lagging strand.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pranyanu (transcription) aur RNA ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "DNA se mRNA banta hai (RNA polymerase); promoter, terminator, capping-tailing; prokaryote me ek saath translation (polycistronic).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aanuvaanshik code (genetic code)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Triplet codon (61 sense + 3 stop); ek codon ek amino acid; code degenerate hai (ek amino acid ke kai codon) aur lagbhag sarvavyapi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Translation (pranayan) ka prakriya",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ribosome par mRNA ka codon tRNA ke anti-codon se milta hai; start codon AUG (methionine); peptide bond banta hai - protein tairta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Niyamak (regulation) gen aur operon",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "lac operon: lactose ke hone par gen khulte hain (induction); Jacob aur Monod ka model - \"zaroorat par hi kharch\" ka siddhant.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Manav vansik project (HGP) aur DNA fingerprinting",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "HGP se poora base-pair kram; DNA fingerprinting (VNTR) se aparadh ki jaanch aur pita ka nirdharan - board me upyog likhna.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: DNA anuvaanshik padarth hai - khoj, DNA ki sanrachna (Watson-Crick model), DNA ka dvi-gunana (replication), Pranyanu (transcription) aur RNA ke prakar, Aanuvaanshik code (genetic code), Translation (pranayan) ka prakriya - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Base pairing me A ke saath?",
+       "options": [
+        "T",
+        "G",
+        "C"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DNA replication kaisi?",
+       "options": [
+        "semi-conservative",
+        "conservative",
+        "random"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Start codon?",
+       "options": [
+        "AUG",
+        "UAA",
+        "GUA"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Codon me kitne base?",
+       "options": [
+        "3",
+        "2",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DNA fingerprinting kis me?",
+       "options": [
+        "adalat",
+        "cooking",
+        "farming"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Anuvanshikta ka aadhar DNA; DNA ek polymer - nucleotide se banta.\nKaaran (R): Do helix, base pair A-T aur G-C (hydrogen bond se judte); 10 base pair per chakkar, 3.4 nm pitch; anti-parallel strands - board me chitra.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): DNA ka dhanch (Watson-Crick): double helix, antiparallel, base pairing A-T aur G-C.\nKaaran (R): DNA se mRNA banta hai (RNA polymerase); promoter, terminator, capping-tailing; prokaryote me ek saath translation (polycistronic).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): DNA ka aakar 2 nm chauda; ek chakkar me 10 base pair.\nKaaran (R): DNA ki dvitva-kriya (replication) - semi-conservative.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Transcription kya hai?",
+       "a": "DNA se mRNA banna."
+      },
+      {
+       "q": "lac operon ka kaam.",
+       "a": "Lactose ke liye gene ka control."
+      },
+      {
+       "q": "Stop codons kaun se?",
+       "a": "UAA, UAG, UGA."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "DNA ka double helix dhanch samjhao (6 line).",
+       "a": "Antiparallel, H-bonds, base pairing."
+      },
+      {
+       "q": "HGP ke 3 mahatvapurn natije likho.",
+       "a": "Genome size, gene count, repeats."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Central dogma likho aur samjhao.",
+       "a": "DNA -> RNA -> Protein."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Molecular Basis of Inheritance",
+       "passage": "Anuvanshikta ka aadhar DNA; DNA ek polymer - nucleotide se banta. DNA ka dhanch (Watson-Crick): double helix, antiparallel, base pairing A-T aur G-C.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gene regulation - lac operon ka udaharan.",
+         "a": "Gene regulation - lac operon ka udaharan."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Replication ke liye kya diya gaya hai?",
+         "a": "DNA se DNA"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "DNA test ki ek sachchi ghatna ka naam likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: replication, transcription aur translation - teenon ka table banao."
+  }
+ ]
+}

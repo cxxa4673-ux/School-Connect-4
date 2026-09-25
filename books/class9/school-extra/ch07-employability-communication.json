@@ -1,0 +1,237 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 7,
+  "chapterTitle": "Employability Skills: Communication",
+  "level": "secondary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Employability Skills: Communication",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Employability Skills: Communication (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Sambhashan (communication) - bhejna aur samajhna."
+  },
+  {
+   "type": "p",
+   "text": "Bhaashik (verbal), abhaashik (non-verbal) aur likhit."
+  },
+  {
+   "type": "p",
+   "text": "Sunna (active listening) aadha kaam hai."
+  },
+  {
+   "type": "p",
+   "text": "Feedback se sandesh saaf hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Resume, email aur interview me saaf bhasha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakaar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Verbal",
+     "bolna"
+    ],
+    [
+     "Non-verbal",
+     "mudra"
+    ],
+    [
+     "Written",
+     "email"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Non-verbal communication ka udaharan?",
+    "Active listening kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Presentation",
+   "text": "2 minute ka apna parichay do aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "communication",
+    "verbal",
+    "listening",
+    "feedback"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Employability Skills: Communication ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Sambhashan (communication) - bhejna aur samajhna",
+        "Ye baat paath me nahi aati",
+        "Iska Employability Skills: Communication se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Employability Skills: Communication ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Bhaashik (verbal), abhaashik (non-verbal) aur likhit",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sambhashan (communication) - bhejna aur samajhna.\nKaaran (R): Resume, email aur interview me saaf bhasha.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Feedback se sandesh saaf hota hai.\nKaaran (R): Sambhashan (communication) - bhejna aur samajhna.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhaashik (verbal), abhaashik (non-verbal) aur likhit.\nKaaran (R): Sunna (active listening) aadha kaam hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Employability Skills: Communication ke bare me ek line likho.",
+       "a": "Sambhashan (communication) - bhejna aur samajhna"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: communication"
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Employability Skills: Communication par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Employability Skills: Communication",
+       "passage": "Sambhashan (communication) - bhejna aur samajhna. Bhaashik (verbal), abhaashik (non-verbal) aur likhit.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"communication\" shabd ka arth apne shabdon me likho.",
+         "a": "Sambhashan (communication) - bhejna aur samajhna."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Resume, email aur interview me saaf bhasha.",
+         "a": "Resume, email aur interview me saaf bhasha."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Verbal ke liye kya diya gaya hai?",
+         "a": "bolna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "Indigo",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Indigo",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 5"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing; Literature",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Long answer me point-wise likho - examiner ko 4-5 value points saaf dikhne chahiye.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Louis Fischer ki Lalbihari (indigo) ki kahani - Bihar me 1917."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Louis Fischer ki Lalbihari (________) ki kahani - Bihar me 1917.",
+     "a": "indigo"
+    },
+    {
+     "q": "Table dekhkar batao: Shukla ka ghatna kya hai?",
+     "a": "Gandhi se milna"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"Champaran satyagraha aur Gandhi\" ka sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rajkumar Shukla - shareef shareer, jiddu (persistent) kisan, Gandhi ke paas aaya."
+  },
+  {
+   "type": "p",
+   "text": "Tinakathiya (indigo) ki kheti kisanon ko garib bana rahi thi."
+  },
+  {
+   "type": "p",
+   "text": "Gandhi ne Champaran ka daora kiya - asliye aur hartal."
+  },
+  {
+   "type": "p",
+   "text": "Angrezi landlords ki \"aadha-aadha\" (sharecropping) pratha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Tinakathiya (________) ki kheti kisanon ko garib bana rahi thi.",
+     "a": "indigo"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: satyagraha, nyay aur netritva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Champaran satyagraha - Gandhi ki pehli satyagraha (1917)."
+  },
+  {
+   "type": "p",
+   "text": "Kisanon ko 25% ilaaka aur azaadi mili - kamzori ki jagah himmat."
+  },
+  {
+   "type": "p",
+   "text": "Gandhi ke liye sabse bada dhan - bharosa aur chhota kadam."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: satyagraha, nyay aur netritva."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"Champaran satyagraha aur Gandhi\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Ghatna"
+   ],
+   "rows": [
+    [
+     "Shukla",
+     "Gandhi se milna"
+    ],
+    [
+     "Champaran",
+     "jaanch"
+    ],
+    [
+     "Satyagraha",
+     "bharat ka pehla"
+    ],
+    [
+     "Jeet",
+     "25% ilaaka"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rajkumar Shukla kaun tha?",
+    "Indigo kis liye bo rahe the?",
+    "Satyagraha ka natija?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Local history",
+   "text": "Apne ilaake me hui ek jaagrukta ki ghatna likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "indigo"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Louis Fischer",
+        "Daudet",
+        "Lagerlof"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun sa saal?",
+       "options": [
+        "1917",
+        "1947",
+        "1905"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shukla kahan se?",
+       "options": [
+        "Champaran",
+        "Punjab",
+        "Delhi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kisaano ko kitna mila?",
+       "options": [
+        "25% ilaaka",
+        "50%",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "satyagraha",
+        "vyapar",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Louis Fischer ki Lalbihari (indigo) ki kahani - Bihar me 1917.\nKaaran (R): Board me \"Champaran satyagraha aur Gandhi\" ka sawaal.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rajkumar Shukla - shareef shareer, jiddu (persistent) kisan, Gandhi ke paas aaya.\nKaaran (R): Vishay: satyagraha, nyay aur netritva.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Tinakathiya (indigo) ki kheti kisanon ko garib bana rahi thi.\nKaaran (R): Gandhi ne Champaran ka daora kiya - asliye aur hartal.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Satyagraha kya hai?",
+       "a": "Sach aur ahimsa se ladai."
+      },
+      {
+       "q": "Gandhi ka pehla kadam kya tha?",
+       "a": "Yahan jaakar sach jaan na."
+      },
+      {
+       "q": "Tinakathiya ka kya natija?",
+       "a": "Kisaano ka shoshan."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Champaran satyagraha ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Gandhi ke netritva ke 3 gun likho.",
+       "a": "Sach, sahas, seva."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Indigo",
+       "passage": "Louis Fischer ki Lalbihari (indigo) ki kahani - Bihar me 1917. Rajkumar Shukla - shareef shareer, jiddu (persistent) kisan, Gandhi ke paas aaya.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"indigo\" shabd ka arth apne shabdon me likho.",
+         "a": "Louis Fischer ki Lalbihari (indigo) ki kahani - Bihar me 1917."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gandhi ke liye sabse bada dhan - bharosa aur chhota kadam.",
+         "a": "Gandhi ke liye sabse bada dhan - bharosa aur chhota kadam."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Shukla ke liye kya diya gaya hai?",
+         "a": "Gandhi se milna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Champaran kis rajya me hai - naksha me dhoondho (3 line).",
+       "a": "Bihar."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Champaran satyagraha aur Shukla ka yogdan - 5 mark."
+  }
+ ]
+}

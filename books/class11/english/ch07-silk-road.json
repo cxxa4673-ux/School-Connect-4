@@ -1,0 +1,319 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Silk Road",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Silk Road",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 7"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Lekhak Nick Middleton ________ (raisham marg) ki yatra karte hain - Tibet se Ladakh.",
+     "a": "silk road"
+    },
+    {
+     "q": "Table dekhkar batao: Tibet ka anubhav kya hai?",
+     "a": "unchai aur thand"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"travelogue aur varnan\" ka sawaal aata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Raasta bahut mushkil tha - thand, unchai aur khaali ilaake."
+  },
+  {
+   "type": "p",
+   "text": "Wo ek Tsetan ke saath SUV me safar karte hain - Lhamo Latso jheel dekhne."
+  },
+  {
+   "type": "p",
+   "text": "Raste me bhojan, aaram aur sthaaniya logon se milna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Raste me bhojan, aaram aur ________ logon se milna.",
+     "a": "sthaaniya"
+    },
+    {
+     "q": "Sahi ya galat batao: Yatra se lekhak ne seekha - sahanshilta (tolerance) aur sabra.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hor (high altitude sickness) - lekhak bimaar ho gaye, ilaaj ke liye bhi gaye."
+  },
+  {
+   "type": "p",
+   "text": "Ladakh ke log, unka bhojan, aur Sanskriti ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Yatra se lekhak ne seekha - sahanshilta (tolerance) aur sabra."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"travelogue aur varnan\" ka sawaal aata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pravas",
+    "Anubhav"
+   ],
+   "rows": [
+    [
+     "Tibet",
+     "unchai aur thand"
+    ],
+    [
+     "Lhamo Latso",
+     "jheel dekhna"
+    ],
+    [
+     "Ladakh",
+     "log aur Sanskriti"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak kaun hai?",
+    "Yatra kis raaste ki thi?",
+    "High altitude sickness kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Travel diary",
+   "text": "Apni pichhli yatra ka ek din likho (6 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "silk road"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Nick Middleton",
+        "Narlikar",
+        "Khushwant Singh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun sa jheel dekha?",
+       "options": [
+        "Lhamo Latso",
+        "Pangong",
+        "Chilka"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak ko kya hua?",
+       "options": [
+        "high altitude sickness",
+        "bukhar",
+        "sardi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladakh ka bhojan?",
+       "options": [
+        "thukpa/momos",
+        "idli",
+        "dosa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yatra ka mool bhav?",
+       "options": [
+        "sabait aur siksha",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh.\nKaaran (R): Board me \"travelogue aur varnan\" ka sawaal aata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Raasta bahut mushkil tha - thand, unchai aur khaali ilaake.\nKaaran (R): Yatra se lekhak ne seekha - sahanshilta (tolerance) aur sabra.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Raste me bhojan, aaram aur sthaaniya logon se milna.\nKaaran (R): Hor (high altitude sickness) - lekhak bimaar ho gaye, ilaaj ke liye bhi gaye.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Tsetan kaun tha?",
+       "a": "Gaadi chalane wala saathi."
+      },
+      {
+       "q": "High altitude sickness ke lakshan?",
+       "a": "Sar dard, ulti, thakan."
+      },
+      {
+       "q": "Ladakh ki khasiyatein likho.",
+       "a": "Pahaad, vihara, momos, thukpa."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Lekhak ki yatra ka varnan 100 shabdon me likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Ek yatra se hum kya seekhte hain - 6 line.",
+       "a": "Sabra, naye log, sahanshilta."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Silk Road",
+       "passage": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh. Raasta bahut mushkil tha - thand, unchai aur khaali ilaake.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"silk road\" shabd ka arth apne shabdon me likho.",
+         "a": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"travelogue aur varnan\" ka sawaal aata hai.",
+         "a": "Board me \"travelogue aur varnan\" ka sawaal aata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Tibet ke liye kya diya gaya hai?",
+         "a": "unchai aur thand"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni kisi yatra (5 line) likho - kya seekha?",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: silk road ki yatra ke anubhav - varnan wala sawaal."
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 15,
+  "chapterTitle": "Main Bhi... (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Main Bhi... (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Main Bhi... (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bachcha kehta hai - \"________ bhi kar sakta hoon\".",
+     "a": "main"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: atm-vishwas aur koshish.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bachcha kehta hai - \"main bhi kar sakta hoon\"."
+  },
+  {
+   "type": "p",
+   "text": "Aatm-vishwas (confidence) aur koshish."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (confidence) aur koshish.",
+     "a": "Aatm-vishwas"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Main bhi\" me hosla (spirit) hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chhote bachche bade kaam kar sakte hain."
+  },
+  {
+   "type": "p",
+   "text": "\"Main bhi\" me hosla (spirit) hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: atm-vishwas aur koshish."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Aatm-vishwas",
+     "confidence"
+    ],
+    [
+     "Hosla",
+     "spirit"
+    ],
+    [
+     "Koshish",
+     "effort"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachcha kya kehta hai?",
+    "Tum kaun sa kaam khud kar sakte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "I can",
+   "text": "Ek kaam likho jo tum akele kar sakte ho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "main",
+    "koshish",
+    "hosla",
+    "vishwas"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Bachcha kehta hai - \"main bhi kar sakta hoon\". Aatm-vishwas (confidence) aur koshish."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Bachcha kehta hai - \"main bhi kar sakta hoon\". Aatm-vishwas (confidence) aur koshish."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Bachcha kehta hai - \"main bhi kar sakta hoon\". Aatm-vishwas (confidence) aur koshish."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz ek nayi cheez seekhne ki koshish karo."
+  }
+ ]
+}

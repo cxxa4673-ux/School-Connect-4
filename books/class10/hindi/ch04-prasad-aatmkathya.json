@@ -1,0 +1,279 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Jaishankar Prasad - Aatmkathya",
+  "level": "secondary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Jaishankar Prasad - Aatmkathya",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jaishankar Prasad - Aatmkathya - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (14); Vyakaran (16); Pathya-pustak (30); Lekhan (20)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Rachna (lekhan) me sanket binduon ko kram me jodo - anuchhed ki ek hi disha rakhna.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bhasha me ________ (emotion) aur chitran.",
+     "a": "bhavukata"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: chhayavad, atm-chintan aur kala.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Prasad ki kavita - atm-kathan (self statement)."
+  },
+  {
+   "type": "p",
+   "text": "Kavi ka virakt (detached) bhav aur dukh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kavi ka ________ (detached) bhav aur dukh.",
+     "a": "virakt"
+    },
+    {
+     "q": "Sahi ya galat batao: Chhayavad (romanticism) ki visheshata.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chhayavad (romanticism) ki visheshata."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me bhavukata (emotion) aur chitran."
+  },
+  {
+   "type": "p",
+   "text": "Kavi ka samaj se rishta."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: chhayavad, atm-chintan aur kala."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Aatmkathya",
+     "self narrative"
+    ],
+    [
+     "Chhayavad",
+     "romanticism"
+    ],
+    [
+     "Virakt",
+     "detached"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavi ka bhav kaisa hai?",
+    "Chhayavad ki visheshata?",
+    "Kavita ka vishay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Self intro",
+   "text": "Apne bare me 4 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prasad",
+    "aatmkathya",
+    "chhayavad",
+    "virakt"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Prasad ki kavita - atm-kathan (self statement)",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Kavi ka virakt (detached) bhav aur dukh",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prasad ki kavita - atm-kathan (self statement).\nKaaran (R): Vishay: chhayavad, atm-chintan aur kala.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhasha me bhavukata (emotion) aur chitran.\nKaaran (R): Prasad ki kavita - atm-kathan (self statement).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kavi ka virakt (detached) bhav aur dukh.\nKaaran (R): Chhayavad (romanticism) ki visheshata.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Prasad ki kavita - atm-kathan (self statement). Kavi ka virakt (detached) bhav aur dukh."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Prasad ki kavita - atm-kathan (self statement). Kavi ka virakt (detached) bhav aur dukh."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Prasad ki kavita - atm-kathan (self statement). Kavi ka virakt (detached) bhav aur dukh."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Jaishankar Prasad - Aatmkathya",
+       "passage": "Prasad ki kavita - atm-kathan (self statement). Kavi ka virakt (detached) bhav aur dukh.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"prasad\" shabd ka arth apne shabdon me likho.",
+         "a": "Prasad ki kavita - atm-kathan (self statement)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: chhayavad, atm-chintan aur kala.",
+         "a": "Vishay: chhayavad, atm-chintan aur kala."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Aatmkathya ke liye kya diya gaya hai?",
+         "a": "self narrative"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chhayavad ke 4 kavi yaad karo - Prasad, Nirala, Pant, Mahadevi."
+  }
+ ]
+}

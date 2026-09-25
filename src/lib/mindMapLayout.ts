@@ -22,6 +22,8 @@ export interface PlacedNode {
   angle: number; // radians
   parentId: string | null;
   color?: MindMapNode['color'];
+  /** Formula / one-line reason shown as the chip's second line on the canvas. */
+  note?: string;
   childIds: string[];
   hasChildren: boolean;
 }
@@ -87,6 +89,7 @@ export function layoutRadialTree(nodes: MindMapNode[]): MindMapLayout {
       angle,
       parentId,
       color: node.color,
+      ...(node.note ? { note: node.note } : {}),
       childIds: kids.map((k) => k.id),
       hasChildren: kids.length > 0,
     };
@@ -159,10 +162,62 @@ export function edgePath(from: { x: number; y: number }, to: { x: number; y: num
   return `M ${from.x} ${from.y} Q ${cx} ${cy} ${to.x} ${to.y}`;
 }
 
-/** Node width grows with the label, clamped so a long note cannot break the ring. */
-export function nodeSize(label: string, depth: number): { w: number; h: number } {
-  const chars = Math.max(4, (label || '').length);
-  if (depth === 0) return { w: Math.min(240, 74 + chars * 4.4), h: 54 };
-  if (depth === 1) return { w: Math.min(190, 58 + chars * 3.9), h: 38 };
-  return { w: Math.min(210, 50 + chars * 3.4), h: 30 };
+/**
+ * How many characters fit on one rendered line, per depth. Kept next to the
+ * sizing maths so the wrap and the chip width can never disagree.
+ */
+const LABEL_LINE_CHARS: Record<number, number> = { 0: 30, 1: 26, 2: 30 };
+
+/**
+ * Word-wrap a node label into at most `maxLines` lines.
+ *
+ * A real chapter revision map writes whole formulae on a branch ("v = u + at",
+ * "β = λD/d"), which do not fit an 88 px chip on one line. Wrapping is done here
+ * — in the pure layout module — so the renderer and the width maths agree, and
+ * so the behaviour is testable without a DOM. Overflow is ellipsised, never
+ * silently dropped.
+ */
+export function wrapNodeLabel(label: string, depth: number, maxLines = 2): string[] {
+  const text = String(label ?? '').replace(/\s+/g, ' ').trim();
+  if (!text) return [''];
+  const perLine = LABEL_LINE_CHARS[Math.min(Math.max(depth, 0), 2)] ?? 30;
+  const words = text.split(' ');
+  const lines: string[] = [];
+  let current = '';
+  for (const word of words) {
+    if (lines.length === maxLines - 1) {
+      // Last allowed line: keep absorbing words so nothing is lost before the
+      // final ellipsis pass below.
+      current = current ? `${current} ${word}` : word;
+      continue;
+    }
+    const candidate = current ? `${current} ${word}` : word;
+    if (!current || candidate.length <= perLine) current = candidate;
+    else {
+      lines.push(current);
+      current = word;
+    }
+  }
+  if (current || !lines.length) lines.push(current);
+  const kept = lines.slice(0, maxLines);
+  return kept.map((line, index) => {
+    const last = index === kept.length - 1;
+    if (last && line.length > perLine) return `${line.slice(0, Math.max(1, perLine - 1))}…`;
+    return line;
+  });
+}
+
+/**
+ * Node width grows with the longest wrapped line (not the whole label) and the
+ * chip grows taller when the label wraps or the node carries a note — that is
+ * how a formula/exception chip ends up readable instead of clipped. Widths stay
+ * clamped so one runaway label cannot break the ring.
+ */
+export function nodeSize(label: string, depth: number, note?: string): { w: number; h: number } {
+  const lines = wrapNodeLabel(label, depth);
+  const chars = Math.max(4, ...lines.map((line) => line.length));
+  const hasNote = Boolean(String(note ?? '').trim()) && depth > 0;
+  if (depth === 0) return { w: Math.min(240, 74 + chars * 4.4), h: lines.length > 1 ? 66 : 54 };
+  if (depth === 1) return { w: Math.min(190, 58 + chars * 3.9), h: 38 + (lines.length > 1 ? 13 : 0) + (hasNote ? 13 : 0) };
+  return { w: Math.min(210, 50 + chars * 3.4), h: 30 + (lines.length > 1 ? 12 : 0) + (hasNote ? 12 : 0) };
 }

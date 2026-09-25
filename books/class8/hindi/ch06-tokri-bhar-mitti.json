@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Ek Tokri Bhar Mitti (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Ek Tokri Bhar Mitti (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek Tokri Bhar Mitti (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ bhar mitti ki kahani - mehnat aur dhairya.",
+     "a": "tokri"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: dhairya, prayas aur vishwas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek tokri bhar mitti ki kahani - mehnat aur dhairya."
+  },
+  {
+   "type": "p",
+   "text": "Bade kaam chhote-chhote prayason se bante hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bade kaam ________ prayason se bante hain.",
+     "a": "chhote-chhote"
+    },
+    {
+     "q": "Sahi ya galat batao: Niyat (intention) saaf ho to rasta milta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Boond-boond se sagar - chhote kadam bade badlav."
+  },
+  {
+   "type": "p",
+   "text": "Mehnat ka phal der se par zaroor milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Niyat (intention) saaf ho to rasta milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: dhairya, prayas aur vishwas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Tokri",
+     "basket"
+    ],
+    [
+     "Prayas",
+     "effort"
+    ],
+    [
+     "Niyat",
+     "intention"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mitti bharne se kya hua?",
+    "Mehnat ka kya phal?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Small steps",
+   "text": "Ek bada lakshya aur uske 4 chhote kadam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tokri",
+    "mitti",
+    "mehnat",
+    "dhairya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Ek tokri bhar mitti ki kahani - mehnat aur dhairya",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Bade kaam chhote-chhote prayason se bante hain",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Ek tokri bhar mitti ki kahani - mehnat aur dhairya. Bade kaam chhote-chhote prayason se bante hain."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Ek tokri bhar mitti ki kahani - mehnat aur dhairya. Bade kaam chhote-chhote prayason se bante hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Ek tokri bhar mitti ki kahani - mehnat aur dhairya. Bade kaam chhote-chhote prayason se bante hain."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: seekh ek line me likho - saaf dikhega."
+  }
+ ]
+}

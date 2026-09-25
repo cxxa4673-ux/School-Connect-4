@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 13,
+  "chapterTitle": "Connecting the Dots",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Connecting the Dots",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Unka ________ mool-bindu (origin) hota hai.",
+     "a": "milan-bindu"
+    },
+    {
+     "q": "Table dekhkar batao: Mool-bindu O ka x kya hai?",
+     "a": "0"
+    },
+    {
+     "q": "Sahi ya galat batao: Do nirdeshankon ke beech doori nikaalne ke liye Pythagoras pramey lagta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Grap banana seekho - x aur y se kahani banti hai!"
+  },
+  {
+   "type": "p",
+   "text": "Graph paper par do lakeerein kheenchte hain - x-aksh (horizontal) aur y-aksh (vertical). Unka milan-bindu mool-bindu (origin) hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Ek bindu ko (x, y) se likhte hain - ise nirdeshank (coordinates) kehte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek bindu ko (x, y) se likhte hain - ise nirdeshank (coordinates) kehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Do nirdeshankon ke beech doori nikaalne ke liye Pythagoras pramey lagta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kuch aakar - jaise square, rectangle - ko grap par nirdeshankon se dikha sakte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "X",
+    "Y"
+   ],
+   "rows": [
+    [
+     "Mool-bindu O",
+     "0",
+     "0"
+    ],
+    [
+     "A",
+     "3",
+     "2"
+    ],
+    [
+     "B",
+     "3",
+     "0"
+    ]
+   ],
+   "widths": [
+    180,
+    140,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Coordinates (4, 3) ka matlab kya hai?",
+    "Mool-bindu kya hota hai?",
+    "X-aksh aur Y-aksh me farak batao."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Plot my city",
+   "text": "Grap paper par apne shehar ka chhota naksha banao - ghar (0,0), school (4,3), mandi (2,5) plot karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nirdeshank (coordinates)",
+    "aksh (axis)",
+    "mool-bindu (origin)",
+    "doori (distance)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "(5, 2) me x kya hai?",
+       "options": [
+        "5",
+        "2",
+        "7"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mool-bindu ke nirdeshank?",
+       "options": [
+        "(0,0)",
+        "(1,1)",
+        "(0,1)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(0, 4) kahan hoga?",
+       "options": [
+        "y-aksh par",
+        "x-aksh par",
+        "mool-bindu par"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Point (3, 0) kahan hota hai?",
+       "a": "X-aksh par."
+      },
+      {
+       "q": "(2,3) aur (2,7) ke beech doori?",
+       "a": "4 unit."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Grap paper par (1,1), (5,1), (5,4), (1,4) plot karo - kaunsa aakar bana? Uska area batao.",
+       "a": "Rectangle; area 4 x 3 = 12 sq unit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pehle x, phir y - nirdeshank padhne ka kram yaad rakho."
+  }
+ ]
+}

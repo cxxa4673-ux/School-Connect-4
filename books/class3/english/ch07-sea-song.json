@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Sea Song",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Sea Song",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Samundar ki lehron ki awaaz suno - jaise koi gaana ga raha ho!"
+  },
+  {
+   "type": "p",
+   "text": "I found a shell on the sandy shore,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: I found a ________ on the sandy shore,",
+     "a": "shell"
+    },
+    {
+     "q": "Sahi ya galat batao: the sea is singing, soft and clear.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "and heard the sea sing more and more."
+  },
+  {
+   "type": "p",
+   "text": "\"Come,\" said the shell, \"come and see"
+  },
+  {
+   "type": "p",
+   "text": "the boats that dance on the deep blue sea.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: and ________ the sea sing more and more.",
+     "a": "heard"
+    },
+    {
+     "q": "Sahi ya galat batao: I put the shell close to my ear -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "The waves roll in, the waves roll out,"
+  },
+  {
+   "type": "p",
+   "text": "they clap and hiss and swirl about."
+  },
+  {
+   "type": "p",
+   "text": "I put the shell close to my ear -"
+  },
+  {
+   "type": "p",
+   "text": "the sea is singing, soft and clear."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachche ne kinare par kya paya?",
+    "Shell ke andar kaisi awaaz aayi?",
+    "Lehrein kya karti hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shell sound",
+   "text": "Ek chhota katora apne kaan par rakho - sunai deta hai? Samundar ki awaaz jaisi koi awaaz banao (kagaz ki patti hilao)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "shell",
+    "shore (kinara)",
+    "wave (leher)",
+    "deep",
+    "sing"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The child found a ___ on the shore.",
+       "options": [
+        "shell",
+        "boat",
+        "fish"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The sea is ___ in the poem.",
+       "options": [
+        "singing",
+        "sleeping",
+        "crying"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The waves roll ___",
+       "options": [
+        "in and out",
+        "up only",
+        "never"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What dances on the sea?",
+       "a": "The boats."
+      },
+      {
+       "q": "Where did the child put the shell?",
+       "a": "Close to his ear."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write three things you can see at a sea beach.",
+       "a": "Sand, shells, waves (accept any three)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Samundar ki dahad suno - kudrat ke gaane har jagah hain."
+  }
+ ]
+}

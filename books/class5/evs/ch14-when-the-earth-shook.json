@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 14,
+  "chapterTitle": "When the Earth Shook!",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "When the Earth Shook!",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ aane par zameen hil jaati hai.",
+     "a": "Bhukamp"
+    },
+    {
+     "q": "Table dekhkar batao: Mez ke neeche chhupo ka kyun kya hai?",
+     "a": "girne wali cheezon se bachao"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhukamp ke baad madad karna bhi zaroori hai - paani, khana, dawa aur tambu.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Bhukamp (earthquake) - zameen hil gayi!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Purane ________ ghar zyada hilte hain aur gir jaate hain.",
+     "a": "kachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Log jo pehle se taiyari karte hain wo bach jaate hain - jaise khol maidan me jaana, mez ke neeche chhupna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bhukamp aane par zameen hil jaati hai. Purane kachche ghar zyada hilte hain aur gir jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Log jo pehle se taiyari karte hain wo bach jaate hain - jaise khol maidan me jaana, mez ke neeche chhupna."
+  },
+  {
+   "type": "p",
+   "text": "Bhukamp ke baad madad karna bhi zaroori hai - paani, khana, dawa aur tambu."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kya karein",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Mez ke neeche chhupo",
+     "girne wali cheezon se bachao"
+    ],
+    [
+     "Khidki se door raho",
+     "kanch toot sakta hai"
+    ],
+    [
+     "Khol maidan me jao",
+     "deewar gir sakti hai"
+    ],
+    [
+     "Lift use mat karo",
+     "bijli ja sakti hai"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bhukamp me zameen kaisi lagti hai?",
+    "Kachche ghar kyun girte hain?",
+    "Bhukamp me kya karna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Quake drill",
+   "text": "Class me ek drill karo: teacher \"bhukamp\" bole - sab mez ke neeche, phir line bana kar maidan me."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhukamp (earthquake)",
+    "drill",
+    "taiyari (preparedness)",
+    "madad (help)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bhukamp me kahan chhupna chahiye?",
+       "options": [
+        "mez ke neeche",
+        "khidki ke paas",
+        "lift me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kachche ghar ___ hote hain.",
+       "options": [
+        "kamzor",
+        "mazboot",
+        "naye"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhukamp ke baad kya zaroori hai?",
+       "options": [
+        "madad",
+        "shor",
+        "daudna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Bhukamp me lift kyun nahi use karna chahiye?",
+       "a": "Bijli ja sakti hai aur lift phans sakti hai."
+      },
+      {
+       "q": "Bachav ke do tarike likho.",
+       "a": "Mez ke neeche chhupna; khol jagah me jaana."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne ghar ke liye ek bhukamp plan 4 line me likho.",
+       "a": "Apne shabdon me likho: Bhukamp aane par zameen hil jaati hai. Purane kachche ghar zyada hilte hain aur gir jaate hain. Log jo pehle se taiyari karte hain wo bach jaate hain - jaise khol maidan me jaana, mez ke neeche chhupna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Taiyari se jaan bachti hai - pehle socho, phir karo."
+  }
+ ]
+}

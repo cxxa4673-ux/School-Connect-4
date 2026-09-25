@@ -1,0 +1,279 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Surdas - Pad",
+  "level": "secondary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Surdas - Pad",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Surdas - Pad - pad | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (14); Vyakaran (16); Pathya-pustak (30); Lekhan (20)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Rachna (lekhan) me sanket binduon ko kram me jodo - anuchhed ki ek hi disha rakhna.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Surdas ke pad - ________ bhakti aur bal leela.",
+     "a": "Krishna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhakti, bal-katha aur bhasha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Surdas ke pad - Krishna bhakti aur bal leela."
+  },
+  {
+   "type": "p",
+   "text": "Gwalon ke roop me Krishna ki maa Yashoda ko shikayat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Krishna ki ________ aur maa ki mamta.",
+     "a": "masoomiyat"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhakti aur vatsalya (parental love) ras.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Krishna ki masoomiyat aur maa ki mamta."
+  },
+  {
+   "type": "p",
+   "text": "Braj bhasha ki mithaas aur bhav."
+  },
+  {
+   "type": "p",
+   "text": "Bhakti aur vatsalya (parental love) ras."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bhakti, bal-katha aur bhasha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Gwal",
+     "cowherd"
+    ],
+    [
+     "Vatsalya",
+     "parental love"
+    ],
+    [
+     "Leela",
+     "divine play"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Krishna ki shikayat kya thi?",
+    "Maa ki bhaavna likho?",
+    "Braj bhasha ki visheshata?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pad recite",
+   "text": "Ek Surdas pad suno aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "surdas",
+    "krishna",
+    "vatsalya",
+    "braj"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Surdas ke pad - Krishna bhakti aur bal leela",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Gwalon ke roop me Krishna ki maa Yashoda ko shikayat",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Surdas ke pad - Krishna bhakti aur bal leela.\nKaaran (R): Braj bhasha ki mithaas aur bhav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Gwalon ke roop me Krishna ki maa Yashoda ko shikayat.\nKaaran (R): Vishay: bhakti, bal-katha aur bhasha.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Braj bhasha ki mithaas aur bhav.\nKaaran (R): Bhakti aur vatsalya (parental love) ras.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Surdas ke pad - Krishna bhakti aur bal leela. Gwalon ke roop me Krishna ki maa Yashoda ko shikayat."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Surdas ke pad - Krishna bhakti aur bal leela. Gwalon ke roop me Krishna ki maa Yashoda ko shikayat."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Surdas ke pad - Krishna bhakti aur bal leela. Gwalon ke roop me Krishna ki maa Yashoda ko shikayat."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Surdas - Pad",
+       "passage": "Surdas ke pad - Krishna bhakti aur bal leela. Gwalon ke roop me Krishna ki maa Yashoda ko shikayat.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"surdas\" shabd ka arth apne shabdon me likho.",
+         "a": "Surdas ke pad - Krishna bhakti aur bal leela."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: bhakti, bal-katha aur bhasha.",
+         "a": "Vishay: bhakti, bal-katha aur bhasha."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Gwal ke liye kya diya gaya hai?",
+         "a": "cowherd"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pad ka ras aur bhav likhna zaroori - 3 marks pakke."
+  }
+ ]
+}

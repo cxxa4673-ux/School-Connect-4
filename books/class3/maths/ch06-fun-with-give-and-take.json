@@ -1,0 +1,138 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Fun with Give and Take",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Fun with Give and Take",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bade number wale sawaal, kahani ke saath - ganit mazedar lagta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Kahani wale sawaal me pehle likho: kitne the, kitne aaye, kitne gaye. Phir jod ya ghatav karo."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Raju ke paas 320 rupaye the. Usne 145 ka khel khareeda -> 320 - 145 = 175 rupaye bache.",
+    "Ek bag me 250 santre the. 125 aur daale -> 250 + 125 = 375 santre.",
+    "Class me 480 kitabein thi. 156 baant di -> 480 - 156 = 324 kitabein bachi."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aapke paas 200 hai, 75 kharch hua - kitna bacha?",
+    "125 + 275 ka jawaab batao.",
+    "Missing number: 450 + ___ = 600"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dukan ka khel",
+   "text": "Ghar ki cheezein becho aur \"kharido\". Har baar likho: kitna diya, kitna mila, kitna bacha. 5 sawaal banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sawaal (problem)",
+    "jawaab",
+    "missing number",
+    "hisaab"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "320 - 145 = ?",
+       "options": [
+        "165",
+        "175",
+        "185"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "250 + 125 = ?",
+       "options": [
+        "365",
+        "375",
+        "385"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "450 + ___ = 600",
+       "options": [
+        "150",
+        "250",
+        "350"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "480 - 156 = ___",
+       "a": "324"
+      },
+      {
+       "q": "360 + 240 = ___",
+       "a": "600"
+      },
+      {
+       "q": "700 - 275 = ___",
+       "a": "425"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek dukan me 550 pencil thi. 275 bik gayi, phir 100 aayi. Ab kitni hain?",
+       "a": "550 - 275 + 100 = 375 pencil."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aisa sawaal banao jiska jawaab 150 ho.",
+       "a": "Jaise 300 - 150 = 150."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sawaal dhyaan se padho - \"aaye\" ka matlab jod, \"gaye\" ka matlab ghatav."
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 15,
+  "chapterTitle": "Gender, Religion and Caste",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Gender, Religion and Caste",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part C - Democratic Politics"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Samaj me bhedbhav hai - ling (gender), dharm aur jati ke aadhar par."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samaj me ________ hai - ling (gender), dharm aur jati ke aadhar par.",
+     "a": "bhedbhav"
+    },
+    {
+     "q": "Table dekhkar batao: Ling ka udaharan kya hai?",
+     "a": "kam tankhwah"
+    },
+    {
+     "q": "Sahi ya galat batao: Loktantra me har nagrik ko samman mile - yahi samvidhan ka vaada hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ling bhedbhav: ladkiyon ko shiksha aur kaam me kam mauka; ghar ka kaam unka \"kartavya\" maana jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Mahilaon ka raajnitik pratinidhitva kam hai - panchayat me 1/3 (kuch rajyaon me 50%) seat reserved."
+  },
+  {
+   "type": "p",
+   "text": "Dharm ke aadhar par rajneeti tab khatarnak hoti hai jab ek dharm ko doosre par thopa jaaye (communalism)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ling ________: ladkiyon ko shiksha aur kaam me kam mauka; ghar ka kaam unka \"kartavya\" maana jaata hai.",
+     "a": "bhedbhav"
+    },
+    {
+     "q": "Sahi ya galat batao: Samadhan: shiksha, kanoon (Equal Remuneration Act, 1976), aur jagrukta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Secularism (dharamnirapekshta) - Bharat me sarkar kisi ek dharm ka paksh nahi leti."
+  },
+  {
+   "type": "p",
+   "text": "Jati (caste) ka asar: vote bank, shaadi, aur naukri me bhedbhav."
+  },
+  {
+   "type": "p",
+   "text": "Samadhan: shiksha, kanoon (Equal Remuneration Act, 1976), aur jagrukta."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me har nagrik ko samman mile - yahi samvidhan ka vaada hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhedbhav",
+    "Udaharan",
+    "Kanoon/Upay"
+   ],
+   "rows": [
+    [
+     "Ling",
+     "kam tankhwah",
+     "Equal Remuneration Act"
+    ],
+    [
+     "Dharm",
+     "dange",
+     "Secularism"
+    ],
+    [
+     "Jati",
+     "shadi me bhedbhav",
+     "Shiksha aur jaagrukta"
+    ]
+   ],
+   "widths": [
+    130,
+    170,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ling bhedbhav ka ek udaharan do.",
+    "Secularism kya hai?",
+    "Jati ka rajneeti par asar likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Equality survey",
+   "text": "Apne aas-paas dekho - 5 jagah jahan mahilaon ka pratinidhitva ho (panchayat, school committee). Likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ling bhedbhav",
+    "securalism",
+    "jati",
+    "pratinidhitva"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Panchayat me mahilaon ka reservation?",
+       "options": [
+        "1/3",
+        "1/2",
+        "1/4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Secularism ka matlab?",
+       "options": [
+        "dharamnirapeksh",
+        "ek dharm",
+        "do dharm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Equal Remuneration Act kab?",
+       "options": [
+        "1976",
+        "1950",
+        "1991"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Communalism kya hai?",
+       "options": [
+        "dharm ke naam par rajneeti",
+        "shiksha",
+        "jati"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Samaj me bhedbhav hai - ling (gender), dharm aur jati ke aadhar par.\nKaaran (R): Loktantra me har nagrik ko samman mile - yahi samvidhan ka vaada hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ling bhedbhav: ladkiyon ko shiksha aur kaam me kam mauka; ghar ka kaam unka \"kartavya\" maana jaata hai.\nKaaran (R): Secularism (dharamnirapekshta) - Bharat me sarkar kisi ek dharm ka paksh nahi leti.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mahilaon ka raajnitik pratinidhitva kam hai - panchayat me 1/3 (kuch rajyaon me 50%) seat reserved.\nKaaran (R): Dharm ke aadhar par rajneeti tab khatarnak hoti hai jab ek dharm ko doosre par thopa jaaye (communalism).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Mahilaon ke adhikar ka ek kanoon likho.",
+       "a": "Equal Remuneration Act, 1976."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Casteism ke 2 asar likho.",
+       "a": "Bhedbhav aur vote bank."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ling bhedbhav ke 5 kaaran likho aur samadhan batao.",
+       "a": "Shiksha, parampara, tankhwah, suraksha, jaagrukta."
+      },
+      {
+       "q": "Secularism Bharat me kaise kaam karta hai - 5 line.",
+       "a": "Koi rajya dharm nahi; sab dharmon ko samman."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Gender, Religion and Caste",
+       "passage": "Samaj me bhedbhav hai - ling (gender), dharm aur jati ke aadhar par. Ling bhedbhav: ladkiyon ko shiksha aur kaam me kam mauka; ghar ka kaam unka \"kartavya\" maana jaata hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"ling bhedbhav\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Samaj me bhedbhav hai - ling (gender), dharm aur jati ke aadhar par."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Loktantra me har nagrik ko samman mile - yahi samvidhan ka vaada hai.",
+         "a": "Loktantra me har nagrik ko samman mile - yahi samvidhan ka vaada hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ling ke liye kya diya gaya hai?",
+         "a": "kam tankhwah"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: ling-dharm-jati - teenon ke udaharan aur kanoon yaad rakho."
+  }
+ ]
+}

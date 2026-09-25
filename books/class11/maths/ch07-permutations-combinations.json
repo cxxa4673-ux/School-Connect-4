@@ -1,0 +1,420 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Permutations and Combinations",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Permutations and Combinations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Permutations and Combinations - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kram-vinyas (permutation) me kram (order) mayne rakhta hai; ________ (combination) me nahi.",
+     "a": "samooh-chayan"
+    },
+    {
+     "q": "Table dekhkar batao: nPr ka sutra kya hai?",
+     "a": "n!/(n-r)!"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: seat arrangement, team chunna, password banana, lottery aur cricket team selection.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi."
+  },
+  {
+   "type": "p",
+   "text": "Permutation: nPr = n! / (n - r)!; Combination: nCr = n! / (r! (n - r)!)."
+  },
+  {
+   "type": "p",
+   "text": "n! = n x (n - 1) x ... x 1; 0! = 1."
+  },
+  {
+   "type": "p",
+   "text": "nCr = nC(n - r) - samanta ka gun."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: / (n - r)!; ________: nCr = n!",
+     "a": "Combination"
+    },
+    {
+     "q": "Sahi ya galat batao: Do ghatnayein nirbhar (dependent) ho to ganit kam ho jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "nPr = nCr x r! - dono ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Ek jaise (identical) vastuon ke permutation me n! / (p! q!) wala niyam."
+  },
+  {
+   "type": "p",
+   "text": "Vartul (circular) permutation: (n - 1)!."
+  },
+  {
+   "type": "p",
+   "text": "Do ghatnayein nirbhar (dependent) ho to ganit kam ho jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: seat arrangement, team chunna, password banana, lottery aur cricket team selection."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Kram"
+   ],
+   "rows": [
+    [
+     "nPr",
+     "n!/(n-r)!",
+     "mayne rakhta hai"
+    ],
+    [
+     "nCr",
+     "n!/(r!(n-r)!)",
+     "mayne nahi rakhta"
+    ],
+    [
+     "nPr",
+     "nCr x r!",
+     "sambandh"
+    ]
+   ],
+   "widths": [
+    150,
+    210,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Permutation aur combination me farak likho.",
+    "0! kitna hota hai?",
+    "nCr = nC(n-r) kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Seating puzzle",
+   "text": "Apne 5 doston ke beech 3 keejian (keys) kitne tareeke se baant sakte ho? Nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "permutations and combinations"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ganane ka mool siddhant (fundamental principle)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ek kaam m tareeke se aur doosra n tareeke se ho to dono saath m x n tareeke se; \"aur\" par guna, \"ya\" par jod.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kram-vinyas (permutation)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "nPr = n!/(n-r)!; jab cheezein alag hain aur kram maayne rakhta hai - seat, line, tarankaar (arrangement) ke prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sanyojan (combination)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "nCr = n!/(r!(n-r)!); jab chun-na hai, kram maayne nahi - team, committee ke prashn; nCr = nC(n-r).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sankhya (number) banane ke prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Digits ki punravritti ki anumati hai ya nahi - yeh pehle likho; 0 se shuru nahi hoti, isliye case banakar ginti karo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sthir (fixed) stithi aur ek saath (together) wale prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kuch vastuon ko ek maan kar bandho (ek ikaai), phir andar ka kram bhi guna karo - vowels ek saath aane wale prashn ka tarika.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sikhhar (circular) kram-vinyas",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "(n - 1)! tareeke; haar, mala, gol mez ke prashn; haar me ulta-palta ek hi hai isliye (n-1)!/2.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Chayan (selection) me punravritti",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "n + r - 1 Cr tareeke; jaise mithai baant-ne ke prashn - board me aksar sikhhar aur repetition wale prashn aate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Ganane ka mool siddhant (fundamental principle), Kram-vinyas (permutation), Sanyojan (combination), Sankhya (number) banane ke prashn, Sthir (fixed) stithi aur ek saath (together) wale prashn, Sikhhar (circular) kram-vinyas - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "5P2 = ?",
+       "options": [
+        "20",
+        "10",
+        "25"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5C2 = ?",
+       "options": [
+        "10",
+        "20",
+        "15"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "0! = ?",
+       "options": [
+        "1",
+        "0",
+        "infinite"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Circular permutation ka sutra?",
+       "options": [
+        "(n-1)!",
+        "n!",
+        "n!/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ORDER mayne rakhta hai kis me?",
+       "options": [
+        "permutation",
+        "combination",
+        "dono nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): nCr = n!/(r!(n-r)!); jab chun-na hai, kram maayne nahi - team, committee ke prashn; nCr = nC(n-r).\nKaaran (R): tareeke; haar, mala, gol mez ke prashn; haar me ulta-palta ek hi hai isliye (n-1)!/2.",
+       "a": "a - Paath kehta hai: tareeke; haar, mala, gol mez ke prashn; haar me ulta-palta ek hi hai isliye (n-1)!/2.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se.\nKaaran (R): nCr = n!/(r!(n-r)!); jab chun-na hai, kram maayne nahi - team, committee ke prashn; nCr = nC(n-r).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi.\nKaaran (R): / (n - r)!; Combination: nCr = n!",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "nCr ka sutra likho.",
+       "a": "n!/(r!(n-r)!)."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Kitne tareeke se 3 kitaabein shelf par saja sakte hain?",
+       "a": "3! = 6."
+      },
+      {
+       "q": "4 log ke samooh se 2 chunne ke tareeke?",
+       "a": "4C2 = 6."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek team me 11 khiladi hain - captain aur vice-captain kitne tareeke se chun sakte hain?",
+       "a": "11P2 = 110."
+      },
+      {
+       "q": "8 logon me se 3 ki committee kitne tareeke se banegi?",
+       "a": "8C3 = 56."
+      },
+      {
+       "q": "5 swar (vowels) aur 4 vyanjan se 4 akshar ke kitne shabd? (swar 2)",
+       "a": "5C2 x 4C2 x 4! = 1440."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Permutations and Combinations",
+       "passage": "Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se. Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Upyog: seat arrangement, team chunna, password banana, lottery aur cricket team selection.",
+         "a": "Upyog: seat arrangement, team chunna, password banana, lottery aur cricket team selection."
+        },
+        {
+         "q": "Table ke aadhaar par batao: nPr ke liye kya diya gaya hai?",
+         "a": "n!/(n-r)!"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne naam ke aksharon ke kitne permutation ban sakte hain?",
+       "a": "Apne shabdon me likho: Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se. Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: nPr, nCr ke sutra aur \"order mayne rakhta hai ya nahi\" - yeh faisla karo pehle."
+  }
+ ]
+}

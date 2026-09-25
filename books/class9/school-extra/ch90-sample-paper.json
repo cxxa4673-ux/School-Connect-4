@@ -1,0 +1,478 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "IT Basics: Computer System and Peripherals",
+  "level": "secondary"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek abhyas test - jitne prashn is book me hain, unhi par, time 3 ghante, marks 65. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "IT Basics: Computer System and Peripherals ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Computer system - input, process, output, storage",
+        "Ye baat paath me nahi aati",
+        "Iska IT Basics: Computer System and Peripherals se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT Basics: Computer System and Peripherals ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "CPU, memory aur storage ka sanyojan (combination)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Computer system - input, process, output, storage.\nKaaran (R): Device driver - hardware ko chalane wala software.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Plug and play device - seedha jur jaate hain.\nKaaran (R): Computer system - input, process, output, storage.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): CPU, memory aur storage ka sanyojan (combination).\nKaaran (R): Peripherals - printer, scanner, projector, speaker.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Operating System and File Management ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "OS user aur hardware ke beech setu (bridge) hai",
+        "Ye baat paath me nahi aati",
+        "Iska Operating System and File Management se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Operating System and File Management ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "File extension - .docx, .jpg, .mp3",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): OS user aur hardware ke beech setu (bridge) hai.\nKaaran (R): Backup aur restore - data suraksha.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Copy, move, rename, delete - file operations.\nKaaran (R): OS user aur hardware ke beech setu (bridge) hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): File extension - .docx, .jpg, .mp3.\nKaaran (R): Folder tree aur path (C:/Users/Name/Docs).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Word Processing: Professional Documents ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Letter, report, resume aur notice banana",
+        "Ye baat paath me nahi aati",
+        "Iska Word Processing: Professional Documents se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Word Processing: Professional Documents ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Styles aur theme se ek jaisa format",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Letter, report, resume aur notice banana.\nKaaran (R): Track changes aur comments se sudhaar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Track changes aur comments se sudhaar.\nKaaran (R): Letter, report, resume aur notice banana.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Styles aur theme se ek jaisa format.\nKaaran (R): Table of contents (TOC) automatic banti hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Spreadsheet: Formulas, Functions and Charts ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Relative aur absolute reference ($A$1)",
+        "Ye baat paath me nahi aati",
+        "Iska Spreadsheet: Formulas, Functions and Charts se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Spreadsheet: Formulas, Functions and Charts ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Functions - SUM, AVERAGE, IF, COUNTIF",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Relative aur absolute reference ($A$1).\nKaaran (R): Chart - bar, pie, line, column.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Chart - bar, pie, line, column.\nKaaran (R): Relative aur absolute reference ($A$1).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Functions - SUM, AVERAGE, IF, COUNTIF.\nKaaran (R): Sort aur filter se data vyavasthit.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 20,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "IT Basics: Computer System and Peripherals ke bare me ek line likho.",
+       "a": "Computer system - input, process, output, storage",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: peripheral",
+       "marks": 2
+      },
+      {
+       "q": "IT Basics: Computer System and Peripherals par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
+      },
+      {
+       "q": "Aadhaar paath: IT Basics: Computer System and Peripherals",
+       "passage": "Computer system - input, process, output, storage. CPU, memory aur storage ka sanyojan (combination).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"cpu\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Computer system - input, process, output, storage."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Device driver - hardware ko chalane wala software.",
+         "a": "Device driver - hardware ko chalane wala software."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Scanner ke liye kya diya gaya hai?",
+         "a": "input"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case",
+       "marks": 2
+      },
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "Operating System and File Management ke bare me ek line likho.",
+       "a": "OS user aur hardware ke beech setu (bridge) hai",
+       "marks": 3
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: os",
+       "marks": 3
+      },
+      {
+       "q": "Operating System and File Management par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 3
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 3
+      },
+      {
+       "q": "Aadhaar paath: Operating System and File Management",
+       "passage": "OS user aur hardware ke beech setu (bridge) hai. File extension - .docx, .jpg, .mp3.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"os\" shabd ka arth apne shabdon me likho.",
+         "a": "OS user aur hardware ke beech setu (bridge) hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Backup aur restore - data suraksha.",
+         "a": "Backup aur restore - data suraksha."
+        },
+        {
+         "q": "Table ke aadhaar par batao: .docx ke liye kya diya gaya hai?",
+         "a": "document"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case",
+       "marks": 3
+      },
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "IT Basics: Computer System and Peripherals (Information Technology) - padho, samjho, karo Computer system - input, process, output, storage. CPU, memory aur storage ka sanyojan (combination)",
+       "sub": [
+        {
+         "q": "Passage ke anusaar peripheral ke baare me likha hai - do line me batao.",
+         "a": "IT Basics: Computer System and Peripherals (Information Technology) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Computer system - input, process, output, storage",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "CPU, memory aur storage ka sanyojan (combination)",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Operating System and File Management (Information Technology) - padho, samjho, karo OS user aur hardware ke beech setu (bridge) hai. File extension - .docx, .jpg, .mp3",
+       "sub": [
+        {
+         "q": "Passage ke anusaar extension ke baare me likha hai - do line me batao.",
+         "a": "Operating System and File Management (Information Technology) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "OS user aur hardware ke beech setu (bridge) hai",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "File extension - .docx, .jpg, .mp3",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Word Processing: Professional Documents (Information Technology) - padho, samjho, karo Letter, report, resume aur notice banana. Styles aur theme se ek jaisa format",
+       "sub": [
+        {
+         "q": "Passage ke anusaar styles ke baare me likha hai - do line me batao.",
+         "a": "Word Processing: Professional Documents (Information Technology) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Letter, report, resume aur notice banana",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Styles aur theme se ek jaisa format",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 12,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 65
+  }
+ ]
+}

@@ -1,0 +1,491 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 9,
+  "chapterTitle": "Ray Optics and Optical Instruments",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Ray Optics and Optical Instruments",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ray Optics and Optical Instruments - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Derivation + numerical ka combination har saal aata hai - formula ke saath raashi (dimensions) likhna achi aadat hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "h2",
+   "text": "1. Paravartan aur darpan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prakash jis madhyam me chal raha hota hai usi me wapas laut jaaye to paravartan (reflection) kehte hain. Paravartan ke do niyam hain: aapatn kon (i) = paravartan kon (r), aur aapatn rekha, paravartit rekha aur abhilamb ek hi tal me hote hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Golakar darpan (spherical mirror) ke liye 1/v + 1/u = 1/f aur aavardhan m = -v/u hota hai. Dhyan rakho: antar (concave) darpan ki focal length rinatmak (chinh parampara se) hoti hai aur sangam (convex) ki dhanatmak - par exam me aksar dono ke sutra same rakhe jaate hain, sirf chinh me farak aata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Antar darpan ka upyog: dentist ka darpan, headlight, shaving mirror (paas me khada ho to bada pratibimb). Sangam darpan ka upyog: gaadi ka rear-view darpan (chhota par seedha aur zyada cheezein dikhti hain).",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Apvartan (refraction) aur lens",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek madhyam se doosre me jaate samay prakash ki chaal badalti hai, isliye kiran abhilamb ki taraf ya usse door mud jaati hai - ise apvartan kehte hain. Snell ka niyam: mu1 sin i = mu2 sin r. Viraal (rarer) se sanghan (denser) madhyam me jaate samay kiran abhilamb ki taraf murti hai aur roshni dheemi ho jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "purna antarik paravartan (total internal reflection) tab hota hai jab kiran sanghan se viraal madhyam me jaate samay aapatn kon kritik kon (theta_c) se bada ho jaaye: sin theta_c = 1/mu. Yahi optik fibres, mirage, chamakte heere aur endoscope ka aadhaar hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Lens ke liye 1/v - 1/u = 1/f aur lens maker ka sutra 1/f = (mu - 1)(1/R1 - 1/R2). Shakti (power) P = 1/f (m me), ikai dioptre (D) - chashme ke number yahi hote hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Upakaran",
+    "Sutra",
+    "Aavardhan"
+   ],
+   "rows": [
+    [
+     "Golakar darpan",
+     "1/v + 1/u = 1/f",
+     "m = -v/u"
+    ],
+    [
+     "Lens",
+     "1/v - 1/u = 1/f",
+     "m = v/u"
+    ],
+    [
+     "Lens ki shakti",
+     "P = 1/f (metre me)",
+     "Chashme ka number"
+    ],
+    [
+     "Kritik kon",
+     "sin theta_c = 1/mu",
+     "purna antarik paravartan"
+    ]
+   ],
+   "widths": [
+    170,
+    200,
+    113
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Prism aur vikiran",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prism se guzarne wale safed prakash ka saat rango me batna vikiran (dispersion) kehlata hai, kyunki har rang ka apvartanank thoda alag hota hai - laal ka sabse kam aur baingani ka sabse zyada. Isliye safed roshni spectrum bana deti hai - indradhanush isi ka prakritik udaharan hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prism me apvartan ke saath vichalan (deviation) bhi hota hai: delta = A (mu - 1) chhote kon ke liye. Yahi siddhant camera lens me rango ke dhabbe (chromatic aberration) paida karta hai - isliye achhe lens me alag-alag kaanch jod kar usse theek kiya jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Optik yantra",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Manav aankh ek prakritik lens system hai jisme lens ki focal length ciliary muscles se badalti hai - isliye hum paas aur door dono dekh lete hain (iski seema nikat bindu 25 cm hoti hai).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Saral sookshm darshak (simple microscope) ek sangam lens hai jo paas ki chhoti cheez ki badi aabhasi image banata hai (M = 1 + D/f). Sanyukt sookshm darshak (compound microscope) me do lens hote hain (M = m_o x m_e) aur door bein (telescope) me vastu ka bada, ulta pratibimb banta hai (M = f_o/f_e).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek sangam lens ki focal length 20 cm hai aur vastu 30 cm door rakhi hai. Pratibimb kahan aur kaisa banega?",
+     ""
+    ],
+    [
+     "(1) 1/v = 1/f + 1/u = 1/20 + 1/(-30) = (3-2)/60 -> v = 60 cm (positive, matlab doosri taraf).",
+     ""
+    ],
+    [
+     "(2) m = v/u = 60/(-30) = -2 -> pratibimb asli, ulta aur 2 guna bada.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Appendix of chinh (sign convention): vastu hamesha -ve, asli pratibimb +ve hota hai; do lens jodne par shaktiyan jodi jaati hain (P = P1 + P2) - ye diode ki tarah nahi hoti."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r.",
+    "Gol darpan: avatal (concave) aur uttal (convex); f = R/2.",
+    "Darpan sutra: 1/v + 1/u = 1/f; aavardhan (magnification) m = -v/u.",
+    "Apvartan (refraction): snell ka niyam n1 sin i = n2 sin r.",
+    "Kritik kon (critical angle) aur pura antarik paravartan (TIR) - optic fibre me.",
+    "Lens sutra: 1/v - 1/u = 1/f; len ka power P = 1/f (dioptre).",
+    "Sanyukt (combination) lens ka power jodta hai; prism se dispersion.",
+    "Nabyan (aperture), uk (magnification) aur drishti dosh (myopia, hypermetropia) aur unke lens.",
+    "Optical instruments: simple microscope, compound microscope, telescope.",
+    "Aapatti kone = paravartan kone; aapatti kiran, paravartan kiran aur abhilamb ek hi tal me - samtal darpan ke prashn.",
+    "Goliya darpan: 1/v - 1/u = 1/f (chinh niyam ke saath), aavardhan m = -v/u; avatal darpan (converging) aur uttal darpan (diverging).",
+    "n1 sin i = n2 sin r; n = c/v; ghanatva badhne par kiran abhilamb ki or mudta hai.",
+    "Ghan (dense) se virli (rarer) madhyam me i > i_c ho to kiran vaapas - i_c = sin^-1(1/n); isse optical fibre aur miraj (mrigmarichika) bante hain.",
+    "1/v - 1/u = 1/f; 1/f = (n - 1)(1/R1 - 1/R2); power P = 1/f (dioptre), lens ke sanyojan me P jodte hain.",
+    "Prism se safed prakash 7 rangon me bantta hai (VIBGYOR); devi kone (angle of deviation) delta = (i + e) - A; rainbow isi ka udaharan."
+   ],
+   "deep": true
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kritik kon (critical angle) aur pura antarik ________ (TIR) - optic fibre me.",
+     "a": "paravartan"
+    },
+    {
+     "q": "Table dekhkar batao: Darpan ka sutra kya hai?",
+     "a": "1/v + 1/u = 1/f"
+    },
+    {
+     "q": "Sahi ya galat batao: Optical instruments: simple microscope, compound microscope, telescope.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Nabyan (aperture), uk (magnification) aur drishti dosh (myopia, hypermetropia) aur unke lens.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Darpan",
+     "1/v + 1/u = 1/f"
+    ],
+    [
+     "Lens",
+     "1/v - 1/u = 1/f"
+    ],
+    [
+     "Power",
+     "P = 1/f (m)"
+    ],
+    [
+     "TIR",
+     "sin C = 1/n"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Darpan sutra likho.",
+    "TIR kya hai?",
+    "Len ka power ka unit?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mirror image",
+   "text": "Ek spoon ke dono taraf apna chehra dekho - kya farak hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ray optics and optical instruments"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Prakash ka paravartan aur law of reflection",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gol darpan aur unke sutra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Apvartan (refraction) aur snell ka niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kul antarik apvartan (TIR)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Lens aur lens maker ka sutra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Prism aur prakash ke vikiran (dispersion)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Prakash ka paravartan aur law of reflection, Gol darpan aur unke sutra, Apvartan (refraction) aur snell ka niyam, Kul antarik apvartan (TIR), Lens aur lens maker ka sutra, Prism aur prakash ke vikiran (dispersion) - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Darpan sutra?",
+       "options": [
+        "1/v + 1/u = 1/f",
+        "1/v - 1/u = 1/f",
+        "v = u"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Power ka unit?",
+       "options": [
+        "dioptre",
+        "ohm",
+        "lumen"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "TIR ka upyog?",
+       "options": [
+        "optic fibre",
+        "darpan",
+        "lens"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Convex darpan ka f?",
+       "options": [
+        "dhanatmak",
+        "rinatmak",
+        "zero"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Snell ka niyam?",
+       "options": [
+        "n1 sin i = n2 sin r",
+        "i = r",
+        "n = c/v"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r.\nKaaran (R): n1 sin i = n2 sin r; n = c/v; ghanatva badhne par kiran abhilamb ki or mudta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Gol darpan: avatal (concave) aur uttal (convex); f = R/2.\nKaaran (R): Prism se safed prakash 7 rangon me bantta hai (VIBGYOR); devi kone (angle of deviation) delta = (i + e) - A; rainbow isi ka udaharan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Darpan sutra: 1/v + 1/u = 1/f; aavardhan (magnification) m = -v/u.\nKaaran (R): Apvartan (refraction): snell ka niyam n1 sin i = n2 sin r.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Myopia ka ilaaj likho.",
+       "a": "Avatal lens (concave)."
+      },
+      {
+       "q": "Kritik kon kya hai?",
+       "a": "Wo kona jahan refracted ray 90° par chali jaaye."
+      },
+      {
+       "q": "Microscope aur telescope me farak.",
+       "a": "Paas ki cheez aur door ki cheez dekhna."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek vastu avatal darpan se 20 cm door hai, f = 15 cm - pratibimb (image) nikaalo.",
+       "a": "1/v = 1/15 - 1/20 = 1/60 -> v = 60 cm (vishal, ulta)."
+      },
+      {
+       "q": "Lens ka power 2 dioptre hai to f nikaalo.",
+       "a": "f = 0.5 m = 50 cm."
+      },
+      {
+       "q": "TIR ke 2 upyog likho.",
+       "a": "Optic fibre, diamond ka chamak."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Ray Optics and Optical Instruments",
+       "passage": "Prakash (light) ka paravartan (reflection) - darpan ke niyam: i = r. Gol darpan: avatal (concave) aur uttal (convex); f = R/2.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Nabyan (aperture), uk (magnification) aur drishti dosh (myopia, hypermetropia) aur unke le",
+         "a": "Nabyan (aperture), uk (magnification) aur drishti dosh (myopia, hypermetropia) aur unke lens."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Darpan ke liye kya diya gaya hai?",
+         "a": "1/v + 1/u = 1/f"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek glass me pencil daalo - kya dikhta hai? 4 line likho.",
+       "a": "Apvartan ke karan modan."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: darpan-lens sutra aur myopia/hypermetropia - numerical me pakke."
+  }
+ ],
+ "deepened": true
+}

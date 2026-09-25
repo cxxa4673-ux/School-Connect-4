@@ -1,0 +1,225 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 18,
+  "chapterTitle": "Physical Education: Adventure and Recreation",
+  "level": "secondary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Physical Education: Adventure and Recreation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Physical Education: Adventure and Recreation (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Sahasi khel - trekking, rock climbing, rafting."
+  },
+  {
+   "type": "p",
+   "text": "Adventure se sahas aur atm-vishwas badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Suraksha ke niyam - gear, guide aur weather."
+  },
+  {
+   "type": "p",
+   "text": "Camping aur nature study."
+  },
+  {
+   "type": "p",
+   "text": "Recreation - khel, sangeet, naach se sukoon."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gatividhi",
+    "Saman"
+   ],
+   "rows": [
+    [
+     "Trekking",
+     "shoes, bag"
+    ],
+    [
+     "Rafting",
+     "life jacket"
+    ],
+    [
+     "Camping",
+     "tent, torch"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Adventure khel ke 3 udaharan?",
+    "Suraksha gear kyun zaroori?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Adventure plan",
+   "text": "Ek trek ka plan banao - saman aur niyam."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "trekking",
+    "rafting",
+    "gear",
+    "recreation"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Physical Education: Adventure and Recreation ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Sahasi khel - trekking, rock climbing, rafting",
+        "Ye baat paath me nahi aati",
+        "Iska Physical Education: Adventure and Recreation se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Physical Education: Adventure and Recreation ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Adventure se sahas aur atm-vishwas badhta hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Adventure se sahas aur atm-vishwas badhta hai.\nKaaran (R): Suraksha ke niyam - gear, guide aur weather.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Suraksha ke niyam - gear, guide aur weather.\nKaaran (R): Recreation - khel, sangeet, naach se sukoon.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Physical Education: Adventure and Recreation ke bare me ek line likho.",
+       "a": "Sahasi khel - trekking, rock climbing, rafting"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: trekking"
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Physical Education: Adventure and Recreation par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Physical Education: Adventure and Recreation",
+       "passage": "Sahasi khel - trekking, rock climbing, rafting. Adventure se sahas aur atm-vishwas badhta hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"trekking\" shabd ka arth apne shabdon me likho.",
+         "a": "Sahasi khel - trekking, rock climbing, rafting."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Recreation - khel, sangeet, naach se sukoon.",
+         "a": "Recreation - khel, sangeet, naach se sukoon."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Trekking ke liye kya diya gaya hai?",
+         "a": "shoes, bag"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

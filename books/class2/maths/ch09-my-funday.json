@@ -1,0 +1,157 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "My Funday",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "My Funday",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ravivar ko chhutti! Par hafte ke saare din zaroori hain. Chalo din aur mahine seekhein."
+  },
+  {
+   "type": "p",
+   "text": "Hafte me 7 din hote hain. Mahine me 28, 30 ya 31 din. Saal me 12 mahine aur 365 din hote hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hafte ke din",
+    "Mahine (12)"
+   ],
+   "rows": [
+    [
+     "Somvar, Mangalvar, Budhvar",
+     "January, February, March, April"
+    ],
+    [
+     "Guruvar, Shukravar",
+     "May, June, July, August"
+    ],
+    [
+     "Shanivar, Ravivar",
+     "September, October, November, December"
+    ]
+   ],
+   "widths": [
+    230,
+    253
+   ]
+  },
+  {
+   "type": "clock",
+   "time": "7:00",
+   "caption": "Subah 7 baje - school jaane ka samay."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhara favourite din kaun sa hai? Kyun?",
+    "Ek saal me kitne mahine hote hain?",
+    "February me kitne din hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera calendar",
+   "text": "Kagaz par ek hafte ka calendar banao. Roz ka kaam likho: school, khel, padhai, chhutti. Poora hafta dekho aur batao sabse busy din kaun sa hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "din (day)",
+    "hafta (week)",
+    "mahina (month)",
+    "saal (year)",
+    "calendar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Hafte me kitne din hote hain?",
+       "options": [
+        "5",
+        "7",
+        "12"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Saal me kitne mahine hote hain?",
+       "options": [
+        "10",
+        "12",
+        "31"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Ek saal me kitne din hote hain?",
+       "options": [
+        "100",
+        "365",
+        "500"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ravivar ke baad kaun sa din aata hai?",
+       "a": "Somvar."
+      },
+      {
+       "q": "February me kitne din hote hain?",
+       "a": "28 ya 29 din (leap year me 29)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek hafte ke saare din likho.",
+       "a": "Somvar, Mangalvar, Budhvar, Guruvar, Shukravar, Shanivar, Ravivar."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni summer holidays kitne din ki hoti hain? Andaaza lagao.",
+       "a": "Jaise 2 mahine = 60 din ke aas-paas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "7 din = 1 hafta, 12 mahine = 1 saal, 365 din = 1 saal."
+  }
+ ]
+}

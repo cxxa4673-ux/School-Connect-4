@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Fractions",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Fractions",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Table dekhkar batao: 3/5 ka prakar kya hai?",
+     "a": "uchit"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhinn ke prakar: uchit bhinn (proper), visham bhinn (improper), mishrit bhinn (mixed) aur tulya bhinn (equivalent).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Aadha, chauthai, teen-chauthai - bhinn ki duniya!"
+  },
+  {
+   "type": "p",
+   "text": "Bhinn (fraction) ek poore ka hissa batati hai: 3/4 ka matlab 4 barabar hisson me se 3 hisse."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Ansh (numerator) upar likha jaata hai, har (denominator) neeche.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ansh (numerator) upar likha jaata hai, har (denominator) neeche."
+  },
+  {
+   "type": "p",
+   "text": "Bhinn ke prakar: uchit bhinn (proper), visham bhinn (improper), mishrit bhinn (mixed) aur tulya bhinn (equivalent)."
+  },
+  {
+   "type": "p",
+   "text": "Tulya bhinn: 1/2 = 2/4 = 3/6 = 4/8. Inka maan barabar hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhinn",
+    "Prakar",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "3/5",
+     "uchit",
+     "ansh < har"
+    ],
+    [
+     "7/4",
+     "visham",
+     "ansh > har"
+    ],
+    [
+     "1 3/4",
+     "mishrit",
+     "poorna + bhinn"
+    ],
+    [
+     "2/4 = 1/2",
+     "tulya",
+     "barabar maan"
+    ]
+   ],
+   "widths": [
+    140,
+    140,
+    203
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ansh aur har me kya farak hai?",
+    "1/2 ke 3 tulya bhinn batao.",
+    "Ek pizza ke 3/8 hisse ka matlab kya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fraction strips",
+   "text": "Kagaz ki pattiyan lo aur 1/2, 1/3, 1/4, 1/6, 1/8 banao. Dekho kaun si badi hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhinn (fraction)",
+    "ansh (numerator)",
+    "har (denominator)",
+    "tulya (equivalent)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1/2 ke barabar bhinn kaun sa hai?",
+       "options": [
+        "2/4",
+        "1/4",
+        "2/3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "7/4 kaisa bhinn hai?",
+       "options": [
+        "visham",
+        "uchit",
+        "mishrit"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3/4 me ansh kya hai?",
+       "options": [
+        "3",
+        "4",
+        "7"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "2/6 ka tulya bhinn likho (ek).",
+       "a": "1/3 ya 4/12."
+      },
+      {
+       "q": "1/4 aur 1/3 me kaun bada hai?",
+       "a": "1/3."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek roti ke 8 barabar hisse hue. Tumne 3 khaye, bhai ne 2. Kul kitna hissa khaya? Bacha kitna?",
+       "a": "5/8 khaya, 3/8 bacha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Same har ho to bada ansh = bada bhinn; same ansh ho to chhota har = bada bhinn."
+  }
+ ]
+}

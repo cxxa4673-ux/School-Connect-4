@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 23,
+  "chapterTitle": "Saat Poochh ka Chuha (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 23,
+ "chapterTitle": "Saat Poochh ka Chuha (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Saat Poochh ka Chuha (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-lion-mouse.jpg",
+   "caption": "Sher aur chhota chuha - dono achhe dost ban gaye.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Saat poochh (seven tails) wale chuhe ki ________ kahani.",
+     "a": "mazedaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, hasya aur suraksha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Saat poochh (seven tails) wale chuhe ki mazedaar kahani."
+  },
+  {
+   "type": "p",
+   "text": "Ek chuha jise saat poochh hui - sab hairan (surprised)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ jise saat poochh hui - sab hairan (surprised).",
+     "a": "chuha"
+    },
+    {
+     "q": "Sahi ya galat batao: Chuhe ne apni buddhi se bacha li jaan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Billi (cat) ne chuhe ko pakadna chaha."
+  },
+  {
+   "type": "p",
+   "text": "Chuhe ne apni buddhi se bacha li jaan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: buddhi, hasya aur suraksha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Poochh",
+     "tail"
+    ],
+    [
+     "Billi",
+     "cat"
+    ],
+    [
+     "Buddhi",
+     "cleverness"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chuhe ki kya khaas baat thi?",
+    "Chuhe ne kaise bachaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tale story",
+   "text": "Ek jaanvar ki kalpana (imagination) se kahani likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chuha",
+    "poochh",
+    "billi",
+    "buddhi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Saat poochh (seven tails) wale chuhe ki mazedaar kahani. Ek chuha jise saat poochh hui - sab hairan (surprised)."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Saat poochh (seven tails) wale chuhe ki mazedaar kahani. Ek chuha jise saat poochh hui - sab hairan (surprised)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Saat poochh (seven tails) wale chuhe ki mazedaar kahani. Ek chuha jise saat poochh hui - sab hairan (surprised)."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ka hasya wala hissa zor se padho."
+  }
+ ]
+}

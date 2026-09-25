@@ -447,10 +447,40 @@ export interface ResolvedLogin {
  * of their data. We now look the account up first and only fall back to creating
  * one when nothing matches.
  */
+/**
+ * What a visitor TYPED at sign-up (name, role, exam, …), when the caller has it.
+ *
+ * Applied only while CREATING the profile: `resolveLoginUser` is the shared
+ * "who does this code belong to" resolver, and an existing account must never be
+ * renamed or re-roled by a later attempt to sign up with the same address.
+ */
+export interface ResolvedLoginIdentity {
+  name?: string;
+  role?: string;
+  accountType?: string;
+  targetExam?: string;
+  standardClass?: string;
+  subject?: string;
+  qualifications?: string;
+  experience?: string;
+  designation?: string;
+  city?: string;
+  institutionName?: string;
+}
+
+/** `SC-STU-4821`-style prefix for a role the visitor chose. */
+function roleCodeFor(role: string): 'STU' | 'PAR' | 'TCH' | 'INS' {
+  if (role === 'parent') return 'PAR';
+  if (role === 'teacher') return 'TCH';
+  if (role === 'institution_admin') return 'INS';
+  return 'STU';
+}
+
 export async function resolveLoginUser(
   deps: { lookup: ProfileLookup | null },
   identifier: string,
-  now = Date.now()
+  now = Date.now(),
+  identity: ResolvedLoginIdentity | null = null
 ): Promise<ResolvedLogin> {
   const key = normalizeIdentifier(identifier);
   const isEmail = key.includes('@');
@@ -470,18 +500,38 @@ export async function resolveLoginUser(
   }
 
   // No matching account: create the minimal profile the app needs.
+  //
+  // The typed identity (when the sign-up code flow has it) decides name/role/
+  // exam — otherwise a teacher signing up through the email code was created as
+  // a STUDENT named after their email local part, and handed a student ID
+  // (`SC-STU-…`) that the role-gated screens could never make sense of.
+  const role = identity?.role?.trim() || 'student';
   const user: LoginProfile = {
     id: `user_otp_${now}`,
-    name: isEmail ? key.split('@')[0] : `Student ${key.slice(-4)}`,
+    name: identity?.name?.trim() || (isEmail ? key.split('@')[0] : `Student ${key.slice(-4)}`),
     email: isEmail ? key : `${key}@mobile.schoolconnect.in`,
     phone: isEmail ? undefined : key,
-    role: 'student',
-    accountType: 'independent',
-    schoolConnectId: makeSchoolConnectId('STU'),
+    role,
+    accountType: identity?.accountType?.trim() || 'independent',
+    schoolConnectId: makeSchoolConnectId(roleCodeFor(role)),
     avatar: defaultAvatarFor(key),
-    targetExam: 'JEE Main',
+    targetExam: identity?.targetExam?.trim() || 'JEE Main',
     createdAt: new Date(now).toISOString(),
   };
+  // Optional extras the sign-up form collected (only when actually typed).
+  const extras: Array<[keyof ResolvedLoginIdentity, string]> = [
+    ['standardClass', 'standardClass'],
+    ['subject', 'subject'],
+    ['qualifications', 'qualifications'],
+    ['experience', 'experience'],
+    ['designation', 'designation'],
+    ['city', 'city'],
+    ['institutionName', 'institutionName'],
+  ];
+  for (const [from] of extras) {
+    const value = identity?.[from];
+    if (typeof value === 'string' && value.trim()) user[from] = value.trim();
+  }
 
   try {
     await deps.lookup?.createProfile?.(user);

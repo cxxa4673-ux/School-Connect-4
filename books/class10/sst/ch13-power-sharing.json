@@ -1,0 +1,310 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 13,
+  "chapterTitle": "Power Sharing",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Power Sharing",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part C - Democratic Politics"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me satta baantni padti hai - warna ek samooh sab kuch apne paas rakh lega."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me satta baantni padti hai - warna ek samooh sab kuch apne paas rakh lega.",
+     "a": "Loktantra"
+    },
+    {
+     "q": "Table dekhkar batao: Belgium ka vyavastha kya hai?",
+     "a": "saman bhaagidari"
+    },
+    {
+     "q": "Sahi ya galat batao: Judge (nyaypalika) ki swatantrya bhi power sharing hi hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Belgium me duniya ka sabse achha udaharan hai - vidhayika me Dutch aur French dono ki barabar bhaagidari."
+  },
+  {
+   "type": "p",
+   "text": "Sri Lanka me bahusankhyak (majority) ne Tamil ko nazarandaz kiya - aur yuddh ki sthiti bani."
+  },
+  {
+   "type": "p",
+   "text": "Power sharing ke prakar: vidhayika ke sthar par, sarkar ke angon me, samajik samoohon me aur raajnitik dalon me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sri Lanka me ________ (majority) ne Tamil ko nazarandaz kiya - aur yuddh ki sthiti bani.",
+     "a": "bahusankhyak"
+    },
+    {
+     "q": "Sahi ya galat batao: Satta baantne se santulan, samman aur loktantra majboot hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat me union list, state list aur concurrent list - dono sarkaron ke paas adhikar."
+  },
+  {
+   "type": "p",
+   "text": "Panchayat raaj (73rd amendment) se gaon ko satta mili."
+  },
+  {
+   "type": "p",
+   "text": "Satta baantne se santulan, samman aur loktantra majboot hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Judge (nyaypalika) ki swatantrya bhi power sharing hi hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Desh",
+    "Vyavastha",
+    "Parinam"
+   ],
+   "rows": [
+    [
+     "Belgium",
+     "saman bhaagidari",
+     "shanti"
+    ],
+    [
+     "Sri Lanka",
+     "bahusankhyak raj",
+     "yuddh"
+    ],
+    [
+     "Bharat",
+     "sanghvad (federal)",
+     "ekta"
+    ]
+   ],
+   "widths": [
+    130,
+    170,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Power sharing kya hai?",
+    "Belgium ka udaharan kyun achha hai?",
+    "Panchayat raaj se kya hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "School sharing",
+   "text": "Apne school me satta kaise batti hai - monitor, teacher, principal? Chart banao aur 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "power sharing",
+    "federalism",
+    "panchayat",
+    "samooh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Belgium me kitni bhashaein?",
+       "options": [
+        "Dutch aur French",
+        "sirf French",
+        "sirf English"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sri Lanka me kis ki satta?",
+       "options": [
+        "Sinhala bahusankhyak",
+        "Tamil",
+        "English"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Panchayat raaj ka amendment?",
+       "options": [
+        "73rd",
+        "42nd",
+        "44th"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Power sharing se?",
+       "options": [
+        "santulan",
+        "yuddh",
+        "pradushan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Loktantra me satta baantni padti hai - warna ek samooh sab kuch apne paas rakh lega.\nKaaran (R): Judge (nyaypalika) ki swatantrya bhi power sharing hi hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Belgium me duniya ka sabse achha udaharan hai - vidhayika me Dutch aur French dono ki barabar bhaagidari.\nKaaran (R): Satta baantne se santulan, samman aur loktantra majboot hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sri Lanka me bahusankhyak (majority) ne Tamil ko nazarandaz kiya - aur yuddh ki sthiti bani.\nKaaran (R): Power sharing ke prakar: vidhayika ke sthar par, sarkar ke angon me, samajik samoohon me aur raajnitik dalon me.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Concurrent list me kya aata hai?",
+       "a": "Dono sarkar ke saanjhe adhikar."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Power sharing ke 2 prakar likho.",
+       "a": "Vidhayika ke sthar par aur samajik samoohon me."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Belgium aur Sri Lanka ki tulna karo (6 line).",
+       "a": "Belgium me sharing se shanti; Sri Lanka me majortytarianism se yuddh."
+      },
+      {
+       "q": "Bharat me power sharing ke 4 udaharan likho.",
+       "a": "Federal, panchayat, alag dal, nyaypalika."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Power Sharing",
+       "passage": "Loktantra me satta baantni padti hai - warna ek samooh sab kuch apne paas rakh lega. Belgium me duniya ka sabse achha udaharan hai - vidhayika me Dutch aur French dono ki barabar bhaagidari.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"samooh\" shabd ka arth apne shabdon me likho.",
+         "a": "Loktantra me satta baantni padti hai - warna ek samooh sab kuch apne paas rakh lega."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Judge (nyaypalika) ki swatantrya bhi power sharing hi hai.",
+         "a": "Judge (nyaypalika) ki swatantrya bhi power sharing hi hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Belgium ke liye kya diya gaya hai?",
+         "a": "saman bhaagidari"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Belgium vs Sri Lanka - tulna wala sawaal zaroor aata hai."
+  }
+ ]
+}

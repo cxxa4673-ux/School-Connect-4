@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "A Bottle of Dew",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "A Bottle of Dew",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 1 - Fables and Folk Tales"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yeh kahani ek aalsi aadmi ki hai jo mehnat se ________ chahta tha.",
+     "a": "bachna"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka sabak: mehnat hi asli jadu hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Yeh kahani ek aalsi aadmi ki hai jo mehnat se bachna chahta tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek jyotishi ne usse kaha - \"Ek botal os (dew) ki boondein jama karo; isse sona banega.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek jyotishi ne usse kaha - \"Ek botal os (dew) ki ________ jama karo; isse sona banega.\"",
+     "a": "boondein"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne samjha - jadu botel me nahi, mehnat me tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Woh aadmi roz subah uth kar paudhon se boondein jama karta - aur uske saath khet ki dekh-bhal bhi karne laga."
+  },
+  {
+   "type": "p",
+   "text": "Saal bhar me uske khet hare-bhare ho gaye aur fasal achhi hui. Botal khali thi, par uske paas anaaj tha."
+  },
+  {
+   "type": "p",
+   "text": "Usne samjha - jadu botel me nahi, mehnat me tha."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka sabak: mehnat hi asli jadu hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "dew",
+     "os, subah ki boondein"
+    ],
+    [
+     "lap",
+     "god"
+    ],
+    [
+     "harvest",
+     "fasal"
+    ],
+    [
+     "labour",
+     "mehnat"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jyotishi ne kya kaha?",
+    "Aadmi ne saal bhar kya kiya?",
+    "Usne kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dew watch",
+   "text": "Roz subah paudhon par os ki boondein dekho aur 5 din tak likho - kis din sabse zyada thi?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dew",
+    "harvest",
+    "labour",
+    "fable"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Jyotishi ne kis cheez ki botal maangi?",
+       "options": [
+        "os (dew)",
+        "paani",
+        "doodh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aadmi ke khet ka kya hua?",
+       "options": [
+        "hare-bhare ho gaye",
+        "sookh gaye",
+        "bech diye"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka sabak?",
+       "options": [
+        "mehnat hi jadu hai",
+        "jadu sach hai",
+        "sapne dekho"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Fable\" kya hai?",
+       "a": "Jaanvar/moral wali kahani."
+      },
+      {
+       "q": "Botal me kya tha?",
+       "a": "Kuch nahi - khali thi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ko apne shabdon me 6 line me likho.",
+       "a": "Apne shabdon me likho: Yeh kahani ek aalsi aadmi ki hai jo mehnat se bachna chahta tha. Ek jyotishi ne usse kaha - \"Ek botal os (dew) ki boondein jama karo; isse sona banega.\""
+      },
+      {
+       "q": "\"Mehnat ka phal meetha hota hai\" - 4 line likho.",
+       "a": "Apne shabdon me likho: Yeh kahani ek aalsi aadmi ki hai jo mehnat se bachna chahta tha. Ek jyotishi ne usse kaha - \"Ek botal os (dew) ki boondein jama karo; isse sona banega.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mehnat se bada koi jadu nahi."
+  }
+ ]
+}

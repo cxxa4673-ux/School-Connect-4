@@ -1,0 +1,409 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Linear Inequalities",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Linear Inequalities",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Linear Inequalities - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Asamikaran (inequality) me <, >, <=, >= ke chinh hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Sankhya rekha par asamikaran ka hal dikhaya jaata hai - khule aur bharay bindu."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sankhya rekha par ________ ka hal dikhaya jaata hai - khule aur bharay bindu.",
+     "a": "asamikaran"
+    },
+    {
+     "q": "Table dekhkar batao: x > 3 ka hal ka antaral kya hai?",
+     "a": "(3, infinity)"
+    },
+    {
+     "q": "Sahi ya galat batao: Asamikaran ke niyam yeh hain: add/subtract se chinh nahi badalta, multiply/divide rinatmak se badalta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dono taraf ek hi dhanatmak (positive) sankhya se guna karne par chinh nahi badalta."
+  },
+  {
+   "type": "p",
+   "text": "Rinatmak (negative) sankhya se guna karne par chinh palat jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Do chalar wale asamikaran ka hal kshetra (region) hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek-charal asamikaran ka hal: 3x + 5 < 11 -> x < 2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dono taraf ek hi ________ (positive) sankhya se guna karne par chinh nahi badalta.",
+     "a": "dhanatmak"
+    },
+    {
+     "q": "Sahi ya galat batao: Graaf par kshetra shade karke hal dikhaate hain - doosra kshetra nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ghat (modulus) wale asamikaran: |x| < a ka matlab -a < x < a."
+  },
+  {
+   "type": "p",
+   "text": "Vyavharik udaharan: budget, tankhwah (wage), khel ke niyam aur dawa ki matra."
+  },
+  {
+   "type": "p",
+   "text": "Nirupan (solution set) ko antaral (interval) me likhna: (2, 5], [-3, infinity)."
+  },
+  {
+   "type": "p",
+   "text": "Graaf par kshetra shade karke hal dikhaate hain - doosra kshetra nahi."
+  },
+  {
+   "type": "p",
+   "text": "Asamikaran ke niyam yeh hain: add/subtract se chinh nahi badalta, multiply/divide rinatmak se badalta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Asamikaran",
+    "Hal ka antaral"
+   ],
+   "rows": [
+    [
+     "x > 3",
+     "(3, infinity)"
+    ],
+    [
+     "x <= -2",
+     "(-infinity, -2]"
+    ],
+    [
+     "-1 < x <= 4",
+     "(-1, 4]"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Asamikaran ka chinh kab palatta hai?",
+    "|x| < 5 ka matlab?",
+    "Interval me khule-aur band bracket ka matlab?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Budget plan",
+   "text": "Apne mahine ke kharch ka asamikaran banao - khaana + yatayat <= jeb kharch. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "linear inequalities"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Asamata (inequality) ke niyam",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dono taraf ek hi dhanatmak sankhya jodo/guna karo to chinh nahi badalta; rinatmak se guna karo to chinh palat jaata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rekhiya (linear) asamata",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "ax + b < 0 ko hal karna; hal set ko sankhya-rekha par dikhana aur interval me likhna (open/closed bracket).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dvighat (quadratic) asamata",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Pehle samikaran ke mool nikalo, phir number line par chinh ka khel; hal = jahan asmata sahi baithe - interval roop me likho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Modulus wali asamata",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "|x| < a ka matlab -a < x < a; |x| > a ka matlab x < -a ya x > a; do moduli ho to case banakar hal karo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ek saath do asamata (system)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dono ki hal nikal kar prachhed (intersection) lo; graph se pata chalta hai ki hal khali hai ya nahi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aankik (word) prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Fayda, lambai, kam se kam/adhikatam - shabdon ko asamata me badlo aur hal karke poora number uttar likho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Asamata (inequality) ke niyam, Rekhiya (linear) asamata, Dvighat (quadratic) asamata, Modulus wali asamata, Ek saath do asamata (system), Aankik (word) prashn - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "3x + 5 < 11 me x?",
+       "options": [
+        "x < 2",
+        "x > 2",
+        "x = 2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rinatmak se guna karne par?",
+       "options": [
+        "chinh palatta",
+        "chinh same",
+        "hal nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "|x| < 4 ka matlab?",
+       "options": [
+        "-4 < x < 4",
+        "x < 4",
+        "x > -4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(2, 5] me 5 shaamil hai?",
+       "options": [
+        "haan",
+        "nahi",
+        "shayad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x >= 1 ka hal?",
+       "options": [
+        "[1, infinity)",
+        "(1, infinity)",
+        "(-infinity, 1]"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Asamikaran (inequality) me <, >, <=, >= ke chinh hote hain.\nKaaran (R): Dono ki hal nikal kar prachhed (intersection) lo; graph se pata chalta hai ki hal khali hai ya nahi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sankhya rekha par asamikaran ka hal dikhaya jaata hai - khule aur bharay bindu.\nKaaran (R): Graaf par kshetra shade karke hal dikhaate hain - doosra kshetra nahi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Dono taraf ek hi dhanatmak (positive) sankhya se guna karne par chinh nahi badalta.\nKaaran (R): Rinatmak (negative) sankhya se guna karne par chinh palat jaata hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Asamikaran aur samikaran me farak likho.",
+       "a": "Asamikaran me hal ka kshetra/antaral hota hai."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "2x - 3 > 7 ka hal likho.",
+       "a": "x > 5."
+      },
+      {
+       "q": "Interval [0, 10) ka matlab?",
+       "a": "0 shaamil, 10 shaamil nahi."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek dukaan 5000 rupaye me 25 rupaye prati kitaab bechkar labh chahti hai - kitni kitaabein bechne padengi?",
+       "a": "25n > 5000 -> n > 200."
+      },
+      {
+       "q": "Asamikaran 5x - 3 <= 3x + 7 hal karo.",
+       "a": "2x <= 10 -> x <= 5."
+      },
+      {
+       "q": "Do chalar wale asamikaran x + y <= 5 ka graaf banao.",
+       "a": "Apne shabdon me likho: Asamikaran (inequality) me <, >, <=, >= ke chinh hote hain. Sankhya rekha par asamikaran ka hal dikhaya jaata hai - khule aur bharay bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Linear Inequalities",
+       "passage": "Asamikaran (inequality) me <, >, <=, >= ke chinh hote hain. Sankhya rekha par asamikaran ka hal dikhaya jaata hai - khule aur bharay bindu.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Nirupan (solution set) ko antaral (interval) me likhna: (2, 5], [-3, infinity).",
+         "a": "Nirupan (solution set) ko antaral (interval) me likhna: (2, 5], [-3, infinity)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: x > 3 ke liye kya diya gaya hai?",
+         "a": "(3, infinity)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Budget ka ek asamikaran banao (jaise 3 pen + 2 copy <= 100).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chinh palatne ka niyam aur interval notation - dono likhna zaroori."
+  }
+ ]
+}

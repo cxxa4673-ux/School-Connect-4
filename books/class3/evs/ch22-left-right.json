@@ -1,0 +1,124 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 22,
+  "chapterTitle": "Left-Right",
+  "level": "primary"
+ },
+ "chapterNo": 22,
+ "chapterTitle": "Left-Right",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Left hai left, right hai right - rasta dhoondhna ek akal hai!"
+  },
+  {
+   "type": "p",
+   "text": "Left aur right pata karne ke liye hum apne haath ka istemal karte hain. Jo haath chammach pakadta hai, wo aam taur par right hota hai."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Doobara right-left confuse ho jaye to saamne wale se poochhna chahiye.",
+    "Rasta batane ke liye \"baayein mudo\" (turn left) ya \"daayein mudo\" (turn right) kehte hain.",
+    "Naksha (map) me north-upar hota hai - baayein side west, daayein side east."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhara right haath kaun sa hai? Kaise pata karte ho?",
+    "School se ghar jaate waqt pehla mod kaun sa hai - left ya right?",
+    "Naksha me upar kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Khoj ka rasta",
+   "text": "Class me \"khazana\" chhupao aur dost ko 5 step me rasta batao - \"3 kadam aage, 2 baayein, 1 daayein\". Dekho khazana milta hai ya nahi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "baayein (left)",
+    "daayein (right)",
+    "mod (turn)",
+    "naksha (map)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chammach aam taur par kaun sa haath pakadta hai?",
+       "options": [
+        "right",
+        "left",
+        "dono"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Naksha me upar kaun si disha hoti hai?",
+       "options": [
+        "north",
+        "south",
+        "east"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Baayein mudo ka matlab?",
+       "options": [
+        "left turn",
+        "right turn",
+        "ruko"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Rasta batane ke do shabd likho.",
+       "a": "Baayein / daayein."
+      },
+      {
+       "q": "Confuse ho jaye to kya karna chahiye?",
+       "a": "Kisi se poochhna chahiye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne ghar se school tak ka rasta 5 step me likho (left/right ke saath).",
+       "a": "Apne shabdon me likho: Left aur right pata karne ke liye hum apne haath ka istemal karte hain. Jo haath chammach pakadta hai, wo aam taur par right hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Left-right saaf pata karo - rasta bhatakna nahi padega."
+  }
+ ]
+}

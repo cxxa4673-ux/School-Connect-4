@@ -1,0 +1,472 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "IT 402: Digital Documentation (Advanced)",
+  "level": "secondary"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek abhyas test - jitne prashn is book me hain, unhi par, time 3 ghante, marks 65. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "IT 402: Digital Documentation (Advanced) ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Document ko style aur template se professional banao",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Digital Documentation (Advanced) se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Digital Documentation (Advanced) ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Table of contents, index aur footnote lagao",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Mail merge se ek hi patra kai logon ko.\nKaaran (R): Track changes aur comments se review.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Cell reference - relative, absolute ($A$1), mixed",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Electronic Spreadsheet (Advanced) se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Cell reference - relative, absolute ($A$1), mixed.\nKaaran (R): Macro se dohraya jaane wala kaam automatic.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Sort, filter aur conditional formatting.\nKaaran (R): Cell reference - relative, absolute ($A$1), mixed.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF.\nKaaran (R): Consolidating aur linking sheets.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Database Management ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Database - organised data",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Database Management se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Database Management ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Table, record, field aur primary key",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Data types - text, number, date, boolean.\nKaaran (R): Data validation se galat entry se bachav.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Web Applications and HTML ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Static aur dynamic web page ka farak",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Web Applications and HTML se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Web Applications and HTML ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "HTML structure - html, head, title, body",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Static aur dynamic web page ka farak.\nKaaran (R): Publish karne ke liye hosting aur domain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Publish karne ke liye hosting aur domain.\nKaaran (R): Static aur dynamic web page ka farak.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): HTML structure - html, head, title, body.\nKaaran (R): Tags - heading, paragraph, list, image, link.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Cyber Ethics and Safety ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Cyber ethics - online niyam aur samman",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Cyber Ethics and Safety se koi sambandh nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "IT 402: Cyber Ethics and Safety ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Copyright aur licence ka palan",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Cyber ethics - online niyam aur samman.\nKaaran (R): Report - cybercrime.gov.in, helpline 1930.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Strong password, 2FA aur update.\nKaaran (R): Cyber ethics - online niyam aur samman.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 20,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "IT 402: Digital Documentation (Advanced) ke bare me ek line likho.",
+       "a": "Document ko style aur template se professional banao",
+       "marks": 2
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: template",
+       "marks": 2
+      },
+      {
+       "q": "IT 402: Digital Documentation (Advanced) par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 2
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 2
+      },
+      {
+       "q": "Aadhaar paath: IT 402: Digital Documentation (Advanced)",
+       "passage": "Table of contents, index aur footnote lagao. Mail merge se ek hi patra kai logon ko.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"mail merge\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Table of contents, index aur footnote lagao."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Track changes aur comments se review.",
+         "a": "Track changes aur comments se review."
+        },
+        {
+         "q": "Table ke aadhaar par batao: TOC ke liye kya diya gaya hai?",
+         "a": "suchi"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case",
+       "marks": 2
+      },
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) ke bare me ek line likho.",
+       "a": "Cell reference - relative, absolute ($A$1), mixed",
+       "marks": 3
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: vlookup",
+       "marks": 3
+      },
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do.",
+       "marks": 3
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu.",
+       "marks": 3
+      },
+      {
+       "q": "Aadhaar paath: IT 402: Electronic Spreadsheet (Advanced)",
+       "passage": "Cell reference - relative, absolute ($A$1), mixed. Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"vlookup\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Cell reference - relative, absolute ($A$1), mixed."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Macro se dohraya jaane wala kaam automatic.",
+         "a": "Macro se dohraya jaane wala kaam automatic."
+        },
+        {
+         "q": "Table ke aadhaar par batao: VLOOKUP ke liye kya diya gaya hai?",
+         "a": "line me dhoondhna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case",
+       "marks": 3
+      },
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath.",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "IT 402: Digital Documentation (Advanced) (Information Technology (IT 402)) - padho, samjho, karo Document ko style aur template se professional banao. Table of contents, index aur footnote lagao",
+       "sub": [
+        {
+         "q": "Passage ke anusaar template ke baare me likha hai - do line me batao.",
+         "a": "IT 402: Digital Documentation (Advanced) (Information Technology (IT 402)) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Document ko style aur template se professional banao",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Table of contents, index aur footnote lagao",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "IT 402: Electronic Spreadsheet (Advanced) (Information Technology (IT 402)) - padho, samjho, karo Cell reference - relative, absolute ($A$1), mixed. Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF",
+       "sub": [
+        {
+         "q": "Passage ke anusaar vlookup ke baare me likha hai - do line me batao.",
+         "a": "IT 402: Electronic Spreadsheet (Advanced) (Information Technology (IT 402)) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Cell reference - relative, absolute ($A$1), mixed",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "IT 402: Database Management (Information Technology (IT 402)) - padho, samjho, karo Database - organised data. Table, record, field aur primary key",
+       "sub": [
+        {
+         "q": "Passage ke anusaar database ke baare me likha hai - do line me batao.",
+         "a": "IT 402: Database Management (Information Technology (IT 402)) - padho, samjho, karo",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Database - organised data",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Table, record, field aur primary key",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 12,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 65
+  }
+ ]
+}

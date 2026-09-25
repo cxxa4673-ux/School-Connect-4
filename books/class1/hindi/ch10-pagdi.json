@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Pagdi (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Pagdi (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pagdi (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ se kai logon ka rishta.",
+     "a": "pagdi"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: samman, ekta aur baantna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pagdi (turban) ki kahani - rang aur pehchan."
+  },
+  {
+   "type": "p",
+   "text": "Pagdi pehnna samman (respect) ka pratik."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Baantne (sharing) se ________ badh jaati hain.",
+     "a": "cheezein"
+    },
+    {
+     "q": "Sahi ya galat batao: Pagdi pehnna samman (respect) ka pratik.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek pagdi se kai logon ka rishta."
+  },
+  {
+   "type": "p",
+   "text": "Baantne (sharing) se cheezein badh jaati hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samman, ekta aur baantna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Pagdi",
+     "turban"
+    ],
+    [
+     "Samman",
+     "respect"
+    ],
+    [
+     "Pratik",
+     "symbol"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pagdi kis kaam aati hai?",
+    "Pagdi ka rang kaisa tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Turban tie",
+   "text": "Kaagaz se pagdi banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pagdi",
+    "samman",
+    "rang",
+    "baantna"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Pagdi (turban) ki kahani - rang aur pehchan. Pagdi pehnna samman (respect) ka pratik."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Pagdi (turban) ki kahani - rang aur pehchan. Pagdi pehnna samman (respect) ka pratik."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Pagdi (turban) ki kahani - rang aur pehchan. Pagdi pehnna samman (respect) ka pratik."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: cheezon ke rang likhne ka abhyas karo."
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Sanwle Sapno ki Yaad (Sansmaran)",
+  "level": "secondary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Sanwle Sapno ki Yaad (Sansmaran)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sanwle Sapno ki Yaad (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka rishta aur parivar ki sthiti.",
+     "a": "Bhai-behan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: smriti, parivar aur sangharsh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Bhai-behan ka rishta aur parivar ki sthiti."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me sapne aur unki samajh.",
+     "a": "Bachpan"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha me karuna aur satya (truthfulness).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ghar ki aarthik (economic) mushkilein."
+  },
+  {
+   "type": "p",
+   "text": "Bachpan me sapne aur unki samajh."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me karuna aur satya (truthfulness)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: smriti, parivar aur sangharsh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sansmaran",
+     "memory"
+    ],
+    [
+     "Aarthik",
+     "economic"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak ko kya yaad hai?",
+    "Parivar ki halat kaisi thi?",
+    "Bhasha ka swad kaisa?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family story",
+   "text": "Apne parivar ki ek yaad likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "yaad",
+    "bachpan",
+    "parivar",
+    "sangharsh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Bhai-behan ka rishta aur parivar ki sthiti",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Bhai-behan ka rishta aur parivar ki sthiti.\nKaaran (R): Bhasha me karuna aur satya (truthfulness).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ghar ki aarthik (economic) mushkilein.\nKaaran (R): Vishay: smriti, parivar aur sangharsh.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain. Bhai-behan ka rishta aur parivar ki sthiti."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain. Bhai-behan ka rishta aur parivar ki sthiti."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain. Bhai-behan ka rishta aur parivar ki sthiti."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Sanwle Sapno ki Yaad (Sansmaran)",
+       "passage": "Bhai-behan ka rishta aur parivar ki sthiti. Ghar ki aarthik (economic) mushkilein.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"parivar\" shabd ka arth apne shabdon me likho.",
+         "a": "Bhai-behan ka rishta aur parivar ki sthiti."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: smriti, parivar aur sangharsh.",
+         "a": "Vishay: smriti, parivar aur sangharsh."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sansmaran ke liye kya diya gaya hai?",
+         "a": "memory"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: sansmaran me kram (order) ka dhyan rakho."
+  }
+ ]
+}

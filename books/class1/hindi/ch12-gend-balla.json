@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Gend-Balla (Khel)",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Gend-Balla (Khel)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gend-Balla (Khel) - khel | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/kids-play.jpg",
+   "caption": "Bacche maidan me khelte hue.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ dono - hansi ke saath.",
+     "a": "Haarna-jeetna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: khel, niyam aur swasthya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gend (ball) aur balla (bat) ka khel."
+  },
+  {
+   "type": "p",
+   "text": "Khel me niyam (rules) aur safai (fair play)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Khel se ________ strong hota hai.",
+     "a": "sharir"
+    },
+    {
+     "q": "Sahi ya galat batao: Khel me niyam (rules) aur safai (fair play).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Haarna-jeetna dono - hansi ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Khel se sharir strong hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: khel, niyam aur swasthya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Gend",
+     "ball"
+    ],
+    [
+     "Balla",
+     "bat"
+    ],
+    [
+     "Niyam",
+     "rules"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Khel me kya zaroori hai?",
+    "Haarne par kya karna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Play time",
+   "text": "Ek khel khelo aur likho kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gend",
+    "balla",
+    "khel",
+    "niyam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Gend (ball) aur balla (bat) ka khel. Khel me niyam (rules) aur safai (fair play)."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Gend (ball) aur balla (bat) ka khel. Khel me niyam (rules) aur safai (fair play)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Gend (ball) aur balla (bat) ka khel. Khel me niyam (rules) aur safai (fair play)."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: khelon ke naam likho - cricket, kabaddi."
+  }
+ ]
+}

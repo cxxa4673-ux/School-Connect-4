@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 14,
+  "chapterTitle": "Principles of Design",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Principles of Design",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Principles of Design (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Santulan (balance) - chitr me bhaar barabar."
+  },
+  {
+   "type": "p",
+   "text": "Ekta (unity) - sab hisse milte hain."
+  },
+  {
+   "type": "p",
+   "text": "Lay (rhythm) - doharave se gati."
+  },
+  {
+   "type": "p",
+   "text": "Zor (emphasis) - ek bindu par dhyan."
+  },
+  {
+   "type": "p",
+   "text": "Vipreetata (contrast) - farak se sundarta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Principle",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Balance",
+     "santulan"
+    ],
+    [
+     "Rhythm",
+     "lay"
+    ],
+    [
+     "Emphasis",
+     "zor"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Balance kya hai?",
+    "Emphasis kaise laate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Design study",
+   "text": "Ek poster me 3 principle dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "balance",
+    "unity",
+    "rhythm",
+    "contrast"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Principles of Design ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Santulan (balance) - chitr me bhaar barabar",
+        "Ye baat paath me nahi aati",
+        "Iska Principles of Design se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Principles of Design ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Ekta (unity) - sab hisse milte hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Principles of Design ke bare me ek line likho.",
+       "a": "Santulan (balance) - chitr me bhaar barabar"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: balance"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Principles of Design par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

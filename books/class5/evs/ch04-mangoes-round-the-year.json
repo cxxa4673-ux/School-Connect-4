@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 4,
+  "chapterTitle": "Mangoes Round the Year",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Mangoes Round the Year",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Log unhe achar, ________ aur amchur bana kar rakhte hain.",
+     "a": "murabba"
+    },
+    {
+     "q": "Table dekhkar batao: Taaza aam ka kitne din chalta hai kya hai?",
+     "a": "3-5 din"
+    },
+    {
+     "q": "Sahi ya galat batao: Sookha kar rakha hua aam (amchur) saal bhar chalta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Aam garmi me aate hain - phir saal bhar kaise rehte hain?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Achar me tel, namak aur masala daalne se kharab hone wale ________ nahi lagte.",
+     "a": "bacteria"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aam garmi ka phal hai. Log unhe achar, murabba aur amchur bana kar rakhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Achar me tel, namak aur masala daalne se kharab hone wale bacteria nahi lagte."
+  },
+  {
+   "type": "p",
+   "text": "Sookha kar rakha hua aam (amchur) saal bhar chalta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kitne din chalta hai"
+   ],
+   "rows": [
+    [
+     "Taaza aam",
+     "3-5 din"
+    ],
+    [
+     "Achar",
+     "1-2 saal"
+    ],
+    [
+     "Murabba",
+     "saalon tak"
+    ],
+    [
+     "Amchur",
+     "saal bhar"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aam kis mausam me aate hain?",
+    "Achar kyun kharab nahi hota?",
+    "Ghar me kaun si cheezein sookhakar rakhi jaati hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make achar list",
+   "text": "Ghar me achar/amchur kab bana - bade se poochho. Kaun kaun si cheezein milayi jaati hain, likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aam (mango)",
+    "achar (pickle)",
+    "mausam (season)",
+    "surakshit (preserve)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Aam kis mausam ke phal hain?",
+       "options": [
+        "garmi",
+        "sardi",
+        "barsaat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Achar me kis cheez se kharab hone se bachaate hain?",
+       "options": [
+        "namak aur tel",
+        "cheeni",
+        "paani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amchur kis se banta hai?",
+       "options": [
+        "sookhe aam se",
+        "taaze aam se",
+        "chhilke se"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Aam ko saal bhar rakhne ke 3 tarike likho.",
+       "a": "Achar, murabba, amchur."
+      },
+      {
+       "q": "Achar ko dhoop me kyun rakhte hain?",
+       "a": "Nami khatam hoti hai, isliye kharab nahi hota."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne ghar me bani ek cheez ka tarika 5 line me likho (jo saal bhar chalti hai).",
+       "a": "Apne shabdon me likho: Aam garmi ka phal hai. Log unhe achar, murabba aur amchur bana kar rakhte hain. Achar me tel, namak aur masala daalne se kharab hone wale bacteria nahi lagte."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mausam ke phal mausam me khao; bacha hua hissa surakshit tarike se rakho."
+  }
+ ]
+}

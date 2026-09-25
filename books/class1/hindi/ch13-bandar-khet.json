@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Bandar Gaya Khet Me Bhaag (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Bandar Gaya Khet Me Bhaag (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bandar Gaya Khet Me Bhaag (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-monkey.jpg",
+   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bandar ________ (field) me bhaagta hai.",
+     "a": "khet"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: kheti, mehnat aur hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bandar khet (field) me bhaagta hai."
+  },
+  {
+   "type": "p",
+   "text": "Khet me sabziyan aur fasal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Bandar ki shararat (mischief) - hasya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kisan (farmer) ka kaam aur mehnat."
+  },
+  {
+   "type": "p",
+   "text": "Bandar ki shararat (mischief) - hasya."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: kheti, mehnat aur hasya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Khet",
+     "field"
+    ],
+    [
+     "Fasal",
+     "crop"
+    ],
+    [
+     "Shararat",
+     "mischief"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Khet me kya ugaate hain?",
+    "Kisan kya karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Veggie list",
+   "text": "Ghar ki 5 sabziyan dekho aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "khet",
+    "fasal",
+    "kisan",
+    "sabzi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Bandar khet (field) me bhaagta hai. Khet me sabziyan aur fasal."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Bandar khet (field) me bhaagta hai. Khet me sabziyan aur fasal."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Bandar khet (field) me bhaagta hai. Khet me sabziyan aur fasal."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: sabziyon ke naam likho."
+  }
+ ]
+}

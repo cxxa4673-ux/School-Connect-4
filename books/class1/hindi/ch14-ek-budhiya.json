@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 14,
+  "chapterTitle": "Ek Budhiya (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Ek Budhiya (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek Budhiya (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ (old woman) ki kahani.",
+     "a": "budhiya"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bado ka samman aur madad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek budhiya (old woman) ki kahani."
+  },
+  {
+   "type": "p",
+   "text": "Budhiya ka kaam aur uski samajhdari."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bado ki ________ karna hamara kartavya.",
+     "a": "madad"
+    },
+    {
+     "q": "Sahi ya galat batao: Budhiya ka kaam aur uski samajhdari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bado ki madad karna hamara kartavya."
+  },
+  {
+   "type": "p",
+   "text": "Kahani me hasya aur seekh."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bado ka samman aur madad."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Budhiya",
+     "old woman"
+    ],
+    [
+     "Samajhdari",
+     "wisdom"
+    ],
+    [
+     "Madad",
+     "help"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Budhiya kya karti thi?",
+    "Budhiya ki madad kaise karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Help elder",
+   "text": "Ghar ke kisi bade ki madad karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "budhiya",
+    "samman",
+    "madad",
+    "hasi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Ek budhiya (old woman) ki kahani. Budhiya ka kaam aur uski samajhdari."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Ek budhiya (old woman) ki kahani. Budhiya ka kaam aur uski samajhdari."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Ek budhiya (old woman) ki kahani. Budhiya ka kaam aur uski samajhdari."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: ghar ke bado ke naam likho."
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 8,
+  "chapterTitle": "Pashyata Konamaishanyam Bharatam Manoharam (Ishanya Bharat)",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Pashyata Konamaishanyam Bharatam Manoharam (Ishanya Bharat)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pashyata Konamaishanyam Bharatam Manoharam (Ishanya Bharat) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ishanya Bharat ki ________ - pahad, jharne aur jangal.",
+     "a": "sundarta"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bhoogol, sanskriti aur gaurav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Pashyata konam aishanyam\" - ishanya (north-east) kon dekho."
+  },
+  {
+   "type": "p",
+   "text": "Ishanya Bharat ki sundarta - pahad, jharne aur jangal."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Wahan ki ________ aur tyohaar.",
+     "a": "sanskriti"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat ki vividhata hamari pehchaan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Wahan ki sanskriti aur tyohaar."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - konam (kon), aishanyam (ishanya), manoharam (manohar)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki vividhata hamari pehchaan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bhoogol, sanskriti aur gaurav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "pashyata",
+     "dekho"
+    ],
+    [
+     "konam",
+     "kon"
+    ],
+    [
+     "aishanyam",
+     "ishanya"
+    ],
+    [
+     "manoharam",
+     "manohar"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ishanya kon kya hai?",
+    "Wahan kya-kya hai?",
+    "Bharat ki vividhata par 3 line likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Region list",
+   "text": "Bharat ke 4 kon likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aishanyam",
+    "konam",
+    "manoharam",
+    "prakritih"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "aishanyam ka matlab kya hai?",
+       "options": [
+        "aishanyam - ishanya",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Pashyata konam aishanyam\" - ishanya (north-east) kon dekho. Ishanya Bharat ki sundarta - pahad, jharne aur jangal."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Pashyata konam aishanyam\" - ishanya (north-east) kon dekho. Ishanya Bharat ki sundarta - pahad, jharne aur jangal."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: \"Pashyata konam aishanyam\" - ishanya (north-east) kon dekho. Ishanya Bharat ki sundarta - pahad, jharne aur jangal."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Pashyata konam aishanyam\" - ishanya (north-east) kon dekho. Ishanya Bharat ki sundarta - pahad, jharne aur jangal."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: bhoogol ke shabd likho - kon ke naam."
+  }
+ ]
+}

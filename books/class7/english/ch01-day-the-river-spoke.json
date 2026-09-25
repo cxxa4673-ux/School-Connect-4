@@ -1,0 +1,168 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "The Day the River Spoke (Unit 1: Learning Together)",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Day the River Spoke (Unit 1: Learning Together)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nadi ne baat ki - aur gaon walon ne suni!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________, factory water and garbage floated in it.",
+     "a": "Plastic"
+    },
+    {
+     "q": "Sahi ya galat batao: On the first rainy day, they all heard it - the river was singing again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "In a small town, the river had become dirty. Plastic, factory water and garbage floated in it."
+  },
+  {
+   "type": "p",
+   "text": "One morning the children found the river making no sound at all - no fish, no frogs, no birds."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One morning the children found the ________ making no sound at all - no fish, no frogs, no birds.",
+     "a": "river"
+    },
+    {
+     "q": "Sahi ya galat batao: Slowly the factory put a cleaning plant, the garbage stopped and the fish came back.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"The river has stopped speaking to us,\" said old Bhola. \"Now we must speak for it.\""
+  },
+  {
+   "type": "p",
+   "text": "The children wrote letters to the mayor, cleaned the bank on Sundays and made posters."
+  },
+  {
+   "type": "p",
+   "text": "Slowly the factory put a cleaning plant, the garbage stopped and the fish came back."
+  },
+  {
+   "type": "p",
+   "text": "On the first rainy day, they all heard it - the river was singing again."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nadi chup kyun ho gayi thi?",
+    "Bachchon ne kya kiya?",
+    "Bhola ne kya kaha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Adopt a water body",
+   "text": "Apne ilaake ke talaab/nadi ke liye 5 sudhaar ke sujhav likho aur ek saaf safai din plan karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "river",
+    "pollution",
+    "petition",
+    "restore"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The river became ___",
+       "options": [
+        "dirty and silent",
+        "wider",
+        "dry"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Children wrote letters to the ___",
+       "options": [
+        "mayor",
+        "teacher",
+        "shopkeeper"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In the end the river was ___",
+       "options": [
+        "singing again",
+        "gone",
+        "still dirty"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Why did the children act?",
+       "a": "Because the river was dying and could not speak for itself."
+      },
+      {
+       "q": "What is the message?",
+       "a": "Everyone can act together to save nature."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write 5 lines on how your class can help clean a nearby pond or river.",
+       "a": "Apne shabdon me likho: In a small town, the river had become dirty. Plastic, factory water and garbage floated in it. One morning the children found the river making no sound at all - no fish, no frogs, no birds."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Nadi bol na sake to hum uski awaaz bane - act together."
+  }
+ ]
+}

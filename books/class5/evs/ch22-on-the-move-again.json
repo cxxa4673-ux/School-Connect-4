@@ -1,0 +1,156 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 22,
+  "chapterTitle": "On the Move Again",
+  "level": "primary"
+ },
+ "chapterNo": 22,
+ "chapterTitle": "On the Move Again",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bade ________ me kaam khatam ho gaya to unhe naya shehar jana pada.",
+     "a": "karkhane"
+    },
+    {
+     "q": "Sahi ya galat batao: Naye jagah jaane par bachchon ko dosti todni padti hai aur nayi bhasha seekhni padti hai - ye mushkil hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Ek parivaar jise baar-baar jagah badalni padti hai - kyun?"
+  },
+  {
+   "type": "p",
+   "text": "Kuch parivaar ghoomnus (migratory) hote hain - kaam ke liye ek jagah se doosri jagah jaate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka school bhi badal gaya.",
+     "a": "Bachchon"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bade karkhane me kaam khatam ho gaya to unhe naya shehar jana pada. Bachchon ka school bhi badal gaya."
+  },
+  {
+   "type": "p",
+   "text": "Kuch gaon walon ne milkar apna kaam shuru kiya - ab wo shehar nahi chhodte."
+  },
+  {
+   "type": "p",
+   "text": "Naye jagah jaane par bachchon ko dosti todni padti hai aur nayi bhasha seekhni padti hai - ye mushkil hota hai."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghoomnus parivaar kaun hote hain?",
+    "Kaam khatam hone par kya hota hai?",
+    "Naya shehar jaane par bachchon ko kya mushkil hoti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My moves",
+   "text": "Kitni baar tumne ghar/school badla - likho. Kya achha laga, kya mushkil. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ghoomnus (migratory)",
+    "kaam (work)",
+    "dost (friend)",
+    "naya (new)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ghoomnus parivaar kya karte hain?",
+       "options": [
+        "jagah badalte hain",
+        "ek jagah rehte hain",
+        "ghoomte nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Naye shehar me sabse mushkil kya hoti hai?",
+       "options": [
+        "naya school aur bhasha",
+        "khana",
+        "kapde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaon walon ne kya kiya?",
+       "options": [
+        "apna kaam shuru kiya",
+        "shehar chala",
+        "school band"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Migration kya hota hai?",
+       "a": "Kaam ke liye ek jagah se doosri jagah jaana."
+      },
+      {
+       "q": "Naye dost kaise banaate hain?",
+       "a": "Khel me shaamil ho kar, baat karke, madad karke."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Agar tumhe naya school join karna pade to tum kya karoge - 4 line likho.",
+       "a": "Apne shabdon me likho: Kuch parivaar ghoomnus (migratory) hote hain - kaam ke liye ek jagah se doosri jagah jaate hain. Bade karkhane me kaam khatam ho gaya to unhe naya shehar jana pada. Bachchon ka school bhi badal gaya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Nayi jagah nayi shuruat bhi hoti hai - himmat rakho."
+  }
+ ]
+}

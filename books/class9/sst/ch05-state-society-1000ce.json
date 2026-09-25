@@ -1,0 +1,310 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 5,
+  "chapterTitle": "State and Society up to 1000 CE",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "State and Society up to 1000 CE",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rajya, dharm aur samaj - Janpada se Rajputon tak!"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 6ve sadi BCE ke aas-paas ________ bane - Magadha sabse shaktishali.",
+     "a": "mahajanapadas"
+    },
+    {
+     "q": "Table dekhkar batao: Maurya ka shasak kya hai?",
+     "a": "Chandragupta, Ashoka"
+    },
+    {
+     "q": "Sahi ya galat batao: Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Maurya samrajya (321 BCE) - Chandragupta Maurya, Chanakya (Kautilya) aur Arthashastra; Ashoka ka dhamma."
+  },
+  {
+   "type": "p",
+   "text": "Ashoka ke stambh aur shilalekh (edicts) - samajik aur dharmik sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Gupta daur (4th-6th sadi CE) - vigyan, kala aur saahitya ka swarn yug; Aryabhatta, Kalidasa."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Maurya samrajya (321 BCE) - Chandragupta Maurya, Chanakya (Kautilya) aur ________; Ashoka ka dhamma.",
+     "a": "Arthashastra"
+    },
+    {
+     "q": "Sahi ya galat batao: Samaj me varna vyavastha thi; vyapari, kisan, shilpi aur shudra - sab apne kaam me lage the.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dakshin Bharat me Chola, Pallava, Chalukya - mandir kala aur samudri vyapar."
+  },
+  {
+   "type": "p",
+   "text": "Rajput raajvansh (8ve-12ve sadi) - kila, samanta (feudal) vyavastha aur kala."
+  },
+  {
+   "type": "p",
+   "text": "Samaj me varna vyavastha thi; vyapari, kisan, shilpi aur shudra - sab apne kaam me lage the."
+  },
+  {
+   "type": "p",
+   "text": "Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Daur",
+    "Shasak",
+    "Khaas kaam"
+   ],
+   "rows": [
+    [
+     "Maurya",
+     "Chandragupta, Ashoka",
+     "Arthashastra, dhamma"
+    ],
+    [
+     "Gupta",
+     "Samudragupta, Chandragupta II",
+     "vigyan-kala"
+    ],
+    [
+     "Chola",
+     "Rajaraja, Rajendra",
+     "mandir, samudri vyapar"
+    ],
+    [
+     "Rajput",
+     "Prithviraj Chauhan",
+     "kile, kala"
+    ]
+   ],
+   "widths": [
+    130,
+    200,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Maurya samrajya ke 2 shasak likho.",
+    "Ashoka ka dhamma kya tha?",
+    "Nalanda ka mahatva kya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Edict reading",
+   "text": "Ashoka ke ek shilalekh ka saral matlab likho (jaise \"sab jeevon par daya\"). Kaun sa sandesh aaj bhi kaam ka hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mahajanapada",
+    "Maurya",
+    "Gupta",
+    "Chola",
+    "dhamma"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Arthashastra kisne likhi?",
+       "options": [
+        "Kautilya",
+        "Ashoka",
+        "Kalidasa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Swarn yug kis daur ka?",
+       "options": [
+        "Gupta",
+        "Maurya",
+        "Rajput"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nalanda kya tha?",
+       "options": [
+        "vishwavidyalaya",
+        "kila",
+        "bandargah"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chola kahan ke shasak?",
+       "options": [
+        "dakshin Bharat",
+        "uttar Bharat",
+        "pashchim"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): 6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali.\nKaaran (R): Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Maurya samrajya (321 BCE) - Chandragupta Maurya, Chanakya (Kautilya) aur Arthashastra; Ashoka ka dhamma.\nKaaran (R): Samaj me varna vyavastha thi; vyapari, kisan, shilpi aur shudra - sab apne kaam me lage the.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ashoka ke stambh aur shilalekh (edicts) - samajik aur dharmik sandesh.\nKaaran (R): Gupta daur (4th-6th sadi CE) - vigyan, kala aur saahitya ka swarn yug; Aryabhatta, Kalidasa.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ashoka ke stambh par kya likha hai?",
+       "a": "Shilalekh/dhamma ke sandesh."
+      },
+      {
+       "q": "Rajaraja Chola ne kya banwaya?",
+       "a": "Brihadeeswarar mandir, Thanjavur."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Maurya aur Gupta daur ke 4-4 yogdaan likho.",
+       "a": "Maurya ka arth: Chandragupta, Ashoka."
+      },
+      {
+       "q": "Prachin Bharat me samaj ke 4 samooh likho aur unke kaam.",
+       "a": "Brahmin, kshatriya, vaishya, shudra - kaam ke saath."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: State and Society up to 1000 CE",
+       "passage": "6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali. Maurya samrajya (321 BCE) - Chandragupta Maurya, Chanakya (Kautilya) aur Arthashastra; Ashoka ka dhamma.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"Maurya\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: 6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the.",
+         "a": "Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Maurya ke liye kya diya gaya hai?",
+         "a": "Chandragupta, Ashoka"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Rajya badalte rahe, parampara chalti rahi."
+  }
+ ]
+}

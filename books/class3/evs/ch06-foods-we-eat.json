@@ -1,0 +1,157 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 6,
+  "chapterTitle": "Foods We Eat",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Foods We Eat",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kisi ke ghar me idli, kisi ke ghar me roti, kisi ke ghar me chawal - sab ka khaana alag!"
+  },
+  {
+   "type": "p",
+   "text": "Bharat me har rajya ka khaana alag hai. Khaana hamare shareer ko urja (energy) deta hai, bada karta hai aur bimari se bachata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khaane ka prakaar",
+    "Udaharan",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Anaj (grains)",
+     "chawal, gehu, bajra",
+     "urja"
+    ],
+    [
+     "Dal (pulses)",
+     "moong, chana",
+     "taakat"
+    ],
+    [
+     "Sabzi-phal",
+     "aalu, paalak, aam",
+     "vitamin"
+    ],
+    [
+     "Doodh",
+     "doodh, dahi, paneer",
+     "haddi"
+    ],
+    [
+     "Tel-ghee",
+     "sarson tel, ghee",
+     "energy + garam"
+    ]
+   ],
+   "widths": [
+    150,
+    190,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhara favourite khaana kya hai?",
+    "Khaana kyun zaroori hai?",
+    "Kaun sa khaana taakat deta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Khaana diary",
+   "text": "Ek din ka khaana likho - subah, dopahar, shaam, raat. Phir dekho kitne tarah ka khaana khaya (anaj, dal, sabzi, doodh, phal)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "khaana (food)",
+    "anaj (grain)",
+    "dal",
+    "sabzi",
+    "poshan (nutrition)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Khaana humein kya deta hai?",
+       "options": [
+        "urja",
+        "neend",
+        "kapde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Doodh se kya mazboot hota hai?",
+       "options": [
+        "haddi aur daant",
+        "baal",
+        "nakhun"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me khaana kaisa hai?",
+       "options": [
+        "har rajya me alag",
+        "sab jagah ek",
+        "sirf ek prakaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do anaj ke naam likho.",
+       "a": "Chawal aur gehu."
+      },
+      {
+       "q": "Ek sabzi batao jo hara ho.",
+       "a": "Paalak (ya bhindi, lauki)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne rajya ka ek mashhoor khaana likho aur batao wo kaise banta hai.",
+       "a": "Apne shabdon me likho: Bharat me har rajya ka khaana alag hai. Khaana hamare shareer ko urja (energy) deta hai, bada karta hai aur bimari se bachata hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har tarah ka khaana khao - sirf mithaiyaan nahi, sabzi bhi."
+  }
+ ]
+}

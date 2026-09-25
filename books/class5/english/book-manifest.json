@@ -1,0 +1,35 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "tagline": "Kahaniyan, kavitayein aur achhe sawaal - Marigold 5 ke vishayon par apni writing",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class5/english/ch01-ice-cream-man.json",
+  "/home/user/School-Connect-4/books/class5/english/ch02-wonderful-waste.json",
+  "/home/user/School-Connect-4/books/class5/english/ch03-teamwork.json",
+  "/home/user/School-Connect-4/books/class5/english/ch04-flying-together.json",
+  "/home/user/School-Connect-4/books/class5/english/ch05-my-shadow.json",
+  "/home/user/School-Connect-4/books/class5/english/ch06-robinson-crusoe.json",
+  "/home/user/School-Connect-4/books/class5/english/ch07-crying.json",
+  "/home/user/School-Connect-4/books/class5/english/ch08-my-elder-brother.json",
+  "/home/user/School-Connect-4/books/class5/english/ch09-the-lazy-frog.json",
+  "/home/user/School-Connect-4/books/class5/english/ch10-rip-van-winkle.json",
+  "/home/user/School-Connect-4/books/class5/english/ch11-class-discussion.json",
+  "/home/user/School-Connect-4/books/class5/english/ch12-the-talkative-barber.json",
+  "/home/user/School-Connect-4/books/class5/english/ch13-topsy-turvy-land.json",
+  "/home/user/School-Connect-4/books/class5/english/ch14-gullivers-travels.json",
+  "/home/user/School-Connect-4/books/class5/english/ch15-nobodys-friend.json",
+  "/home/user/School-Connect-4/books/class5/english/ch16-the-little-bully.json",
+  "/home/user/School-Connect-4/books/class5/english/ch17-sing-a-song-of-people.json",
+  "/home/user/School-Connect-4/books/class5/english/ch18-around-the-world.json",
+  "/home/user/School-Connect-4/books/class5/english/ch19-malu-bhalu.json",
+  "/home/user/School-Connect-4/books/class5/english/ch20-who-will-be-ningthou.json"
+ ],
+ "coverArt": "books/assets/class1-english-cover.jpg",
+ "howToUse": "Pehle kahani/kavita padho, phir \"New words\" ka matlab samjho. Bich ke sawaal (Socho aur batao) zor se jawab do, phir Abhyas likho. Activity har hafte karo - bolne aur likhne ki practice ban jayegi."
+}

@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Man Ke Bhole-bhale Baadal (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Man Ke Bhole-bhale Baadal (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Man Ke Bhole-bhale Baadal (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kavita me kavi ________ se baat karta hai - jaise wo dost hon.",
+     "a": "baadalon"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me tukkant (rhyme) hai - \"baadal\", \"jhuk kar\", \"muskura kar\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavita me kavi baadalon se baat karta hai - jaise wo dost hon."
+  },
+  {
+   "type": "p",
+   "text": "Baadal mausam ke saath rang badalte hain - safed, kaale, nile."
+  },
+  {
+   "type": "p",
+   "text": "Baadal baras kar dharti ko hara bhara banate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Baadal mausam ke saath rang ________ hain - safed, kaale, nile.",
+     "a": "badalte"
+    },
+    {
+     "q": "Sahi ya galat batao: Prakriti ke saath pyaar aur kalpana (imagination) ka sandesh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bachche baadalon me aakaar (shapes) dekhte hain - haathi, ghoda, pahad."
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehta hai baadal \"bhole-bhale\" hain - kisi ka bura nahi chahte."
+  },
+  {
+   "type": "p",
+   "text": "Prakriti ke saath pyaar aur kalpana (imagination) ka sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me tukkant (rhyme) hai - \"baadal\", \"jhuk kar\", \"muskura kar\"."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bhole-bhale",
+     "saral aur masoom"
+    ],
+    [
+     "Kalpana",
+     "mann me banaya chitr"
+    ],
+    [
+     "Barasna",
+     "paani girna"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Baadal kis tarah rang badalte hain?",
+    "Baadalon me tumne kya-kya aakaar dekhe?",
+    "Kavita ka mool bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cloud watch",
+   "text": "Aakash me 10 minute baadal dekho - 5 aakaar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "baadal",
+    "barish",
+    "kalpana",
+    "dharti",
+    "mausam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Baadal kaisa rang dikhate hain?",
+       "options": [
+        "safed aur kaale",
+        "sirf laal",
+        "sirf peela"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Bhole-bhale\" ka matlab?",
+       "options": [
+        "saral aur masoom",
+        "tez",
+        "bura"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Baadal baras kar kya karte hain?",
+       "options": [
+        "dharti hariyali",
+        "mitti sookhi",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kavi baadalon ko kya kehte hain?",
+       "a": "Bhole-bhale dost."
+      },
+      {
+       "q": "Baadal kis mausam me aate hain?",
+       "a": "Barish ke mausam me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Baadalon ka varnan apne shabdon me likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Prakriti ke saath pyaar par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek baadal ka chitr banao aur usme tumhe kya dikha wo likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita zor se padho - tukkant (rhyme) sun kar yaad rehti hai."
+  }
+ ]
+}

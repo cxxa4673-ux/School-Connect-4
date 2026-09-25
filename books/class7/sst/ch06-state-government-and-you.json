@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Social Science",
+  "chapterNo": 6,
+  "chapterTitle": "The State, the Government, and You",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "The State, the Government, and You",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sarkar kaam kaise karti hai - aur tumahara role kya hai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me adhikar baante hue hain.",
+     "a": "Samvidhaan"
+    },
+    {
+     "q": "Table dekhkar batao: Vidhanika ka kaam kya hai?",
+     "a": "kayde banana"
+    },
+    {
+     "q": "Sahi ya galat batao: Sarkar ki yojanayein - MGNREGA (rozgar), Swachh Bharat, Sudakshya/PM Awas, RTE (shiksha ka adhikar).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sarkar ke teen star: kendra (Union), rajya (State) aur sthanik (Local). Samvidhaan me adhikar baante hue hain."
+  },
+  {
+   "type": "p",
+   "text": "Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur nyaypalika (nyay karti)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur ________ (nyay karti).",
+     "a": "nyaypalika"
+    },
+    {
+     "q": "Sahi ya galat batao: Nagrik ke kartavya: kayde maanna, kar bharna, safai rakhna, sabka aadar karna, vaatavaran bachana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vidhanika me Sansad (Lok Sabha + Rajya Sabha) aur Vidhan Sabha hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Chunav me 18 saal se upar ke nagrik vote de sakte hain. Vote hamara sabse bada adhikar hai."
+  },
+  {
+   "type": "p",
+   "text": "Nagrik ke kartavya: kayde maanna, kar bharna, safai rakhna, sabka aadar karna, vaatavaran bachana."
+  },
+  {
+   "type": "p",
+   "text": "Sarkar ki yojanayein - MGNREGA (rozgar), Swachh Bharat, Sudakshya/PM Awas, RTE (shiksha ka adhikar)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Star/Ang",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Vidhanika",
+     "kayde banana"
+    ],
+    [
+     "Kriyatmak",
+     "kayde laagu karna"
+    ],
+    [
+     "Nyaypalika",
+     "nyay karna"
+    ],
+    [
+     "Chunav",
+     "nagrik ka vote"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sarkar ke teen ang kaun-kaun se hain?",
+    "Vote dene ki umar kitni hai?",
+    "Nagrik ke 3 kartavya likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My rights & duties",
+   "text": "Apne 5 adhikar aur 5 kartavya likho (jaise shiksha ka adhikar, safai ki zimmedari)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sarkar (government)",
+    "samvidhaan",
+    "adhikar (rights)",
+    "kartavya (duties)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kayde kaun banata hai?",
+       "options": [
+        "vidhanika",
+        "nyaypalika",
+        "kriyatmak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vote dene ki umar?",
+       "options": [
+        "18 saal",
+        "21 saal",
+        "16 saal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "RTE kis baare me hai?",
+       "options": [
+        "shiksha ka adhikar",
+        "sadak",
+        "bijli"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Sansad ke do sadan ke naam likho.",
+       "a": "Lok Sabha aur Rajya Sabha."
+      },
+      {
+       "q": "Nagrik ka ek bada kartavya likho.",
+       "a": "Kayde maanna / safai rakhna / kar bharna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Mera adhikar, mera kartavya\" par 5 line likho.",
+       "a": "Apne shabdon me likho: Sarkar ke teen star: kendra (Union), rajya (State) aur sthanik (Local). Samvidhaan me adhikar baante hue hain. Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur nyaypalika (nyay karti)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Adhikar aur kartavya - dono ek saath chalte hain."
+  }
+ ]
+}

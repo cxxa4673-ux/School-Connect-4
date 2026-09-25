@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 14,
+  "chapterTitle": "Basva's Farm",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Basva's Farm",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ hone par fasal usti hai.",
+     "a": "Baarish"
+    },
+    {
+     "q": "Table dekhkar batao: Hal chalana ka samay kya hai?",
+     "a": "March-April"
+    },
+    {
+     "q": "Sahi ya galat batao: Fasal taiyaar hone par kaati jaati hai aur mandi me bechi jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Basva ke khet - hal, beej, paani aur mehnat!"
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-pets-farm.jpg",
+   "caption": "Ghar ke janvar - gaay, bakri aur murge.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Basva nirai karta hai (ghaas ________ hai).",
+     "a": "nikalta"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Basva ke papa kisan hain. Wo basant me hal chalate hain aur beej bote hain."
+  },
+  {
+   "type": "p",
+   "text": "Baarish hone par fasal usti hai. Basva nirai karta hai (ghaas nikalta hai)."
+  },
+  {
+   "type": "p",
+   "text": "Fasal taiyaar hone par kaati jaati hai aur mandi me bechi jaati hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Samay"
+   ],
+   "rows": [
+    [
+     "Hal chalana",
+     "March-April"
+    ],
+    [
+     "Beej bona",
+     "May-June"
+    ],
+    [
+     "Nirai",
+     "July"
+    ],
+    [
+     "Katai",
+     "September-October"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Basva ke papa kya ugate hain?",
+    "Nirai kya hota hai?",
+    "Fasal kaati ke baad kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera paudha",
+   "text": "Ek chana ya moong bhigokar geeli ruii me rakho. 5 din tak roz paani do aur likho kya-kya badla."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kisan (farmer)",
+    "fasal (crop)",
+    "beej (seed)",
+    "katai (harvest)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Basva ke papa kya kaam karte hain?",
+       "options": [
+        "kheti",
+        "dukan",
+        "bijli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nirai ka matlab?",
+       "options": [
+        "ghaas nikalna",
+        "paani dena",
+        "fasal katna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fasal kahan bechi jaati hai?",
+       "options": [
+        "mandi",
+        "school",
+        "ghar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Fasal ugne ke liye kya-kya chahiye?",
+       "a": "Beej, paani, dhoop, mitti."
+      },
+      {
+       "q": "Kisan kaam kis mahine shuru hota hai?",
+       "a": "Basant me (March-April)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Basva ke din ka table banao - subah, dopahar, shaam.",
+       "a": "Apne shabdon me likho: Basva ke papa kisan hain. Wo basant me hal chalate hain aur beej bote hain. Baarish hone par fasal usti hai. Basva nirai karta hai (ghaas nikalta hai)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kisan ki mehnat se humein khaana milta hai - uski izzat karo."
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "Follow That Dream | Believe in Yourself",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Follow That Dream | Believe in Yourself",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 8"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ladka Rakesh bade shahar me sapna lekar aaya - ________ banna tha, par fees nahi thi.",
+     "a": "engineer"
+    },
+    {
+     "q": "Sahi ya galat batao: POEM - \"Believe in Yourself\": Andar ki awaaz suno, baar baar koshish karo; girna bura nahi - uthna zaroori hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi."
+  },
+  {
+   "type": "p",
+   "text": "Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Usne ________ par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya.",
+     "a": "dukaan"
+    },
+    {
+     "q": "Sahi ya galat batao: Usne seekha - sabse bada sahara apna vishwas hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kuch log hansa karte - \"Tum nahi kar paoge.\" Usne kaha - \"Main koshish karta rahunga.\""
+  },
+  {
+   "type": "p",
+   "text": "Chaar saal baad wo scholarship se college pahuncha - aur aage chalkar adhyapak bana."
+  },
+  {
+   "type": "p",
+   "text": "Usne seekha - sabse bada sahara apna vishwas hota hai."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Believe in Yourself\": Andar ki awaaz suno, baar baar koshish karo; girna bura nahi - uthna zaroori hai. Saar: khud par vishwas rakho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "perseverance",
+     "zidd, lagatar koshish"
+    ],
+    [
+     "self-belief",
+     "atm-vishwas"
+    ],
+    [
+     "believe",
+     "vishwas karna"
+    ],
+    [
+     "goal",
+     "lakshya"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rakesh ka sapna kya tha?",
+    "Logon ne kya kaha?",
+    "Kavita ka saar kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Goal card",
+   "text": "Apna 1 mahine ka lakshya likho aur roz ka chhota kadam likho. 5 din tak follow karo aur likho kya hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dream",
+    "self-belief",
+    "perseverance",
+    "goal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rakesh kya banna chahta tha?",
+       "options": [
+        "engineer",
+        "daktar",
+        "shikshak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fees ke liye usne kya kiya?",
+       "options": [
+        "dukaan par kaam",
+        "chhod diya",
+        "udhaar liya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka saar?",
+       "options": [
+        "atm-vishwas",
+        "paisa",
+        "naseeb"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi.\nKaaran (R): Usne seekha - sabse bada sahara apna vishwas hota hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya.\nKaaran (R): POEM - \"Believe in Yourself\": Andar ki awaaz suno, baar baar koshish karo; girna bura nahi - uthna zaroori hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Perseverance\" ka matlab likho.",
+       "a": "Lagatar koshish, zidd."
+      },
+      {
+       "q": "Rakesh aage adhyapak kaise bana?",
+       "a": "Mehnat aur padhai se."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Girna bura nahi, uthna zaroori\" - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
+      },
+      {
+       "q": "Apni 8 line ki \"Khud par vishwas\" kavita likho.",
+       "a": "Apne shabdon me likho: Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Follow That Dream | Believe in Yourself",
+       "passage": "Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: POEM - \"Believe in Yourself\": Andar ki awaaz suno, baar baar koshish karo; girna bura nahi",
+         "a": "POEM - \"Believe in Yourself\": Andar ki awaaz suno, baar baar koshish karo; girna bura nahi - uthna zaroori hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: perseverance ke liye kya diya gaya hai?",
+         "a": "zidd, lagatar koshish"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Khud par vishwas - sabse bada sahara."
+  }
+ ]
+}

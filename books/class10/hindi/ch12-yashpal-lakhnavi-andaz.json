@@ -1,0 +1,279 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Yashpal - Lakhnavi Andaz",
+  "level": "secondary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Yashpal - Lakhnavi Andaz",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Yashpal - Lakhnavi Andaz - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (14); Vyakaran (16); Pathya-pustak (30); Lekhan (20)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Rachna (lekhan) me sanket binduon ko kram me jodo - anuchhed ki ek hi disha rakhna.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yashpal ki kahani - ________ andaaz (style).",
+     "a": "Lakhnavi"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: vyang, bhasha aur samaj.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Yashpal ki kahani - Lakhnavi andaaz (style)."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha ki chanchalata aur hasya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bhasha ki ________ aur hasya.",
+     "a": "chanchalata"
+    },
+    {
+     "q": "Sahi ya galat batao: Vyang se samaj ki kamzoriyan ubharti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Fauji (army) aur samaj ka vyang."
+  },
+  {
+   "type": "p",
+   "text": "Lakhnau ki sanskriti ka chitr."
+  },
+  {
+   "type": "p",
+   "text": "Vyang se samaj ki kamzoriyan ubharti hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: vyang, bhasha aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Andaz",
+     "style"
+    ],
+    [
+     "Vyang",
+     "satire"
+    ],
+    [
+     "Chanchalata",
+     "playfulness"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lakhnavi andaaz kya hai?",
+    "Vyang kis par?",
+    "Bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Satire watch",
+   "text": "Ek vyang wala kissa likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "yashpal",
+    "lakhnau",
+    "vyang",
+    "bhasha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Yashpal ki kahani - Lakhnavi andaaz (style)",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Bhasha ki chanchalata aur hasya",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Yashpal ki kahani - Lakhnavi andaaz (style).\nKaaran (R): Vishay: vyang, bhasha aur samaj.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vyang se samaj ki kamzoriyan ubharti hain.\nKaaran (R): Yashpal ki kahani - Lakhnavi andaaz (style).",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhasha ki chanchalata aur hasya.\nKaaran (R): Fauji (army) aur samaj ka vyang.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Yashpal ki kahani - Lakhnavi andaaz (style). Bhasha ki chanchalata aur hasya."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Yashpal ki kahani - Lakhnavi andaaz (style). Bhasha ki chanchalata aur hasya."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Yashpal ki kahani - Lakhnavi andaaz (style). Bhasha ki chanchalata aur hasya."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Yashpal - Lakhnavi Andaz",
+       "passage": "Yashpal ki kahani - Lakhnavi andaaz (style). Bhasha ki chanchalata aur hasya.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"yashpal\" shabd ka arth apne shabdon me likho.",
+         "a": "Yashpal ki kahani - Lakhnavi andaaz (style)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: vyang, bhasha aur samaj.",
+         "a": "Vishay: vyang, bhasha aur samaj."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Andaz ke liye kya diya gaya hai?",
+         "a": "style"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vyang ka lakshya aur hasya ka swar likho."
+  }
+ ]
+}

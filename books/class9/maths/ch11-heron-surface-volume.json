@@ -1,0 +1,307 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Heron's Formula, Surface Area and Volume",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Heron's Formula, Surface Area and Volume",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tribhuj ka area bina unchai, aur thos (solid) ka kshetrafal-volume."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ (1); B - very short (2); C - short (3); D - long (5)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Har numerical me \"Diya hai / Nikalna hai / Hal\" likhna - step marking milti hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________'s formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap).",
+     "a": "Heron"
+    },
+    {
+     "q": "Table dekhkar batao: Ghan ka aayatan kya hai?",
+     "a": "a^3"
+    },
+    {
+     "q": "Sahi ya galat batao: Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap)."
+  },
+  {
+   "type": "p",
+   "text": "Formula tab kaam aata hai jab teen bhujayein malum ho aur unchai nahi."
+  },
+  {
+   "type": "p",
+   "text": "Ghan (cube): aayatan = a^3, prishth (surface) = 6a^2."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Formula tab kaam aata hai jab teen ________ malum ho aur unchai nahi.",
+     "a": "bhujayein"
+    },
+    {
+     "q": "Sahi ya galat batao: Belan (cylinder): aayatan = pi r^2 h, vakr prishth = 2 pi r h.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ghanabh (cuboid): aayatan = l x b x h, prishth = 2(lb + bh + hl)."
+  },
+  {
+   "type": "p",
+   "text": "Belan (cylinder): aayatan = pi r^2 h, vakr prishth = 2 pi r h."
+  },
+  {
+   "type": "p",
+   "text": "Shanku (cone): aayatan = (1/3) pi r^2 h, vakr prishth = pi r l (l = slant height)."
+  },
+  {
+   "type": "p",
+   "text": "Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Bhujayein 13, 14, 15 wale tribhuj ka area nikaalo.",
+   "text": "s = (13+14+15)/2 = 21; area = sqrt(21 x 8 x 7 x 6) = sqrt(7056) = 84 square units."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakriti",
+    "Aayatan",
+    "Prishth"
+   ],
+   "rows": [
+    [
+     "Ghan",
+     "a^3",
+     "6a^2"
+    ],
+    [
+     "Ghanabh",
+     "l b h",
+     "2(lb+bh+hl)"
+    ],
+    [
+     "Belan",
+     "pi r^2 h",
+     "2 pi r h"
+    ],
+    [
+     "Gola",
+     "(4/3) pi r^3",
+     "4 pi r^2"
+    ]
+   ],
+   "widths": [
+    140,
+    165,
+    178
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Heron formula me s kya hai?",
+    "Gola ka aayatan sutra likho?",
+    "Belan ka vakr prishth?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Measure and calculate",
+   "text": "Ghar ke ek dabbe (cuboid) ki lambai-chaudai-unchai naapo aur aayatan nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Heron",
+    "ardh-parimap",
+    "aayatan",
+    "prishth",
+    "vakr prishth"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "s ka sutra?",
+       "options": [
+        "(a+b+c)/2",
+        "a+b+c",
+        "abc/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gola ka prishth?",
+       "options": [
+        "4 pi r^2",
+        "2 pi r^2",
+        "pi r^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhujayein 3, 4, 5 - area?",
+       "options": [
+        "6",
+        "12",
+        "8"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap).\nKaaran (R): Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Formula tab kaam aata hai jab teen bhujayein malum ho aur unchai nahi.\nKaaran (R): Belan (cylinder): aayatan = pi r^2 h, vakr prishth = 2 pi r h.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ghan (cube): aayatan = a^3, prishth (surface) = 6a^2.\nKaaran (R): Ghanabh (cuboid): aayatan = l x b x h, prishth = 2(lb + bh + hl).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ghanabh ka aayatan likho.",
+       "a": "l x b x h."
+      },
+      {
+       "q": "Shanku ka aayatan likho.",
+       "a": "(1/3) pi r^2 h."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bhujayein 9, 12, 15 ka area Heron se nikaalo.",
+       "a": "s = 18; area = sqrt(18 x 9 x 6 x 3) = sqrt(2916) = 54."
+      },
+      {
+       "q": "Ek belan ki trijya 7 cm aur unchai 10 cm - aayatan nikaalo (pi = 22/7).",
+       "a": "V = (22/7) x 49 x 10 = 1540 cubic cm."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Heron's Formula, Surface Area and Volume",
+       "passage": "Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap). Formula tab kaam aata hai jab teen bhujayein malum ho aur unchai nahi.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"Heron\" shabd ka arth apne shabdon me likho.",
+         "a": "Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2.",
+         "a": "Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ghan ke liye kya diya gaya hai?",
+         "a": "a^3"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Khet, tanki, pipe - sab me yahi formula lagte hain."
+  }
+ ]
+}

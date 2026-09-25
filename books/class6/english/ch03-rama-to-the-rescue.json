@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Rama to the Rescue",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Rama to the Rescue",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 1 - Fables and Folk Tales"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek gaon me ________ ladka Rama apni dadi ke saath rehta tha.",
+     "a": "chhota"
+    },
+    {
+     "q": "Sahi ya galat batao: Sabak: himmat aur upaay milkar mushkil halaate hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek gaon me chhota ladka Rama apni dadi ke saath rehta tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek din gaon ki bhainsar (buffalo) khet me ghus gayi aur bachchon ko daraane lagi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek din gaon ki bhainsar (buffalo) khet me ghus gayi aur ________ ko daraane lagi.",
+     "a": "bachchon"
+    },
+    {
+     "q": "Sahi ya galat batao: Rama ne kaha - \"Darr se nahi, soch se kaam lo.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gaanw waale dar kar bhaagne lage, par Rama ne himmat se kaam liya - usne sab bachchon ko ek jagah jama kiya."
+  },
+  {
+   "type": "p",
+   "text": "Usne dhol baja kar bhainsar ka dhyan bhatkaya aur usse khet se bahar khada kar diya."
+  },
+  {
+   "type": "p",
+   "text": "Gaon walon ne Rama ki himmat ki tareef ki. Rama ne kaha - \"Darr se nahi, soch se kaam lo.\""
+  },
+  {
+   "type": "p",
+   "text": "Sabak: himmat aur upaay milkar mushkil halaate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "rescue",
+     "bachana"
+    ],
+    [
+     "courage",
+     "himmat"
+    ],
+    [
+     "herd",
+     "jhund"
+    ],
+    [
+     "clever",
+     "chalaak"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rama kaun tha?",
+    "Khatra kya tha?",
+    "Rama ne kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rescue plan",
+   "text": "Ek aapda (aag, baadh, bijli) chuno aur uska 5-step bachav plan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rescue",
+    "courage",
+    "clever",
+    "plan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rama kaun tha?",
+       "options": [
+        "gaon ka ladka",
+        "shikari",
+        "sipahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rama ne kya bajaya?",
+       "options": [
+        "dhol",
+        "bansuri",
+        "ghanti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabak?",
+       "options": [
+        "soch aur himmat",
+        "bhaag jao",
+        "chup raho"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Courage\" ka matlab likho.",
+       "a": "Himmat."
+      },
+      {
+       "q": "Rama ne bachchon ko kya kiya?",
+       "a": "Ek jagah jama kiya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Rama jaisi ek madad ki ghatna apne jeevan se 6 line me likho.",
+       "a": "Apne shabdon me likho: Ek gaon me chhota ladka Rama apni dadi ke saath rehta tha. Ek din gaon ki bhainsar (buffalo) khet me ghus gayi aur bachchon ko daraane lagi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Darr ko soch se haraao."
+  }
+ ]
+}

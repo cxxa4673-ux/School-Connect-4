@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 12,
+  "chapterTitle": "Grassroots Democracy – Part 3: Local Government in Urban Areas",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Grassroots Democracy – Part 3: Local Government in Urban Areas",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Shehar ki sarkar - Nagar Palika aur Mahanagar Nigam!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Shehar ka pramukh Nagar Pramukh/Mayor hota hai aur prabandhan ke liye ________ (IAS) hota hai.",
+     "a": "Commissioner"
+    },
+    {
+     "q": "Table dekhkar batao: Kachra ka kaun dekh sakta hai kya hai?",
+     "a": "Nagar Nigam"
+    },
+    {
+     "q": "Sahi ya galat batao: Nagar Nigam ko property tax aur sarkar se paisa milta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shehar ki sarkar ko Nagar Palika (Municipality) aur bade shehron me Mahanagar Nigam (Municipal Corporation) kehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Iske kaam: safai, paani, sadak, naali, street light, park, market aur building ka permission."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Shehar me waste management ka kaam bada hota hai - \"sudh kachra\" aur \"gila kachra\" alag-alag.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shehar ka pramukh Nagar Pramukh/Mayor hota hai aur prabandhan ke liye Commissioner (IAS) hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Shehar me waste management ka kaam bada hota hai - \"sudh kachra\" aur \"gila kachra\" alag-alag."
+  },
+  {
+   "type": "p",
+   "text": "Nagar Nigam ko property tax aur sarkar se paisa milta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shehar ki samasya",
+    "Kaun dekh sakta hai"
+   ],
+   "rows": [
+    [
+     "Kachra",
+     "Nagar Nigam"
+    ],
+    [
+     "Paani",
+     "Jal Board"
+    ],
+    [
+     "Bijli",
+     "DISCOM"
+    ],
+    [
+     "Sadak",
+     "PWD"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shehar ki sarkar ka kya naam hai?",
+    "Nagarpalika ka kaam kya hai?",
+    "Kachra kaise alag karna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Clean city drive",
+   "text": "Apne shehar/mohalle ke 5 kachra dher likho aur unhe theek karne ka plan banao. Swachhta ke 4 niyam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "municipality",
+    "mayor",
+    "commissioner",
+    "swachhta (cleanliness)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bade shehar ki sarkar?",
+       "options": [
+        "Mahanagar Nigam",
+        "Gram Panchayat",
+        "Sansad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shehar ka pramukh?",
+       "options": [
+        "Mayor",
+        "Sarpanch",
+        "Mukhiya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sudh kachra kis me?",
+       "options": [
+        "neela bin",
+        "hara bin",
+        "koi bhi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nagar Nigam ke 3 kaam likho.",
+       "a": "Safai, paani, sadak/street light."
+      },
+      {
+       "q": "Kachra alag karne ka faayda?",
+       "a": "Recycle karna aur safai rakhna aasan hota hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Mera shehar, meri zimmedari\" par 4 line likho.",
+       "a": "Apne shabdon me likho: Shehar ki sarkar ko Nagar Palika (Municipality) aur bade shehron me Mahanagar Nigam (Municipal Corporation) kehte hain. Iske kaam: safai, paani, sadak, naali, street light, park, market aur building ka permission."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Shehar saaf rakhna sirf sarkar ka kaam nahi - sabka kartavya hai."
+  }
+ ]
+}

@@ -65,6 +65,11 @@
 import { getStorageMode, isFirebaseConfigured, isServerSmsAvailable, isSupabaseConfigured } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
+import {
+  forgetPhoneChallenge,
+  readPhoneChallenge,
+  rememberPhoneChallenge,
+} from '../lib/phoneOtpPending';
 import type { AuthResult } from './authService';
 import {
   // Union of both branches' needs: absorbLoginServerSession + syncServerSession
@@ -288,6 +293,9 @@ export function resetPhoneOtpFlow(): void {
   confirmation = null;
   pendingPhone = null;
   sentVia = null;
+  // The tab-level memory must go with it, or a reset form would still offer the
+  // old number's code step after the next reload.
+  forgetPhoneChallenge();
 }
 
 /** Test seam: drop all module state between cases. */
@@ -318,6 +326,7 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
     if (getStorageMode() === 'local') {
       pendingPhone = phone.value;
       confirmation = null;
+      rememberPhoneChallenge(phone.value, 'local');
       const code = issueLocalCode(`sms:${phone.value}`);
       return {
         ok: true,
@@ -346,6 +355,7 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
       confirmation = await fb.signInWithPhoneNumber(fb.auth, phone.value, built);
       pendingPhone = phone.value;
       sentVia = 'firebase';
+      rememberPhoneChallenge(phone.value, 'firebase');
       return {
         ok: true,
         provider: 'firebase',
@@ -433,6 +443,7 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
       }
       pendingPhone = phone.value;
       sentVia = 'supabase';
+      rememberPhoneChallenge(phone.value, 'supabase');
       return {
         ok: true,
         provider: 'supabase' as const,
@@ -466,6 +477,7 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
       }
       pendingPhone = phone.value;
       sentVia = 'server';
+      rememberPhoneChallenge(phone.value, 'server');
       return {
         ok: true,
         provider: 'server',
@@ -600,6 +612,20 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
   const digits = String(code || '').replace(/\D/g, '');
   if (digits.length !== 6) return { ok: false, error: 'Enter the full 6-digit code.' };
 
+  // A reload (or the phone reclaiming the tab while the visitor is in the SMS
+  // app) wipes the module-level challenge. Put it back from sessionStorage
+  // BEFORE resolving the provider: a code that really arrived must not be met
+  // with "No code is pending. Request one first."
+  if (!pendingPhone) {
+    const remembered = readPhoneChallenge();
+    if (remembered) {
+      pendingPhone = remembered.phone;
+      // What actually sent beats what settings would pick now — the same rule
+      // the in-memory `sentVia` has always followed.
+      if (!sentVia) sentVia = remembered.provider;
+    }
+  }
+
   // Verify against the provider that ACTUALLY sent the pending code, not against
   // whatever the preference resolves to now: `sendSmsOtp` can fall back from
   // Supabase to Firebase at send time, and a Firebase code handed to
@@ -613,6 +639,7 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
       const verdict = checkLocalCode(`sms:${phone}`, digits);
       if (!verdict.ok) return { ok: false, provider: 'local', error: verdict.error };
       pendingPhone = null;
+      forgetPhoneChallenge();
 
       const existing = findLocalPhoneAccount(phone);
       if (existing) {
@@ -656,11 +683,13 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
         if (/expired/i.test(res.error || '')) {
           pendingPhone = null;
           sentVia = null;
+          forgetPhoneChallenge();
         }
         return { ok: false, provider, error: res.error || 'Verification failed.' };
       }
       pendingPhone = null;
       sentVia = null;
+      forgetPhoneChallenge();
       return { ok: true, provider, user: res.user, newAccount: res.newAccount };
     } catch (err) {
       return { ok: false, provider, error: readable(err, 'Verification failed.') };
@@ -678,6 +707,7 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
         if (/expired/i.test(error.message || '')) {
           pendingPhone = null;
           sentVia = null;
+          forgetPhoneChallenge();
         }
         return { ok: false, provider, error: error.message };
       }
@@ -694,6 +724,7 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
       );
       pendingPhone = null;
       sentVia = null;
+      forgetPhoneChallenge();
       return {
         ok: true,
         provider,

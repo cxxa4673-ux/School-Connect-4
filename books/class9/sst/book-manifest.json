@@ -1,0 +1,32 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "tagline": "NCERT Understanding Society (Class 9, Part 1 + Part 2) ke 16 adhyayon par apni writing",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class9/sst/ch01-understanding-social-science.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch02-earth-surface.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch03-atmosphere-climate.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch04-early-humans.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch05-state-society-1000ce.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch06-democracy.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch07-elections.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch08-problem-of-choice.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch09-price-puzzle.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch10-oceans-and-life.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch11-life-on-earth.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch12-resistance-resilience.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch13-india-and-world.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch14-authority.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch15-ideas-to-startups.json",
+  "/home/user/School-Connect-4/books/class9/sst/ch16-manage-finances.json",
+  "/home/user/School-Connect-4/books/class9/sst/bx99-board-exam-special.json"
+ ],
+ "coverArt": "books/assets/senior-sst-board.jpg",
+ "howToUse": "Har chapter me pehle padho, phir \"Socho aur batao\" muh se karo. Naksha, timeline aur table khud banao - is se yaad rakhnaa aasan hota hai. Abhyas likho aur answer key se jaancho."
+}

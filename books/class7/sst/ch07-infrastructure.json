@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Social Science",
+  "chapterNo": 7,
+  "chapterTitle": "Infrastructure: Engine of India's Development",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Infrastructure: Engine of India's Development",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sadak, rail, bijli aur internet - desh ka engine!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat me ________ duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi.",
+     "a": "railways"
+    },
+    {
+     "q": "Table dekhkar batao: Sadak ka udaharan kya hai?",
+     "a": "Rajmarg, gram sadak"
+    },
+    {
+     "q": "Sahi ya galat batao: Achhi adhara-rachana se rozgar badhta hai, vyapaar tez hota hai, aur zindagi aasan hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Adhara-rachana (infrastructure) matlab desh ki wo suvidhaayein jin par vikas khada hota hai - sadak, rail, bandargah, bijli, paani, internet aur school-hospital."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me railways duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aaj ________ me solar bijli tezi se badh rahi hai.",
+     "a": "Bharat"
+    },
+    {
+     "q": "Sahi ya galat batao: Digital India se internet aur UPI se bade badlav aaye - gaon me bhi online bhugtan hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sadkein: Swarnim Chaturbhuj (Golden Quadrilateral), Rajmarg (National Highways), Pradhan Mantri Gram Sadak Yojana."
+  },
+  {
+   "type": "p",
+   "text": "Bijli: therma, hydro, solar, wind aur nuclear. Aaj Bharat me solar bijli tezi se badh rahi hai."
+  },
+  {
+   "type": "p",
+   "text": "Digital India se internet aur UPI se bade badlav aaye - gaon me bhi online bhugtan hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Achhi adhara-rachana se rozgar badhta hai, vyapaar tez hota hai, aur zindagi aasan hoti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Sadak",
+     "Rajmarg, gram sadak"
+    ],
+    [
+     "Rail",
+     "Vande Bharat, metro"
+    ],
+    [
+     "Urja",
+     "solar, wind, thermal"
+    ],
+    [
+     "Digital",
+     "5G, UPI, optical fibre"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Adhara-rachana kya hoti hai?",
+    "Bharat ki pehli train kab chali?",
+    "Digital India se kya faayda hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Infrastructure audit",
+   "text": "Apne ilaake me 5 adhara-rachana dhoondo (school, sadak, bijli, paani, internet) aur unki sthiti likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "adhara-rachana (infrastructure)",
+    "rajmarg (highway)",
+    "urja (energy)",
+    "digital"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bharat ki pehli train kab chali?",
+       "options": [
+        "1853",
+        "1947",
+        "1900"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Golden Quadrilateral kya hai?",
+       "options": [
+        "rajmarg",
+        "rail",
+        "bandargah"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "UPI kis kshetra me aata hai?",
+       "options": [
+        "digital",
+        "urja",
+        "sadak"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Adhara-rachana ke 3 udaharan likho.",
+       "a": "Sadak, rail, bijli/internet."
+      },
+      {
+       "q": "Achhi sadak se gaon me kya faayda hota hai?",
+       "a": "Mandi, hospital aur school jaldi pahunchta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne ilaake ki ek adhara-rachana samasya likho aur uska hal sujhaao - 5 line.",
+       "a": "Apne shabdon me likho: Adhara-rachana (infrastructure) matlab desh ki wo suvidhaayein jin par vikas khada hota hai - sadak, rail, bandargah, bijli, paani, internet aur school-hospital. Bharat me railways duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vikas ke liye sadak, bijli aur internet - teenon chahiye."
+  }
+ ]
+}

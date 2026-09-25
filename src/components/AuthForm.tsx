@@ -11,6 +11,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { useOptionalApp } from '../context/AppContext';
+import { readPhoneChallenge } from '../lib/phoneOtpPending';
 import {
   AuthError,
   isPhoneOtpUsable,
@@ -100,10 +101,15 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
   const [name, setName] = useState('');
   const [signupRole, setSignupRole] = useState<UserRole>('student');
   const [signupExam, setSignupExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
-  const [phoneNumber, setPhoneNumber] = useState('');
+  // A code may already be on its way in this tab (see lib/phoneOtpPending): the
+  // visitor left the browser to read the SMS and the page reloaded under them.
+  // Coming back must not mean "type your number again and wait for a second SMS"
+  // while the first code is still valid.
+  const [restoredChallenge] = useState(() => readPhoneChallenge());
+  const [phoneNumber, setPhoneNumber] = useState(restoredChallenge?.phone || '');
   const [otpCode, setOtpCode] = useState('');
-  const [otpSent, setOtpSent] = useState(false);
-  const [sentTo, setSentTo] = useState('');
+  const [otpSent, setOtpSent] = useState(Boolean(restoredChallenge));
+  const [sentTo, setSentTo] = useState(restoredChallenge?.phone || '');
 
   // Email confirmation step (mandatory before any session exists)
   const [confirmFor, setConfirmFor] = useState<string | null>(null);
@@ -214,9 +220,23 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
           // unverified address — move to the confirmation step instead.
           write(setConfirmFor, email.trim().toLowerCase());
           write(setDevCode, data.devOtp || '');
-          write(setSuccessMsg, 'Account created. Enter the 6-digit confirmation code to unlock your dashboard.');
+          // Say what actually happened: a code mail went out, a code is on
+          // screen (no mailbox in this session), or nothing could be sent at all
+          // — the old flat "enter the 6-digit code" left people waiting for a
+          // mail no channel had produced.
+          write(
+            setSuccessMsg,
+            data.devOtp
+              ? 'Account created. Code neeche screen par diya gaya hai — use karke confirm karein.'
+              : data.otpMail === 'none'
+                ? 'Account created — but the confirmation email could not be sent just yet. Tap "Send the code again" below.'
+                : 'Account created. A 6-digit code is on its way to your email — enter it below to unlock your dashboard.'
+          );
         } else {
-          finish(data.profile, 'Signup successful! Please check your email for confirmation link.');
+          // Reached only when the account is live straight away (confirmation
+          // disabled): telling the visitor to look for a confirmation link they
+          // do not need sent them looking for a mail that does not exist.
+          finish(data.profile, 'Signup successful — welcome to School-Connect!');
         }
       }
     } catch (err) {
@@ -395,7 +415,16 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
       {/* Email confirmation step — the gate between "account created" and a session */}
       {authType === 'email' && confirmFor && (
         <form onSubmit={handleConfirmEmail} className="space-y-4">
-          {devCode && getStorageMode() === 'local' && (
+          {/* Shown whenever a code was handed back WITHOUT a mailbox behind it.
+              The old gate (`getStorageMode() === 'local'`) hid the code on a
+              Supabase-mode deployment whose mail provider is down — the server
+              still answers with a development code there, so the notice above
+              said "code neeche screen par diya gaya hai" while the chip that
+              SHOWS it stayed invisible. Same rule as AuthCard: the presence of
+              the code decides, never the storage mode. `devCode` is empty on
+              every real deployment (the server never returns one in
+              production), so this cannot leak a code to a visitor. */}
+          {devCode && (
             <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
               <span>
                 {isDevPanelEnabled()
@@ -675,7 +704,8 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                   placeholder="123456"
                 />
                 <p className="text-[11px] text-slate-500 mt-1.5">
-                  Sent to <span className="text-slate-300">{sentTo}</span>. Codes expire in ~5 minutes.
+                  Sent to <span className="text-slate-300">{sentTo}</span>. Codes expire in ~5 minutes —{' '}
+                  if you already have one, enter it here.
                 </p>
               </div>
               <button

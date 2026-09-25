@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 2,
+  "chapterTitle": "Alpanamapi Vastunam Sanhatih Karyasadhika (Sanhati)",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Alpanamapi Vastunam Sanhatih Karyasadhika (Sanhati)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Alpanamapi Vastunam Sanhatih Karyasadhika (Sanhati) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Alpanamapi vastunam ________ karyasadhika\" - thode bhi milkar kaam kar dete hain.",
+     "a": "sanhatih"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sangathan, sahyog aur parishram.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Alpanamapi vastunam sanhatih karyasadhika\" - thode bhi milkar kaam kar dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Tinke milkar ghoensla banta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Tinke milkar ________ banta hai.",
+     "a": "ghoensla"
+    },
+    {
+     "q": "Sahi ya galat batao: Sahyog se mushkil aasaan hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Chhoti-chhoti shaktiyan milkar badi shakti."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - sanhatih (sangathan), karyasadhika (kaam karne wali)."
+  },
+  {
+   "type": "p",
+   "text": "Sahyog se mushkil aasaan hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sangathan, sahyog aur parishram."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "alpanam api",
+     "thode bhi"
+    ],
+    [
+     "vastunam",
+     "vastuon ki"
+    ],
+    [
+     "sanhatih",
+     "ekta"
+    ],
+    [
+     "karyasadhika",
+     "kaam sadhne wali"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Subhashit ka arth kya hai?",
+    "Tinke se kya banta hai?",
+    "Sahyog ka udaharan do?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Group task",
+   "text": "Doston ke saath ek kaam karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sanhatih",
+    "karyasadhika",
+    "sahyogah",
+    "shaktih"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sanhatih ka matlab kya hai?",
+       "options": [
+        "sanhatih - ekta",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Alpanamapi vastunam sanhatih karyasadhika\" - thode bhi milkar kaam kar dete hain. Tinke milkar ghoensla banta hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Alpanamapi vastunam sanhatih karyasadhika\" - thode bhi milkar kaam kar dete hain. Tinke milkar ghoensla banta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: \"Alpanamapi vastunam sanhatih karyasadhika\" - thode bhi milkar kaam kar dete hain. Tinke milkar ghoensla banta hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Alpanamapi vastunam sanhatih karyasadhika\" - thode bhi milkar kaam kar dete hain. Tinke milkar ghoensla banta hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: subhashit ka arth apne shabdon me likho."
+  }
+ ]
+}

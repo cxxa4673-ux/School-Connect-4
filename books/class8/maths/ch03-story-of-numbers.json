@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "A Story of Numbers",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "A Story of Numbers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sankhya kab aur kaise bani - zero ki khoj!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pehle log ginti ke liye ________, lakdi ke tukde aur gatte (tally) use karte the.",
+     "a": "ungliyan"
+    },
+    {
+     "q": "Table dekhkar batao: Prakritik (Natural) ka udaharan kya hai?",
+     "a": "1, 2, 3, 4..."
+    },
+    {
+     "q": "Sahi ya galat batao: Decimal, zero aur negative numbers - teenon ki jadein hamare desh me hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pehle log ginti ke liye ungliyan, lakdi ke tukde aur gatte (tally) use karte the."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me hi shunya (zero) ki khoj hui - Brahmagupta ne 628 AD me iske niyam likhe."
+  },
+  {
+   "type": "p",
+   "text": "Bharatiya dashamlav paddhati (0-9 ke 10 ank) duniya bhar me pahunchi - Arab vyapariyon ke zariye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat me hi shunya (zero) ki khoj hui - ________ ne 628 AD me iske niyam likhe.",
+     "a": "Brahmagupta"
+    },
+    {
+     "q": "Sahi ya galat batao: Sankhyaon ke prakar: prakritik (1, 2, 3...), poorn (0, 1, 2...), integer (..., -1, 0, 1...), parimey aur aparimey.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aryabhatta, Brahmagupta, Bhaskaracharya aur Mahavira ne ganit ke kaee niyam likhe."
+  },
+  {
+   "type": "p",
+   "text": "Aaj computer bhi 0 aur 1 par chalta hai - binary system."
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaon ke prakar: prakritik (1, 2, 3...), poorn (0, 1, 2...), integer (..., -1, 0, 1...), parimey aur aparimey."
+  },
+  {
+   "type": "p",
+   "text": "Decimal, zero aur negative numbers - teenon ki jadein hamare desh me hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya ka prakar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Prakritik (Natural)",
+     "1, 2, 3, 4..."
+    ],
+    [
+     "Poorn (Whole)",
+     "0, 1, 2..."
+    ],
+    [
+     "Purnank (Integer)",
+     "..., -2, -1, 0, 1, 2..."
+    ],
+    [
+     "Parimey (Rational)",
+     "1/2, 3/4, -5"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shunya ki khoj kisne ki?",
+    "Sankhyaon ke 4 prakar likho.",
+    "Computer kis paddhati par chalta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Number story",
+   "text": "Sankhyaon ke bina duniya kaise hogi - 5 line likho. Ya purani ginti ke chinh banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "shunya (zero)",
+    "dashamlav paddhati",
+    "parimey (rational)",
+    "binary"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Shunya ke niyam kisne likhe?",
+       "options": [
+        "Brahmagupta",
+        "Newton",
+        "Euclid"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Poorn sankhya ka sabse chhota?",
+       "options": [
+        "0",
+        "1",
+        "-1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Binary system me kitne ank?",
+       "options": [
+        "2",
+        "10",
+        "1"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Prakritik aur poorn sankhyaon me kya farak hai?",
+       "a": "Poorn me 0 shaamil hai, prakritik me nahi."
+      },
+      {
+       "q": "Do bharatiya ganitagya ke naam likho.",
+       "a": "Aryabhatta aur Bhaskaracharya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Shunya ki khoj ne duniya badal di\" - 5 line likho.",
+       "a": "Apne shabdon me likho: Pehle log ginti ke liye ungliyan, lakdi ke tukde aur gatte (tally) use karte the. Bharat me hi shunya (zero) ki khoj hui - Brahmagupta ne 628 AD me iske niyam likhe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ganit ki jadein Bharat me hain - garv karo."
+  }
+ ]
+}

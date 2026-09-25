@@ -38,6 +38,18 @@ import {
   type OtpEntry,
   type ProfileLookup,
 } from './src/server/authCore';
+import {
+  SIGNUP_OTP_TTL_MS,
+  buildSignupCodeEmail,
+  normalizeSignupEmail,
+  sanitizeSignupMeta,
+  signupCodeWasDelivered,
+  signupDeliveryMessage,
+  signupResendWaitSeconds,
+  signupUserMetadata,
+  type SignupOtpDelivery,
+  type SignupOtpMeta,
+} from './src/server/signupOtp';
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { extractGenerateLinkTokenHash, isDuplicateEmailError } from './src/server/supabaseMint';
@@ -3640,6 +3652,22 @@ type LoginOtpEntry = OtpEntry & {
 };
 const loginOtpStore = makeSharedStore<LoginOtpEntry>('otp:login', 15 * 60 * 1000);
 
+/**
+ * Sign-up confirmation codes ("Gmail par OTP hi nahi aata", permanently).
+ *
+ * WHY A SEPARATE STORE FROM loginOtpStore: a login code proves ownership of an
+ * EXISTING account, a sign-up code CREATES one — they must not be able to spend
+ * each other's rate limits or be redeemed on the wrong screen. The shape is the
+ * same as the login entry, plus the identity that was parked with the request
+ * (`meta`), so the account is always created with what the student typed when
+ * they asked for the code — never with whatever a later request claims.
+ */
+type SignupOtpEntry = OtpEntry & {
+  delivery: SignupOtpDelivery;
+  meta: SignupOtpMeta;
+};
+const signupOtpStore = makeSharedStore<SignupOtpEntry>('otp:signup', SIGNUP_OTP_TTL_MS);
+
 
 // 1. Send Login OTP (Email or Phone/SMS)
 /** Twilio credentials for this deployment (empty strings when unset). */
@@ -4318,6 +4346,328 @@ app.post('/api/auth/verify-login-otp', loginOtpVerifyLimiter, async (req: Reques
   } catch (err: any) {
     console.error('[verify-login-otp] Error:', err);
     res.status(500).json({ ok: false, error: 'Failed to verify login code.' });
+  }
+});
+
+// 2b. Send Sign-up Confirmation Code ("Gmail par OTP hi nahi aata" — permanent fix)
+//
+// WHY THIS ROUTE EXISTS
+// ---------------------
+// Until now, confirming a new email account in Supabase mode was Supabase's job:
+// `supabase.auth.signUp()` mails the "Confirm signup" template and the user is
+// expected to click the link (or type `{{ .Token }}` if the owner edited the
+// template). Two facts make that a dead end on a fresh project, and neither is
+// fixable from this repository's client code:
+//
+//   1. Supabase's built-in mailer is not a production mailer (~2 mails/hour,
+//      often team-addresses-only), so the mail frequently never arrives.
+//   2. The DEFAULT template has no `{{ .Token }}` — so even when it arrives, the
+//      6-digit code this app's confirm screen asks for is not in it.
+//
+// The owner's alternative was dashboard homework (custom SMTP + editing three
+// templates). This route removes the dependency entirely: the SERVER mints the
+// 6-digit code and mails it through whatever transport it already has
+// (`EMAIL_API_KEY`, same as /api/auth/send-login-otp), with Supabase's own mailer
+// as the fallback. Confirmation then happens at /api/auth/confirm-signup-otp,
+// which marks the account confirmed through the Supabase admin API — no link to
+// click, no template to edit, no mailer quota to fight.
+//
+// The identity typed at sign-up (name/role/account-type/exam…) is parked WITH
+// the code, so the account is always created with what was typed when the code
+// was requested.
+app.post('/api/auth/send-signup-otp', authMailLimiter, async (req: Request, res: Response) => {
+  try {
+    const body = (req.body || {}) as Record<string, unknown>;
+    const cleanEmail = normalizeSignupEmail(body.email);
+    if (!cleanEmail) {
+      return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
+    }
+    // Accept the payload nested (`profile`) or flat — the sign-up form sends the
+    // same shape it hands to signup(); older callers send nothing at all.
+    const metaSource = body.profile && typeof body.profile === 'object' ? body.profile : body;
+    const meta = sanitizeSignupMeta(metaSource, cleanEmail);
+
+    const now = Date.now();
+    const existing = await signupOtpStore.get(cleanEmail);
+    const waitSec = signupResendWaitSeconds(existing?.createdAt, now);
+    if (waitSec > 0) {
+      return res.status(429).json({
+        ok: false,
+        error: `Please wait ${waitSec}s before requesting another sign-up code.`,
+      });
+    }
+
+    const otp = String(crypto.randomInt(100000, 1000000));
+    const expiresAt = now + SIGNUP_OTP_TTL_MS;
+    const entry: SignupOtpEntry = {
+      identifier: cleanEmail,
+      otp,
+      delivery: 'provider',
+      meta,
+      expiresAt,
+      attempts: 0,
+      createdAt: now,
+    };
+    await signupOtpStore.set(cleanEmail, entry);
+
+    const mail = buildSignupCodeEmail({ code: otp, email: cleanEmail, name: meta.name });
+    const emailResult = await sendEmail(cleanEmail, mail.subject, mail.html);
+
+    let delivery: SignupOtpDelivery | null = emailResult.ok ? 'provider' : null;
+    /** Operator-facing paper trail; never returned in `error`. */
+    let failure = emailResult.ok
+      ? ''
+      : emailResult.reason === 'failed'
+      ? `the email provider was configured but rejected the send (${emailResult.detail || 'no detail'})`
+      : 'no email provider is configured (EMAIL_API_KEY)';
+
+    if (!emailResult.ok) {
+      const fallback = await sendOtpEmailViaSupabase(cleanEmail);
+      if (fallback.ok) {
+        delivery = 'supabase';
+        await signupOtpStore.set(cleanEmail, { ...entry, delivery: 'supabase' });
+        console.info('[send-signup-otp] provider send failed — sign-up code delivered via Supabase Auth');
+      } else {
+        failure = `${failure}; the Supabase fallback also failed (${fallback.error})`;
+      }
+    }
+
+    // A Supabase-delivered code is verified at Supabase, so there is no local
+    // code to hand back; anything else follows the login-OTP dev-echo rule
+    // (non-production + no mail provider only — `devOtpForResponse` decides).
+    // Same shape as /api/auth/send-login-otp: a sandbox preview with no mailer
+    // stays usable end-to-end, and a real deployment never sees this field.
+    const devOtp = delivery === 'supabase' ? undefined : devOtpForResponse('login', cleanEmail, otp);
+    if (!signupCodeWasDelivered(delivery) && !devOtp) {
+      await signupOtpStore.delete(cleanEmail);
+      return res.status(503).json({
+        ok: false,
+        error: `We could not send a sign-up code to ${cleanEmail} right now. Please try again in a little while.`,
+        ...deployerDetail(req, 'send-signup-otp', `Sign-up code was not delivered: ${failure}.`),
+      });
+    }
+
+    res.json({
+      ok: true,
+      emailSent: signupCodeWasDelivered(delivery),
+      deliveredVia: delivery,
+      devOtp,
+      message: signupDeliveryMessage(delivery, cleanEmail, Boolean(devOtp)),
+      ...deployerDetail(
+        req,
+        'send-signup-otp',
+        delivery === 'provider'
+          ? 'Delivered via the configured email provider.'
+          : delivery === 'supabase'
+          ? 'Delivered via the Supabase mail service; the custom email provider is unavailable.'
+          : 'No email provider is configured (EMAIL_API_KEY), so only the development code is available.'
+      ),
+    });
+  } catch (err: any) {
+    console.error('[send-signup-otp] Error:', err);
+    res.status(500).json({ ok: false, error: 'Could not send a sign-up code. Please try again.' });
+  }
+});
+
+// 2c. Confirm Sign-up Code → confirmed account + a real session
+//
+// The other half of 2b. A correct code does THREE things Supabase's link-mail
+// used to do (and often could not):
+//   1. marks the auth user's email as confirmed (service-role admin API),
+//   2. stamps the parked identity onto `user_metadata`, so the browser's
+//      ensureProfile() builds the same profile a link-confirmed signup would,
+//   3. mints the single-use magic-link token the client exchanges for a real
+//      Supabase session — the exact bridge every other OTP login uses.
+app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Request, res: Response) => {
+  try {
+    const body = (req.body || {}) as Record<string, unknown>;
+    const cleanEmail = normalizeSignupEmail(body.email);
+    const code = String(body.otp ?? '').trim();
+    if (!cleanEmail) {
+      return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
+    }
+    if (!code) {
+      return res.status(400).json({ ok: false, error: 'Enter the 6-digit code from your email.' });
+    }
+    // A recovering device re-sends the identity it parked at sign-up (name/role),
+    // so a confirm that could not read the local record still stamps the account
+    // with what the visitor typed instead of leaving it blank. The stored record
+    // wins whenever it exists — this is only the fallback.
+    const metaSource = body.profile && typeof body.profile === 'object' ? body.profile : body;
+
+    const stored = await signupOtpStore.get(cleanEmail);
+    let entry: SignupOtpEntry | null = stored ?? null;
+
+    if (!entry) {
+      // Cold start / a different serverless instance. Without REDIS_URL the code
+      // store is per-instance, so a code the visitor really did receive can reach
+      // an instance that never minted it — and "That code is invalid" for a
+      // CORRECT code is the worst failure this screen can produce. When the
+      // Supabase mail service delivered the code, Supabase itself can vouch for
+      // it, so ask directly instead of rejecting.
+      const verdict = await verifyOtpEmailViaSupabase(cleanEmail, code);
+      if (!verdict.ok) {
+        return res
+          .status(400)
+          .json({ ok: false, error: 'That code is invalid or has expired. Request a new one.' });
+      }
+      console.info(
+        '[confirm-signup-otp] no local code record — the Supabase mail service verified the code ' +
+          '(cold start or a different instance; set REDIS_URL to keep the record shared)'
+      );
+    }
+
+    if (entry) {
+      if (entry.delivery === 'supabase') {
+        // Supabase mailed this one, so only Supabase can verify it — same rule as
+        // /api/auth/verify-login-otp's fallback.
+        if (entry.expiresAt < Date.now()) {
+          await signupOtpStore.delete(cleanEmail);
+          return res.status(400).json({ ok: false, error: 'That code has expired. Request a new one.' });
+        }
+        const verdict = await verifyOtpEmailViaSupabase(cleanEmail, code);
+        if (!verdict.ok) {
+          return res.status(400).json({ ok: false, error: verdict.error });
+        }
+      } else {
+        const check = await consumeOtpAsync(signupOtpStore, cleanEmail, code);
+        if (!check.ok) {
+          return res.status(check.status).json({ ok: false, error: check.error });
+        }
+      }
+      // Verified → burn the code. One code proves one email exactly once.
+      await signupOtpStore.delete(cleanEmail);
+    }
+
+    // The identity the visitor typed, from the parked record (or, when a cold
+    // start lost it, from the payload the device sent along with the code).
+    const recoveredMeta = entry?.meta ?? sanitizeSignupMeta(metaSource, cleanEmail);
+
+    const privileged = hasPrivilegedBackend();
+    const profileLookup = getProfileLookup();
+    const existingProfile = profileLookup ? await profileLookup.getProfileByEmail(cleanEmail) : null;
+
+    // --- Local/dev (no service role): same shape as /api/auth/verify-login-otp ---
+    // resolveLoginUser is deliberately NOT used on a privileged deployment: it
+    // would write a `profiles` row keyed by a synthetic id, which the real
+    // auth user (and its RLS policies) could never use. There the browser's
+    // ensureProfile() creates the row against the authenticated session.
+    if (!privileged) {
+      // The parked identity rides along: without it this branch built a STUDENT
+      // profile named after the email local part, whatever the visitor had typed
+      // (a teacher signup became a student account — see resolveLoginUser).
+      const resolved = await resolveLoginUser({ lookup: profileLookup }, cleanEmail, Date.now(), {
+        name: recoveredMeta.name,
+        role: recoveredMeta.role,
+        accountType: recoveredMeta.accountType,
+        targetExam: recoveredMeta.targetExam,
+        standardClass: recoveredMeta.standardClass,
+        subject: recoveredMeta.subject,
+        qualifications: recoveredMeta.qualifications,
+        experience: recoveredMeta.experience,
+        designation: recoveredMeta.designation,
+        city: recoveredMeta.city,
+        institutionName: recoveredMeta.institutionName,
+      });
+      const supabaseSession = await mintSupabaseSession(cleanEmail);
+      return res.json({
+        ok: true,
+        message: existingProfile
+          ? 'Sign-up confirmed. Welcome back.'
+          : 'Sign-up confirmed — your account is ready.',
+        user: resolved.user,
+        newAccount: !resolved.existing,
+        supabaseTokenHash: supabaseSession?.tokenHash ?? null,
+        supabaseRedirectTo: supabaseSession?.redirectTo ?? null,
+        ...issueAppSessionFor(resolved.user, 'signup-otp'),
+      });
+    }
+
+    // --- Privileged (real Supabase): confirm the account, then mint the session ---
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        error: 'Sign-up confirmation is not available on this server right now. Please ask an administrator for help.',
+        ...deployerDetail(req, 'confirm-signup-otp', 'SUPABASE_SERVICE_ROLE_KEY is not set, so the account cannot be confirmed.'),
+      });
+    }
+
+    const authAdmin = supabase.auth.admin as any;
+    const metadata = signupUserMetadata(recoveredMeta);
+    const knownUserId = (await getAdminAuth()?.findUserIdByEmail(cleanEmail)) ?? null;
+    let confirmedUserId: string | null = knownUserId;
+
+    if (knownUserId) {
+      // The usual case: signup() already created the (unconfirmed) user, so this
+      // only flips the confirmation flag and stamps the typed identity.
+      const { error } = await authAdmin.updateUserById(knownUserId, {
+        email_confirm: true,
+        user_metadata: metadata,
+      });
+      if (error) {
+        console.warn('[confirm-signup-otp] updateUserById failed:', error.message);
+        return res.status(502).json({
+          ok: false,
+          error: 'We could not confirm this account right now. Please try again in a little while.',
+          ...deployerDetail(req, 'confirm-signup-otp', `updateUserById failed for ${cleanEmail}: ${error.message}`),
+        });
+      }
+    } else {
+      // No auth user at all (the client's signUp() failed, or the account was
+      // removed between the two steps). Create it confirmed, with a random
+      // password the user never sees — they can set one later from the app.
+      const { data: created, error: createErr } = await authAdmin.createUser({
+        email: cleanEmail,
+        password: crypto.randomBytes(32).toString('base64url'),
+        email_confirm: true,
+        user_metadata: metadata,
+      });
+      if (createErr) {
+        console.warn('[confirm-signup-otp] createUser failed:', createErr.message);
+        return res.status(502).json({
+          ok: false,
+          error: 'We could not create this account right now. Please try again in a little while.',
+          ...deployerDetail(req, 'confirm-signup-otp', `createUser failed for ${cleanEmail}: ${createErr.message}`),
+        });
+      }
+      if (!created?.user?.id) {
+        return res.status(502).json({
+          ok: false,
+          error: 'We could not create this account right now. Please try again in a little while.',
+        });
+      }
+      confirmedUserId = String(created.user.id);
+    }
+
+    const supabaseSession = await mintSupabaseSession(cleanEmail);
+    res.json({
+      ok: true,
+      message: existingProfile
+        ? 'Sign-up confirmed. Welcome back.'
+        : 'Sign-up confirmed — your account is ready.',
+      // No profile object on purpose: the browser creates/repairs the row from
+      // the authenticated session via ensureProfile() (see the comment above).
+      user: null,
+      newAccount: !existingProfile,
+      email: cleanEmail,
+      supabaseTokenHash: supabaseSession?.tokenHash ?? null,
+      supabaseRedirectTo: supabaseSession?.redirectTo ?? null,
+      // The app session must name the AUTH user, or every protected endpoint
+      // would key its data to a different id than RLS sees.
+      ...issueAppSessionFor(
+        {
+          id: confirmedUserId || cleanEmail,
+          email: cleanEmail,
+          role: recoveredMeta.role,
+          name: recoveredMeta.name,
+        },
+        'signup-otp'
+      ),
+    });
+  } catch (err: any) {
+    console.error('[confirm-signup-otp] Error:', err);
+    res.status(500).json({ ok: false, error: 'Could not confirm the sign-up code. Please try again.' });
   }
 });
 
@@ -8480,7 +8830,7 @@ const buildRevisionWeek = (weakTopics: string[], targetExam: string) => {
 // configured this answers `{ok:false, reason:'no-provider'}` and the UI tells the
 // user so, instead of inventing content for a topic it has never seen.
 type AiCard = { front: string; back: string; formula?: string; difficulty?: string };
-type AiMindNode = { label: string; children?: AiMindNode[] };
+type AiMindNode = { label: string; note?: string; children?: AiMindNode[] };
 
 const clampInt = (v: any, min: number, max: number, fallback: number) => {
   const n = Number.parseInt(String(v ?? ''), 10);
@@ -8504,11 +8854,19 @@ const normaliseStudyContent = (parsed: Record<string, any>) => {
   const walk = (nodes: any, depth: number): AiMindNode[] => {
     if (!Array.isArray(nodes) || depth > 3) return [];
     return nodes
-      .slice(0, depth === 1 ? 8 : 6)
+      .slice(0, depth === 1 ? 10 : 6)
       .map((n: any) => {
-        const label = sanitizeString(typeof n === 'string' ? n : n?.label ?? n?.title, 80);
-        const children = walk(typeof n === 'object' ? n?.children : undefined, depth + 1);
-        return label ? { label, ...(children.length ? { children } : {}) } : null;
+        const asObject = typeof n === 'object' && n ? n : {};
+        const label = sanitizeString(typeof n === 'string' ? n : asObject.label ?? asObject.title, 90);
+        // A printed revision map keeps the formula / one-line reason right under
+        // the branch label. The model may send it as note, formula or detail;
+        // whatever arrives is normalised into `note` and rendered as the chip's
+        // second line.
+        const note = sanitizeString(asObject.note ?? asObject.formula ?? asObject.detail, 160);
+        const children = walk(typeof n === 'object' ? asObject.children : undefined, depth + 1);
+        return label
+          ? { label, ...(note ? { note } : {}), ...(children.length ? { children } : {}) }
+          : null;
       })
       .filter(Boolean) as AiMindNode[];
   };
@@ -8552,10 +8910,14 @@ Topic: "${topic}".${baseBlock}
 Return ONLY valid JSON:
 {
   "flashcards": [ ${count} items: { "front": "exam-style question", "back": "precise answer in <=60 words", "formula": "optional one-line equation", "difficulty": "High Yield" | "Frequently Asked" | "Tricky Concept" } ],
-  "mindmap": { "title": "${topic}", "nodes": [ { "label": "sub-topic (<=30 chars)", "children": [ { "label": "...", "children": [ { "label": "..." } ] } ] } ] }
+  "mindmap": { "title": "${topic}", "nodes": [ { "label": "topic branch (<=45 chars)", "note": "exact formula or one-line reason", "children": [ { "label": "...", "note": "..." } ] } ] }
 }
-Rules: 5-8 first-level mind-map branches, at most 3 children per branch, every label must be a real
-${subject} concept from the ${examType} syllabus (formulae, laws, named reactions, theorems) — never filler like "Introduction".`;
+MIND-MAP SHAPE — build a printed chapter revision poster, not a table of contents:
+- 8-10 first-level branches; 3-6 children per branch; at most one further level (never deeper than 3 levels).
+- Every branch is a real ${subject} topic from the ${examType} syllabus: definitions, laws/theorems, formulae with their conditions, graphs and what their slope/area means, named reactions with reagents, exceptions and exam traps.
+- At least two branches must carry the exact formula in "note" — plain text only, no LaTeX, no $ signs, no markdown. Write "v = u + at", "eta = 1 - T2/T1", "beta = lambda D / d".
+- Keep one branch for special cases / boundary conditions and one for the traps students actually lose marks on.
+- Labels must be wording a student can recall in an exam — never "Introduction", "Basics", "Conclusion" or "Add detail here".`;
 
     // One call through the text chain (Groq -> NVIDIA -> Gemini -> free.ai by default): every
     // provider gets the same JSON prompt, the first answer that parses into

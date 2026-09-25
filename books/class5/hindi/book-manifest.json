@@ -1,0 +1,33 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "tagline": "Class 5 Hindi - Rimjhim 5 ke paath (kavita, kahani, nibandh), bhav-arth aur abhyas",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class5/hindi/ch01-rakh-ki-rassi.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch02-faslon-ke-tyohar.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch03-khilonewala.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch04-nanha-fankar.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch05-jahan-chah-wahan-raah.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch06-chitthi-ka-safar.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch07-dakiye-ki-kahani.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch08-ve-din-bhi-kya-din-the.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch09-ek-maa-ki-bebasi.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch10-ek-din-ki-badshahat.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch11-chawal-ki-rotiyan.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch12-guru-aur-chela.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch13-swami-ki-dadi.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch14-bagh-aaya-us-raat.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch15-bishan-ki-dileri.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch16-paani-re-paani.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch17-chhoti-si-hamari-nadi.json",
+  "/home/user/School-Connect-4/books/class5/hindi/ch18-chunauti-himalaya-ki.json"
+ ],
+ "coverArt": "books/assets/hindi-cover.jpg",
+ "howToUse": "Paath padho, naye shabd likho, phir uttar apne shabdon me likho. Kavita ko bhaav ke saath padho."
+}

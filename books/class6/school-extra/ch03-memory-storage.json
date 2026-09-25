@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 3,
+  "chapterTitle": "Memory and Storage",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Memory and Storage",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Memory and Storage (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Memory computer ka yaad rakhne wala hissa hai."
+  },
+  {
+   "type": "p",
+   "text": "RAM - karyakari (temporary) memory, bijli jate hi khaali."
+  },
+  {
+   "type": "p",
+   "text": "ROM - sthayi (permanent) memory, boot karne ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Storage - file rakha jaata hai (HDD, SSD, pen drive)."
+  },
+  {
+   "type": "p",
+   "text": "Naap - KB, MB, GB, TB (1 GB = 1024 MB)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakaar",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "RAM",
+     "temporary"
+    ],
+    [
+     "ROM",
+     "permanent"
+    ],
+    [
+     "HDD/SSD",
+     "file rakhna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "RAM aur ROM me farak?",
+    "1 GB me kitne MB?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Storage list",
+   "text": "5 storage devices likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ram",
+    "rom",
+    "storage",
+    "gb"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Memory and Storage ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Memory computer ka yaad rakhne wala hissa hai",
+        "Ye baat paath me nahi aati",
+        "Iska Memory and Storage se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Memory and Storage ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "RAM - karyakari (temporary) memory, bijli jate hi khaali",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Memory and Storage ke bare me ek line likho.",
+       "a": "Memory computer ka yaad rakhne wala hissa hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: ram"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Memory and Storage par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

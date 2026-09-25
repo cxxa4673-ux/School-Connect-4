@@ -1,0 +1,237 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 10,
+  "chapterTitle": "Art: Print Making and Digital Art",
+  "level": "secondary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Art: Print Making and Digital Art",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Art: Print Making and Digital Art (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Print making - block, stencil aur screen."
+  },
+  {
+   "type": "p",
+   "text": "Block print me lakdi ya rubber par design khodte hain."
+  },
+  {
+   "type": "p",
+   "text": "Digital art - tablet/computer se chitr."
+  },
+  {
+   "type": "p",
+   "text": "Layers aur brush se digital painting."
+  },
+  {
+   "type": "p",
+   "text": "Parampra (traditional) + digital - naya roop."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakaar",
+    "Saman"
+   ],
+   "rows": [
+    [
+     "Block",
+     "lakdi/rubber"
+    ],
+    [
+     "Stencil",
+     "kaagaz"
+    ],
+    [
+     "Digital",
+     "tablet"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Block print me kya khodte hain?",
+    "Digital art ka fayda?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a print",
+   "text": "Aloo/potato block se print banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "print making",
+    "block",
+    "digital art",
+    "layer"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Art: Print Making and Digital Art ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Print making - block, stencil aur screen",
+        "Ye baat paath me nahi aati",
+        "Iska Art: Print Making and Digital Art se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Art: Print Making and Digital Art ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Block print me lakdi ya rubber par design khodte hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Print making - block, stencil aur screen.\nKaaran (R): Layers aur brush se digital painting.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Layers aur brush se digital painting.\nKaaran (R): Print making - block, stencil aur screen.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Block print me lakdi ya rubber par design khodte hain.\nKaaran (R): Digital art - tablet/computer se chitr.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Art: Print Making and Digital Art ke bare me ek line likho.",
+       "a": "Print making - block, stencil aur screen"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: print making"
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Art: Print Making and Digital Art par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Art: Print Making and Digital Art",
+       "passage": "Print making - block, stencil aur screen. Block print me lakdi ya rubber par design khodte hain.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"print making\" shabd ka arth apne shabdon me likho.",
+         "a": "Print making - block, stencil aur screen."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Layers aur brush se digital painting.",
+         "a": "Layers aur brush se digital painting."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Block ke liye kya diya gaya hai?",
+         "a": "lakdi/rubber"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

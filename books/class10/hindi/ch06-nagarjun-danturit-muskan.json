@@ -1,0 +1,279 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Nagarjun - Yah Danturit Muskan aur Fasal",
+  "level": "secondary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Nagarjun - Yah Danturit Muskan aur Fasal",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nagarjun - Yah Danturit Muskan aur Fasal - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (14); Vyakaran (16); Pathya-pustak (30); Lekhan (20)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Rachna (lekhan) me sanket binduon ko kram me jodo - anuchhed ki ek hi disha rakhna.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nagarjun ki ________ - bachche ki muskan aur fasal.",
+     "a": "kavitayein"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: bachpan, kisan aur samaj.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nagarjun ki kavitayein - bachche ki muskan aur fasal."
+  },
+  {
+   "type": "p",
+   "text": "\"Danturit muskan\" - masoom muskan ka chitr."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"________ muskan\" - masoom muskan ka chitr.",
+     "a": "Danturit"
+    },
+    {
+     "q": "Sahi ya galat batao: Bhasha me saralata aur chitran.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Fasal\" - kisan ka sangharsh aur anna."
+  },
+  {
+   "type": "p",
+   "text": "Janvadi (people-oriented) kavita ka swar."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me saralata aur chitran."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bachpan, kisan aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Danturit",
+     "toothy"
+    ],
+    [
+     "Fasal",
+     "crop"
+    ],
+    [
+     "Janvadi",
+     "people oriented"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Muskan ka varnan kaisa hai?",
+    "Fasal ka kya pratik?",
+    "Nagarjun ki bhasha kaisi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Smile watch",
+   "text": "Bachche ki muskan dekh kar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nagarjun",
+    "muskan",
+    "fasal",
+    "kisan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Nagarjun ki kavitayein - bachche ki muskan aur fasal",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "\"Danturit muskan\" - masoom muskan ka chitr",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Nagarjun ki kavitayein - bachche ki muskan aur fasal.\nKaaran (R): Vishay: bachpan, kisan aur samaj.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): \"Danturit muskan\" - masoom muskan ka chitr.\nKaaran (R): Bhasha me saralata aur chitran.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): \"Fasal\" - kisan ka sangharsh aur anna.\nKaaran (R): Janvadi (people-oriented) kavita ka swar.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Nagarjun - Yah Danturit Muskan aur Fasal",
+       "passage": "Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"nagarjun\" shabd ka arth apne shabdon me likho.",
+         "a": "Nagarjun ki kavitayein - bachche ki muskan aur fasal."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: bachpan, kisan aur samaj.",
+         "a": "Vishay: bachpan, kisan aur samaj."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Danturit ke liye kya diya gaya hai?",
+         "a": "toothy"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: kavita ka pratik aur sandesh alag likho."
+  }
+ ]
+}

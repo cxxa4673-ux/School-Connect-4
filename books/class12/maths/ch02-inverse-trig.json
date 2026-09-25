@@ -1,0 +1,406 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Inverse Trigonometric Functions",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Inverse Trigonometric Functions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Inverse Trigonometric Functions - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Sin, cos, tan ke inverse falan - sin^-1 x, cos^-1 x, tan^-1 x."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sin, cos, tan ke ________ falan - sin^-1 x, cos^-1 x, tan^-1 x.",
+     "a": "inverse"
+    },
+    {
+     "q": "Table dekhkar batao: sin^-1 ka domain kya hai?",
+     "a": "[-1,1]"
+    },
+    {
+     "q": "Sahi ya galat batao: 2 tan^-1 x = tan^-1 (2x/(1-x^2)).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Principal value branch - output ka mukhya antar (range) fix rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "sin^-1 x ka domain [-1, 1], range [-pi/2, pi/2]."
+  },
+  {
+   "type": "p",
+   "text": "cos^-1 x ka domain [-1, 1], range [0, pi]."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ value branch - output ka mukhya antar (range) fix rehta hai.",
+     "a": "Principal"
+    },
+    {
+     "q": "Sahi ya galat batao: tan^-1 x + tan^-1 y = tan^-1 ((x+y)/(1-xy)) jab xy < 1.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "tan^-1 x ka domain R, range (-pi/2, pi/2)."
+  },
+  {
+   "type": "p",
+   "text": "Mukhya sarvasamikayein (identities): sin^-1 x + cos^-1 x = pi/2."
+  },
+  {
+   "type": "p",
+   "text": "tan^-1 x + tan^-1 y = tan^-1 ((x+y)/(1-xy)) jab xy < 1."
+  },
+  {
+   "type": "p",
+   "text": "2 tan^-1 x = tan^-1 (2x/(1-x^2))."
+  },
+  {
+   "type": "p",
+   "text": "Graphs yaad rakho - kaunsi rekha par kaunsa branch hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Falan",
+    "Domain",
+    "Range"
+   ],
+   "rows": [
+    [
+     "sin^-1",
+     "[-1,1]",
+     "[-pi/2, pi/2]"
+    ],
+    [
+     "cos^-1",
+     "[-1,1]",
+     "[0, pi]"
+    ],
+    [
+     "tan^-1",
+     "R",
+     "(-pi/2, pi/2)"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Principal value kya hai?",
+    "sin^-1 x + cos^-1 x = ?",
+    "tan^-1 x + tan^-1 y ka sutra?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Angle hunt",
+   "text": "Apne ghar me 3 jagah 45°, 90° ka angle dhoondho - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "inverse trigonometric functions"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Ulta trigonometric falan ka parichay",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "sin^-1 x ka matlab kona (value), kona ka sine nahi; principal value branch me hi uttar lete hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Principal value branch (mukhya maan shakha)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "sin^-1: [-1, 1] se [-pi/2, pi/2]; cos^-1: [0, pi]; tan^-1: (-pi/2, pi/2); cot^-1: (0, pi) - range yaad rakho.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sarv-samika (identities) aur unka upyog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "sin^-1 x + cos^-1 x = pi/2; tan^-1 x + tan^-1 y = tan^-1 ((x + y)/(1 - xy)) - board ke sawal yahi se bante hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Graph aur aakaar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "sin^-1 ka graph -pi/2 se pi/2 tak badhta hai; cos^-1 ghatta hai; inhe banana aur samajhna zaroori hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sarv-samika (identity) ke siddh sambandhi prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "tan^-1 x + tan^-1 y + tan^-1 z ka prashn; x + y + z = xyz wali shart par dhyan do.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vishisht (special) prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "2 tan^-1 x = tan^-1 (2x/(1 - x^2)) jaisi sarv-samikaayein; saral (simplify) karne me sabse kaam aati hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Ulta trigonometric falan ka parichay, Principal value branch (mukhya maan shakha), Sarv-samika (identities) aur unka upyog, Graph aur aakaar, Sarv-samika (identity) ke siddh sambandhi prashn, Vishisht (special) prashn - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sin^-1 x + cos^-1 x?",
+       "options": [
+        "pi/2",
+        "pi",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "tan^-1 x + tan^-1 y ka sutra?",
+       "options": [
+        "tan^-1 ((x+y)/(1-xy))",
+        "tan^-1 (x+y)",
+        "tan^-1 xy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "cos^-1 ka range?",
+       "options": [
+        "[0, pi]",
+        "[-pi/2, pi/2]",
+        "R"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sin^-1 (1) ka maan?",
+       "options": [
+        "pi/2",
+        "pi",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2 tan^-1 x = ?",
+       "options": [
+        "tan^-1 (2x/(1-x^2))",
+        "2x",
+        "tan x"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sin, cos, tan ke inverse falan - sin^-1 x, cos^-1 x, tan^-1 x.\nKaaran (R): 2 tan^-1 x = tan^-1 (2x/(1 - x^2)) jaisi sarv-samikaayein; saral (simplify) karne me sabse kaam aati hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Principal value branch - output ka mukhya antar (range) fix rehta hai.\nKaaran (R): tan^-1 x + tan^-1 y + tan^-1 z ka prashn; x + y + z = xyz wali shart par dhyan do.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): sin^-1 x ka domain [-1, 1], range [-pi/2, pi/2].\nKaaran (R): cos^-1 x ka domain [-1, 1], range [0, pi].",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Principal branch kyun chahiye?",
+       "a": "Inverse ek-aik ho, isliye."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "cos^-1 (-x) ka matlab.",
+       "a": "pi - cos^-1 x."
+      },
+      {
+       "q": "tan^-1 1 + tan^-1 1 ka maan.",
+       "a": "pi/2."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "sin^-1 (1/2) + cos^-1 (1/2) nikaalo.",
+       "a": "pi/6 + pi/3 = pi/2."
+      },
+      {
+       "q": "tan^-1 1/2 + tan^-1 1/3 nikaalo.",
+       "a": "tan^-1 (5/6 / 5/6) = tan^-1 1 = pi/4."
+      },
+      {
+       "q": "sin^-1 x = 2 cos^-1 x ho to x nikaalo.",
+       "a": "x = sin(2 cos^-1 x) se x = 1/2."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Inverse Trigonometric Functions",
+       "passage": "Sin, cos, tan ke inverse falan - sin^-1 x, cos^-1 x, tan^-1 x. Principal value branch - output ka mukhya antar (range) fix rehta hai.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: 2 tan^-1 x = tan^-1 (2x/(1-x^2)).",
+         "a": "2 tan^-1 x = tan^-1 (2x/(1-x^2))."
+        },
+        {
+         "q": "Table ke aadhaar par batao: sin^-1 ke liye kya diya gaya hai?",
+         "a": "[-1,1]"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek 30° ka angle banao (kaagaz se) aur uska sin, cos likho.",
+       "a": "sin 30 = 1/2, cos 30 = sqrt3/2."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: identities yaad rakho - sirf formula se 2-3 mark aa jaate hain."
+  }
+ ]
+}

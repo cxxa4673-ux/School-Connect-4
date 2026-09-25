@@ -1,0 +1,178 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Counting in Groups",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Counting in Groups",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek-ek ginti me time lagta hai. Jhund me ginti tez hoti hai - 2-2, 5-5, 10-10 karke gino!"
+  },
+  {
+   "type": "p",
+   "text": "Jab cheezein bahut zyada hon, hum unko barabar jhund me baant kar ginte hain. Aise ginne se galti nahi hoti."
+  },
+  {
+   "type": "objects",
+   "shape": "apple",
+   "count": 10,
+   "caption": "10 aam - 2-2 ke jhund me gino: 2, 4, 6, 8, 10.",
+   "perRow": 5
+  },
+  {
+   "type": "numberline",
+   "from": 0,
+   "to": 20,
+   "step": 2,
+   "caption": "Do-do karke ginti: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20."
+  },
+  {
+   "type": "h2",
+   "text": "1. Jhund me ginti"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jhund",
+    "Ginti",
+    "Kul"
+   ],
+   "rows": [
+    [
+     "2-2",
+     "2, 4, 6, 8",
+     "8"
+    ],
+    [
+     "3-3",
+     "3, 6, 9, 12",
+     "12"
+    ],
+    [
+     "5-5",
+     "5, 10, 15, 20",
+     "20"
+    ],
+    [
+     "10-10",
+     "10, 20, 30, 40",
+     "40"
+    ]
+   ],
+   "widths": [
+    120,
+    240,
+    123
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "10 pencil ko 2-2 ke jhund me baanto - kitne jhund bane?",
+    "5-5 karke 25 tak gino.",
+    "3-3 karke 18 tak gino."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Jhund banao",
+   "text": "Apne 12 button lein. 3-3 ke jhund banao. Kitne jhund bane? Phir 4-4 ke jhund banao. Kitne bane?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jhund (group)",
+    "barabar (equal)",
+    "2-2, 5-5 me ginti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "2-2 karke ginti me 8 ke baad kya aayega?",
+       "options": [
+        "9",
+        "10",
+        "11"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "5-5 ke jhund me 4 jhund me kitne honge?",
+       "options": [
+        "9",
+        "15",
+        "20"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "12 ko 3-3 ke jhund me baantein to kitne jhund?",
+       "options": [
+        "3",
+        "4",
+        "6"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "3, 6, 9, ___, ___ - aage likho.",
+       "a": "12, 15"
+      },
+      {
+       "q": "10-10 karke 50 tak gino.",
+       "a": "10, 20, 30, 40, 50"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "4-4 ke jhund me 20 tak ginti likho.",
+       "a": "4, 8, 12, 16, 20."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Tumhari class ke bachchon ko 5-5 ke jhund me baanto. Kitne jhund bane?",
+       "a": "Class ke hisaab se (jaise 35 bachche = 7 jhund)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jhund me ginti tez aur sahi hoti hai - 2-2, 5-5, 10-10."
+  }
+ ]
+}

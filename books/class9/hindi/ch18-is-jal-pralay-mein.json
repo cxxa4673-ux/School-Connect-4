@@ -1,0 +1,281 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 18,
+  "chapterTitle": "Is Jal Pralay Mein (Nibandh - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Is Jal Pralay Mein (Nibandh - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Is Jal Pralay Mein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-fish-water.jpg",
+   "caption": "Talab me machhli, kachhua aur mendhak.",
+   "frac": 0.74
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ Nath Renu ka nibandh - 1960s ke samajik badlav.",
+     "a": "Phanishwar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: samaj, sahitya aur sangharsh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav."
+  },
+  {
+   "type": "p",
+   "text": "Nadi, baadh (flood) aur kisan ka jeevan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nadi, baadh (flood) aur ________ ka jeevan.",
+     "a": "kisan"
+    },
+    {
+     "q": "Sahi ya galat batao: Lekhak ki saadgi aur satya-nishtha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sahitya ka samaj se rishta."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak ki saadgi aur satya-nishtha."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samaj, sahitya aur sangharsh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Pralay",
+     "flood/disaster"
+    ],
+    [
+     "Nishtha",
+     "dedication"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak ka vishay kya hai?",
+    "Sahitya aur samaj ka rishta?",
+    "Renu ki bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Social note",
+   "text": "Apne kshetra ki ek samasya likho aur hal."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samaj",
+    "sahitya",
+    "kisan",
+    "sangharsh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Nadi, baadh (flood) aur kisan ka jeevan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav.\nKaaran (R): Vishay: samaj, sahitya aur sangharsh.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vishay: samaj, sahitya aur sangharsh.\nKaaran (R): Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Nadi, baadh (flood) aur kisan ka jeevan.\nKaaran (R): Lekhak ki saadgi aur satya-nishtha.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Is Jal Pralay Mein (Nibandh - Kritika)",
+       "passage": "Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"kisan\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: samaj, sahitya aur sangharsh.",
+         "a": "Vishay: samaj, sahitya aur sangharsh."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Pralay ke liye kya diya gaya hai?",
+         "a": "flood/disaster"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: nibandh ka mool bindu pehle likho."
+  }
+ ]
+}

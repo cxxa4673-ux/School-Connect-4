@@ -1,0 +1,332 @@
+{
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 10",
+    "subject": "Social Science",
+    "chapterNo": 9,
+    "chapterTitle": "Agriculture",
+    "level": "senior"
+  },
+  "chapterNo": 9,
+  "chapterTitle": "Agriculture",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Part B - Geography"
+    },
+    {
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks board paper + 20 internal",
+      "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+      "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+      "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+      "tag": "board-extra"
+    },
+    {
+      "type": "p",
+      "text": "Bharat ki aadhi se zyada jansankhya kheti par nirbhar hai - kheti hamari arthavyavastha ki reedh hai."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Bharat ki aadhi se zyada jansankhya kheti par nirbhar hai - kheti hamari ________ ki reedh hai.",
+          "a": "arthavyavastha"
+        },
+        {
+          "q": "Table dekhkar batao: Kharif ka mausam kya hai?",
+          "a": "monsoon"
+        },
+        {
+          "q": "Sahi ya galat batao: Aaj organic kheti aur drip sinchai - dono paani bachate aur mitti bachate hain.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Fasal ke prakar: kharif (monsson me - dhaan, makka), rabi (sardi me - gehoon, sarson), zaid (garmi me - tarbooz)."
+    },
+    {
+      "type": "p",
+      "text": "Kheti ke prakar: jhum (slash and burn), intensive, dry farming, plantation (chai-kaffee), mixed farming."
+    },
+    {
+      "type": "p",
+      "text": "Bharat me gehoon, chawal, dal, ganna, kapas aur chai-kaffee ugte hain."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Fasal ke prakar: ________ (monsson me - dhaan, makka), rabi (sardi me - gehoon, sarson), zaid (garmi me - tarbooz).",
+          "a": "kharif"
+        },
+        {
+          "q": "Sahi ya galat batao: Sudhar: sinchai, beej, khaad, mandi, MSP aur fasal bima.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Hari kraanti (Green Revolution) se gehoon-chawal ka utpadan badha."
+    },
+    {
+      "type": "p",
+      "text": "Kheti ki samasyaein: chhote khet, paani ki kami, karz, mausam par nirbharta, mandi ka sahi daam nahi."
+    },
+    {
+      "type": "p",
+      "text": "Sudhar: sinchai, beej, khaad, mandi, MSP aur fasal bima."
+    },
+    {
+      "type": "p",
+      "text": "Aaj organic kheti aur drip sinchai - dono paani bachate aur mitti bachate hain."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Fasal",
+        "Mausam",
+        "Udaharan"
+      ],
+      "rows": [
+        [
+          "Kharif",
+          "monsoon",
+          "dhaan, makka"
+        ],
+        [
+          "Rabi",
+          "sardi",
+          "gehoon, chana"
+        ],
+        [
+          "Zaid",
+          "garmi",
+          "tarbooz, kheera"
+        ]
+      ],
+      "widths": [
+        130,
+        160,
+        193
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Kharif aur rabi me farak likho.",
+        "Hari kraanti ka fayda kya tha?",
+        "Kisan ki 2 samasyaein likho."
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Seed to plate",
+      "text": "Ek fasal chuno (gehoon/chawal) aur uske 6 padav likho - beej se thaali tak."
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "kharif",
+        "rabi",
+        "Hari kraanti",
+        "MSP",
+        "organic"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Dhaan kis fasal me?",
+              "options": [
+                "kharif",
+                "rabi",
+                "zaid"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Gehoon kis mausam me?",
+              "options": [
+                "sardi",
+                "garmi",
+                "monsoon"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Hari kraanti se kya badha?",
+              "options": [
+                "utpadan",
+                "kar",
+                "sheher"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "MSP kis liye?",
+              "options": [
+                "kisan ko daam",
+                "upbhokta",
+                "vyapari"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Bharat ki aadhi se zyada jansankhya kheti par nirbhar hai - kheti hamari arthavyavastha ki reedh hai.\nKaaran (R): Sudhar: sinchai, beej, khaad, mandi, MSP aur fasal bima.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Fasal ke prakar: kharif (monsson me - dhaan, makka), rabi (sardi me - gehoon, sarson), zaid (garmi me - tarbooz).\nKaaran (R): Aaj organic kheti aur drip sinchai - dono paani bachate aur mitti bachate hain.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Kheti ke prakar: jhum (slash and burn), intensive, dry farming, plantation (chai-kaffee), mixed farming.\nKaaran (R): Bharat me gehoon, chawal, dal, ganna, kapas aur chai-kaffee ugte hain.",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Jhum kheti kya hai?",
+              "a": "Jangal jala kar kheti (slash and burn)."
+            },
+            {
+              "q": "Drip sinchai ka fayda?",
+              "a": "Paani bachta hai."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Kheti ke 5 prakar likho (naam + ek line).",
+              "a": "Jhum, intensive, dry, plantation, mixed."
+            },
+            {
+              "q": "Kisan ki madad ke liye 5 sarkari kadam likho.",
+              "a": "MSP, bima, sinchai, sasta loan, mandi."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Agriculture",
+              "passage": "Bharat ki aadhi se zyada jansankhya kheti par nirbhar hai - kheti hamari arthavyavastha ki reedh hai. Fasal ke prakar: kharif (monsson me - dhaan, makka), rabi (sardi me - gehoon, sarson), zaid (garmi me - tarbooz).",
+              "parts": [
+                {
+                  "q": "Passage me aaye \"kharif\" shabd ka arth apne shabdon me likho.",
+                  "a": "Paath me likha hai: Bharat ki aadhi se zyada jansankhya kheti par nirbhar hai - kheti hamari arthavyavastha ki reedh hai."
+                },
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Aaj organic kheti aur drip sinchai - dono paani bachate aur mitti bachate hain.",
+                  "a": "Aaj organic kheti aur drip sinchai - dono paani bachate aur mitti bachate hain."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: Kharif ke liye kya diya gaya hai?",
+                  "a": "monsoon"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (Bharat): (i) chawal (rice) ka sabse bada utpadak raajya; (ii) gehu (wheat) ka sabse bada utpadak raajya; (iii) kapas (cotton) ka bada utpadak raajya.",
+              "a": "(i) West Bengal (ii) Uttar Pradesh (iii) Gujarat",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) ganne (sugarcane) ka bada utpadak raajya; (ii) chai (tea) ka bada utpadak raajya; (iii) coffee ka bada utpadak raajya.",
+              "a": "(i) Uttar Pradesh (ii) Assam (iii) Karnataka",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) rabber (rubber) ka bada utpadak raajya; (ii) jute ka bada utpadak raajya; (iii) bajra ka bada utpadak raajya.",
+              "a": "(i) Kerala (ii) West Bengal (iii) Rajasthan",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 9
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Board tip: fasal ke mausam aur kheti ke prakar - dono table me likho."
+    }
+  ]
+}

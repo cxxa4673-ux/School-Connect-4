@@ -1,0 +1,422 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 1,
+  "chapterTitle": "Accountancy (Lekhashastra)",
+  "level": "senior"
+ },
+ "chapterNo": 90,
+ "chapterTitle": "Sample Question Paper (board pattern)",
+ "slug": "ch90-sample-paper",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poori book par aadharit ek abhyas test - jitne prashn is book me hain, unhi par, time 3 ghante, marks 65. Pehle bina dekhe likho, phir answer key se jaanch karo."
+  },
+  {
+   "type": "box",
+   "kind": "board",
+   "title": "Board ki drishti se",
+   "items": [
+    "Paper ka pattern wahi hai jo board me aata hai - sections A se E tak.",
+    "Har prashn ke aage marks likhe hain; time bhi waise hi baanto (1 mark = 1.5 minute).",
+    "Answer key chapter-wise hai - pehle khud likho, phir mila lo.",
+    "Diagram, equation aur unit likhna kabhi mat chhodo."
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Sample Question Paper (board pattern)",
+   "sections": [
+    {
+     "name": "A. Objective prashn (1-1 mark)",
+     "items": [
+      {
+       "q": "Double entry me har vyavhar ke?",
+       "options": [
+        "do paksh",
+        "teen paksh",
+        "ek paksh"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Capital kya hai?",
+       "options": [
+        "vyapari ka nivesh",
+        "karz",
+        "kharach"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Ledger kya hai?",
+       "options": [
+        "accounts ka sangrah",
+        "saal ka record",
+        "bill"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Trial balance milta hai jab?",
+       "options": [
+        "debit = credit",
+        "debit > credit",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "GAAP ka matlab?",
+       "options": [
+        "Generally Accepted Accounting Principles",
+        "Global Accounting",
+        "Govt Account"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan.\nKaaran (R): Exam me entry likhna aur balance milana - sabse zyada marks.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai.\nKaaran (R): Class 11 me important: journal, ledger, trial balance, banks, aur rectification.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Basic shabdaavali: capital, drawings, assets, liabilities, revenue, expense.\nKaaran (R): Lekha vidhi (double entry): har vyavhar ke do paksh - debit aur credit.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Sole proprietor ka dayitva?",
+       "options": [
+        "aseem",
+        "seemit",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Company me member ka dayitva?",
+       "options": [
+        "seemit",
+        "aseem",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Cooperative me vote?",
+       "options": [
+        "ek vyakti ek vote",
+        "paisa ke hisaab",
+        "koi nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Business environment me?",
+       "options": [
+        "aarthik aur samajik",
+        "sirf aarthik",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Partnership me kitne sajhedar?",
+       "options": [
+        "2+",
+        "1",
+        "10"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Vyavsayik sangathan (forms): sole proprietorship, partnership, HUF, company, cooperative.\nKaaran (R): Sole proprietor ka fayda-nuksaan - akele faisla, par aseem (unlimited) dayitva.",
+       "a": "a - Paath kehta hai: Sole proprietor ka fayda-nuksaan - akele faisla, par aseem (unlimited) dayitva.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Vyapar (business) - vastu aur seva ka utpadan aur vitaran.\nKaaran (R): Samajik uttardayitva (social responsibility) - paryavaran aur samaj.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Abhikathan (A): Vyapar ke uddeshya: laabh, grahak santushti, samajik seva.\nKaaran (R): Vyavsayik sangathan (forms): sole proprietorship, partnership, HUF, company, cooperative.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar",
+       "marks": 1
+      },
+      {
+       "q": "Demand ka niyam?",
+       "options": [
+        "keemat badhe to mangi ghate",
+        "mangi badhe",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Equilibrium kab?",
+       "options": [
+        "demand = supply",
+        "demand > supply",
+        "kuch nahi"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Macro kis ke bare me?",
+       "options": [
+        "desh ki kul aay",
+        "ek vyakti",
+        "ek firm"
+       ],
+       "answer": 0,
+       "marks": 1
+      },
+      {
+       "q": "Sadhano ka seemit hona?",
+       "options": [
+        "central problem",
+        "koi problem nahi",
+        "sirf ameeri"
+       ],
+       "answer": 0,
+       "marks": 1
+      }
+     ],
+     "marks_each": 1,
+     "total": 20,
+     "type": "mcq"
+    },
+    {
+     "name": "B. Ati laghu uttar (2-2 mark)",
+     "items": [
+      {
+       "q": "Asset aur liability me farak.",
+       "a": "Jo milkiyat hai vs jo dena hai.",
+       "marks": 2
+      },
+      {
+       "q": "Accounting ka ek aadhar likho.",
+       "a": "Accrual - jab hua tab likho.",
+       "marks": 2
+      },
+      {
+       "q": "Journal ka format likho.",
+       "a": "Date, particulars, LF, debit, credit.",
+       "marks": 2
+      },
+      {
+       "q": "Rupaye 50,000 se vyapar shuru - journal entry likho.",
+       "a": "Cash A/c Dr. 50,000; To Capital A/c 50,000.",
+       "marks": 2
+      },
+      {
+       "q": "Kharida furniture 10,000 - entry likho.",
+       "a": "Furniture A/c Dr. 10,000; To Cash 10,000.",
+       "marks": 2
+      },
+      {
+       "q": "Trial balance ke 3 labh likho.",
+       "a": "Arithmetic check, ledger accuracy, statement base.",
+       "marks": 2
+      }
+     ],
+     "marks_each": 2,
+     "total": 12,
+     "type": ""
+    },
+    {
+     "name": "C. Laghu uttar (3-3 mark)",
+     "items": [
+      {
+       "q": "Apne ek hafte ke kharch ka cash book banao (5 line).",
+       "a": "Apne shabdon me likho: Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan. Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai.",
+       "marks": 3
+      },
+      {
+       "q": "Vyapar aur vyavsay me farak.",
+       "a": "Vyapar - kharid-bikri; vyavsay - bada daayra.",
+       "marks": 3
+      },
+      {
+       "q": "Fayda aur laabh me farak likho.",
+       "a": "Faayda samajik; laabh paisa.",
+       "marks": 3
+      },
+      {
+       "q": "HUF ka matlab likho.",
+       "a": "Hindu Undivided Family.",
+       "marks": 3
+      },
+      {
+       "q": "Sole proprietorship ke 3 fayde aur nuksaan likho.",
+       "a": "Sole ka arth: ek maalik, aseem dayitva.",
+       "marks": 3
+      },
+      {
+       "q": "Company ke 4 gun likho.",
+       "a": "Alag vyakti, limited dayitva, transferable shares, perpetual.",
+       "marks": 3
+      },
+      {
+       "q": "Social responsibility ke 3 udaharan likho.",
+       "a": "Paryavaran, karyakarta, samuday.",
+       "marks": 3
+      }
+     ],
+     "marks_each": 3,
+     "total": 21,
+     "type": ""
+    },
+    {
+     "name": "E. Case-based prashn (4 mark)",
+     "items": [
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Accountancy (Lekhashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan. Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai",
+       "sub": [
+        {
+         "q": "Passage ke anusaar accountancy (lekhashastra) ke baare me likha hai - do line me batao.",
+         "a": "Accountancy (Lekhashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Lekhashastra (accountancy) - vyapar ke paise ka hisaab rakhne ka vigyan",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Vittiya vivaran (financial statements) se vyapar ka sach pata chalta hai",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Business Studies - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai Vyapar (business) - vastu aur seva ka utpadan aur vitaran. Vyapar ke uddeshya: laabh, grahak santushti, samajik seva",
+       "sub": [
+        {
+         "q": "Passage ke anusaar business studies ke baare me likha hai - do line me batao.",
+         "a": "Business Studies - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Vyapar (business) - vastu aur seva ka utpadan aur vitaran",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Vyapar ke uddeshya: laabh, grahak santushti, samajik seva",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      },
+      {
+       "q": "Neeche diya passage padho aur uske aadhar par prashnon ke uttar do:",
+       "passage": "Economics (Arthashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai Arthashastra - sadhano (resources) ka seemit hona aur chunav. Micro economics - vyakti, parivar aur firm ke faisle",
+       "sub": [
+        {
+         "q": "Passage ke anusaar economics (arthashastra) ke baare me likha hai - do line me batao.",
+         "a": "Economics (Arthashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai",
+         "marks": 1
+        },
+        {
+         "q": "Passage me di gayi jaankari ke aadhar par ek kathan apne shabdon me likho.",
+         "a": "Arthashastra - sadhano (resources) ka seemit hona aur chunav",
+         "marks": 1
+        },
+        {
+         "q": "Is topic ka ek rozana jeevan ka udaharan do aur samjhao ki wo kaise is vichar se juda hai. (2)",
+         "a": "Micro economics - vyakti, parivar aur firm ke faisle",
+         "marks": 2
+        }
+       ],
+       "marks": 4,
+       "kind": "case"
+      }
+     ],
+     "marks_each": 4,
+     "total": 12,
+     "type": "case"
+    }
+   ],
+   "board": true,
+   "boardTotal": 65
+  }
+ ]
+}

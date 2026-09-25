@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Geometric Twins",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Geometric Twins",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do aakar ________ hote hain jab unka aakar aur naap dono barabar ho (bilkul ek jaise).",
+     "a": "congruent"
+    },
+    {
+     "q": "Sahi ya galat batao: Similar triangles me sangat kono barabar hote hain aur bhujaon ka anupat (ratio) barabar hota hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Ek jaise aakar - congruent aur similar!"
+  },
+  {
+   "type": "p",
+   "text": "Do aakar congruent hote hain jab unka aakar aur naap dono barabar ho (bilkul ek jaise)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Similar aakar me aakar ek jaisa hota hai par naap alag - jaise bade aur chhote ________ ki shakal same.",
+     "a": "triangle"
+    },
+    {
+     "q": "Sahi ya galat batao: Congruence ke niyam: SSS, SAS, ASA, RHS.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Similar aakar me aakar ek jaisa hota hai par naap alag - jaise bade aur chhote triangle ki shakal same."
+  },
+  {
+   "type": "p",
+   "text": "Congruence ke niyam: SSS, SAS, ASA, RHS."
+  },
+  {
+   "type": "p",
+   "text": "Similar triangles me sangat kono barabar hote hain aur bhujaon ka anupat (ratio) barabar hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "SSS",
+     "teenon bhuja barabar"
+    ],
+    [
+     "SAS",
+     "do bhuja aur beech ka kona"
+    ],
+    [
+     "ASA",
+     "do kona aur beech ki bhuja"
+    ],
+    [
+     "RHS",
+     "samkon, karn aur ek bhuja"
+    ]
+   ],
+   "widths": [
+    130,
+    353
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Congruent aur similar me kya farak hai?",
+    "SSS ka poora matlab kya hai?",
+    "Do similar triangles ki bhujaon ka rishta kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Twin hunt",
+   "text": "Kagaz par do congruent triangles banao (trace karke) aur do similar (chhote-bade). Farak likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "congruent",
+    "similar",
+    "anupat (ratio)",
+    "niyam (rule)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Congruent aakar me kya barabar hota hai?",
+       "options": [
+        "aakar aur naap",
+        "sirf aakar",
+        "sirf rang"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do bhuja aur beech ka kona - kaun sa niyam?",
+       "options": [
+        "SAS",
+        "SSS",
+        "ASA"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Similar triangles me bhujaon ka ___ barabar hota hai.",
+       "options": [
+        "anupat",
+        "jod",
+        "gunan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "RHS niyam kab lagta hai?",
+       "a": "Samkon triangle me karn aur ek bhuja barabar ho."
+      },
+      {
+       "q": "Do similar triangles ki bhujaayein 3 cm aur 6 cm hain. Anupat batao.",
+       "a": "1:2."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ghar me 4 congruent cheezein aur 4 similar cheezein dhoondo aur likho.",
+       "a": "Jaise: do same kitabe (congruent), bade-chhote bhai ke jute (similar)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Congruent = bilkul same; similar = shakal same, naap alag."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Fun & Skills (GK + Drawing + Rhymes + Computers)",
+  "tagline": "GK, drawing, rhymes aur computer ka pehla kadam - chhoti umar ke liye mazedaar kitab",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class1/extra/ch01-my-world-gk.json",
+  "/home/user/School-Connect-4/books/class1/extra/ch02-drawing-colouring.json",
+  "/home/user/School-Connect-4/books/class1/extra/ch03-rhymes-story-time.json",
+  "/home/user/School-Connect-4/books/class1/extra/ch04-computer-first-step.json"
+ ],
+ "coverArt": "books/assets/class1-english-playing.jpg",
+ "howToUse": "Ye kitab mazedaar hai - isliye gaao, banao aur dikhao. Har chapter me pehle padho/gaao, phir \"Karo aur seekho\" (activity), phir Abhyas likho."
+}

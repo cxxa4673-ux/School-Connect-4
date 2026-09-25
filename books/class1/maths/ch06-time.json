@@ -1,0 +1,134 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Time",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Time",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Subah sooraj nikalta hai, raat me chaand. Bade ghadi dekhte hain. Chalo time ke baare me seekhein."
+  },
+  {
+   "type": "p",
+   "text": "Din aur raat milkar ek din banate hain. Ghadi par hum dekhte hain ki kitna time hua. Ghadi me do sui hoti hain - chhoti sui ghanta batati hai, lambi sui minute batati hai."
+  },
+  {
+   "type": "clock",
+   "time": "7:00",
+   "caption": "Subah 7 baje - school jaane ka time."
+  },
+  {
+   "type": "clock",
+   "time": "9:30",
+   "caption": "Raat 9:30 - sone ka time. Chhoti sui 9 par, lambi sui 6 par."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek din me 24 ghante hote hain.",
+    "Ek saath me 60 minute hote hain.",
+    "Hafte ke 7 din: Somvar, Mangalvar, Budhvar, Guruvar, Shukravar, Shanivar, Ravivar."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tum kitne baje school jaate ho?",
+    "Subah pehle kya karte ho - brush ya nashta?",
+    "Ek hafte me kitne din hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Din ka chart",
+   "text": "Kagaz par apna din likho: subah 7 baje uthna, 8 baje nashta, 9 baje school. Bade ki madad se ghadi dekho."
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "ghadi (clock)",
+    "ghanta (hour)",
+    "minute",
+    "din-raat",
+    "hafte ke din"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ek din me kitne ghante hote hain?",
+       "options": [
+        "12",
+        "24",
+        "7"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Hafte me kitne din hote hain?",
+       "options": [
+        "5",
+        "6",
+        "7"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Ek saath me kitne minute hote hain?",
+       "options": [
+        "30",
+        "60",
+        "100"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Raat me aasman me kya dikhta hai?",
+       "a": "Chaand aur taare."
+      },
+      {
+       "q": "Subah ke baad din ka kaun sa hissa aata hai?",
+       "a": "Dopahar, phir shaam aur raat."
+      },
+      {
+       "q": "Ek hafte me kitne chhutti ke din hote hain (school ke hisaab se)?",
+       "a": "Aam taur par 1 ya 2 (Ravivar / Shanivar)."
+      }
+     ]
+    },
+    {
+     "name": "C. Kar ke dekho",
+     "items": [
+      "Apne din ke 3 kaam samay ke saath likho.",
+      "Ghar ki deewar ghadi dekho aur bolo kitne baje hain."
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "24 ghante = 1 din. 7 din = 1 hafta. Chhoti sui ghanta, lambi sui minute batati hai."
+  }
+ ]
+}

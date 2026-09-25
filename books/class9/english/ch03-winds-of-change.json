@@ -1,0 +1,278 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Winds of Change | Canvas of Soil",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Winds of Change | Canvas of Soil",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 3"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek naye ________ (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\"",
+     "a": "adhyapak"
+    },
+    {
+     "q": "Sahi ya galat batao: The poem ka saar: mitti ko samman do.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi."
+  },
+  {
+   "type": "p",
+   "text": "Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Agle saal ________ aayi - paani zameen me gaya, fasal lagi, aur gaon wapas hara bhara ho gaya.",
+     "a": "baarish"
+    },
+    {
+     "q": "Sahi ya galat batao: POEM - \"Canvas of Soil\": Mitti ek kala hai - usmein hamare puravajon ka pasina aur aane wale kal ke sapne chhupe hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gaon walon ne gaddhe khode, chhote bandh banaye, aur mitti ki upjaoo shakti badhai."
+  },
+  {
+   "type": "p",
+   "text": "Agle saal baarish aayi - paani zameen me gaya, fasal lagi, aur gaon wapas hara bhara ho gaya."
+  },
+  {
+   "type": "p",
+   "text": "Badlav ki hawa (winds of change) chhote kadam se aayi thi."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Canvas of Soil\": Mitti ek kala hai - usmein hamare puravajon ka pasina aur aane wale kal ke sapne chhupe hain. The poem ka saar: mitti ko samman do."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "winds of change",
+     "badlav ki hawa"
+    ],
+    [
+     "soil",
+     "mitti"
+    ],
+    [
+     "harvest",
+     "fasal"
+    ],
+    [
+     "conservation",
+     "sanrakshan"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gaon walon ki samashya kya thi?",
+    "Adhyapak ne kya kaha?",
+    "Badlav kaise aaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Soil test",
+   "text": "Apne aangan ya bagiche ki mitti lo. Paani ka ek glass daalo - kitni der me paani neeche gaya? Mitti ke bare me 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "change",
+    "soil",
+    "conservation",
+    "harvest"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gaon me kya samashya thi?",
+       "options": [
+        "sookha",
+        "baadh",
+        "bimari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adhyapak ne kya bataya?",
+       "options": [
+        "paani rokna",
+        "shahar jao",
+        "fasal chhodo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Agle saal kya hua?",
+       "options": [
+        "fasal lagi",
+        "sookha raha",
+        "gaon khali hua"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi.\nKaaran (R): The poem ka saar: mitti ko samman do.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\"\nKaaran (R): Badlav ki hawa (winds of change) chhote kadam se aayi thi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Gaon walon ne gaddhe khode, chhote bandh banaye, aur mitti ki upjaoo shakti badhai.\nKaaran (R): Agle saal baarish aayi - paani zameen me gaya, fasal lagi, aur gaon wapas hara bhara ho gaya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Jal sanchay ka ek tarika likho.",
+       "a": "Gaddhe khodna / chhote bandh."
+      },
+      {
+       "q": "\"Canvas of soil\" ka matlab kya hai?",
+       "a": "Mitti ko kala ke roop me dekhna."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Chhote kadam se bada badlav\" - apne anubhav se 6 line likho.",
+       "a": "Apne shabdon me likho: Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi. Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\""
+      },
+      {
+       "q": "Mitti bachane ke 5 tarike likho.",
+       "a": "Ped lagana, jal sanchay, organic khaad, plag (mulch), jhooth (crop rotation)."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Winds of Change | Canvas of Soil",
+       "passage": "Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi. Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\"",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: The poem ka saar: mitti ko samman do.",
+         "a": "The poem ka saar: mitti ko samman do."
+        },
+        {
+         "q": "Table ke aadhaar par batao: winds of change ke liye kya diya gaya hai?",
+         "a": "badlav ki hawa"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhoti koshish se bada badlav aata hai."
+  }
+ ]
+}

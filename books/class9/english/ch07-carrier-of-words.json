@@ -1,0 +1,278 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Carrier of Words | Words",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Carrier of Words | Words",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 7"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) ________ tha.",
+     "a": "pahunchata"
+    },
+    {
+     "q": "Sahi ya galat batao: POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm deta hai, koi jeevan bacha leta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek din usne dekha ki ek boodhi maa apne bete ki ________ ka intezar karti hai - par koi chitthi nahi aati.",
+     "a": "chitthi"
+    },
+    {
+     "q": "Sahi ya galat batao: Daakiya ne seekha - shabd jodte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Daakiya ne khud unke bete ko chitthi likhi - \"Aapki maa roz aapka naam leti hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Kuch dinon me bete ka patra aaya - maa ki aankhen bhar aayin. Daakiya ne seekha - shabd jodte hain."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm deta hai, koi jeevan bacha leta hai. Saar: shabdon ka samman karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "postman",
+     "daakiya"
+    ],
+    [
+     "carrier",
+     "pahunchane wala"
+    ],
+    [
+     "message",
+     "sandesh"
+    ],
+    [
+     "power of words",
+     "shabdon ki taakat"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Daakiya ka kaam kya tha?",
+    "Usne kya kiya?",
+    "Poem ka saar kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Letter day",
+   "text": "Apne kisi door ke rishtedaar ko ek chitthi likho - 8 line. Usme ek achhi baat zaroor likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "message",
+    "letters",
+    "power of words",
+    "kindness"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Daakiya kis gaon me jaata tha?",
+       "options": [
+        "12 ghar",
+        "5 ghar",
+        "1 ghar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Usne kya likha?",
+       "options": [
+        "bete ko chitthi",
+        "kitaab",
+        "kavita"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shabdon me kya hoti hai?",
+       "options": [
+        "taakat",
+        "rang",
+        "bojh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha.\nKaaran (R): POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm deta hai, koi jeevan bacha leta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm deta hai, koi jeevan bacha leta hai.\nKaaran (R): Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati.\nKaaran (R): Daakiya ne khud unke bete ko chitthi likhi - \"Aapki maa roz aapka naam leti hai.\"",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Carrier\" ka matlab likho.",
+       "a": "Pahunchane wala."
+      },
+      {
+       "q": "Shabd kaise madad karte hain?",
+       "a": "Achhe shabd himmat dete hain."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kisi ko likhe gaye achhe shabdon ka asar - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
+      },
+      {
+       "q": "\"Shabd ki taakat\" par apni 4 line likho.",
+       "a": "Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Carrier of Words | Words",
+       "passage": "Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"letters\" shabd ka arth apne shabdon me likho.",
+         "a": "Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm d",
+         "a": "POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm deta hai, koi jeevan bacha leta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: postman ke liye kya diya gaya hai?",
+         "a": "daakiya"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Shabd chote - taakat badi."
+  }
+ ]
+}

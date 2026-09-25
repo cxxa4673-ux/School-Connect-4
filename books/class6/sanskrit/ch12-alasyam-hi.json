@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 12,
+  "chapterTitle": "Alasyam Hi Manushyanam Ripuh (Alasya)",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Alasyam Hi Manushyanam Ripuh (Alasya)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Alasyam Hi Manushyanam Ripuh (Alasya) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"Alasyam hi ________ sharirastho mahan ripuh\" - alasya sabse bada shatru.",
+     "a": "manushyanam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: parishram, samay aur niti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Alasyam hi manushyanam sharirastho mahan ripuh\" - alasya sabse bada shatru."
+  },
+  {
+   "type": "p",
+   "text": "Aalas (laziness) se kaam bigadta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka bhav apne jeevan me utaro.",
+     "a": "Subhashit"
+    },
+    {
+     "q": "Sahi ya galat batao: Udyam (effort) se safalta milti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Udyam (effort) se safalta milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Samay ka sadupyog karo."
+  },
+  {
+   "type": "p",
+   "text": "Subhashit ka bhav apne jeevan me utaro."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: parishram, samay aur niti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "alasyam",
+     "alasya"
+    ],
+    [
+     "manushyanam",
+     "manushyon ki"
+    ],
+    [
+     "ripuh",
+     "shatru"
+    ],
+    [
+     "udyamah",
+     "mehnat"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sabse bada shatru kaun?",
+    "Udyam ka matlab?",
+    "Samay ka sadupyog kaise karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "No-delay",
+   "text": "Ek kaam aaj hi pura karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "alasyam",
+    "ripuh",
+    "udyamah",
+    "samayah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "alasyam ka matlab kya hai?",
+       "options": [
+        "alasyam - alasya",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "\"Alasyam hi manushyanam sharirastho mahan ripuh\" - alasya sabse...",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Alasyam hi manushyanam sharirastho mahan ripuh\" - alasya sabse bada shatru. Aalas (laziness) se kaam bigadta hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Alasyam hi manushyanam sharirastho mahan ripuh\" - alasya sabse bada shatru. Aalas (laziness) se kaam bigadta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: \"Alasyam hi manushyanam sharirastho mahan ripuh\" - alasya sabse bada shatru. Aalas (laziness) se kaam bigadta hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Alasyam hi manushyanam sharirastho mahan ripuh\" - alasya sabse bada shatru. Aalas (laziness) se kaam bigadta hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz ek kaam samay par pura karo."
+  }
+ ]
+}

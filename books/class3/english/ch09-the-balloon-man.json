@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "The Balloon Man",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "The Balloon Man",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Balloon wala aaya! Laal, peela, neela - kis rang ka chahiye?"
+  },
+  {
+   "type": "p",
+   "text": "The balloon man comes down our street"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: The ________ man comes down our street",
+     "a": "balloon"
+    },
+    {
+     "q": "Sahi ya galat batao: the one that shines just like the sun!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "with balloons like candy sweet."
+  },
+  {
+   "type": "p",
+   "text": "Red and yellow, green and blue,"
+  },
+  {
+   "type": "p",
+   "text": "shiny balloons for me and you."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: with ________ like candy sweet.",
+     "a": "balloons"
+    },
+    {
+     "q": "Sahi ya galat batao: Please, balloon man, give me one -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "He holds them high, he holds them low,"
+  },
+  {
+   "type": "p",
+   "text": "they dance and pull and want to go."
+  },
+  {
+   "type": "p",
+   "text": "Please, balloon man, give me one -"
+  },
+  {
+   "type": "p",
+   "text": "the one that shines just like the sun!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Balloon man ke paas kaun-kaun se rang ke gubbare hain?",
+    "Gubbare kya karte hain?",
+    "Bachcha kaun sa balloon maangta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Balloon blow",
+   "text": "Kagaz ke gubbare banao aur unme rang bharo. Class me \"gubbara dukan\" lagao - daam lagao, paise gino."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "balloon",
+    "shiny",
+    "candy",
+    "dance",
+    "hold"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The balloon man comes down our ___",
+       "options": [
+        "street",
+        "river",
+        "tree"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The balloons are like ___ sweet.",
+       "options": [
+        "candy",
+        "bread",
+        "rice"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The child wants the balloon that shines like the ___",
+       "options": [
+        "sun",
+        "moon",
+        "star"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Name four colours of balloons in the poem.",
+       "a": "Red, yellow, green, blue."
+      },
+      {
+       "q": "What do the balloons want to do?",
+       "a": "They dance, pull and want to fly away."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write four lines about your favourite balloon.",
+       "a": "Apne shabdon me likho: The balloon man comes down our street with balloons like candy sweet."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Gubbare phoot jaate hain - kharidne me paisa aur samay soch samajh kar lagao."
+  }
+ ]
+}

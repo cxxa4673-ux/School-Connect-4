@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Ek Maa ki Bebasi (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Ek Maa ki Bebasi (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek Maa ki Bebasi (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ka matlab - kuch kar na paana.",
+     "a": "Bebasi"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: maa ka pyaar aur samajik zimmedari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavita me ek maa ki majboori (helplessness) ka chitr."
+  },
+  {
+   "type": "p",
+   "text": "Maa ki mamta (affection) aur uski chinta."
+  },
+  {
+   "type": "p",
+   "text": "Bebasi ka matlab - kuch kar na paana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bachche ka ________ (future) - maa ki chintaa.",
+     "a": "bhavishya"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita me karuna ras (compassion).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samaj ko maa ki madad karni chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Bachche ka bhavishya (future) - maa ki chintaa."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me karuna ras (compassion)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: maa ka pyaar aur samajik zimmedari."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bebasi",
+     "majboori"
+    ],
+    [
+     "Mamta",
+     "maa ka pyaar"
+    ],
+    [
+     "Chintaa",
+     "fikr"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Maa kaisi sthiti me thi?",
+    "Mamta kaise dikhti hai?",
+    "Samaj kya kar sakta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Help mom",
+   "text": "Ghar ke 3 kaam khud karo aaj aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "maa",
+    "bebasi",
+    "mamta",
+    "karuna",
+    "bhavishya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Bebasi\" ka matlab?",
+       "options": [
+        "majboori",
+        "khushi",
+        "gussa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Maa ka pyaar kaisa?",
+       "options": [
+        "mamta bhara",
+        "kam",
+        "thanda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka ras?",
+       "options": [
+        "karuna",
+        "hasya",
+        "veerta"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Mamta ka matlab likho.",
+       "a": "Maa ka sneha."
+      },
+      {
+       "q": "Bachche ke liye maa kya chahti hai?",
+       "a": "Achha bhavishya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kavita ka saar 5 line me likho.",
+       "a": "Saar: Kavita me ek maa ki majboori (helplessness) ka chitr. Maa ki mamta (affection) aur uski chinta."
+      },
+      {
+       "q": "Apni maa ki madad ke 5 kaam likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aaj maa ki ek madad karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: bhaav (ras) ka naam likhna na bhoolo."
+  }
+ ]
+}

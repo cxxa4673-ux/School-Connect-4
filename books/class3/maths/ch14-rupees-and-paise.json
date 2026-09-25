@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 14,
+  "chapterTitle": "Rupees and Paise",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Rupees and Paise",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dukan me rate dekho, paise gino, khul kar bacha lo - paisa sambhalna bhi ganit hai!"
+  },
+  {
+   "type": "p",
+   "text": "1 rupaya = 100 paise. Bil banane ke liye daam jodo, aur paise dene par kitna bacha - ghatao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Daam",
+    "3 ke daam"
+   ],
+   "rows": [
+    [
+     "Pencil",
+     "Rs 5",
+     "Rs 15"
+    ],
+    [
+     "Copy",
+     "Rs 20",
+     "Rs 60"
+    ],
+    [
+     "Rubber",
+     "Rs 3",
+     "Rs 9"
+    ],
+    [
+     "Bag",
+     "Rs 250",
+     "Rs 750"
+    ]
+   ],
+   "widths": [
+    150,
+    120,
+    213
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rs 20 me kitne Rs 5 ke pencil?",
+    "Rs 100 ka note diya, Rs 65 ka saman - kitna bachega?",
+    "Rs 10.50 me kitne paise (50 paise) hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apni dukan",
+   "text": "Ghar ki 5 cheezein choose karo aur unke daam likho. Ek \"bill\" banao - total nikalo. Dost bill check karega."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rupaya (rupee)",
+    "paisa",
+    "bill",
+    "total",
+    "baaki (change)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 rupaya = ___ paise",
+       "options": [
+        "10",
+        "50",
+        "100"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "3 pencil Rs 5 ke - kul?",
+       "options": [
+        "Rs 10",
+        "Rs 15",
+        "Rs 20"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Rs 100 - Rs 65 = ?",
+       "options": [
+        "Rs 35",
+        "Rs 45",
+        "Rs 55"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "4 copy Rs 20 ki - kul kitna?",
+       "a": "Rs 80."
+      },
+      {
+       "q": "Rs 50 me Rs 25 ka saman - kitna bacha?",
+       "a": "Rs 25."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek bill banao: 2 pen (Rs 10), 1 copy (Rs 20), 1 bag (Rs 150). Total kya hoga?",
+       "a": "20 + 20 + 150 = Rs 190."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Agar tumhare paas Rs 500 hain aur total Rs 375 hai, to kitna bachega?",
+       "a": "Rs 125."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bil banao, total jodo aur baaki check karo - paisa sambhalna seekho."
+  }
+ ]
+}

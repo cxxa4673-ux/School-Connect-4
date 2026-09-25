@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 2,
+  "chapterTitle": "Means of Transport",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Means of Transport",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Means of Transport (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Transport ke teen prakar - zameen, paani, hawaa."
+  },
+  {
+   "type": "p",
+   "text": "Zameen par bus, cycle, train chalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Paani me naav (boat) aur jahaaz."
+  },
+  {
+   "type": "p",
+   "text": "Hawaa me hawai jahaz aur helicopter."
+  },
+  {
+   "type": "p",
+   "text": "Safar me suraksha ke niyam (helmet, seat belt)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthaan",
+    "Vehicle"
+   ],
+   "rows": [
+    [
+     "Zameen",
+     "bus, train"
+    ],
+    [
+     "Paani",
+     "naav, jahaaz"
+    ],
+    [
+     "Hawa",
+     "hawai jahaz"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kaun sa transport paani me chalta?",
+    "Safar me kya pehnna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Vehicle list",
+   "text": "5 vehicles ke naam aur unke pahiye likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bus",
+    "train",
+    "naav",
+    "hawai jahaz"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Means of Transport ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Transport ke teen prakar - zameen, paani, hawaa",
+        "Ye baat paath me nahi aati",
+        "Iska Means of Transport se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Means of Transport ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Zameen par bus, cycle, train chalti hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Means of Transport ke bare me ek line likho.",
+       "a": "Transport ke teen prakar - zameen, paani, hawaa"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: bus"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Means of Transport par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

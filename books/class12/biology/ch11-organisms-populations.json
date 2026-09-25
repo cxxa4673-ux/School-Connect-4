@@ -1,0 +1,407 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 11,
+  "chapterTitle": "Organisms and Populations",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Organisms and Populations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Organisms and Populations - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Jeev ka anukulan (adaptation) - registan, pahad, samudra me."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vriddhi model: ________ aur logistic (S-akar).",
+     "a": "exponential"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: fasal, machhli palan, aur sanrakshan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya (population) - ek jagah ek hi jaati ke jeev."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya ke gun: janm-dar, mrityu-dar, pravasan (migration)."
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi model: exponential aur logistic (S-akar)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ghanatva (density) aur usse prabhavit hone wale kaarak.",
+     "a": "Jansankhya"
+    },
+    {
+     "q": "Sahi ya galat batao: Jeev aur paryavaran - niche aur habitat me farak.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya ghanatva (density) aur usse prabhavit hone wale kaarak."
+  },
+  {
+   "type": "p",
+   "text": "Sahyog (mutualism), sahyogita (commensalism), pravog (parasitism), preydation."
+  },
+  {
+   "type": "p",
+   "text": "Interspecific (antarjatiya) aur intraspecific sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Jeev aur paryavaran - niche aur habitat me farak."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: fasal, machhli palan, aur sanrakshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sambandh",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Mutualism",
+     "dono ko fayda"
+    ],
+    [
+     "Commensalism",
+     "ek ko fayda, doosre ko nahi"
+    ],
+    [
+     "Parasitism",
+     "ek ko fayda, doosre ko hani"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Exponential aur logistic vriddhi me farak?",
+    "Mutualism ka udaharan?",
+    "Anukulan kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Population count",
+   "text": "Apne mohalle me ek ped par 5 min me kitne pakshi aaye - ginti karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "organisms and populations"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jeev ki aabadi (population) aur uske gun",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ek hi jaati ke jeev ek jagah; aabadi ki ghanatva (density), janm-dar (birth rate), mrityu-dar aur vayas sanrachna.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aabadi ki vriddhi ke model",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Eksanumatmak (exponential) vriddhi: dN/dt = rN (unlimited sansadhan); logistik (logistic) vriddhi: dN/dt = rN((K - N)/K) - K = vahan chhamta (carrying capacity).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aabadi ke niyantran ke kaaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Ghanatva-par nirbhar (rog, bhojan ki kami, akraman) aur ghanatva-mukht (mausam, aapda) - \"nature checks\" ka sangh.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sahabhagi sambandh (interaction)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sahjivita (mutualism - lichen), sahayog (commensalism), parjivita (parasitism), shikar-mrigya (predation) aur pratispardha (competition).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pratispardha (competition) aur Gause ka siddhant",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Do jaatiyan same sadhan par nahi rah sakti - \"competitive exclusion\"; resource partitioning se sahabhagita banti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Shikar-mrigya ka prabhav",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Shikari ki sankhya shikar ke saath chakra (cycle) me badalti hai; isse paryavaran santulan banta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Aabadi ka mahatva aur sanrakshan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Manav ki aabadi, sansadhan aur paryavaran - nirantar vriddhi se paryavaran par dabav; sanrakshan aur niyojan zaroori.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Jeev ki aabadi (population) aur uske gun, Aabadi ki vriddhi ke model, Aabadi ke niyantran ke kaaran, Sahabhagi sambandh (interaction), Pratispardha (competition) aur Gause ka siddhant, Shikar-mrigya ka prabhav - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Logistic vriddhi ka graph?",
+       "options": [
+        "S-akar",
+        "J-akar",
+        "line"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mutualism ka udaharan?",
+       "options": [
+        "lichen",
+        "ghas aur bakri",
+        "amla aur keeda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parasitism ka udaharan?",
+       "options": [
+        "cuscuta",
+        "lichen",
+        "mycorrhiza"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Population ghanatva ka matlab?",
+       "options": [
+        "per area jeev",
+        "total jeev",
+        "weight"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anukulan ka udaharan?",
+       "options": [
+        "oont ka registan",
+        "kutte ka bhaunkna",
+        "billi ka sona"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Jeev ka anukulan (adaptation) - registan, pahad, samudra me.\nKaaran (R): Shikari ki sankhya shikar ke saath chakra (cycle) me badalti hai; isse paryavaran santulan banta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jansankhya (population) - ek jagah ek hi jaati ke jeev.\nKaaran (R): Do jaatiyan same sadhan par nahi rah sakti - \"competitive exclusion\"; resource partitioning se sahabhagita banti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jansankhya ke gun: janm-dar, mrityu-dar, pravasan (migration).\nKaaran (R): Vriddhi model: exponential aur logistic (S-akar).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Habitat aur niche me farak.",
+       "a": "Ghar aur kaam (role)."
+      },
+      {
+       "q": "Commensalism ka udaharan.",
+       "a": "Orchid ped par, machhli aur shark."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Jansankhya vriddhi ke 2 model likho.",
+       "a": "Exponential aur logistic."
+      },
+      {
+       "q": "Antarjatiya sambandh ke 3 prakar likho.",
+       "a": "Mutualism, commensalism, parasitism."
+      },
+      {
+       "q": "Registan me jeev ka anukulan likho (5 line).",
+       "a": "Kantile paudhe, mote patte, paani bachana."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Logistic vriddhi ka samikaran likho aur samjhao.",
+       "a": "dN/dt = rN(K-N)/K."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Organisms and Populations",
+       "passage": "Jeev ka anukulan (adaptation) - registan, pahad, samudra me. Jansankhya (population) - ek jagah ek hi jaati ke jeev.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Jeev aur paryavaran - niche aur habitat me farak.",
+         "a": "Jeev aur paryavaran - niche aur habitat me farak."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Mutualism ke liye kya diya gaya hai?",
+         "a": "dono ko fayda"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kshetra ke 3 ped ka naam likho aur unke jeev likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vriddhi model aur sambandh ke prakar - dono table me yaad karo."
+  }
+ ]
+}

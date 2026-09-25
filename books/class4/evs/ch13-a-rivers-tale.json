@@ -1,0 +1,153 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 13,
+  "chapterTitle": "A River's Tale",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "A River's Tale",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek nadi ki kahani - pahad se sagar tak!"
+  },
+  {
+   "type": "p",
+   "text": "Nadi pahad se nikal kar maidan me aati hai, gaon-shehar se guzarti hai aur samundar me milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Nadi ka paani kheton ko sinchai deta hai aur peene ka paani deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Par kuch log nadi me kachra aur karkhane ka ganda paani chhodte hain - isse machhliyan marti hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nadi deti hai",
+    "Log kya karte hain"
+   ],
+   "rows": [
+    [
+     "Paani",
+     "peechte, nahate hain"
+    ],
+    [
+     "Sinchai",
+     "fasal ugaate hain"
+    ],
+    [
+     "Machhli",
+     "khaate-bechete hain"
+    ],
+    [
+     "Boat",
+     "samaan le jaate hain"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nadi paani kahan se laati hai?",
+    "Nadi se humein kya milta hai?",
+    "Nadi gandi kyun hoti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Nadi safai",
+   "text": "Apne ilaake ki nadi/talab ke baare me 4 line likho: kya achha hai, kya kharab. Ek sujhav do."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nadi (river)",
+    "pravaah (flow)",
+    "sinchai (irrigation)",
+    "pradushan (pollution)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nadi kis cheez me milti hai?",
+       "options": [
+        "samundar",
+        "pahad",
+        "khet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nadi se kisaan ko kya milta hai?",
+       "options": [
+        "sinchai",
+        "bijli",
+        "gaadi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nadi gandi kyun hoti hai?",
+       "options": [
+        "kachra aur ganda paani",
+        "baarish",
+        "machhli"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nadi ka paani kahan kaam aata hai?",
+       "a": "Peene, nahane, sinchai, bijli banane."
+      },
+      {
+       "q": "Nadi safai ke do tarike likho.",
+       "a": "Kachra mat daalo; ganda paani saaf kar ke chhodo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek nadi ki kahani 5 line me likho - shuruaat se ant tak.",
+       "a": "Apne shabdon me likho: Nadi pahad se nikal kar maidan me aati hai, gaon-shehar se guzarti hai aur samundar me milti hai. Nadi ka paani kheton ko sinchai deta hai aur peene ka paani deta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Nadi jeevan deti hai - usme kachra mat daalo."
+  }
+ ]
+}

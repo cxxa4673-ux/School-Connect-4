@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Mithi Sarangi (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Mithi Sarangi (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mithi Sarangi (Kahani) - kahani | padho, samjho aur maza karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ se mann khush hota hai.",
+     "a": "Sangeet"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sangeet, abhyas aur khushi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sarangi (string instrument) ki mithi dhun."
+  },
+  {
+   "type": "p",
+   "text": "Sangeet se mann khush hota hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sarangi (string instrument) ki mithi ________.",
+     "a": "dhun"
+    },
+    {
+     "q": "Sahi ya galat batao: Riyaz (practice) se hunar aata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Riyaz (practice) se hunar aata hai."
+  },
+  {
+   "type": "p",
+   "text": "Sangeet sabko jodta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sangeet, abhyas aur khushi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sarangi",
+     "a string instrument"
+    ],
+    [
+     "Dhun",
+     "melody"
+    ],
+    [
+     "Riyaz",
+     "practice"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sarangi ki dhun kaisi?",
+    "Hunar kaise aata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Music time",
+   "text": "Ek geet gaao ya suno aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sarangi",
+    "dhun",
+    "sangeet",
+    "riyaz"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sarangi kaisa vaadya hai?",
+       "options": [
+        "taar wala",
+        "hawa wala",
+        "chhota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hunar kis se aata hai?",
+       "options": [
+        "riyaz",
+        "kismat",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do sangeet vaadya likho.",
+       "a": "Sitar, tabla, flute, sarangi."
+      },
+      {
+       "q": "Sangeet se kya milta hai?",
+       "a": "Khushi aur shaanti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kahani ka saar 4 line me likho.",
+       "a": "Saar: Sarangi (string instrument) ki mithi dhun. Sangeet se mann khush hota hai."
+      },
+      {
+       "q": "Sangeet ka mahatva 3 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek dhun suno aur likho kaisi lagi.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: vaadyon ke naam yaad karo."
+  }
+ ]
+}

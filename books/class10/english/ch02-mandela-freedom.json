@@ -1,0 +1,331 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Nelson Mandela: Long Walk to Freedom",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Nelson Mandela: Long Walk to Freedom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 2"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "10 May 1994 - Nelson Mandela ne South Africa ke pehle loktantrik (democratic) rashtrapati ke roop me shapath li."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samaroh me duniya ke 140 deshon ke neta aaye - \"rainbow ________\" ban gayi.",
+     "a": "gathering"
+    },
+    {
+     "q": "Table dekhkar batao: Azaadi ka mandela ka vichaar kya hai?",
+     "a": "sabke liye hi azaadi"
+    },
+    {
+     "q": "Sahi ya galat batao: Uska sandesh - nafrat se nafrat nahi miti; barabar (equality) se milegi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samaroh me duniya ke 140 deshon ke neta aaye - \"rainbow gathering\" ban gayi."
+  },
+  {
+   "type": "p",
+   "text": "Mandela ko 27 saal jail me guzaar-ne pade - azaadi lene ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Jail me bhi usne virodh kiya - par apne logo ke saath samman se pesh aaya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mandela ko 27 saal jail me ________ pade - azaadi lene ke liye.",
+     "a": "guzaar-ne"
+    },
+    {
+     "q": "Sahi ya galat batao: Mandela ne seekha - sahsi (brave) wo nahi jo darrta nahi, balki wo jo darr ka samna karta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Usne kaha - \"Freedom is indivisible\" - kisi ki azaadi chhinna to sabki azaadi khatre me hai."
+  },
+  {
+   "type": "p",
+   "text": "Apartheid (rang-bhed) kanoon ne kala logon ko adhikar se vaanchit rakha."
+  },
+  {
+   "type": "p",
+   "text": "Mandela ne seekha - sahsi (brave) wo nahi jo darrta nahi, balki wo jo darr ka samna karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Uska sandesh - nafrat se nafrat nahi miti; barabar (equality) se milegi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prashn",
+    "Mandela ka vichaar"
+   ],
+   "rows": [
+    [
+     "Azaadi",
+     "sabke liye hi azaadi"
+    ],
+    [
+     "Sahsi",
+     "darr ka samna karna"
+    ],
+    [
+     "Virodh",
+     "shanti aur samman ke saath"
+    ],
+    [
+     "Baandari",
+     "vishwas ki taakat"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mandela kitne saal jail me rahe?",
+    "\"Freedom is indivisible\" ka matlab kya hai?",
+    "Apartheid kya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Freedom list",
+   "text": "Apni 5 azaadiyan likho (padhna, khelna, bolna) aur batao - kya sab bachchon ko yeh milti hain?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "apartheid",
+    "equality",
+    "freedom",
+    "bravery",
+    "rainbow gathering"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Mandela ka desh?",
+       "options": [
+        "South Africa",
+        "Zimbabwe",
+        "Kenya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shapath kab li?",
+       "options": [
+        "10 May 1994",
+        "1990",
+        "1996"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jail me kitne saal?",
+       "options": [
+        "27",
+        "17",
+        "37"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Apartheid ka matlab?",
+       "options": [
+        "rang-bhed",
+        "loktantra",
+        "vishwas"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Uski prerna kaun tha?",
+       "options": [
+        "sab azaadi ke sipahi",
+        "sirf parivar",
+        "sena"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): 10 May 1994 - Nelson Mandela ne South Africa ke pehle loktantrik (democratic) rashtrapati ke roop me shapath li.\nKaaran (R): Uska sandesh - nafrat se nafrat nahi miti; barabar (equality) se milegi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Samaroh me duniya ke 140 deshon ke neta aaye - \"rainbow gathering\" ban gayi.\nKaaran (R): Mandela ne seekha - sahsi (brave) wo nahi jo darrta nahi, balki wo jo darr ka samna karta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Mandela ko 27 saal jail me guzaar-ne pade - azaadi lene ke liye.\nKaaran (R): Jail me bhi usne virodh kiya - par apne logo ke saath samman se pesh aaya.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Rainbow gathering kya thi?",
+       "a": "Duniya bhar ke netaon ka samaroh."
+      },
+      {
+       "q": "Mandela ki do sabse badi adhikar cheezein?",
+       "a": "Parivar aur desh ke log."
+      },
+      {
+       "q": "Sahsi ka Mandela ka matlab?",
+       "a": "Jeet ke liye darr ka samna karna."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Mandela ke jeevan se seekh li gayi 3 baatein likho - 100 shabdon me.",
+       "a": "Samman, samanata, sahasi virodh."
+      },
+      {
+       "q": "\"Freedom is indivisible\" par anuchhed likho.",
+       "a": "Sabki azaadi judi hai; ek ki azaadi chhinni to sabki chhinni."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Nelson Mandela: Long Walk to Freedom",
+       "passage": "10 May 1994 - Nelson Mandela ne South Africa ke pehle loktantrik (democratic) rashtrapati ke roop me shapath li. Samaroh me duniya ke 140 deshon ke neta aaye - \"rainbow gathering\" ban gayi.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"rainbow gathering\" shabd ka arth apne shabdon me likho.",
+         "a": "Paath me likha hai: 10 May 1994 - Nelson Mandela ne South Africa ke pehle loktantrik (democratic) rashtrapati ke roop me shapath li."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Uska sandesh - nafrat se nafrat nahi miti; barabar (equality) se milegi.",
+         "a": "Uska sandesh - nafrat se nafrat nahi miti; barabar (equality) se milegi."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Azaadi ke liye kya diya gaya hai?",
+         "a": "sabke liye hi azaadi"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kisi ek azaadi sipahi ka naam likho aur unka yogdan batao.",
+       "a": "Mahatma Gandhi, Subhash Chandra Bose, Bhagat Singh (India); Martin Luther King (USA)."
+      },
+      {
+       "q": "Loktantra me \"deshbhakti (patriotism)\" kya hai?",
+       "a": "Nafrat me kuchh nahi likha; desh ke saare logon ka vikas."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: long walk to freedom ka mool bhav = equality aur samman."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "tagline": "Class 12 Physics - board pattern: NCERT base, formula tables, numericals aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class12/physics/ch01-charges-fields.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch02-potential-capacitance.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch03-current-electricity.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch04-moving-charges-magnetism.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch05-magnetism-matter.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch06-emi.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch07-alternating-current.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch08-em-waves.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch09-ray-optics.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch10-wave-optics.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch11-dual-nature.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch12-atoms.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch13-nuclei.json",
+  "/home/user/School-Connect-4/books/class12/physics/ch14-semiconductors.json",
+  "/home/user/School-Connect-4/books/class12/physics/bx99-board-exam-special.json"
+ ],
+ "coverArt": "books/assets/senior-maths-board.jpg",
+ "howToUse": "Har chapter me formula box yaad karo, phir solved numerical khud dohrao. Board tip wale box se revision karo; answer key se apna hal jaancho. Numerical me unit likhna na bhoolo."
+}

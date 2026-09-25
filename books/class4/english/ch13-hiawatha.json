@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "Hiawatha",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Hiawatha",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hiawatha jangal ki sabki bhasha samajhta tha!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: who lived where tall ________ smiled.",
+     "a": "pine-trees"
+    },
+    {
+     "q": "Sahi ya galat batao: and loved the forest like his mother.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Hiawatha was a little child"
+  },
+  {
+   "type": "p",
+   "text": "who lived where tall pine-trees smiled."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He learnt the ________ of every bird,",
+     "a": "language"
+    },
+    {
+     "q": "Sahi ya galat batao: He knew the names of stars and leaves,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "He learnt the language of every bird,"
+  },
+  {
+   "type": "p",
+   "text": "of every jumping squirrel heard."
+  },
+  {
+   "type": "p",
+   "text": "He knew the names of stars and leaves,"
+  },
+  {
+   "type": "p",
+   "text": "and loved the forest like his mother."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "language - bhasha",
+    "squirrel - gilahri",
+    "pine - cheed",
+    "forest - jangal"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hiawatha kis-kis ki bhasha samajhta tha?",
+    "Usne jangal se kya seekha?",
+    "Jangal uske liye kaisa tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tree friend",
+   "text": "Apne school ke ek ped ko \"dost\" banao. Uske baare me 3 baatein likho - pakad, patte, chhaya."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "forest",
+    "language",
+    "bird",
+    "friend"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Hiawatha learnt the language of ___",
+       "options": [
+        "birds",
+        "cars",
+        "fish"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He loved the forest like his ___",
+       "options": [
+        "mother",
+        "teacher",
+        "house"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What did he know the names of?",
+       "options": [
+        "stars and leaves",
+        "books",
+        "cities"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Where did Hiawatha live?",
+       "a": "In a forest with tall pine trees."
+      },
+      {
+       "q": "What does the poem teach us?",
+       "a": "To love trees and animals."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Why should we love trees? Write 4 lines.",
+       "a": "Apne shabdon me likho: Hiawatha was a little child who lived where tall pine-trees smiled."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ped aur janwar humare padosi hain - unse pyaar karo."
+  }
+ ]
+}

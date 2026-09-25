@@ -1,0 +1,315 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "The Portrait of a Lady",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Portrait of a Lady",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 1"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading; Writing & Grammar; Literature",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Notice/letter/report ki format fix karo - format ke ank sabse pehle milte hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Lekhak Khushwant Singh apni dadi (grandmother) ka chitr (portrait) banate hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bachpan me lekhak dadi ke saath rehte the - subah ki ________ aur dopahar ka khaana.",
+     "a": "prarthana"
+    },
+    {
+     "q": "Table dekhkar batao: Bachpan ka khaas baat kya hai?",
+     "a": "dadi ke saath rehna"
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka mool bhav: pyaar, samman aur badalte samay ka dukh.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dadi ka shareer kamzor tha par aatma (spirit) majboot - roz mandir aur Gurudwara."
+  },
+  {
+   "type": "p",
+   "text": "Bachpan me lekhak dadi ke saath rehte the - subah ki prarthana aur dopahar ka khaana."
+  },
+  {
+   "type": "p",
+   "text": "Shahar jaane ke baad rishta badla - dadi ki aadat bhi badli, lekin pyaar wahi raha."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ jaane ke baad rishta badla - dadi ki aadat bhi badli, lekin pyaar wahi raha.",
+     "a": "Shahar"
+    },
+    {
+     "q": "Sahi ya galat batao: Lekhak ki maa ka bhi varnan hai - dadi ka nidhan (death) shanti se hua.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dadi ne rajma (panjiri) khilana chhoda kyunki lekhak ko pasand nahi tha - chhoti si baat."
+  },
+  {
+   "type": "p",
+   "text": "Dadi ki mrityu (death) ke samay lekhak bahar the - chidiyaon ka shaant ghoonsla ka pratik."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak ki maa ka bhi varnan hai - dadi ka nidhan (death) shanti se hua."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka mool bhav: pyaar, samman aur badalte samay ka dukh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Bachpan",
+     "dadi ke saath rehna"
+    ],
+    [
+     "Shahar",
+     "doori aur badlav"
+    ],
+    [
+     "Ant",
+     "shaant mrityu"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dadi kaisi mahila thi?",
+    "Shahar jaane ke baad kya badla?",
+    "Lekhak ne chidiyaon ka pratik kyun use kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family interview",
+   "text": "Apne daadi/nani se unke bachpan ke baare me poochho aur 6 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the portrait of a lady"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun hain?",
+       "options": [
+        "Khushwant Singh",
+        "R.K. Narayan",
+        "Ruskin Bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dadi roz kahan jaati thi?",
+       "options": [
+        "mandir aur Gurudwara",
+        "bazaar",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dadi ne kya khilana band kiya?",
+       "options": [
+        "rajma/panjiri",
+        "doodh",
+        "rot"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ant me kaun ghoomte the?",
+       "options": [
+        "chidiya",
+        "kutta",
+        "billi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "pyaar aur samman",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Shahar jaane ke baad rishta badla - dadi ki aadat bhi badli, lekin pyaar wahi raha.\nKaaran (R): Dadi ne rajma (panjiri) khilana chhoda kyunki lekhak ko pasand nahi tha - chhoti si baat.",
+       "a": "a - Paath kehta hai: Dadi ne rajma (panjiri) khilana chhoda kyunki lekhak ko pasand nahi tha - chhoti si baat.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Lekhak Khushwant Singh apni dadi (grandmother) ka chitr (portrait) banate hain.\nKaaran (R): Kahani ka mool bhav: pyaar, samman aur badalte samay ka dukh.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Dadi ka shareer kamzor tha par aatma (spirit) majboot - roz mandir aur Gurudwara.\nKaaran (R): Bachpan me lekhak dadi ke saath rehte the - subah ki prarthana aur dopahar ka khaana.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Dadi ka charitran 3 line me likho.",
+       "a": "Dharmik, mehnati, pyaar wali."
+      },
+      {
+       "q": "Dadi ne lekhak ko kaise pyaar dikhaya?",
+       "a": "Khaana, khayal, prarthana, saath."
+      },
+      {
+       "q": "Shahar jaane ka asar kya hua?",
+       "a": "Dono ke beech doori aur chhoti baatein kam."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"Dadi ka pyaar nishchhal (selfless) tha\" - 100 shabdon me likho.",
+       "a": "Apne shabdon me likho: Lekhak Khushwant Singh apni dadi (grandmother) ka chitr (portrait) banate hain. Dadi ka shareer kamzor tha par aatma (spirit) majboot - roz mandir aur Gurudwara."
+      },
+      {
+       "q": "Lekhak ne mrityu ke baad chidiyaon ka pratik kaise bandha - samjhao.",
+       "a": "Shaant wapsi ka pratik."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: The Portrait of a Lady",
+       "passage": "Lekhak Khushwant Singh apni dadi (grandmother) ka chitr (portrait) banate hain. Dadi ka shareer kamzor tha par aatma (spirit) majboot - roz mandir aur Gurudwara.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kahani ka mool bhav: pyaar, samman aur badalte samay ka dukh.",
+         "a": "Kahani ka mool bhav: pyaar, samman aur badalte samay ka dukh."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Bachpan ke liye kya diya gaya hai?",
+         "a": "dadi ke saath rehna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni dadi/nani ke saath ki ek yaad likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dadi ka charitran aur ant ka pratik - 5 mark ka sawaal."
+  }
+ ]
+}

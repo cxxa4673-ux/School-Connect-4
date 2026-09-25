@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Sattriya aur Bihu Nritya (Nibandh)",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Sattriya aur Bihu Nritya (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sattriya aur Bihu Nritya (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sattriya nritya (Assam) ka parichay - Srimanta ________ se juda.",
+     "a": "Sankardeva"
+    },
+    {
+     "q": "Table dekhkar batao: Sattriya ka rajya kya hai?",
+     "a": "Assam"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sanskriti, kala aur ekta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sattriya nritya (Assam) ka parichay - Srimanta Sankardeva se juda."
+  },
+  {
+   "type": "p",
+   "text": "Bihu nritya - Bihu tyohaar ka nritya, khushi aur ekta."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bihu nritya - Bihu ________ ka nritya, khushi aur ekta.",
+     "a": "tyohaar"
+    },
+    {
+     "q": "Sahi ya galat batao: Kala ka sanrakshan aur yuvaon ka yogdan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nritya me mudra, taal aur bhav."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke anya nritya - Bharatanatyam, Kathak, Odissi, Manipuri."
+  },
+  {
+   "type": "p",
+   "text": "Kala ka sanrakshan aur yuvaon ka yogdan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sanskriti, kala aur ekta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nritya",
+    "Rajya"
+   ],
+   "rows": [
+    [
+     "Sattriya",
+     "Assam"
+    ],
+    [
+     "Kathak",
+     "Uttar Pradesh"
+    ],
+    [
+     "Odissi",
+     "Odisha"
+    ],
+    [
+     "Manipuri",
+     "Manipur"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sattriya kahan ka nritya?",
+    "Bihu kis tyohaar se juda?",
+    "Nritya se kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dance watch",
+   "text": "Ek classical nritya dekho aur uski visheshata likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sattriya",
+    "bihu",
+    "nritya",
+    "sanskriti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bihu kis rajya ka?",
+       "options": [
+        "Assam",
+        "Odisha",
+        "Punjab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sattriya kis se juda?",
+       "options": [
+        "Sankardeva",
+        "Tansen",
+        "Mirabai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Mudra ka matlab likho.",
+       "a": "Haath ke sanket."
+      },
+      {
+       "q": "Ek classical nritya ka naam likho.",
+       "a": "Bharatanatyam."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bihu nritya par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Kala ke sanrakshan ke 4 kadam likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek classical nritya ka video dekho aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: nritya ke naam aur rajya yaad karo - matching me kaam aayega."
+  }
+ ]
+}

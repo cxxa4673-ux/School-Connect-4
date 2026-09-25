@@ -1,0 +1,353 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 4,
+  "chapterTitle": "Describing Motion Around Us",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Describing Motion Around Us",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gati, chaal aur dravya - motion ka hisaab."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (MCQ + assertion-reason); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Case-based aur assertion-reason prashn aaj kal 30-40% hote hain - sirf definition yaad karne se kaam nahi chalega.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan ________ bhi hoti hai.",
+     "a": "gati"
+    },
+    {
+     "q": "Table dekhkar batao: Doori ka chinh kya hai?",
+     "a": "s"
+    },
+    {
+     "q": "Sahi ya galat batao: Graph: samay-chaal graaf ka dhalan tvaran deta hai; samay-sthan graaf ka kshetrafal doori.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan gati bhi hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Doori (distance) aur visthapan (displacement) me farak: doori kul chal, visthapan seedha antar."
+  },
+  {
+   "type": "p",
+   "text": "Chaal (speed) = doori/samay; veg (velocity) = visthapan/samay (disha ke saath)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Doori (distance) aur ________ (displacement) me farak: doori kul chal, visthapan seedha antar.",
+     "a": "visthapan"
+    },
+    {
+     "q": "Sahi ya galat batao: Tvaran (acceleration) = veg me badlav/samay - unit m/s^2.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tvaran (acceleration) = veg me badlav/samay - unit m/s^2."
+  },
+  {
+   "type": "p",
+   "text": "Samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as."
+  },
+  {
+   "type": "p",
+   "text": "Graph: samay-chaal graaf ka dhalan tvaran deta hai; samay-sthan graaf ka kshetrafal doori."
+  },
+  {
+   "type": "p",
+   "text": "Numerical tip: pehle u, v, a, t, s likho - phir jo chahiye uska samikaran chuno."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Ek bus 0 se 20 m/s tak 10 s me pahunchti hai. Tvaran aur doori nikaalo.",
+   "text": "a = (v - u)/t = 20/10 = 2 m/s^2; s = ut + (1/2)at^2 = 0 + (1/2)(2)(100) = 100 m."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Chinh",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Doori",
+     "s",
+     "meter"
+    ],
+    [
+     "Chaal/Veg",
+     "u, v",
+     "m/s"
+    ],
+    [
+     "Tvaran",
+     "a",
+     "m/s^2"
+    ],
+    [
+     "Samay",
+     "t",
+     "second"
+    ]
+   ],
+   "widths": [
+    140,
+    120,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Doori aur visthapan me farak likho.",
+    "Tvaran ka formula kya hai?",
+    "Samay-chaal graaf ka dhalan kya batata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Motion log",
+   "text": "School jaane wale raste ki doori aur visthapan likho. Ghar se school ka samay naapo aur chaal nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gati",
+    "chaal",
+    "veg",
+    "tvaran",
+    "visthapan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chaal ka unit?",
+       "options": [
+        "m/s",
+        "m",
+        "s"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "v = u + at me a kya?",
+       "options": [
+        "tvaran",
+        "chaal",
+        "doori"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Visthapan ka unit?",
+       "options": [
+        "meter",
+        "m/s",
+        "m/s^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samay-sthan graaf ka dhalan?",
+       "options": [
+        "chaal",
+        "tvaran",
+        "doori"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek vartul ka aadha chakkar (r = 7) - doori?",
+       "options": [
+        "22 m",
+        "14 m",
+        "44 m"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Doori (distance) aur visthapan (displacement) me farak: doori kul chal, visthapan seedha antar.\nKaaran (R): Chaal (speed) = doori/samay; veg (velocity) = visthapan/samay (disha ke saath).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Chaal (speed) = doori/samay; veg (velocity) = visthapan/samay (disha ke saath).\nKaaran (R): Tvaran (acceleration) = veg me badlav/samay - unit m/s^2.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Tvaran (acceleration) = veg me badlav/samay - unit m/s^2.\nKaaran (R): Graph: samay-chaal graaf ka dhalan tvaran deta hai; samay-sthan graaf ka kshetrafal doori.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kya chaal shunya ho par veg nahi? ",
+       "a": "Haan - jab cheez ghoom kar wapas aa jaaye."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "10 s me 100 m chalne wali chaal?",
+       "a": "10 m/s."
+      },
+      {
+       "q": "Ek car ki chaal 36 km/h - m/s me?",
+       "a": "10 m/s."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek gadi 72 km/h se 5 s me rukti hai. Tvaran aur doori nikaalo.",
+       "a": "u = 20 m/s, v = 0, t = 5; a = -4 m/s^2; s = 20x5 - (1/2)(4)(25) = 50 m."
+      },
+      {
+       "q": "Ek pathar 5 s me gire (g = 10 m/s^2). Kitni doori aur antim veg?",
+       "a": "s = (1/2)(10)(25) = 125 m; v = 50 m/s."
+      },
+      {
+       "q": "Samaan gati aur visham gati me 4 farak likho.",
+       "a": "Samaan: barabar antar samay me barabar doori, seedhi line graaf; visham: alag doori."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Describing Motion Around Us",
+       "passage": "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan gati bhi hoti hai. Doori (distance) aur visthapan (displacement) me farak: doori kul chal, visthapan seedha antar.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"gati\" shabd ka arth apne shabdon me likho.",
+         "a": "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan gati bhi hoti hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Graph: samay-chaal graaf ka dhalan tvaran deta hai; samay-sthan graaf ka kshetrafal doori.",
+         "a": "Graph: samay-chaal graaf ka dhalan tvaran deta hai; samay-sthan graaf ka kshetrafal doori."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Doori ke liye kya diya gaya hai?",
+         "a": "s"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek bachcha 300 m east, phir 400 m north chala. Doori aur visthapan nikaalo.",
+       "a": "Doori = 700 m; visthapan = sqrt(300^2+400^2) = 500 m (north-east)."
+      },
+      {
+       "q": "Kyun graaf banana aasan hai - 4 line likho.",
+       "a": "Graaf se pattern dikhta hai aur ganit se nateeja nikalna aasan hota hai."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Numerical me pehle diya hua likho - aadha answer wahin mil jaata hai."
+  }
+ ]
+}

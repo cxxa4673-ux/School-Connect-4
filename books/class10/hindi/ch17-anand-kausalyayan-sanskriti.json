@@ -1,0 +1,275 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 17,
+  "chapterTitle": "Bhadant Anand Kausalyayan - Sanskriti",
+  "level": "secondary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Bhadant Anand Kausalyayan - Sanskriti",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bhadant Anand Kausalyayan - Sanskriti - nibandh | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (14); Vyakaran (16); Pathya-pustak (30); Lekhan (20)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Rachna (lekhan) me sanket binduon ko kram me jodo - anuchhed ki ek hi disha rakhna.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bhasha, bhojan, vesh-bhusha me ________.",
+     "a": "sanskriti"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sanskriti, samaj aur vichar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sanskriti (culture) ka vishleshan."
+  },
+  {
+   "type": "p",
+   "text": "Sanskriti aur sabhyata (civilisation) me farak."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ badalti hai - rukti nahi.",
+     "a": "Sanskriti"
+    },
+    {
+     "q": "Sahi ya galat batao: Sanskriti aur sabhyata (civilisation) me farak.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bhasha, bhojan, vesh-bhusha me sanskriti."
+  },
+  {
+   "type": "p",
+   "text": "Sanskriti badalti hai - rukti nahi."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sanskriti, samaj aur vichar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sanskriti",
+     "culture"
+    ],
+    [
+     "Sabhyata",
+     "civilisation"
+    ],
+    [
+     "Vesh-bhusha",
+     "attire"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sanskriti kya hai?",
+    "Sabhyata se kya farak?",
+    "Sanskriti badalti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Culture list",
+   "text": "Apni sanskriti ki 5 cheezein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sanskriti",
+    "sabhyata",
+    "bhasha",
+    "samaj"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Sanskriti (culture) ka vishleshan",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Sanskriti aur sabhyata (civilisation) me farak",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sanskriti aur sabhyata (civilisation) me farak.\nKaaran (R): Bhasha, bhojan, vesh-bhusha me sanskriti.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bhasha, bhojan, vesh-bhusha me sanskriti.\nKaaran (R): Sanskriti badalti hai - rukti nahi.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sanskriti badalti hai - rukti nahi.\nKaaran (R): Vishay: sanskriti, samaj aur vichar.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Sanskriti (culture) ka vishleshan. Sanskriti aur sabhyata (civilisation) me farak."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Sanskriti (culture) ka vishleshan. Sanskriti aur sabhyata (civilisation) me farak."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Sanskriti (culture) ka vishleshan. Sanskriti aur sabhyata (civilisation) me farak."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Bhadant Anand Kausalyayan - Sanskriti",
+       "passage": "Sanskriti (culture) ka vishleshan. Sanskriti aur sabhyata (civilisation) me farak.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"sanskriti\" shabd ka arth apne shabdon me likho.",
+         "a": "Sanskriti (culture) ka vishleshan."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: sanskriti, samaj aur vichar.",
+         "a": "Vishay: sanskriti, samaj aur vichar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sanskriti ke liye kya diya gaya hai?",
+         "a": "culture"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: paribhasha (definition) wale prashn me saaf vaakya likho."
+  }
+ ]
+}

@@ -1,0 +1,1151 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - English",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "tagline": "Class 11 English - Hornbill aur Snapshots par apni writing, themes, board tips aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Bahuvikalpiya prashn (MCQ)",
+    "20",
+    "1",
+    "20"
+   ],
+   "rows": [
+    [
+     "B",
+     "Laghu uttariya",
+     "6",
+     "2",
+     "12"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "E",
+     "Strotaadharit (case-based) prashn",
+     "3",
+     "4",
+     "12"
+    ],
+    [
+     "",
+     "Kul",
+     "39",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "English ka paper teen khandon me hota hai - Khand A Reading Skills (22 ank), Khand B Creative Writing (20 ank) aur Khand C Literature (38 ank). Prashn-patra me ek-ek karke poochhe jaate hain aur unke chhote bhaag (I, II, III...) hote hain: dekhya gaya passage ke prashn, soochna/notice, patra (letter), lekh (article) jaise likhne wale kaam, aur paath-pustak ke prashn. Har uttar me shabd seema (word limit) ka dhyan rakho - seema se bahar likha uttar ank kata deta hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Natak ke lekhak?",
+       "options": [
+        "J.B. Priestley",
+        "Chekhov",
+        "Rattigan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka lekhak?",
+       "options": [
+        "Masti Venkatesha Iyengar",
+        "Marga Minco",
+        "Saroyan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Crocker-Harris ka vyavhaar?",
+       "options": [
+        "sakht par imaandar",
+        "mazedaar",
+        "lachaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ke kavi?",
+       "options": [
+        "Vikram Seth",
+        "Ted Hughes",
+        "Shirley Toulson"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak ka naam?",
+       "options": [
+        "Gordon Cook",
+        "Khushwant Singh",
+        "Ruskin Bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Albert kis desh me tha?",
+       "options": [
+        "Germany",
+        "Italy",
+        "France"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tut kahan ka raja?",
+       "options": [
+        "Egypt",
+        "Greece",
+        "Iraq"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Marga Minco",
+        "Saroyan",
+        "A.J. Cronin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Nani Palkhivala",
+        "Khushwant Singh",
+        "Gordon Cook"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chapter ke lekhak?",
+       "options": [
+        "Amitav Ghosh",
+        "Priestley",
+        "Cronin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak kaun hain?",
+       "options": [
+        "Khushwant Singh",
+        "R.K. Narayan",
+        "Ruskin Bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"A Photograph\" ke kavi?",
+       "options": [
+        "Shirley Toulson",
+        "Ted Hughes",
+        "Whitman"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaitonde kya the?",
+       "options": [
+        "vaigyanik",
+        "kheladi",
+        "chitrakar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladke kaun the?",
+       "options": [
+        "Aram aur Mourad",
+        "Sue aur John",
+        "Taplow"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "A.J. Cronin",
+        "Saroyan",
+        "Minco"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun sa jheel dekha?",
+       "options": [
+        "Lhamo Latso",
+        "Pangong",
+        "Chilka"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mrs. Pearson kaisi thi?",
+       "options": [
+        "mehnati par shant",
+        "aalsi",
+        "tej"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fitzgerald kis se judi?",
+       "options": [
+        "padosan",
+        "behen",
+        "maa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Natak ka vishay?",
+       "options": [
+        "ghar ke kaam ka samman",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parivar ka vyavhaar?",
+       "options": [
+        "badla",
+        "same raha",
+        "kharab hua"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Personality swap ka matlab?",
+       "a": "vyavhaar ka badal jaana."
+      },
+      {
+       "q": "Ranga ki shaadi ke baare me kya sochta tha?",
+       "a": "Apni pasand se shaadi."
+      },
+      {
+       "q": "Crocker-Harris kis school me?",
+       "a": "Ek English public school me."
+      },
+      {
+       "q": "Mehrab kya hai?",
+       "a": "Darwaze ka upar wala gol hissa (arch)."
+      },
+      {
+       "q": "Lekhak ka sapna kya tha?",
+       "a": "Apne parivar ke saath samudri yatra."
+      },
+      {
+       "q": "Albert ki soch kaisi thi?",
+       "a": "Sawaal poochhna aur samajhna."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Mrs. Pearson ne kya karna band kiya?",
+       "a": "Poore din kaam karna."
+      },
+      {
+       "q": "Shastri ne kya kaha?",
+       "a": "Shubh muhurat ka bahana."
+      },
+      {
+       "q": "Taplow kis class me?",
+       "a": "Lower fifth me."
+      },
+      {
+       "q": "Nagrikon ne melon raja kyun chuna?",
+       "a": "Wo kuch bolta nahi - shant raja."
+      },
+      {
+       "q": "\"We are not afraid to die\" ka matlab?",
+       "a": "Maut se darr nahi jab sab saath hain."
+      },
+      {
+       "q": "School ka tareeka kaisa tha?",
+       "a": "Ratne (rote learning) par zor."
+      },
+      {
+       "q": "Mummy kya hoti hai?",
+       "a": "Mare hue raja ka surakshit shareer."
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ghar ke kaam ka mahatva 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Lekhak ki yojana ka varnan 100 shabdon me likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Crocker-Harris ka charitran 100 shabdon me likho.",
+       "a": "Sakht, imaandar, akela, samman ki chah."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Mother's Day",
+       "passage": "Priestley ka ek-hank play - Mrs. Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Pearson phir se normal ho jaati hai - par parivar ka vyavhaar badal jaata hai.",
+         "a": "Pearson phir se normal ho jaati hai - par parivar ka vyavhaar badal jaata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Mrs. Pearson ke liye kya diya gaya hai?",
+         "a": "mehnati maa"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Ranga's Marriage",
+       "passage": "Masti Venkatesha Iyengar ki kahani - Hosahalli gaon ki. Ranga ek padha-likha yuva - usne shaadi ke liye apni pasand ki baat kahi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"narration aur humour\" ka sawaal.",
+         "a": "Board me \"narration aur humour\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ranga ke liye kya diya gaya hai?",
+         "a": "padha-likha yuva"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: The Browning Version",
+       "passage": "Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr. Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"character and sympathy\" par sawaal aata hai.",
+         "a": "Board me \"character and sympathy\" par sawaal aata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Crocker-Harris ke liye kya diya gaya hai?",
+         "a": "sakht par imaandar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) J.B. Priestley   [1]",
+    "Q2. (a) Masti Venkatesha Iyengar   [1]",
+    "Q3. (a) sakht par imaandar   [1]",
+    "Q4. (a) Vikram Seth   [1]",
+    "Q5. (a) Gordon Cook   [1]",
+    "Q6. (a) Germany   [1]",
+    "Q7. (a) Egypt   [1]",
+    "Q8. (a) Marga Minco   [1]",
+    "Q9. (a) Nani Palkhivala   [1]",
+    "Q10. (a) Amitav Ghosh   [1]",
+    "Q11. (a) Khushwant Singh   [1]",
+    "Q12. (a) Shirley Toulson   [1]",
+    "Q13. (a) vaigyanik   [1]",
+    "Q14. (a) Aram aur Mourad   [1]",
+    "Q15. (a) A.J. Cronin   [1]",
+    "Q16. (a) Lhamo Latso   [1]",
+    "Q17. (a) mehnati par shant   [1]",
+    "Q18. (a) padosan   [1]",
+    "Q19. (a) ghar ke kaam ka samman   [1]",
+    "Q20. (a) badla   [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q21. vyavhaar ka badal jaana.   [2]",
+    "Q22. Apni pasand se shaadi.   [2]",
+    "Q23. Ek English public school me.   [2]",
+    "Q24. Darwaze ka upar wala gol hissa (arch).   [2]",
+    "Q25. Apne parivar ke saath samudri yatra.   [2]",
+    "Q26. Sawaal poochhna aur samajhna.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q27. Poore din kaam karna.   [3]",
+    "Q28. Shubh muhurat ka bahana.   [3]",
+    "Q29. Lower fifth me.   [3]",
+    "Q30. Wo kuch bolta nahi - shant raja.   [3]",
+    "Q31. Maut se darr nahi jab sab saath hain.   [3]",
+    "Q32. Ratne (rote learning) par zor.   [3]",
+    "Q33. Mare hue raja ka surakshit shareer.   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q34. Kaaran ke saath likho - 2-3 bindu do.   [5]",
+    "Q35. Vyavharik upay likho - 3-4 bindu.   [5]",
+    "Q36. Sakht, imaandar, akela, samman ki chah.   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q37. Aadhaar paath: Mother's Day",
+    "    - Pearson phir se normal ho jaati hai - par parivar ka vyavhaar badal jaata hai.  [1]",
+    "    - mehnati maa  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q38. Aadhaar paath: Ranga's Marriage",
+    "    - Board me \"narration aur humour\" ka sawaal.  [1]",
+    "    - padha-likha yuva  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q39. Aadhaar paath: The Browning Version",
+    "    - Board me \"character and sympathy\" par sawaal aata hai.  [1]",
+    "    - sakht par imaandar  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak ka naam?",
+       "options": [
+        "Gordon Cook",
+        "Khushwant Singh",
+        "Ruskin Bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Jayant Narlikar",
+        "Ruskin Bond",
+        "Nani Palkhivala"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Natak ke lekhak?",
+       "options": [
+        "Terence Rattigan",
+        "Chekhov",
+        "Shakespeare"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tut kahan ka raja?",
+       "options": [
+        "Egypt",
+        "Greece",
+        "Iraq"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladke kaun the?",
+       "options": [
+        "Aram aur Mourad",
+        "Sue aur John",
+        "Taplow"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chapter ke lekhak?",
+       "options": [
+        "Amitav Ghosh",
+        "Priestley",
+        "Cronin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "A.J. Cronin",
+        "Saroyan",
+        "Minco"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Marga Minco",
+        "Saroyan",
+        "A.J. Cronin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak kaun hain?",
+       "options": [
+        "Khushwant Singh",
+        "R.K. Narayan",
+        "Ruskin Bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ke kavi?",
+       "options": [
+        "Vikram Seth",
+        "Ted Hughes",
+        "Shirley Toulson"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Albert kis desh me tha?",
+       "options": [
+        "Germany",
+        "Italy",
+        "France"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prithvi ko kya kaha?",
+       "options": [
+        "beemar grah",
+        "sundar",
+        "khali"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun sa jheel dekha?",
+       "options": [
+        "Lhamo Latso",
+        "Pangong",
+        "Chilka"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"A Photograph\" ke kavi?",
+       "options": [
+        "Shirley Toulson",
+        "Ted Hughes",
+        "Whitman"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka lekhak?",
+       "options": [
+        "Masti Venkatesha Iyengar",
+        "Marga Minco",
+        "Saroyan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mrs. Pearson kaisi thi?",
+       "options": [
+        "mehnati par shant",
+        "aalsi",
+        "tej"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jahaaz ko kya takkar maari?",
+       "options": [
+        "lehar",
+        "pahad",
+        "machhli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachchon ke naam?",
+       "options": [
+        "Sue aur Jonathan",
+        "Anne aur Jim",
+        "Larry aur Herb"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaunsa island mila?",
+       "options": [
+        "Woollard",
+        "Andaman",
+        "Lakshadweep"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka bhav?",
+       "options": [
+        "himmat aur teamwork",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Lekhak ka sapna kya tha?",
+       "a": "Apne parivar ke saath samudri yatra."
+      },
+      {
+       "q": "Parallel universe ka matlab?",
+       "a": "Samanantar duniya jahan ghatnayein alag hui hain."
+      },
+      {
+       "q": "Crocker-Harris kis school me?",
+       "a": "Ek English public school me."
+      },
+      {
+       "q": "Mummy kya hoti hai?",
+       "a": "Mare hue raja ka surakshit shareer."
+      },
+      {
+       "q": "Mourad ghoda kyun laaya?",
+       "a": "Ghode se pyaar aur sawari ka shauk."
+      },
+      {
+       "q": "Yaadein jeevan ko kaise amar banati hain?",
+       "a": "Logon ke dilon me rehne se."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"We are not afraid to die\" ka matlab?",
+       "a": "Maut se darr nahi jab sab saath hain."
+      },
+      {
+       "q": "Gaitonde ko kaun sa itihaas mila?",
+       "a": "Jahan Maratha rajya vijayi tha."
+      },
+      {
+       "q": "Taplow kis class me?",
+       "a": "Lower fifth me."
+      },
+      {
+       "q": "CT scan se kya fayda?",
+       "a": "Shareerandhar (internal) bina khole dekhna."
+      },
+      {
+       "q": "Byro ne kya kaha?",
+       "a": "Ghoda khush lagta hai, theek ho gaya hai."
+      },
+      {
+       "q": "Shahid ki kavita ka vishay?",
+       "a": "Kashmir, ghar, aur pyaar."
+      },
+      {
+       "q": "Stillborn ka matlab?",
+       "a": "Paida hone se pehle mara hua."
+      }
+     ]
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Toofan ke samay ki ghatna 100 shabdon me likho.",
+       "a": "Toofan ka arth: pariksha."
+      },
+      {
+       "q": "\"Itihaas ek rekha nahi, kai sambhavnayein hain\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Crocker-Harris ka charitran 100 shabdon me likho.",
+       "a": "Sakht, imaandar, akela, samman ki chah."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: We're Not Afraid to Die... if We Can All Be Together",
+       "passage": "Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the. Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Optimism aur courage ki misaal - board me \"adventure and courage\" ka sawaal.",
+         "a": "Optimism aur courage ki misaal - board me \"adventure and courage\" ka sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Toofan ke liye kya diya gaya hai?",
+         "a": "pariksha"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: The Adventure",
+       "passage": "Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani. Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Katha batati hai - vigyan, itihaas aur kalpana ka sangam.",
+         "a": "Katha batati hai - vigyan, itihaas aur kalpana ka sangam."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Lekhak ke liye kya diya gaya hai?",
+         "a": "Jayant Narlikar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: The Browning Version",
+       "passage": "Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr. Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board me \"character and sympathy\" par sawaal aata hai.",
+         "a": "Board me \"character and sympathy\" par sawaal aata hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Crocker-Harris ke liye kya diya gaya hai?",
+         "a": "sakht par imaandar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) Gordon Cook   [1]",
+    "Q2. (a) Jayant Narlikar   [1]",
+    "Q3. (a) Terence Rattigan   [1]",
+    "Q4. (a) Egypt   [1]",
+    "Q5. (a) Aram aur Mourad   [1]",
+    "Q6. (a) Amitav Ghosh   [1]",
+    "Q7. (a) A.J. Cronin   [1]",
+    "Q8. (a) Marga Minco   [1]",
+    "Q9. (a) Khushwant Singh   [1]",
+    "Q10. (a) Vikram Seth   [1]",
+    "Q11. (a) Germany   [1]",
+    "Q12. (a) beemar grah   [1]",
+    "Q13. (a) Lhamo Latso   [1]",
+    "Q14. (a) Shirley Toulson   [1]",
+    "Q15. (a) Masti Venkatesha Iyengar   [1]",
+    "Q16. (a) mehnati par shant   [1]",
+    "Q17. (a) lehar   [1]",
+    "Q18. (a) Sue aur Jonathan   [1]",
+    "Q19. (a) Woollard   [1]",
+    "Q20. (a) himmat aur teamwork   [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q21. Apne parivar ke saath samudri yatra.   [2]",
+    "Q22. Samanantar duniya jahan ghatnayein alag hui hain.   [2]",
+    "Q23. Ek English public school me.   [2]",
+    "Q24. Mare hue raja ka surakshit shareer.   [2]",
+    "Q25. Ghode se pyaar aur sawari ka shauk.   [2]",
+    "Q26. Logon ke dilon me rehne se.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "Q27. Maut se darr nahi jab sab saath hain.   [3]",
+    "Q28. Jahan Maratha rajya vijayi tha.   [3]",
+    "Q29. Lower fifth me.   [3]",
+    "Q30. Shareerandhar (internal) bina khole dekhna.   [3]",
+    "Q31. Ghoda khush lagta hai, theek ho gaya hai.   [3]",
+    "Q32. Kashmir, ghar, aur pyaar.   [3]",
+    "Q33. Paida hone se pehle mara hua.   [3]",
+    "",
+    "D. Deergh uttariya",
+    "Q34. Toofan ka arth: pariksha.   [5]",
+    "Q35. Kaaran ke saath likho - 2-3 bindu do.   [5]",
+    "Q36. Sakht, imaandar, akela, samman ki chah.   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q37. Aadhaar paath: We're Not Afraid to Die... if We Can All Be T",
+    "    - Optimism aur courage ki misaal - board me \"adventure and courage\" ka sawaal.  [1]",
+    "    - pariksha  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q38. Aadhaar paath: The Adventure",
+    "    - Katha batati hai - vigyan, itihaas aur kalpana ka sangam.  [1]",
+    "    - Jayant Narlikar  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q39. Aadhaar paath: The Browning Version",
+    "    - Board me \"character and sympathy\" par sawaal aata hai.  [1]",
+    "    - sakht par imaandar  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Portrait of a Lady"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Lekhak Khushwant Singh apni dadi (grandmother) ka chitr (portrait) banate hain.",
+    "Dadi ka shareer kamzor tha par aatma (spirit) majboot - roz mandir aur Gurudwara.",
+    "Bachpan me lekhak dadi ke saath rehte the - subah ki prarthana aur dopahar ka khaana.",
+    "Yaad rakho: the portrait of a lady"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: We're Not Afraid to Die... if We Can All Be Together"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Lekhak Gordon Cook apne parivar ke saath samudri yatra (sea voyage) par the.",
+    "Raste me toofan aaya - lehar ne jahaaz ko takkar maari aur paani andar aa gaya.",
+    "Lekhak ki biwi aur bachche bhi sahsi rahe - \"hum saath hain to darr nahi\".",
+    "Yaad rakho: we're not afraid to die... if we can all be together"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Discovering Tut: The Saga Continues"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Tutankhamun ek misr (Egypt) ka pharaoh (raja) tha - 1332 BCE me raja bana.",
+    "Uska mazaar (tomb) 1922 me Howard Carter ne khoja - duniya bhar me charcha.",
+    "Mummy ki jaanch se pata chala - raja ki mrityu kam umar me hui.",
+    "Yaad rakho: discovering tut: the saga continues"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Ailing Planet: the Green Movement's Role"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Lekhak Nani Palkhivala prithvi (earth) ko ek beemar (ailing) grah batate hain.",
+    "Manav ne paryavaran ko kitna nuksaan kiya - jangal katai, kilk (species) khatm.",
+    "Green movement (paryavaran andolan) ka yogdan - kanoon aur jaagrukta.",
+    "Yaad rakho: the ailing planet: the green movement's role"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Browning Version"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr.",
+    "Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain.",
+    "Unka health kharab hai aur wo school chhod rahe hain.",
+    "Yaad rakho: the browning version"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Adventure"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani.",
+    "Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain.",
+    "Hosh aane par wo ek aisi duniya me hain jahan itihaas alag hai - Maratha rajya vijay hua.",
+    "Yaad rakho: the adventure"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Silk Road"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh.",
+    "Raasta bahut mushkil tha - thand, unchai aur khaali ilaake.",
+    "Raste me bhojan, aaram aur sthaaniya logon se milna.",
+    "Yaad rakho: silk road"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Hornbill Poems: A Photograph, The Laburnum Top, The Voice of the Rain, Childhood, Father to Son"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain.",
+    "\"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket.",
+    "\"The Voice of the Rain\" (Walt Whitman): barish ki awaaz kavi ko batati hai - main sookhi dharti ki beti hoon.",
+    "Yaad rakho: hornbill poems: a photograph, the laburnum top, the voice of the rain, childhood, father to son"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Summer of the Beautiful White Horse"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "William Saroyan ki kahani - Armenian parivar ke do ladke Aram aur Mourad.",
+    "Mourad ek sundar safed ghoda (white horse) le aaya - bagair bataye.",
+    "Aram ko laga - yeh chori hai, par unke parivar ki imaandaari ki shohrat (reputation) thi.",
+    "Yaad rakho: the summer of the beautiful white horse"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Address"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Marga Minco ki kahani - ek ladki apni maa ki purani dost (Mrs.",
+    "Dorling ne unke ghar se saamaan lekar \"rakh\" liya tha.",
+    "Ladki ko pata chalta hai - wo saamaan ab unke ghar ki shaan ban gaya hai.",
+    "Yaad rakho: the address"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Ranga's Marriage"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Masti Venkatesha Iyengar ki kahani - Hosahalli gaon ki.",
+    "Ranga ek padha-likha yuva - usne shaadi ke liye apni pasand ki baat kahi.",
+    "Lekhak ne ek yojana banayi - Ratna ko Ranga ke saamne laaya.",
+    "Yaad rakho: ranga's marriage"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Albert Einstein at School"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the.",
+    "Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the.",
+    "Adhyaapak unhe \"bewakoof\" kehte the - par Albert ko vigyan (science) pasand tha.",
+    "Yaad rakho: albert einstein at school"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Mother's Day"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Priestley ka ek-hank play - Mrs.",
+    "Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain.",
+    "Pati aur bachche unka kaam karte rahte hain, unhe samman nahi dete.",
+    "Yaad rakho: mother's day"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Ghat of the Only World"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Amitav Ghosh ki rachna - apne dost, kavi Agha Shahid Ali ki yaadein.",
+    "Kashmir se America tak - Shahid ka jeevan aur kavi ki pehchaan.",
+    "Maut ke kareeb bhi uski hasi (humour) aur kavita ka pyaar.",
+    "Yaad rakho: the ghat of the only world"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Birth"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Andrew Manson ek naye daktar hain.",
+    "Ek gaon me emergency me unhe bulaya gaya - bacche ki paidaish (birth) ho rahi thi.",
+    "Bachcha mara pada (stillborn) tha - koi umeed nahi thi.",
+    "Yaad rakho: birth"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: The Tale of Melon City"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Vikram Seth ki hasya kavita (poem) - ek ajeeb raja aur uske faisle.",
+    "Raja ne mehrab (arch) banwaya - wo nichha (low) tha, raja ka taj gir gaya.",
+    "Raja ne \"dosh\" dhoondhne ko kaha - sab ne nirdosh logon ko blame kiya.",
+    "Yaad rakho: the tale of melon city"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

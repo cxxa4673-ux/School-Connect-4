@@ -1,0 +1,187 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "A Little Fish Story",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "A Little Fish Story",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek chhoti machhli thi jo bare samundar me kho gayi - phir usne kya kiya?"
+  },
+  {
+   "type": "p",
+   "text": "A little fish lived in a big blue sea. She was called Minty."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-fish-water.jpg",
+   "caption": "Talab me machhli, kachhua aur mendhak.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A little ________ lived in a big blue sea.",
+     "a": "fish"
+    },
+    {
+     "q": "Sahi ya galat batao: Minty promised never to swim away alone again.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "One day she swam away from her mother to see a bright coral."
+  },
+  {
+   "type": "p",
+   "text": "The coral was lovely - red, pink and orange."
+  },
+  {
+   "type": "p",
+   "text": "When Minty turned back, her home was nowhere to be seen!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One day she swam away from her mother to see a ________ coral.",
+     "a": "bright"
+    },
+    {
+     "q": "Sahi ya galat batao: Behind them was her mother - and her little hole in the rock.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "She was scared. Then she remembered what her mother taught her:"
+  },
+  {
+   "type": "p",
+   "text": "\"Follow the cool water and the tall green weeds.\""
+  },
+  {
+   "type": "p",
+   "text": "Minty swam slowly and found the green weeds."
+  },
+  {
+   "type": "p",
+   "text": "Behind them was her mother - and her little hole in the rock."
+  },
+  {
+   "type": "p",
+   "text": "Minty promised never to swim away alone again."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Machhli ka naam kya tha?",
+    "Minty kahan gayi?",
+    "Maa ne use kya sikhaya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fish art",
+   "text": "Kagaz par ek machhli banao - oval body, triangle poochh, circle aankh. Use 3 rang do aur ek line likho: \"My fish is ___.\""
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "fish",
+    "coral",
+    "seaweed",
+    "scared",
+    "promise"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The little fish was called ___",
+       "options": [
+        "Minty",
+        "Monty",
+        "Mina"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Minty went to see a bright ___",
+       "options": [
+        "coral",
+        "boat",
+        "bird"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mother taught her to follow the cool water and the green ___",
+       "options": [
+        "weeds",
+        "stones",
+        "ships"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Why was Minty scared?",
+       "a": "Because she could not find her home."
+      },
+      {
+       "q": "What promise did Minty make?",
+       "a": "Never to swim away alone again."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "What should you do if you get lost in a market?",
+       "a": "Stay in one place or ask a trusted adult / police for help."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bade ke paas rehna surakshit hai - akela ghoomna theek nahi."
+  }
+ ]
+}

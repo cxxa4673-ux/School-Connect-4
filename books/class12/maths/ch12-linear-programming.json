@@ -1,0 +1,395 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Linear Programming",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Linear Programming",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Linear Programming - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (18 MCQ + 2 assertion-reason); B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Calculus ka weight sabse zyada hai; LPP aur Probability sabse aasan scoring - inhe kabhi chhodo nahi.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rekhik pranayan (________) - sabse kam/sabse zyada ka ganit.",
+     "a": "linear programming"
+    },
+    {
+     "q": "Sahi ya galat batao: Rekhik pranayan ka itihaas - Dantzig ka simplex method.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Uddeshya falan (objective function) Z = ax + by - maximise/minimise."
+  },
+  {
+   "type": "p",
+   "text": "Badha (constraints) - x >= 0, y >= 0 aur anya shartein."
+  },
+  {
+   "type": "p",
+   "text": "Sambhavy kshetra (feasible region) - sabhi badhaone ka samanya hissa."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ kshetra (feasible region) - sabhi badhaone ka samanya hissa.",
+     "a": "Sambhavy"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: kharch kam karna, labh badhana, aahaar ka plan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gun: sabse achha hal sambhavy kshetra ke kone (corner) par milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Hal karne ke kadam: badha likho, graph banao, konon ke nirdeshank dhoondho, Z nikaalo, chuno."
+  },
+  {
+   "type": "p",
+   "text": "Feasible aur infeasible kshetra me farak."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: kharch kam karna, labh badhana, aahaar ka plan."
+  },
+  {
+   "type": "p",
+   "text": "Rekhik pranayan ka itihaas - Dantzig ka simplex method."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Objective",
+     "Z jise best karna hai"
+    ],
+    [
+     "Constraints",
+     "shartein"
+    ],
+    [
+     "Feasible",
+     "sabhi shartein poori karne wala area"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Objective function kya hai?",
+    "Feasible region kaha milta hai?",
+    "Optimum kahan milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Budget plan",
+   "text": "Apne 100 rupaye ke pocket money ka plan banao - sabse zyada fayda kaise?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "linear programming"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rekhiya programing (linear programming) kya hai",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Asmataaen (constraints) aur uchchtam/nuntam falan; vyavhaar (real life) me fayda, lagat, khapata - board ka aam prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vyaktya (objective) falan aur vyavharik kshetra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Uchchtam Z = ax + by; vyaavharik kshetra feasible region = sabhi shartein poori karne wale bindu.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rekha khinch kar kshetra nikalna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Har asmata ki rekha banao, chinh se kshetra chuno, aur sabhi ka samanya (common) kshetra le lo - graph paper me.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kone (corner) bindu vidhi",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Uchchtam/nuntam value hamesha kshetra ke kone (corner) bindu par milti hai; har kone par Z nikaal kar sabse bada chuno.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sarvarik (unbounded) aur asambhav (infeasible) kshetra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kshetra khula ho to \"Z ka koi uchchtam nahi\" likho; koi samanya kshetra na ho to \"koi hal nahi\" - yeh likhna aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Practical (aankik) prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Khady mishran, fasal ka chunav, yaatayat, machine ka samay - shabdon ko asmata me badalna sabse zaroori kadam.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Rekhiya programing (linear programming) kya hai, Vyaktya (objective) falan aur vyavharik kshetra, Rekha khinch kar kshetra nikalna, Kone (corner) bindu vidhi, Sarvarik (unbounded) aur asambhav (infeasible) kshetra, Practical (aankik) prashn - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Optimum solution kahan?",
+       "options": [
+        "corner points",
+        "beech me",
+        "bahar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Z = 3x + 2y kis prakar ki falan?",
+       "options": [
+        "objective",
+        "constraint",
+        "infeasible"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Feasible region kya hai?",
+       "options": [
+        "shartein poori karne wala kshetra",
+        "koi kshetra nahi",
+        "poora graph"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x >= 0 ka matlab?",
+       "options": [
+        "pehla quadrant",
+        "doosra",
+        "teesra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LP me badha kaise likhte hain?",
+       "options": [
+        "inequalities",
+        "equations",
+        "graph"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Feasible aur infeasible kshetra me farak.\nKaaran (R): Upyog: kharch kam karna, labh badhana, aahaar ka plan.",
+       "a": "a - Paath kehta hai: Upyog: kharch kam karna, labh badhana, aahaar ka plan.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit.\nKaaran (R): Kshetra khula ho to \"Z ka koi uchchtam nahi\" likho; koi samanya kshetra na ho to \"koi hal nahi\" - yeh likhna aata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Uddeshya falan (objective function) Z = ax + by - maximise/minimise.\nKaaran (R): Badha (constraints) - x >= 0, y >= 0 aur anya shartein.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Corner point ka mahatva kyun?",
+       "a": "Sabse achha hal wahin milta hai."
+      },
+      {
+       "q": "Infeasible kya hai?",
+       "a": "Jahan koi sambhavy hal nahi."
+      },
+      {
+       "q": "LP ka ek upyog likho.",
+       "a": "Sabse kam kharch me khaana chunna."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Z = 3x + 2y ko x + y <= 4, x, y >= 0 me maximise karo.",
+       "a": "Z = 12 at (4,0)."
+      },
+      {
+       "q": "Ek dukaan 2 vastuon par labh deti hai - LP banao aur hal karo.",
+       "a": "Apne shabdon me likho: Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit. Uddeshya falan (objective function) Z = ax + by - maximise/minimise."
+      },
+      {
+       "q": "Feasible region ke 3 konon par Z nikaalo - sabse bada chuno.",
+       "a": "Feasible ka arth: sabhi shartein poori karne wala area."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Linear Programming",
+       "passage": "Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit. Uddeshya falan (objective function) Z = ax + by - maximise/minimise.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"linear programming\" shabd ka arth apne shabdon me likho.",
+         "a": "Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Rekhik pranayan ka itihaas - Dantzig ka simplex method.",
+         "a": "Rekhik pranayan ka itihaas - Dantzig ka simplex method."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Objective ke liye kya diya gaya hai?",
+         "a": "Z jise best karna hai"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne mahine ka kharch (khana, travel) ka LP banao - kam kaise karein? 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: graph aur corner points - dono likhne par hi poore marks milte hain."
+  }
+ ]
+}

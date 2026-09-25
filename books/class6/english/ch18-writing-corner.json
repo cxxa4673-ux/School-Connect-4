@@ -1,0 +1,218 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 18,
+  "chapterTitle": "Writing Corner: Letters, Diary and Story",
+  "level": "middle"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Writing Corner: Letters, Diary and Story",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Grammar and Writing Practice"
+  },
+  {
+   "type": "lead",
+   "text": "Likhna seekho - patra, diary aur kahani."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Letter (patra) ke bhaag: sender ka address, date, ________ (Dear...), body, closing (Yours sincerely) aur naam.",
+     "a": "salutation"
+    },
+    {
+     "q": "Table dekhkar batao: Letter ka khaas baat kya hai?",
+     "a": "address, date, salutation, body, closing"
+    },
+    {
+     "q": "Sahi ya galat batao: Mistakes se darna nahi - dobara likhne se hi sudharta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Letter (patra) ke bhaag: sender ka address, date, salutation (Dear...), body, closing (Yours sincerely) aur naam."
+  },
+  {
+   "type": "p",
+   "text": "Anopcharik patra (dost ko) aur aupcharik patra (principal/adhikari ko) me farak hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Diary writing: apne din ki baat, time aur bhav ke saath likhna - yeh aadat soch ko saaf karti hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ patra (dost ko) aur aupcharik patra (principal/adhikari ko) me farak hota hai.",
+     "a": "Anopcharik"
+    },
+    {
+     "q": "Sahi ya galat batao: Achha likhne ka raaz: roz 5 line likho, naye shabd use karo, aur padh kar sudhaaro.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Story writing: shuruaat, ghatna, charam (climax) aur ant - inhe sahi kram me likho."
+  },
+  {
+   "type": "p",
+   "text": "Notice (soochna): school ki soochna short me - date, event, naama."
+  },
+  {
+   "type": "p",
+   "text": "Paragraph writing: ek vishay par 5-8 line, pehle mukhya vichar phir karan."
+  },
+  {
+   "type": "p",
+   "text": "Achha likhne ka raaz: roz 5 line likho, naye shabd use karo, aur padh kar sudhaaro."
+  },
+  {
+   "type": "p",
+   "text": "Mistakes se darna nahi - dobara likhne se hi sudharta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Lekhan",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Letter",
+     "address, date, salutation, body, closing"
+    ],
+    [
+     "Diary",
+     "din, samay, bhav"
+    ],
+    [
+     "Story",
+     "shuruaat, charam, ant"
+    ],
+    [
+     "Notice",
+     "date, event, naam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Letter ke 4 bhaag likho.",
+    "Diary likhne ka fayda kya hai?",
+    "Kahani ke 3 bhaag likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Write today",
+   "text": "Aaj ki diary likho (6 line) - kya hua, kaisa laga, kal kya karoge."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "letter",
+    "diary",
+    "notice",
+    "story",
+    "paragraph"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Letter me sabse pehle kya?",
+       "options": [
+        "address",
+        "body",
+        "closing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka beech ka bhaag?",
+       "options": [
+        "charam (climax)",
+        "shuruaat",
+        "ant"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Notice me kya zaroori?",
+       "options": [
+        "date aur event",
+        "kahani",
+        "kavita"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Aupcharik patra kisko likhte hain?",
+       "a": "Principal/adhikari ko."
+      },
+      {
+       "q": "Diary me kya likhte hain?",
+       "a": "Din ki ghatnayein aur bhav."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Principal ko patra likho - \"annual day me bhag lene ki anumati\" (8 line).",
+       "a": "Apne shabdon me likho: Letter (patra) ke bhaag: sender ka address, date, salutation (Dear...), body, closing (Yours sincerely) aur naam. Anopcharik patra (dost ko) aur aupcharik patra (principal/adhikari ko) me farak hota hai."
+      },
+      {
+       "q": "Ek 10-line kahani likho jiska ant hairan kar de.",
+       "a": "Apne shabdon me likho: Letter (patra) ke bhaag: sender ka address, date, salutation (Dear...), body, closing (Yours sincerely) aur naam. Anopcharik patra (dost ko) aur aupcharik patra (principal/adhikari ko) me farak hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Roz likho - likhna sabse achhi aadat hai."
+  }
+ ]
+}

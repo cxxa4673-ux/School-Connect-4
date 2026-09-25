@@ -1,0 +1,279 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 21,
+  "chapterTitle": "Maati Wali (Kahani - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Maati Wali (Kahani - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Maati Wali (Kahani - Kritika) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ Nautiyal ki kahani - Maati Wali.",
+     "a": "Vidyasagar"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: shram, atm-samman aur gaon.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vidyasagar Nautiyal ki kahani - Maati Wali."
+  },
+  {
+   "type": "p",
+   "text": "Pahadi gaon ki stri ka jeevan aur mehnat."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Gareebi (poverty) aur atma-________ (self-respect).",
+     "a": "samman"
+    },
+    {
+     "q": "Sahi ya galat batao: Pahadi gaon ki stri ka jeevan aur mehnat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Gareebi (poverty) aur atma-samman (self-respect)."
+  },
+  {
+   "type": "p",
+   "text": "Mitti (soil) se juda jeevan."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me sahajata aur karuna."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: shram, atm-samman aur gaon."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Maati",
+     "soil"
+    ],
+    [
+     "Atma-samman",
+     "self respect"
+    ],
+    [
+     "Gareebi",
+     "poverty"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Maati wali kaun thi?",
+    "Uska sangharsh kya tha?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dignity talk",
+   "text": "Shram ka samman par 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "maati",
+    "shram",
+    "samman",
+    "gaon"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Vidyasagar Nautiyal ki kahani - Maati Wali",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Pahadi gaon ki stri ka jeevan aur mehnat",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Vidyasagar Nautiyal ki kahani - Maati Wali.\nKaaran (R): Vishay: shram, atm-samman aur gaon.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Vishay: shram, atm-samman aur gaon.\nKaaran (R): Vidyasagar Nautiyal ki kahani - Maati Wali.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pahadi gaon ki stri ka jeevan aur mehnat.\nKaaran (R): Gareebi (poverty) aur atma-samman (self-respect).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Vidyasagar Nautiyal ki kahani - Maati Wali. Pahadi gaon ki stri ka jeevan aur mehnat."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Vidyasagar Nautiyal ki kahani - Maati Wali. Pahadi gaon ki stri ka jeevan aur mehnat."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Vidyasagar Nautiyal ki kahani - Maati Wali. Pahadi gaon ki stri ka jeevan aur mehnat."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Maati Wali (Kahani - Kritika)",
+       "passage": "Vidyasagar Nautiyal ki kahani - Maati Wali. Pahadi gaon ki stri ka jeevan aur mehnat.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"maati\" shabd ka arth apne shabdon me likho.",
+         "a": "Vidyasagar Nautiyal ki kahani - Maati Wali."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: shram, atm-samman aur gaon.",
+         "a": "Vishay: shram, atm-samman aur gaon."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Maati ke liye kya diya gaya hai?",
+         "a": "soil"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ke patra ka charitra (character) likho."
+  }
+ ]
+}

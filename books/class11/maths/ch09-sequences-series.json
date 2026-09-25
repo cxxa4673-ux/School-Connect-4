@@ -1,0 +1,410 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Sequences and Series",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Sequences and Series",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sequences and Series - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Anukram (sequence) sankhyaon ka kram hai; shreni (series) unka jod hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Anukram (sequence) ________ ka kram hai; shreni (series) unka jod hai.",
+     "a": "sankhyaon"
+    },
+    {
+     "q": "Table dekhkar batao: AP ka nth pad kya hai?",
+     "a": "a + (n-1)d"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: bachat yojana, seedhi ke pod, aur fasal ka utpadan badhna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samantar shreni (AP): a, a + d, a + 2d, ...; nth pad an = a + (n - 1)d."
+  },
+  {
+   "type": "p",
+   "text": "AP ka jod: Sn = n/2 [2a + (n - 1)d] = n/2 (a + l)."
+  },
+  {
+   "type": "p",
+   "text": "Gunanantar shreni (GP): a, ar, ar^2, ...; nth pad an = a r^(n-1)."
+  },
+  {
+   "type": "p",
+   "text": "GP ka jod: Sn = a(r^n - 1)/(r - 1), r != 1 ke liye."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ shreni (AP): a, a + d, a + 2d, ...; nth pad an = a + (n - 1)d.",
+     "a": "Samantar"
+    },
+    {
+     "q": "Sahi ya galat batao: Samantar (harmonic) shreni: jinke vyutkram AP me hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Anant (infinite) GP ka jod: S = a/(1 - r) jab |r| < 1."
+  },
+  {
+   "type": "p",
+   "text": "AP aur GP ka ausat (mean): AP me 2b = a + c; GP me b^2 = ac."
+  },
+  {
+   "type": "p",
+   "text": "Samantar (harmonic) shreni: jinke vyutkram AP me hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishesh jod: 1 + 2 + ... + n = n(n+1)/2; 1^2 + ... + n^2 = n(n+1)(2n+1)/6."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bachat yojana, seedhi ke pod, aur fasal ka utpadan badhna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shreni",
+    "nth pad",
+    "Jod"
+   ],
+   "rows": [
+    [
+     "AP",
+     "a + (n-1)d",
+     "n/2 [2a + (n-1)d]"
+    ],
+    [
+     "GP",
+     "a r^(n-1)",
+     "a(r^n - 1)/(r - 1)"
+    ],
+    [
+     "Infinite GP (|r|<1)",
+     "-",
+     "a/(1 - r)"
+    ]
+   ],
+   "widths": [
+    200,
+    150,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "AP aur GP me farak likho.",
+    "Infinite GP ka jod kab hota hai?",
+    "1 + 2 + ... + n ka sutra likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Saving chain",
+   "text": "Apni bachat ka AP banao (pehla mahina 200, har mahine 50 badhao) - 6 mahine ka jod nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sequences and series"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Anukram (sequence) aur shreni (series)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Anukram: kram se rakhi sankhyaon ki soochi (a1, a2, a3...); shreni: unka jod; saket (terms) ka niyam a_n se likha jata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Samantar shreni (AP)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "a_n = a + (n - 1)d; S_n = n/2 [2a + (n - 1)d]; do padon se d nikalo, phir jo poochha hai nikal lo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "AP ke aankik prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kis pad ka maan, kitne pad, kul yog - teen prakar; yaad rakho AP me doosre aavart (difference) samaan hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gunottar shreni (GP)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "a_n = a r^(n-1); S_n = a(1 - r^n)/(1 - r), r = 1 par S = na; S_infinity = a/(1 - r), jahan |r| < 1.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "GP ke aankik prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Anant (infinite) GP ka yog, do padon ke beech jyamitiya madhya, gunottar nikalna - isme r ka chinh aur range dekhna zaroori hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "AP aur GP ka sambandh aur vishesh shreni",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaon ka yog n(n+1)/2 se banta hai; GM aur AM ka sambandh AM >= GM - board me siddh karne ko aata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Anukram (sequence) aur shreni (series), Samantar shreni (AP), AP ke aankik prashn, Gunottar shreni (GP), GP ke aankik prashn, AP aur GP ka sambandh aur vishesh shreni - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "AP 3, 7, 11 ka d?",
+       "options": [
+        "4",
+        "3",
+        "7"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "GP 2, 6, 18 ka r?",
+       "options": [
+        "3",
+        "2",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Infinite GP ka jod?",
+       "options": [
+        "a/(1-r)",
+        "a r",
+        "a + r"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1^2 + 2^2 + 3^2 = ?",
+       "options": [
+        "14",
+        "9",
+        "12"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "AP ka 10va pad (a = 2, d = 3)?",
+       "options": [
+        "29",
+        "32",
+        "30"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Anukram (sequence) sankhyaon ka kram hai; shreni (series) unka jod hai.\nKaaran (R): Anant (infinite) GP ka yog, do padon ke beech jyamitiya madhya, gunottar nikalna - isme r ka chinh aur range dekhna zaroori hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Samantar shreni (AP): a, a + d, a + 2d, ...; nth pad an = a + (n - 1)d.\nKaaran (R): Sankhyaon ka yog n(n+1)/2 se banta hai; GM aur AM ka sambandh AM >= GM - board me siddh karne ko aata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): AP ka jod: Sn = n/2 [2a + (n - 1)d] = n/2 (a + l).\nKaaran (R): Gunanantar shreni (GP): a, ar, ar^2, ...; nth pad an = a r^(n-1).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "AP ka ausat ka sambandh likho.",
+       "a": "2b = a + c."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "GP ke 4th pad ka sutra likho.",
+       "a": "ar^3."
+      },
+      {
+       "q": "1 + 3 + 5 + ... + 19 ka jod?",
+       "a": "10 visham sankhyaon ka jod = 100."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "AP 5, 9, 13, ... ka 20va pad aur 20 padon ka jod nikaalo.",
+       "a": "a20 = 5 + 19 x 4 = 81; S20 = 20/2 (5 + 81) = 860."
+      },
+      {
+       "q": "Infinite GP 8 + 4 + 2 + ... ka jod nikaalo.",
+       "a": "a = 8, r = 1/2 -> 16."
+      },
+      {
+       "q": "Kis AP me 3rd pad 7 aur 7th pad 19 hai - AP nikaalo.",
+       "a": "d = 3, a = 1 -> 1, 4, 7, ..."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Sequences and Series",
+       "passage": "Anukram (sequence) sankhyaon ka kram hai; shreni (series) unka jod hai. Samantar shreni (AP): a, a + d, a + 2d, ...; nth pad an = a + (n - 1)d.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Samantar (harmonic) shreni: jinke vyutkram AP me hote hain.",
+         "a": "Samantar (harmonic) shreni: jinke vyutkram AP me hote hain."
+        },
+        {
+         "q": "Table ke aadhaar par batao: AP ke liye kya diya gaya hai?",
+         "a": "a + (n-1)d"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek parivar har mahine 500 rupaye bachata hai aur har mahine 100 badhata hai - 12 mahine ka jod?",
+       "a": "AP: 600 + 700 + ... + 1700 = 13800."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: AP-GP ke sutra + infinite GP ki shart |r| < 1 - yaad rakho."
+  }
+ ]
+}

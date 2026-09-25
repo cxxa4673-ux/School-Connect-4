@@ -1,0 +1,161 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 19,
+  "chapterTitle": "Chaar Chane (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Chaar Chane (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chaar Chane (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Chaar chane (chickpeas) ki ginti aur khel."
+  },
+  {
+   "type": "p",
+   "text": "Ginti (counting) 1 se 10 tak."
+  },
+  {
+   "type": "p",
+   "text": "Chane ka rang aur aakaar."
+  },
+  {
+   "type": "p",
+   "text": "Chane se sava (taste) aur shakti (energy)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: ginti aur swasthya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chana",
+     "chickpea"
+    ],
+    [
+     "Ginti",
+     "counting"
+    ],
+    [
+     "Shakti",
+     "energy"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kitne chane gine?",
+    "Chana khane se kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Count 10",
+   "text": "Ghar me 10 dane gin kar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chana",
+    "ginti",
+    "khel",
+    "shakti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Chaar chane (chickpeas) ki ginti aur khel. Ginti (counting) 1 se 10 tak."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Chaar chane (chickpeas) ki ginti aur khel. Ginti (counting) 1 se 10 tak."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Chaar chane (chickpeas) ki ginti aur khel. Ginti (counting) 1 se 10 tak."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: ginti roz 10 tak bolo."
+  }
+ ]
+}

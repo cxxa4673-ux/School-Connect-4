@@ -1,0 +1,140 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 14,
+  "chapterTitle": "Birds Come, Birds Go",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Birds Come, Birds Go",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Par ped par 8 chidiyaan thi, 3 ud gayi, 5 aayi. Ab kitni? Kahani wala hisaab!"
+  },
+  {
+   "type": "p",
+   "text": "Kahani sun kar usme jod ya ghatav dhoondhna - yahi ganit ka asli maza hai. Pehle samjho: kitne the, kitne aaye, kitne gaye."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ped par 8 chidiyaan thi. 3 ud gayi -> 8 - 3 = 5.",
+    "Phir 5 chidiyaan aayi -> 5 + 5 = 10.",
+    "Dono kaam ek saath: 8 - 3 + 5 = 10."
+   ]
+  },
+  {
+   "type": "image",
+   "path": "books/assets/class1-maths-counting.jpg",
+   "caption": "Chitra dekho: kitni chidiyaan hain? Kitni ud rahi hain? Kaise likhenge?",
+   "frac": 0.62
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Agar 10 chidiyaan hain aur 4 ud jaayein to kitni bachein?",
+    "Ek jod ka sawaal banao apne aap.",
+    "Jod aur ghatav me kya farak hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chidiya ka khel",
+   "text": "Kagaz par chidiyaan banao aur kat kar alag rakho. Dost kahani sunaye - tum chidiyaan udao ya lao. Phir ganit likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chidiya (bird)",
+    "udhna (fly)",
+    "kul (total)",
+    "farak (difference)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "8 - 3 + 5 = ?",
+       "options": [
+        "8",
+        "10",
+        "16"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "12 me se 7 gaye to kitne bache?",
+       "options": [
+        "5",
+        "6",
+        "19"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani dekh kar kaunsa ganit lagta hai?",
+       "options": [
+        "jod ya ghatav",
+        "sirf guna",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "9 + 6 - 4 = ___",
+       "a": "11"
+      },
+      {
+       "q": "Ek ped par 15 chidiyaan thi, 6 ud gayi.",
+       "a": "15 - 6 = 9 bachi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Dukan me 20 toffee thi. 8 bik gayi aur 5 aayi. Ab kitni?",
+       "a": "20 - 8 + 5 = 17 toffee."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne class ke bachchon me se 5 chhutti par gaye. Kitne bache?",
+       "a": "Class ke hisaab se - jaise 30 - 5 = 25."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pehle dhyaan se padho: kya aaya hai ya kya gaya hai."
+  }
+ ]
+}

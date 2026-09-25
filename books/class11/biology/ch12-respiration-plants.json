@@ -1,0 +1,398 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 12,
+  "chapterTitle": "Respiration in Plants",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Respiration in Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Respiration in Plants - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do prakar: ________ (aerobic, O2 ke saath) aur anaerobi (O2 ke bina).",
+     "a": "vaayu-maya"
+    },
+    {
+     "q": "Table dekhkar batao: Glycolysis ka sthal kya hai?",
+     "a": "cytoplasm"
+    },
+    {
+     "q": "Sahi ya galat batao: Podhon me shaans 24 ghante hoti hai - din me photosynthesis tez chalti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina)."
+  },
+  {
+   "type": "p",
+   "text": "Glycolysis: cytoplasm me - glucose se 2 pyruvate; ATP ka shuddh labh 2."
+  },
+  {
+   "type": "p",
+   "text": "Krebs chakra (mitochondria): pyruvate se CO2, ATP, NADH."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________: cytoplasm me - glucose se 2 pyruvate; ATP ka shuddh labh 2.",
+     "a": "Glycolysis"
+    },
+    {
+     "q": "Sahi ya galat batao: Shaans gunank (RQ) = uchchhalit CO2 / grahan O2.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "ETC (electron transport chain): NADH se ATP - oxidative phosphorylation."
+  },
+  {
+   "type": "p",
+   "text": "Anaerobi shaans (fermentation): yeast me alcohol, muscle me lactic acid."
+  },
+  {
+   "type": "p",
+   "text": "Shaans gunank (RQ) = uchchhalit CO2 / grahan O2."
+  },
+  {
+   "type": "p",
+   "text": "Podhon me shaans 24 ghante hoti hai - din me photosynthesis tez chalti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Sthal",
+    "Utpad"
+   ],
+   "rows": [
+    [
+     "Glycolysis",
+     "cytoplasm",
+     "pyruvate + ATP"
+    ],
+    [
+     "Krebs",
+     "mitochondria",
+     "CO2 + NADH"
+    ],
+    [
+     "ETC",
+     "mitochondria",
+     "ATP + paani"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shaans ka samikaran likho.",
+    "Glycolysis kahan hoti hai?",
+    "RQ kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yeast test",
+   "text": "Cheeni paani me yeast mila kar 1 ghante rakho - bubbles aaye? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "respiration in plants"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Shwasan (respiration) ke samikaran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "C6H12O6 + 6O2 -> 6CO2 + 6H2O + urja (686 kcal); yeh upchay (catabolic) kriya hai - ATP banta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Glycolysis",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Cytoplasm me glucose ka 2 pyruvate me tootna; net 2 ATP aur 2 NADH; oxygen na ho to fermentation (sharab/khamir).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pyruvate ka oxikaran aur Krebs chakra",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Mitochondria ke matrix me acetyl-CoA; citric acid chakra me 6 NADH, 2 FADH2, 2 ATP - sabse zyada urja yahin.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Electron parivahan (transport) shreni aur ATP",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Inner membrane par NADH/FADH2 se electron oxygen ko; ek NADH se ~3 ATP - oxidative phosphorylation; yeh sabse badi ATP bhandaar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Oxidative phosphorylation aur sanyojan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Chemiosmosis: proton gradient se ATP synthase ghoomta hai; yeh photosynthesis ka bhi aadhaar hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Shwasan ke gati (rate) ko prabhavit karne wale factor",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Taapman, oxygen, paani aur padarth ki upalabdhi - isliye jeetne wale fasal me shwasan aur vriddhi ka apna hisaab hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Shwasan (respiration) ke samikaran, Glycolysis, Pyruvate ka oxikaran aur Krebs chakra, Electron parivahan (transport) shreni aur ATP, Oxidative phosphorylation aur sanyojan, Shwasan ke gati (rate) ko prabhavit karne wale factor - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Shaans ka mukhya utpad?",
+       "options": [
+        "ATP",
+        "glucose",
+        "CO2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Glycolysis kahan?",
+       "options": [
+        "cytoplasm",
+        "mitochondria",
+        "chloroplast"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anaerobi shaans me muscle me?",
+       "options": [
+        "lactic acid",
+        "alcohol",
+        "CO2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Krebs chakra kahan?",
+       "options": [
+        "mitochondria",
+        "cytoplasm",
+        "nucleus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "RQ = ?",
+       "options": [
+        "CO2/O2",
+        "O2/CO2",
+        "ATP/ADP"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Chemiosmosis: proton gradient se ATP synthase ghoomta hai; yeh photosynthesis ka bhi aadhaar hai.\nKaaran (R): Taapman, oxygen, paani aur padarth ki upalabdhi - isliye jeetne wale fasal me shwasan aur vriddhi ka apna hisaab hota hai.",
+       "a": "a - Paath kehta hai: Taapman, oxygen, paani aur padarth ki upalabdhi - isliye jeetne wale fasal me shwasan aur vriddhi ka apna hisaab hota hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana.\nKaaran (R): Chemiosmosis: proton gradient se ATP synthase ghoomta hai; yeh photosynthesis ka bhi aadhaar hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina).\nKaaran (R): Glycolysis: cytoplasm me - glucose se 2 pyruvate; ATP ka shuddh labh 2.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Aerobic aur anaerobic me farak likho.",
+       "a": "O2 ki maujoodgi aur utpad."
+      },
+      {
+       "q": "Fermentation ka ek upyog likho.",
+       "a": "Dahi, bread, sharaab banaana."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "ETC ka kaam kya hai?",
+       "a": "NADH se ATP banana."
+      },
+      {
+       "q": "Shaans ke 3 charan likho (sthal ke saath).",
+       "a": "Glycolysis, Krebs, ETC."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Din me podhe shaans karte hain - phir bhi oxygen kyun dete hain?",
+       "a": "Photosynthesis ki dar shaans se zyada hoti hai."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Respiration in Plants",
+       "passage": "Shaans (respiration): glucose ka oxidaran karke urja (ATP) banana. Do prakar: vaayu-maya (aerobic, O2 ke saath) aur anaerobi (O2 ke bina).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Podhon me shaans 24 ghante hoti hai - din me photosynthesis tez chalti hai.",
+         "a": "Podhon me shaans 24 ghante hoti hai - din me photosynthesis tez chalti hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Glycolysis ke liye kya diya gaya hai?",
+         "a": "cytoplasm"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bhaagte samay manspeshi me jalan kyun hoti hai?",
+       "a": "Lactic acid ke karan."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: glycolysis, Krebs aur ETC - teenon charan aur unke sthal yaad rakho."
+  }
+ ]
+}

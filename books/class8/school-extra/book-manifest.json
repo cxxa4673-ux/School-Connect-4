@@ -1,0 +1,35 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "tagline": "Class 8 School Subjects - Computer/IT, GK, Art Education aur Health & PE (20 units)",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class8/school-extra/ch01-data-information.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch02-architecture-basics.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch03-word-reports.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch04-data-analysis.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch05-multimedia.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch06-internet-web.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch07-cyber-ethics.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch08-introduction-programming.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch09-agriculture-industries.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch10-disaster-management.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch11-consumer-rights.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch12-human-rights.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch13-environment-conservation.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch14-rendering-techniques.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch15-contemporary-art.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch16-recycling-upcycling.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch17-fitness-endurance.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch18-athletics-team-games.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch19-lifestyle-diseases.json",
+  "/home/user/School-Connect-4/books/class8/school-extra/ch20-safety-emergency.json"
+ ],
+ "coverArt": "books/assets/school-extra-cover.jpg",
+ "howToUse": "Har unit padho, abhyas karo, phir prashn likho. Art aur PE me practical kaam zaroor karo."
+}

@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Myau, Myau!! (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Myau, Myau!! (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Myau, Myau!! (Kavita) - kavita | padho, samjho aur maza karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Billi ka ________ (kitten) chhota aur pyara.",
+     "a": "bachcha"
+    },
+    {
+     "q": "Table dekhkar batao: Billi ka aawaz kya hai?",
+     "a": "myau-myau"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: jaanvar, aawaz aur pyar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Billi (cat) ki aawaz myau-myau."
+  },
+  {
+   "type": "p",
+   "text": "Billi ka bachcha (kitten) chhota aur pyara."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ki aawaz se unki pehchan.",
+     "a": "Jaanvaron"
+    },
+    {
+     "q": "Sahi ya galat batao: Billi (cat) ki aawaz myau-myau.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Billi dudh (milk) peeti hai."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ki aawaz se unki pehchan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jaanvar, aawaz aur pyar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jaanvar",
+    "Aawaz"
+   ],
+   "rows": [
+    [
+     "Billi",
+     "myau-myau"
+    ],
+    [
+     "Kutta",
+     "bhow-bhow"
+    ],
+    [
+     "Gai",
+     "moo-moo"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Billi ki aawaz kaisi?",
+    "Billi kya peeti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal voices",
+   "text": "5 jaanvaron ki aawaz ki nakal karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "billi",
+    "myau",
+    "dudh",
+    "bachcha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Billi ki aawaz?",
+       "options": [
+        "myau",
+        "bhow",
+        "moo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Billi kya peeti hai?",
+       "options": [
+        "dudh",
+        "chaay",
+        "paani"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Billi ke bachche ko kya kehte hain?",
+       "a": "Billi ka bachcha (kitten)."
+      },
+      {
+       "q": "Kutte ki aawaz likho.",
+       "a": "Bhow-bhow."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Billi par 3 line likho.",
+       "a": "Billi ka arth: myau-myau."
+      },
+      {
+       "q": "5 jaanvar aur unki aawaz likho.",
+       "a": "Apne shabdon me likho: Billi (cat) ki aawaz myau-myau. Billi ka bachcha (kitten) chhota aur pyara."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar ke paas kisi jaanvar ki aawaz suno aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: jaanvaron ki aawaz nakal se yaad karo."
+  }
+ ]
+}

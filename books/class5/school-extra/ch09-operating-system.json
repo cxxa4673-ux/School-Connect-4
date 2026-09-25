@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 9,
+  "chapterTitle": "Computer: Operating System Basics",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Computer: Operating System Basics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Computer: Operating System Basics (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Operating system computer ko chalata hai."
+  },
+  {
+   "type": "p",
+   "text": "Windows, Linux aur macOS aam OS hain."
+  },
+  {
+   "type": "p",
+   "text": "Desktop par icons aur taskbar hote hain."
+  },
+  {
+   "type": "p",
+   "text": "File aur folder OS se manage hote hain."
+  },
+  {
+   "type": "p",
+   "text": "OS ke bina computer kaam nahi karta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "OS",
+     "computer chalane wala"
+    ],
+    [
+     "Icon",
+     "chhota nishan"
+    ],
+    [
+     "Taskbar",
+     "neeche ki patti"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "OS ka kaam kya?",
+    "Desktop par kya dikhta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Folder tree",
+   "text": "Apne naam ka folder aur 2 subfolder banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "os",
+    "windows",
+    "desktop",
+    "icon"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Computer: Operating System Basics ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Operating system computer ko chalata hai",
+        "Ye baat paath me nahi aati",
+        "Iska Computer: Operating System Basics se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Computer: Operating System Basics ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Windows, Linux aur macOS aam OS hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Computer: Operating System Basics ke bare me ek line likho.",
+       "a": "Operating system computer ko chalata hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: os"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Computer: Operating System Basics par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

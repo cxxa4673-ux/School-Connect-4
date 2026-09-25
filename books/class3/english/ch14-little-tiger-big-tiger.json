@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "Little Tiger, Big Tiger",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Little Tiger, Big Tiger",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chhota tiger aur bada tiger - dono ki apni duniya!"
+  },
+  {
+   "type": "p",
+   "text": "A little tiger lived in a big forest with his mother."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: A little ________ lived in a big forest with his mother.",
+     "a": "tiger"
+    },
+    {
+     "q": "Sahi ya galat batao: The next morning, the little tiger taught his own little sister the same step.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Every evening his mother taught him to walk quietly."
+  },
+  {
+   "type": "p",
+   "text": "\"Sound is your enemy,\" she said. \"Step like a leaf.\""
+  },
+  {
+   "type": "p",
+   "text": "The little tiger practised. He stepped over twigs. He did not break one."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"________ is your enemy,\" she said.",
+     "a": "Sound"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Now you know the first rule of the forest,\" she said.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "One night he saw a deer drinking water."
+  },
+  {
+   "type": "p",
+   "text": "He walked slowly, slowly - and then he tasted his first hunt."
+  },
+  {
+   "type": "p",
+   "text": "His mother was proud. \"Now you know the first rule of the forest,\" she said."
+  },
+  {
+   "type": "p",
+   "text": "The next morning, the little tiger taught his own little sister the same step."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tiger ki maa ne use kya sikhaya?",
+    "Chhote tiger ne practice kaise ki?",
+    "Agli subah usne kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Silent steps",
+   "text": "Class me \"silent walk\" khelo - 10 kadam chupchap chalo. Jo awaaz kare, wo out. Dekho sabse shaant kaun hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tiger",
+    "forest",
+    "quietly",
+    "practice",
+    "proud"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The little tiger learnt to walk ___",
+       "options": [
+        "quietly",
+        "loudly",
+        "fast"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who was proud of the little tiger?",
+       "options": [
+        "his mother",
+        "the deer",
+        "the forest"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He taught the same step to his ___",
+       "options": [
+        "sister",
+        "father",
+        "friend"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What did the mother say is the tiger’s enemy?",
+       "a": "Sound."
+      },
+      {
+       "q": "Why must a tiger walk quietly?",
+       "a": "So that it can hunt without being heard."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write two things animals teach their babies.",
+       "a": "Walking quietly; finding food; keeping safe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Practice se koi bhi hunar aata hai - roz thoda abhyas karo."
+  }
+ ]
+}

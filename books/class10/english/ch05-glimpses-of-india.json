@@ -1,0 +1,332 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "Glimpses of India",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Glimpses of India",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 5"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\"."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Teen anuchhed - \"A Baker from Goa\", \"________\", \"Tea from Assam\".",
+     "a": "Coorg"
+    },
+    {
+     "q": "Table dekhkar batao: A Baker from Goa ka staan kya hai?",
+     "a": "Goa"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat ki vividhta - khaane, pahaad aur chai - sab me Bharat dikhta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+  },
+  {
+   "type": "p",
+   "text": "Unke paau (bread) ke bina khushi adhoori - shaadi, tyohaar, sab ka saath."
+  },
+  {
+   "type": "p",
+   "text": "Coorg (Karnataka ka \"Scotland\"): hariyali, kaapi ke bagaan, aur Kodavu ka shaandar log."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Goa ke pader (baker): ________ daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai.",
+     "a": "Portuguese"
+    },
+    {
+     "q": "Sahi ya galat batao: Chai ki khoj ek Chinese samrat ke haath se hui - patte sone se zyada keemti hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Coorg ke log bharat ke pehle sipahi the - \"Coorgi\" veer bharatiya sainikon ka naam hai."
+  },
+  {
+   "type": "p",
+   "text": "Assam ki chai: Rajvir ne Pranjol ke saath chai ka bagaan dekha."
+  },
+  {
+   "type": "p",
+   "text": "Chai ki khoj ek Chinese samrat ke haath se hui - patte sone se zyada keemti hain."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki vividhta - khaane, pahaad aur chai - sab me Bharat dikhta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Staan",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "A Baker from Goa",
+     "Goa",
+     "jhaanjre bread"
+    ],
+    [
+     "Coorg",
+     "Karnataka",
+     "kaapi, pahaad"
+    ],
+    [
+     "Tea from Assam",
+     "Assam",
+     "chai ke bagaan"
+    ]
+   ],
+   "widths": [
+    170,
+    140,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Goa ke pader kaun the?",
+    "Coorg ko \"Scotland of India\" kyun kehte hain?",
+    "Chai ki khoj kahan hui?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My place",
+   "text": "Apne kshetra ki ek khaas cheez likho (khaana, tyohaar, fasal) aur 6 line me uski tareef karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Goa",
+    "Coorg",
+    "Assam",
+    "vividhta",
+    "chai"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"A Baker from Goa\" me kaun log hain?",
+       "options": [
+        "pader (baker)",
+        "kisan",
+        "machhera"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Coorg kis rajya me?",
+       "options": [
+        "Karnataka",
+        "Kerala",
+        "Tamil Nadu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Assam me kya utpann hota hai?",
+       "options": [
+        "chai",
+        "kaapi",
+        "kapas"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rajvir kis ke saath gaya?",
+       "options": [
+        "Pranjol",
+        "Ravi",
+        "Anil"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pahaad, khaan-paan - yeh kis baat ka udaharan?",
+       "options": [
+        "vividhta",
+        "garibi",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\".\nKaaran (R): Bharat ki vividhta - khaane, pahaad aur chai - sab me Bharat dikhta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai.\nKaaran (R): Chai ki khoj ek Chinese samrat ke haath se hui - patte sone se zyada keemti hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Unke paau (bread) ke bina khushi adhoori - shaadi, tyohaar, sab ka saath.\nKaaran (R): Coorg (Karnataka ka \"Scotland\"): hariyali, kaapi ke bagaan, aur Kodavu ka shaandar log.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Goa ke pader kaun sa bread banate the?",
+       "a": "Paau aur bol."
+      },
+      {
+       "q": "Coorg ke log kaise hain?",
+       "a": "Veer, mehnati, hospitality wale."
+      },
+      {
+       "q": "Chai kaise phaili?",
+       "a": "China se duniya me."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Teen anuchhedon ka saar apne shabdon me likho (150 shabd).",
+       "a": "Saar: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+      },
+      {
+       "q": "Bharat ki vividhta par 8-10 line likho.",
+       "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Glimpses of India",
+       "passage": "Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"Goa\" shabd ka arth apne shabdon me likho.",
+         "a": "Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\"."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat ki vividhta - khaane, pahaad aur chai - sab me Bharat dikhta hai.",
+         "a": "Bharat ki vividhta - khaane, pahaad aur chai - sab me Bharat dikhta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: A Baker from Goa ke liye kya diya gaya hai?",
+         "a": "Goa"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni manzil (pahad/samundar/shahar) ka varnan 5 line me likho.",
+       "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+      },
+      {
+       "q": "Chai ke bagaan me kaam kaise hota hai - 4 line likho.",
+       "a": "Apne shabdon me likho: Teen anuchhed - \"A Baker from Goa\", \"Coorg\", \"Tea from Assam\". Goa ke pader (baker): Portuguese daur ke paau-baker aaj bhi gaon me pahunchte - bread ki awaaz unki pehchaan hai."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen bhaagon ke naam aur sthaan - yaad rakho."
+  }
+ ]
+}

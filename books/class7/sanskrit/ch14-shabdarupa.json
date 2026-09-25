@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 14,
+  "chapterTitle": "Vyakaran: Shabdarupa aur Vachan",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Vyakaran: Shabdarupa aur Vachan",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vyakaran: Shabdarupa aur Vachan - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ - shabd ke roop (balakah, balakau, balakah).",
+     "a": "Shabdarupa"
+    },
+    {
+     "q": "Table dekhkar batao: ek ka roop kya hai?",
+     "a": "balakah"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: vyakaran - roop aur vachan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shabdarupa - shabd ke roop (balakah, balakau, balakah)."
+  },
+  {
+   "type": "p",
+   "text": "Vachan - ek vachan, dvi vachan, bahu vachan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (case) ke saath roop badalte hain.",
+     "a": "Vibhakti"
+    },
+    {
+     "q": "Sahi ya galat batao: Udaharan: balakah pathati (ladka padhta hai).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ling - pullng, striling, napunsak."
+  },
+  {
+   "type": "p",
+   "text": "Vibhakti (case) ke saath roop badalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: balakah pathati (ladka padhta hai)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: vyakaran - roop aur vachan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vachan",
+    "Roop"
+   ],
+   "rows": [
+    [
+     "ek",
+     "balakah"
+    ],
+    [
+     "dvi",
+     "balakau"
+    ],
+    [
+     "bahu",
+     "balakah (plural)"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vachan kitne prakar?",
+    "Pullng ka udaharan do?",
+    "Ek vibhakti likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Write forms",
+   "text": "Balaka ke 3 vachan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "shabdarupam",
+    "vachanam",
+    "ling",
+    "vibhaktih"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "shabdarupam ka matlab kya hai?",
+       "options": [
+        "Shabdarupa - shabd ke roop (balakah, balakau, balakah)",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "Vachan - ek vachan, dvi vachan, bahu vachan",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Shabdarupa - shabd ke roop (balakah, balakau, balakah). Vachan - ek vachan, dvi vachan, bahu vachan."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Shabdarupa - shabd ke roop (balakah, balakau, balakah). Vachan - ek vachan, dvi vachan, bahu vachan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: Shabdarupa - shabd ke roop (balakah, balakau, balakah). Vachan - ek vachan, dvi vachan, bahu vachan."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Shabdarupa - shabd ke roop (balakah, balakau, balakah). Vachan - ek vachan, dvi vachan, bahu vachan."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz ek shabdarupa likho - table banao."
+  }
+ ]
+}

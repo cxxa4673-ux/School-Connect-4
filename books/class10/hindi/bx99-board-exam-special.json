@@ -1,0 +1,745 @@
+{
+ "chapterNo": 99,
+ "chapterTitle": "Board Exam Special - Hindi",
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "tagline": "Class 10 Hindi (Kshitij 2 + Kritika 2) - 20 paath, board exam style abhyas",
+  "level": "secondary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Board Exam Special"
+  },
+  {
+   "type": "lead",
+   "text": "Is section me board pattern ka poora pack hai - prashn-patra ka pattern, do abhyas prashn-patra, unka marking scheme aur poori pustak ki ek-nazar-mein revision."
+  },
+  {
+   "type": "h2",
+   "text": "Prashn-patra ka pattern aur blueprint"
+  },
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "Bahuvikalpiya prashn (MCQ)",
+    "20",
+    "1",
+    "20"
+   ],
+   "rows": [
+    [
+     "B",
+     "Laghu uttariya",
+     "6",
+     "2",
+     "12"
+    ],
+    [
+     "C",
+     "Laghu uttariya",
+     "7",
+     "3",
+     "21"
+    ],
+    [
+     "D",
+     "Deergh uttariya",
+     "3",
+     "5",
+     "15"
+    ],
+    [
+     "E",
+     "Strotaadharit (case-based) prashn",
+     "3",
+     "4",
+     "12"
+    ],
+    [
+     "",
+     "Kul",
+     "39",
+     "",
+     "80"
+    ]
+   ],
+   "widths": [
+    50,
+    244,
+    70,
+    70,
+    71
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Dhyan do",
+   "text": "Poora prashn-patra 80 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 1"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 1",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Nibandh - manaviya karuna (human compassion) ki chamak",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Adivasi jeevan aur unki sanskriti",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Nibandh - manaviya karuna (human compassion) ki chamak. Dukh aur sahyog me manushyata."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Madhu Kankariya ka yatra-vritant - Bastar ki yatra. Adivasi jeevan aur unki sanskriti."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": []
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Nibandh - manaviya karuna (human compassion) ki chamak. Dukh aur sahyog me manushyata."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Sarveshwar Dayal Saxena - Manaviya Karuna ki Divya Chamak",
+       "passage": "Nibandh - manaviya karuna (human compassion) ki chamak. Samajik samvedana (sensitivity) ka mahatva.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"karuna\" shabd ka arth apne shabdon me likho.",
+         "a": "Nibandh - manaviya karuna (human compassion) ki chamak."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: karuna, manavta aur samvedana.",
+         "a": "Vishay: karuna, manavta aur samvedana."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Karuna ke liye kya diya gaya hai?",
+         "a": "compassion"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Saana-Saana Haath Jodi (Yatra-vritant - Kritika)",
+       "passage": "Madhu Kankariya ka yatra-vritant - Bastar ki yatra. Adivasi jeevan aur unki sanskriti.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"bastar\" shabd ka arth apne shabdon me likho.",
+         "a": "Madhu Kankariya ka yatra-vritant - Bastar ki yatra."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: adivasi, vikas aur manav adhikar.",
+         "a": "Vishay: adivasi, vikas aur manav adhikar."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Adivasi ke liye kya diya gaya hai?",
+         "a": "tribal"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Yatindra Mishra - Naubatkhane me Ibadat",
+       "passage": "Nibandh - sangeet aur aadhyatmikta (spirituality). Bismillah Khan jaise kalakar aur unki sadhana.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"sangeet\" shabd ka arth apne shabdon me likho.",
+         "a": "Nibandh - sangeet aur aadhyatmikta (spirituality)."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: kala, sangeet aur shraddha.",
+         "a": "Vishay: kala, sangeet aur shraddha."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ibadat ke liye kya diya gaya hai?",
+         "a": "worship"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 1",
+   "items": [
+    "Prashn-patra 1",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) Nibandh - manaviya karuna (human compassion) ki chamak   [1]",
+    "Q2. (a) Adivasi jeevan aur unki sanskriti   [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q3. Apne shabdon me likho: Nibandh - manaviya karuna (human compassion) ki chamak. Dukh aur sahyog me manushyata.   [2]",
+    "Q4. Apne shabdon me likho: Madhu Kankariya ka yatra-vritant - Bastar ki yatra. Adivasi jeevan aur unki sanskriti.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "",
+    "D. Deergh uttariya",
+    "Q5. Saar: Nibandh - manaviya karuna (human compassion) ki chamak. Dukh aur sahyog me manushyata.   [5]",
+    "Q6. Kaaran ke saath likho - 2-3 bindu do.   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q7. Aadhaar paath: Sarveshwar Dayal Saxena - Manaviya Karuna ki ",
+    "    - Nibandh - manaviya karuna (human compassion) ki chamak.  [1]",
+    "    - Vishay: karuna, manavta aur samvedana.  [1]",
+    "    - compassion  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q8. Aadhaar paath: Saana-Saana Haath Jodi (Yatra-vritant - Kriti",
+    "    - Madhu Kankariya ka yatra-vritant - Bastar ki yatra.  [1]",
+    "    - Vishay: adivasi, vikas aur manav adhikar.  [1]",
+    "    - tribal  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q9. Aadhaar paath: Yatindra Mishra - Naubatkhane me Ibadat",
+    "    - Nibandh - sangeet aur aadhyatmikta (spirituality).  [1]",
+    "    - Vishay: kala, sangeet aur shraddha.  [1]",
+    "    - worship  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abhyas prashn-patra 2"
+  },
+  {
+   "type": "p",
+   "text": "Samay: 3 ghante | Poora ank: 80. Ye prashn-patra is pustak ke paathon me se bana hai, isliye ye poore syllabus ka revision paper hai. Pehle bina dekhe likho, phir marking scheme se jaanch karo."
+  },
+  {
+   "type": "exercise",
+   "title": "Prashn-patra 2",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (MCQ) (20 x 1 = 20 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Dabral ki kavita - sangatkar (accompanist) ki bhumika",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Dev ke prem aur vivah ke varnan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Laghu uttariya (6 x 2 = 12 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Dev ke savaiye - shringar aur ritikal ki kavita. Dev ke prem aur vivah ke varnan."
+      }
+     ]
+    },
+    {
+     "name": "C. Laghu uttariya (7 x 3 = 21 ank)",
+     "type": "short",
+     "items": []
+    },
+    {
+     "name": "D. Deergh uttariya (3 x 5 = 15 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "E. Strotaadharit (case-based) prashn (3 x 4 = 12 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Mangalesh Dabral - Sangatkar",
+       "passage": "Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"sangatkar\" shabd ka arth apne shabdon me likho.",
+         "a": "Dabral ki kavita - sangatkar (accompanist) ki bhumika."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: sangh, samman aur samaj.",
+         "a": "Vishay: sangh, samman aur samaj."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Sangatkar ke liye kya diya gaya hai?",
+         "a": "accompanist"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Dev - Savaiya",
+       "passage": "Dev ke savaiye - shringar aur ritikal ki kavita. Dev ke prem aur vivah ke varnan.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"dev\" shabd ka arth apne shabdon me likho.",
+         "a": "Dev ke savaiye - shringar aur ritikal ki kavita."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: ritikal, shringar aur kala.",
+         "a": "Vishay: ritikal, shringar aur kala."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Shringar ke liye kya diya gaya hai?",
+         "a": "beauty/love"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      },
+      {
+       "q": "Aadhaar paath: Nirala - Utsah aur At Nahi Rahi Hai",
+       "passage": "Nirala ki do kavitayein - utsah aur virah. \"Utsah\" - yuvaon ko aage badhne ki prerna.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"nirala\" shabd ka arth apne shabdon me likho.",
+         "a": "Nirala ki do kavitayein - utsah aur virah."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: prerna, prakriti aur bhav.",
+         "a": "Vishay: prerna, prakriti aur bhav."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Utsah ke liye kya diya gaya hai?",
+         "a": "zeal"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-paper"
+  },
+  {
+   "type": "answers",
+   "title": "Marking scheme - Prashn-patra 2",
+   "items": [
+    "Prashn-patra 2",
+    "",
+    "A. Bahuvikalpiya prashn (MCQ)",
+    "Q1. (a) Dabral ki kavita - sangatkar (accompanist) ki bhumika   [1]",
+    "Q2. (a) Dev ke prem aur vivah ke varnan   [1]",
+    "",
+    "B. Laghu uttariya",
+    "Q3. Apne shabdon me likho: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka   [2]",
+    "Q4. Apne shabdon me likho: Dev ke savaiye - shringar aur ritikal ki kavita. Dev ke prem aur vivah ke varnan.   [2]",
+    "",
+    "C. Laghu uttariya",
+    "",
+    "D. Deergh uttariya",
+    "Q5. Saar: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan.   [5]",
+    "Q6. Kaaran ke saath likho - 2-3 bindu do.   [5]",
+    "",
+    "E. Strotaadharit (case-based) prashn",
+    "Q7. Aadhaar paath: Mangalesh Dabral - Sangatkar",
+    "    - Dabral ki kavita - sangatkar (accompanist) ki bhumika.  [1]",
+    "    - Vishay: sangh, samman aur samaj.  [1]",
+    "    - accompanist  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q8. Aadhaar paath: Dev - Savaiya",
+    "    - Dev ke savaiye - shringar aur ritikal ki kavita.  [1]",
+    "    - Vishay: ritikal, shringar aur kala.  [1]",
+    "    - beauty/love  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    "Q9. Aadhaar paath: Nirala - Utsah aur At Nahi Rahi Hai",
+    "    - Nirala ki do kavitayein - utsah aur virah.  [1]",
+    "    - Vishay: prerna, prakriti aur bhav.  [1]",
+    "    - zeal  [1]",
+    "    - Paath ke udaharan dekho aur apna udaharan likho.  [1]",
+    ""
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Ek nazar me - poore saal ka revision"
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Surdas - Pad"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Surdas - Pad - pad | bhav-arth, shabd aur board-style abhyas.",
+    "Surdas ke pad - Krishna bhakti aur bal leela.",
+    "Gwalon ke roop me Krishna ki maa Yashoda ko shikayat.",
+    "Yaad rakho: surdas, krishna, vatsalya, braj"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Tulsidas - Ram-Lakshman-Parshuram Samvad"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style abhyas.",
+    "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad.",
+    "Vinamrata (humility) aur veerta ka mel.",
+    "Yaad rakho: tulsidas, ram, parshuram, awadhi"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Dev - Savaiya"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Dev - Savaiya - kavita | bhav-arth, shabd aur board-style abhyas.",
+    "Dev ke savaiye - shringar aur ritikal ki kavita.",
+    "Dev ke prem aur vivah ke varnan.",
+    "Yaad rakho: dev, savaiya, shringar, braj"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Jaishankar Prasad - Aatmkathya"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Jaishankar Prasad - Aatmkathya - kavita | bhav-arth, shabd aur board-style abhyas.",
+    "Prasad ki kavita - atm-kathan (self statement).",
+    "Kavi ka virakt (detached) bhav aur dukh.",
+    "Yaad rakho: prasad, aatmkathya, chhayavad, virakt"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Nirala - Utsah aur At Nahi Rahi Hai"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Nirala - Utsah aur At Nahi Rahi Hai - kavita | bhav-arth, shabd aur board-style abhyas.",
+    "Nirala ki do kavitayein - utsah aur virah.",
+    "\"Utsah\" - yuvaon ko aage badhne ki prerna.",
+    "Yaad rakho: nirala, utsah, prakriti, prerna"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Nagarjun - Yah Danturit Muskan aur Fasal"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Nagarjun - Yah Danturit Muskan aur Fasal - kavita | bhav-arth, shabd aur board-style abhyas.",
+    "Nagarjun ki kavitayein - bachche ki muskan aur fasal.",
+    "\"Danturit muskan\" - masoom muskan ka chitr.",
+    "Yaad rakho: nagarjun, muskan, fasal, kisan"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Girija Kumar Mathur - Chhaya Mat Chhuna"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Girija Kumar Mathur - Chhaya Mat Chhuna - kavita | bhav-arth, shabd aur board-style abhyas.",
+    "Mathur ki kavita - chhaya ko chhune ki manahi.",
+    "Smriti (memory) aur dukh ka sambandh.",
+    "Yaad rakho: chhaya, smriti, jeevan, vyang"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Rituraj - Kanyadaan"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Rituraj - Kanyadaan - kavita | bhav-arth, shabd aur board-style abhyas.",
+    "Rituraj ki kavita - kanyadaan aur vivah ki bhaavna.",
+    "Pita ki bhaavna aur beti ka bhavishya.",
+    "Yaad rakho: kanyadaan, pita, beti, bhaav"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Mangalesh Dabral - Sangatkar"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur board-style abhyas.",
+    "Dabral ki kavita - sangatkar (accompanist) ki bhumika.",
+    "Pramukh (main) ke saath chhote sah-yogi ka yogdan.",
+    "Yaad rakho: sangatkar, sangh, samman, samaj"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Swayam Prakash - Netaji ka Chashma"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Swayam Prakash - Netaji ka Chashma - kahani | bhav-arth, shabd aur board-style abhyas.",
+    "Netaji (Subhash Chandra Bose) ka chashma - kahani.",
+    "Murti aur smarak ke peeche ka arth.",
+    "Yaad rakho: netaji, chashma, desh, samman"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Ramvriksha Benipuri - Balgobin Bhagat"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ramvriksha Benipuri - Balgobin Bhagat - kahani | bhav-arth, shabd aur board-style abhyas.",
+    "Benipuri ki kahani - Balgobin Bhagat.",
+    "Gaon ka samaj aur swatantrata ke baad ke badlav.",
+    "Yaad rakho: balgobin, charitra, gaon, sangharsh"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Yashpal - Lakhnavi Andaz"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Yashpal - Lakhnavi Andaz - kahani | bhav-arth, shabd aur board-style abhyas.",
+    "Yashpal ki kahani - Lakhnavi andaaz (style).",
+    "Bhasha ki chanchalata aur hasya.",
+    "Yaad rakho: yashpal, lakhnau, vyang, bhasha"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Sarveshwar Dayal Saxena - Manaviya Karuna ki Divya Chamak"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sarveshwar Dayal Saxena - Manaviya Karuna ki Divya Chamak - nibandh | bhav-arth, shabd aur board-style abhyas.",
+    "Nibandh - manaviya karuna (human compassion) ki chamak.",
+    "Samajik samvedana (sensitivity) ka mahatva.",
+    "Yaad rakho: karuna, manavta, samvedana, nibandh"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Mannu Bhandari - Ek Kahani Yah Bhi"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mannu Bhandari - Ek Kahani Yah Bhi - kahani | bhav-arth, shabd aur board-style abhyas.",
+    "Mannu Bhandari ki kahani - stri ke anubhav.",
+    "Vivah aur parivar me nayi bahu ki sthiti.",
+    "Yaad rakho: mannu bhandari, stri, parivar, asmita"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Mahavir Prasad Dwivedi - Stri Shiksha ke Virodhi Kutarkon ka Khandan"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mahavir Prasad Dwivedi - Stri Shiksha ke Virodhi Kutarkon ka Khandan - nibandh | bhav-arth, shabd aur board-style abhyas.",
+    "Dwivedi ka tark-yukta (logical) nibandh.",
+    "Stri shiksha (women education) ke virodh ka khandan.",
+    "Yaad rakho: stri shiksha, kutark, sudhar, adhikar"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Yatindra Mishra - Naubatkhane me Ibadat"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Yatindra Mishra - Naubatkhane me Ibadat - nibandh | bhav-arth, shabd aur board-style abhyas.",
+    "Nibandh - sangeet aur aadhyatmikta (spirituality).",
+    "Bismillah Khan jaise kalakar aur unki sadhana.",
+    "Yaad rakho: sangeet, ibadat, kala, sadhana"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Bhadant Anand Kausalyayan - Sanskriti"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bhadant Anand Kausalyayan - Sanskriti - nibandh | bhav-arth, shabd aur board-style abhyas.",
+    "Sanskriti (culture) ka vishleshan.",
+    "Sanskriti aur sabhyata (civilisation) me farak.",
+    "Yaad rakho: sanskriti, sabhyata, bhasha, samaj"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Mata ka Aanchal (Kahani - Kritika)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mata ka Aanchal (Kahani - Kritika) - kahani | bhav-arth, shabd aur board-style abhyas.",
+    "Shivpujan Sahay ki kahani - maa ka aanchal.",
+    "Maa ka pyar aur bachche ki masoomiyat.",
+    "Yaad rakho: maa, aanchal, mamta, gaon"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: George Pancham ki Naak (Kahani - Kritika)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "George Pancham ki Naak (Kahani - Kritika) - kahani | bhav-arth, shabd aur board-style abhyas.",
+    "Kamleshwar ki kahani - vyang aur samajik aakrosh.",
+    "Netaji aur murti (statue) ke rajneeti ka vyang.",
+    "Yaad rakho: george pancham, naak, vyang, rajneeti"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Paath: Saana-Saana Haath Jodi (Yatra-vritant - Kritika)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Saana-Saana Haath Jodi (Yatra-vritant - Kritika) - yatra-vritant | bhav-arth, shabd aur board-style abhyas.",
+    "Madhu Kankariya ka yatra-vritant - Bastar ki yatra.",
+    "Adivasi jeevan aur unki sanskriti.",
+    "Yaad rakho: bastar, adivasi, vikas, sanskriti"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Board me ank kaise likhwao"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Uttar likhne se pehle prashn ko do baar padho aur command word pehchaano - likho, samjhao, kaaran do, antar batayo, ganit karo.",
+    "Prashn me diye gaye shabdon ka hi istemaal karo - examiner line se line milata hai.",
+    "Sankhyatmak prashn me: diya gaya (given) - sutra - hal - uttar (unit ke saath). Ek step chhodo to ank katte hain.",
+    "Chitra (diagram) hamesha pencil se, table ke naam aur arrows ke saath - naam ke bina aadha ank chala jata hai.",
+    "Ek khand ke uttar doosre khand ke page par na likho; prashn ka number saaf likho.",
+    "Ant me 10 minute bachaakar poora paper dohrao - khaali chhode prashn bina likhe chhodo mat.",
+    "Samay batao: A khand 25 minute, chhote uttar 45 minute, bade uttar 60 minute, revision 10 minute."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board ki teyari me prashn-patra likhkar practice karne se uttar likhne ki speed badhti hai. Hafte me ek poora prashn-patra likhna aadha syllabus dohraane se zyada kaam karta hai."
+  }
+ ]
+}

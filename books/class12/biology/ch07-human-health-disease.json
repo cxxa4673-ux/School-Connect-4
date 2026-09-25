@@ -1,0 +1,413 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 7,
+  "chapterTitle": "Human Health and Disease",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Human Health and Disease",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Human Health and Disease - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Swasthya - shaaririk aur mansik santulan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ rog ke kaaran: bacteria, virus, fungi, protozoa, helminth.",
+     "a": "Sankramak"
+    },
+    {
+     "q": "Table dekhkar batao: Malaria ka kaaran kya hai?",
+     "a": "Plasmodium (machhar)"
+    },
+    {
+     "q": "Sahi ya galat batao: Rokna hi sabse achha ilaaj - swachhata, tika (vaccine), aur sahi aahar.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rog ke prakar: sankramak (infectious) aur asankramak."
+  },
+  {
+   "type": "p",
+   "text": "Sankramak rog ke kaaran: bacteria, virus, fungi, protozoa, helminth."
+  },
+  {
+   "type": "p",
+   "text": "Rog ke udaharan: malaria (Plasmodium), typhoid (bacteria), AIDS (HIV), dengue (virus)."
+  },
+  {
+   "type": "p",
+   "text": "Rog pratirodhak (immunity) - janmaj (innate) aur arjit (acquired)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rog ________ (immunity) - janmaj (innate) aur arjit (acquired).",
+     "a": "pratirodhak"
+    },
+    {
+     "q": "Sahi ya galat batao: Nasha (drug/alcohol) ke dushparinaam aur bachav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Antibody aur antigen ka kaam; vaccine ka siddhant."
+  },
+  {
+   "type": "p",
+   "text": "AIDS - HIV se, CD4 cell ka nash; bachav ke upay."
+  },
+  {
+   "type": "p",
+   "text": "Cancer - uncontrolled cell division; kaaran aur ilaaj."
+  },
+  {
+   "type": "p",
+   "text": "Nasha (drug/alcohol) ke dushparinaam aur bachav."
+  },
+  {
+   "type": "p",
+   "text": "Rokna hi sabse achha ilaaj - swachhata, tika (vaccine), aur sahi aahar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rog",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "Malaria",
+     "Plasmodium (machhar)"
+    ],
+    [
+     "Typhoid",
+     "Salmonella"
+    ],
+    [
+     "Dengue",
+     "virus (Aedes)"
+    ],
+    [
+     "AIDS",
+     "HIV"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Immunity ke prakar likho.",
+    "Vaccine kaise kaam karta hai?",
+    "AIDS ka kaaran kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Health pledge",
+   "text": "Apne liye 3 sawasthya niyam likho (neend, aahar, vyayam)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "human health and disease"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Rog (disease) aur uske prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Sankramanit (infectious - kisi se failta) aur asankramanit (non-infectious - kamzori se); bimari ke lakshan, karan aur pathya.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Manav ke rog: bacteria, virus, protozoa, fungus",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Typhoid, pneumonia (bacteria); common cold, AIDS, dengue (virus); malaria (plasmodium - mada anofilis); ringworm (fungus).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Prathirakshak (immunity) ke prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Janm-jaat (innate) aur pratigrahi (acquired); sakriya (active - sankraman/teeka se) aur nishkriya (passive - antibody injection).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pratirakshak tantra ke ang",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Lymphoid (asthi-majj, thymus, lymph node, spleen); B-cell (antibody banata) aur T-cell (raksha karta) - inhi ke khel se immunity.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Teekakaran (vaccination) aur pashch-nirjivit (passive) immune",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Antigen daan se memory cell banta hai (teeka); anti-venom antibody daan se turant bachav; cow milk colostrum - udaharan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Pratirasayan (allergy) aur auto-immunity",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dhool, parag (pollen) se sneeze (histamine); immune system apne sharir par hamla kare to auto-immunity (jaise rheumatoid arthritis).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vyasan (drugs) aur unka dushprabhav",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Opioid, cocaine, kanabis, tabaaku aur sharaab; nasha ka kuprabhav, ilaaj aur punarvash (rehabilitation) - samajik sandesh ke saath.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Rog (disease) aur uske prakar, Manav ke rog: bacteria, virus, protozoa, fungus, Prathirakshak (immunity) ke prakar, Pratirakshak tantra ke ang, Teekakaran (vaccination) aur pashch-nirjivit (passive) immune, Pratirasayan (allergy) aur auto-immunity - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Malaria kis se?",
+       "options": [
+        "Plasmodium",
+        "virus",
+        "fungus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "HIV attack karta hai?",
+       "options": [
+        "CD4 cells",
+        "RBC",
+        "bone"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vaccine me hota hai?",
+       "options": [
+        "attenuated antigen",
+        "antibody",
+        "sugar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cancer me?",
+       "options": [
+        "uncontrolled division",
+        "no division",
+        "slow division"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dengue kis machhar se?",
+       "options": [
+        "Aedes",
+        "Anopheles",
+        "Culex"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Rog ke prakar: sankramak (infectious) aur asankramak.\nKaaran (R): Sankramak rog ke kaaran: bacteria, virus, fungi, protozoa, helminth.",
+       "a": "a - Paath kehta hai: Sankramak rog ke kaaran: bacteria, virus, fungi, protozoa, helminth.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Swasthya - shaaririk aur mansik santulan.\nKaaran (R): Lymphoid (asthi-majj, thymus, lymph node, spleen); B-cell (antibody banata) aur T-cell (raksha karta) - inhi ke khel se immunity.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sankramak rog ke kaaran: bacteria, virus, fungi, protozoa, helminth.\nKaaran (R): Rog ke udaharan: malaria (Plasmodium), typhoid (bacteria), AIDS (HIV), dengue (virus).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Antibody kya hai?",
+       "a": "Protein jo antigen se ladta hai."
+      },
+      {
+       "q": "Innate immunity kya hai?",
+       "a": "Janm se mili suraksha."
+      },
+      {
+       "q": "Swachhata se kaunse rog rukte hain?",
+       "a": "Typhoid, diarrhoea, trachoma."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Immunity ke prakar aur unke 3 udaharan likho.",
+       "a": "Innate, acquired (active/passive)."
+      },
+      {
+       "q": "AIDS ke 3 bachav ke upay likho.",
+       "a": "Safe practices, sanitized needles, screening."
+      },
+      {
+       "q": "Cancer ke 3 kaaran likho.",
+       "a": "Carcinogens, radiation, genetic."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Human Health and Disease",
+       "passage": "Swasthya - shaaririk aur mansik santulan. Rog ke prakar: sankramak (infectious) aur asankramak.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Cancer - uncontrolled cell division; kaaran aur ilaaj.",
+         "a": "Cancer - uncontrolled cell division; kaaran aur ilaaj."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Malaria ke liye kya diya gaya hai?",
+         "a": "Plasmodium (machhar)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek swasthya-sankalp likho (5 line) - kya karoge aur kya nahi?",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: rog-kaaran ki table aur immunity - dono yaad rakho."
+  }
+ ]
+}

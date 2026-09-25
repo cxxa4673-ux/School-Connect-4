@@ -1,0 +1,32 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "tagline": "Class 11 English - Hornbill aur Snapshots par apni writing, themes, board tips aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class11/english/ch01-portrait-lady.json",
+  "/home/user/School-Connect-4/books/class11/english/ch02-afraid-to-die.json",
+  "/home/user/School-Connect-4/books/class11/english/ch03-discovering-tut.json",
+  "/home/user/School-Connect-4/books/class11/english/ch04-ailing-planet.json",
+  "/home/user/School-Connect-4/books/class11/english/ch05-browning-version.json",
+  "/home/user/School-Connect-4/books/class11/english/ch06-the-adventure.json",
+  "/home/user/School-Connect-4/books/class11/english/ch07-silk-road.json",
+  "/home/user/School-Connect-4/books/class11/english/ch08-hornbill-poems.json",
+  "/home/user/School-Connect-4/books/class11/english/ch09-white-horse.json",
+  "/home/user/School-Connect-4/books/class11/english/ch10-the-address.json",
+  "/home/user/School-Connect-4/books/class11/english/ch11-rangas-marriage.json",
+  "/home/user/School-Connect-4/books/class11/english/ch12-einstein-school.json",
+  "/home/user/School-Connect-4/books/class11/english/ch13-mothers-day.json",
+  "/home/user/School-Connect-4/books/class11/english/ch14-ghat-only-world.json",
+  "/home/user/School-Connect-4/books/class11/english/ch15-birth.json",
+  "/home/user/School-Connect-4/books/class11/english/ch16-melon-city.json",
+  "/home/user/School-Connect-4/books/class11/english/bx99-board-exam-special.json"
+ ],
+ "coverArt": "books/assets/senior-english-board.jpg",
+ "howToUse": "Pehle prose/poem padho, phir \"Socho aur batao\" muh se karo. Theme aur character ka chhota register banao - board ke 5-6 mark ke answer wahin se likho."
+}

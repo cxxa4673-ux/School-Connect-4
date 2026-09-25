@@ -1,0 +1,27 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "tagline": "Vigyan ke sawaal, experiments aur observations - Curiosity 7 ke adhyayon par apni writing",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class7/science/ch01-ever-evolving-science.json",
+  "/home/user/School-Connect-4/books/class7/science/ch02-acidic-basic-neutral.json",
+  "/home/user/School-Connect-4/books/class7/science/ch03-electricity-circuits.json",
+  "/home/user/School-Connect-4/books/class7/science/ch04-metals-and-nonmetals.json",
+  "/home/user/School-Connect-4/books/class7/science/ch05-changes-around-us.json",
+  "/home/user/School-Connect-4/books/class7/science/ch06-adolescence.json",
+  "/home/user/School-Connect-4/books/class7/science/ch07-heat-transfer.json",
+  "/home/user/School-Connect-4/books/class7/science/ch08-time-and-motion.json",
+  "/home/user/School-Connect-4/books/class7/science/ch09-life-processes-animals.json",
+  "/home/user/School-Connect-4/books/class7/science/ch10-life-processes-plants.json",
+  "/home/user/School-Connect-4/books/class7/science/ch11-light-shadows-reflections.json",
+  "/home/user/School-Connect-4/books/class7/science/ch12-earth-moon-sun.json"
+ ],
+ "coverArt": "books/assets/class10-science-ch01-cover.jpg",
+ "howToUse": "Har chapter padho, phir \"Socho aur batao\" muh se karo, phir activity karo. Har experiment ka observation likhna zaroori hai. Answer key chapter ke ant me hai."
+}

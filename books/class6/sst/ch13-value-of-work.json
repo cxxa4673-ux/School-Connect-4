@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 13,
+  "chapterTitle": "The Value of Work",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "The Value of Work",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ghar ka kaam bina paise ke hota hai - par wo sabse ________ kaam hai.",
+     "a": "zaroori"
+    },
+    {
+     "q": "Table dekhkar batao: Safai karmachari ka kis tarah ka kya hai?",
+     "a": "shaareerik + samudayik"
+    },
+    {
+     "q": "Sahi ya galat batao: Bachche padhai ke saath ghar ke kaam me madad karke samay aur zimmedari seekhte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Kaam bada ya chhota nahi hota - har kaam samman ke yogya hai!"
+  },
+  {
+   "type": "p",
+   "text": "Kaam ke prakar: shaareerik (paidal, uthana-phirana), mansik (sochna, padhna), ghar ka kaam (khana, safai, dekhbhal) aur samudayik kaam (samaroh, madad)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Isiliye use \"________ ka kaam\" kehte hain.",
+     "a": "dekhbhal"
+    },
+    {
+     "q": "Sahi ya galat batao: Kaam ka samman (dignity of labour) ka matlab: kisi bhi kaam ko chhota na samajhna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ghar ka kaam bina paise ke hota hai - par wo sabse zaroori kaam hai. Isiliye use \"dekhbhal ka kaam\" kehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Kaam ka samman (dignity of labour) ka matlab: kisi bhi kaam ko chhota na samajhna."
+  },
+  {
+   "type": "p",
+   "text": "Bachche padhai ke saath ghar ke kaam me madad karke samay aur zimmedari seekhte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kis tarah ka"
+   ],
+   "rows": [
+    [
+     "Safai karmachari",
+     "shaareerik + samudayik"
+    ],
+    [
+     "Doctor",
+     "mansik + sewa"
+    ],
+    [
+     "Ghar ka kaam",
+     "dekhbhal (bina paise)"
+    ],
+    [
+     "Teacher",
+     "mansik + samudayik"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kaam ke kitne prakar likhe hain?",
+    "Ghar ka kaam zaroori kyun hai?",
+    "\"Kaam ka samman\" ka matlab kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Work diary",
+   "text": "Ek din me ghar me kaun-kaun se kaam hue - list banao. Kaun kaun ne kiya (maa, papa, tum, bhai-behen) - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "shram (labour)",
+    "samman (dignity)",
+    "zimmedari (responsibility)",
+    "dekhbhal (care)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ghar ka kaam kis tarah ka hai?",
+       "options": [
+        "dekhbhal",
+        "vyapaar",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaam ka samman ka matlab?",
+       "options": [
+        "kisi kaam ko chhota na samajhna",
+        "sirf paisa",
+        "sirf bade kaam"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Safai karmachari ka kaam kaisa hai?",
+       "options": [
+        "shaareerik + zaroori",
+        "aasan",
+        "bekaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kaam ke 3 prakar likho.",
+       "a": "Shaareerik, mansik, dekhbhal/samudayik."
+      },
+      {
+       "q": "Bachche kaun sa kaam kar sakte hain?",
+       "a": "Kapde teh karna, mez saaf karna, bag utarna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ghar me kisi ek vyakti ke kaam par 4 line likho - wo kya karta hai, kitna samay lagta hai, tum usse kya seekhte ho.",
+       "a": "Apne shabdon me likho: Kaam ke prakar: shaareerik (paidal, uthana-phirana), mansik (sochna, padhna), ghar ka kaam (khana, safai, dekhbhal) aur samudayik kaam (samaroh, madad). Ghar ka kaam bina paise ke hota hai - par wo sabse zaroori kaam hai. Isiliye use \"dekhbhal ka kaam\" kehte hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har kaam karne wale ka samman karo - kaam se hi sab chalta hai."
+  }
+ ]
+}

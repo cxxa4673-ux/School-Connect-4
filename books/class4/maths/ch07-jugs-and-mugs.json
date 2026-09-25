@@ -1,0 +1,149 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Jugs and Mugs",
+  "level": "primary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Jugs and Mugs",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kitne litre paani? Kitne ml? Naapne ke liye jug aur mug!"
+  },
+  {
+   "type": "p",
+   "text": "Paani, doodh aur tel litre (l) aur millilitre (ml) me naapte hain."
+  },
+  {
+   "type": "p",
+   "text": "1 litre = 1000 ml. Chhoti bottle 500 ml ki hoti hai, badi 1 litre ki."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bartan",
+    "Kitna paani"
+   ],
+   "rows": [
+    [
+     "Chhota glass",
+     "200 ml"
+    ],
+    [
+     "Badi bottle",
+     "1 litre"
+    ],
+    [
+     "Baalti",
+     "10 litre"
+    ],
+    [
+     "Tanki",
+     "500 litre"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "1 litre me kitne ml?",
+    "Tum ek din me kitne glass paani peete ho?",
+    "Baalti me kitne litre aate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water count",
+   "text": "Ghar ke 5 bartan lo. Andaza lagao kitna paani aayega (ml/l me) aur likho. Phir naap kar check karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "litre",
+    "millilitre",
+    "aayatan (volume)",
+    "naap (measure)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 litre = kitne ml?",
+       "options": [
+        "1000",
+        "100",
+        "10"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2 litre doodh me kitne 500 ml ke glass?",
+       "options": [
+        "4",
+        "2",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Baalti me kitna paani aata hai?",
+       "options": [
+        "10 litre",
+        "1 litre",
+        "50 ml"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "500 ml + 500 ml = kitna?",
+       "a": "1 litre."
+      },
+      {
+       "q": "4 litre 250 ml me kitne ml hote hain?",
+       "a": "4250 ml."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek ghar roz 25 litre paani peeta hai. 7 din me kitna? Agar 1 litre 500 ml bachaye to kitna bachega?",
+       "a": "175 litre; 3.5 litre bachega."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paani ki naap yaad rakho - 1 litre = 1000 ml."
+  }
+ ]
+}

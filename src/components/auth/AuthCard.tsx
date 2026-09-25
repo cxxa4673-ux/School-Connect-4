@@ -33,6 +33,7 @@ import { getExpectedSupabaseCallbackUrl, googleOriginChecklist, googleRedirectUr
 import { GOOGLE_UNAVAILABLE, displayError, userFacingMessage } from '../../lib/userFacingError';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { DevOnly } from './DevOnly';
+import { DeploymentNotice } from './DeploymentNotice';
 import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { PhoneOtpForm } from './PhoneOtpForm';
 
@@ -279,7 +280,20 @@ export const AuthCard: React.FC = () => {
     }
     setBusy('');
     if (res.ok && res.needsConfirmation) {
-      setNotice('Account created. Confirm your email to continue — enter the 6-digit code.');
+      // Say what actually happened, instead of the old blanket "enter the
+      // 6-digit code" — which is how a student ended up waiting for a mail that
+      // no channel had sent (the "Gmail par OTP hi nahi aata" report).
+      // `otpMail`: 'server' | 'supabase' = a code mail went out, 'none' = it did
+      // not, and the honest next step is Resend / the password sign-in.
+      setNotice(
+        // A code on screen (local mode, or a preview with no mail provider):
+        // no mail is coming, so pointing at the inbox would be a lie.
+        res.devOtp
+          ? 'Account created. Code neeche screen par diya gaya hai — use karke confirm karein.'
+          : res.otpMail === 'none'
+            ? 'Account created — but the confirmation email could not be sent just yet. Tap “Send the code again” below.'
+            : 'Account created. A 6-digit code is on its way to your email — enter it below to continue.'
+      );
       setDevCode(res.devOtp || '');
       setView('confirm');
       return;
@@ -374,6 +388,11 @@ export const AuthCard: React.FC = () => {
   // ----------------------------------------------------------------- UI ----
   return (
     <div className="w-full space-y-4">
+      {/* Nothing on this host can send a code (no backend at all) — say it
+          before the visitor types an address and waits. Renders only for that
+          verdict; a transient network failure never triggers it. */}
+      <DeploymentNotice />
+
       {/* Social row — Google (real OAuth provider). */}
       <button
         type="button"
@@ -912,7 +931,13 @@ export const AuthCard: React.FC = () => {
       {/* ------------------------------------------------------ confirm ----- */}
       {view === 'confirm' && (
         <form onSubmit={handleConfirm} className="space-y-4">
-          {devCode && getStorageMode() === 'local' && (
+          {/* Shown whenever a code was handed back WITHOUT a mailbox behind it.
+              `devCode` is only ever populated in local mode or when the server
+              deliberately returned a development code (never production, never
+              with a configured mail provider), so a real deployment never sees
+              this chip. It matters in Supabase mode too: a preview deployment
+              with no EMAIL_API_KEY can confirm a sign-up with it end-to-end. */}
+          {devCode && (
             <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
               <span>
                 {isDevPanelEnabled()

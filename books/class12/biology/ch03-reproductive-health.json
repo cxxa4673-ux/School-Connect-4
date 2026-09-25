@@ -1,0 +1,409 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 3,
+  "chapterTitle": "Reproductive Health",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Reproductive Health",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Reproductive Health - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Prajanan swasthya - shaaririk, mansik aur samajik swasthya."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Prajanan swasthya - ________, mansik aur samajik swasthya.",
+     "a": "shaaririk"
+    },
+    {
+     "q": "Table dekhkar batao: Condom ka kaam kya hai?",
+     "a": "garbhdharan rokna aur STD se bachav"
+    },
+    {
+     "q": "Sahi ya galat batao: Sahi jaankari, sahi samay par - bimari se bachav.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya vriddhi (population growth) - vishv me sabse bada mudda."
+  },
+  {
+   "type": "p",
+   "text": "Parivar kalyan (family planning) ke tarike: goli, condom, IUD, nasbandi."
+  },
+  {
+   "type": "p",
+   "text": "MTP (medical termination of pregnancy) - kanoon aur suraksha."
+  },
+  {
+   "type": "p",
+   "text": "STD/RTI - surakshit sambandh aur jaanch ka mahatva."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ vriddhi (population growth) - vishv me sabse bada mudda.",
+     "a": "Jansankhya"
+    },
+    {
+     "q": "Sahi ya galat batao: Ling bhed-bhav (gender issue) aur samajik jaagrukta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Napunsakta (infertility) aur ilaaj: IVF, ZIFT, GIFT, IUI."
+  },
+  {
+   "type": "p",
+   "text": "ART (assisted reproductive technology) - test tube baby aur surrogacy."
+  },
+  {
+   "type": "p",
+   "text": "Kishoravastha (adolescence) me badlav aur shaikshik jaankari."
+  },
+  {
+   "type": "p",
+   "text": "Ling bhed-bhav (gender issue) aur samajik jaagrukta."
+  },
+  {
+   "type": "p",
+   "text": "Sahi jaankari, sahi samay par - bimari se bachav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Condom",
+     "garbhdharan rokna aur STD se bachav"
+    ],
+    [
+     "IVF",
+     "test tube baby"
+    ],
+    [
+     "MTP",
+     "pregnancy samapt karna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Family planning ke 3 tarike likho.",
+    "IVF kya hai?",
+    "STD se kaise bachein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Health fact",
+   "text": "Ek poster banau: \"Sahi jaankari, surakshit jeevan\" - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "reproductive health"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Janan swasthya (reproductive health) kya hai",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Janan tantra ki aarogya, bachche ki bhalai aur samajik kalyan - teenon mil kar janan swasthya banate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Janan ke sadhan (contraception)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Barrier (condom, diaphragm), hormonal (oral pills), IUD (CuT), surgical (vasectomy, tubectomy); \"kam parivar, khush parivar\" ka sandesh.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Janan se judi bimaariyan (STI)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Gonorrhoea, syphilis, chlamydiasis, AIDS; lakshan, karan aur bachav; shy (sharm) na karke ilaaj karna zaroori - board me bachav par prashn.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Bhalai (infertility) aur upchaar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "IVF (test tube baby), ZIFT, GIFT, AI (artificial insemination); kaaran: dhaatu (tube) band, sperm ki kami, hormone ki gadbadi.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "AIDS aur uska prabhav",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "HIV se immunity kamzoor; charan (window period, positive, AIDS); bachav: safe sex, sterile syringe, tested blood.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kansar (cancer) aur kuritiyan (addiction)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Cancer: koshika ka ankushheen (uncontrolled) vibhajan; tambaku, nasheela padarth se bachav; samay par jaanch se ilaaj sambhav.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sex ka samajik-aur-kanuni paksh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kanoon: vivah ki umar, sex ka chunav; galat soochana aur sex-ratio ki samasya - samajik shaikshik sandesh.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Janan swasthya (reproductive health) kya hai, Janan ke sadhan (contraception), Janan se judi bimaariyan (STI), Bhalai (infertility) aur upchaar, AIDS aur uska prabhav, Kansar (cancer) aur kuritiyan (addiction) - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Condom kya rokta hai?",
+       "options": [
+        "garbhdharan",
+        "hormone",
+        "doodh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Test tube baby me?",
+       "options": [
+        "IVF",
+        "IUI",
+        "MTP"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IUD ka doosra naam?",
+       "options": [
+        "loop",
+        "chip",
+        "gel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "STD ka matlab?",
+       "options": [
+        "sexually transmitted disease",
+        "skin disease",
+        "heart disease"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ART ka ek udaharan?",
+       "options": [
+        "ZIFT",
+        "X-ray",
+        "ECG"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prajanan swasthya - shaaririk, mansik aur samajik swasthya.\nKaaran (R): HIV se immunity kamzoor; charan (window period, positive, AIDS); bachav: safe sex, sterile syringe, tested blood.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Jansankhya vriddhi (population growth) - vishv me sabse bada mudda.\nKaaran (R): IVF (test tube baby), ZIFT, GIFT, AI (artificial insemination); kaaran: dhaatu (tube) band, sperm ki kami, hormone ki gadbadi.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): MTP (medical termination of pregnancy) - kanoon aur suraksha.\nKaaran (R): STD/RTI - surakshit sambandh aur jaanch ka mahatva.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Reproductive health kya hai?",
+       "a": "Prajanan se juda poora swasthya."
+      },
+      {
+       "q": "Surrogacy kya hai?",
+       "a": "Doosri mahila bachche ko janm de."
+      },
+      {
+       "q": "Lactational amenorrhea ka matlab.",
+       "a": "Doodh pilane ke samay periods rukna."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Family planning ke 4 tarike likho aur samjhao.",
+       "a": "Apne shabdon me likho: Prajanan swasthya - shaaririk, mansik aur samajik swasthya. Jansankhya vriddhi (population growth) - vishv me sabse bada mudda."
+      },
+      {
+       "q": "ART ke 3 tarike likho.",
+       "a": "IVF, ZIFT, GIFT."
+      },
+      {
+       "q": "Kishoravastha me swasthya ki 3 batein likho.",
+       "a": "Santulit aahaar, vyayam, sahi jaankari."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Reproductive Health",
+       "passage": "Prajanan swasthya - shaaririk, mansik aur samajik swasthya. Jansankhya vriddhi (population growth) - vishv me sabse bada mudda.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Ling bhed-bhav (gender issue) aur samajik jaagrukta.",
+         "a": "Ling bhed-bhav (gender issue) aur samajik jaagrukta."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Condom ke liye kya diya gaya hai?",
+         "a": "garbhdharan rokna aur STD se bachav"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sahi jaankari phailane ke 3 tarike likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: family planning aur ART - board me 3 mark ke sawaal."
+  }
+ ]
+}

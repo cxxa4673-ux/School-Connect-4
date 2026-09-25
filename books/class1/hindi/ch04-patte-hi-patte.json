@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Patte Hi Patte (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Patte Hi Patte (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Patte Hi Patte (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ped par tarah-tarah ke ________ (leaves).",
+     "a": "patte"
+    },
+    {
+     "q": "Sahi ya galat batao: Patte jhadte hain to mitti upjaau (fertile) hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ped par tarah-tarah ke patte (leaves)."
+  },
+  {
+   "type": "p",
+   "text": "Patte hare (green) - kuch peele bhi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Patte se ped ko khana banta hai (photosynthesis).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Patte se ped ko khana banta hai (photosynthesis)."
+  },
+  {
+   "type": "p",
+   "text": "Patte jhadte hain to mitti upjaau (fertile) hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prakriti aur ped."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Patte",
+     "leaves"
+    ],
+    [
+     "Hara",
+     "green"
+    ],
+    [
+     "Upjaau",
+     "fertile"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Patte kaun se rang ke hote hain?",
+    "Ped ko patte se kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Leaf art",
+   "text": "Ek patte se chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "patte",
+    "ped",
+    "hara",
+    "prakriti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Ped par tarah-tarah ke patte (leaves). Patte hare (green) - kuch peele bhi."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Ped par tarah-tarah ke patte (leaves). Patte hare (green) - kuch peele bhi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Ped par tarah-tarah ke patte (leaves). Patte hare (green) - kuch peele bhi."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: patte chhu kar dekho - chehra aankh se dekho."
+  }
+ ]
+}

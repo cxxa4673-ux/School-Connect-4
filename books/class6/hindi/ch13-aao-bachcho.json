@@ -1,0 +1,202 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aao Bachcho Tumhe Dikhayen Jhaanki Hindustan Ki - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kavita Bharat ke vividh roop ________ hai.",
+     "a": "dikhati"
+    },
+    {
+     "q": "Table dekhkar batao: Taj Mahal ka rajya kya hai?",
+     "a": "Uttar Pradesh"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: rashtra prem, sanskriti aur ekta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kavita Bharat ke vividh roop dikhati hai."
+  },
+  {
+   "type": "p",
+   "text": "Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Himalaya, Ganga, Taj Mahal, ________ - vividhata.",
+     "a": "mandir-masjid"
+    },
+    {
+     "q": "Sahi ya galat batao: Yuvaon ka kartavya - desh ki seva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki ekta aur sanskriti ka gaurav."
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ko desh ke bare me jaanna chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Yuvaon ka kartavya - desh ki seva."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: rashtra prem, sanskriti aur ekta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthaan",
+    "Rajya"
+   ],
+   "rows": [
+    [
+     "Taj Mahal",
+     "Uttar Pradesh"
+    ],
+    [
+     "Himalaya",
+     "uttar"
+    ],
+    [
+     "Ganga",
+     "anek rajya"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me kaun-kaun se sthaan hain?",
+    "Bharat ki ekta kaise dikhti hai?",
+    "Tumhara kartavya kya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "India chart",
+   "text": "Bharat ke 5 darshniya sthal ke naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hindustan",
+    "ekta",
+    "sanskriti",
+    "gaurav"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita ka vishay?",
+       "options": [
+        "Bharat ka gaurav",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taj Mahal kahan hai?",
+       "options": [
+        "Agra",
+        "Delhi",
+        "Jaipur"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek rashtra-prateek likho.",
+       "a": "Tiranga / rashtragaan."
+      },
+      {
+       "q": "Ek dharmik sthal likho.",
+       "a": "Apne shabdon me likho: Kavita Bharat ke vividh roop dikhati hai. Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bharat ka gaurav 6 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ek deshbhakti kavita ki 4 line likho.",
+       "a": "Apne shabdon me likho: Kavita Bharat ke vividh roop dikhati hai. Himalaya, Ganga, Taj Mahal, mandir-masjid - vividhata."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne kshetra ka ek darshniya sthal likho.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka pura naam likhne me savdhani rakho."
+  }
+ ]
+}

@@ -1,0 +1,409 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Complex Numbers and Quadratic Equations",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Complex Numbers and Quadratic Equations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Complex Numbers and Quadratic Equations - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - long (5); E - case based (4)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Ncert ke examples aur exercises ke prashn board me lagbhag waise hi aate hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag."
+  },
+  {
+   "type": "p",
+   "text": "i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: i^2 = -1; i ki ghat ka ________: i, -1, -i, 1.",
+     "a": "chakra"
+    },
+    {
+     "q": "Table dekhkar batao: D > 0 ka mool ka prakar kya hai?",
+     "a": "do vaastavik aur alag"
+    },
+    {
+     "q": "Sahi ya galat batao: Upyog: bijli ke circuit, tarang (wave) aur vibration ke ganit me.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do complex sankhya barabar hote hain jab dono bhaag barabar ho."
+  },
+  {
+   "type": "p",
+   "text": "Sanhyoj (conjugate) z = a - ib; gunanphal z z = a^2 + b^2 (vaastavik)."
+  },
+  {
+   "type": "p",
+   "text": "Modulus |z| = sqrt(a^2 + b^2) - Argand samooh (plane) me doori."
+  },
+  {
+   "type": "p",
+   "text": "Jod, ghata, guna aur bhaag (denominator ka conjugate se guna)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do complex sankhya ________ hote hain jab dono bhaag barabar ho.",
+     "a": "barabar"
+    },
+    {
+     "q": "Sahi ya galat batao: Mool aur gunank (coefficients) ka sambandh: jod = -b/a, guna = c/a.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dvighat (quadratic) samikaran ax^2 + bx + c = 0 ka vivaachak D = b^2 - 4ac."
+  },
+  {
+   "type": "p",
+   "text": "D > 0 - do vaastavik shunyak; D = 0 - do barabar shunyak; D < 0 - complex shunyak."
+  },
+  {
+   "type": "p",
+   "text": "Mool (roots) ka sutra: x = (-b +/- sqrt(D)) / 2a."
+  },
+  {
+   "type": "p",
+   "text": "Mool aur gunank (coefficients) ka sambandh: jod = -b/a, guna = c/a."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bijli ke circuit, tarang (wave) aur vibration ke ganit me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "D = b^2 - 4ac",
+    "Mool ka prakar"
+   ],
+   "rows": [
+    [
+     "D > 0",
+     "do vaastavik aur alag"
+    ],
+    [
+     "D = 0",
+     "do barabar vaastavik"
+    ],
+    [
+     "D < 0",
+     "complex sanhyoj"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "i^2 kitna hota hai?",
+    "Discriminant kya batata hai?",
+    "Modulus ka sutra likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Complex art",
+   "text": "Argand samooh par 4 complex sankhya plot karo aur unka aakar dekho. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "complex numbers and quadratic equations"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sammishr sankhya (complex number) ka parichay",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "i = sqrt(-1), i^2 = -1; z = a + ib (a = vastavik, b = kalpanik bhag); i ki ghaat ka chakra 4 par ghoomta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Sammishr sankhya ka sanyojak (conjugate) aur modulus",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Conjugate z-bar = a - ib; modulus |z| = sqrt(a^2 + b^2); z . z-bar = |z|^2 - bhag (division) me yeh sabse kaam ka hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Argand samatal aur dhruviya (polar) roop",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "z = r(cos theta + i sin theta); r = modulus, theta = argument; guna me argument jud-te hain, isliye ghoomna aasan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Dvighat (quadratic) samikaran aur uske mool",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "ax^2 + bx + c = 0; D = b^2 - 4ac; D > 0 do vastavik, D = 0 samaan, D < 0 sammishr mool - mool ka yog -b/a aur gunanfal c/a.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Mool ke prakar aur sambandh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Vastavik gunank (coefficient) wale samikaran ke sammishr mool sanyojak jode me hote hain; mool se samikaran bananna poochha jata hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Asamata (inequality) wale prashn",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "D < 0 par samikaran ka chinh sabhi x ke liye ek jaisa; isse ax^2 + bx + c > 0 ki stithi tay hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Sammishr sankhya (complex number) ka parichay, Sammishr sankhya ka sanyojak (conjugate) aur modulus, Argand samatal aur dhruviya (polar) roop, Dvighat (quadratic) samikaran aur uske mool, Mool ke prakar aur sambandh, Asamata (inequality) wale prashn - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "i^2 = ?",
+       "options": [
+        "-1",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "|3 + 4i| = ?",
+       "options": [
+        "5",
+        "7",
+        "25"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "D = 0 ho to mool?",
+       "options": [
+        "barabar",
+        "alag",
+        "complex"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "z = 2 - 3i ka conjugate?",
+       "options": [
+        "2 + 3i",
+        "2 - 3i",
+        "-2 + 3i"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mool ka jod?",
+       "options": [
+        "-b/a",
+        "c/a",
+        "-c/a"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag.\nKaaran (R): Vastavik gunank (coefficient) wale samikaran ke sammishr mool sanyojak jode me hote hain; mool se samikaran bananna poochha jata hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1.\nKaaran (R): z-bar = |z|^2 - bhag (division) me yeh sabse kaam ka hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Do complex sankhya barabar hote hain jab dono bhaag barabar ho.\nKaaran (R): Sanhyoj (conjugate) z = a - ib; gunanphal z z = a^2 + b^2 (vaastavik).",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Complex sankhya ka udaharan do.",
+       "a": "3 + 4i."
+      },
+      {
+       "q": "Mool ka gunanphal likho.",
+       "a": "c/a."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "x^2 + 1 = 0 ke mool likho.",
+       "a": "x = +/- i."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "(2 + 3i)(1 - 4i) ka maan nikaalo.",
+       "a": "14 - 5i."
+      },
+      {
+       "q": "x^2 - 5x + 6 = 0 ke mool nikaalo aur unka jod batao.",
+       "a": "2 aur 3; jod 5."
+      },
+      {
+       "q": "x^2 + x + 1 = 0 ke mool nikaalo.",
+       "a": "D = -3 -> x = (-1 +/- i sqrt3)/2."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Complex Numbers and Quadratic Equations",
+       "passage": "Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag. i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: D > 0 - do vaastavik shunyak; D = 0 - do barabar shunyak; D < 0 - complex shunyak.",
+         "a": "D > 0 - do vaastavik shunyak; D = 0 - do barabar shunyak; D < 0 - complex shunyak."
+        },
+        {
+         "q": "Table ke aadhaar par batao: D > 0 ke liye kya diya gaya hai?",
+         "a": "do vaastavik aur alag"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Argand samooh me 3 + 4i ko plot karo.",
+       "a": "Apne shabdon me likho: Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag. i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: D ke teen sthitiyan aur modulus ke numerical - bahut common."
+  }
+ ]
+}

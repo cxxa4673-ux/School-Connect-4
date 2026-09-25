@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "Make it Shorter",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Make it Shorter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Lambi kahani ko chhota karna ek kala hai - sirf zaroori baat likho."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Aman wrote a long story ________ his day.",
+     "a": "about"
+    },
+    {
+     "q": "Table dekhkar batao: I got up from my bed in the morning at 6 o’clock. ka shorter way kya hai?",
+     "a": "I woke up at 6."
+    },
+    {
+     "q": "Sahi ya galat batao: Aman learnt that short and clear is often better than long and confusing.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aman wrote a long story about his day. It filled two pages."
+  },
+  {
+   "type": "p",
+   "text": "His teacher said, \"Tell me your day in five lines.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: His ________ said, \"Tell me your day in five lines.\"",
+     "a": "teacher"
+    },
+    {
+     "q": "Sahi ya galat batao: \"Look, you kept everything important.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Aman thought hard. He wrote: \"I woke up. I went to school. I learnt about plants. I played cricket. I slept early.\""
+  },
+  {
+   "type": "p",
+   "text": "The teacher smiled. \"Look, you kept everything important.\""
+  },
+  {
+   "type": "p",
+   "text": "Aman learnt that short and clear is often better than long and confusing."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Long way",
+    "Shorter way"
+   ],
+   "rows": [
+    [
+     "I got up from my bed in the morning at 6 o’clock.",
+     "I woke up at 6."
+    ],
+    [
+     "I ate my food which was given by my mother.",
+     "I ate my food."
+    ]
+   ],
+   "widths": [
+    260,
+    223
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Teacher ne Aman se kya kaha?",
+    "Aman ne kaise chhota kiya?",
+    "Chhota likhna kab achha hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shorten it",
+   "text": "Apne din ki 5 line likho. Phir unko 2 line me chhota karo. Dost ko dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "short (chhota)",
+    "important (zaroori)",
+    "clear (saaf)",
+    "story"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Aman’s teacher asked for ___ lines.",
+       "options": [
+        "five",
+        "ten",
+        "two"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Short and clear writing is ___ than long writing.",
+       "options": [
+        "better",
+        "worse",
+        "useless"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What did Aman learn about plants?",
+       "options": [
+        "He learnt about them in school.",
+        "He grew them.",
+        "He sold them."
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Write a short way: \"I went to the market with my mother.\"",
+       "a": "I went to the market."
+      },
+      {
+       "q": "Why is short writing useful?",
+       "a": "It is easy to read and remember."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write your day in three clear lines.",
+       "a": "Apne shabdon me likho: Aman wrote a long story about his day. It filled two pages. His teacher said, \"Tell me your day in five lines.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhota likho, par zaroori baat chhootne na do."
+  }
+ ]
+}

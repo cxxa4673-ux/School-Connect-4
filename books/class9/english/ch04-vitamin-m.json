@@ -1,0 +1,274 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "Vitamin-M | I Cannot Remember My Mother",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Vitamin-M | I Cannot Remember My Mother",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 4"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Literature ke uttar me text ka quote/reference likho - isse examiner turant santusht hota hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai.",
+     "a": "bachche"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita ka saar: maa yaadon me hamesha zinda rehti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek din ________ bimaar pad gaya.",
+     "a": "bachcha"
+    },
+    {
+     "q": "Sahi ya galat batao: POEM - \"I Cannot Remember My Mother\": Kabhi kabhi maa ki shakal yaad nahi rehti, par uski awaaz, uski khushbu aur uski mamta hamesha saath rehti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Doctor ne kaha - \"Iske liye sabse zaroori dawa Vitamin-M hai - M for Mother.\""
+  },
+  {
+   "type": "p",
+   "text": "Bachcha samjha - maa ki dekh-rekh, pyaar aur samay hi asli tonic hai."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"I Cannot Remember My Mother\": Kabhi kabhi maa ki shakal yaad nahi rehti, par uski awaaz, uski khushbu aur uski mamta hamesha saath rehti hai. Kavita ka saar: maa yaadon me hamesha zinda rehti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Vitamin-M",
+     "maa ka pyaar (mother)"
+    ],
+    [
+     "care",
+     "dekh-rekh"
+    ],
+    [
+     "memories",
+     "yaadein"
+    ],
+    [
+     "bond",
+     "rishta"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vitamin-M ka matlab kya hai?",
+    "Bachche ko bimaar hone par maa ne kya kiya?",
+    "Kavita ka saar likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thank you, maa",
+   "text": "Apni maa/palne wale ke liye 6 line ka letter likho - unke kaam ke liye dhanyavaad."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "care",
+    "emotion",
+    "memories",
+    "poem"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Vitamin-M kis liye?",
+       "options": [
+        "maa ka pyaar",
+        "sharir ki dawa",
+        "khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachcha bimaar hua to?",
+       "options": [
+        "maa ne dekh-rekh ki",
+        "akela raha",
+        "school gaya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita me kya yaad rehti hai?",
+       "options": [
+        "awaaz aur mamta",
+        "sifaarish",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai.\nKaaran (R): Kavita ka saar: maa yaadon me hamesha zinda rehti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Doctor ne kaha - \"Iske liye sabse zaroori dawa Vitamin-M hai - M for Mother.\"\nKaaran (R): Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ek din bachcha bimaar pad gaya.\nKaaran (R): Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Care\" ka matlab likho.",
+       "a": "Dekh-rekh, parvarish."
+      },
+      {
+       "q": "Kavita ka mool bhav kya hai?",
+       "a": "Maa ki yaadein hamesha saath rehti hain."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Maa/pita ya dekh-rekh karne wale ke bare me 6 line likho.",
+       "a": "Apne shabdon me likho: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
+      },
+      {
+       "q": "Apni 6 line ki kavita \"Maa\" likho.",
+       "a": "Apne shabdon me likho: Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Vitamin-M | I Cannot Remember My Mother",
+       "passage": "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai. Ek din bachcha bimaar pad gaya.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kavita ka saar: maa yaadon me hamesha zinda rehti hai.",
+         "a": "Kavita ka saar: maa yaadon me hamesha zinda rehti hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vitamin-M ke liye kya diya gaya hai?",
+         "a": "maa ka pyaar (mother)"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Maa ka pyaar - sabse badi dawa."
+  }
+ ]
+}

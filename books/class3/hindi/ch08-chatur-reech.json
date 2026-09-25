@@ -1,0 +1,201 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Chatur Reech (Ekanki)",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Chatur Reech (Ekanki)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chatur Reech (Ekanki) - ekanki | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Reechh (bear) ki ________ - ekanki (one-act play).",
+     "a": "chaturai"
+    },
+    {
+     "q": "samvad kya hai? Apne shabdon me likho.",
+     "a": "Ekanki me samvad (dialogue) hote hain."
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: buddhi, sangati aur samvad.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Reechh (bear) ki chaturai - ekanki (one-act play)."
+  },
+  {
+   "type": "p",
+   "text": "Sangat (company) ka asar - achhi sangati."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Do doston aur ________ ki kahani.",
+     "a": "reechh"
+    },
+    {
+     "q": "Sahi ya galat batao: Mushkil me samajhdari dikhani chahiye.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do doston aur reechh ki kahani."
+  },
+  {
+   "type": "p",
+   "text": "Mushkil me samajhdari dikhani chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Ekanki me samvad (dialogue) hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: buddhi, sangati aur samvad."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Reechh",
+     "bear"
+    ],
+    [
+     "Ekanki",
+     "one-act play"
+    ],
+    [
+     "Sangat",
+     "company"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Reechh ko kaise bhagaya?",
+    "Ekanki me kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mini play",
+   "text": "2 dost ke saath 1 minute ka natak karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "reechh",
+    "ekanki",
+    "samvad",
+    "sangat"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ekanki me kya hota hai?",
+       "options": [
+        "samvad",
+        "sirf gaana",
+        "chitr"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Achhi sangati ka asar?",
+       "options": [
+        "achha",
+        "bura",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ekanki ka matlab likho.",
+       "a": "Chhota natak."
+      },
+      {
+       "q": "Ek patra ka naam likho.",
+       "a": "Reechh."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ekanki ka saar 4 line me likho.",
+       "a": "Ekanki ka arth: one-act play."
+      },
+      {
+       "q": "Samvad ki 2 line likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Dost ke saath ek chhota natak karo aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: samvad ko bhaav ke saath bolo."
+  }
+ ]
+}

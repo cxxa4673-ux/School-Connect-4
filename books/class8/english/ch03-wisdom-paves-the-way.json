@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Wisdom Paves the Way",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Wisdom Paves the Way",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 1 - Wit and Wisdom"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ ke gaon me ek chhota talab sukh gaya tha.",
+     "a": "Vishal"
+    },
+    {
+     "q": "Sahi ya galat batao: Gaon wale samjhe - bade kaam ki shuruaat chhote hath se hoti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Vishal ke gaon me ek chhota talab sukh gaya tha. Sab paani ke liye door jaate the - khali matke wapas aate the."
+  },
+  {
+   "type": "p",
+   "text": "Vishal ki dadi Neema ne kaha - \"Yugon se hamare gaon me baarish ka paani zameen me jaata tha; ab ghar ne sab jagah pakka kar diya.\""
+  },
+  {
+   "type": "p",
+   "text": "Vishal ne gaon ke 20 bachchon ko joda. Sab ne talab ke kinare gaddha khoda, choti rookh lagi jaise swales (paani ke raste)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sab paani ke liye door ________ the - khali matke wapas aate the.",
+     "a": "jaate"
+    },
+    {
+     "q": "Sahi ya galat batao: Agle saal tak talab jeevada ho gaya, kheti bhi sudhri.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kuch aadmi hansne lage - \"Barish nahi aayi to gaddhe kya karenge?\""
+  },
+  {
+   "type": "p",
+   "text": "Garmiyon ke bad barish aayi. Gaddhon ne paani roka, zameen mosam (soaked) hui, talab bharna shuru hua - aur adhoora kaam jawas (kamaal) dikhaya."
+  },
+  {
+   "type": "p",
+   "text": "Agle saal tak talab jeevada ho gaya, kheti bhi sudhri."
+  },
+  {
+   "type": "p",
+   "text": "Gaon wale samjhe - bade kaam ki shuruaat chhote hath se hoti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "wisdom",
+     "soojh-boojh, samajhdari"
+    ],
+    [
+     "swale",
+     "gaddha jisse paani jaata hai"
+    ],
+    [
+     "jeevada",
+     "revived, zinda"
+    ],
+    [
+     "zaroorat",
+     "need"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Talab kyun sookh gaya?",
+    "Bachchon ne kya kiya?",
+    "Ek sookhi nadi (river) ko kaise bacha sakte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rain harvest plan",
+   "text": "Apne school ya ghar me baarish ka paani kaise rok sakte hain - 5 point likho aur chitra banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wisdom",
+    "jalsanchay",
+    "talab",
+    "soojh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Dadi ka naam?",
+       "options": [
+        "Neema",
+        "Razia",
+        "Shanti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bachchon ne kya khoda?",
+       "options": [
+        "gaddha",
+        "kuan",
+        "khet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek saal baad kya hua?",
+       "options": [
+        "talab bhara",
+        "gaon chhoda",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Wisdom\" ka matlab likho.",
+       "a": "Samajhdari, soojh-boojh."
+      },
+      {
+       "q": "Gaonwale kyun tang the?",
+       "a": "Paani ki kami thi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Jal sanchay ke 5 fayde likho.",
+       "a": "Paani bachta hai, talab bharte hain, fasal achhi hoti hai, zameen gee i rehti hai, bhookh se bachav."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne gaon/mohalle me ek samashya likho aur uska upay batao.",
+       "a": "Apne shabdon me likho: Vishal ke gaon me ek chhota talab sukh gaya tha. Sab paani ke liye door jaate the - khali matke wapas aate the. Vishal ki dadi Neema ne kaha - \"Yugon se hamare gaon me baarish ka paani zameen me jaata tha; ab ghar ne sab jagah pakka kar diya.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Tark (logic) aur kaam saath chalein to sookha talab bhi bharta hai."
+  }
+ ]
+}

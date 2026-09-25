@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "Nobody's Friend",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Nobody's Friend",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek ladka jise koi dost nahi karta - kyun?"
+  },
+  {
+   "type": "p",
+   "text": "Tom had many marbles bright,"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: but not a single ________ in sight.",
+     "a": "friend"
+    },
+    {
+     "q": "Sahi ya galat batao: a friend is made, not bought or tried!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "but not a single friend in sight."
+  },
+  {
+   "type": "p",
+   "text": "He kept the best ones to himself,"
+  },
+  {
+   "type": "p",
+   "text": "and put his sweets on a high shelf."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He kept the best ones to ________,",
+     "a": "himself"
+    },
+    {
+     "q": "Sahi ya galat batao: One day alone he sat and cried -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "When others played, he stood apart,"
+  },
+  {
+   "type": "p",
+   "text": "with a slow and selfish heart."
+  },
+  {
+   "type": "p",
+   "text": "One day alone he sat and cried -"
+  },
+  {
+   "type": "p",
+   "text": "a friend is made, not bought or tried!"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "selfish - khudgarz",
+    "apart - alag",
+    "marbles - kanche",
+    "shelf - taaq"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tom ke paas kanche the - dost kyun nahi?",
+    "Dost kaise banaate hain?",
+    "Tum apni cheezein baantte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Share day",
+   "text": "Ek din apni pasand ki cheez (tiffin, kalam, khel) kisi dost ke saath baanto. Kaisa laga - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "share",
+    "selfish",
+    "friend",
+    "kind"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tom had many ___",
+       "options": [
+        "marbles",
+        "books",
+        "kites"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tom had ___",
+       "options": [
+        "no friends",
+        "many friends",
+        "two friends"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem says a friend is ___",
+       "options": [
+        "made",
+        "bought",
+        "found in a shop"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Why was Tom alone?",
+       "a": "He did not share and kept things to himself."
+      },
+      {
+       "q": "What makes a good friend?",
+       "a": "Sharing, listening and being kind."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write 4 lines on how you can be a better friend.",
+       "a": "Apne shabdon me likho: Tom had many marbles bright, but not a single friend in sight."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Baantne se cheezein kam nahi hoti - dosti badhti hai."
+  }
+ ]
+}

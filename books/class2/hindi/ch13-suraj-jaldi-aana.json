@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Suraj Jaldi Aana Ji (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Suraj Jaldi Aana Ji (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Suraj Jaldi Aana Ji (Kavita) - kavita | padho, samjho aur maza karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Subah ________ (sun) ko jaldi aane ka bulawa.",
+     "a": "suraj"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: subah, aasha aur prakriti.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Subah suraj (sun) ko jaldi aane ka bulawa."
+  },
+  {
+   "type": "p",
+   "text": "Andhera (darkness) aur roshni (light)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Suraj se din shuru hota hai - ________ aur kaam.",
+     "a": "school"
+    },
+    {
+     "q": "Sahi ya galat batao: Suraj ki garmi se sab kuch milta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Suraj se din shuru hota hai - school aur kaam."
+  },
+  {
+   "type": "p",
+   "text": "Suraj ki garmi se sab kuch milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: subah, aasha aur prakriti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Suraj",
+     "sun"
+    ],
+    [
+     "Roshni",
+     "light"
+    ],
+    [
+     "Aasha",
+     "hope"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Suraj jaldi aane se kya hota hai?",
+    "Roshni se kya milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sunrise watch",
+   "text": "Sunrise dekho aur rang likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "suraj",
+    "subah",
+    "roshni",
+    "aasha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Suraj se kya milta hai?",
+       "options": [
+        "roshni aur garmi",
+        "thand",
+        "paani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Din kis se shuru hota hai?",
+       "options": [
+        "suraj se",
+        "chaand se",
+        "taare se"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Subah kaun saamne aata hai?",
+       "a": "Suraj."
+      },
+      {
+       "q": "Ek ritu ka naam likho.",
+       "a": "Garmi, sardi, barish."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kavita ka saar 3 line me likho.",
+       "a": "Saar: Subah suraj (sun) ko jaldi aane ka bulawa. Andhera (darkness) aur roshni (light)."
+      },
+      {
+       "q": "Subah ka varnan 3 line me likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Subah suraj ugte dekho aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: subah jaldi uthne ki aadat banao."
+  }
+ ]
+}

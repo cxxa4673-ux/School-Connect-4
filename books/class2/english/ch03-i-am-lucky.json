@@ -1,0 +1,218 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "I am Lucky!",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "I am Lucky!",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Main lucky hoon kyunki mere paas do aankhein, do kaan, do haath hain - aur ek pyaara parivaar!"
+  },
+  {
+   "type": "p",
+   "text": "I am lucky, I can see"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: the sun, the moon, the tall ________ tree.",
+     "a": "green"
+    },
+    {
+     "q": "Table dekhkar batao: eyes ka to... kya hai?",
+     "a": "see"
+    },
+    {
+     "q": "Sahi ya galat batao: my home, my food, my loving family.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "the sun, the moon, the tall green tree."
+  },
+  {
+   "type": "p",
+   "text": "I am lucky, I can hear"
+  },
+  {
+   "type": "p",
+   "text": "my mother’s voice so soft and clear."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: and play with ________ in the sun.",
+     "a": "friends"
+    },
+    {
+     "q": "Sahi ya galat batao: Thank you, God, for all I have -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "I am lucky, I can run"
+  },
+  {
+   "type": "p",
+   "text": "and play with friends in the sun."
+  },
+  {
+   "type": "p",
+   "text": "Thank you, God, for all I have -"
+  },
+  {
+   "type": "p",
+   "text": "my home, my food, my loving family."
+  },
+  {
+   "type": "h2",
+   "text": "Body parts we use"
+  },
+  {
+   "type": "table",
+   "head": [
+    "I use my...",
+    "to..."
+   ],
+   "rows": [
+    [
+     "eyes",
+     "see"
+    ],
+    [
+     "ears",
+     "hear"
+    ],
+    [
+     "nose",
+     "smell"
+    ],
+    [
+     "hands",
+     "hold and clap"
+    ],
+    [
+     "legs",
+     "run and jump"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aankhon se hum kya karte hain?",
+    "Kaano se kya karte hain?",
+    "Tum kis cheez ke liye thankful ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thank you note",
+   "text": "Kagaz par likho: \"I am lucky because ___.\" Teen cheezein likho aur drawing banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lucky",
+    "see",
+    "hear",
+    "family",
+    "thankful"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "We see with our ___",
+       "options": [
+        "ears",
+        "eyes",
+        "nose"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "We hear with our ___",
+       "options": [
+        "ears",
+        "eyes",
+        "hands"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem thanks for the ___",
+       "options": [
+        "family",
+        "car",
+        "mobile"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What can the child hear?",
+       "a": "His mother’s voice."
+      },
+      {
+       "q": "Write one line about your family.",
+       "a": "My family loves me (accept similar)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write three things you are lucky to have.",
+       "a": "Food, home, family (accept any three)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jo humare paas hai uske liye shukriya kehna - yahi khushi hai."
+  }
+ ]
+}

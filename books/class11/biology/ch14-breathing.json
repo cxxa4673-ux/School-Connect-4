@@ -1,0 +1,393 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 14,
+  "chapterTitle": "Breathing and Exchange of Gases",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Breathing and Exchange of Gases",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Breathing and Exchange of Gases - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Shaans (breathing) me O2 lena aur CO2 chhodna - gas ka aadan-pradan."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, ________ (lungs).",
+     "a": "phuphphus"
+    },
+    {
+     "q": "Table dekhkar batao: Tidal volume ka maatra kya hai?",
+     "a": "500 mL"
+    },
+    {
+     "q": "Sahi ya galat batao: Shaans rog: asthma, emphysema, aur dhue se hone wale rog.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, phuphphus (lungs)."
+  },
+  {
+   "type": "p",
+   "text": "Phuphphus me alveoli - gas ka aadan-pradan yahin hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Shaans ki kriya: prabhav (inspiration) aur nichhvas (expiration) - diaphargm aur pasliyon se."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Phuphphus me alveoli - gas ka ________ yahin hota hai.",
+     "a": "aadan-pradan"
+    },
+    {
+     "q": "Sahi ya galat batao: Shaans ka niyantran medulla oblongata se - CO2 ki matra se.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shaans ki maatra (tidal volume 500 mL, vital capacity 4000-4500 mL)."
+  },
+  {
+   "type": "p",
+   "text": "Gas ka parivahan: O2 haemoglobin se, CO2 plasma aur bikarbonat se."
+  },
+  {
+   "type": "p",
+   "text": "Shaans ka niyantran medulla oblongata se - CO2 ki matra se."
+  },
+  {
+   "type": "p",
+   "text": "Shaans rog: asthma, emphysema, aur dhue se hone wale rog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Maatra"
+   ],
+   "rows": [
+    [
+     "Tidal volume",
+     "500 mL"
+    ],
+    [
+     "Vital capacity",
+     "4000-4500 mL"
+    ],
+    [
+     "O2 haemoglobin",
+     "4 anu O2"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shaans ke ang likho.",
+    "Gas ka aadan-pradan kahan hota hai?",
+    "Shaans ka niyantran kaun karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Breath rate",
+   "text": "Baithkar aur 20 jumping ke baad shaans ki dar naapo - farak likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "breathing and exchange of gases"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Shwasan ka mahatva aur prakar",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "O2 lena, CO2 chhodna; jal sthaliya (amphibian) twacha, gills, lungs; paudhon me stomata aur lenticel se gason ka aadaan-pradaan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Manav shwasan tantra ke ang",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Naak, gala (pharynx), swar-yantra (larynx), windpipe (trachea), bronchi, bronchiole, phephde (lungs) - aur alveoli me gas ka badlaav.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Phephde (lungs) ki sanrachna aur shamta",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Alveoli ki patli deewar, capillary ka jaal; vital capacity, tidal volume, residual volume - spirometer se maap.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gas ka aadaan-pradaan aur parivahan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "O2 haemoglobin se, CO2 mostly bicarbonate (70%) aur kuch haemoglobin se; alveoli me partial pressure se gas badalti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Shwasan ka niyantran",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Medulla ka shwasan kendra; CO2/H+ ka badh-na sabse strong signaal; isliye vyayam me shwasan tez hota hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Shwasan vikar aur rog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Asthma (swasanli patli), emphysema (alveoli nasht - dh se), occupational disease (asbestos) - board me karan aur bachav dono poochhte hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Shwasan ka mahatva aur prakar, Manav shwasan tantra ke ang, Phephde (lungs) ki sanrachna aur shamta, Gas ka aadaan-pradaan aur parivahan, Shwasan ka niyantran, Shwasan vikar aur rog - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gas ka aadan-pradan kahan?",
+       "options": [
+        "alveoli",
+        "trachea",
+        "naak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tidal volume kitna?",
+       "options": [
+        "500 mL",
+        "4000 mL",
+        "100 mL"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "O2 kis se dhalta hai?",
+       "options": [
+        "haemoglobin",
+        "plasma",
+        "platelet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shaans ka kendra?",
+       "options": [
+        "medulla",
+        "cerebrum",
+        "cerebellum"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Emphysema kis ka rog?",
+       "options": [
+        "phuphphus",
+        "hriday",
+        "gurda"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): O2 haemoglobin se, CO2 mostly bicarbonate (70%) aur kuch haemoglobin se; alveoli me partial pressure se gas badalti hai.\nKaaran (R): Medulla ka shwasan kendra; CO2/H+ ka badh-na sabse strong signaal; isliye vyayam me shwasan tez hota hai.",
+       "a": "a - Paath kehta hai: Medulla ka shwasan kendra; CO2/H+ ka badh-na sabse strong signaal; isliye vyayam me shwasan tez hota hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Shaans (breathing) me O2 lena aur CO2 chhodna - gas ka aadan-pradan.\nKaaran (R): Asthma (swasanli patli), emphysema (alveoli nasht - dh se), occupational disease (asbestos) - board me karan aur bachav dono poochhte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, phuphphus (lungs).\nKaaran (R): Phuphphus me alveoli - gas ka aadan-pradan yahin hota hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Prabhav aur nichhvas me farak likho.",
+       "a": "Andar lena aur bahar chhodna."
+      },
+      {
+       "q": "Vital capacity kya hai?",
+       "a": "Adhiktam hawa jo bahar nikaal sakte hain."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "CO2 ka parivahan kaise hota hai?",
+       "a": "Plasma aur bikarbonat ke roop me."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Manav ke shaans tantra ka varnan likho (6 line).",
+       "a": "Naak se alveoli tak."
+      },
+      {
+       "q": "Shaans rog ke 3 kaaran aur bachav likho.",
+       "a": "Dhuan, pradushan, dhool; mask aur saaf hawa."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Breathing and Exchange of Gases",
+       "passage": "Shaans (breathing) me O2 lena aur CO2 chhodna - gas ka aadan-pradan. Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, phuphphus (lungs).",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Shaans rog: asthma, emphysema, aur dhue se hone wale rog.",
+         "a": "Shaans rog: asthma, emphysema, aur dhue se hone wale rog."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Tidal volume ke liye kya diya gaya hai?",
+         "a": "500 mL"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apni shaans ki dar naapo (1 minute me kitni baar).",
+       "a": "Apne shabdon me likho: Shaans (breathing) me O2 lena aur CO2 chhodna - gas ka aadan-pradan. Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, phuphphus (lungs)."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: shaans ki maatra (volume) aur gas parivahan - numerical wale sawaal."
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Boxes and Sketches",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Boxes and Sketches",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Dabbe ko kaagaz se ________ ke liye uski \"jaal\" (net) banao - saare chehre ek hi kaagaz par.",
+     "a": "banane"
+    },
+    {
+     "q": "Table dekhkar batao: Cube ka chehre kya hai?",
+     "a": "6"
+    },
+    {
+     "q": "Sahi ya galat batao: Cube ke 6 chehre, 12 kinare aur 8 kone hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Dabba kholte hi pata chalta hai - 3D cheez ka naksha kaise banta hai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Dabba 3D hota hai - uske chehre (faces), kinare (edges) aur kone (vertices) hote hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dabba 3D hota hai - uske chehre (faces), kinare (edges) aur kone (vertices) hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Dabbe ko kaagaz se banane ke liye uski \"jaal\" (net) banao - saare chehre ek hi kaagaz par."
+  },
+  {
+   "type": "p",
+   "text": "Cube ke 6 chehre, 12 kinare aur 8 kone hote hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shape",
+    "Chehre",
+    "Kinare",
+    "Kone"
+   ],
+   "rows": [
+    [
+     "Cube",
+     "6",
+     "12",
+     "8"
+    ],
+    [
+     "Cuboid",
+     "6",
+     "12",
+     "8"
+    ],
+    [
+     "Cylinder",
+     "3",
+     "2",
+     "0"
+    ],
+    [
+     "Cone",
+     "2",
+     "1",
+     "1"
+    ]
+   ],
+   "widths": [
+    140,
+    110,
+    110,
+    123
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Cube ke kitne chehre hote hain?",
+    "Dabbe ka jaal (net) kya hota hai?",
+    "Deep drawing kaise banate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Box net",
+   "text": "Ek purana dabba kholo (dhyaan se) - saare chehre dikhenge. Uska naksha kaagaz par utaro aur dobara banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dabba (box)",
+    "chehra (face)",
+    "kinara (edge)",
+    "kona (vertex)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Cube ke kitne kone hote hain?",
+       "options": [
+        "8",
+        "6",
+        "12"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cube ke kitne chehre?",
+       "options": [
+        "6",
+        "8",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cylinder me kitne kinare hote hain?",
+       "options": [
+        "2",
+        "1",
+        "4"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Cuboid aur cube me kya farak hai?",
+       "a": "Cube ke saare chehre square; cuboid me lambai-chaurai alag."
+      },
+      {
+       "q": "Cone kaisa dikhta hai?",
+       "a": "Ice-cream cone jaisa - neeche gol, upar nok."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek matchbox ka jaal banao aur likho usme kitne chehre hain.",
+       "a": "Apne shabdon me likho: Dabba 3D hota hai - uske chehre (faces), kinare (edges) aur kone (vertices) hote hain. Dabbe ko kaagaz se banane ke liye uski \"jaal\" (net) banao - saare chehre ek hi kaagaz par."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "3D cheez ko kaagaz par banane ke liye uska \"jaal\" banate hain."
+  }
+ ]
+}

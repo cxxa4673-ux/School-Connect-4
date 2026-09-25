@@ -1,0 +1,161 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "What’s in the Mailbox?",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "What’s in the Mailbox?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mailbox kholte hi ek chitthi aur ek postcard - kis ne bheja?"
+  },
+  {
+   "type": "p",
+   "text": "What’s in the mailbox,"
+  },
+  {
+   "type": "p",
+   "text": "letters for me!"
+  },
+  {
+   "type": "p",
+   "text": "One from my uncle,"
+  },
+  {
+   "type": "p",
+   "text": "across the blue sea."
+  },
+  {
+   "type": "p",
+   "text": "One from my cousin,"
+  },
+  {
+   "type": "p",
+   "text": "who lives in the hills -"
+  },
+  {
+   "type": "p",
+   "text": "she sends me a card"
+  },
+  {
+   "type": "p",
+   "text": "with daffodils."
+  },
+  {
+   "type": "p",
+   "text": "I write back today"
+  },
+  {
+   "type": "p",
+   "text": "with a drawing and a rhyme -"
+  },
+  {
+   "type": "p",
+   "text": "and post it in the box"
+  },
+  {
+   "type": "p",
+   "text": "by half-past nine!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mailbox me kaun-kaun se letter the?",
+    "Cousin ne kya bheja?",
+    "Bachcha kya kar raha hai wapas?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Postcard banao",
+   "text": "Ek postcard banao - ek taraf drawing, doosri taraf 3 line. Apne dost ka pata likho aur postbox me daalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mailbox",
+    "letter",
+    "postcard",
+    "post",
+    "drawing"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The uncle lives across the blue ___",
+       "options": [
+        "sea",
+        "road",
+        "hill"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The cousin sends a card with ___",
+       "options": [
+        "daffodils",
+        "mangoes",
+        "rockets"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The child posts the letter by half-past ___",
+       "options": [
+        "nine",
+        "eight",
+        "ten"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Who sends letters to the child?",
+       "a": "His uncle and his cousin."
+      },
+      {
+       "q": "What does the child send back?",
+       "a": "A drawing and a rhyme."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write a short letter to a friend and tell about your school.",
+       "a": "Apne shabdon me likho: What’s in the mailbox, letters for me!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chitthi aur postcard likhna dil jodta hai - kabhi kabhi likho."
+  }
+ ]
+}

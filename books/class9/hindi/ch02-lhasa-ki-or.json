@@ -1,0 +1,283 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Lhasa ki Or (Yatra-vritant)",
+  "level": "secondary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Lhasa ki Or (Yatra-vritant)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Lhasa ki Or (Yatra-vritant) - yatra-vritant | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (10); Vyakaran (16); Pathya-pustak (34); Lekhan (20)",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "Kavita ke uttar me kavi ka naam, ras aur alankar ka zikr zaroori hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Rahul ________ ka Tibet yatra ka varnan.",
+     "a": "Sankrityayan"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: yatra, sahanshilta aur vividhata.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rahul Sankrityayan ka Tibet yatra ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Pahad, barf aur unchai ka safar."
+  },
+  {
+   "type": "p",
+   "text": "Alag sanskriti, bhasha aur log."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Alag ________, bhasha aur log.",
+     "a": "sanskriti"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat-Tibet ke sambandh aur itihaas.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Safar me mushkilein aur anubhav."
+  },
+  {
+   "type": "p",
+   "text": "Yatra se sahanshilta (patience) aur gyaan."
+  },
+  {
+   "type": "p",
+   "text": "Bharat-Tibet ke sambandh aur itihaas."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: yatra, sahanshilta aur vividhata."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Yatra",
+     "journey"
+    ],
+    [
+     "Vritant",
+     "account"
+    ],
+    [
+     "Sahanshilta",
+     "patience"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lhasa kahan hai?",
+    "Raste me kya mushkilein aayi?",
+    "Lekhak ki bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Travel map",
+   "text": "Apni yatra ka naksha banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lhasa",
+    "tibet",
+    "yatra",
+    "pahad"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Rahul Sankrityayan ka Tibet yatra ka varnan",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Pahad, barf aur unchai ka safar",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Rahul Sankrityayan ka Tibet yatra ka varnan.\nKaaran (R): Safar me mushkilein aur anubhav.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Pahad, barf aur unchai ka safar.\nKaaran (R): Vishay: yatra, sahanshilta aur vividhata.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Safar me mushkilein aur anubhav.\nKaaran (R): Yatra se sahanshilta (patience) aur gyaan.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Rahul Sankrityayan ka Tibet yatra ka varnan. Pahad, barf aur unchai ka safar."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Rahul Sankrityayan ka Tibet yatra ka varnan. Pahad, barf aur unchai ka safar."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Rahul Sankrityayan ka Tibet yatra ka varnan. Pahad, barf aur unchai ka safar."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Lhasa ki Or (Yatra-vritant)",
+       "passage": "Rahul Sankrityayan ka Tibet yatra ka varnan. Pahad, barf aur unchai ka safar.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"tibet\" shabd ka arth apne shabdon me likho.",
+         "a": "Rahul Sankrityayan ka Tibet yatra ka varnan."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: yatra, sahanshilta aur vividhata.",
+         "a": "Vishay: yatra, sahanshilta aur vividhata."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Yatra ke liye kya diya gaya hai?",
+         "a": "journey"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: yatra-vritant me sthaan aur samay likho."
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 10,
+  "chapterTitle": "Biomolecules",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Biomolecules",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biomolecules - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Organic me mechanism (arrow) banana aur naam-abhikriya yaad karna zaroori hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Biomolecules - carbohydrates, proteins, enzymes, vitamins, nucleic acids."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Biomolecules - ________, proteins, enzymes, vitamins, nucleic acids.",
+     "a": "carbohydrates"
+    },
+    {
+     "q": "Table dekhkar batao: A ka kami se bimari kya hai?",
+     "a": "raat me nahi dikhna"
+    },
+    {
+     "q": "Sahi ya galat batao: Har cheez ke upyog aur santulit aahaar ka mahatva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Carbohydrates: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch)."
+  },
+  {
+   "type": "p",
+   "text": "Glucose ka dhanch (structure) - aldose; fructose ketose."
+  },
+  {
+   "type": "p",
+   "text": "Proteins - amino acid ke polymer; primary, secondary, tertiary structure."
+  },
+  {
+   "type": "p",
+   "text": "Amino acid - zwitter ion aur peptide bond."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Carbohydrates: ________ (glucose), disaccharide (sucrose), polysaccharide (starch).",
+     "a": "monosaccharide"
+    },
+    {
+     "q": "Sahi ya galat batao: DNA ka double helix aur protein synthesis me uska role.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Enzymes - biological catalyst; khaas (specific) aur lock-key model."
+  },
+  {
+   "type": "p",
+   "text": "Vitamins: A, B, C, D, E, K - kami se hone wali bimariyaan."
+  },
+  {
+   "type": "p",
+   "text": "Nucleic acid: DNA aur RNA - nucleotide (base + sugar + phosphate)."
+  },
+  {
+   "type": "p",
+   "text": "DNA ka double helix aur protein synthesis me uska role."
+  },
+  {
+   "type": "p",
+   "text": "Har cheez ke upyog aur santulit aahaar ka mahatva."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vitamin",
+    "Kami se bimari"
+   ],
+   "rows": [
+    [
+     "A",
+     "raat me nahi dikhna"
+    ],
+    [
+     "B1",
+     "beriberi"
+    ],
+    [
+     "C",
+     "scurvy"
+    ],
+    [
+     "D",
+     "ricket"
+    ],
+    [
+     "K",
+     "khoon na jama"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Carbohydrate ke prakar likho.",
+    "DNA aur RNA me farak?",
+    "Enzyme kaise kaam karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Food log",
+   "text": "Ek din ke apne khaane ki list banao - kaunse biomolecules mile? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biomolecules"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Biomolecule aur unka parichay",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Kaarbohaidret, protein, enzyme, vitamin aur nucleic acid - jeev ke sharir me milne wale padarth; jeev rah-ne ke liye zaroori.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Kaarbohaidret: mono, oligo aur polysaccharide",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Glucose (aldohexose), fructose; sucrose (gud), lactose (doodh), maltose; starch (giant), cellulose (paudhon ki deewar), glycogen (jaanvar me).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Protein aur amino acid",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "20 amino acid; peptide bond; protein ki 4 sanrachanaayein; simple (albumin) aur conjugated (haemoglobin) - jeevan ke nirman ki ikaai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Enzyme aur uski khaas baat",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Biocatalyst, hamesha protein (kuch RNA bhi); high specificity; active site par substrate; taapman aur pH par nirbhar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vitamin aur unki kami se rog",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Fat-soluble (A, D, E, K) aur water-soluble (B, C); vitamin A ki kami se raat me dikh-na nahi; C ki kami se scurvy; D se rickets.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Nucleic acid: DNA aur RNA",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Nucleotide: sugar + phosphate + base; DNA me deoxyribose (double helix), RNA me ribose; DNA anuvaanshik suchna ka bhandar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Mishrit (miscellaneous) biomolecule aur mahatva",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Hormone (insulin), kolesterol, aur ATP - jeev me urja aur sandesh; board me inke karya aur kami se hone wale rog poochh liye jaate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Biomolecule aur unka parichay, Kaarbohaidret: mono, oligo aur polysaccharide, Protein aur amino acid, Enzyme aur uski khaas baat, Vitamin aur unki kami se rog, Nucleic acid: DNA aur RNA - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Glucose ka prakar?",
+       "options": [
+        "aldose",
+        "ketose",
+        "acid"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Scurvy kis vitamin ki kami?",
+       "options": [
+        "C",
+        "A",
+        "D"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DNA me sugar?",
+       "options": [
+        "deoxyribose",
+        "ribose",
+        "glucose"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Protein ka monomer?",
+       "options": [
+        "amino acid",
+        "glucose",
+        "nucleotide"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Enzyme ka kaam?",
+       "options": [
+        "catalyst",
+        "fuel",
+        "storage"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Biomolecules - carbohydrates, proteins, enzymes, vitamins, nucleic acids.\nKaaran (R): Biocatalyst, hamesha protein (kuch RNA bhi); high specificity; active site par substrate; taapman aur pH par nirbhar.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Carbohydrates: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch).\nKaaran (R): 20 amino acid; peptide bond; protein ki 4 sanrachanaayein; simple (albumin) aur conjugated (haemoglobin) - jeevan ke nirman ki ikaai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Glucose ka dhanch (structure) - aldose; fructose ketose.\nKaaran (R): Proteins - amino acid ke polymer; primary, secondary, tertiary structure.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Peptide bond kya hai?",
+       "a": "Do amino acid ke beech -CO-NH- bond."
+      },
+      {
+       "q": "Zwitter ion kya hai?",
+       "a": "Dono + aur - aavesh wala ion."
+      },
+      {
+       "q": "DNA ka double helix kis ne diya?",
+       "a": "Watson aur Crick."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "DNA aur RNA me 4 farak likho.",
+       "a": "Sugar, base, chain, kaam."
+      },
+      {
+       "q": "Vitamin ki kami wali 5 bimariyaan likho.",
+       "a": "Beriberi, scurvy, ricket, raatandh, aur rakta-srav."
+      },
+      {
+       "q": "Santulit aahaar ke 5 hisse likho.",
+       "a": "Carbohydrate, protein, fat, vitamin, mineral."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Biomolecules",
+       "passage": "Biomolecules - carbohydrates, proteins, enzymes, vitamins, nucleic acids. Carbohydrates: monosaccharide (glucose), disaccharide (sucrose), polysaccharide (starch).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"biomolecules\" shabd ka arth apne shabdon me likho.",
+         "a": "Biomolecules - carbohydrates, proteins, enzymes, vitamins, nucleic acids."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Nucleic acid: DNA aur RNA - nucleotide (base + sugar + phosphate).",
+         "a": "Nucleic acid: DNA aur RNA - nucleotide (base + sugar + phosphate)."
+        },
+        {
+         "q": "Table ke aadhaar par batao: A ke liye kya diya gaya hai?",
+         "a": "raat me nahi dikhna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ek din ka aahaar likho - kya santulit hai? 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vitamin ki kami wali bimariyaan aur DNA/RNA - yaad rakho."
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Sarveshwar Dayal Saxena - Manaviya Karuna ki Divya Chamak",
+  "level": "secondary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Sarveshwar Dayal Saxena - Manaviya Karuna ki Divya Chamak",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sarveshwar Dayal Saxena - Manaviya Karuna ki Divya Chamak - nibandh | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Apathit gadyansh (14); Vyakaran (16); Pathya-pustak (30); Lekhan (20)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Rachna (lekhan) me sanket binduon ko kram me jodo - anuchhed ki ek hi disha rakhna.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nibandh - manaviya ________ (human compassion) ki chamak.",
+     "a": "karuna"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: karuna, manavta aur samvedana.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Nibandh - manaviya karuna (human compassion) ki chamak."
+  },
+  {
+   "type": "p",
+   "text": "Dukh aur sahyog me manushyata."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Samajik ________ (sensitivity) ka mahatva.",
+     "a": "samvedana"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samajik samvedana (sensitivity) ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me narmi aur gehraai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: karuna, manavta aur samvedana."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Karuna",
+     "compassion"
+    ],
+    [
+     "Samvedana",
+     "sensitivity"
+    ],
+    [
+     "Manavta",
+     "humanity"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nibandh ka vishay kya hai?",
+    "Karuna ke udaharan?",
+    "Bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kindness act",
+   "text": "Aaj ek nirbal ki madad karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "karuna",
+    "manavta",
+    "samvedana",
+    "nibandh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Nibandh - manaviya karuna (human compassion) ki chamak",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Dukh aur sahyog me manushyata",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Samajik samvedana (sensitivity) ka mahatva.\nKaaran (R): Vishay: karuna, manavta aur samvedana.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Nibandh - manaviya karuna (human compassion) ki chamak. Dukh aur sahyog me manushyata."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Nibandh - manaviya karuna (human compassion) ki chamak. Dukh aur sahyog me manushyata."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Nibandh - manaviya karuna (human compassion) ki chamak. Dukh aur sahyog me manushyata."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Sarveshwar Dayal Saxena - Manaviya Karuna ki Divya Chamak",
+       "passage": "Nibandh - manaviya karuna (human compassion) ki chamak. Samajik samvedana (sensitivity) ka mahatva.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"karuna\" shabd ka arth apne shabdon me likho.",
+         "a": "Nibandh - manaviya karuna (human compassion) ki chamak."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Vishay: karuna, manavta aur samvedana.",
+         "a": "Vishay: karuna, manavta aur samvedana."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Karuna ke liye kya diya gaya hai?",
+         "a": "compassion"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: nibandh ka saar aur mool bhav likho."
+  }
+ ]
+}

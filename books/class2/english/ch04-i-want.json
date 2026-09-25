@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "I Want",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "I Want",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mujhe ye chahiye, mujhe wo chahiye! Par kya sab maangna theek hai?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She picked up her old doll and ________ it.",
+     "a": "hugged"
+    },
+    {
+     "q": "Sahi ya galat batao: Her mother smiled and gave her a ripe mango.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ria wanted many things. She wanted a new doll, a new bag, a new bicycle."
+  },
+  {
+   "type": "p",
+   "text": "Her mother said, \"You have a doll, a bag and a bicycle.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: She put her ________ in the old bag.",
+     "a": "books"
+    },
+    {
+     "q": "Sahi ya galat batao: Then she said, \"I have so much!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ria thought for a while. She picked up her old doll and hugged it."
+  },
+  {
+   "type": "p",
+   "text": "She put her books in the old bag. She rode her old bicycle in the park."
+  },
+  {
+   "type": "p",
+   "text": "Then she said, \"I have so much! I want nothing new today.\""
+  },
+  {
+   "type": "p",
+   "text": "Her mother smiled and gave her a ripe mango."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ria ko kya-kya chahiye tha?",
+    "Maa ne kya kaha?",
+    "Ria ne aakhir me kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri cheezein",
+   "text": "Apni 5 pasandeeda cheezein likho (jo tumhare paas already hain). Phir bolo: \"I have and I am happy.\""
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "want (chaahna)",
+    "have (paas hona)",
+    "old",
+    "new",
+    "happy"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ria wanted a new ___",
+       "options": [
+        "doll",
+        "school",
+        "teacher"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Her mother gave her a ___",
+       "options": [
+        "mango",
+        "bicycle",
+        "doll"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "At the end Ria was ___",
+       "options": [
+        "sad",
+        "happy",
+        "angry"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What did Ria do with her old bag?",
+       "a": "She put her books in it."
+      },
+      {
+       "q": "Why did Ria stop wanting new things?",
+       "a": "Because she saw she already had many things."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write two things you have and never forget to be thankful for.",
+       "a": "My family and my friends (accept any two)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jo hai usme khush raho - Bina zaroorat ki cheez maangna theek nahi."
+  }
+ ]
+}

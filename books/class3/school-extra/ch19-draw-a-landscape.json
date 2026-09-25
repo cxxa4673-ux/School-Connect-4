@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 19,
+  "chapterTitle": "Draw a Landscape",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Draw a Landscape",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Draw a Landscape (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Landscape me aakash, zameen aur ped hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Pehle kshitij (horizon) rekha kheencho."
+  },
+  {
+   "type": "p",
+   "text": "Upar aakash, neeche zameen - rang bharein."
+  },
+  {
+   "type": "p",
+   "text": "Door ki cheezein chhoti, paas ki badi."
+  },
+  {
+   "type": "p",
+   "text": "Suraj, pahad aur nadi jodo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Upar-neeche"
+   ],
+   "rows": [
+    [
+     "Aakash",
+     "upar"
+    ],
+    [
+     "Pahad",
+     "beech me"
+    ],
+    [
+     "Zameen",
+     "neeche"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kshitij rekha kya hai?",
+    "Door ki cheezein kaise banate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Landscape art",
+   "text": "Ek landscape banao - pehle pencil me."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "landscape",
+    "kshitij",
+    "pahad",
+    "nadi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Draw a Landscape ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Landscape me aakash, zameen aur ped hote hain",
+        "Ye baat paath me nahi aati",
+        "Iska Draw a Landscape se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Draw a Landscape ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Pehle kshitij (horizon) rekha kheencho",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Draw a Landscape ke bare me ek line likho.",
+       "a": "Landscape me aakash, zameen aur ped hote hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: landscape"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Draw a Landscape par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

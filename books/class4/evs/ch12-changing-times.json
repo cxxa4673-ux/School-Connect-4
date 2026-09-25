@@ -1,0 +1,187 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 12,
+  "chapterTitle": "Changing Times",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Changing Times",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pehle chakki se aata peesta tha, ab ________ se.",
+     "a": "machine"
+    },
+    {
+     "q": "Table dekhkar batao: Aata peesna ka pehle kya hai?",
+     "a": "chakki"
+    },
+    {
+     "q": "Sahi ya galat batao: Pehle khat likhkar sandesh bhejte the, ab phone se.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Pehle log kya karte the aur ab kya karte hain - samay badla!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Pehle khana ________ par banta tha, ab gas par.",
+     "a": "chulhe"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pehle chakki se aata peesta tha, ab machine se. Pehle khana chulhe par banta tha, ab gas par."
+  },
+  {
+   "type": "p",
+   "text": "Pehle khat likhkar sandesh bhejte the, ab phone se. Kuch badlav achhe hain, kuch se kachra badha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Pehle",
+    "Ab"
+   ],
+   "rows": [
+    [
+     "Aata peesna",
+     "chakki",
+     "mixer/mill"
+    ],
+    [
+     "Khana pakana",
+     "chulha",
+     "gas"
+    ],
+    [
+     "Sandesh",
+     "khat",
+     "phone"
+    ],
+    [
+     "Bartan",
+     "mitti",
+     "steel/plastic"
+    ]
+   ],
+   "widths": [
+    140,
+    130,
+    213
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare ghar me pehle kya hota tha - bade se poochho.",
+    "Nayi cheezein kis kaam aati hain?",
+    "Kaun se purane kaam achhe the?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pehle vs ab",
+   "text": "Bade se poochho ki unke zamane me school kaise jaate the. 5 farak likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "badlav (change)",
+    "purana (old)",
+    "naya (new)",
+    "zindagi (life)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pehle aata kaise peesta tha?",
+       "options": [
+        "chakki se",
+        "mixer se",
+        "machine se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sandesh pehle kaise bhejte the?",
+       "options": [
+        "khat (letter)",
+        "phone",
+        "email"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nayi cheezon ka achha pehlu?",
+       "options": [
+        "kaam aasan hua",
+        "kachra badha",
+        "samay badha"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do cheezein likho jo ab badal gayi hain.",
+       "a": "Chulha-gas, khat-phone."
+      },
+      {
+       "q": "Purani aadat jo achhi thi - ek batao.",
+       "a": "Baalti se nahana / paidal jaana."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Tumhare dada-dadi ke zamane aur ab ke 4 farak likho.",
+       "a": "Apne shabdon me likho: Pehle chakki se aata peesta tha, ab machine se. Pehle khana chulhe par banta tha, ab gas par. Pehle khat likhkar sandesh bhejte the, ab phone se. Kuch badlav achhe hain, kuch se kachra badha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Nayi cheezein apnao par purani achhi aadatein mat chhodo."
+  }
+ ]
+}

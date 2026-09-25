@@ -1,0 +1,216 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 15,
+  "chapterTitle": "Bishan ki Dileri (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Bishan ki Dileri (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bishan ki Dileri (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kisi ki jaan ________ ke liye aage aata hai.",
+     "a": "bachane"
+    },
+    {
+     "q": "dileri kya hai? Apne shabdon me likho.",
+     "a": "Bishan ek sahasik (brave) ladka - dileri (courage) dikhata hai."
+    },
+    {
+     "q": "Sahi ya galat batao: Kahani ka bhav: dileri aur seva.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bishan ek sahasik (brave) ladka - dileri (courage) dikhata hai."
+  },
+  {
+   "type": "p",
+   "text": "Kisi ki jaan bachane ke liye aage aata hai."
+  },
+  {
+   "type": "p",
+   "text": "Sahas aur samay ki samajh."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bina soch na vichar ________ theek nahi - soch samajh kar.",
+     "a": "kood-padna"
+    },
+    {
+     "q": "Sahi ya galat batao: Aapda (disaster) me madad karna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bina soch na vichar kood-padna theek nahi - soch samajh kar."
+  },
+  {
+   "type": "p",
+   "text": "Sahasik kaam ka samman hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Aapda (disaster) me madad karna."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka bhav: dileri aur seva."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Dileri",
+     "himmat"
+    ],
+    [
+     "Aapda",
+     "mushkil samay"
+    ],
+    [
+     "Seva",
+     "madad"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bishan ne kya kiya?",
+    "Dileri ke saath samajhdari kyun?",
+    "Kahani ki seekh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First aid steps",
+   "text": "Aapda ke samay 4 kadam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bishan",
+    "dileri",
+    "aapda",
+    "seva",
+    "sahas"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bishan kaisa ladka?",
+       "options": [
+        "diler",
+        "darpok",
+        "aalsi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aapda me kya karna?",
+       "options": [
+        "madad",
+        "bhaagna",
+        "dekhna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dileri ka matlab?",
+       "options": [
+        "himmat",
+        "darr",
+        "neend"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Sahasik kaam ka udaharan likho.",
+       "a": "Apne shabdon me likho: Bishan ek sahasik (brave) ladka - dileri (courage) dikhata hai. Kisi ki jaan bachane ke liye aage aata hai."
+      },
+      {
+       "q": "Aapda me kaise madad karein?",
+       "a": "Bado ko bulao, phone karo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bishan ki dileri ka varnan 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Seva ka mahatva 4 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek din kisi ki madad ka mauka chuno aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ke josh (action) wale hisse dhyaan se padho."
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Tarun ke Swapna (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Tarun ke Swapna (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tarun ke Swapna (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Sapne dekhna ________, par mehnat bhi.",
+     "a": "zaroori"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: sapne, mehnat aur safalta.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Tarun ke sapne aur unhe paane ki koshish."
+  },
+  {
+   "type": "p",
+   "text": "Sapne dekhna zaroori, par mehnat bhi."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Tarun ke sapne aur unhe paane ki koshish.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Rukawatein aur unse ladna."
+  },
+  {
+   "type": "p",
+   "text": "Parivar aur shikshak ka sahyog."
+  },
+  {
+   "type": "p",
+   "text": "Asafalta se haar na maanna."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sapne, mehnat aur safalta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Swapna",
+     "dream"
+    ],
+    [
+     "Rukawat",
+     "obstacle"
+    ],
+    [
+     "Sahyog",
+     "support"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tarun ka sapna kya tha?",
+    "Usne kaise koshish ki?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Goal plan",
+   "text": "Apne sapne ka 5 saal ka plan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tarun",
+    "swapna",
+    "mehnat",
+    "safalta"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Tarun ke sapne aur unhe paane ki koshish",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Sapne dekhna zaroori, par mehnat bhi",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Tarun ke sapne aur unhe paane ki koshish. Sapne dekhna zaroori, par mehnat bhi."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Tarun ke sapne aur unhe paane ki koshish. Sapne dekhna zaroori, par mehnat bhi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Tarun ke sapne aur unhe paane ki koshish. Sapne dekhna zaroori, par mehnat bhi."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: sapne wale answers me plan likho."
+  }
+ ]
+}

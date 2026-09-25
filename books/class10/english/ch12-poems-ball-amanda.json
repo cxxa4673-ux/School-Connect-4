@@ -1,0 +1,318 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Poems: The Ball Poem, Amanda",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Poems: The Ball Poem, Amanda",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Poems"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: Reading (20); Writing & Grammar (20); Literature (40)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Answer me character ke naam aur text ke shabd likho - sirf saar likhne se marks kam milte hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "\"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"The Ball Poem\" - John ________: ek ladka apni gend (ball) kho deta hai.",
+     "a": "Berryman"
+    },
+    {
+     "q": "Table dekhkar batao: The Ball Poem ka bachche ka bhav kya hai?",
+     "a": "pehli baar dukh"
+    },
+    {
+     "q": "Sahi ya galat batao: Dono kavitaon me bachche ke mann ki baat hai - \"dukh aur azaadi\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas nahi milta."
+  },
+  {
+   "type": "p",
+   "text": "Yeh pehli baar hai jab ladka \"loss\" ka dukh samajhta hai - yeh seekh growing up ka hissa hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna ________ nahi.",
+     "a": "zaroori"
+    },
+    {
+     "q": "Sahi ya galat batao: Kavita kehti hai - bachchon ko khud se rehne do, unke sapne maaro mat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Amanda\" - Robin Klein: ek maa apni beti ko bahut taane (nagging) de rahi hai."
+  },
+  {
+   "type": "p",
+   "text": "Amanda ke sapne - mermaid, orphan, aur azaad rahna."
+  },
+  {
+   "type": "p",
+   "text": "Kavita kehti hai - bachchon ko khud se rehne do, unke sapne maaro mat."
+  },
+  {
+   "type": "p",
+   "text": "Dono kavitaon me bachche ke mann ki baat hai - \"dukh aur azaadi\"."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Bachche ka bhav"
+   ],
+   "rows": [
+    [
+     "The Ball Poem",
+     "pehli baar dukh"
+    ],
+    [
+     "Amanda",
+     "taane se pareshaan"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ladka udaas kyun hua?",
+    "Amanda kaun hai?",
+    "Dono kavitaon ka saanjha vishay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Loss lesson",
+   "text": "Ek cheez likho jo tumne khoi aur usse kya seekha (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "loss",
+    "responsibility",
+    "freedom",
+    "nagging"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"The Ball Poem\" ka kavi?",
+       "options": [
+        "John Berryman",
+        "Robin Klein",
+        "Norris"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladka kya khoya?",
+       "options": [
+        "gend",
+        "kitaab",
+        "pen"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Money is external\" ka matlab?",
+       "options": [
+        "dhan se sab wapas nahi",
+        "paisa sab kuch hai",
+        "paisa vyarth"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amanda kis se pareshaan?",
+       "options": [
+        "maa ke taane",
+        "school",
+        "dost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amanda banna chahti?",
+       "options": [
+        "mermaid",
+        "daktar",
+        "teacher"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai.\nKaaran (R): Dono kavitaon me bachche ke mann ki baat hai - \"dukh aur azaadi\".",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi.\nKaaran (R): Kavita kehti hai - bachchon ko khud se rehne do, unke sapne maaro mat.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Kavi kehte hain - \"money is external\", dhan (money) se sab kuch wapas nahi milta.\nKaaran (R): Yeh pehli baar hai jab ladka \"loss\" ka dukh samajhta hai - yeh seekh growing up ka hissa hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ladka gend kaise khoya?",
+       "a": "Khelte-khelte nadi/naali me gir gayi."
+      },
+      {
+       "q": "Amanda ke sapne likho.",
+       "a": "Mermaid, orphan, azaad."
+      },
+      {
+       "q": "Kavi ka sandesh?",
+       "a": "Bachchon ko khud rehne do."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "\"The Ball Poem\" ka saar likho.",
+       "a": "Loss, responsibility, growing up."
+      },
+      {
+       "q": "\"Amanda\" me maa aur beti ka rishta - 6 line.",
+       "a": "Bina samjhe tokna - bachche ka dabaav."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Poems: The Ball Poem, Amanda",
+       "passage": "\"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Dono kavitaon me bachche ke mann ki baat hai - \"dukh aur azaadi\".",
+         "a": "Dono kavitaon me bachche ke mann ki baat hai - \"dukh aur azaadi\"."
+        },
+        {
+         "q": "Table ke aadhaar par batao: The Ball Poem ke liye kya diya gaya hai?",
+         "a": "pehli baar dukh"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Maa-baap ko bachchon se kaise baat karni chahiye - 5 line.",
+       "a": "Apne shabdon me likho: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+      },
+      {
+       "q": "Apni 4-line kavita \"Azaadi\" likho.",
+       "a": "Apne shabdon me likho: \"The Ball Poem\" - John Berryman: ek ladka apni gend (ball) kho deta hai. Ladka udaas hota hai - kavi kehte hain, gend ka wapas milna zaroori nahi."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"loss\" aur \"freedom\" - dono kavitaon ka theme."
+  }
+ ]
+}

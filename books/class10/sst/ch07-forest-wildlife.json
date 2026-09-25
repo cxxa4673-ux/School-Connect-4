@@ -1,0 +1,332 @@
+{
+  "book": {
+    "series": "School-Connect Books",
+    "classLabel": "Class 10",
+    "subject": "Social Science",
+    "chapterNo": 7,
+    "chapterTitle": "Forest and Wildlife Resources",
+    "level": "senior"
+  },
+  "chapterNo": 7,
+  "chapterTitle": "Forest and Wildlife Resources",
+  "blocks": [
+    {
+      "type": "lead",
+      "text": "Part B - Geography"
+    },
+    {
+      "type": "boardfocus",
+      "title": "Board ki nazar me ye adhyay",
+      "unit": "Board paper: 80 marks board paper + 20 internal",
+      "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+      "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+      "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+      "tag": "board-extra"
+    },
+    {
+      "type": "p",
+      "text": "Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Ruko aur socho",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: Jungle aur vanjeev (wildlife) hamare ________ ka aadhar hain - oxygen, barish, aur jeevon ka ghar.",
+          "a": "paryavaran"
+        },
+        {
+          "q": "Table dekhkar batao: National park ka udaharan kya hai?",
+          "a": "Jim Corbett"
+        },
+        {
+          "q": "Sahi ya galat batao: Hum sab ka kartavya: ped lagana, kachra na phenkna, aur shikar ka virodh.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai."
+    },
+    {
+      "type": "p",
+      "text": "Khatra: jangal katai, shikar, pradushan, aur shehron ka failao."
+    },
+    {
+      "type": "p",
+      "text": "Sanrakshit chetre: national park, wildlife sanctuary, biosphere reserve aur tiger reserve."
+    },
+    {
+      "type": "qbox",
+      "kind": "intext",
+      "title": "Paath ke beech ke prashn",
+      "items": [
+        {
+          "q": "Khaali sthaan bharo: ________: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai.",
+          "a": "Biodiversity"
+        },
+        {
+          "q": "Sahi ya galat batao: Samudayik van prabandhan (joint forest management) me gaon wale jungle ki raksha karte hain.",
+          "a": "Sahi - ye baat paath me likhi hai."
+        }
+      ],
+      "tag": "intext-mined"
+    },
+    {
+      "type": "p",
+      "text": "Bharat me 100+ national parks aur 500+ sanctuaries hain (Project Tiger 1973 se)."
+    },
+    {
+      "type": "p",
+      "text": "Forest Rights Act (2006) vanvasiyon ke adhikar deta hai."
+    },
+    {
+      "type": "p",
+      "text": "Samudayik van prabandhan (joint forest management) me gaon wale jungle ki raksha karte hain."
+    },
+    {
+      "type": "p",
+      "text": "Hum sab ka kartavya: ped lagana, kachra na phenkna, aur shikar ka virodh."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Sanrakshan",
+        "Udaharan",
+        "Khaas"
+      ],
+      "rows": [
+        [
+          "National park",
+          "Jim Corbett",
+          "sabse purana (1936)"
+        ],
+        [
+          "Sanctuary",
+          "Bharatpur",
+          "pakshiyon ke liye"
+        ],
+        [
+          "Biosphere",
+          "Nilgiri",
+          "sab jeev"
+        ]
+      ],
+      "widths": [
+        150,
+        160,
+        173
+      ]
+    },
+    {
+      "type": "qbox",
+      "title": "Socho aur batao",
+      "items": [
+        "Biodiversity kya hai?",
+        "Project Tiger kab shuru hua?",
+        "Forest Rights Act kya deta hai?"
+      ]
+    },
+    {
+      "type": "box",
+      "kind": "activity",
+      "title": "Bird list",
+      "text": "Apne aas-paas 10 pakshi jeev likho aur batao wo kis mausam me dikhte hain (sthaniya/pravasi)."
+    },
+    {
+      "type": "keywords",
+      "title": "Naye shabd",
+      "items": [
+        "biodiversity",
+        "sanctuary",
+        "Project Tiger",
+        "vanvasi",
+        "sanrakshan"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "Abhyas",
+      "sections": [
+        {
+          "name": "A. Bahuvikalpiya prashn (1 ank)",
+          "type": "mcq",
+          "items": [
+            {
+              "q": "Sabse purana national park?",
+              "options": [
+                "Jim Corbett",
+                "Kanha",
+                "Gir"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Project Tiger kab?",
+              "options": [
+                "1973",
+                "1950",
+                "2006"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Forest Rights Act kab?",
+              "options": [
+                "2006",
+                "1973",
+                "1991"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "Gir kis liye prasiddh?",
+              "options": [
+                "sher (lion)",
+                "tiger",
+                "hathi"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "name": "B. Abhikathan aur kaaran (1 ank)",
+          "type": "ar",
+          "items": [
+            {
+              "q": "Abhikathan (A): Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar.\nKaaran (R): Hum sab ka kartavya: ped lagana, kachra na phenkna, aur shikar ka virodh.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai.\nKaaran (R): Samudayik van prabandhan (joint forest management) me gaon wale jungle ki raksha karte hain.",
+              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            },
+            {
+              "q": "Abhikathan (A): Khatra: jangal katai, shikar, pradushan, aur shehron ka failao.\nKaaran (R): Sanrakshit chetre: national park, wildlife sanctuary, biosphere reserve aur tiger reserve.",
+              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+              "options": [
+                "Dono sahi hain aur R, A ki sahi vyakhya hai",
+                "Dono sahi hain, par R, A ki vyakhya nahi hai",
+                "A sahi hai, R galat hai",
+                "A galat hai, R sahi hai"
+              ],
+              "answer": 1,
+              "type": "ar"
+            }
+          ]
+        },
+        {
+          "name": "D. Laghu uttariya (2 ank)",
+          "type": "short",
+          "items": [
+            {
+              "q": "Ek sanrakshit chetra ka naam likho.",
+              "a": "Kaziranga (rhino ke liye)."
+            }
+          ]
+        },
+        {
+          "name": "E. Sankhyatmak prashn (2-3 ank)",
+          "type": "num",
+          "items": [
+            {
+              "q": "Jangal katai ke 2 asar likho.",
+              "a": "Barish kam, mitti ksharan."
+            }
+          ]
+        },
+        {
+          "name": "F. Deergh uttariya (5 ank)",
+          "type": "long",
+          "items": [
+            {
+              "q": "Vanjeev sanrakshan ke 5 tarike likho.",
+              "a": "Sanctuary, kanoon, jaagrukta, samudayik prabandhan, plastic kam."
+            },
+            {
+              "q": "Vanvasiyon ke jeevan aur jungle ka sambandh - 6 line.",
+              "a": "Apne shabdon me likho: Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar. Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai."
+            }
+          ]
+        },
+        {
+          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+          "type": "case",
+          "items": [
+            {
+              "q": "Aadhaar paath: Forest and Wildlife Resources",
+              "passage": "Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar. Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai.",
+              "parts": [
+                {
+                  "q": "Passage me aaye \"biodiversity\" shabd ka arth apne shabdon me likho.",
+                  "a": "Paath me likha hai: Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar."
+                },
+                {
+                  "q": "Passage / paath ke aadhaar par ek line me likho: Hum sab ka kartavya: ped lagana, kachra na phenkna, aur shikar ka virodh.",
+                  "a": "Hum sab ka kartavya: ped lagana, kachra na phenkna, aur shikar ka virodh."
+                },
+                {
+                  "q": "Table ke aadhaar par batao: National park ke liye kya diya gaya hai?",
+                  "a": "Jim Corbett"
+                },
+                {
+                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
+                }
+              ],
+              "type": "case"
+            }
+          ]
+        },
+        {
+          "name": "H. Naksha kaam",
+          "type": "mapwork",
+          "items": [
+            {
+              "q": "Naksha kaam (Bharat): (i) shen (lion) ke liye prasiddh rashtriya udyan; (ii) gainda (rhino) ke liye prasiddh rashtriya udyan; (iii) 1973 me Project Tiger ka pehla paryaavaran.",
+              "a": "(i) Gir, Gujarat (ii) Kaziranga, Assam (iii) Jim Corbett, Uttarakhand",
+              "marks": 3,
+              "kind": "mapwork"
+            },
+            {
+              "q": "Naksha kaam (Bharat): (i) Sunderbans biosphere reserve ka raajya; (ii) Nilgiri biosphere reserve ke raajya (koi ek); (iii) Nanda Devi biosphere reserve ka raajya.",
+              "a": "(i) West Bengal (ii) Tamil Nadu / Karnataka / Kerala (iii) Uttarakhand",
+              "marks": 3,
+              "kind": "mapwork"
+            }
+          ],
+          "marks_each": 3,
+          "tag": "mapwork",
+          "total": 6
+        }
+      ],
+      "tag": "board-enriched"
+    },
+    {
+      "type": "box",
+      "kind": "remember",
+      "title": "Yaad rakho",
+      "text": "Board tip: national park/sanctuary ke naam aur Project Tiger - yaad rakeh."
+    }
+  ]
+}

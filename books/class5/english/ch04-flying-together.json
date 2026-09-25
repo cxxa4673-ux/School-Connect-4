@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "Flying Together",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Flying Together",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek hans aur ek saraas ki dosti - dono saath udte the!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Both loved to fly ________ over the water and the fields.",
+     "a": "together"
+    },
+    {
+     "q": "Sahi ya galat batao: The villagers said, \"See how true friends do not leave each other!\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "A swan and a crane lived near a lake and were great friends."
+  },
+  {
+   "type": "p",
+   "text": "Both loved to fly together over the water and the fields."
+  },
+  {
+   "type": "p",
+   "text": "One day the crane hurt his wing and could not fly far."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: One day the crane hurt his wing and ________ not fly far.",
+     "a": "could"
+    },
+    {
+     "q": "Sahi ya galat batao: Slowly the crane got better, and then both flew together, side by side, high in the blue sky.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "\"Do not worry,\" said the swan. \"I will stay with you.\""
+  },
+  {
+   "type": "p",
+   "text": "The swan waited for many days and brought small fish and grain for his friend."
+  },
+  {
+   "type": "p",
+   "text": "Slowly the crane got better, and then both flew together, side by side, high in the blue sky."
+  },
+  {
+   "type": "p",
+   "text": "The villagers said, \"See how true friends do not leave each other!\""
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Swan aur crane kahan rehte the?",
+    "Crane ko kya hua?",
+    "Swan ne dosti kaise nibhayi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friend diary",
+   "text": "Apne ek dost ke baare me likho - wo kaise madad karta hai, tum kaise madad karte ho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "swan - hans",
+    "crane - saraas",
+    "friend",
+    "wing - pankh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The swan and the crane lived near a ___",
+       "options": [
+        "lake",
+        "mountain",
+        "city"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The crane hurt his ___",
+       "options": [
+        "wing",
+        "neck",
+        "leg"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The swan stayed because he was a ___",
+       "options": [
+        "true friend",
+        "lazy bird",
+        "hungry bird"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What did the swan bring for the crane?",
+       "a": "Small fish and grain."
+      },
+      {
+       "q": "What is the message of the story?",
+       "a": "True friends stand by each other in trouble."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write 4 lines about what makes a good friend.",
+       "a": "Apne shabdon me likho: A swan and a crane lived near a lake and were great friends. Both loved to fly together over the water and the fields."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mushkil me saath dene wala hi sacha dost hai."
+  }
+ ]
+}

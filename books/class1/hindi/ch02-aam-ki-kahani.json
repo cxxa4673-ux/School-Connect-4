@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Aam ki Kahani (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Aam ki Kahani (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aam ki Kahani (Kahani) - kahani | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-monkey.jpg",
+   "caption": "Bandar aur gilhari - ped par mazedaar khel.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek ________ aam (mango) ka ped ugata hai.",
+     "a": "bachcha"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: prakriti, dhairya aur mehnat.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Ek bachcha aam (mango) ka ped ugata hai."
+  },
+  {
+   "type": "p",
+   "text": "Beej (seed) se paudha aur paudhe se ped."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Beej (seed) se ________ aur paudhe se ped.",
+     "a": "paudha"
+    },
+    {
+     "q": "Sahi ya galat batao: Aam mitha (sweet) hota hai - sabko khush karta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Dhairya (patience) se ped bada hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Aam mitha (sweet) hota hai - sabko khush karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prakriti, dhairya aur mehnat."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Beej",
+     "seed"
+    ],
+    [
+     "Paudha",
+     "small plant"
+    ],
+    [
+     "Dhairya",
+     "sabra"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aam kaise banta hai?",
+    "Ped bada hone me kitna samay lagta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mango seed",
+   "text": "Ek aam ka beej gaam me lagao aur dekho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aam",
+    "ped",
+    "beej",
+    "paudha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Ek bachcha aam (mango) ka ped ugata hai. Beej (seed) se paudha aur paudhe se ped."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Ek bachcha aam (mango) ka ped ugata hai. Beej (seed) se paudha aur paudhe se ped."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Ek bachcha aam (mango) ka ped ugata hai. Beej (seed) se paudha aur paudhe se ped."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: chhote vaakya likho - galti kam hogi."
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 3,
+  "chapterTitle": "Water O’ Water!",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Water O’ Water!",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nehle pe dehla? Nahi - pehle paani! Bina paani zindagi nahi."
+  },
+  {
+   "type": "p",
+   "text": "Paani nadi, talab, kuan, chashme aur baarish se milta hai. Hum paani peete hain, nahate hain, khana banate hain, kapde dhote hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Paani kahan se",
+    "Kaise"
+   ],
+   "rows": [
+    [
+     "Nadi",
+     "behta hua paani"
+    ],
+    [
+     "Talab / jheel",
+     "rukka paani"
+    ],
+    [
+     "Kuan / bori",
+     "zameen ke neeche se"
+    ],
+    [
+     "Baarish",
+     "aasman se"
+    ],
+    [
+     "Baraf",
+     "pighal kar paani"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ghar me paani kahan se aata hai?",
+    "Paani ke 5 kaam batao.",
+    "Baarish ka paani kis kaam aata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Paani bachao",
+   "text": "Aaj poora din dhyaan do: kitni baar tap khula chhoda? Ek jagah note karo. Phir bade se bolo ki tap band rakhna chahiye."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paani (water)",
+    "nadi (river)",
+    "talab (pond)",
+    "baarish (rain)",
+    "bachana (save)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Hum paani kahan se paate hain?",
+       "options": [
+        "nadi/talab",
+        "hawa",
+        "mitti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Baraf pighal kar kya banti hai?",
+       "options": [
+        "paani",
+        "ret",
+        "dhuup"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paani ka ek kaam batao:",
+       "options": [
+        "peena",
+        "jalna",
+        "udna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do jagah batao jahan paani milta hai.",
+       "a": "Nadi aur kuan."
+      },
+      {
+       "q": "Paani bachane ke do tarike likho.",
+       "a": "Tap band rakhna; baalti se nahana."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Agar ek din paani nahi mile to kya hoga? 3 line likho.",
+       "a": "Apne shabdon me likho: Paani nadi, talab, kuan, chashme aur baarish se milta hai. Hum paani peete hain, nahate hain, khana banate hain, kapde dhote hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paani jeevan hai - bina zaroorat mat behta chhodo."
+  }
+ ]
+}

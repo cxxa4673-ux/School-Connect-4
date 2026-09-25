@@ -1,0 +1,415 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 6,
+  "chapterTitle": "Evolution",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Evolution",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Evolution - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks board paper (33 questions) + 30 practical",
+   "marks": "Paper ka dhancha: A - 16 x 1 (12 MCQ + 4 assertion-reason); B - 5 x 2; C - 7 x 3; D - 2 x 4 (case based); E - 3 x 5",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank), D khand (case based 4 ank) aur E khand (5 ank) me aate hain - case study ka data dhyan se padho.",
+   "tip": "Genetics ke cross table bana kar likho; Ecology me data/table ka analysis poochhta hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Vikasvad (evolution) - jeevon me samay ke saath badlav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Vikasvad (________) - jeevon me samay ke saath badlav.",
+     "a": "evolution"
+    },
+    {
+     "q": "Sahi ya galat batao: Board me \"praman aur siddhant\" ke sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Charles Darwin - prakrutik vran (natural selection) ka siddhant; HMS Beagle ki yatra."
+  },
+  {
+   "type": "p",
+   "text": "Lamarck ka siddhant aur uski kami."
+  },
+  {
+   "type": "p",
+   "text": "Praman: jeevashm (fossils), homologous aur analogous ang."
+  },
+  {
+   "type": "p",
+   "text": "Homologous ang - ek purvaj se alag kaam (haath, wing)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Lamarck ka ________ aur uski kami.",
+     "a": "siddhant"
+    },
+    {
+     "q": "Sahi ya galat batao: Hardy-Weinberg ka siddhant - population me gene frequency sthir.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Analogous ang - alag purvaj se same kaam (pakshi ki wing, keede ki wing)."
+  },
+  {
+   "type": "p",
+   "text": "Karyavikas (adaptive radiation) - Darwin ke finches."
+  },
+  {
+   "type": "p",
+   "text": "Manav ka vikas (human evolution) - Ramapithecus, Australopithecus, Homo."
+  },
+  {
+   "type": "p",
+   "text": "Hardy-Weinberg ka siddhant - population me gene frequency sthir."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"praman aur siddhant\" ke sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Praman",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Fossil",
+     "purane jeev ke avshesh"
+    ],
+    [
+     "Homologous",
+     "same dhanch, alag kaam"
+    ],
+    [
+     "Analogous",
+     "alag dhanch, same kaam"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Darwin ka siddhant likho.",
+    "Homologous aur analogous me farak?",
+    "Hardy-Weinberg ka matlab?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fossil idea",
+   "text": "Ek ped ke patte ke nishan kaagaz par (leaf print) banao - fossil jaisa."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "evolution"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vikas (evolution) ka vichar aur pramaan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Darwin ka \"natural selection\" aur Lamarck ka \"use and disuse\"; jeevashm (fossil), homologous- analogous anga aur bhrunik pramaan.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Hardy-Weinberg ka siddhant",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "p^2 + 2pq + q^2 = 1; gen ki aavartti santulan me rehti hai bina vikas ke (bina mutation, migration, selection) - isse vikaskram ki gati naapi jaati hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vikaskram ke saboot",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Jeevashm (fossil) se purane jeev; bhrun (embryo) ki tulna; aankh jaise anga ka alag-alag jeev me milna; adaptive radiation (Darwin ke finches).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vikaskram ki vidhiyan (mechanism)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Mutation se naye gun, natural selection se achhe gun zyada, genetic drift chhote samooh me; 10-15% mutation neutral hote hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Manav ka vikas (human evolution)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Dryopithecus, Ramapithecus, Australopithecus, Homo habilis, Homo erectus, Homo sapiens; aakaar, dimaag aur auzar ka vikas - kram yaad karo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Jeevan ki utpatti aur vikas ka silsila",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Bharat (chemical) vikas: paani, methane, ammonia se amino acid; Miller-Urey ka prayog; aajeevik (abiogenesis) se jeev tak ka safar.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Vikas ka samajik matlab",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Antibiotic resistance, keetnashak (pesticide) resistance aur nayi bimariyan - vikas aaj bhi chalu hai, pariksha me aate hain.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Vikas (evolution) ka vichar aur pramaan, Hardy-Weinberg ka siddhant, Vikaskram ke saboot, Vikaskram ki vidhiyan (mechanism), Manav ka vikas (human evolution), Jeevan ki utpatti aur vikas ka silsila - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Natural selection kis ne diya?",
+       "options": [
+        "Darwin",
+        "Lamarck",
+        "Mendel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Homologous ang ka udaharan?",
+       "options": [
+        "manav ka haath aur pakshi ki wing",
+        "pakshi ki wing aur keede ki wing",
+        "pankh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Analogous ang ka udaharan?",
+       "options": [
+        "pakshi ki wing aur keede ki wing",
+        "haath aur wing",
+        "paon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adaptive radiation kis me?",
+       "options": [
+        "finches",
+        "fossil",
+        "genes"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Manav ka purvaj?",
+       "options": [
+        "Homo",
+        "Rana",
+        "Canis"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Vikasvad (evolution) - jeevon me samay ke saath badlav.\nKaaran (R): Mutation se naye gun, natural selection se achhe gun zyada, genetic drift chhote samooh me; 10-15% mutation neutral hote hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Charles Darwin - prakrutik vran (natural selection) ka siddhant; HMS Beagle ki yatra.\nKaaran (R): Manav ka vikas (human evolution) - Ramapithecus, Australopithecus, Homo.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Lamarck ka siddhant aur uski kami.\nKaaran (R): Praman: jeevashm (fossils), homologous aur analogous ang.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Fossil kya batate hain?",
+       "a": "Purane jeevon ka dhanch aur samay."
+      },
+      {
+       "q": "Lamarck ka siddhant kya tha?",
+       "a": "Upyog-apyog aur arjit gun."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Hardy-Weinberg ka 1 gun likho.",
+       "a": "Bina kriya ke gene frequency sthir."
+      },
+      {
+       "q": "Darwin ke prakrutik vran ka siddhant samjhao (6 line).",
+       "a": "Apne shabdon me likho: Vikasvad (evolution) - jeevon me samay ke saath badlav. Charles Darwin - prakrutik vran (natural selection) ka siddhant; HMS Beagle ki yatra."
+      },
+      {
+       "q": "Homologous aur analogous me 4 farak likho.",
+       "a": "Dhanch vs kaam, purvaj."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Manav vikas ka kram likho.",
+       "a": "Ramapithecus -> Australopithecus -> Homo."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Evolution",
+       "passage": "Vikasvad (evolution) - jeevon me samay ke saath badlav. Charles Darwin - prakrutik vran (natural selection) ka siddhant; HMS Beagle ki yatra.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"evolution\" shabd ka arth apne shabdon me likho.",
+         "a": "Vikasvad (evolution) - jeevon me samay ke saath badlav."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Manav ka vikas (human evolution) - Ramapithecus, Australopithecus, Homo.",
+         "a": "Manav ka vikas (human evolution) - Ramapithecus, Australopithecus, Homo."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Fossil ke liye kya diya gaya hai?",
+         "a": "purane jeev ke avshesh"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek jaanvar ka anukulan (adaptation) likho (5 line).",
+       "a": "Oont ka registan, machhli ka gill."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Darwin vs Lamarck aur homologous/analogous - 3-5 mark."
+  }
+ ]
+}

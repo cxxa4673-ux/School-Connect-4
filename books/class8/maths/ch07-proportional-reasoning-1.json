@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Proportional Reasoning 1",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Proportional Reasoning 1",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Anupat aur samanupat - cheezein milti hain kaise!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Anupat (ratio) do ________ ka tulna hai: 3:4 matlab pehli teen, doosri chaar guna.",
+     "a": "sankhyaon"
+    },
+    {
+     "q": "Table dekhkar batao: Direct proportion ka udaharan kya hai?",
+     "a": "zyada kilo - zyada daam"
+    },
+    {
+     "q": "Sahi ya galat batao: Percentage bhi ek anupat hai - \"pratishat\" matlab \"sau me se\".",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Anupat (ratio) do sankhyaon ka tulna hai: 3:4 matlab pehli teen, doosri chaar guna."
+  },
+  {
+   "type": "p",
+   "text": "Samanupat (proportion) tab hoti hai jab do anupat barabar hon: 2:3 = 4:6."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska.",
+     "a": "Unitary"
+    },
+    {
+     "q": "Sahi ya galat batao: Speed, daam, nakshe ka paimana (scale) - sab samanupat par chalte hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Unitary method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska."
+  },
+  {
+   "type": "p",
+   "text": "Seedha samanupat (direct proportion) me dono saath badhte hain; vyutkram (inverse) me ek badhe to doosra ghate."
+  },
+  {
+   "type": "p",
+   "text": "Speed, daam, nakshe ka paimana (scale) - sab samanupat par chalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Percentage bhi ek anupat hai - \"pratishat\" matlab \"sau me se\"."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Direct proportion",
+     "zyada kilo - zyada daam"
+    ],
+    [
+     "Inverse proportion",
+     "zyada mazdoor - kam din"
+    ],
+    [
+     "Percentage",
+     "25% = 25/100"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Anupat kya hai?",
+    "Direct aur inverse proportion me kya farak hai?",
+    "25% ka matlab kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shop maths",
+   "text": "Ghar ke 3 samaan ka daam lo. 5 kg kharidne ka kharcha nikaalo. Phir 10% discount laga kar naya daam nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "anupat (ratio)",
+    "samanupat (proportion)",
+    "unitary method",
+    "pratishat (percentage)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "2:3 = 4:? me ? kya hoga?",
+       "options": [
+        "6",
+        "5",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "8 pencil 32 rupaye to 5 pencil?",
+       "options": [
+        "20",
+        "24",
+        "16"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "40 ka 25%?",
+       "options": [
+        "10",
+        "8",
+        "12"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "5 kg cheeni 200 rupaye. 8 kg ka daam batao.",
+       "a": "320 rupaye."
+      },
+      {
+       "q": "Char mazdoor 12 din me kaam khatam karte hain. 6 mazdoor kitne din lenge?",
+       "a": "8 din (inverse)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek car 4 ghante me 240 km chalti hai. Isi chaal se 7 ghante me kitna chalti hai?",
+       "a": "420 km."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pehle 1 ka maan nikaalo - phir sab aasan."
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Science",
+  "chapterNo": 7,
+  "chapterTitle": "Temperature and its Measurements",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Temperature and its Measurements",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Garam-kadwa naapna - thermometer ka kaam!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ me paara (mercury) ya alcohol hota hai jo garam hone par badhta hai - isse padha jaata hai.",
+     "a": "Thermometer"
+    },
+    {
+     "q": "thermometer kya hai? Apne shabdon me likho.",
+     "a": "Clinical thermometer 35 °C se 42 °C tak ka hota hai - insaan ka sharir 37 °C ke aas-paas rehta hai."
+    },
+    {
+     "q": "Table dekhkar batao: Barf ghalna ka taapman (approx) kya hai?",
+     "a": "0 °C"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Taapman (temperature) batata hai ki cheez kitni garam ya thandi hai - unit degree Celsius (°C)."
+  },
+  {
+   "type": "p",
+   "text": "Thermometer me paara (mercury) ya alcohol hota hai jo garam hone par badhta hai - isse padha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Clinical thermometer 35 °C se 42 °C tak ka hota hai - insaan ka sharir 37 °C ke aas-paas rehta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bukhar (fever) matlab sharir ka ________ 37 °C se zyada - usi se bimari ka pata chalta hai.",
+     "a": "taapman"
+    },
+    {
+     "q": "Sahi ya galat batao: Same taapman wale padarth me garmi ka ahesaas alag ho sakta hai - isliye thermometer sach batata hai, haath nahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bukhar (fever) matlab sharir ka taapman 37 °C se zyada - usi se bimari ka pata chalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Thermometer ko ragad kar saaf karo, bulb ko chhuo mat, aur padhte waqt aankh seedhi rakho."
+  },
+  {
+   "type": "p",
+   "text": "Kuch cheezein garam aur thandi ek saath ho sakti hain - jaise dhoop me chair ka loha garam aur lakdi thanda."
+  },
+  {
+   "type": "p",
+   "text": "Same taapman wale padarth me garmi ka ahesaas alag ho sakta hai - isliye thermometer sach batata hai, haath nahi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Taapman (approx)"
+   ],
+   "rows": [
+    [
+     "Barf ghalna",
+     "0 °C"
+    ],
+    [
+     "Sharir",
+     "37 °C"
+    ],
+    [
+     "Ubalta paani",
+     "100 °C"
+    ],
+    [
+     "Bukhar",
+     "38 °C se zyada"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Taapman ki unit kya hai?",
+    "Clinical thermometer ki range kitni hai?",
+    "Thermometer padhne ka sahi tarika kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water temperature",
+   "text": "Teen glass lo - thanda paani, normal paani, halka garam. Thermometer se taapman naapo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "taapman",
+    "thermometer",
+    "Celsius",
+    "bukhar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sharir ka taapman?",
+       "options": [
+        "37 °C",
+        "100 °C",
+        "0 °C"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Barf ghalne ka taapman?",
+       "options": [
+        "0 °C",
+        "100 °C",
+        "37 °C"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taapman naapne ka yantra?",
+       "options": [
+        "thermometer",
+        "scale",
+        "ghadi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Bukhar ka matlab kya hai?",
+       "a": "Sharir ka taapman badhna."
+      },
+      {
+       "q": "Ubalte paani ka taapman kitna?",
+       "a": "100 °C (sagar tal par)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Thermometer ka chitra banao aur use karne ke 4 niyam likho.",
+       "a": "Apne shabdon me likho: Taapman (temperature) batata hai ki cheez kitni garam ya thandi hai - unit degree Celsius (°C). Thermometer me paara (mercury) ya alcohol hota hai jo garam hone par badhta hai - isse padha jaata hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Haath hamesha sach nahi bolta - thermometer sach bolta hai."
+  }
+ ]
+}

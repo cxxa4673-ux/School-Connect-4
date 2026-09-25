@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 4,
+  "chapterTitle": "The Colonial Era in India",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Colonial Era in India",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vyapar se hukumat tak - kaise Bharat ghulaam bana!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1757 ________ ki ladai me Siraj-ud-Daulah ki haar se Bengal par Company ka raj shuru.",
+     "a": "Palasi"
+    },
+    {
+     "q": "Sahi ya galat batao: Siksha aur railway ke kuch achhe parinaam bhi the, par uddeshya vyapar tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "17ve sadi me Angrej vyapari EIC (East India Company) ke roop me aaye - masale, kapda, chai ka vyapar."
+  },
+  {
+   "type": "p",
+   "text": "1757 Palasi ki ladai me Siraj-ud-Daulah ki haar se Bengal par Company ka raj shuru."
+  },
+  {
+   "type": "p",
+   "text": "1857 ka swatantrata sangram (sipahi vidroh) - Mangal Pandey (Barrackpore, 1857), Rani Lakshmibai, Bahadur Shah Zafar."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: 1857 ka swatantrata sangram (sipahi vidroh) - Mangal Pandey (________, 1857), Rani Lakshmibai, Bahadur Shah Zafar.",
+     "a": "Barrackpore"
+    },
+    {
+     "q": "Sahi ya galat batao: 1876-78 ke akaal me kaee lakh log bhookhe mare - sarkar ki beparwahi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "1858 me Company ka raj khatam, British sarkar seedha shasak ban gayi; Queen Victoria ka shasan."
+  },
+  {
+   "type": "p",
+   "text": "Drain of wealth, lagaan, jansankhya ki fasal (corn laws), gharelu udyog ka vinash - Bharat ki gareebi ke karan."
+  },
+  {
+   "type": "p",
+   "text": "1876-78 ke akaal me kaee lakh log bhookhe mare - sarkar ki beparwahi."
+  },
+  {
+   "type": "p",
+   "text": "Siksha aur railway ke kuch achhe parinaam bhi the, par uddeshya vyapar tha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Varsh",
+    "Ghatna",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "1757",
+     "Palasi",
+     "Company ka raj shuru"
+    ],
+    [
+     "1857",
+     "Vidroh",
+     "rashtriya jagruti"
+    ],
+    [
+     "1858",
+     "Company raj khatam",
+     "British Raj"
+    ],
+    [
+     "1885",
+     "Congress gathan",
+     "sangathan shuru"
+    ]
+   ],
+   "widths": [
+    110,
+    180,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Palasi ki ladai ka kya asar hua?",
+    "1857 ke vidroh ke kaun kaun se neta the?",
+    "\"Drain of wealth\" kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Both sides",
+   "text": "1857 ke vidroh ke 5 karan aur 3 parinaam likho. Jaipur Board ki tarah table banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "EIC",
+    "Palasi",
+    "swatantrata sangram",
+    "drain of wealth"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Palasi ki ladai kab?",
+       "options": [
+        "1757",
+        "1857",
+        "1858"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "EIC kya thi?",
+       "options": [
+        "vyapari company",
+        "sarkar",
+        "fauj"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1857 vidroh kahan se shuru hua?",
+       "options": [
+        "Meerut",
+        "Delhi",
+        "Kolkata"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Company ka raj kab khatam hua?",
+       "a": "1858."
+      },
+      {
+       "q": "Bharat ki virasat ka ek naam likho (1857).",
+       "a": "Rani Lakshmibai / Bahadur Shah Zafar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "British raj ke 3 burayi aur 2 achhayi likho.",
+       "a": "Bura: loot, lagaan, udyog vinash. Achhai: railway, postal, siksha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ghulaami ki kahani yaad rakho - azaadi ki keemat samjho."
+  }
+ ]
+}

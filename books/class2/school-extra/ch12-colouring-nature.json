@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 12,
+  "chapterTitle": "Colouring Nature",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Colouring Nature",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Colouring Nature (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Prakriti me anek rang hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Aakash neela, ghaas hari, mitti bhuri."
+  },
+  {
+   "type": "p",
+   "text": "Door ke rang halke lagte hain."
+  },
+  {
+   "type": "p",
+   "text": "Rang chunne se pehle socho - kahan kya rang?"
+  },
+  {
+   "type": "p",
+   "text": "Colour pencil se halka-halka bharna acha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Rang"
+   ],
+   "rows": [
+    [
+     "Aakash",
+     "neela"
+    ],
+    [
+     "Ghaas",
+     "hara"
+    ],
+    [
+     "Mitti",
+     "bhuri"
+    ],
+    [
+     "Phool",
+     "laal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Prakriti me kaun-kaun se rang?",
+    "Door ke pahad ka rang kaisa?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Nature palette",
+   "text": "Ghar ke bahar 5 rang dhoondo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prakriti",
+    "aakash",
+    "ghaas",
+    "rang"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Colouring Nature ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Prakriti me anek rang hote hain",
+        "Ye baat paath me nahi aati",
+        "Iska Colouring Nature se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Colouring Nature ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Aakash neela, ghaas hari, mitti bhuri",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Colouring Nature ke bare me ek line likho.",
+       "a": "Prakriti me anek rang hote hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: prakriti"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Colouring Nature par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

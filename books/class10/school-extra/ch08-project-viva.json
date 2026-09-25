@@ -1,0 +1,166 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 8,
+  "chapterTitle": "IT 402: Project Work and Viva Preparation",
+  "level": "secondary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "IT 402: Project Work and Viva Preparation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Project Work and Viva Preparation (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Project me report, data aur output hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Problem statement saaf likho."
+  },
+  {
+   "type": "p",
+   "text": "Screenshots aur table se kaam dikhao."
+  },
+  {
+   "type": "p",
+   "text": "Viva me kaam samajh kar jaao - ratna nahi."
+  },
+  {
+   "type": "p",
+   "text": "Conclusion aur sudhaar ke sujhav likho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kya likho"
+   ],
+   "rows": [
+    [
+     "Problem",
+     "kya karna hai"
+    ],
+    [
+     "Method",
+     "kaise"
+    ],
+    [
+     "Output",
+     "result"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Problem statement kya hota hai?",
+    "Viva me kya poochha jaata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Project plan",
+   "text": "Apne IT project ka 6 step plan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "project",
+    "viva",
+    "report",
+    "conclusion"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "IT 402: Project Work and Viva Preparation ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Project me report, data aur output hote hain",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Project Work and Viva Preparation se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IT 402: Project Work and Viva Preparation ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Problem statement saaf likho",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "IT 402: Project Work and Viva Preparation ke bare me ek line likho.",
+       "a": "Project me report, data aur output hote hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: project"
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "IT 402: Project Work and Viva Preparation par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

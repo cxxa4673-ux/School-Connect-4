@@ -1,0 +1,1499 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1 - 12",
+  "subject": "Syllabus Handbook",
+  "chapterNo": 1,
+  "coverKicker": "Subjects aur Chapters ka poora map",
+  "chapterTitle": "CBSE Syllabus Handbook",
+  "tagline": "Average CBSE school ke subject + NCERT books + chapter list (916 chapters)",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "CBSE Syllabus Handbook",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ye handbook batata hai ki ek average CBSE school me Class 1 se 12 tak kaun-kaun se subject hote hain, har subject ki NCERT book ka naam kya hai, aur us book me kaun-kaun se chapter hain. Class 9 se 12 me stream ke hisaab se subject badalte hain — wahan dono track (board-style aur NEP) note kiye gaye hain."
+  },
+  {
+   "type": "h2",
+   "text": "Kaise padhein"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Har class ka apna page hai — subject ka naam, book ka naam, phir chapter list.",
+    "NCERT (board-style) = aaj board exam wali book. NCERT (NEP) = nayi NEP 2020 book.",
+    "Jo subject NCERT me nahi hai (GK, computer, olympiad) usko hum \"school extra\" me likhenge."
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 1"
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Math-Magic 1"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Shapes and Space",
+    "Numbers from One to Nine",
+    "Addition",
+    "Subtraction",
+    "Numbers from Ten to Twenty",
+    "Time",
+    "Measurement",
+    "Numbers from Twenty-one to Fifty",
+    "Data Handling",
+    "Patterns",
+    "Numbers",
+    "Money",
+    "How Many Times?"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "English — Marigold 1"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "A Happy Child",
+    "Three Little Pigs",
+    "After a Bath",
+    "The Bubble, the Straw and the Shoe",
+    "One Little Kitten",
+    "Lalu and Peelu",
+    "Once I Saw a Little Bird",
+    "Mittu and the Yellow Mango",
+    "Merry-Go-Round",
+    "Circle",
+    "If I Were an Apple",
+    "Our Tree",
+    "A Little Turtle",
+    "The Tiger and the Mosquito",
+    "Clouds",
+    "Anandi's Rainbow",
+    "Flying Man",
+    "The Tailor and his Friend"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Hindi — Rimjhim 1"
+  },
+  {
+   "type": "p",
+   "text": "Hindi ke chapter naam book banate waqt NCERT PDF se verify honge (engine filhaal Hindi script print nahi karta)."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(19 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "GK / General Awareness",
+    "Drawing & Colouring",
+    "Rhymes & Story Time",
+    "Computers (basics)"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 2"
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Math-Magic 2"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "What is Long, What is Round?",
+    "Counting in Groups",
+    "How Much Can You Carry?",
+    "Counting in Tens",
+    "Patterns",
+    "Footprints",
+    "Jugs and Mugs",
+    "Tens and Ones",
+    "My Funday",
+    "Add Our Points",
+    "Lines and Lines",
+    "Give and Take",
+    "The Longest Step",
+    "Birds Come, Birds Go",
+    "How Many Times?"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "English — Marigold 2"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "First Day at School",
+    "Haldi's Adventure",
+    "I am Lucky!",
+    "I Want",
+    "A Smile",
+    "The Wind and the Sun",
+    "Rain",
+    "Storm in the Garden",
+    "Zoo Manners",
+    "Funny Bunny",
+    "Mr. Nobody",
+    "Curlylocks and the Three Bears",
+    "On My Blackboard I can Draw",
+    "Make it Shorter",
+    "I am the Music Man",
+    "The Mumbai Musicians",
+    "Granny Granny Please Comb my Hair",
+    "The Magic Porridge Pot",
+    "Strange Talk",
+    "The Grasshopper and the Ant"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Hindi — Rimjhim 2"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(15 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "GK / General Awareness",
+    "Drawing & Colouring",
+    "Computers (basics)"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 3"
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Math-Magic 3"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Where to Look From",
+    "Fun with Numbers",
+    "Give and Take",
+    "Long and Short",
+    "Shapes and Designs",
+    "Fun with Give and Take",
+    "Time Goes On",
+    "Who is Heavier?",
+    "How Many Times?",
+    "Play with Patterns",
+    "Jugs and Mugs",
+    "Can We Share?",
+    "Smart Charts!",
+    "Rupees and Paise"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "English — Marigold 3"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Good Morning",
+    "The Magic Garden",
+    "Bird Talk",
+    "Nina and the Baby Sparrows",
+    "Little by Little",
+    "The Enormous Turnip",
+    "Sea Song",
+    "A Little Fish Story",
+    "The Balloon Man",
+    "The Yellow Butterfly",
+    "Trains",
+    "The Story of the Road",
+    "Puppy and I",
+    "Little Tiger, Big Tiger",
+    "What's in the Mailbox?",
+    "My Silly Sister",
+    "Don't Tell",
+    "He is My Brother",
+    "How Creatures Move",
+    "The Ship of the Desert"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "EVS — Looking Around (EVS) 3"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Poonam's Day Out",
+    "The Plant Fairy",
+    "Water O' Water!",
+    "Our First School",
+    "Chhotu's House",
+    "Foods We Eat",
+    "Saying without Speaking",
+    "Flying High",
+    "It's Raining",
+    "What is Cooking",
+    "From Here to There",
+    "Work We Do",
+    "Sharing Our Feelings",
+    "The Story of Food",
+    "Making Pots",
+    "Games We Play",
+    "Here Comes a Letter",
+    "A House Like This",
+    "Our Friends - Animals",
+    "Drop by Drop",
+    "Families Can be Different",
+    "Left-Right",
+    "A Beautiful Cloth",
+    "Web of Life"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Hindi — Rimjhim 3"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(19 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "GK",
+    "Computer",
+    "Drawing"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 4"
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Math-Magic 4"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Building with Bricks",
+    "Long and Short",
+    "A Trip to Bhopal",
+    "Tick-Tick-Tick",
+    "The Way The World Looks",
+    "The Junk Seller",
+    "Jugs and Mugs",
+    "Carts and Wheels",
+    "Halves and Quarters",
+    "Play with Patterns",
+    "Tables and Shares",
+    "How Heavy? How Light?",
+    "Fields and Fences",
+    "Smart Charts"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "English — Marigold 4"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Wake Up!",
+    "Neha's Alarm Clock",
+    "Noses",
+    "The Little Fir Tree",
+    "Run!",
+    "Nasruddin's Aim",
+    "Why?",
+    "Alice in Wonderland",
+    "Don't be Afraid of the Dark",
+    "Helen Keller",
+    "I had a Little Pony",
+    "The Milkman's Cow",
+    "Hiawatha",
+    "The Scholar's Mother Tongue",
+    "A Watering Rhyme",
+    "The Giving Tree",
+    "Books",
+    "Going to Buy a Book",
+    "The Naughty Boy",
+    "Pinocchio"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "EVS — Looking Around (EVS) 4"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Going to School",
+    "Ear to Ear",
+    "A Day with Nandu",
+    "The Story of Amrita",
+    "Anita and the Honeybees",
+    "Omana's Journey",
+    "From the Window",
+    "Reaching Grandmother's House",
+    "Changing Families",
+    "Hu Tu Tu, Hu Tu Tu",
+    "The Valley of Flowers",
+    "Changing Times",
+    "A River's Tale",
+    "Basva's Farm",
+    "From Market to Home",
+    "A Busy Month",
+    "Nandita in Mumbai",
+    "Too Much Water, Too Little Water",
+    "Abdul in the Garden",
+    "Eating Together",
+    "Food and Fun",
+    "The World in my Home",
+    "Pochampalli",
+    "Home and Abroad",
+    "Spicy Riddles",
+    "Defence Officer: Wahida",
+    "Chuskit Goes to School"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Hindi — Rimjhim 4"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(13 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "GK",
+    "Computer",
+    "Drawing"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 5"
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Math-Magic 5"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "The Fish Tale",
+    "Shapes and Angles",
+    "How Many Squares?",
+    "Parts and Wholes",
+    "Does it Look the Same?",
+    "Be My Multiple, I'll be Your Factor",
+    "Can You See the Pattern?",
+    "Mapping Your Way",
+    "Boxes and Sketches",
+    "Tenths and Hundredths",
+    "Area and its Boundary",
+    "Smart Charts",
+    "Ways to Multiply and Divide",
+    "How Big? How Heavy?"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "English — Marigold 5"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ice-cream Man",
+    "Wonderful Waste!",
+    "Teamwork",
+    "Flying Together",
+    "My Shadow",
+    "Robinson Crusoe Discovers a Footprint",
+    "Crying",
+    "My Elder Brother",
+    "The Lazy Frog",
+    "Rip Van Winkle",
+    "Class Discussion",
+    "The Talkative Barber",
+    "Topsy-turvy Land",
+    "Gulliver's Travels",
+    "Nobody's Friend",
+    "The Little Bully",
+    "Sing a Song of People",
+    "Around the World",
+    "Malu Bhalu",
+    "Who Will be Ningthou?"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "EVS — Looking Around (EVS) 5"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Super Senses",
+    "A Snake Charmer's Story",
+    "From Tasting to Digesting",
+    "Mangoes Round the Year",
+    "Seeds and Seeds",
+    "Every Drop Counts",
+    "Experiments with Water",
+    "A Treat for Mosquitoes",
+    "Up You Go!",
+    "Walls Tell Stories",
+    "Sunita in Space",
+    "What if it Finishes...?",
+    "A Shelter so High!",
+    "When the Earth Shook!",
+    "Blow Hot, Blow Cold",
+    "Who will do this Work?",
+    "Across the Wall",
+    "No Place for Us?",
+    "A Seed tells a Farmer's Story",
+    "Whose Forests?",
+    "Like Father, Like Daughter",
+    "On the Move Again"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Hindi — Rimjhim 5"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(18 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "GK",
+    "Computer",
+    "Drawing"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 6"
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Ganita Prakash 6 (NEP)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Patterns in Mathematics",
+    "Lines and Angles",
+    "Number Play",
+    "Data Handling and Presentation",
+    "Prime Time",
+    "Perimeter and Area",
+    "Fractions",
+    "Playing with Constructions",
+    "Symmetry",
+    "The Other Side of Zero"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Mathematics 6 (old, still in many schools): Knowing Our Numbers; Whole Numbers; Playing with Numbers; Basic Geometrical Ideas; Understanding Elementary Shapes; Integers; Fractions; Decimals; Data Handling; Mensuration; Algebra; Ratio and Proportion; Symmetry; Practical Geometry"
+  },
+  {
+   "type": "h3",
+   "text": "Science — Curiosity 6 (NEP)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "The Wonderful World of Science",
+    "Diversity in the Living World",
+    "Mindful Eating: A Path to a Healthy Body",
+    "Exploring Magnets",
+    "Measurement of Length and Motion",
+    "Materials Around Us",
+    "Temperature and its Measurement",
+    "A Journey through States of Water",
+    "Methods of Separation in Everyday Life",
+    "Living Creatures: Exploring their Characteristics",
+    "Nature's Treasures",
+    "Beyond Earth"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Science 6 (old): Food: Where Does It Come From?; Components of Food; Fibre to Fabric; Sorting Materials into Groups; Separation of Substances; Changes Around Us; Getting to Know Plants; Body Movements; The Living Organisms and Their Surroundings; Motion and Measurement of Distances; Light, Shadows and Reflections; Electricity and Circuits; Fun with Magnets; Water; Air Around Us; Garbage In, Garbage Out"
+  },
+  {
+   "type": "h3",
+   "text": "Social Science — Exploring Society: India and Beyond (NEP)"
+  },
+  {
+   "type": "p",
+   "text": "Nayi integrated SST book (land and people, early history, diversity, governance, economic life) — chapter names book banate waqt NCERT PDF se verify honge."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(14 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Our Pasts I (History): What, Where, How and When?; From Hunting-Gathering to Growing Food; In the Earliest Cities; What Books and Burials Tell Us; Kingdoms, Kings and an Early Republic; New Questions and Ideas; Ashoka, The Emperor Who Gave Up War; Vital Villages, Thriving Towns; Traders, Kings and Pilgrims; New Empires and Kingdoms; Buildings, Paintings and Books"
+  },
+  {
+   "type": "p",
+   "text": "Purani book — The Earth: Our Habitat (Geography): The Earth in the Solar System; Globe: Latitudes and Longitudes; Motions of the Earth; Maps; Major Domains of the Earth; Our Country - India; Our Environment; India: Climate, Vegetation and Wildlife"
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Social and Political Life I (Civics): Understanding Diversity; Diversity and Discrimination; What is Government?; Key Elements of a Democratic Government; Panchayati Raj; Rural Administration; Urban Administration; Rural Livelihoods; Urban Livelihoods"
+  },
+  {
+   "type": "h3",
+   "text": "English — Poorvi (NEP, 5 units)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(5 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Honeysuckle + A Pact with the Sun: Who Did Patrick's Homework?; How the Dog Found Himself a New Master; Taro's Reward; An Indian-American Woman in Space: Kalpana Chawla; A Different Kind of School; Who I Am; Fair Play; The Banyan Tree (Honeysuckle readings); A Tale of Two Birds; The Friendly Mongoose; The Shepherd's Treasure; The Old Clock Shop; Tansen; The Monkey and the Crocodile; The Wonder Called Sleep; A Pact with the Sun; What Happened to the Reptiles; A Strange Wrestling Match"
+  },
+  {
+   "type": "h3",
+   "text": "Hindi — Malhar 6 (NEP, 13 chapters)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(13 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Vasant Bhag 1 + Bal Ram Katha: 17 chapters"
+  },
+  {
+   "type": "h3",
+   "text": "Sanskrit — Deepakam 6 (NEP, 16 chapters)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(16 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Ruchira 6: 14 chapters"
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Computer / IT",
+    "GK",
+    "Art Education",
+    "Health & Physical Education"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 7"
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Ganita Prakash 7 (NEP)"
+  },
+  {
+   "type": "p",
+   "text": "Nayi book ke chapter naam writing ke waqt NCERT PDF se verify honge."
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Mathematics 7 (old): Integers; Fractions and Decimals; Data Handling; Simple Equations; Lines and Angles; The Triangle and its Properties; Congruence of Triangles; Comparing Quantities; Rational Numbers; Practical Geometry; Perimeter and Area; Algebraic Expressions; Exponents and Powers; Symmetry; Visualising Solid Shapes"
+  },
+  {
+   "type": "h3",
+   "text": "Science — Curiosity 7 (NEP)"
+  },
+  {
+   "type": "p",
+   "text": "Chapter naam verify honge (Class 8 ki Curiosity list cross-check ke liye di gayi hai)."
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Science 7 (old): Nutrition in Plants; Nutrition in Animals; Fibre to Fabric; Heat; Acids, Bases and Salts; Physical and Chemical Changes; Weather, Climate and Adaptations of Animals to Climate; Winds, Storms and Cyclones; Soil; Respiration in Organisms; Transportation in Animals and Plants; Reproduction in Plants; Motion and Time; Electric Current and its Effects; Light; Water: A Precious Resource; Forests: Our Lifeline; Wastewater Story"
+  },
+  {
+   "type": "h3",
+   "text": "Social Science — Exploring Society: India and Beyond 7 (NEP, 8 chapters)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "The Story of Indian Farming",
+    "India and Her Neighbours",
+    "Empires and Kingdoms: 6th to 10th Centuries",
+    "Turning Tides: 11th and 12th Centuries",
+    "India, a Home to Many",
+    "The State, the Government, and You",
+    "Infrastructure: Engine of India's Development",
+    "Banks and the Magic of Finance"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Our Pasts II (History): Tracing Changes Through a Thousand Years; New Kings and Kingdoms; The Delhi Sultans; The Mughal Empire; Rulers and Buildings; Towns, Traders and Craftspersons; Tribes, Nomads and Settled Communities; Devotional Paths to the Divine; The Making of Regional Cultures; Eighteenth-Century Political Formations"
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Our Environment (Geography): Environment; Inside Our Earth; Our Changing Earth; Air; Water; Natural Vegetation and Wildlife; Human Environment - Settlement, Transport and Communication; Human Environment Interactions; Life in the Deserts"
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Social and Political Life II (Civics): On Equality; Role of the Government in Health; How the State Government Works; Growing up as Boys and Girls; Women Change the World; Understanding Media; Understanding Advertising; Markets Around Us; A Shirt in the Market"
+  },
+  {
+   "type": "h3",
+   "text": "English — Poorvi 7 (NEP)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(5 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Honeycomb + An Alien Hand: Three Questions; A Gift of Chappals; Gopal and the Hilsa Fish; The Ashes That Made Trees Bloom; Quality; Expert Detectives; The Invention of Vita-Wonk; Fire: Friend and Foe; A Bicycle in Good Repair; The Story of Cricket; The Tiny Teacher; Bringing up Kari; The Desert; The Cop and the Anthem; Golu Grows a Nose; I Want Something in a Cage; Chandni; The Bear Story; A Tiger in the House; An Alien Hand"
+  },
+  {
+   "type": "h3",
+   "text": "Hindi — Malhar 7 (NEP)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(13 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Vasant Bhag 2: 20 chapters"
+  },
+  {
+   "type": "h3",
+   "text": "Sanskrit — Deepakam 7 (NEP)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(15 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Computer / IT",
+    "GK",
+    "Art Education",
+    "Health & Physical Education"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 8"
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Ganita Prakash 8 (NEP)"
+  },
+  {
+   "type": "p",
+   "text": "Chapter naam verify honge."
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Mathematics 8 (old): Rational Numbers; Linear Equations in One Variable; Understanding Quadrilaterals; Practical Geometry; Data Handling; Squares and Square Roots; Cubes and Cube Roots; Comparing Quantities; Algebraic Expressions and Identities; Visualising Solid Shapes; Mensuration; Exponents and Powers; Direct and Inverse Proportions; Factorisation; Introduction to Graphs; Playing with Numbers"
+  },
+  {
+   "type": "h3",
+   "text": "Science — Curiosity 8 (NEP)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Exploring the Investigative World of Science",
+    "The Invisible Living World: Beyond Our Naked Eye",
+    "Health: The Ultimate Treasure",
+    "Electricity: Magnetic and Heating Effects",
+    "Exploring Forces",
+    "Pressure, Winds, Storms and Cyclones",
+    "Particulate Nature of Matter",
+    "Nature of Matter: Elements, Compounds and Mixtures",
+    "The Amazing World of Solutes, Solvents and Solutions",
+    "Light: Mirrors and Lenses",
+    "Keeping Time with the Skies",
+    "How Nature Works in Harmony",
+    "Our Home: Earth, a Unique Life Sustaining Planet"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Science 8 (old): Crop Production and Management; Microorganisms: Friend and Foe; Coal and Petroleum; Combustion and Flame; Conservation of Plants and Animals; Reproduction in Animals; Reaching the Age of Adolescence; Force and Pressure; Friction; Sound; Chemical Effects of Electric Current; Some Natural Phenomena; Light; Stars and the Solar System; Pollution of Air and Water; Cell - Structure and Functions; Synthetic Fibres and Plastics; Metals and Non-metals"
+  },
+  {
+   "type": "h3",
+   "text": "Social Science — Exploring Society 8 (NEP)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(9 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Our Pasts III (History): How, When and Where; From Trade to Territory; Ruling the Countryside; Tribals, Dikus and the Vision of a Golden Age; When People Rebel; Weavers, Iron Smelters and Factory Owners; Civilising the 'Native', Educating the Nation; Women, Caste and Reform; The Making of the National Movement: 1870s-1947; India After Independence"
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Resources and Development (Geography): Resources; Land, Soil, Water, Natural Vegetation and Wildlife Resources; Mineral and Power Resources; Agriculture; Industries; Human Resources"
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Social and Political Life III (Civics): The Indian Constitution; Understanding Secularism; Why Do We Need a Parliament?; Understanding Laws; Judiciary; Understanding Our Criminal Justice System; Understanding Marginalisation; Confronting Marginalisation; Public Facilities; Law and Social Justice"
+  },
+  {
+   "type": "h3",
+   "text": "English — Poorvi 8 (NEP)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(5 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Honeydew + It So Happened: The Best Christmas Present in the World; The Tsunami; Glimpses of the Past; Bepin Choudhury's Lapse of Memory; The Summit Within; This is Jody's Fawn; A Visit to Cambridge; A Short Monsoon Diary; The Great Stone Face I & II; How the Camel Got His Hump; Children at Work; The Selfish Giant; The Treasure Within; Princess September; The Fight; Jalebis; The Open Window; The Comet I & II; Ancient Education System of India"
+  },
+  {
+   "type": "h3",
+   "text": "Hindi — Malhar 8 (NEP)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(13 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Purani book — Vasant Bhag 3: 18 chapters"
+  },
+  {
+   "type": "h3",
+   "text": "Sanskrit — Deepakam 8 (NEP)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(15 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Computer / IT",
+    "GK",
+    "Art Education"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 9"
+  },
+  {
+   "type": "p",
+   "text": "Class 9 me 2026-27 se nayi NEP books (Science: Exploration, SST: Understanding Society, Maths: Ganita Manjari) aa rahi hain, par board-style rationalised books abhi bhi kai schools me chal rahi hain. Dono di gayi hain."
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Mathematics 9 (rationalised)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Number Systems",
+    "Polynomials",
+    "Coordinate Geometry",
+    "Linear Equations in Two Variables",
+    "Introduction to Euclid's Geometry",
+    "Lines and Angles",
+    "Triangles",
+    "Quadrilaterals",
+    "Circles",
+    "Heron's Formula",
+    "Surface Areas and Volumes",
+    "Statistics"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nayi NEP book — Ganita Manjari 9 (NEP, 8 themes): Orienting Yourself: The Use of Coordinates; Introduction to Linear Polynomials; The World of Numbers; Exploring Algebraic Identities; I'm Up and Down, and Round and Round; Measuring Space: Perimeter and Area; The Mathematics of Maybe: Introduction to Probability; Predicting What Comes Next: Exploring Sequences and Progressions"
+  },
+  {
+   "type": "h3",
+   "text": "Science — Science 9 (rationalised)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Matter in Our Surroundings",
+    "Is Matter Around Us Pure?",
+    "Atoms and Molecules",
+    "Structure of the Atom",
+    "The Fundamental Unit of Life",
+    "Tissues",
+    "Motion",
+    "Force and Laws of Motion",
+    "Gravitation",
+    "Work and Energy",
+    "Sound",
+    "Improvement in Food Resources"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nayi NEP book — Exploration 9 (NEP, 13 chapters): Chapter naam verify honge."
+  },
+  {
+   "type": "h3",
+   "text": "Social Science"
+  },
+  {
+   "type": "p",
+   "text": "Book: India and the Contemporary World I (History)"
+  },
+  {
+   "type": "p",
+   "text": "Book: Contemporary India I (Geography)"
+  },
+  {
+   "type": "p",
+   "text": "Book: Democratic Politics I (Civics)"
+  },
+  {
+   "type": "p",
+   "text": "Book: Economics 9"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "India and the Contemporary World I — The French Revolution",
+    "India and the Contemporary World I — Socialism in Europe and the Russian Revolution",
+    "India and the Contemporary World I — Nazism and the Rise of Hitler",
+    "India and the Contemporary World I — Forest Society and Colonialism",
+    "India and the Contemporary World I — Pastoralists in the Modern World",
+    "Contemporary India I — India - Size and Location",
+    "Contemporary India I — Physical Features of India",
+    "Contemporary India I — Drainage",
+    "Contemporary India I — Climate",
+    "Contemporary India I — Natural Vegetation and Wildlife",
+    "Contemporary India I — Population",
+    "Democratic Politics I — What is Democracy? Why Democracy?",
+    "Democratic Politics I — Constitutional Design",
+    "Democratic Politics I — Electoral Politics",
+    "Democratic Politics I — Working of Institutions",
+    "Democratic Politics I — Democratic Rights",
+    "Economics 9 — The Story of Village Palampur",
+    "Economics 9 — People as Resource",
+    "Economics 9 — Poverty as a Challenge",
+    "Economics 9 — Food Security in India"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Nayi NEP book — Understanding Society: India and Beyond (NEP, 9 chapters): Chapter naam verify honge."
+  },
+  {
+   "type": "h3",
+   "text": "English — Beehive + Moments"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "The Fun They Had",
+    "The Sound of Music",
+    "The Little Girl",
+    "A Truly Beautiful Mind",
+    "The Snake and the Mirror",
+    "My Childhood",
+    "Reach for the Top",
+    "Kathmandu",
+    "If I Were You",
+    "The Lost Child",
+    "The Adventures of Toto",
+    "Iswaran the Storyteller",
+    "In the Kingdom of Fools",
+    "The Happy Prince",
+    "Weathering the Storm in Ersama",
+    "The Last Leaf",
+    "A House is Not a Home",
+    "The Beggar"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Hindi — Kshitij + Sparsh + Sanchayan + Kritika"
+  },
+  {
+   "type": "p",
+   "text": "4 books ka combined course (A/B) — naam verify honge."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(46 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Information Technology / Computer",
+    "Art Education",
+    "Health & Physical Education"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 10"
+  },
+  {
+   "type": "p",
+   "text": "Class 10 board year — NCERT rationalised books (reprint 2026-27) hi base hain."
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Mathematics 10"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Real Numbers",
+    "Polynomials",
+    "Pair of Linear Equations in Two Variables",
+    "Quadratic Equations",
+    "Arithmetic Progressions",
+    "Triangles",
+    "Coordinate Geometry",
+    "Introduction to Trigonometry",
+    "Some Applications of Trigonometry",
+    "Circles",
+    "Areas Related to Circles",
+    "Surface Areas and Volumes",
+    "Statistics",
+    "Probability"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Science — Science 10 (13 chapters, reprint 2026-27 verified)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chemical Reactions and Equations",
+    "Acids, Bases and Salts",
+    "Metals and Non-metals",
+    "Carbon and its Compounds",
+    "Life Processes",
+    "Control and Coordination",
+    "How do Organisms Reproduce?",
+    "Heredity",
+    "Light - Reflection and Refraction",
+    "The Human Eye and the Colourful World",
+    "Electricity",
+    "Magnetic Effects of Electric Current",
+    "Our Environment"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Social Science"
+  },
+  {
+   "type": "p",
+   "text": "Book: India and the Contemporary World II (History)"
+  },
+  {
+   "type": "p",
+   "text": "Book: Contemporary India II (Geography)"
+  },
+  {
+   "type": "p",
+   "text": "Book: Democratic Politics II (Civics)"
+  },
+  {
+   "type": "p",
+   "text": "Book: Understanding Economic Development (Economics)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "India and the Contemporary World II — The Rise of Nationalism in Europe",
+    "India and the Contemporary World II — Nationalism in India",
+    "India and the Contemporary World II — The Making of a Global World",
+    "India and the Contemporary World II — The Age of Industrialisation",
+    "India and the Contemporary World II — Print Culture and the Modern World",
+    "Contemporary India II — Resources and Development",
+    "Contemporary India II — Forest and Wildlife Resources",
+    "Contemporary India II — Water Resources",
+    "Contemporary India II — Agriculture",
+    "Contemporary India II — Minerals and Energy Resources",
+    "Contemporary India II — Manufacturing Industries",
+    "Contemporary India II — Lifelines of National Economy",
+    "Democratic Politics II — Power Sharing",
+    "Democratic Politics II — Federalism",
+    "Democratic Politics II — Gender, Religion and Caste",
+    "Democratic Politics II — Political Parties",
+    "Democratic Politics II — Outcomes of Democracy",
+    "Understanding Economic Development — Development",
+    "Understanding Economic Development — Sectors of the Indian Economy",
+    "Understanding Economic Development — Money and Credit",
+    "Understanding Economic Development — Globalisation and the Indian Economy",
+    "Understanding Economic Development — Consumer Rights"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "English — First Flight + Footprints without Feet"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "A Letter to God",
+    "Nelson Mandela: Long Walk to Freedom",
+    "Two Stories about Flying",
+    "From the Diary of Anne Frank",
+    "Glimpses of India",
+    "Mijbil the Otter",
+    "Madam Rides the Bus",
+    "The Sermon at Benares",
+    "The Proposal",
+    "Dust of Snow",
+    "Fire and Ice",
+    "A Tiger in the Zoo",
+    "How to Tell Wild Animals",
+    "The Ball Poem",
+    "Amanda!",
+    "The Trees",
+    "Fog",
+    "The Tale of Custard the Dragon",
+    "For Anne Gregory",
+    "A Triumph of Surgery",
+    "The Thief's Story",
+    "The Midnight Visitor",
+    "A Question of Trust",
+    "Footprints without Feet",
+    "The Making of a Scientist",
+    "The Necklace",
+    "The Hack Driver",
+    "Bholi",
+    "The Book that Saved the Earth"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Hindi — Kshitij 2 + Sparsh 2 + Sanchayan 2 + Kritika 2"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(46 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Information Technology (IT 402)",
+    "Art Education",
+    "Health & Physical Education"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 11"
+  },
+  {
+   "type": "p",
+   "text": "Streams: Science (PCB/PCM), Commerce (Accountancy, Business Studies, Economics), Humanities (History, Geography, Political Science, Psychology, Sociology). Core science subjects neeche."
+  },
+  {
+   "type": "h3",
+   "text": "Physics — Physics Part I + II (rationalised)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Units and Measurements",
+    "Motion in a Straight Line",
+    "Motion in a Plane",
+    "Laws of Motion",
+    "Work, Energy and Power",
+    "System of Particles and Rotational Motion",
+    "Gravitation",
+    "Mechanical Properties of Solids",
+    "Mechanical Properties of Fluids",
+    "Thermal Properties of Matter",
+    "Thermodynamics",
+    "Kinetic Theory",
+    "Oscillations",
+    "Waves"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Chemistry — Chemistry Part I + II (rationalised)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Some Basic Concepts of Chemistry",
+    "Structure of Atom",
+    "Classification of Elements and Periodicity in Properties",
+    "Chemical Bonding and Molecular Structure",
+    "Thermodynamics",
+    "Equilibrium",
+    "Redox Reactions",
+    "Organic Chemistry - Some Basic Principles and Techniques",
+    "Hydrocarbons"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "NCERT rationalisation me hata, par coaching/competitive me padhaya jaata hai: States of Matter; Hydrogen; The s-Block Elements; The p-Block Elements (13-14); Environmental Chemistry"
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Mathematics 11"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sets",
+    "Relations and Functions",
+    "Trigonometric Functions",
+    "Principle of Mathematical Induction",
+    "Complex Numbers and Quadratic Equations",
+    "Linear Inequalities",
+    "Permutations and Combinations",
+    "Binomial Theorem",
+    "Sequences and Series",
+    "Straight Lines",
+    "Conic Sections",
+    "Introduction to Three Dimensional Geometry",
+    "Limits and Derivatives",
+    "Mathematical Reasoning",
+    "Statistics",
+    "Probability"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Biology — Biology 11 (rationalised)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "The Living World",
+    "Biological Classification",
+    "Plant Kingdom",
+    "Animal Kingdom",
+    "Morphology of Flowering Plants",
+    "Anatomy of Flowering Plants",
+    "Structural Organisation in Animals",
+    "Cell: The Unit of Life",
+    "Biomolecules",
+    "Cell Cycle and Cell Division",
+    "Photosynthesis in Higher Plants",
+    "Respiration in Plants",
+    "Plant Growth and Development",
+    "Breathing and Exchange of Gases",
+    "Body Fluids and Circulation",
+    "Excretory Products and their Elimination",
+    "Locomotion and Movement",
+    "Neural Control and Coordination",
+    "Chemical Coordination and Integration"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "English — Hornbill + Snapshots"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(16 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Computer Science / Informatics Practices",
+    "Accountancy",
+    "Business Studies",
+    "Economics",
+    "Geography",
+    "History",
+    "Political Science",
+    "Psychology",
+    "Sociology",
+    "Physical Education"
+   ]
+  },
+  {
+   "type": "pagebreak"
+  },
+  {
+   "type": "h1",
+   "text": "Class 12"
+  },
+  {
+   "type": "p",
+   "text": "Class 12 board year — rationalised NCERT hi base hai. PCM ke 108 chapter-level mind maps is project me pehle se padhe ja chuke hain (data/reference/esaral-jee-mindmap-catalog.json)."
+  },
+  {
+   "type": "h3",
+   "text": "Physics — Physics Part I + II"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Electric Charges and Fields",
+    "Electrostatic Potential and Capacitance",
+    "Current Electricity",
+    "Moving Charges and Magnetism",
+    "Magnetism and Matter",
+    "Electromagnetic Induction",
+    "Alternating Current",
+    "Electromagnetic Waves",
+    "Ray Optics and Optical Instruments",
+    "Wave Optics",
+    "Dual Nature of Radiation and Matter",
+    "Atoms",
+    "Nuclei",
+    "Semiconductor Electronics: Materials, Devices and Simple Circuits"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Chemistry — Chemistry Part I + II (rationalised)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Solutions",
+    "Electrochemistry",
+    "Chemical Kinetics",
+    "The d- and f-Block Elements",
+    "Coordination Compounds",
+    "Haloalkanes and Haloarenes",
+    "Alcohols, Phenols and Ethers",
+    "Aldehydes, Ketones and Carboxylic Acids",
+    "Amines",
+    "Biomolecules"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "NCERT rationalisation me hata, par coaching/competitive me padhaya jaata hai: The Solid State; Surface Chemistry; General Principles and Processes of Isolation of Elements; The p-Block Elements; Polymers; Chemistry in Everyday Life"
+  },
+  {
+   "type": "h3",
+   "text": "Mathematics — Mathematics Part I + II"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Relations and Functions",
+    "Inverse Trigonometric Functions",
+    "Matrices",
+    "Determinants",
+    "Continuity and Differentiability",
+    "Application of Derivatives",
+    "Integrals",
+    "Application of Integrals",
+    "Differential Equations",
+    "Vector Algebra",
+    "Three Dimensional Geometry",
+    "Linear Programming",
+    "Probability"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Biology — Biology 12"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sexual Reproduction in Flowering Plants",
+    "Human Reproduction",
+    "Reproductive Health",
+    "Principles of Inheritance and Variation",
+    "Molecular Basis of Inheritance",
+    "Evolution",
+    "Human Health and Disease",
+    "Microbes in Human Welfare",
+    "Biotechnology: Principles and Processes",
+    "Biotechnology and its Applications",
+    "Organisms and Populations",
+    "Ecosystem",
+    "Biodiversity and Conservation"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "English — Flamingo + Vistas"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "(16 chapters — exact naam chapter likhte waqt NCERT PDF se verify honge)"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "School extra (NCERT me nahi)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Computer Science / Informatics Practices",
+    "Accountancy",
+    "Business Studies",
+    "Economics",
+    "Geography",
+    "History",
+    "Political Science",
+    "Psychology",
+    "Sociology",
+    "Physical Education"
+   ]
+  }
+ ]
+}

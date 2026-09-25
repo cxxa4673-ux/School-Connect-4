@@ -1,0 +1,193 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Bulbul (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Bulbul (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bulbul (Kavita) - kavita | padho, samjho aur maza karo."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ pakshi ka geet (song) mitha.",
+     "a": "Bulbul"
+    },
+    {
+     "q": "Sahi ya galat batao: Vishay: pakshi, sangeet aur daya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bulbul pakshi ka geet (song) mitha."
+  },
+  {
+   "type": "p",
+   "text": "Bulbul ka ghoensla (nest) aur bachche."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ subah gaana shuru karte hain.",
+     "a": "Pakshi"
+    },
+    {
+     "q": "Sahi ya galat batao: Pakshiyon ko dana aur paani dena.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pakshi subah gaana shuru karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Pakshiyon ko dana aur paani dena."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: pakshi, sangeet aur daya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bulbul",
+     "bulbul bird"
+    ],
+    [
+     "Ghoensla",
+     "nest"
+    ],
+    [
+     "Sangeet",
+     "music"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bulbul ka geet kaisa?",
+    "Pakshiyon ki madad kaise karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird feeder",
+   "text": "Chhat par paani rakho pakshiyon ke liye."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bulbul",
+    "pakshi",
+    "geet",
+    "ghoensla"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bulbul kya karti hai?",
+       "options": [
+        "gaati hai",
+        "bhaunkti",
+        "soti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pakshiyon ko kya dena?",
+       "options": [
+        "dana-paani",
+        "mitti",
+        "kapda"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ghoensla kya hai?",
+       "a": "Pakshi ka ghar."
+      },
+      {
+       "q": "Ek pakshi ka naam likho.",
+       "a": "Bulbul, koyal, kabootar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bulbul par 3 line likho.",
+       "a": "Bulbul ka arth: bulbul bird."
+      },
+      {
+       "q": "Pakshi ka ek din par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Subah 5 minute pakshiyon ki aawaz suno aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: pakshiyon ke naam yaad karo."
+  }
+ ]
+}

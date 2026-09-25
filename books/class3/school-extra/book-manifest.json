@@ -1,0 +1,37 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "tagline": "Class 3 School Subjects - GK, Computer aur Drawing (22 units)",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class3/school-extra/ch01-our-country-india.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch02-states-and-capitals.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch03-fruits-and-seasons.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch04-animal-homes.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch05-our-occupations.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch06-save-water.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch07-national-flag.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch08-time-and-clock.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch09-sun-moon-stars.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch10-computer-types.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch11-keyboard-keys.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch12-typing-practice.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch13-paint-tools.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch14-notepad-writing.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch15-internet-basics.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch16-safe-computer-use.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch17-shapes-into-pictures.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch18-draw-a-bird.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch19-draw-a-landscape.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch20-rangoli-pattern.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch21-poster-save-water.json",
+  "/home/user/School-Connect-4/books/class3/school-extra/ch22-greeting-card.json"
+ ],
+ "coverArt": "books/assets/school-extra-cover.jpg",
+ "howToUse": "Har unit padho, ghar par abhyas karo, phir abhyas ke prashn likho."
+}

@@ -1,0 +1,183 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "Puppy and I",
+  "level": "primary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Puppy and I",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek pyara puppy aur uska dost - yeh kavita padho."
+  },
+  {
+   "type": "p",
+   "text": "I met a puppy on the way,"
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-cat-dog.jpg",
+   "caption": "Billi aur kutta - saath khelte hue.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: he ________ his tail and asked to play.",
+     "a": "wagged"
+    },
+    {
+     "q": "Sahi ya galat batao: he loves me, and I love him too.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "he wagged his tail and asked to play."
+  },
+  {
+   "type": "p",
+   "text": "We ran in the field, we rolled in the grass,"
+  },
+  {
+   "type": "p",
+   "text": "we chased a leaf as it fell to pass."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: We ran in the field, we ________ in the grass,",
+     "a": "rolled"
+    },
+    {
+     "q": "Sahi ya galat batao: he put his warm head on my bed.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "He licked my hand, I gave him bread,"
+  },
+  {
+   "type": "p",
+   "text": "he put his warm head on my bed."
+  },
+  {
+   "type": "p",
+   "text": "A puppy is a friend so true -"
+  },
+  {
+   "type": "p",
+   "text": "he loves me, and I love him too."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Puppy ne poochh hila kar kya kaha?",
+    "Dost ne puppy ko kya diya?",
+    "Puppy kaisa dost hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pet talk",
+   "text": "Apne paltu jaanwar ya kisi dost ke pet ke baare me 5 line likho - uska naam, khaana, khel aur ek Mazedaar baat."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "puppy",
+    "wag the tail",
+    "chase",
+    "bread",
+    "true friend"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The puppy wagged his ___",
+       "options": [
+        "tail",
+        "ear",
+        "paw"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "They chased a ___",
+       "options": [
+        "leaf",
+        "car",
+        "bus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The puppy is a friend so ___",
+       "options": [
+        "true",
+        "silly",
+        "slow"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What did the child give the puppy?",
+       "a": "Bread."
+      },
+      {
+       "q": "Where did the puppy put his head?",
+       "a": "On the child’s bed."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write two things you should do for a pet.",
+       "a": "Give food and water daily; keep it clean."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paltu jaanwar apne ho jaate hain - unki dekhbhal karo."
+  }
+ ]
+}

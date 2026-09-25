@@ -1,0 +1,331 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Introduction to Trigonometry",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Introduction to Trigonometry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "sin, cos, tan - kon ka ganit."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper (38 questions) + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1; B - 5 x 2; C - 6 x 3; D - 4 x 5; E - 3 x 4 (case based)",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Case-based prashn me pehle diye hue maan likho, phir formula - isse aadhe ank turant mil jaate hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai.",
+     "a": "Vyutkram"
+    },
+    {
+     "q": "Table dekhkar batao: 0° ka sin kya hai?",
+     "a": "0"
+    },
+    {
+     "q": "Sahi ya galat batao: Board favourite: sarv-samikaein se proof, value nikaalna, aur \"kya barabar hai\" wale sawaal.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Samkon triangle me: sin A = lamb/karn, cos A = aadhar/karn, tan A = lamb/aadhar."
+  },
+  {
+   "type": "p",
+   "text": "Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai."
+  },
+  {
+   "type": "p",
+   "text": "Sarv-samikaein: sin^2 A + cos^2 A = 1; 1 + tan^2 A = sec^2 A; 1 + cot^2 A = cosec^2 A."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kone ke saath maan ka badlav: 0° se 90° tak sin ________ hai aur cos ghatta hai.",
+     "a": "badhta"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Mahtav ke kone: 0°, 30°, 45°, 60°, 90° - inke maan table me yaad rakho."
+  },
+  {
+   "type": "p",
+   "text": "Kone ke saath maan ka badlav: 0° se 90° tak sin badhta hai aur cos ghatta hai."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: sarv-samikaein se proof, value nikaalna, aur \"kya barabar hai\" wale sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Tip: table yaad karne ke liye \"sin 0, 30, 45, 60, 90 = 0, 1/2, 1/sqrt2, sqrt3/2, 1\" likho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kon",
+    "sin",
+    "cos",
+    "tan"
+   ],
+   "rows": [
+    [
+     "0°",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "30°",
+     "1/2",
+     "sqrt3/2",
+     "1/sqrt3"
+    ],
+    [
+     "45°",
+     "1/sqrt2",
+     "1/sqrt2",
+     "1"
+    ],
+    [
+     "60°",
+     "sqrt3/2",
+     "1/2",
+     "sqrt3"
+    ],
+    [
+     "90°",
+     "1",
+     "0",
+     "nahi"
+    ]
+   ],
+   "widths": [
+    120,
+    110,
+    110,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "sin A ka sutra likho.",
+    "sin^2 A + cos^2 A = ?",
+    "tan 45° kitna hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Clinometer banao",
+   "text": "Ek protractor aur dhaage se unchaai naapne wala yantra banao. Apne school ke ped ki unchaai naapo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sin",
+    "cos",
+    "tan",
+    "sarv-samika",
+    "kone"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sin 30° = ?",
+       "options": [
+        "1/2",
+        "sqrt3/2",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "cos 60° = ?",
+       "options": [
+        "1/2",
+        "sqrt3/2",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 + tan^2 A = ?",
+       "options": [
+        "sec^2 A",
+        "cosec^2 A",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "tan 90° ?",
+       "options": [
+        "paribhashit nahi",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sin 0° = ?",
+       "options": [
+        "0",
+        "1",
+        "1/2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Kone ke saath maan ka badlav: 0° se 90° tak sin badhta hai aur cos ghatta hai.\nKaaran (R): Board favourite: sarv-samikaein se proof, value nikaalna, aur \"kya barabar hai\" wale sawaal.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "sec A ko cos A se likho.",
+       "a": "sec A = 1/cos A."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "sin 45° ka maan likho.",
+       "a": "1/sqrt2."
+      },
+      {
+       "q": "cos 0° kitna hai?",
+       "a": "1."
+      },
+      {
+       "q": "Sidh karo sin^2 A + cos^2 A = 1 (ek line me).",
+       "a": "Pythagoras pramey se lamb^2 + aadhar^2 = karn^2."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Sidh karo: (1 + tan^2 A) cos^2 A = 1.",
+       "a": "1 + tan^2 A = sec^2 A; sec^2 A x cos^2 A = 1."
+      },
+      {
+       "q": "Agar sin A = 3/5 to cos A aur tan A nikaalo.",
+       "a": "cos A = 4/5; tan A = 3/4."
+      },
+      {
+       "q": "30° aur 60° ke maan table se likho aur sin 30° + cos 60° nikaalo.",
+       "a": "sin 30° = 1/2, cos 60° = 1/2 -> 1."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Introduction to Trigonometry",
+       "passage": "Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai. Kone ke saath maan ka badlav: 0° se 90° tak sin badhta hai aur cos ghatta hai.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"sin\" shabd ka arth apne shabdon me likho.",
+         "a": "Vyutkram: cosec, sec, cot - inka sambandh sin, cos, tan se ulta hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Board favourite: sarv-samikaein se proof, value nikaalna, aur \"kya barabar hai\" wale sawaa",
+         "a": "Board favourite: sarv-samikaein se proof, value nikaalna, aur \"kya barabar hai\" wale sawaal."
+        },
+        {
+         "q": "Table ke aadhaar par batao: 0° ke liye kya diya gaya hai?",
+         "a": "0"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek 15 m lambi seedhi deewar se 60° ka kona banati hai. Deewar par seedhi kitni unchi hai?",
+       "a": "sin 60° = h/15 -> h = 15 x sqrt3/2 lagbhag 13 m."
+      },
+      {
+       "q": "Kya sin A + cos A kabhi 2 ho sakta hai? Kaaran likho.",
+       "a": "Nahi - sin^2 + cos^2 = 1 ke karan dono ek saath 1 nahi ho sakte."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: 0-30-45-60-90 ki table roz likho - 2 minute ka kaam, 3 mark ka faayda."
+  }
+ ]
+}

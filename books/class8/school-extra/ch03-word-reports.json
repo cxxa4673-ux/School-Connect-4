@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 3,
+  "chapterTitle": "Word Processing: Reports and Projects",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Word Processing: Reports and Projects",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Word Processing: Reports and Projects (Computer / IT) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Index aur content page se report professional banti hai."
+  },
+  {
+   "type": "p",
+   "text": "Footnote aur endnote se reference deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Insert picture aur shape se document sundar."
+  },
+  {
+   "type": "p",
+   "text": "Page number aur border lagao."
+  },
+  {
+   "type": "p",
+   "text": "Save, save as aur export to PDF."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Feature",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Footnote",
+     "page par tippani"
+    ],
+    [
+     "Index",
+     "suchi"
+    ],
+    [
+     "Border",
+     "sajao"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Footnote kahan dikhta hai?",
+    "PDF me export kyun karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Project page",
+   "text": "Ek project ka first page design karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "report",
+    "footnote",
+    "index",
+    "export"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Word Processing: Reports and Projects ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Index aur content page se report professional banti hai",
+        "Ye baat paath me nahi aati",
+        "Iska Word Processing: Reports and Projects se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Word Processing: Reports and Projects ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Footnote aur endnote se reference deta hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Word Processing: Reports and Projects ke bare me ek line likho.",
+       "a": "Index aur content page se report professional banti hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: report"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Word Processing: Reports and Projects par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 20,
+  "chapterTitle": "Eating Together",
+  "level": "primary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Eating Together",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Saath me khaana khane ka maza hi alag hai!"
+  },
+  {
+   "type": "p",
+   "text": "Kuch ghar me sab log ek saath baith kar khate hain. Saath khaane se baatein hoti hain aur pyaar badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhoj (daawat) me log ek saath baith kar khate hain - shaadi, tyohaar me."
+  },
+  {
+   "type": "p",
+   "text": "Kuch ilaake me khaana ke patte (banana leaf) par khilaate hain, kuch me thali me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kahan",
+    "Kaise"
+   ],
+   "rows": [
+    [
+     "Kerala",
+     "banana patte par"
+    ],
+    [
+     "Punjab",
+     "thali aur roti"
+    ],
+    [
+     "Tamil Nadu",
+     "kela patta + rasam"
+    ],
+    [
+     "Bengal",
+     "chaawal + machhli"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare ghar me saath khate hain?",
+    "Tyohaar me kya banate hain?",
+    "Patte par khaana kaisa lagta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family meal",
+   "text": "Is hafte ek din poora parivaar saath khaana khaye - bina TV/mobile. Us din kya baatein hui, likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "saath (together)",
+    "bhoj (feast)",
+    "thali",
+    "parivaar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Saath khana khane se kya badhta hai?",
+       "options": [
+        "pyaar aur baatein",
+        "bimari",
+        "kaam"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kerala me khaana kis patte par?",
+       "options": [
+        "banana patta",
+        "aam patta",
+        "neem patta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Daawat (bhoj) kab hoti hai?",
+       "options": [
+        "shaadi-tyohaar",
+        "raat ko",
+        "kabhi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do tyohaar ke naam likho jab khaas khaana banta hai.",
+       "a": "Holi aur Diwali / Eid-Pongal."
+      },
+      {
+       "q": "Khaane se pehle kya karna chahiye?",
+       "a": "Haath dhona."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne ghar ke ek tyohaar ke khaane ka varnan 4 line me likho.",
+       "a": "Apne shabdon me likho: Kuch ghar me sab log ek saath baith kar khate hain. Saath khaane se baatein hoti hain aur pyaar badhta hai. Bhoj (daawat) me log ek saath baith kar khate hain - shaadi, tyohaar me."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Saath baith kar khaana - yeh apnapan hai."
+  }
+ ]
+}

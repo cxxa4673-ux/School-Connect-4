@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "Spectacular Wonders",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Spectacular Wonders",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 3 - Mystery and Magic"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Yeh adhyay hamein duniya ke anokhe ________ ki sair karata hai - jo prakriti aur manushya ne mil kar banaye.",
+     "a": "aashcharyon"
+    },
+    {
+     "q": "Table dekhkar batao: Great Wall ka desh kya hai?",
+     "a": "China"
+    },
+    {
+     "q": "Sahi ya galat batao: Aaj ke aashcharya: space station aur internet jaise achhe examples jo hamare samay ki kaanti (wonder) hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Yeh adhyay hamein duniya ke anokhe aashcharyon ki sair karata hai - jo prakriti aur manushya ne mil kar banaye."
+  },
+  {
+   "type": "p",
+   "text": "Great Wall of China - 21,000 km lambi, pahadon par bani hui."
+  },
+  {
+   "type": "p",
+   "text": "Taj Mahal - safed marmar ka kamaal, jo Yamuna ke kinare dhoop ke saath rang badalta dikhta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Great Wall of China - 21,000 km lambi, ________ par bani hui.",
+     "a": "pahadon"
+    },
+    {
+     "q": "Sahi ya galat batao: Colosseum (Rome) - 50,000 logon ka stadium, jahan se aaj bhi itihaas bolta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Machu Picchu (Peru) - badlon ke upar pathar ka sheher; Petra (Jordan) - gulaabi pathar me taraasha hua."
+  },
+  {
+   "type": "p",
+   "text": "Chichen Itza (Mexico) - prachin Maya ka piramid, jahan sooraj-gyaan (astronomy) ka kaamaal dikhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Colosseum (Rome) - 50,000 logon ka stadium, jahan se aaj bhi itihaas bolta hai."
+  },
+  {
+   "type": "p",
+   "text": "Aaj ke aashcharya: space station aur internet jaise achhe examples jo hamare samay ki kaanti (wonder) hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Wonder",
+    "Desh",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Great Wall",
+     "China",
+     "21,000 km"
+    ],
+    [
+     "Taj Mahal",
+     "Bharat",
+     "safed marmar"
+    ],
+    [
+     "Petra",
+     "Jordan",
+     "gulaabi pathar"
+    ],
+    [
+     "Colosseum",
+     "Italy",
+     "50,000 log"
+    ]
+   ],
+   "widths": [
+    160,
+    140,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Taj Mahal kis kinare hai?",
+    "Machu Picchu kahan hai?",
+    "In aashcharyon ko bachana kyun zaroori hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Poster",
+   "text": "Kisi ek aashcharya ka poster banao - naam, desh, 3 khaas baatein aur ek chitra."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wonder",
+    "heritage",
+    "preserve",
+    "architecture"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Great Wall kis desh me?",
+       "options": [
+        "China",
+        "Japan",
+        "Nepal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Petra kis rang ka?",
+       "options": [
+        "gulaabi",
+        "hara",
+        "neela"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taj Mahal kis nadi ke kinare?",
+       "options": [
+        "Yamuna",
+        "Ganga",
+        "Narmada"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "\"Heritage\" ka matlab likho.",
+       "a": "Virasat."
+      },
+      {
+       "q": "Ek aashcharya ka naam aur desh likho.",
+       "a": "Machu Picchu - Peru."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Aashcharyon ko bachane ke 5 tarike likho.",
+       "a": "Safai, prachar, kanoon, repair, paryatak ko samjhana."
+      },
+      {
+       "q": "Apne sheher ka ek aashcharya likho (10 line).",
+       "a": "Apne shabdon me likho: Yeh adhyay hamein duniya ke anokhe aashcharyon ki sair karata hai - jo prakriti aur manushya ne mil kar banaye. Great Wall of China - 21,000 km lambi, pahadon par bani hui."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Duniya ke aashcharya hamari virasat hain - bachao."
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "Mr. Nobody",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Mr. Nobody",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ghar me cheezein idhar-udhar kaun karta hai? Mr. Nobody!"
+  },
+  {
+   "type": "p",
+   "text": "I know a man called Mr. Nobody -"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: He ________ papers on the floor,",
+     "a": "scatters"
+    },
+    {
+     "q": "Sahi ya galat batao: he leaves the tap running more and more.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "he does many things in our house."
+  },
+  {
+   "type": "p",
+   "text": "He leaves the door open wide,"
+  },
+  {
+   "type": "p",
+   "text": "he helps the wind come inside."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: he does many things in our house.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "He scatters papers on the floor,"
+  },
+  {
+   "type": "p",
+   "text": "he leaves the tap running more and more."
+  },
+  {
+   "type": "p",
+   "text": "Who is this Mr. Nobody?"
+  },
+  {
+   "type": "p",
+   "text": "He is you and he is me!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mr. Nobody kya-kya karta hai?",
+    "Mr. Nobody asli me kaun hai?",
+    "Tumhari galtiyon ko kaun sudhaar sakta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Good habits chart",
+   "text": "5 achhi aadatein likho (door band karna, tap band karna, cheezein uthana...). Har din tick lagao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nobody",
+    "scatter",
+    "tap",
+    "open",
+    "habits"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Mr. Nobody leaves the ___ open.",
+       "options": [
+        "door",
+        "book",
+        "bag"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He leaves the ___ running.",
+       "options": [
+        "tap",
+        "car",
+        "fan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who is Mr. Nobody?",
+       "options": [
+        "you and me",
+        "a monster",
+        "a dog"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Write two things Mr. Nobody does.",
+       "a": "Leaves the door open; scatters papers."
+      },
+      {
+       "q": "How can you send Mr. Nobody away?",
+       "a": "By keeping things back in their place."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write three good habits for your room.",
+       "a": "Keep books on the shelf; shut the door; switch off the light."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Apni cheezein wapas rakho - tab Mr. Nobody ghar nahi aayega."
+  }
+ ]
+}

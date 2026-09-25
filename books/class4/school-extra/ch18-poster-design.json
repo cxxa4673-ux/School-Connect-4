@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 18,
+  "chapterTitle": "Poster Design",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Poster Design",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Poster Design (Drawing) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Poster ka vichaar bada aur saaf hona chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Shabd kam, chitr bada."
+  },
+  {
+   "type": "p",
+   "text": "Rangon me contrast rakho - door se dikhe."
+  },
+  {
+   "type": "p",
+   "text": "Bindu (focus) ek hi rakho."
+  },
+  {
+   "type": "p",
+   "text": "Poster se sandesh pahunchta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Niyam"
+   ],
+   "rows": [
+    [
+     "Chitr",
+     "bada"
+    ],
+    [
+     "Shabd",
+     "kam"
+    ],
+    [
+     "Rang",
+     "contrast"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Poster me kya zaroori?",
+    "Contrast kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Poster",
+   "text": "\"Save Trees\" par poster banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "poster",
+    "contrast",
+    "sandesh",
+    "focus"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Poster Design ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Poster ka vichaar bada aur saaf hona chahiye",
+        "Ye baat paath me nahi aati",
+        "Iska Poster Design se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Poster Design ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Shabd kam, chitr bada",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Poster Design ke bare me ek line likho.",
+       "a": "Poster ka vichaar bada aur saaf hona chahiye"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: poster"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Poster Design par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

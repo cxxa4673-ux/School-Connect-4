@@ -1,0 +1,160 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 19,
+  "chapterTitle": "A Seed tells a Farmer's Story",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "A Seed tells a Farmer's Story",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Ek beej ka kehna hai: \"Main ek ________ me band thi.",
+     "a": "dibbe"
+    },
+    {
+     "q": "Sahi ya galat batao: Uske baad wo doosra beej kharidne gaya - aur phir wahi kahani shuru hui.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Ek beej ki zubani - kisan ki mehnat ki kahani!"
+  },
+  {
+   "type": "p",
+   "text": "Ek beej ka kehna hai: \"Main ek dibbe me band thi. Ek kisan ne mujhe kharida.\""
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Usne mitti ________ ki, mujhe boya aur paani diya.",
+     "a": "taiyar"
+    },
+    {
+     "q": "Sahi ya galat batao: Kabhi fasal kharab ho gayi to usne dobara lagayi.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Usne mitti taiyar ki, mujhe boya aur paani diya. Dhoop aur baarish se main ugga."
+  },
+  {
+   "type": "p",
+   "text": "Keede aaye to kisan ne dawa chidki. Kabhi fasal kharab ho gayi to usne dobara lagayi."
+  },
+  {
+   "type": "p",
+   "text": "Kaati gayi fasal mandi gayi. Daam thoda mila. Uske baad wo doosra beej kharidne gaya - aur phir wahi kahani shuru hui."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Beej ka daam kitna tha?",
+    "Kisan ne kya-kya kaam kiya?",
+    "Doosra beej kharidne kyun jana pada?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Seed to plate",
+   "text": "Chawal ya aate ka safar likho - khet, mandi, mill, dukan, rasoi. 5 step me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kisan (farmer)",
+    "fasal (crop)",
+    "mandi (market)",
+    "keede (pests)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Beej kaun kharid kar laata hai?",
+       "options": [
+        "kisan",
+        "teacher",
+        "driver"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Beej ugne ke liye kya chahiye?",
+       "options": [
+        "paani aur dhoop",
+        "sirf mitti",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fasal kharab hone ka ek karan?",
+       "options": [
+        "keede",
+        "school",
+        "dukan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kisan ki 3 mehnatein likho.",
+       "a": "Mitti taiyar karna, bona, paani dena, nirai."
+      },
+      {
+       "q": "Anaj ka daam kyun badhta-ghatta hai?",
+       "a": "Fasal kam/zyada hone aur mandi ke hisaab se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Kisan ki madad ke liye tum kya kar sakte ho? 4 line likho.",
+       "a": "Apne shabdon me likho: Ek beej ka kehna hai: \"Main ek dibbe me band thi. Ek kisan ne mujhe kharida.\" Usne mitti taiyar ki, mujhe boya aur paani diya. Dhoop aur baarish se main ugga."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ek roti ke peeche kisan ki mahino ki mehnat hoti hai."
+  }
+ ]
+}

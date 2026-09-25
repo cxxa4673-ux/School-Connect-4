@@ -1,0 +1,204 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 6,
+  "chapterTitle": "Kridam Vayam Shlokantyaksharim (Khel)",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Kridam Vayam Shlokantyaksharim (Khel)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kridam Vayam Shlokantyaksharim (Khel) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/kids-play.jpg",
+   "caption": "Bacche maidan me khelte hue.",
+   "frac": 0.74
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ (aakhri akshar se naya shlok) khel ka paath.",
+     "a": "Antyakshari"
+    },
+    {
+     "q": "Sahi ya galat batao: Sangathan (team) aur niyam ka palan.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Antyakshari (aakhri akshar se naya shlok) khel ka paath."
+  },
+  {
+   "type": "p",
+   "text": "Khel se shlok yaad hote hain aur maza aata hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Khel se ________ yaad hote hain aur maza aata hai.",
+     "a": "shlok"
+    },
+    {
+     "q": "Sahi ya galat batao: Shabd - krida (khel), kridam (khelein), antyakshari.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Shabd - krida (khel), kridam (khelein), antyakshari."
+  },
+  {
+   "type": "p",
+   "text": "Sangathan (team) aur niyam ka palan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: khel, abhyas aur sneh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "krida",
+     "khel"
+    ],
+    [
+     "kridam",
+     "khelein"
+    ],
+    [
+     "vayam",
+     "hum"
+    ],
+    [
+     "shlokah",
+     "shlok"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Antyakshari kaise khelte hain?",
+    "\"Krida\" ka arth?",
+    "Khel ke niyam likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Play Sanskrit",
+   "text": "Doston ke saath shlok-antyakshari khelo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "krida",
+    "shlokah",
+    "antyakshari",
+    "niyamah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "krida ka matlab kya hai?",
+       "options": [
+        "krida - khel",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "Antyakshari (aakhri akshar se naya shlok) khel ka paath",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Antyakshari (aakhri akshar se naya shlok) khel ka paath. Khel se shlok yaad hote hain aur maza aata hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Antyakshari (aakhri akshar se naya shlok) khel ka paath. Khel se shlok yaad hote hain aur maza aata hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: Antyakshari (aakhri akshar se naya shlok) khel ka paath. Khel se shlok yaad hote hain aur maza aata hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Antyakshari (aakhri akshar se naya shlok) khel ka paath. Khel se shlok yaad hote hain aur maza aata hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: 5 shlok yaad karo - khel me kaam aayenge."
+  }
+ ]
+}

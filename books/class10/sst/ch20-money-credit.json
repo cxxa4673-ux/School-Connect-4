@@ -1,0 +1,300 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 20,
+  "chapterTitle": "Money and Credit",
+  "level": "senior"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Money and Credit",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks board paper + 20 internal",
+   "marks": "Paper ka dhancha: A - 20 x 1 (MCQ); B - short (2-3); C - long (5); D - case/source based (4); E - map based",
+   "asked": "Is adhyay se prashn A khand (MCQ/assertion-reason), B-C khand (2-3 ank) aur E khand (case study 4 ank) me aate hain - case study alag se taiyar rakho.",
+   "tip": "Map work ke 5 ank pakke hote hain - adhyay ke saath map ka abhyas bhi karo.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Paisa (money) khareedne ka madhyam hai - barter (vaastu vinimay) ki samasya door karta hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Paisa (________) khareedne ka madhyam hai - barter (vaastu vinimay) ki samasya door karta hai.",
+     "a": "money"
+    },
+    {
+     "q": "credit kya hai? Apne shabdon me likho.",
+     "a": "Bank khata (account) se paisa jama (deposit) hota hai aur loan (credit) milta hai."
+    },
+    {
+     "q": "Table dekhkar batao: Formal ka byaaj kya hai?",
+     "a": "kam"
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Paisa ke prakar: sikke, note, aur bank deposit (cheque/UPI se bheja ja sakta hai)."
+  },
+  {
+   "type": "p",
+   "text": "Bank khata (account) se paisa jama (deposit) hota hai aur loan (credit) milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Credit (karz) se aay badhti hai - par karz ke jaal me phasna bhi aasan hai."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Paisa ke prakar: sikke, note, aur bank ________ (cheque/UPI se bheja ja sakta hai).",
+     "a": "deposit"
+    },
+    {
+     "q": "Sahi ya galat batao: Bharat me Jan Dhan khata, UPI aur mobile banking - paisa aasan ho gaya.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Do tarah ka karz: formal (bank, cooperative) aur informal (mahajan, seth)."
+  },
+  {
+   "type": "p",
+   "text": "Formal karz sasta hai (kam byaaj) aur kanoon ke under; informal karz me zyada byaaj aur shoshan."
+  },
+  {
+   "type": "p",
+   "text": "SHG (self-help groups) - jaise mahila samooh - chhota loan dekar madad karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me Jan Dhan khata, UPI aur mobile banking - paisa aasan ho gaya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Karz",
+    "Byaaj",
+    "Suraksha"
+   ],
+   "rows": [
+    [
+     "Formal",
+     "kam",
+     "kanoon"
+    ],
+    [
+     "Informal",
+     "zyada",
+     "koi nahi"
+    ]
+   ],
+   "widths": [
+    140,
+    130,
+    213
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Barter ki samasya kya thi?",
+    "Formal aur informal karz me farak likho.",
+    "SHG kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Loan check",
+   "text": "Do case likho - ek kisan bank se loan leta hai, doosra mahajan se. 5 line me likho kis par kya asar hoga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "money",
+    "credit",
+    "formal",
+    "informal",
+    "SHG"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paisa kis liye?",
+       "options": [
+        "khareedna",
+        "khelna",
+        "padhna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Formal karz kahan se?",
+       "options": [
+        "bank",
+        "mahajan",
+        "dost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SHG ka matlab?",
+       "options": [
+        "self-help group",
+        "school",
+        "bank"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Informal karz me?",
+       "options": [
+        "zyada byaaj",
+        "kam byaaj",
+        "koi byaaj nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Paisa (money) khareedne ka madhyam hai - barter (vaastu vinimay) ki samasya door karta hai.\nKaaran (R): SHG (self-help groups) - jaise mahila samooh - chhota loan dekar madad karte hain.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Paisa ke prakar: sikke, note, aur bank deposit (cheque/UPI se bheja ja sakta hai).\nKaaran (R): Formal karz sasta hai (kam byaaj) aur kanoon ke under; informal karz me zyada byaaj aur shoshan.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bank khata (account) se paisa jama (deposit) hota hai aur loan (credit) milta hai.\nKaaran (R): Credit (karz) se aay badhti hai - par karz ke jaal me phasna bhi aasan hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Barter kya hai?",
+       "a": "Vaastu ke badle vaastu."
+      },
+      {
+       "q": "UPI kya karta hai?",
+       "a": "Mobile se paisa bhejna."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Formal aur informal karz ke 4 farak likho.",
+       "a": "Byaaj, kanoon, suraksha, sharton."
+      },
+      {
+       "q": "Credit ki zaroorat aur khatra - 6 line.",
+       "a": "Beej-mashin ke liye zaroori, par karz jaal khatarnak."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Money and Credit",
+       "passage": "Paisa (money) khareedne ka madhyam hai - barter (vaastu vinimay) ki samasya door karta hai. Paisa ke prakar: sikke, note, aur bank deposit (cheque/UPI se bheja ja sakta hai).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"money\" shabd ka arth apne shabdon me likho.",
+         "a": "Paisa (money) khareedne ka madhyam hai - barter (vaastu vinimay) ki samasya door karta hai."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Bharat me Jan Dhan khata, UPI aur mobile banking - paisa aasan ho gaya.",
+         "a": "Bharat me Jan Dhan khata, UPI aur mobile banking - paisa aasan ho gaya."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Formal ke liye kya diya gaya hai?",
+         "a": "kam"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: formal-informal karz ki tulna - 5 mark me aa sakta hai."
+  }
+ ]
+}

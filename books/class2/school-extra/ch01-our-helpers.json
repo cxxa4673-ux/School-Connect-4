@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "Our Helpers",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Our Helpers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Our Helpers (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Hamare aas-paas bahut se log kaam karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Doctor bimaron ka ilaaj karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Teacher padhata hai, police suraksha deti hai."
+  },
+  {
+   "type": "p",
+   "text": "Sab kaam zaroori hain - kisi kaam ko chhota nahi samjho."
+  },
+  {
+   "type": "p",
+   "text": "Sabka dhanyavaad karo aur samman do."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Helper",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Doctor",
+     "ilaaj"
+    ],
+    [
+     "Teacher",
+     "padhana"
+    ],
+    [
+     "Police",
+     "suraksha"
+    ],
+    [
+     "Safai karmi",
+     "safai"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare mohalle me kaun-kaun kaam karte hain?",
+    "Doctor ka kaam kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Helper chart",
+   "text": "5 helpers ke naam aur kaam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "doctor",
+    "teacher",
+    "police",
+    "safai"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Our Helpers ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Hamare aas-paas bahut se log kaam karte hain",
+        "Ye baat paath me nahi aati",
+        "Iska Our Helpers se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Our Helpers ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Doctor bimaron ka ilaaj karta hai",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Our Helpers ke bare me ek line likho.",
+       "a": "Hamare aas-paas bahut se log kaam karte hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: doctor"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Our Helpers par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

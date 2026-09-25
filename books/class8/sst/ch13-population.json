@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 13,
+  "chapterTitle": "Dynamics of Population",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Dynamics of Population",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jansankhya - ek taiyaar aur ek jokhim!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jansankhya kisi kshetra me rahne wale logon ki kul sankhya hai - 2011 ki ganana ke anusaar Bharat ki ________ 121 crore thi.",
+     "a": "jansankhya"
+    },
+    {
+     "q": "Table dekhkar batao: Kul jansankhya ka 2011 ka aankda kya hai?",
+     "a": "121 crore"
+    },
+    {
+     "q": "Sahi ya galat batao: Samadhan: shiksha, swayam-sahay samuh, parivar niyojan ki jaankari, kaushal vikas aur naye kaam.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya kisi kshetra me rahne wale logon ki kul sankhya hai - 2011 ki ganana ke anusaar Bharat ki jansankhya 121 crore thi."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya ke aadhar: janm dar, mrityu dar, palayan (migration)."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya ki sanrachna: umar, ling-anupat, saaksharta, kasba (city) aur gaon."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Jansankhya ki sanrachna: umar, ________, saaksharta, kasba (city) aur gaon.",
+     "a": "ling-anupat"
+    },
+    {
+     "q": "Sahi ya galat batao: Jokhim: bijli-paani-ghar-school-parth ki kami, berajgari, pradushan, kheti par daba.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Saaksharta dar 2011 me 74% thi - purush 82%, mahila 65%. Shiksha hi badlav ki chaabi hai."
+  },
+  {
+   "type": "p",
+   "text": "Achhi taraf: zyada yuva (demographic dividend) - kaam karne wali shakti, badhta bazaar."
+  },
+  {
+   "type": "p",
+   "text": "Jokhim: bijli-paani-ghar-school-parth ki kami, berajgari, pradushan, kheti par daba."
+  },
+  {
+   "type": "p",
+   "text": "Samadhan: shiksha, swayam-sahay samuh, parivar niyojan ki jaankari, kaushal vikas aur naye kaam."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aadhar",
+    "2011 ka aankda"
+   ],
+   "rows": [
+    [
+     "Kul jansankhya",
+     "121 crore"
+    ],
+    [
+     "Ling anupat",
+     "943 mahila / 1000 purush"
+    ],
+    [
+     "Saaksharta",
+     "74%"
+    ],
+    [
+     "Gaon me",
+     "68.8%"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jansankhya ke 3 aadhar likho.",
+    "Demographic dividend kya hai?",
+    "Saaksharta kyun zaroori hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family survey",
+   "text": "Apni class me 20 bachchon ka survey lo - ghar me kitne sadasy, kitne kaam karne wale padhe-likhe. Graph banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jansankhya",
+    "saaksharta",
+    "ling anupat",
+    "migration"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "2011 me saaksharta dar?",
+       "options": [
+        "74%",
+        "65%",
+        "82%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jansankhya badhne ka kaaran?",
+       "options": [
+        "janm dar zyada",
+        "kheti",
+        "barish"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Migration ka matlab?",
+       "options": [
+        "ek jagah se doosri jagah jaana",
+        "padhna",
+        "kaam karna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ling anupat 943 ka matlab kya hai?",
+       "a": "Per 1000 purush par 943 mahila."
+      },
+      {
+       "q": "Jansankhya ki ek achhayi likho.",
+       "a": "Yuva shakti ka hona."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Jansankhya badhne se hone wali 3 samasyaein likho.",
+       "a": "Berajgari, ghar-paani ki kami, pradushan."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jansankhya ek shakti bhi hai, zimmedari bhi."
+  }
+ ]
+}

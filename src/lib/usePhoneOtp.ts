@@ -32,6 +32,8 @@ import {
   type PhoneOtpVerifyResult,
 } from '../services/authService';
 import { getStorageMode } from './config';
+import { normalizePhoneE164 } from './phoneE164';
+import { phoneChallengeCooldownLeft, readPhoneChallenge } from './phoneOtpPending';
 
 export type PhoneOtpStatus = 'idle' | 'sending' | 'sent' | 'verifying' | 'signed-in' | 'error';
 
@@ -78,13 +80,33 @@ const RESEND_SECONDS = 30;
 export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   const resendAfter = opts.resendAfterSec ?? RESEND_SECONDS;
 
-  const [status, setStatus] = useState<PhoneOtpStatus>('idle');
-  const [phone, setPhoneState] = useState(String(opts.initialPhone || ''));
+  // A code may already be on its way for THIS tab (see lib/phoneOtpPending):
+  // on a phone the visitor leaves the browser to read the SMS, Android reclaims
+  // the tab, and coming back must NOT mean "type your number again and wait for
+  // a second SMS" while the first code is still valid. Restore only when the
+  // remembered number is the one this form is signing in with.
+  const [restored] = useState(() => {
+    const found = readPhoneChallenge();
+    if (!found) return null;
+    const typed = String(opts.initialPhone || '').trim();
+    if (typed) {
+      const wanted = normalizePhoneE164(typed);
+      if (wanted.ok && wanted.value !== found.phone) return null;
+    }
+    return found;
+  });
+
+  const [status, setStatus] = useState<PhoneOtpStatus>(restored ? 'sent' : 'idle');
+  const [phone, setPhoneState] = useState(String(restored?.phone || opts.initialPhone || ''));
   const [code, setCode] = useState('');
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(
+    restored ? `Code sent to ${restored.phone} — enter the 6-digit code below.` : ''
+  );
   const [error, setError] = useState('');
-  const [cooldownSec, setCooldownSec] = useState(0);
-  const [sentTo, setSentTo] = useState('');
+  const [cooldownSec, setCooldownSec] = useState(() =>
+    restored ? phoneChallengeCooldownLeft(restored, resendAfter) : 0
+  );
+  const [sentTo, setSentTo] = useState(restored?.phone || '');
   const [sendUnavailable, setSendUnavailable] = useState(false);
   const [devOtp, setDevOtp] = useState('');
 
@@ -93,7 +115,11 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   // reCAPTCHA verifier or label itself "Firebase SMS" — that provider is not
   // being used, and a stale label is how "SMS kyun nahi aaya" becomes a
   // half-hour of reading Firebase logs.
-  const provider = resolvePhoneProvider() ?? (getStorageMode() === 'local' ? 'local' : null);
+  // A restored challenge names the channel that ACTUALLY sent — keep the label
+  // honest rather than re-deriving it from current settings (that mismatch is
+  // how "Firebase SMS" appears over a code that Supabase sent).
+  const provider =
+    restored?.provider ?? resolvePhoneProvider() ?? (getStorageMode() === 'local' ? 'local' : null);
   const busy = status === 'sending' || status === 'verifying';
 
   // Latest values for callbacks that outlive a render (the interval, the

@@ -1,0 +1,198 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Rachna Lekhan aur Pathan Abhyas",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Rachna Lekhan aur Pathan Abhyas",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rachna Lekhan aur Pathan Abhyas - rachna | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ - vishay ke sanket bindu.",
+     "a": "Anuchchhed"
+    },
+    {
+     "q": "Table dekhkar batao: Patra ka hissa kya hai?",
+     "a": "pata, sambodhan, vishay, ant"
+    },
+    {
+     "q": "Sahi ya galat batao: Suchna (notice) aur nivedan ka format.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Patra lekhan - aupcharik aur anaupcharik."
+  },
+  {
+   "type": "p",
+   "text": "Anuchchhed - vishay ke sanket bindu."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Sahi ya galat batao: Patra lekhan - aupcharik aur anaupcharik.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Kahani aur nibandh lekhan."
+  },
+  {
+   "type": "p",
+   "text": "Suchna (notice) aur nivedan ka format."
+  },
+  {
+   "type": "p",
+   "text": "Sankshep aur samvad lekhan."
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: 2 patra, 1 nibandh aur 1 kahani likho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Lekhan",
+    "Hissa"
+   ],
+   "rows": [
+    [
+     "Patra",
+     "pata, sambodhan, vishay, ant"
+    ],
+    [
+     "Nibandh",
+     "bhumika, vishay, upasanghar"
+    ],
+    [
+     "Kahani",
+     "patra, ghatna, seekh"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Patra ke kitne hisse?",
+    "Nibandh me kya likhna?",
+    "Kahani ka ant kaisa?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Write to principal",
+   "text": "Chhutti ke liye principal ko patra likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "patra",
+    "anuchchhed",
+    "nibandh",
+    "vartani"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Patra lekhan - aupcharik aur anaupcharik",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Anuchchhed - vishay ke sanket bindu",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Patra lekhan - aupcharik aur anaupcharik. Anuchchhed - vishay ke sanket bindu."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Patra lekhan - aupcharik aur anaupcharik. Anuchchhed - vishay ke sanket bindu."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Patra lekhan - aupcharik aur anaupcharik. Anuchchhed - vishay ke sanket bindu."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: format yaad karo - patra aur nibandh me poore marks."
+  }
+ ]
+}

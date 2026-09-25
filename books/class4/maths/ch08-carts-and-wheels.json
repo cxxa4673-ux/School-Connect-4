@@ -1,0 +1,156 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Carts and Wheels",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Carts and Wheels",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ gol hone se gaadi chalna aasan hota hai.",
+     "a": "Pahiye"
+    },
+    {
+     "q": "Sahi ya galat batao: Gol ke kendra se kinare tak ki doori sab jagah barabar hoti hai - isi liye gaadi seedhi chalti hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Gaadi ke pahiye gol kyun hote hain - chalo pata karein!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Kone wale pahiye se chalna ________ hota hai.",
+     "a": "mushkil"
+    },
+    {
+     "q": "Sahi ya galat batao: Har pahiye ka ek kendra (centre) hota hai, jahan dhaara (axle) lagta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Pahiye gol hone se gaadi chalna aasan hota hai. Kone wale pahiye se chalna mushkil hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Har pahiye ka ek kendra (centre) hota hai, jahan dhaara (axle) lagta hai."
+  },
+  {
+   "type": "p",
+   "text": "Gol ke kendra se kinare tak ki doori sab jagah barabar hoti hai - isi liye gaadi seedhi chalti hai."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pahiye gol kyun hote hain?",
+    "Pahiye ka kendra kya kaam aata hai?",
+    "Gol ke kinare se kendra tak ki doori kaisi hoti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Wheel hunt",
+   "text": "Apne ilaake me 5 pahiye wali cheezein dhoondo (cycle, thela, gaadi, rickshaw, charkha). Unke pahiye gino."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pahiya (wheel)",
+    "gol (circle)",
+    "kendra (centre)",
+    "dhaara (axle)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pahiye ka shape kaisa hota hai?",
+       "options": [
+        "gol",
+        "square",
+        "triangle"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaadi me kitne pahiye hote hain (cycle)?",
+       "options": [
+        "2",
+        "3",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gol ke kendra se doori?",
+       "options": [
+        "sab jagah barabar",
+        "kabhi kam",
+        "kabhi zyada"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Do pahiye wali gaadi ka naam likho.",
+       "a": "Cycle ya thela."
+      },
+      {
+       "q": "Pahiye ke bina gaadi chalana kaisa hoga?",
+       "a": "Bahut mushkil - ghisat kar chalegi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Ek rickshaw ke 3 pahiye hain. 5 rickshaw me kitne pahiye honge? Kaise nikala - likho.",
+       "a": "3 x 5 = 15 pahiye."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Gol shape kaam aasan kar deta hai - isi liye pahiye gol hote hain."
+  }
+ ]
+}

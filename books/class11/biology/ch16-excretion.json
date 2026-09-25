@@ -1,0 +1,393 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 16,
+  "chapterTitle": "Excretory Products and their Elimination",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Excretory Products and their Elimination",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Excretory Products and their Elimination - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 70 marks theory + 30 practical",
+   "marks": "Paper ka dhancha: A - MCQ + assertion-reason (1); B - very short (2); C - short (3); D - case based (4); E - long (5)",
+   "asked": "Is adhyay se MCQ, 2-3 ank ke short prashn, case study aur 5 ank ke deergh uttar - chaaron aate hain; derivation aur numerical dono ki aadat banao.",
+   "tip": "Diagram ke saath labelling hamesha likho - biology me ye pakke ank hote hain.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Utsarjan (excretion) - shareer se vaij (waste) nikalna."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Nefron gurde ki mool ikai hai - filter karta hai (________ aur tubule).",
+     "a": "glomerulus"
+    },
+    {
+     "q": "Table dekhkar batao: Ammonotelic ka udaharan kya hai?",
+     "a": "machhli"
+    },
+    {
+     "q": "Sahi ya galat batao: Gurde rog aur dialysis - gurde ki nakaami par khun saaf karna.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga."
+  },
+  {
+   "type": "p",
+   "text": "Nefron gurde ki mool ikai hai - filter karta hai (glomerulus aur tubule)."
+  },
+  {
+   "type": "p",
+   "text": "Mootra (urine) banna: filtration, punah-shoshan (reabsorption), sraav (secretion)."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Mootra (urine) banna: filtration, ________ (reabsorption), sraav (secretion).",
+     "a": "punah-shoshan"
+    },
+    {
+     "q": "Sahi ya galat batao: Anya utsarjan: pasina (skin), CO2 (phuphphus), pitta (liver).",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Normal mootra me 95% paani aur urea; gurde B.P. aur pH bhi santulit karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Vridhhiyaan (adhiktam) prakar: ammonia (bony fish), urea (mammal), uric acid (pakshi)."
+  },
+  {
+   "type": "p",
+   "text": "Anya utsarjan: pasina (skin), CO2 (phuphphus), pitta (liver)."
+  },
+  {
+   "type": "p",
+   "text": "Gurde rog aur dialysis - gurde ki nakaami par khun saaf karna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Utsarji",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Ammonotelic",
+     "machhli"
+    ],
+    [
+     "Ureotelic",
+     "manushya"
+    ],
+    [
+     "Uricotelic",
+     "pakshi, sarisrap"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nefron kya hai?",
+    "Mootra banne ke 3 charan likho.",
+    "Dialysis kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water log",
+   "text": "Ek din tak apna paani peena aur mootra (approx) likho - 5 line me sambandh batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "excretory products and their elimination"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Vistaar: topic-wise samajh",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Utsarjan (excretion) aur uske ang",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Gurda (kidney), ureter, mootr-thaili (bladder), mootr-marg; gurda me nephron hi karye-ikaai hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Nephron ki sanrachna aur mootr banna",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Glomerulus me chhan-na (filtration), PCT me punravshoshan (reabsorption), Henle loop me sadhan (concentration), DCT me sraav (secretion).",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Mootr ka saddhan (urine concentration)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Loop of Henle counter-current se mootr ko concentrate karta hai; ADH hormone paani reabsorb karata hai - isliye garmi me mootr kam aur gadi hoti hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gurda ka karya-niyantran (regulation)",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "RAAS (renin-angiotensin) aur ADH; JGA (juxtaglomerular apparatus) khoon ke dabav aur aayan ko naapta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Utsarjan ke any sadhan",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Phephde CO2, twacha pasina, liver (bile pigment, urea) aur aant se saans (gas) - isliye sharir me urea ka level tay rehta hai.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "h3",
+   "text": "Gurda rog aur dialysis",
+   "tag": "vistaar"
+  },
+  {
+   "type": "p",
+   "text": "Gurda fail hone par dialysis: khoon se apashisht (wastes) nikal-na; gurda transplant ke liye donor match aur immunosuppressant.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "box",
+   "kind": "fact",
+   "title": "Board me kaise poochha jata hai",
+   "text": "Is paath se board me aksar: Utsarjan (excretion) aur uske ang, Nephron ki sanrachna aur mootr banna, Mootr ka saddhan (urine concentration), Gurda ka karya-niyantran (regulation), Utsarjan ke any sadhan, Gurda rog aur dialysis - inhi binduon par prashn bante hain. Sankhyatmak prashn me sutra, value aur SI unit teenon likho; definition me ek udaharan zaroor jodo.",
+   "tag": "vistaar"
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Manushya ka utsarjan urja?",
+       "options": [
+        "urea",
+        "ammonia",
+        "uric acid"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nefron kahan?",
+       "options": [
+        "gurda",
+        "liver",
+        "phuphphus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mootra me mukhya?",
+       "options": [
+        "paani aur urea",
+        "protein",
+        "glucose"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pakshi ka utsarjan?",
+       "options": [
+        "uric acid",
+        "urea",
+        "ammonia"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dialysis kis liye?",
+       "options": [
+        "khun saaf karna",
+        "shaans",
+        "pachan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Glomerulus me chhan-na (filtration), PCT me punravshoshan (reabsorption), Henle loop me sadhan (concentration), DCT me sraav (secretion).\nKaaran (R): Loop of Henle counter-current se mootr ko concentrate karta hai; ADH hormone paani reabsorb karata hai - isliye garmi me mootr kam aur gadi hoti hai.",
+       "a": "a - Paath kehta hai: Loop of Henle counter-current se mootr ko concentrate karta hai; ADH hormone paani reabsorb karata hai - isliye garmi me mootr kam aur gadi hoti hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Utsarjan (excretion) - shareer se vaij (waste) nikalna.\nKaaran (R): Gurda fail hone par dialysis: khoon se apashisht (wastes) nikal-na; gurda transplant ke liye donor match aur immunosuppressant.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): RAAS (renin-angiotensin) aur ADH; JGA (juxtaglomerular apparatus) khoon ke dabav aur aayan ko naapta hai.\nKaaran (R): Phephde CO2, twacha pasina, liver (bile pigment, urea) aur aant se saans (gas) - isliye sharir me urea ka level tay rehta hai.",
+       "a": "a - Paath kehta hai: Phephde CO2, twacha pasina, liver (bile pigment, urea) aur aant se saans (gas) - isliye sharir me urea ka level tay rehta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Gurde ke kitne bhaag likho.",
+       "a": "Filtration, reabsorption, secretion."
+      },
+      {
+       "q": "Pasina kis ang se?",
+       "a": "Tva (skin) se."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Gurde ka 2 kaam likho.",
+       "a": "Vaij nikalna; BP aur paani ka santulan."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Mootra banne ki kriya 6 line me samjhao.",
+       "a": "Glomerulus se tubule tak."
+      },
+      {
+       "q": "Gurde rog se bachav ke 4 tarike likho.",
+       "a": "Paani adhik, namak kam, dawa se bachav, check-up."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Excretory Products and their Elimination",
+       "passage": "Utsarjan (excretion) - shareer se vaij (waste) nikalna. Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Gurde rog aur dialysis - gurde ki nakaami par khun saaf karna.",
+         "a": "Gurde rog aur dialysis - gurde ki nakaami par khun saaf karna."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Ammonotelic ke liye kya diya gaya hai?",
+         "a": "machhli"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "I. HOTS - uchchtar chintan prashn",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek din me kitna paani peete ho - gin kar likho aur gurde se iska sambandh batao.",
+       "a": "Apne shabdon me likho: Utsarjan (excretion) - shareer se vaij (waste) nikalna. Manav me gurda (kidney) mukhya utsarjan ang hai - 2 gurde, ureter, mootrash (bladder), moortramarga."
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: nefron aur urine formation ke charan - board me pakka sawaal."
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "Spices that Heal Us",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Spices that Heal Us",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 3 - Nurturing Nature"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat masalon ka desh hai - haldi, adrak, lahsun, kali mirch, ________ aur elaichi.",
+     "a": "dalchini"
+    },
+    {
+     "q": "Table dekhkar batao: Haldi ka kaam kya hai?",
+     "a": "zakhm, sujan"
+    },
+    {
+     "q": "Sahi ya galat batao: Inka rojana istemaal khane ko swaad aur sehat dono deta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Bharat masalon ka desh hai - haldi, adrak, lahsun, kali mirch, dalchini aur elaichi."
+  },
+  {
+   "type": "p",
+   "text": "Haldi (turmeric) me curcumin hota hai - zakhm (wound) jaldi bharta hai aur sharir me sujan kam hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Adrak (ginger) khaansi aur gale ke dard me aaram deta hai; chai me dalne se thand se bachav."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Lahsuna (garlic) khoon saaf karta hai; kali mirch pachan ________ hai.",
+     "a": "sudharti"
+    },
+    {
+     "q": "Sahi ya galat batao: Tulsi, pudina aur neem - ghar ke chhote doctor.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Lahsuna (garlic) khoon saaf karta hai; kali mirch pachan sudharti hai."
+  },
+  {
+   "type": "p",
+   "text": "Tulsi, pudina aur neem - ghar ke chhote doctor."
+  },
+  {
+   "type": "p",
+   "text": "Inka rojana istemaal khane ko swaad aur sehat dono deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Par dhyan rakho: dawa se zyada kuch nahi - bimari me doctor se milna zaroori hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Masala",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Haldi",
+     "zakhm, sujan"
+    ],
+    [
+     "Adrak",
+     "khaansi, gala"
+    ],
+    [
+     "Lahsuna",
+     "khoon saaf"
+    ],
+    [
+     "Tulsi",
+     "sardi, khaansi"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Haldi me kya hota hai?",
+    "Adrak kab madad karta hai?",
+    "Ghar ke 3 \"doctor\" paudhe likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kitchen pharmacy",
+   "text": "Apni rasoi me 5 masale dekho aur unke ek-ek fayde likho. Gaon/ghar ki dadi maa se bhi poochho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "masala",
+    "haldi",
+    "adrak",
+    "aayurved"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Haldi me kya hai?",
+       "options": [
+        "curcumin",
+        "sugar",
+        "salt"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khaansi me kaam aata hai?",
+       "options": [
+        "adrak",
+        "haldi",
+        "dalchini"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tulsi kis liye?",
+       "options": [
+        "sardi-khaansi",
+        "khoon",
+        "haddi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Kali mirch ka ek fayda likho.",
+       "a": "Pachan sudharna."
+      },
+      {
+       "q": "Bimari me kya karna chahiye?",
+       "a": "Doctor se milna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne ghar me use hone wale 5 masale aur unke fayde likho.",
+       "a": "Apne shabdon me likho: Bharat masalon ka desh hai - haldi, adrak, lahsun, kali mirch, dalchini aur elaichi. Haldi (turmeric) me curcumin hota hai - zakhm (wound) jaldi bharta hai aur sharir me sujan kam hoti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Masale khane ka swaad hi nahi, sehat bhi hain."
+  }
+ ]
+}

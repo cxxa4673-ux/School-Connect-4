@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 3,
+  "chapterTitle": "Colours Around Us",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Colours Around Us",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Colours Around Us (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Duniya me tarah-tarah ke rang (colours) hain."
+  },
+  {
+   "type": "p",
+   "text": "Laal, peela, neela, hara, kaala, safed - mukhya rang."
+  },
+  {
+   "type": "p",
+   "text": "Aakash neela, patta hara, suraj peela."
+  },
+  {
+   "type": "p",
+   "text": "Rang se cheezein alag-alag pehchante hain."
+  },
+  {
+   "type": "p",
+   "text": "Rang milane (mix) se naye rang bante hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rang",
+    "Cheez"
+   ],
+   "rows": [
+    [
+     "Laal",
+     "tamatar"
+    ],
+    [
+     "Peela",
+     "suraj"
+    ],
+    [
+     "Hara",
+     "patta"
+    ],
+    [
+     "Neela",
+     "aakash"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhara pasandida rang kaun sa?",
+    "Kaun sa rang kahan dikhta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Colour hunt",
+   "text": "Ghar me 5 rang dhoondo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "laal",
+    "peela",
+    "neela",
+    "hara"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Colours Around Us ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Duniya me tarah-tarah ke rang (colours) hain",
+        "Ye baat paath me nahi aati",
+        "Iska Colours Around Us se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Colours Around Us ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Laal, peela, neela, hara, kaala, safed - mukhya rang",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Colours Around Us ke bare me ek line likho.",
+       "a": "Duniya me tarah-tarah ke rang (colours) hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: laal"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Colours Around Us par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

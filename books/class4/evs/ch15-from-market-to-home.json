@@ -1,0 +1,164 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 15,
+  "chapterTitle": "From Market to Home",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "From Market to Home",
+ "blocks": [
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ 4 baje kisan sabzi mandi laata hai.",
+     "a": "Subah"
+    },
+    {
+     "q": "Sahi ya galat batao: Ghar pahunch kar sabzi dhokar pakayi jaati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "lead",
+   "text": "Sabzi mandi se ghar tak - kitne haath lagte hain!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Wahan ________ daam tay karte hain.",
+     "a": "aadhati"
+    },
+    {
+     "q": "Sahi ya galat batao: Phir hawker (feriwala) thela lekar gali-gali jaata hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Subah 4 baje kisan sabzi mandi laata hai. Wahan aadhati daam tay karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Phir hawker (feriwala) thela lekar gali-gali jaata hai. Kuch log khud mandi jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Ghar pahunch kar sabzi dhokar pakayi jaati hai. Kuch sabzi fridge me rakhi jaati hai, kuch sookhai jaati hai."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kisan -> mandi -> aadhati -> hawker -> ghar.",
+    "Sabzi jaldi kharab hoti hai, isliye thela roz chalta hai.",
+    "Aalu-pyaz zyada din chalte hain; paalak-tamatar jaldi kharab hote hain."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare ghar me sabzi kaun laata hai?",
+    "Mandi me kaam kab shuru hota hai?",
+    "Kaun si sabzi zyada din chalti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sabzi list",
+   "text": "Ek hafte ki sabzi ki list banao - kab kharidi, kitne daam, kitne din chali. Table banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mandi (market)",
+    "hawker (feriwala)",
+    "aadhati",
+    "sabzi (vegetable)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabzi mandi me kaam kab shuru hota hai?",
+       "options": [
+        "subah 4 baje",
+        "dopahar",
+        "raat 10 baje"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hawker kis cheez se sabzi bechta hai?",
+       "options": [
+        "thela",
+        "gaadi",
+        "train"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun si sabzi zyada din chalti hai?",
+       "options": [
+        "aalu-pyaz",
+        "paalak",
+        "tamatar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Sabzi ghar tak pahunchne ke kadam likho.",
+       "a": "Kisan -> mandi -> hawker -> ghar."
+      },
+      {
+       "q": "Sabzi taaza rakhne ke do tarike batao.",
+       "a": "Fridge me rakhna; sookha kar ke rakhna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Sabzi barbaad hone se bachane ke 3 tarike likho.",
+       "a": "Fridge, sookhana, achar/chatni banana."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sabzi barbaad mat karo - usme kisan ki mehnat hai."
+  }
+ ]
+}

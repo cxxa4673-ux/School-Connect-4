@@ -1,0 +1,176 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 17,
+  "chapterTitle": "Granny Granny Please Comb My Hair",
+  "level": "primary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Granny Granny Please Comb My Hair",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dadi ke haath ka pyaar - kanghi se bhi mehsoos hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Granny, Granny, please comb my hair -"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________, Granny, please comb my hair -",
+     "a": "Granny"
+    },
+    {
+     "q": "Sahi ya galat batao: Thank you, Granny, for all you do -",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "you always take such care."
+  },
+  {
+   "type": "p",
+   "text": "You put me on a stool in front,"
+  },
+  {
+   "type": "p",
+   "text": "and comb my hair from back to front."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: You put me on a stool in ________,",
+     "a": "front"
+    },
+    {
+     "q": "Sahi ya galat batao: you smile and say, \"You are my little tot.\"",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "You untangle every knot,"
+  },
+  {
+   "type": "p",
+   "text": "you smile and say, \"You are my little tot.\""
+  },
+  {
+   "type": "p",
+   "text": "Thank you, Granny, for all you do -"
+  },
+  {
+   "type": "p",
+   "text": "no one combs my hair like you!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachcha dadi se kya kehta hai?",
+    "Dadi kaise comb karti hai?",
+    "Dadi use kya kehti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thank your elder",
+   "text": "Aaj ghar me kisi bade ki ek madad karo - paani lana, chashma uthana, kitab laana. Kal class me batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "granny (dadi)",
+    "comb (kanghi)",
+    "untangle",
+    "care"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The child sits on a ___",
+       "options": [
+        "stool",
+        "chair",
+        "bed"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Granny combs the hair from ___",
+       "options": [
+        "back to front",
+        "top to bottom",
+        "left to right"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Granny calls the child ___",
+       "options": [
+        "my little tot",
+        "my dear",
+        "my doll"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "What does Granny do with the knots?",
+       "a": "She untangles them."
+      },
+      {
+       "q": "Why does the child thank Granny?",
+       "a": "For her love and care."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write four lines about your grandparent or an elder at home.",
+       "a": "Apne shabdon me likho: Granny, Granny, please comb my hair - you always take such care."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bade logon ki madad lo aur unko thank you bolo - ye unka pyaar hai."
+  }
+ ]
+}

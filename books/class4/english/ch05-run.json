@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "Run!",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Run!",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Daudo - hawa se pehle, apne sapno ki taraf!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Run in the ________, run in the noon,",
+     "a": "morning"
+    },
+    {
+     "q": "Sahi ya galat batao: the world is a hill and you are on top!",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Run in the morning, run in the noon,"
+  },
+  {
+   "type": "p",
+   "text": "run with the wind and the big silver moon."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: run with the wind and the big ________ moon.",
+     "a": "silver"
+    },
+    {
+     "q": "Sahi ya galat batao: Run with a smile, run in a race,",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Run on the sand, run on the grass,"
+  },
+  {
+   "type": "p",
+   "text": "run like a deer when the drums pass."
+  },
+  {
+   "type": "p",
+   "text": "Run with a smile, run in a race,"
+  },
+  {
+   "type": "p",
+   "text": "the world is a hill and you are on top!"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "noon - dopahar",
+    "wind - hawa",
+    "deer - hiran",
+    "race - daud"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kahan-kahan daudne ko kaha gaya hai?",
+    "Daudte samay muh par kya hona chahiye?",
+    "Khel-kood se kya faayda hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Run and count",
+   "text": "Roz subah 5 minute daud aur apni saans gino. Ek hafte tak likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "run",
+    "race",
+    "healthy",
+    "smile"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The poem asks us to run like a ___",
+       "options": [
+        "deer",
+        "frog",
+        "cat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We should run with a ___",
+       "options": [
+        "smile",
+        "bag",
+        "book"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Running keeps us ___",
+       "options": [
+        "healthy",
+        "lazy",
+        "sad"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "When does the poem ask us to run?",
+       "a": "In the morning and at noon."
+      },
+      {
+       "q": "What does running do for our body?",
+       "a": "It keeps us fit and strong."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write about a game you play that makes you run. 4 lines.",
+       "a": "Apne shabdon me likho: Run in the morning, run in the noon, run with the wind and the big silver moon."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Roz khelo aur daudo - sehat banati hai."
+  }
+ ]
+}

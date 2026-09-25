@@ -1,0 +1,125 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 21,
+  "chapterTitle": "Families Can Be Different",
+  "level": "primary"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Families Can Be Different",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kuch parivaar chhote, kuch bade - har parivaar khaas!"
+  },
+  {
+   "type": "p",
+   "text": "Kisi ghar me maa-papa aur ek bachcha, kisi me dadi-dada bhi, kisi me mama-mami, chacha-chachi. Har parivaar ka apna mel hota hai."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chhota parivaar: maa, papa, bachche.",
+    "Bada parivaar: dadi-dada, chacha-chachi, cousins.",
+    "Kuch bachche dada-dadi ke saath, kuch nani ke saath rehte hain.",
+    "Pyar aur sambhal hi parivaar ki pehchaan hai - kitne log hain, ye nahi."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare parivaar me kaun-kaun hain?",
+    "Bade parivaar ke do faayde batao.",
+    "Ghar ke sab log milkar kya karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Parivaar tree",
+   "text": "Kagaz par apna parivaar-vriksh banao (ped jaisa). Sabke naam likho aur har naam ke aage ek baat likho jo tumne unse seekhi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parivaar (family)",
+    "rishta (relation)",
+    "pyar (love)",
+    "milkar (together)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Parivaar ki pehchaan kya hai?",
+       "options": [
+        "pyar aur sambhal",
+        "kitne kamre",
+        "mehngi gaadi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bade parivaar me kaun-kaun ho sakte hain?",
+       "options": [
+        "dada-dadi, chacha-chachi",
+        "sirf dost",
+        "sirf maa-papa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kya har parivaar ek jaisa hota hai?",
+       "options": [
+        "nahi, alag-alag",
+        "haan, hamesha",
+        "kabhi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Chhota parivaar kaun kaun se log?",
+       "a": "Maa, papa aur bachche."
+      },
+      {
+       "q": "Parivaar me miljul kar kya karte hain?",
+       "a": "Khana khate, safai karte, tyohaar manate hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Apne parivaar ke kisi ek sadasya ke baare me 4 line likho.",
+       "a": "Apne shabdon me likho: Kisi ghar me maa-papa aur ek bachcha, kisi me dadi-dada bhi, kisi me mama-mami, chacha-chachi. Har parivaar ka apna mel hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Parivaar bada ya chhota ho - pyar se hi ghar chalta hai."
+  }
+ ]
+}

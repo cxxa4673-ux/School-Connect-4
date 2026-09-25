@@ -1,0 +1,305 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 8,
+  "chapterTitle": "Building Blocks in Economics: The Problem of Choice",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Building Blocks in Economics: The Problem of Choice",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Zaroorat anant, srot simit - isliye chunna padta hai!"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "p",
+   "text": "Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: ________ wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain.",
+     "a": "Arthashastra"
+    },
+    {
+     "q": "Table dekhkar batao: Kya utpadan karein ka udaharan kya hai?",
+     "a": "gehoon ya karkhana"
+    },
+    {
+     "q": "Sahi ya galat batao: Kar (tax), subsidy aur yojnaon se sarkar samajik nyay laati hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti."
+  },
+  {
+   "type": "p",
+   "text": "Avsar lagat (opportunity cost): ek cheez chunne par doosri chhodni padti hai - us chhode hue ka maan."
+  },
+  {
+   "type": "p",
+   "text": "Teen bade sawaal: kya utpadan karein? kaise utpadan karein? kiske liye utpadan karein?"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Simit srot (scarcity) hi ________ ki jad hai - isliye har cheez nahi mil sakti.",
+     "a": "arthashastra"
+    },
+    {
+     "q": "Sahi ya galat batao: Sankalan (budget) se parivar apna paisa baantta hai - yahi chhota arthashastra hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Arthik vyavastha ke prakar: bazaar (market) vyavastha, kendriya niyojit (planned) aur mishrit (mixed) - Bharat mixed hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me mishrit vyavastha hai - sarkar aur niji kshetra dono kaam karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Sankalan (budget) se parivar apna paisa baantta hai - yahi chhota arthashastra hai."
+  },
+  {
+   "type": "p",
+   "text": "Kar (tax), subsidy aur yojnaon se sarkar samajik nyay laati hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sawaal",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Kya utpadan karein",
+     "gehoon ya karkhana"
+    ],
+    [
+     "Kaise utpadan karein",
+     "mashin ya mazdoor"
+    ],
+    [
+     "Kiske liye",
+     "sabke liye ya amiron ke liye"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Simit srot ka matlab kya hai?",
+    "Avsar lagat kya hai?",
+    "Bharat ki arthik vyavastha kaun si hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Spend wisely",
+   "text": "Maan lo tumhe 200 rupaye mile. 5 cheezein chuno aur likho ki kaun si chhodi aur kyun (opportunity cost)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "arthashastra",
+    "simit srot",
+    "avsar lagat",
+    "mishrit vyavastha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Arthashastra ki jad?",
+       "options": [
+        "simit srot",
+        "paisa",
+        "kar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat ki vyavastha?",
+       "options": [
+        "mishrit",
+        "bazaar",
+        "niyojit"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chhodi hui cheez ka maan?",
+       "options": [
+        "avsar lagat",
+        "mirgi",
+        "subsidy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kya utpadan karein - yeh?",
+       "options": [
+        "mukhya sawaal",
+        "gair-zaroori",
+        "kar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain.\nKaaran (R): Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti.",
+       "a": "a - Paath kehta hai: Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti.\nKaaran (R): Kar (tax), subsidy aur yojnaon se sarkar samajik nyay laati hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Avsar lagat (opportunity cost): ek cheez chunne par doosri chhodni padti hai - us chhode hue ka maan.\nKaaran (R): Arthik vyavastha ke prakar: bazaar (market) vyavastha, kendriya niyojit (planned) aur mishrit (mixed) - Bharat mixed hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Subsidy kya hai?",
+       "a": "Sarkar ki madad (ghati daam par)."
+      },
+      {
+       "q": "Mixed economy ka matlab?",
+       "a": "Sarkar aur niji kshetra dono saath."
+      }
+     ]
+    },
+    {
+     "name": "E. Sankhyatmak prashn (2-3 ank)",
+     "type": "num",
+     "items": [
+      {
+       "q": "Ek parivar ka budget banao (3000 rupaye) aur batao kya chhoda aur kyun.",
+       "a": "Apne shabdon me likho: Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain. Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Teen mukhya arthik sawaal likho aur udaharan do.",
+       "a": "Kya-kaise-kiske liye utpadan."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Building Blocks in Economics: The Problem of Choice",
+       "passage": "Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain. Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti.",
+       "parts": [
+        {
+         "q": "Passage me aaye \"arthashastra\" shabd ka arth apne shabdon me likho.",
+         "a": "Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kar (tax), subsidy aur yojnaon se sarkar samajik nyay laati hai.",
+         "a": "Kar (tax), subsidy aur yojnaon se sarkar samajik nyay laati hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Kya utpadan karein ke liye kya diya gaya hai?",
+         "a": "gehoon ya karkhana"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chunav karna hi economics hai - kyunki srot simit hai."
+  }
+ ]
+}

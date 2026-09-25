@@ -1,0 +1,197 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "Say the Right Thing (Unit 2)",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Say the Right Thing (Unit 2)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sahi waqt par sahi baat - ye bhi ek hunar hai!"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: \"You ________ lose things!\" said Sonu.",
+     "a": "always"
+    },
+    {
+     "q": "Table dekhkar batao: Dost ki galti ka kaisa jawaab sahi kya hai?",
+     "a": "aaram se samjhao"
+    },
+    {
+     "q": "Sahi ya galat batao: Sonu learnt that words can hurt like stones, or heal like medicine - we choose.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "Sonu was clever but spoke quickly. One day his friend Meena lost her new notebook."
+  },
+  {
+   "type": "p",
+   "text": "\"You always lose things!\" said Sonu. Meena began to cry."
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: His grandmother said, \"Truth is important, but ________ is too.",
+     "a": "kindness"
+    },
+    {
+     "q": "Sahi ya galat batao: The boy smiled and became his friend.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "p",
+   "text": "His grandmother said, \"Truth is important, but kindness is too. Say the right thing in the right way.\""
+  },
+  {
+   "type": "p",
+   "text": "Next week a boy in class could not answer a question. Some children laughed. Sonu said, \"I did not know that last year either. Shall I explain?\""
+  },
+  {
+   "type": "p",
+   "text": "The boy smiled and became his friend."
+  },
+  {
+   "type": "p",
+   "text": "Sonu learnt that words can hurt like stones, or heal like medicine - we choose."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Situation",
+    "Kaisa jawaab sahi"
+   ],
+   "rows": [
+    [
+     "Dost ki galti",
+     "aaram se samjhao"
+    ],
+    [
+     "Kisi ka mazak bane",
+     "mazak me shaamil na ho"
+    ],
+    [
+     "Bhool chuk",
+     "maaf karo"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sonu ne pehle kya galti ki?",
+    "Dadi ne kya samjhaya?",
+    "Sahi baat sahi tarike se kaise bolein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kind words",
+   "text": "Is hafte 5 baar kisi ki madad karne wale shabd bolo (jaise \"main tumhari madad kar sakta hoon\"). Likho kya hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kindness",
+    "tact",
+    "hurt",
+    "heal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sonu was clever but spoke ___",
+       "options": [
+        "too quickly",
+        "too softly",
+        "too late"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Grandmother said truth and ___ both matter.",
+       "options": [
+        "kindness",
+        "speed",
+        "loudness"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sonu offered to ___ the boy.",
+       "options": [
+        "explain",
+        "punish",
+        "avoid"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "type": "short",
+     "items": [
+      {
+       "q": "Why did Meena cry?",
+       "a": "Sonu blamed her rudely for losing the notebook."
+      },
+      {
+       "q": "What did Sonu learn?",
+       "a": "To speak kindly and helpfully."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "type": "long",
+     "items": [
+      {
+       "q": "Write 4 lines on \"Words can heal or hurt.\"",
+       "a": "Apne shabdon me likho: Sonu was clever but spoke quickly. One day his friend Meena lost her new notebook. \"You always lose things!\" said Sonu. Meena began to cry."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sach bolo - par pyaar se."
+  }
+ ]
+}
