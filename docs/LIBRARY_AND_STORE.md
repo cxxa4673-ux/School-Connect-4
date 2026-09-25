@@ -45,6 +45,20 @@ hai). Tab role-allow-list se bandha hai: `ncert` view jinke paas hai (student,
 teacher, institution admin) unhe dikhta hai; **parents** ko nahi (unke paas
 Library page hi nahi, aur unka profile bhi top bar me hai).
 
+### Shelves — jo zyada use hoti hai wo pehle
+
+Study aur Library dono me shelf chips ek hi row me hoti hain (All · Books · Guides ·
+Notes · Concept Maps · Formula Sheets · Practice · Revision Papers) aur har student
+ka kaam alag hota hai. Isliye chip ka apna tap-count per account yaad rakhte hain
+aur row usi hisaab se sajti hai: `All` hamesha pehla (wo reset hai), uske baad
+sabse zyada use wali shelf, barabar hone par purana order (row naache nahi).
+
+- Yaaddasht: `sc_shelf_usage_v1::<userId>` (device + account dono). Demo/anon ke
+  liye `::anon`. Storage band ho to page chalta rehta hai, bas order default.
+- Dono page **ek hi** key use karte hain, isliye Study me kholi shelf Library me
+  bhi aage hoti hai.
+- Chip par hover title: "Revision Papers — tumne 3 baar khola, isliye aage hai".
+
 ## Material ka shape
 
 `ResourceItem` (src/types.ts) — Library/Store ke liye ye extra fields:
@@ -162,6 +176,7 @@ yahi dikhata hai).
 | `src/lib/libraryScope.ts` | class/subject/chapter + school scoping + shelves |
 | `src/lib/storeScope.ts` | store listing rules, filters, publish checklist |
 | `src/lib/libraryFocus.ts` | "Library me kholo" hand-off |
+| `src/lib/shelfUsage.ts` | shelf chips ki per-account yaaddasht + ordering |
 | `src/components/layout/MobileBottomNavigation.tsx` | mobile bottom bar (Library tab, role-gated) |
 | `src/services/storeService.ts` | order, entitlement, rating, earning, payout |
 | `src/services/payments/` | gateway contract + registry + manual + Razorpay |

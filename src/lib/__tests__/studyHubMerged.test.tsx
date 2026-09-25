@@ -49,6 +49,8 @@ vi.mock('../../services/storeService', async (importOriginal) => {
 import { StudyHub } from '../../components/study/StudyHub';
 
 beforeEach(() => {
+  // Shelf chips ki yaaddasht test ke beech leak na ho.
+  localStorage.clear();
   state.marketplaceItems = [];
   state.currentUser = { ...state.currentUser, purchasedItems: [] };
   state.loadOrders = vi.fn(() => []);
@@ -82,6 +84,52 @@ describe('merged Study page', () => {
     const dialog = screen.getByRole('dialog', { name: /Ray Optics: NCERT-to-JEE Study Guide/i });
     expect(within(dialog).getByText('Start with the sign convention')).toBeTruthy();
     expect(within(dialog).getByText(/Critical angle is defined only/i)).toBeTruthy();
+  });
+
+  it('tabs (Explore | Meri Study) exactly beech me hain — search unke baad', () => {
+    const { container } = render(<StudyHub />);
+    const explore = screen.getByRole('button', { name: 'Explore' });
+    const tabsRow = explore.parentElement as HTMLElement;
+    const search = container.querySelector('input[aria-label="Study material me dhoondo"]')!;
+
+    // Tabs ke dono taraf barabar jagah: pehla grid column spacer hai aur usme
+    // kuch nahi hota, search teesre (aakhri) column me chala jata hai.
+    expect(tabsRow.className).toContain('mx-auto');
+    expect(tabsRow.parentElement!.className).toContain('grid-cols-[1fr_auto_1fr]');
+    const spacer = container.querySelector('[aria-hidden="true"]')!;
+    expect(spacer.textContent).toBe('');
+    expect(spacer.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(tabsRow.contains(search)).toBe(false);
+  });
+
+  it('jo shelf zyada use hui wo `All` ke turant baad dikhti hai', () => {
+    localStorage.clear();
+    const { container } = render(<StudyHub />);
+    const row = container.querySelector('.custom-scrollbar')!;
+    const order = () =>
+      Array.from(row.querySelectorAll('button[data-shelf]')).map((b) =>
+        b.getAttribute('data-shelf'),
+      );
+
+    // Shuruaat me default (canonical) order.
+    expect(order().slice(0, 3)).toEqual(['All', 'Books', 'Guides']);
+
+    // 3 tap Revision Papers par, 1 tap Notes par -> yaaddasht ban gayi.
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Notes/ }));
+    expect(order().slice(0, 3)).toEqual(['All', 'Revision Papers', 'Notes']);
+
+    // Dobara mount (naya page open) par bhi wahi order — yaaddasht rehti hai.
+    cleanup();
+    const again = render(<StudyHub />);
+    const rowAgain = again.container.querySelector('.custom-scrollbar')!;
+    expect(
+      Array.from(rowAgain.querySelectorAll('button[data-shelf]')).map((b) =>
+        b.getAttribute('data-shelf'),
+      ).slice(0, 3),
+    ).toEqual(['All', 'Revision Papers', 'Notes']);
   });
 
   it('shelves aur subject filter chalte hain (Concept Maps → Guides → Notes + Biology)', () => {

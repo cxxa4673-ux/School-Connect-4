@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import React from 'react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PreparationProvider } from '../../../context/PreparationContext';
 import { Library } from '../Library';
@@ -60,6 +60,8 @@ const mount = () =>
 
 describe('Library page', () => {
   beforeEach(() => {
+    // Shelf chips ki yaaddasht test ke beech leak na ho.
+    localStorage.clear();
     state.currentUser = {
       id: 'student-a',
       name: 'A',
@@ -284,5 +286,87 @@ describe('Library page', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete Naya naam' }));
     expect(state.marketplaceItems.find((i) => i.id === 'mine')).toBeUndefined();
+  });
+});
+
+/**
+ * "Jo button zyada use hota hai wo pehle dikhe" — Library ke shelf chips bhi
+ * wahi yaaddasht use karte hain jo Study page karta hai (ek hi key, per
+ * account), isliye dono page ek jaise sajte hain.
+ */
+describe('Library shelves — zyada use wali shelf pehle', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    state.currentUser = {
+      id: 'student-a',
+      name: 'A',
+      role: 'student',
+      standardClass: 'Class 12',
+      institutionId: '',
+    };
+    state.marketplaceItems = [
+      item({
+        id: 'practice',
+        title: 'Ray Optics Practice Set',
+        contentType: 'Practice Set',
+        subject: 'Physics',
+        classLevel: 'Class 12',
+        chapter: 'Ray Optics and Optical Instruments',
+        audience: 'global',
+      }),
+      item({
+        id: 'notes',
+        title: 'Ray Optics Notes',
+        contentType: 'Notes',
+        subject: 'Physics',
+        classLevel: 'Class 12',
+        chapter: 'Ray Optics and Optical Instruments',
+        audience: 'global',
+      }),
+    ];
+  });
+  afterEach(cleanup);
+
+  const shelfOrder = (root: HTMLElement) =>
+    Array.from(root.querySelectorAll('button[data-shelf]')).map((b) =>
+      b.getAttribute('data-shelf'),
+    );
+
+  const openSchoolLibrary = () => {
+    const view = mount();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library' }));
+    return view;
+  };
+
+  it('default order canonical hai, `All` hamesha pehla', () => {
+    const { container } = openSchoolLibrary();
+    expect(shelfOrder(container)[0]).toBe('All');
+    expect(shelfOrder(container)[1]).toBe('Books');
+  });
+
+  it('tap karne par wahi shelf `All` ke baad aa jati hai aur rehti hai', () => {
+    const { container } = openSchoolLibrary();
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    expect(shelfOrder(container).slice(0, 2)).toEqual(['All', 'Revision Papers']);
+    expect(
+      within(container).getByTitle(/Revision Papers — tumne 2 baar khola/),
+    ).toBeTruthy();
+
+    // Naya mount = wahi order (per-account yaaddasht).
+    cleanup();
+    const again = openSchoolLibrary();
+    expect(shelfOrder(again.container).slice(0, 2)).toEqual(['All', 'Revision Papers']);
+  });
+
+  it('dusre account ka hisaab alag — uske liye purana order', () => {
+    const { container } = openSchoolLibrary();
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    expect(shelfOrder(container).slice(0, 2)).toEqual(['All', 'Revision Papers']);
+
+    cleanup();
+    state.currentUser = { ...state.currentUser, id: 'student-b' };
+    const other = openSchoolLibrary();
+    expect(shelfOrder(other.container).slice(0, 2)).toEqual(['All', 'Books']);
   });
 });

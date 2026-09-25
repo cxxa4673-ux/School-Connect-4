@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { NCERTHub } from './NCERTHub';
 import { takeLibraryFocus } from '../../lib/libraryFocus';
+import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { LibraryManage } from './LibraryManage';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
@@ -152,6 +153,10 @@ type SchoolLibraryProps = {
 };
 
 const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) => {
+  // `user` yahan sirf role/class ka slice hai — usage ka hisaab poore account
+  // (id) par hota hai, isliye context se lete hain.
+  const { currentUser } = useApp();
+  const accountId = currentUser?.id;
   const classOptions = useMemo(() => libraryClassesFor(user), [user]);
   const [classLevel, setClassLevel] = useState<number>(
     initial && classOptions.some((c) => c.value === initial.classLevel)
@@ -163,6 +168,8 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
   );
   const [chapter, setChapter] = useState<string>(initial?.chapter || '');
   const [shelf, setShelf] = useState<LibraryShelf>('All');
+  // Jo shelf zyada use hoti hai wo pehle (per account, Study page ke saath shared).
+  const [usageTick, setUsageTick] = useState(0);
   const [selected, setSelected] = useState<ResourceItem | null>(null);
 
   const allowed = useMemo(() => visibleLibraryItems(items, user), [items, user]);
@@ -176,13 +183,19 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
     return chapter ? cls.filter((i) => (i.chapter || '').trim() === chapter) : cls;
   }, [allowed, classLevel, subject, chapter]);
 
+  // Usage pehle padho (usageTick = naya tap), phir uske hisaab se row sajai.
+  const shelfUsage = useMemo(
+    () => readShelfUsage(accountId),
+    [accountId, usageTick],
+  );
+
   const shelves = useMemo(() => {
-    const counts = LIBRARY_SHELVES.map((s) => ({
+    const ordered = orderShelvesByUsage(LIBRARY_SHELVES, shelfUsage);
+    return ordered.map((s) => ({
       shelf: s,
       count: forScope.filter((i) => itemMatchesShelf(i, s)).length,
     }));
-    return counts;
-  }, [forScope]);
+  }, [forScope, shelfUsage]);
 
   const visible = useMemo(
     () => forScope.filter((i) => itemMatchesShelf(i, shelf)),
@@ -299,7 +312,19 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
           <button
             key={s}
             type="button"
-            onClick={() => setShelf(s)}
+            data-shelf={s}
+            title={
+              s === 'All' || !shelfUsage[s]
+                ? s
+                : `${s} — tumne ${shelfUsage[s]} baar khola, isliye aage hai`
+            }
+            onClick={() => {
+              setShelf(s);
+              if (s !== 'All') {
+                recordShelfUse(accountId, s);
+                setUsageTick((n) => n + 1);
+              }
+            }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 ${
               shelf === s
                 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'

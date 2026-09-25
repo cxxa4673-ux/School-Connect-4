@@ -5,6 +5,7 @@ import type { ResourceItem, SubjectName } from '../../types';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { contentUrlFor } from '../../services/storeService';
 import { itemMatchesShelf, LIBRARY_SHELVES, visibleLibraryItems } from '../../lib/libraryScope';
+import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { storeBadge } from '../../lib/storeScope';
 import { loadOrders } from '../../services/storeService';
 import { entitledItemIds } from '../../services/storeService';
@@ -62,9 +63,18 @@ export const StudyHub: React.FC = () => {
   const [shelf, setShelf] = useState<string>('All');
   const [subject, setSubject] = useState<SubjectName | 'All'>('All');
   const [query, setQuery] = useState('');
+  // Shelf chips ka apna hisaab: jo zyada use hota hai wo pehle (per account).
+  const [usageTick, setUsageTick] = useState(0);
   const [openItem, setOpenItem] = useState<StudyItem | null>(null);
   const [openFileNote, setOpenFileNote] = useState('');
   const [ownedIds, setOwnedIds] = useState<string[]>([]);
+
+  const shelfUsage = useMemo(
+    () => readShelfUsage(currentUser?.id),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [currentUser?.id, usageTick],
+  );
+  const shelves = useMemo(() => orderShelvesByUsage(LIBRARY_SHELVES, shelfUsage), [shelfUsage]);
 
   // Meri Study = student ne jo liya/kharida (Book Store orders + purchasedItems).
   useEffect(() => {
@@ -197,8 +207,15 @@ export const StudyHub: React.FC = () => {
 
       {/* ------------------------------------------------- tabs + filters */}
       <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          <div className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700">
+        {/* Tabs (Explore | Meri Study) exactly beech me — 3-column grid par
+            pehla column sirf spacer hai aur search aakhri me, isliye tabs
+            screen ke centre par hi rehte hain (dono side barabar jagah). */}
+        <div className="flex flex-col sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center gap-3">
+          <div
+            aria-hidden="true"
+            className="hidden sm:block order-3 sm:order-1"
+          />
+          <div className="order-1 sm:order-2 mx-auto flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700">
             {(
               [
                 ['explore', 'Explore'],
@@ -219,7 +236,7 @@ export const StudyHub: React.FC = () => {
             ))}
           </div>
 
-          <div className="relative sm:ml-auto w-full sm:w-72">
+          <div className="relative order-2 sm:order-3 w-full sm:w-72 sm:justify-self-end">
             <Search
               className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
               aria-hidden="true"
@@ -239,13 +256,26 @@ export const StudyHub: React.FC = () => {
           <>
             {/* Shelves — wahi jo Library me hain */}
             <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
-              {LIBRARY_SHELVES.map((s) => {
+              {shelves.map((s) => {
                 const count = allItems.filter((i) => itemMatchesShelf(i, s)).length;
                 return (
                   <button
                     key={s}
                     type="button"
-                    onClick={() => setShelf(s)}
+                    data-shelf={s}
+                    title={
+                      s === 'All' || !shelfUsage[s]
+                        ? s
+                        : `${s} — tumne ${shelfUsage[s]} baar khola, isliye aage hai`
+                    }
+                    onClick={() => {
+                      setShelf(s);
+                      // Jo chip chala wo aage aa jaye — agli baar pehle wahi.
+                      if (s !== 'All') {
+                        recordShelfUse(currentUser?.id, s);
+                        setUsageTick((n) => n + 1);
+                      }
+                    }}
                     aria-pressed={shelf === s}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold border whitespace-nowrap transition ${
                       shelf === s
