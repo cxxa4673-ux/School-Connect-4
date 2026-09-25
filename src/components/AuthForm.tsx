@@ -11,6 +11,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { useOptionalApp } from '../context/AppContext';
+import { readPhoneChallenge } from '../lib/phoneOtpPending';
 import {
   AuthError,
   isPhoneOtpUsable,
@@ -100,10 +101,15 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
   const [name, setName] = useState('');
   const [signupRole, setSignupRole] = useState<UserRole>('student');
   const [signupExam, setSignupExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
-  const [phoneNumber, setPhoneNumber] = useState('');
+  // A code may already be on its way in this tab (see lib/phoneOtpPending): the
+  // visitor left the browser to read the SMS and the page reloaded under them.
+  // Coming back must not mean "type your number again and wait for a second SMS"
+  // while the first code is still valid.
+  const [restoredChallenge] = useState(() => readPhoneChallenge());
+  const [phoneNumber, setPhoneNumber] = useState(restoredChallenge?.phone || '');
   const [otpCode, setOtpCode] = useState('');
-  const [otpSent, setOtpSent] = useState(false);
-  const [sentTo, setSentTo] = useState('');
+  const [otpSent, setOtpSent] = useState(Boolean(restoredChallenge));
+  const [sentTo, setSentTo] = useState(restoredChallenge?.phone || '');
 
   // Email confirmation step (mandatory before any session exists)
   const [confirmFor, setConfirmFor] = useState<string | null>(null);
@@ -695,7 +701,8 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                   placeholder="123456"
                 />
                 <p className="text-[11px] text-slate-500 mt-1.5">
-                  Sent to <span className="text-slate-300">{sentTo}</span>. Codes expire in ~5 minutes.
+                  Sent to <span className="text-slate-300">{sentTo}</span>. Codes expire in ~5 minutes —{' '}
+                  if you already have one, enter it here.
                 </p>
               </div>
               <button
