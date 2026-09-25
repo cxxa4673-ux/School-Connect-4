@@ -46,7 +46,30 @@ Guard rails (tests pin karte hain):
 - code ek baar chalta hai, 20 min valid, 45s resend cooldown, 5 galat attempt;
 - production me dev code **kabhi** return nahi hota (`shouldExposeDevOtp`).
 
-### 1.2 Purane address ka notice
+### 1.2 Doosra signup darwaza bhi same mailer par (standalone card)
+
+App me signup ke **do** form hain: default dark card (`AuthCard`) aur opt-in
+standalone card (`?auth=standalone`, plus in-app re-auth modal). Dono ko same
+server code flow par laaya gaya — `signUpWithEmail()` bhi ab
+`/api/auth/send-signup-otp` se code mangata hai aur confirm screen par sach likhta
+hai (`devOtp` → code screen par hai, `otpMail: 'none'` → dobara bhejne ka message,
+warna \"code raaste me hai\"). Pehle sirf pehla form theek hua tha, isliye
+\"ek jagah chalta hai, doosri jagah mail hi nahi aata\" jaisa lag sakta tha.
+
+### 1.3 Serverless cold start par bhi sahi code \"invalid\" nahi lagta
+
+`REDIS_URL` ke bina code record ek instance ki memory me hota hai, aur Vercel
+alag-alag instance par bhej sakta hai — matlab *verify* karne wali request us code
+ko dhoondh hi nahi paati jo mint karne wali request ne banaya tha. Ab:
+
+- record na mile to `confirm-signup-otp` seedha Supabase se poochta hai (jab
+  Supabase ke mailer ne code bheja tha, wahi us code ka sach jaanta hai) — sahi
+  code par \"invalid or expired\" wala jhooth nahi milta;
+- device par park ki hui identity (`sc_pending_signup`) confirm request ke saath
+  jaati hai, to record miss hone par bhi naam/role account par stamp ho jaate hain;
+- `REDIS_URL` phir bhi **poora** fix hai (shared store + shared rate limits) — §2.4.
+
+### 1.4 Purane address ka notice
 
 `src/components/auth/DeploymentNotice.tsx` — sirf tab dikhta hai jab boot probe ko
 app ke config endpoint se **404** mila ho (matlab is host par backend hi nahi).
@@ -112,6 +135,12 @@ Vercel par kai instances chalte hain. `REDIS_URL` (Upstash free tier) ke bina ek
 instance ka banaya code doosre instance par "invalid" lag sakta hai — kabhi-kabhi,
 jo debug karna sabse mushkil bug hai. Set karke redeploy.
 
+Ab bina `REDIS_URL` bhi Supabase-delivered code bach jaata hai (§1.3), lekin
+**apne mailer** (`EMAIL_API_KEY`) wala code cross-instance verify nahi ho sakta —
+aur rate limits bhi per-instance rehte hain. Isliye: email key ke saath-saath
+`REDIS_URL` bhi lagayein, dono milkar "kabhi chalta hai, kabhi nahi" ko poora
+khatam karte hain.
+
 ---
 
 ## 3. Verify kaise karein (2 minute, bina user ko pareshan kiye)
@@ -137,6 +166,13 @@ jo debug karna sabse mushkil bug hai. Set karke redeploy.
   fallbacks, resend routing (11 tests)
 - `src/lib/__tests__/deploymentNotice.test.tsx` — notice sirf backend-missing par,
   sahi link, koi dev leak nahi (5 tests)
+
+Auth subset (12 files: bugSweep, signupCodeRouting, duplicateSignup, pendingIdentity,
+emailOtpDeliveryRouting, smsDeadEnd, googleRedirectFallback, authDiagnostics, appUrl,
+devTextHidden, deploymentNotice, signupOtp) = **182 pass / 1 fail**, aur wo 1 fail
+`devTextHidden` ka pehle se maujood `[demo-talk]` sweep hai (4 offenders, alag files).
+Poora suite: **1730 pass / 5 fail** — sabhi 5 pehle se the (3 × `studyRepositoryView`,
+1 × `authPersistence`, 1 × wahi sweep), auth se koi taalluq nahi.
 
 Purane pins jo isi behaviour ko pakde rakhte hain:
 `emailOtpDeliveryRouting.test.ts`, `duplicateSignup.test.ts`, `pendingIdentity.test.ts`,
