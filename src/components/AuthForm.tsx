@@ -233,7 +233,10 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                 : 'Account created. A 6-digit code is on its way to your email — enter it below to unlock your dashboard.'
           );
         } else {
-          finish(data.profile, 'Signup successful! Please check your email for confirmation link.');
+          // Reached only when the account is live straight away (confirmation
+          // disabled): telling the visitor to look for a confirmation link they
+          // do not need sent them looking for a mail that does not exist.
+          finish(data.profile, 'Signup successful — welcome to School-Connect!');
         }
       }
     } catch (err) {
