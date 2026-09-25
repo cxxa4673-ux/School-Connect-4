@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ResourceItem, SubjectName } from '../../types';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
+import { contentUrlFor } from '../../services/storeService';
 import {
   isLibraryStaff,
   itemMatchesShelf,
@@ -189,6 +190,18 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
   );
 
   const [managing, setManaging] = useState(false);
+  // Private (paid/school) material ka link listing me nahi hota — kholne par
+  // RLS-check hone wale table se aata hai.
+  const [fileNote, setFileNote] = useState('');
+  const openMaterialFile = async (item: ResourceItem) => {
+    const url = await contentUrlFor(item);
+    if (!url) {
+      setFileNote('Is material ka koi file/link attached nahi hai.');
+      return;
+    }
+    setFileNote('');
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
   const staff = isLibraryStaff(user);
 
   return (
@@ -345,7 +358,12 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
       {selected && (
         <ItemSheet
           item={selected}
-          onClose={() => setSelected(null)}
+          onClose={() => {
+            setSelected(null);
+            setFileNote('');
+          }}
+          onOpenFile={openMaterialFile}
+          fileNote={fileNote}
           canManage={isLibraryStaff(user) && selected.authorId === (user as { id?: string }).id}
         />
       )}
@@ -356,8 +374,10 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
 const ItemSheet: React.FC<{
   item: ResourceItem;
   onClose: () => void;
+  onOpenFile: (item: ResourceItem) => void | Promise<void>;
+  fileNote: string;
   canManage: boolean;
-}> = ({ item, onClose }) => (
+}> = ({ item, onClose, onOpenFile, fileNote }) => (
   <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
     <div className="w-full sm:max-w-2xl max-h-[85vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-slate-700 bg-slate-900 text-white p-5 animate-[fadeIn_0.2s_ease-out]">
       <div className="flex items-start justify-between gap-3">
@@ -425,18 +445,16 @@ const ItemSheet: React.FC<{
       )}
 
       <div className="mt-5 flex items-center gap-2">
-        {item.url ? (
-          <a
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 text-xs font-bold hover:bg-emerald-400 transition"
-          >
-            <ExternalLink className="w-3.5 h-3.5" /> Open material ↗
-          </a>
-        ) : (
-          <span className="text-[11px] text-slate-500">
-            Is material ka koi file/link attached nahi hai.
+        <button
+          type="button"
+          onClick={() => void onOpenFile(item)}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 text-xs font-bold hover:bg-emerald-400 transition"
+        >
+          <ExternalLink className="w-3.5 h-3.5" /> Open material ↗
+        </button>
+        {fileNote && (
+          <span role="status" className="text-[11px] text-amber-300">
+            {fileNote}
           </span>
         )}
         <button

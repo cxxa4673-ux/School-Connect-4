@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import type { ResourceItem, SubjectName } from '../../types';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
+import { contentUrlFor } from '../../services/storeService';
 import { itemMatchesShelf, LIBRARY_SHELVES, visibleLibraryItems } from '../../lib/libraryScope';
 import { storeBadge } from '../../lib/storeScope';
 import { loadOrders } from '../../services/storeService';
@@ -62,6 +63,7 @@ export const StudyHub: React.FC = () => {
   const [subject, setSubject] = useState<SubjectName | 'All'>('All');
   const [query, setQuery] = useState('');
   const [openItem, setOpenItem] = useState<StudyItem | null>(null);
+  const [openFileNote, setOpenFileNote] = useState('');
   const [ownedIds, setOwnedIds] = useState<string[]>([]);
 
   // Meri Study = student ne jo liya/kharida (Book Store orders + purchasedItems).
@@ -125,6 +127,21 @@ export const StudyHub: React.FC = () => {
 
   const openGuide = (item: StudyItem) => {
     setOpenItem(item);
+    setOpenFileNote('');
+  };
+
+  /**
+   * File kholo — paid/school material ka link private table me rehta hai (RLS
+   * sirf kharidne wale ko deta hai), isliye seedha `item.url` par bharosa
+   * nahi karte.
+   */
+  const openFile = async (item: StudyItem) => {
+    const url = await contentUrlFor(item);
+    if (!url) {
+      setOpenFileNote('Is material ka file link abhi nahi hai — author se poocho.');
+      return;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -470,24 +487,31 @@ export const StudyHub: React.FC = () => {
                   <Sparkles className="w-4 h-4" aria-hidden="true" />
                   Practice with Connect AI
                 </button>
-                {openItem.url && (
-                  <a
-                    href={openItem.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                {(openItem.url || ownedIds.includes(openItem.id)) && (
+                  <button
+                    type="button"
+                    onClick={() => void openFile(openItem)}
                     className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1.5"
                   >
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     PDF / file kholo ↗
-                  </a>
+                  </button>
                 )}
                 <button
                   type="button"
-                  onClick={() => setOpenItem(null)}
+                  onClick={() => {
+                    setOpenItem(null);
+                    setOpenFileNote('');
+                  }}
                   className="sm:ml-auto px-4 py-2 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-xs font-medium transition"
                 >
                   Band karo
                 </button>
+                {openFileNote && (
+                  <p role="status" className="text-[11px] text-amber-300">
+                    {openFileNote}
+                  </p>
+                )}
               </div>
             </motion.div>
           </motion.div>

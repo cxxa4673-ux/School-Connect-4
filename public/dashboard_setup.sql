@@ -5851,6 +5851,85 @@ CREATE TRIGGER trg_store_reviews_sync
   AFTER INSERT OR UPDATE OR DELETE ON store_reviews
   FOR EACH ROW EXECUTE FUNCTION sc_sync_item_rating();
 
+-- ---------------------------------------------------------------------------
+-- PAID/SCHOOL CONTENT (2026-09-25) — file ka asli URL yahan rehta hai.
+--
+-- Pehle paid book ka PDF link `marketplace_items.url` me tha, aur wo row har
+-- signed-in user ko dikhti hai (store catalog) — matlab bina kharide bhi link
+-- mil jata tha. Ab paid material ka URL is table me hai, aur RLS sirf unhe
+-- deta hai jinhone kharida, ya jinka wo material hai, ya us school ka ho.
+-- FREE items ka URL listing me hi rehta hai (use chhupane ka koi matlab nahi).
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS store_content (
+  item_id text PRIMARY KEY,
+  url text NOT NULL,
+  updated_at timestamptz DEFAULT now()
+);
+
+ALTER TABLE store_content ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "sc_select_entitled" ON store_content;
+CREATE POLICY "sc_select_entitled" ON store_content FOR SELECT
+  TO authenticated USING (
+    -- Kharidne wala (paise de chuka)
+    EXISTS (
+      SELECT 1 FROM store_orders o
+      WHERE o.item_id = store_content.item_id
+        AND o.buyer_id = auth.uid()::text
+        AND o.status = 'paid'
+    )
+    -- Ya material jiska hai (author / seller)
+    OR EXISTS (
+      SELECT 1 FROM marketplace_items m
+      WHERE m.id = store_content.item_id
+        AND (m.author_id = auth.uid()::text OR m.seller_id = auth.uid()::text)
+    )
+    -- Ya us school ka (school-scoped material)
+    OR EXISTS (
+      SELECT 1 FROM marketplace_items m
+      WHERE m.id = store_content.item_id
+        AND m.audience = 'school'
+        AND m.school_id IS NOT NULL
+        AND m.school_id = (SELECT p.institution_id FROM profiles p WHERE p.id = auth.uid()::text)
+    )
+  );
+
+DROP POLICY IF EXISTS "sc_insert_author" ON store_content;
+CREATE POLICY "sc_insert_author" ON store_content FOR INSERT
+  TO authenticated WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM marketplace_items m
+      WHERE m.id = store_content.item_id
+        AND (m.author_id = auth.uid()::text OR m.seller_id = auth.uid()::text)
+    )
+  );
+
+DROP POLICY IF EXISTS "sc_update_author" ON store_content;
+CREATE POLICY "sc_update_author" ON store_content FOR UPDATE
+  TO authenticated USING (
+    EXISTS (
+      SELECT 1 FROM marketplace_items m
+      WHERE m.id = store_content.item_id
+        AND (m.author_id = auth.uid()::text OR m.seller_id = auth.uid()::text)
+    )
+  ) WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM marketplace_items m
+      WHERE m.id = store_content.item_id
+        AND (m.author_id = auth.uid()::text OR m.seller_id = auth.uid()::text)
+    )
+  );
+
+DROP POLICY IF EXISTS "sc_delete_author" ON store_content;
+CREATE POLICY "sc_delete_author" ON store_content FOR DELETE
+  TO authenticated USING (
+    EXISTS (
+      SELECT 1 FROM marketplace_items m
+      WHERE m.id = store_content.item_id
+        AND (m.author_id = auth.uid()::text OR m.seller_id = auth.uid()::text)
+    )
+  );
+
 -- Payouts: seller apna record dekh sakta hai; banata admin/payout process hai.
 DROP POLICY IF EXISTS "sp_select_own" ON store_payouts;
 CREATE POLICY "sp_select_own" ON store_payouts FOR SELECT

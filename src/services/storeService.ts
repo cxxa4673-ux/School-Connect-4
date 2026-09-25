@@ -1,4 +1,4 @@
-import { fetchCollection, upsertCollection } from './dataService';
+import { fetchCollection, upsertCollection, upsertCollectionResult } from './dataService';
 import { getStorageMode } from '../lib/config';
 import {
   PLATFORM_FEE_PCT,
@@ -282,6 +282,72 @@ export const cancelOrder = (
       : now;
     return { ...o, status: 'cancelled' as OrderStatus, updatedAt: at };
   });
+
+/* ----------------------------------------------------- paid file (private) */
+
+/**
+ * Paid/school material ka file URL `store_content` me rehta hai, kyunki
+ * `marketplace_items.url` har signed-in user ko dikhta hai (store catalog) —
+ * usme rakhne ka matlab tha "bina kharide bhi link mil gaya". RLS sirf
+ * kharidne wale / author / us school ko ye row deta hai.
+ *
+ * Local/demo mode me cloud nahi hota, isliye wahan item.url hi file hai.
+ */
+export type StoreContentRow = { itemId: string; url: string };
+
+/** Kya file URL chhupana chahiye? (cloud par paid/school material ke liye haan) */
+export const usesPrivateContent = (opts: {
+  cloud?: boolean;
+  price?: string;
+  audience?: string;
+} = {}): boolean => {
+  const cloud = opts.cloud ?? getStorageMode() === 'supabase';
+  if (!cloud) return false;
+  const paid = !isFreePrice(opts.price);
+  const school = String(opts.audience || '') === 'school';
+  return paid || school;
+};
+
+const isFreePrice = (price?: string): boolean => {
+  const digits = String(price ?? '').replace(/[^0-9]/g, '');
+  return digits === '' || Number(digits) === 0;
+};
+
+/** Apne material ka file URL (owner) private table me likho. */
+export const saveItemContent = async (itemId: string, url: string): Promise<boolean> => {
+  if (!itemId || !url) return false;
+  if (getStorageMode() !== 'supabase') return false;
+  const res = await upsertCollectionResult('storeContent', [
+    { itemId, url, updatedAt: new Date().toISOString() },
+  ]);
+  return res.ok;
+};
+
+/** Jis item ka URL is caller ko dekhne ka haq hai — nahi to null. */
+export const fetchItemContentUrl = async (itemId: string): Promise<string | null> => {
+  if (!itemId || getStorageMode() !== 'supabase') return null;
+  try {
+    const rows = await fetchCollection<StoreContentRow>('storeContent');
+    const hit = rows.find((r) => String(r.itemId) === itemId);
+    return hit?.url ? String(hit.url) : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Item kholne ka URL: private content pehle (cloud), warna listing ka url.
+ * UI ko sirf yahi call karna hai — kahin bhi seedha `item.url` use na ho.
+ */
+export const contentUrlFor = async (item: {
+  id: string;
+  url?: string;
+}): Promise<string | null> => {
+  const privateUrl = await fetchItemContentUrl(item.id);
+  if (privateUrl) return privateUrl;
+  const inline = String(item.url || '').trim();
+  return inline || null;
+};
 
 /* ----------------------------------------------------------------- reviews */
 

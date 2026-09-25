@@ -51,6 +51,7 @@ export const TABLE_MAP = {
   storeOrders: 'store_orders',
   storeReviews: 'store_reviews',
   storePayouts: 'store_payouts',
+  storeContent: 'store_content',
 } as const;
 
 /**
@@ -284,6 +285,7 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'isResolved', 'replies',
   ],
 
+  storeContent: ['itemId', 'url'],
   storeOrders: [
     'id', 'itemId', 'itemTitle', 'buyerId', 'buyerName', 'sellerId',
     'amountPaise', 'currency', 'status', 'gateway', 'gatewayOrderId',

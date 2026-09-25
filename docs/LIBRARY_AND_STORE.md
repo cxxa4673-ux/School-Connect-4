@@ -80,12 +80,33 @@ Checklist fail hone par listing draft rehti hai (adhuri cheez store me nahi jati
    hain, warna rating sirf usi phone par atak jati
 6. Student **"Mere orders"** me apne har order ka status ek jagah dekhta hai
    (Paid / Payment pending / Cancel hua / Refund) — date aur rakam ke saath.
-7. Paisa na aaye to seller order **cancel** karta hai (`cancelled`):
+7. Payment **server par** verify hota hai: `/api/payments/razorpay/verify`
+   signature check karke order ko khud `paid` karta hai. Client khud apna order
+   `paid` nahi bana sakta (RLS: update sirf seller ka; insert sirf pending ya
+   waqai free item ka) — warna browser console se free access mil jata.
+8. Paisa na aaye to seller order **cancel** karta hai (`cancelled`):
    - pending list se hat jata hai
    - student ko detail sheet me dikhta hai ki pichhla order cancel hua tha —
      wo **dobara kharid** sakta hai (ek baar cancel hone par item atakta nahi)
    - access sirf `paid` se milta hai, isliye cancel kabhi access cheenta nahi;
      paid order ko cancel karne ki koshish 409 `not_cancellable` deti hai
+
+## Paid content ka file link (privacy)
+
+Paid/school material ka PDF URL `marketplace_items.url` me **nahi** rakha jata —
+wo row har signed-in user ko dikhti hai (store catalog), matlab link copy karke
+bina kharide padha ja sakta tha. Ab link `store_content` table me rehta hai:
+
+| Kaun dekhe | Kab |
+|---|---|
+| Kharidne wala | `store_orders` me uska **paid** order ho |
+| Author / seller | material usi ka ho |
+| Us school ke log | `audience = 'school'` aur `school_id` = uski institution |
+
+UI me link kabhi seedha nahi, `contentUrlFor(item)` se khulta hai (local/demo
+mode me wahan `item.url` hi chalta hai kyunki cloud hi nahi hota).
+Publish karte waqt LibraryManage paid/school material ka link `store_content`
+me likhta hai aur row me khaali chhod deta hai.
 
 ## Paisa
 
@@ -107,7 +128,7 @@ yahi dikhata hai).
 ## Deploy checklist
 
 1. `public/dashboard_setup.sql` (ya `supabase/dashboard_setup.sql`) Supabase par
-   ek baar chalao — isme `store_orders` / `store_reviews` / `store_payouts` aur
+   ek baar chalao — isme `store_orders` / `store_reviews` / `store_payouts` / `store_content` aur
    `marketplace_items` ke naye columns hain. **Iske bina cloud saves chupchap
    fail hote hain** (app local cache se chalti rahegi).
 2. PDF upload ke liye storage configured hona chahiye (`/api/uploads` —
@@ -134,4 +155,6 @@ yahi dikhata hai).
 | `src/services/storeService.ts` | order, entitlement, rating, earning, payout |
 | `src/services/payments/` | gateway contract + registry + manual + Razorpay |
 | `src/server/paymentRoutes.ts` | server-side order/verify/refund/mark-paid/cancel |
-| `supabase/dashboard_setup.sql` | tables + RLS |
+| `supabase/dashboard_setup.sql` | tables + RLS (orders, reviews, payouts, paid content) |
+| `src/lib/uploadGuard.ts` | upload ke asli bytes check (HTML/SVG reject) |
+| `src/server/ncertProxy.ts` | NCERT proxy + redirect/SSRF guard |

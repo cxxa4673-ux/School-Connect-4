@@ -17,6 +17,7 @@ import {
   canReview,
   createOrder,
   cancelledOrderFor,
+  contentUrlFor,
   entitledItemIds,
   loadAllOrders,
   loadOrders,
@@ -218,6 +219,25 @@ export const BookStore: React.FC = () => {
     });
     commitOrders(next);
     return false;
+  };
+
+  /**
+   * File kholo — paid material ka URL private table se aata hai (RLS sirf
+   * kharidne wale ko deta hai), isliye link listing me kabhi nahi hota.
+   */
+  const [openingFile, setOpeningFile] = useState(false);
+  const openFile = async (item: StoreItem) => {
+    setOpeningFile(true);
+    try {
+      const url = await contentUrlFor(item);
+      if (!url) {
+        setNotice('Is book ka file link abhi upload nahi hua — author se poocho.');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } finally {
+      setOpeningFile(false);
+    }
   };
 
   /** Order list save karo; paid hone par item Meri Study (library) me chala jata hai. */
@@ -698,16 +718,15 @@ export const BookStore: React.FC = () => {
               <div className="mt-4 flex items-center gap-2">
                 {isOwned(openItem) ? (
                   <>
-                    {openItem.url && (
-                      <a
-                        href={openItem.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
-                      >
-                        File kholo ↗
-                      </a>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => void openFile(openItem)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold disabled:opacity-60"
+                      disabled={openingFile}
+                    >
+                      {openingFile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
+                      File kholo ↗
+                    </button>
                     <button
                       type="button"
                       onClick={() => {

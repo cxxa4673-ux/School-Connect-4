@@ -4,6 +4,7 @@ import { ResourceItem, SubjectName } from '../../types';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { visibleLibraryItems } from '../../lib/libraryScope';
 import { setLibraryFocus } from '../../lib/libraryFocus';
+import { contentUrlFor } from '../../services/storeService';
 import { BookOpen, ExternalLink, Library } from 'lucide-react';
 
 const TYPE_CHIP: Record<string, string> = {
@@ -57,6 +58,16 @@ export const ChapterLibraryStrip: React.FC<{
     return Number.isFinite(own) && own >= 6 && own <= 12 ? own : 11;
   })();
 
+  /** Item ka file kholo (link resolve karke), warna Library me le jao. */
+  const openItem = async (item: ResourceItem) => {
+    const url = await contentUrlFor(item);
+    if (!url) {
+      openLibrary();
+      return;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   const openLibrary = () => {
     setLibraryFocus({ classLevel, subject, chapter });
     setCurrentView('ncert' as never);
@@ -71,17 +82,13 @@ export const ChapterLibraryStrip: React.FC<{
         </p>
         <div className="flex flex-wrap items-center gap-1.5">
           {forChapter.slice(0, 4).map((item: ResourceItem) => (
-            <a
+            <button
               key={item.id}
-              href={item.url || undefined}
-              target={item.url ? '_blank' : undefined}
-              rel={item.url ? 'noopener noreferrer' : undefined}
-              onClick={(e) => {
-                if (!item.url) {
-                  e.preventDefault();
-                  openLibrary();
-                }
-              }}
+              type="button"
+              // Paid/school material ka link listing me nahi hota (RLS-protected
+              // table me hai) — link resolve karke kholte hain; haq na ho to
+              // Library me le jate hain (wahan poori detail dikhti hai).
+              onClick={() => void openItem(item)}
               className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-[11px] font-semibold transition hover:brightness-125 ${
                 TYPE_CHIP[item.contentType] ||
                 'bg-slate-800 text-slate-300 border-slate-700'
@@ -89,8 +96,10 @@ export const ChapterLibraryStrip: React.FC<{
             >
               <BookOpen className="w-3 h-3" aria-hidden="true" />
               {item.title}
-              {item.url && <ExternalLink className="w-3 h-3" aria-hidden="true" />}
-            </a>
+              {(item.url || item.contentType === 'Book') && (
+                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              )}
+            </button>
           ))}
         </div>
         <button

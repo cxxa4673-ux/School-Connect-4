@@ -376,14 +376,25 @@ describe('Store me sort aur "Padho" ka rasta', () => {
 
   it('detail sheet me file aur Meri Study dono ke raste hain', async () => {
     state.currentUser = { ...state.currentUser, purchasedItems: ['bk-1'] } as never;
+    const openSpy = vi.fn();
+    vi.stubGlobal('open', openSpy);
     render(<BookStore />);
     fireEvent.click(screen.getByRole('button', { name: 'Dekho' }));
-    expect(screen.getByRole('link', { name: /File kholo/ })).toHaveProperty(
-      'href',
-      'https://example.com/book.pdf',
+
+    // File link listing se nahi, resolve ho kar khulta hai (local mode me
+    // item.url hi file hai; cloud par private table se aata hai).
+    fireEvent.click(screen.getByRole('button', { name: /File kholo/ }));
+    await waitFor(() =>
+      expect(openSpy).toHaveBeenCalledWith(
+        'https://example.com/book.pdf',
+        '_blank',
+        'noopener,noreferrer',
+      ),
     );
+
     fireEvent.click(screen.getByRole('button', { name: /Meri Study me padho/ }));
     expect(state.setCurrentView).toHaveBeenCalledWith('study');
+    vi.unstubAllGlobals();
   });
 });
 

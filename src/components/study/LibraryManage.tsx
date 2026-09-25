@@ -6,6 +6,11 @@ import { isLibraryStaff } from '../../lib/libraryScope';
 import { publishChecklist } from '../../lib/storeScope';
 import { uploadBookFile, MAX_BOOK_BYTES } from '../../services/uploadService';
 import {
+  contentUrlFor,
+  saveItemContent,
+  usesPrivateContent,
+} from '../../services/storeService';
+import {
   Pencil,
   Plus,
   Trash2,
@@ -137,6 +142,19 @@ export const LibraryManage: React.FC = () => {
     }
     const chapter = (draft.chapter === '__custom' ? draft.customChapter : draft.chapter).trim();
 
+    // Paid/school material ka file URL listing me nahi rakhte (warna bina
+    // kharide bhi link mil jata) — wo private table me jata hai, jahan RLS
+    // sirf kharidne wale/author/usi school ko deta hai.
+    const privateContent = usesPrivateContent({
+      price: draft.price,
+      audience: draft.publishToStore
+        ? 'global'
+        : isAdmin
+          ? draft.audience
+          : 'school',
+    });
+    const fileUrl = draft.url.trim();
+
     // Book Store me publish karne se pehle auto-checklist — adhuri listing nahi jati.
     const asStoreItem = {
       title,
@@ -163,7 +181,8 @@ export const LibraryManage: React.FC = () => {
       classLevel: `Class ${draft.classLevel}`,
       chapter: chapter || undefined,
       description: draft.description.trim() || undefined,
-      url: draft.url.trim() || undefined,
+      // Private content ka link row me nahi — neeche saveItemContent se jata hai.
+      url: privateContent ? undefined : fileUrl || undefined,
       // Store global hota hai — publish karne par audience khud 'global' ho jati hai.
       audience: draft.publishToStore ? ('global' as const) : isAdmin ? draft.audience : ('school' as const),
       schoolId:
@@ -176,12 +195,21 @@ export const LibraryManage: React.FC = () => {
       sellerId: currentUser.id,
     };
 
+    /** File URL ko sahi jagah bhejo (private table ya listing row). */
+    const persistFileUrl = async (itemId: string) => {
+      if (!privateContent) return;
+      if (fileUrl) await saveItemContent(itemId, fileUrl);
+      else await saveItemContent(itemId, '').catch(() => false);
+    };
+
     if (draft.id) {
       updateMarketplaceItem(draft.id, payload);
+      void persistFileUrl(draft.id);
       setMsg({ kind: 'ok', text: `"${title}" update ho gaya — poore app me dikhega.` });
     } else {
+      const newId = `lib_${Date.now()}`;
       addMarketplaceItem({
-        id: `lib_${Date.now()}`,
+        id: newId,
         tag: `Class ${draft.classLevel} • ${draft.subject}`,
         downloads: 0,
         rating: 0,
@@ -190,6 +218,7 @@ export const LibraryManage: React.FC = () => {
         createdAt: new Date().toISOString(),
         ...payload,
       } as ResourceItem);
+      void persistFileUrl(newId);
       setMsg({
         kind: 'ok',
         text: draft.publishToStore
@@ -201,6 +230,15 @@ export const LibraryManage: React.FC = () => {
   };
 
   const edit = (item: ResourceItem) => {
+    // Private content ka link row me nahi hota — author ke liye wapas laao,
+    // warna edit karte waqt link khaali dikhta aur save par ud jata.
+    if (!item.url) {
+      void (async () => {
+        const live = await contentUrlFor(item);
+        if (live) setDraft((d) => (d.id === item.id ? { ...d, url: live } : d));
+      })();
+    }
+
     const n = parseInt(String(item.classLevel || '').replace(/\D/g, ''), 10);
     const known = chapters.some((c) => c.title === item.chapter) || n !== draft.classLevel;
     setDraft({
