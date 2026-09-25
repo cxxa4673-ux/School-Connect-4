@@ -96,6 +96,34 @@ describe('Library page', () => {
   });
   afterEach(cleanup);
 
+  it('jis class ki NCERT book nahi hai, wahan se seedha School Library khulti hai', () => {
+    state.currentUser = {
+      id: 'student-a',
+      name: 'A',
+      role: 'student',
+      standardClass: 'Class 9',
+      institutionId: '',
+    };
+    state.marketplaceItems = [
+      item({
+        id: 'class9-notes',
+        title: 'Class 9 Motion Notes',
+        subject: 'Physics',
+        classLevel: 'Class 9',
+        chapter: 'Motion',
+        audience: 'global',
+      }),
+    ];
+    mount();
+    // Default NCERT Hub: Class 9 ki book nahi hai → doosre raaste dikhte hain.
+    expect(
+      screen.getByText(/Class 9 · Physics ki NCERT book file abhi app me nahi hai/),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library kholo' }));
+    // Section switch ho gaya: School Library ka material dikhne laga.
+    expect(screen.getByText('Class 9 Motion Notes')).toBeTruthy();
+  });
+
   it('do sections: NCERT Hub aur School Library', () => {
     mount();
     expect(screen.getByText('Library')).toBeTruthy();

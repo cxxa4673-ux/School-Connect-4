@@ -66,6 +66,21 @@ paid → refunded                 (gateway.refund() jodne par)
 - `paid` hone par hi student ko access milta hai (`entitledItemIds`).
 - **Rating sirf paid order par** — ek order, ek rating (`canReview`).
 
+### Order cancel (`POST /api/payments/store/orders/cancel`)
+
+Seller payment na aane par pending order cancel karta hai. Server par hota hai
+kyunki buyer ki row ko sirf service-role chhoo sakta hai.
+
+| Case | Jawab |
+|---|---|
+| Caller us item ka seller/author hai | `200 {ok:true, status:'cancelled'}` |
+| Koi doosra | `403 not_your_book` |
+| Order `pending`/`created` nahi (paid/refunded) | `409 not_cancellable` — access kabhi nahi chhinta |
+| Cloud keys nahi | `503 service_unavailable` (UI local device log se chalta rehta hai) |
+
+Client (SellerPanel) device order log turant update karta hai, phir route call
+karta hai — isliye offline/local mode me bhi cancel turant dikhta hai.
+
 ## Seller panel me kya dikhta hai
 
 `src/components/store/SellerPanel.tsx` (sidebar → **Meri Books / Bikri**):

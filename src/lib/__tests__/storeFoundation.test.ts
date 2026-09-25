@@ -1,6 +1,12 @@
 /** @vitest-environment jsdom */
 import { describe, expect, it, beforeEach } from 'vitest';
 import {
+  cancelOrder,
+  loadAllReviews,
+  reviewsForItem,
+  saveDeviceReviews,
+  saveReviews,
+  cancelledOrderFor,
   loadAllOrders,
   loadOrders,
   saveDeviceOrders,
@@ -327,5 +333,126 @@ describe('device order log — buyer aur seller ek doosre ko dekhte hain', () =>
     });
     saveDeviceOrders([stale]);
     expect(loadOrders('stu-1')[0].status).toBe('paid');
+  });
+});
+
+describe('order cancel — seller pending saaf karta hai, student dobara kharid sakta hai', () => {
+  const mk = (patch: Partial<StoreOrder>): StoreOrder => ({ ...order({}), ...patch });
+
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('pending order cancel hota hai aur updatedAt aage badhta hai (purana pending wapas zinda na ho)', () => {
+    const pending = mk({
+      id: 'o1',
+      buyerId: 'stu-1',
+      sellerId: 'tea-1',
+      status: 'pending',
+      updatedAt: '2026-09-24T00:00:00.000Z',
+    });
+    const next = cancelOrder([pending], 'o1', '2026-09-24T10:00:00.000Z');
+    expect(next[0].status).toBe('cancelled');
+    expect(Date.parse(next[0].updatedAt)).toBeGreaterThan(Date.parse(pending.updatedAt));
+
+    // Device log: cancel ke baad purani pending copy bhi override nahi kar sakti.
+    saveOrders('stu-1', [pending]);
+    saveDeviceOrders(next);
+    expect(loadOrders('stu-1')[0].status).toBe('cancelled');
+  });
+
+  it('paid order cancel nahi hota — access kabhi nahi tootta', () => {
+    const paid = mk({ id: 'o1', buyerId: 'stu-1', status: 'paid' });
+    const next = cancelOrder([paid], 'o1', '2026-09-24T10:00:00.000Z');
+    expect(next[0].status).toBe('paid');
+    expect(entitledItemIds(next)).toEqual([paid.itemId]);
+  });
+
+  it('cancelledOrderFor sirf usi buyer ka aakhri cancelled order batata hai', () => {
+    const rows = [
+      mk({
+        id: 'old',
+        buyerId: 'stu-1',
+        itemId: 'book-1',
+        status: 'cancelled',
+        updatedAt: '2026-09-20T00:00:00.000Z',
+      }),
+      mk({
+        id: 'new',
+        buyerId: 'stu-1',
+        itemId: 'book-1',
+        status: 'pending',
+        updatedAt: '2026-09-24T00:00:00.000Z',
+      }),
+      mk({
+        id: 'other',
+        buyerId: 'stu-2',
+        itemId: 'book-1',
+        status: 'cancelled',
+        updatedAt: '2026-09-25T00:00:00.000Z',
+      }),
+    ];
+    // stu-1 ka aakhri order pending hai → cancel ka note nahi.
+    expect(cancelledOrderFor(rows, 'book-1', 'stu-1')).toBeUndefined();
+    // stu-2 ka aakhri cancelled hai → milta hai.
+    expect(cancelledOrderFor(rows, 'book-1', 'stu-2')?.id).toBe('other');
+  });
+
+  it('cancel ke baad naya order ban sakta hai aur wahi access deta hai', () => {
+    const cancelled = mk({
+      id: 'o1',
+      buyerId: 'stu-1',
+      status: 'cancelled',
+      updatedAt: '2026-09-24T10:00:00.000Z',
+    });
+    const fresh = mk({
+      id: 'o2',
+      buyerId: 'stu-1',
+      status: 'paid',
+      updatedAt: '2026-09-24T11:00:00.000Z',
+    });
+    const rows = [cancelled, fresh];
+    expect(entitledItemIds(rows)).toEqual([fresh.itemId]);
+    expect(cancelledOrderFor(rows, fresh.itemId, 'stu-1')).toBeUndefined();
+  });
+});
+
+describe('rating sabke liye dikhti hai (device log)', () => {
+  const review = (patch: Partial<StoreReview>): StoreReview => ({
+    id: 'r1',
+    itemId: 'book-1',
+    orderId: 'o1',
+    userId: 'stu-1',
+    userName: 'Aarav',
+    rating: 5,
+    text: 'Bahut kaam ki hai',
+    createdAt: '2026-09-24T00:00:00.000Z',
+    ...patch,
+  });
+
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('likhi hui rating device log me jati hai (doosre student bhi padh sakein)', () => {
+    saveReviews('stu-1', [review({})]);
+    expect(loadAllReviews().map((r) => r.id)).toEqual(['r1']);
+  });
+
+  it('reviewsForItem apni cache + device log jodta hai, dup id ek baar, nayi pehle', () => {
+    saveReviews('stu-1', [review({ id: 'own', userName: 'Main' })]);
+    saveDeviceReviews([
+      review({ id: 'old', userId: 'stu-2', userName: 'Diya', createdAt: '2026-09-20T00:00:00.000Z' }),
+      review({ id: 'new', userId: 'stu-3', userName: 'Kabir', createdAt: '2026-09-26T00:00:00.000Z' }),
+      review({ id: 'own', userName: 'Main' }), // duplicate — ek hi baar
+    ]);
+    const rows = reviewsForItem('stu-1', 'book-1');
+    expect(rows.map((r) => r.id)).toEqual(['new', 'own', 'old']);
+    expect(rows.every((r) => r.itemId === 'book-1')).toBe(true);
+  });
+
+  it('doosre item ki rating mix nahi hoti', () => {
+    saveDeviceReviews([review({ id: 'x', itemId: 'book-2' })]);
+    expect(reviewsForItem('stu-1', 'book-1')).toHaveLength(0);
   });
 });

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import {
@@ -104,8 +104,19 @@ const cachedSourceFor = (key: string): string | null => {
   return hit.src;
 };
 
-export const NCERTHub: React.FC = () => {
-  const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources, currentUser } = useApp();
+type NCERTHubProps = {
+  /** Library ka "School Library" hissa kholne ke liye (empty state se). */
+  onShowSchoolLibrary?: () => void;
+};
+
+export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
+  const {
+    triggerAIQuickPrompt,
+    launchAIFormulaSheet,
+    ncertResources,
+    currentUser,
+    setCurrentView,
+  } = useApp();
 
   const classes = ncertClassesFor(currentUser);
   const subjects = ncertSubjectsFor(currentUser);
@@ -237,6 +248,37 @@ export const NCERTHub: React.FC = () => {
   const booksInView = NCERT_BOOKS.filter(
     (b) => b.classLevel === selectedClass && b.subject === selectedSubject,
   );
+
+  /**
+   * "Padhna jaari rakho" — jahan aakhri baar padha tha wahi ek click me.
+   *
+   * Reading entries hi source hain (put('reading', ...) se banti hain), isliye
+   * yeh har device par apne aap chalta hai. Jo chapter abhi khula hai use skip
+   * karte hain, aur sirf wahi books dikhate hain jo app me hain.
+   */
+  const lastRead = useMemo(() => {
+    const readings = rows
+      .filter(
+        (r) =>
+          r.kind === 'reading' &&
+          r.data.book !== book &&
+          NCERT_BOOKS.some((b) => b.id === r.data.book),
+      )
+      .sort((a, b) => Date.parse(b.updatedAt || '') - Date.parse(a.updatedAt || ''));
+    const top = readings[0];
+    if (!top) return null;
+    const found = NCERT_BOOKS.find((b) => b.id === top.data.book);
+    const n = Number(top.data.chapter);
+    if (!found || !Number.isFinite(n) || n < 1 || n > found.chapters) return null;
+    return { book: found, chapter: n, done: top.data.completed === true };
+  }, [rows, book]);
+
+  const openLastRead = () => {
+    if (!lastRead) return;
+    setSelectedClass(lastRead.book.classLevel);
+    setSelectedSubject(lastRead.book.subject);
+    openChapter(lastRead.book.id, lastRead.chapter);
+  };
 
   const ncertChapters: NCERTChapterData[] = [
     // Class 12 Physics
@@ -661,6 +703,36 @@ export const NCERTHub: React.FC = () => {
         </div>
       </div>
 
+      {/* Jahan chhoda tha wahin se — ek click me. */}
+      {lastRead && (
+        <button
+          type="button"
+          onClick={openLastRead}
+          aria-label={`${lastRead.done ? 'Yaad kar lo' : 'Padhna jaari rakho'} — Chapter ${lastRead.chapter}`}
+          className="w-full flex items-center gap-3 p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 hover:bg-emerald-950/35 transition text-left"
+        >
+          <span
+            className={`w-9 h-9 shrink-0 grid place-items-center rounded-lg ${
+              lastRead.done ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'
+            }`}
+            aria-hidden="true"
+          >
+            {lastRead.done ? <CheckCircle2 className="w-4 h-4" /> : <BookOpen className="w-4 h-4" />}
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+              {lastRead.done ? 'Yaad kar lo — yahi chapter padha tha' : 'Padhna jaari rakho'}
+            </span>
+            <span className="block text-sm font-bold text-white truncate">
+              {lastRead.book.name} · Chapter {lastRead.chapter}
+            </span>
+          </span>
+          <span className="ml-auto text-[11px] font-semibold text-emerald-300 whitespace-nowrap">
+            Kholo →
+          </span>
+        </button>
+      )}
+
       {/* Textbook library + in-app reader (merged with the highlights below) */}
       <div className="space-y-2.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -692,16 +764,41 @@ export const NCERTHub: React.FC = () => {
             );
           })}
           {booksInView.length === 0 && (
-            <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400 sm:col-span-2 lg:col-span-3 space-y-1">
-              <p>Is class ke NCERT book files abhi library me nahi hain.</p>
-              <a
-                className="text-emerald-300 underline"
-                href="https://ncert.nic.in/textbook.php"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Official NCERT catalog ↗
-              </a>
+            <div className="p-5 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400 sm:col-span-2 lg:col-span-3 space-y-3">
+              <div className="space-y-1">
+                <p className="text-slate-200 font-semibold">
+                  Class {selectedClass} · {selectedSubject} ki NCERT book file abhi app me nahi hai.
+                </p>
+                <p className="text-xs">
+                  Filhal Class 11–12 (Physics, Chemistry, Mathematics, Biology) ki books app me
+                  hain — baaki chapters ka material School Library me school teachers upload karte
+                  hain.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={onShowSchoolLibrary}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
+                >
+                  School Library kholo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCurrentView('book-store' as never)}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 text-xs font-semibold transition"
+                >
+                  Book Store ↗
+                </button>
+                <a
+                  className="px-3 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-emerald-300 text-xs font-semibold underline transition"
+                  href="https://ncert.nic.in/textbook.php"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official NCERT catalog ↗
+                </a>
+              </div>
             </div>
           )}
         </div>

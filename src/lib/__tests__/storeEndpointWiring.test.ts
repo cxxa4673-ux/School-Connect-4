@@ -39,6 +39,14 @@ describe('store endpoints', () => {
     expect(routes).toMatch(/author_id/);
   });
 
+  it('seller ka cancel client path server route se match karta hai', () => {
+    expect(routes).toMatch(/router\.post\(\s*'\/store\/orders\/cancel'/);
+    expect(seller).toContain("'/api/payments/store/orders/cancel'");
+    // Paid/refunded order cancel na ho — warna wo order "cancel" dikhakar access
+    // ka hisaab hi bigaad deta.
+    expect(routes).toMatch(/not_cancellable/);
+  });
+
   it('razorpay order aur refund routes bhi maujood hain', () => {
     for (const path of ['/razorpay/order', '/razorpay/refund']) {
       expect(routes).toContain(`'${path}'`);

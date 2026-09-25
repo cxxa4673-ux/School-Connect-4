@@ -493,3 +493,76 @@ describe('NCERT reader — source cache aur retry', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('NCERT Hub — padhna jaari rakho', () => {
+  it('jahan chhoda tha wahi dikhta hai aur ek click me khulta hai', async () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole('button', { name: 'Class 12 NCERT' }));
+    fireEvent.click(screen.getByRole('button', { name: /Physics XII · Part I\b/ }));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: true, headers: { get: () => 'application/pdf' } })),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Chapter 3' }));
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 3').getAttribute('src'),
+      ).toContain('leph103'),
+    );
+    cleanup();
+
+    // DOBARA khulne par: strip dikhta hai, aur click par wahi chapter khulta hai.
+    mount(<NCERTHub />);
+    const strip = screen.getByRole('button', { name: 'Padhna jaari rakho — Chapter 3' });
+    expect(strip.textContent).toContain('Physics XII · Part I');
+    fireEvent.click(strip);
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 3').getAttribute('src'),
+      ).toContain('leph103'),
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it('jo chapter padh liya wo "yaad kar lo" ke roop me dikhta hai', async () => {
+    localStorage.setItem(
+      'sc_preparation_v1_student-a',
+      JSON.stringify({
+        rows: [
+          {
+            id: 'reading:leph1:2',
+            kind: 'reading',
+            key: 'leph1:2',
+            userId: 'student-a',
+            data: { book: 'leph1', chapter: 2, completed: true },
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          },
+        ],
+        events: [],
+      }),
+    );
+    mount(<NCERTHub />);
+    expect(screen.getByText('Yaad kar lo — yahi chapter padha tha')).toBeTruthy();
+    expect(screen.getByText(/Physics XII · Part I · Chapter 2/)).toBeTruthy();
+  });
+
+  it('is class ki book na ho to School Library aur Book Store ke raste dikhte hain', () => {
+    state.currentUser = {
+      id: 'student-a',
+      name: 'A',
+      role: 'student',
+      standardClass: 'Class 9',
+    } as never;
+    const onShowSchoolLibrary = vi.fn();
+    mount(<NCERTHub onShowSchoolLibrary={onShowSchoolLibrary} />);
+
+    expect(
+      screen.getByText(/Class 9 · Physics ki NCERT book file abhi app me nahi hai/),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library kholo' }));
+    expect(onShowSchoolLibrary).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /Book Store/ }));
+    expect(state.setCurrentView).toHaveBeenCalledWith('book-store');
+  });
+});

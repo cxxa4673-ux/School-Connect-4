@@ -16,9 +16,11 @@ import {
   buildReview,
   canReview,
   createOrder,
+  cancelledOrderFor,
   entitledItemIds,
   loadOrders,
   loadReviews,
+  reviewsForItem,
   pendingOrderFor,
   ratingForItem,
   saveOrders,
@@ -26,6 +28,7 @@ import {
   updateOrderStatus,
 } from '../../services/storeService';
 import {
+  formatPaise,
   formatPrice,
   parsePriceToPaise,
   type StoreItem,
@@ -201,6 +204,31 @@ export const BookStore: React.FC = () => {
   const activeOrderFor = (item: StoreItem) =>
     ownedIds.includes(item.id) ? null : pendingOrderFor(orders, item.id);
 
+  /**
+   * Aakhri order cancel hua tha? (seller ne payment na aane par cancel kiya)
+   * Tab student ko saaf dikhta hai ki wo dobara kharid sakta hai — warna cancel
+   * ka pata hi na chalne se wo sochta rehta ki order abhi pending hai.
+   */
+  /** Mere orders — student ko apne har order ka haal ek jagah dikhe. */
+  const myOrders = useMemo(
+    () =>
+      orders
+        .filter((o) => !currentUser?.id || o.buyerId === currentUser.id)
+        .sort(
+          (a, b) =>
+            Date.parse(String(b.createdAt || '')) - Date.parse(String(a.createdAt || '')),
+        ),
+    [orders, currentUser?.id],
+  );
+  const [showOrders, setShowOrders] = useState(false);
+
+  const pendingCount = myOrders.filter(
+    (o) => o.status === 'pending' || o.status === 'created',
+  ).length;
+
+  const cancelledOrderForItem = (item: StoreItem) =>
+    cancelledOrderFor(orders, item.id, currentUser?.id || '');
+
   const openDetail = (item: StoreItem) => {
     setOpenItem(item);
     setStars(0);
@@ -307,6 +335,70 @@ export const BookStore: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Mere orders — status ek jagah (pending / paid / cancel) */}
+      {myOrders.length > 0 && (
+        <section className="rounded-2xl border border-slate-800 bg-slate-900/40">
+          <button
+            type="button"
+            onClick={() => setShowOrders((v) => !v)}
+            aria-expanded={showOrders}
+            className="w-full flex items-center gap-2 px-4 py-2.5 text-left"
+          >
+            <ShoppingCart className="w-4 h-4 text-slate-400" aria-hidden="true" />
+            <span className="text-xs font-bold text-slate-200">
+              Mere orders ({myOrders.length})
+            </span>
+            {pendingCount > 0 && (
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                {pendingCount} payment pending
+              </span>
+            )}
+            <span className="ml-auto text-[11px] text-slate-500">
+              {showOrders ? 'Band karo' : 'Dekho'}
+            </span>
+          </button>
+          {showOrders && (
+            <ul className="px-4 pb-3 space-y-1.5">
+              {myOrders.map((o) => {
+                const meta = orderStatusMeta(o.status);
+                return (
+                  <li
+                    key={o.id}
+                    className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
+                  >
+                    <span className="text-xs text-slate-200">{o.itemTitle}</span>
+                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${meta.className}`}>
+                      {meta.label}
+                    </span>
+                    <span className="text-[11px] text-slate-500">
+                      {formatPaise(o.amountPaise)} · {String(o.createdAt || '').slice(0, 10)}
+                    </span>
+                    {o.status === 'cancelled' && (
+                      <span className="text-[11px] text-slate-400">
+                        Item store me hai — dobara kharid sakte ho.
+                      </span>
+                    )}
+                    {listed.some((i) => i.id === o.itemId) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const found = listed.find((i) => i.id === o.itemId);
+                          if (found) openDetail(found);
+                        }}
+                        aria-label={`Kholo ${o.itemTitle}`}
+                        className="ml-auto px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
+                      >
+                        Kholo
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      )}
 
       {/* Cards */}
       {visible.length === 0 ? (
@@ -527,6 +619,37 @@ export const BookStore: React.FC = () => {
                       : 'Abhi koi rating nahi — pehle padhne wale ki raah dekho.';
                   })()}
                 </p>
+
+                {/* Sabki likhi rating yahan dikhti hai (device log + apni cache) —
+                    sirf khareedne wale hi likh sakte hain, par padhna sabke liye. */}
+                {(() => {
+                  const written = reviewsForItem(
+                    currentUser?.id || 'guest',
+                    openItem.id,
+                  ).filter((r) => (r.text || '').trim());
+                  if (written.length === 0) return null;
+                  return (
+                    <ul className="mt-3 space-y-2 border-t border-slate-800 pt-2">
+                      <li className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Students ne kya likha
+                      </li>
+                      {written.slice(0, 3).map((r) => (
+                        <li key={r.id} className="text-[11px] text-slate-300">
+                          <span className="font-semibold text-slate-200">
+                            {r.userName || 'Student'}
+                          </span>{' '}
+                          <span className="text-amber-300">
+                            {'★'.repeat(Math.max(1, Math.min(5, r.rating)))}
+                          </span>{' '}
+                          <span className="text-slate-500">
+                            {String(r.createdAt || '').slice(0, 10)}
+                          </span>
+                          <p className="text-slate-400">{r.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                })()}
               </div>
 
               <div className="mt-4 flex items-center gap-2">
@@ -560,15 +683,23 @@ export const BookStore: React.FC = () => {
                     Payment pending — seller confirm karega
                   </span>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => void handleGet(openItem)}
-                    className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold"
-                  >
-                    {storeBadge(openItem).kind === 'free'
-                      ? 'Free me lo'
-                      : `Kharido ${formatPrice(openItem.price)}`}
-                  </button>
+                  <>
+                    {cancelledOrderForItem(openItem) && (
+                      <p className="w-full rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] text-red-200">
+                        Pichhla order seller ne cancel kar diya tha (payment nahi aaya) — aap
+                        dobara kharid sakte ho.
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => void handleGet(openItem)}
+                      className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold"
+                    >
+                      {storeBadge(openItem).kind === 'free'
+                        ? 'Free me lo'
+                        : `Kharido ${formatPrice(openItem.price)}`}
+                    </button>
+                  </>
                 )}
                 <button
                   type="button"
@@ -587,6 +718,34 @@ export const BookStore: React.FC = () => {
 };
 
 /* --------------------------------------------------------------- helpers */
+
+/**
+ * Order ka status + uska rang. Label wahi shabd use karte hain jo student ne
+ * kabhi dekhe honge (payment pending / paid / cancel) — naya jargon nahi.
+ */
+const orderStatusMeta = (
+  status: StoreOrder['status'],
+): { label: string; className: string } => {
+  switch (status) {
+    case 'paid':
+      return {
+        label: 'Paid',
+        className: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+      };
+    case 'pending':
+    case 'created':
+      return {
+        label: 'Payment pending',
+        className: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+      };
+    case 'cancelled':
+      return { label: 'Cancel hua', className: 'bg-red-500/15 text-red-300 border-red-500/40' };
+    case 'refunded':
+      return { label: 'Refund', className: 'bg-slate-700/40 text-slate-300 border-slate-600' };
+    default:
+      return { label: 'Fail', className: 'bg-red-500/15 text-red-300 border-red-500/40' };
+  }
+};
 
 const Chip: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({
   active,

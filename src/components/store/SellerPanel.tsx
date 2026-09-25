@@ -10,9 +10,11 @@ import {
   fetchReviews,
   loadAllOrders,
   loadPayouts,
+  loadAllReviews,
   loadReviews,
   payoutSummary,
   ratingForItem,
+  cancelOrder,
   saveDeviceOrders,
   savePayouts,
   sellerOrders,
@@ -52,7 +54,16 @@ export const SellerPanel: React.FC = () => {
   // Device par likhe saare orders (local/demo mode) — cloud aa jaye to wahi
   // upar likh deta hai. sellerOrders() apni books ke orders chhaant leta hai.
   const [orders, setOrders] = useState<StoreOrder[]>(() => loadAllOrders());
-  const [reviews, setReviews] = useState(() => loadReviews('seller'));
+  // Is device par likhi sabhi ratings (device log) — Students ki rating yahin se
+  // dikhti hai, chahe cloud off ho. Purane builds ne apni ratings 'seller' key
+  // par likhi thi, wo bhi jod dete hain taaki pehle ki rating gayab na ho.
+  const [reviews, setReviews] = useState(() => {
+    const byId = new Map<string, ReturnType<typeof loadAllReviews>[number]>();
+    for (const r of [...loadAllReviews(), ...loadReviews(sellerId), ...loadReviews('seller')]) {
+      if (!byId.has(r.id)) byId.set(r.id, r);
+    }
+    return [...byId.values()];
+  });
   const [refreshed, setRefreshed] = useState(false);
   const [notice, setNotice] = useState('');
   const [gatewayStatus, setGatewayStatus] = useState<GatewayStatus | null>(null);
@@ -164,6 +175,27 @@ export const SellerPanel: React.FC = () => {
       body: JSON.stringify({ orderId: order.id, gateway: 'manual' }),
     }).catch(() => undefined);
     setNotice(`"${order.itemTitle}" ka payment mark ho gaya — student ko access mil gaya.`);
+  };
+
+  /**
+   * Paisa aaya hi nahi to order cancel — pending list saaf, aur student item
+   * dobara kharid sakta hai (cancel ke baad "payment pending" ka pehra nahi
+   * rehta). Paid order par ye button kabhi dikhta hi nahi.
+   */
+  const cancelPending = (order: StoreOrder) => {
+    const next = cancelOrder(orders, order.id, now);
+    setOrders(next);
+    saveDeviceOrders(next);
+    // Cloud me bhi cancel — route: /api/payments/store/orders/cancel (router
+    // '/api/payments' ke andar). Device log pehle hi update ho chuka hai.
+    void fetch('/api/payments/store/orders/cancel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderId: order.id }),
+    }).catch(() => undefined);
+    setNotice(
+      `"${order.itemTitle}" ka order cancel kar diya — student dobara kharid sakta hai.`,
+    );
   };
 
   return (
@@ -319,15 +351,26 @@ export const SellerPanel: React.FC = () => {
               >
                 <span className="text-xs text-slate-200">{o.itemTitle}</span>
                 <span className="text-[11px] text-slate-400">
-                  {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)}
+                  {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} ·{' '}
+                  {String(o.createdAt || '').slice(0, 10)}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => markPaid(o)}
-                  className="ml-auto px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
-                >
-                  Payment received
-                </button>
+                <span className="ml-auto flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => markPaid(o)}
+                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                  >
+                    Payment received
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => cancelPending(o)}
+                    aria-label={`Cancel ${o.itemTitle}`}
+                    className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500/50 hover:text-red-300 text-[11px] font-semibold"
+                  >
+                    Cancel
+                  </button>
+                </span>
               </li>
             ))}
           </ul>

@@ -431,3 +431,199 @@ describe('Dobara order nahi hota', () => {
     expect(orders).toHaveLength(1);
   });
 });
+
+describe('Order cancel — seller cancel kare, student dobara kharide', () => {
+  it('seller pending order cancel karta hai aur pending list saaf hoti hai', async () => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'tea-1',
+      name: 'Ravi Sir',
+      role: 'teacher',
+    } as never;
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        {
+          id: 'o9',
+          itemId: 'mine',
+          itemTitle: 'Paid guide',
+          buyerId: 'stu-1',
+          buyerName: 'Aarav',
+          sellerId: 'tea-1',
+          amountPaise: 10000,
+          currency: 'INR',
+          status: 'pending',
+          gateway: 'manual',
+          platformFeePaise: 1500,
+          sellerEarningPaise: 8500,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T00:00:00.000Z',
+        },
+      ]),
+    );
+    render(<SellerPanel />);
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel Paid guide' }));
+    await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
+    expect(screen.getByText(/order cancel kar diya/)).toBeTruthy();
+    expect(screen.getByText('Sab clear hai — koi payment pending nahi.')).toBeTruthy();
+    const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+    expect(saved[0].status).toBe('cancelled');
+  });
+
+  it('cancel ke baad student ko note dikhta hai aur dobara kharid sakta hai', async () => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'stu-1',
+      role: 'student',
+      purchasedItems: [],
+    };
+    state.marketplaceItems = [book({ price: '₹299' })];
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        {
+          id: 'o10',
+          itemId: 'bk-1',
+          itemTitle: 'Organic Chemistry Deep Dive',
+          buyerId: 'stu-1',
+          buyerName: 'A',
+          sellerId: 'tea-1',
+          amountPaise: 29900,
+          currency: 'INR',
+          status: 'cancelled',
+          gateway: 'manual',
+          platformFeePaise: 4485,
+          sellerEarningPaise: 25415,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T09:00:00.000Z',
+        },
+      ]),
+    );
+    render(<BookStore />);
+    // Cancel ka pata detail sheet me chalta hai, aur kharidne ka rasta khula hai.
+    fireEvent.click(screen.getByRole('button', { name: 'Dekho' }));
+    expect(
+      screen.getByText(/Pichhla order seller ne cancel kar diya tha/),
+    ).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /Kharido ₹299/ }).length).toBeGreaterThan(0);
+
+    // Dobara kharidne par naya order banta hai (purana cancelled hi rehta hai).
+    // Sheet khuli hai to card + sheet dono me button hai → sheet wala (aakhri) dabao.
+    const buys = screen.getAllByRole('button', { name: /Kharido ₹299/ });
+    fireEvent.click(buys[buys.length - 1]);
+    await waitFor(() => expect(screen.getByText('Payment pending')).toBeTruthy());
+    const orders = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+    const mine = orders.filter((o: { buyerId: string }) => o.buyerId === 'stu-1');
+    expect(mine).toHaveLength(2);
+    expect(mine.filter((o: { status: string }) => o.status === 'pending')).toHaveLength(1);
+    expect(mine.filter((o: { status: string }) => o.status === 'cancelled')).toHaveLength(1);
+  });
+});
+
+describe('Mere orders — student ko apne order ka haal ek jagah dikhe', () => {
+  it('kharidne par order list me status dikhta hai', async () => {
+    state.currentUser = { ...state.currentUser, purchasedItems: [] };
+    state.marketplaceItems = [book({ price: 'Free' })];
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: /Free me lo/ }));
+    await waitFor(() => expect(screen.getByText('Mere orders (1)')).toBeTruthy());
+
+    fireEvent.click(screen.getByRole('button', { name: /Mere orders \(1\)/ }));
+    expect(screen.getByText('Paid')).toBeTruthy();
+    // Title card par bhi hai aur order row me bhi — dono jagah dikhna sahi hai.
+    expect(screen.getAllByText(/Organic Chemistry Deep Dive/).length).toBeGreaterThan(1);
+  });
+
+  it('cancel hua order list me saaf dikhta hai (dobara kharidne ka hint ke saath)', async () => {
+    state.currentUser = { ...state.currentUser, purchasedItems: [] };
+    state.marketplaceItems = [book({ price: '₹299' })];
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        {
+          id: 'oc-1',
+          itemId: 'bk-1',
+          itemTitle: 'Organic Chemistry Deep Dive',
+          buyerId: 'stu-1',
+          buyerName: 'A',
+          sellerId: 'tea-1',
+          amountPaise: 29900,
+          currency: 'INR',
+          status: 'cancelled',
+          gateway: 'manual',
+          platformFeePaise: 4485,
+          sellerEarningPaise: 25415,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T09:00:00.000Z',
+        },
+      ]),
+    );
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: /Mere orders \(1\)/ }));
+    expect(screen.getByText('Cancel hua')).toBeTruthy();
+    expect(screen.getByText(/dobara kharid sakte ho/)).toBeTruthy();
+  });
+
+  it('doosre ke order apne "Mere orders" me nahi dikhte', () => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'stu-9',
+      role: 'student',
+      purchasedItems: [],
+    };
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        {
+          id: 'oc-2',
+          itemId: 'bk-1',
+          itemTitle: 'Organic Chemistry Deep Dive',
+          buyerId: 'stu-1',
+          buyerName: 'A',
+          sellerId: 'tea-1',
+          amountPaise: 29900,
+          currency: 'INR',
+          status: 'pending',
+          gateway: 'manual',
+          platformFeePaise: 4485,
+          sellerEarningPaise: 25415,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T00:00:00.000Z',
+        },
+      ]),
+    );
+    state.marketplaceItems = [book({ price: '₹299' })];
+    render(<BookStore />);
+    expect(screen.queryByText(/Mere orders/)).toBeNull();
+  });
+});
+
+describe('Ratings sabko dikhti hain (sirf likhne wala kharidne wala ho)', () => {
+  it('doosre student ki likhi rating detail sheet me dikhti hai', () => {
+    state.currentUser = { ...state.currentUser, purchasedItems: [] };
+    state.marketplaceItems = [book({ price: '₹299' })];
+    // Dusre device/student ki rating device log me padi hai.
+    localStorage.setItem(
+      'sc_store_reviews_v1_all',
+      JSON.stringify([
+        {
+          id: 'rev-1',
+          itemId: 'bk-1',
+          orderId: 'o-1',
+          userId: 'stu-2',
+          userName: 'Diya',
+          rating: 5,
+          text: 'Har chapter ka summary bahut kaam aaya',
+          createdAt: '2026-09-24T00:00:00.000Z',
+        },
+      ]),
+    );
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: 'Dekho' }));
+    expect(screen.getByText('Students ne kya likha')).toBeTruthy();
+    expect(screen.getByText('Diya')).toBeTruthy();
+    expect(screen.getByText('Har chapter ka summary bahut kaam aaya')).toBeTruthy();
+    // Likhne ka form ab bhi sirf kharidne wale ko milta hai.
+    expect(screen.getByText(/Rating wahi de sakta hai jisne ye book li ho/)).toBeTruthy();
+  });
+});

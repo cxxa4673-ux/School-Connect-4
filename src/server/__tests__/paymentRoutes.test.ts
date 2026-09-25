@@ -231,3 +231,119 @@ describe('POST /razorpay/refund', () => {
     expect(url).toBe('https://api.razorpay.com/v1/payments/pay_123/refund');
   });
 });
+
+/**
+ * Order cancel — seller pending order band karta hai. Yahan sabse zaroori
+ * cheez ye hai ki ye route **paid order ko chhoota nahi** aur kisi doosre ki
+ * book ka order bhi cancel nahi kar sakta (warna koi bhi seller kisi bhi
+ * student ka access band kar deta).
+ */
+describe('POST /store/orders/cancel', () => {
+  const realFetch = globalThis.fetch;
+  const startAsSeller = (
+    callerId: string,
+    fetchImpl: typeof fetch,
+  ): Promise<{ server: http.Server; base: string }> =>
+    new Promise((resolve) => {
+      const app = express();
+      app.use(express.json());
+      app.use(
+        '/api/payments',
+        createPaymentRouter({
+          requireAuth: (req: any, _res: any, next: () => void) => {
+            req.user = { id: callerId };
+            next();
+          },
+          limiter: noopLimiter,
+          env: (n) =>
+            n === 'SUPABASE_URL'
+              ? 'https://db.example'
+              : n === 'SUPABASE_SERVICE_ROLE_KEY'
+                ? 'svc_key'
+                : '',
+          fetchImpl,
+        }),
+      );
+      const server = app.listen(0, '127.0.0.1', () => {
+        const addr = server.address() as { port: number };
+        resolve({ server, base: `http://127.0.0.1:${addr.port}/api/payments` });
+      });
+    });
+
+  /** Supabase REST calls global fetch se hote hain — sirf wahi URL intercept karo,
+   *  warna isi test ka HTTP client bhi mar jayega. */
+  const stubCloud = (respond: (url: string, init?: { method?: string; body?: string }) => unknown) => {
+    const calls: { url: string; method?: string; body?: string }[] = [];
+    vi.stubGlobal('fetch', (input: unknown, init?: { method?: string; body?: string }) => {
+      const url = String(input);
+      if (!url.includes('db.example')) {
+        return (realFetch as unknown as typeof fetch)(input as never, init as never);
+      }
+      calls.push({ url, method: init?.method, body: init?.body });
+      return Promise.resolve(respond(url, init) as never);
+    });
+    return calls;
+  };
+
+  const orderRow = (patch: Record<string, unknown>) => ({
+    ok: true,
+    status: 200,
+    json: async () => [
+      { id: 'o1', item_id: 'bk-1', seller_id: 'tea-1', status: 'pending', ...patch },
+    ],
+  });
+
+  it('pending order cancel hota hai — cloud row par status cancelled', async () => {
+    const calls = stubCloud((_url, init) =>
+      init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ({}) } : orderRow({}),
+    );
+    const { server, base } = await startAsSeller('tea-1', (() => undefined) as never);
+    try {
+      const res = await post(`${base}/store/orders/cancel`, { orderId: 'o1' });
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe('cancelled');
+      const patch = calls.find((c) => c.method === 'PATCH');
+      expect(patch).toBeTruthy();
+      expect(JSON.parse(String(patch!.body)).status).toBe('cancelled');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('paid order cancel nahi hota (access kabhi band nahi hota)', async () => {
+    const calls = stubCloud((_url, init) =>
+      init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ({}) } : orderRow({ status: 'paid' }),
+    );
+    const { server, base } = await startAsSeller('tea-1', (() => undefined) as never);
+    try {
+      const res = await post(`${base}/store/orders/cancel`, { orderId: 'o1' });
+      expect(res.status).toBe(409);
+      expect(res.body.error).toBe('not_cancellable');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('dusre ki book ka order cancel nahi hota', async () => {
+    const calls = stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (url.includes('marketplace_items')) {
+        return { ok: true, status: 200, json: async () => [{ id: 'bk-1', author_id: 'tea-9' }] };
+      }
+      return orderRow({ seller_id: 'tea-9' });
+    });
+    const { server, base } = await startAsSeller('tea-1', (() => undefined) as never);
+    try {
+      const res = await post(`${base}/store/orders/cancel`, { orderId: 'o1' });
+      expect(res.status).toBe(403);
+      expect(res.body.error).toBe('not_your_book');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+});

@@ -308,5 +308,82 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
     },
   );
 
+  // ------------------------------------------------- seller cancels the order
+  // Paisa aaya hi nahi (student ne pay nahi kiya / offline transfer nahi hua):
+  // seller order cancel karta hai. Ye bhi server par hota hai kyunki buyer ki
+  // row ko sirf service-role chhoo sakta hai. Cancel ka matlab sirf itna hai ki
+  // "isk bharose mat baitho" — access to paid par hi milta hai aur paid order
+  // (ya refund) yahan se cancel nahi ho sakta.
+  router.post(
+    '/store/orders/cancel',
+    requireAuth,
+    limiter,
+    async (req: Request, res: Response) => {
+      const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
+      const key = env('SUPABASE_SERVICE_ROLE_KEY');
+      if (!url || !key) {
+        return res.status(503).json({
+          ok: false,
+          error: 'service_unavailable',
+          message:
+            'Order cancel karne ki suvidha abhi server par on nahi hai — admin se kehna padega.',
+        });
+      }
+
+      const orderId = String((req.body || {}).orderId || '').trim();
+      const callerId = String(
+        (req as Request & { user?: { id?: string } }).user?.id || '',
+      ).trim();
+      if (!orderId || !callerId) {
+        return res.status(400).json({ ok: false, error: 'missing_order_or_user' });
+      }
+
+      const headers = { apikey: key, Authorization: `Bearer ${key}` };
+      const select = async (path: string) => {
+        const r = await fetch(`${url}/rest/v1/${path}`, { headers });
+        if (!r.ok) return null;
+        const rows = (await r.json().catch(() => [])) as Record<string, unknown>[];
+        return Array.isArray(rows) ? rows : null;
+      };
+
+      const orders = await select(
+        `store_orders?id=eq.${encodeURIComponent(orderId)}&select=id,item_id,seller_id,status`,
+      );
+      const order = orders?.[0];
+      if (!order) {
+        return res.status(404).json({ ok: false, error: 'order_not_found' });
+      }
+      if (String(order.seller_id || '') !== callerId) {
+        const items = await select(
+          `marketplace_items?id=eq.${encodeURIComponent(String(order.item_id || ''))}&select=id,author_id`,
+        );
+        const authorId = String(items?.[0]?.author_id || '');
+        if (authorId !== callerId) {
+          return res.status(403).json({ ok: false, error: 'not_your_book' });
+        }
+      }
+      if (order.status !== 'pending' && order.status !== 'created') {
+        return res.status(409).json({ ok: false, error: 'not_cancellable' });
+      }
+
+      const update = await fetch(
+        `${url}/rest/v1/store_orders?id=eq.${encodeURIComponent(orderId)}`,
+        {
+          method: 'PATCH',
+          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ status: 'cancelled', updated_at: new Date().toISOString() }),
+        },
+      );
+      if (!update.ok) {
+        return res.status(502).json({
+          ok: false,
+          error: 'update_failed',
+          message: `Cloud save accept nahi hua (HTTP ${update.status}) — dobara try karo.`,
+        });
+      }
+      return res.json({ ok: true, orderId, status: 'cancelled' });
+    },
+  );
+
   return router;
 };

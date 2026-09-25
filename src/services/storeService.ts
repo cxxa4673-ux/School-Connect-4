@@ -31,6 +31,9 @@ const orderKey = (uid: string) => `sc_store_orders_v1_${uid}`;
  */
 const ALL_ORDERS_KEY = 'sc_store_orders_v1_all';
 const reviewKey = (uid: string) => `sc_store_reviews_v1_${uid}`;
+/** Reviews bhi device log me — warna kisi student ki rating sirf usi ke phone
+ *  par rehti aur store me koi doosra use dekh hi nahi sakta. */
+const ALL_REVIEWS_KEY = 'sc_store_reviews_v1_all';
 const payoutKey = (uid: string) => `sc_store_payouts_v1_${uid}`;
 
 const newId = (prefix: string): string =>
@@ -234,13 +237,97 @@ export const pendingOrderFor = (
 ): StoreOrder | undefined =>
   orders.find((o) => o.itemId === itemId && (o.status === 'pending' || o.status === 'created'));
 
+/**
+ * Jis item ka sabse naya order cancel ho gaya ho use lauta do.
+ *
+ * Isse pata chalta hai ki student ko dobara kharidne dena hai: cancel ke baad
+ * "payment pending" ka pehra hat jata hai, warna ek baar cancel hone par item
+ * hamesha ke liye atak jata (na access, na dobara kharidne ka rasta).
+ */
+export const cancelledOrderFor = (
+  orders: StoreOrder[],
+  itemId: string,
+  buyerId: string,
+): StoreOrder | undefined => {
+  const mine = orders
+    .filter((o) => o.itemId === itemId && (!buyerId || o.buyerId === buyerId))
+    .sort(
+      (a, b) =>
+        Date.parse(String(b.updatedAt || b.createdAt || '')) -
+        Date.parse(String(a.updatedAt || a.createdAt || '')),
+    );
+  return mine[0]?.status === 'cancelled' ? mine[0] : undefined;
+};
+
+/**
+ * Seller pending order cancel karta hai (paisa aaya hi nahi).
+ *
+ * `updatedAt` ko purane waqt se aage badhate hain — mergeOrders isi par
+ * jeetne wali copy chunta hai, warna purana 'pending' record wapas zinda ho
+ * sakta hai. Paid/failed order par koi asar nahi (cancel sirf awaiting
+ * payment par chalta hai), isliye entitlement kabhi nahi tootta.
+ */
+export const cancelOrder = (
+  orders: StoreOrder[],
+  orderId: string,
+  now: string = new Date().toISOString(),
+): StoreOrder[] =>
+  orders.map((o) => {
+    if (o.id !== orderId) return o;
+    if (o.status !== 'pending' && o.status !== 'created') return o;
+    const prev = Date.parse(String(o.updatedAt || o.createdAt || ''));
+    const stamp = Date.parse(now);
+    const at = Number.isFinite(prev) && Number.isFinite(stamp) && stamp <= prev
+      ? new Date(prev + 1).toISOString()
+      : now;
+    return { ...o, status: 'cancelled' as OrderStatus, updatedAt: at };
+  });
+
 /* ----------------------------------------------------------------- reviews */
 
 export const loadReviews = (uid: string): StoreReview[] =>
   readCache(reviewKey(uid), uid);
 
+/** Is device par likhi gayi saari ratings (sabhi students ki). */
+export const loadAllReviews = (): StoreReview[] => {
+  try {
+    const raw = localStorage.getItem(ALL_REVIEWS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as StoreReview[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+const persistAllReviews = (rows: StoreReview[]): void => {
+  try {
+    // Ek review ek hi baar — pehli copy pakki (review badalta nahi).
+    const byId = new Map<string, StoreReview>();
+    for (const r of [...loadAllReviews(), ...rows]) if (!byId.has(r.id)) byId.set(r.id, r);
+    localStorage.setItem(ALL_REVIEWS_KEY, JSON.stringify([...byId.values()]));
+  } catch {
+    /* storage band — cloud hi source of truth */
+  }
+};
+
+/** Device log me reviews likho (test/seed ke liye). */
+export const saveDeviceReviews = (rows: StoreReview[]): void => persistAllReviews(rows);
+
+/** Item par sabki ratings: apni cache ∪ device log (duplicate id ek baar). */
+export const reviewsForItem = (uid: string, itemId: string): StoreReview[] => {
+  const byId = new Map<string, StoreReview>();
+  for (const r of [...loadReviews(uid), ...loadAllReviews()]) {
+    if (r.itemId === itemId && !byId.has(r.id)) byId.set(r.id, r);
+  }
+  return [...byId.values()].sort(
+    (a, b) => Date.parse(String(b.createdAt || '')) - Date.parse(String(a.createdAt || '')),
+  );
+};
+
 export const saveReviews = (uid: string, rows: StoreReview[]): void => {
   writeCache(reviewKey(uid), uid, rows);
+  persistAllReviews(rows);
   void upsertCollection('storeReviews', rows as unknown as Record<string, unknown>[]);
 };
 

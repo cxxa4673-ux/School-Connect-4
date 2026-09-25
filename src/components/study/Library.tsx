@@ -135,7 +135,7 @@ export const Library: React.FC = () => {
       </div>
 
       {section === 'ncert' ? (
-        <NCERTHub />
+        <NCERTHub onShowSchoolLibrary={() => setSection('school')} />
       ) : (
         <SchoolLibrary items={allItems} user={currentUser} initial={focus} />
       )}

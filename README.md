@@ -330,6 +330,7 @@ Before a handoff: `npx tsc --noEmit` · `npx vitest run` · `npm run build`.
 | --- | --- |
 | [docs/README.md](docs/README.md) | Index of every doc |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the pieces fit |
+| [docs/LIBRARY_AND_STORE.md](docs/LIBRARY_AND_STORE.md) | Library → Book Store → Study (ek hi base) |
 | [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md) | Env vars, deploy targets, what breaks when something is missing |
 | [docs/DEPLOY_CHECKLIST.md](docs/DEPLOY_CHECKLIST.md) | Production go-live |
 | [docs/AI_PROVIDER_CHAIN.md](docs/AI_PROVIDER_CHAIN.md) | Groq → NVIDIA → Gemini → free.ai |
