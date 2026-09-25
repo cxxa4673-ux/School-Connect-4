@@ -211,11 +211,14 @@ khatam karte hain.
 - `src/lib/__tests__/emailOtpReload.test.tsx` — email step restore (7 tests)
 - `src/server/__tests__/signupIdentity.test.ts` — typed identity + route wiring (6 tests)
 
-Auth subset (17 files) **validated green** except the one pre-existing
-`devTextHidden` `[demo-talk]` sweep (4 offenders in files this branch never
-touches). Poora suite ki latest run neeche PR me lagi hui hai; baseline ke 5
-failures (`3 × studyRepositoryView`, `1 × authPersistence`, `1 × sweep`) hi
-bache hue hain — sab auth se bahar.
+Auth-focused run (12 files, 149 tests): **148 pass / 1 fail** — wahi ek
+`devTextHidden` sweep, jiske 4 offenders teen alag files me hain jo is branch me
+chhui hi nahi gayi.
+
+Poora suite: **1757 pass / 5 fail** (161 files, 1762 tests). Sabhi 5 pehle se the
+aur auth se bahar hain — 3 × `studyRepositoryView` (bundled content), 1 ×
+`authPersistence` (NCERT theory content), 1 × wahi sweep. Is branch se koi naya
+failure nahi aaya, aur pichhli baar ka ek flake (`studyStore`) is baar pass hua.
 
 Purane pins jo isi behaviour ko pakde rakhte hain:
 `emailOtpDeliveryRouting.test.ts`, `duplicateSignup.test.ts`, `pendingIdentity.test.ts`,
