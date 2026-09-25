@@ -72,3 +72,30 @@ export function getAppUrl(): string {
 export function getAppHost(): string {
   return getAppUrl().replace(/^https?:\/\//, '');
 }
+
+/**
+ * The known-good production address of THIS repository's deployment.
+ *
+ * Exposed for exactly one caller: the "is page par login server nahi hai" notice
+ * (`src/components/auth/DeploymentNotice.tsx`). That notice only appears when
+ * the boot probe got a 404 from the app's own config endpoint — a verdict that
+ * the host serving this page has no backend at all, which is the stale-project
+ * incident of 2026-09-12 ("Gmail/number par OTP band") in the wild. Telling a
+ * visitor stuck on that page to "try again" would be a lie; pointing them at the
+ * real deployment is the only useful thing to say.
+ */
+export function getProductionAppUrl(): string {
+  return FALLBACK_APP_URL;
+}
+
+/** True when the page is being served from an origin other than the known-good one. */
+export function isOnForeignOrigin(): boolean {
+  try {
+    if (typeof window === 'undefined' || !window.location?.origin) return false;
+    const origin = window.location.origin.replace(/\/+$/, '');
+    if (!origin || origin === 'null') return false;
+    return origin !== FALLBACK_APP_URL;
+  } catch {
+    return false;
+  }
+}

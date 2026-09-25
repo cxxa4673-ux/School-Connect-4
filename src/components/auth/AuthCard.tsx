@@ -33,6 +33,7 @@ import { getExpectedSupabaseCallbackUrl, googleOriginChecklist, googleRedirectUr
 import { GOOGLE_UNAVAILABLE, displayError, userFacingMessage } from '../../lib/userFacingError';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { DevOnly } from './DevOnly';
+import { DeploymentNotice } from './DeploymentNotice';
 import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { PhoneOtpForm } from './PhoneOtpForm';
 
@@ -383,6 +384,11 @@ export const AuthCard: React.FC = () => {
   // ----------------------------------------------------------------- UI ----
   return (
     <div className="w-full space-y-4">
+      {/* Nothing on this host can send a code (no backend at all) — say it
+          before the visitor types an address and waits. Renders only for that
+          verdict; a transient network failure never triggers it. */}
+      <DeploymentNotice />
+
       {/* Social row — Google (real OAuth provider). */}
       <button
         type="button"
