@@ -73,21 +73,12 @@ GRANT USAGE ON SCHEMA public, auth, storage TO anon, authenticated, service_role
 
 const db = new PGlite();
 await db.exec(SUPABASE_SHIM);
+// Hosted Supabase me default privileges tables BANNE SE PEHLE set hote hain,
+// isliye har CREATE TABLE ko GRANT ALL milta hai aur baad me aane wala REVOKE
+// (004 questions, 038 store, 042 profiles) asli me tik jata hai. Wahi order
+// yahan bhi -- warna column-level protections jhooth bolti dikhti hain.
+await db.exec(`ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated;`);
 await db.exec(read('supabase/dashboard_setup.sql'));
-
-// Hosted Supabase har nayi public table par default privileges se
-// GRANT ALL TO anon, authenticated karta hai. Wahi yahan emulate karo, warna
-// test "block" ko pass samajh lega jabki asli project me table khula hai.
-await db.exec(`DO $$ DECLARE t record; BEGIN
-  FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' LOOP
-    EXECUTE format('GRANT ALL ON public.%I TO anon, authenticated', t.tablename);
-  END LOOP; END $$;`);
-// ...aur uske baad column-level lock wapas (038), jo asli order me aakhir me aata hai.
-await db.exec(`
-REVOKE UPDATE ON public.store_orders FROM authenticated;
-GRANT UPDATE (status, gateway, gateway_payment_id, updated_at) ON public.store_orders TO authenticated;
-REVOKE UPDATE ON public.store_reviews FROM authenticated;
-REVOKE UPDATE ON public.store_payouts FROM authenticated;`);
 
 await db.exec(`
 INSERT INTO auth.users (id, email) VALUES
@@ -136,7 +127,7 @@ async function mustPass(label, sql) {
   else fail(label, out.message);
 }
 
-console.log('\nparent-link guard (039) — real engine\n');
+console.log('\nprofiles table guard (039 parent links + 042 directory) — real engine\n');
 
 // 1. The escalation itself.
 await as(PARENT);
@@ -207,6 +198,41 @@ await mustPass(
   `UPDATE public.profiles SET name = 'Parent Again', linked_child_ids = '{SC-STU-2002}' WHERE id = '${PARENT}'`
 );
 
+// 6b. The student directory is for signed-in users only (042).
+//     `profile_select_dir` used to include `anon`, and the anon key ships in
+//     the browser bundle — so a plain GET could download every child's name,
+//     class, school and School-Connect ID (the code that parent-link, friend
+//     requests and institute invites are addressed to), plus which parent is
+//     linked to which child.
+await db.exec(`RESET ROLE; SET ROLE anon; SET request.jwt.claim.sub = ''; SET request.jwt.claim.role = 'anon';`);
+await mustFail(
+  'a signed-out visitor cannot read the profile directory',
+  `SELECT name, school_connect_id, standard_class FROM public.profiles LIMIT 1`,
+  'permission denied'
+);
+await mustFail(
+  'a signed-out visitor cannot even count profiles',
+  `SELECT count(*) FROM public.profiles`,
+  'permission denied'
+);
+
+// ...but a signed-in user still gets the directory columns (classmate search).
+await as(PARENT);
+const dir = await attempt(
+  `SELECT name, school_connect_id, standard_class FROM public.profiles WHERE id = '${STUDENT}'`
+);
+if (dir.ok && dir.rows.length === 1) pass('a signed-in user still sees the directory columns');
+else fail('a signed-in user still sees the directory columns', JSON.stringify(dir));
+
+// ...and private columns stay out of reach for everyone but the owner's own
+// `get_my_profile()` path.
+await mustFail(
+  'email / phone are not readable across rows',
+  `SELECT email, phone FROM public.profiles WHERE id = '${STUDENT}'`,
+  'permission denied'
+);
+await asService();
+
 // 7. The client must not even try: those columns are out of WRITABLE_COLUMNS.
 const ds = read('src/services/dataService.ts')
   .split('\n').map((l) => l.replace(/\/\/.*/, '')).join('\n');
@@ -224,4 +250,4 @@ if (failures) {
   console.error(`\n${failures} check(s) failed.\n`);
   process.exit(1);
 }
-console.log('\nAll parent-link guard checks passed.\n');
+console.log('\nAll profiles-table guard checks passed (parent links + directory exposure).\n');
