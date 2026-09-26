@@ -49,3 +49,15 @@ docs/ai-answer-formatting-preview.html
 
 # Generated book PDFs — rebuild with scripts/bookgen/rebuild_all.py
 books/**/*.pdf
+
+# Python bytecode from scripts/bookgen/*.py. 33 of these .pyc files were
+# committed by accident; they are machine- and version-specific build output
+# (cpython-311) and cause pointless diffs on every book rebuild.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Schema/audit artifacts written by the on-demand audit suites
+# (vitest.audit.config.ts writes to $TEACHER_AUDIT_FILE).
+/audit-*.json

@@ -1008,10 +1008,14 @@ CREATE TABLE IF NOT EXISTS marketplace_items (
   url text
 );
 
+-- ============================================================================
+-- FILE: 034_library_store_metadata.sql
+-- ============================================================================
 -- Library (2026-09-24): class -> subject -> chapter browse + school scoping.
 -- Purani rows chalti rahengi (sab nullable, default global audience).
--- (Same block as supabase/migrations/034_library_store_metadata.sql — it lives
---  here next to the CREATE TABLE so a fresh project gets it in one pass.)
+-- Ye block yahan (marketplace_items ki table ke saath) rehta hai taaki ek fresh
+-- project ko sab kuch ek hi pass me mil jaye; migration file alag se maujood hai
+-- pehle se deploy ho chuke projects ke liye.
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS subject text;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS description text;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS topics jsonb;
@@ -5421,7 +5425,10 @@ CREATE POLICY "message_update_own" ON public.chat_messages
   );
 
 
--- 20260919100000: atomic study-group membership and lookup indexes.
+-- ============================================================================
+-- FILE: 20260919100000_join_study_group.sql
+-- ============================================================================
+-- Atomic study-group membership and lookup indexes.
 -- Joining cannot be an upsert: INSERT is owner-only and UPDATE requires
 -- existing membership. Atomically add only the caller; never trust a supplied
 -- roster, owner id, name or role. Also update an already-created group chat.
@@ -5534,6 +5541,11 @@ CREATE POLICY "test_delete_scoped" ON public.tests FOR DELETE
 DROP POLICY IF EXISTS "question_update_staff" ON public.questions;
 DROP POLICY IF EXISTS "question_delete_auth" ON public.questions;
 DROP POLICY IF EXISTS "question_delete_staff" ON public.questions;
+
+-- Apne hi naam bhi drop karo, warna setup dobara chalane par
+-- `42710: policy "question_update_scoped" ... already exists` aata hai.
+DROP POLICY IF EXISTS "question_update_scoped" ON public.questions;
+DROP POLICY IF EXISTS "question_delete_scoped" ON public.questions;
 
 CREATE POLICY "question_update_scoped" ON public.questions FOR UPDATE
   TO authenticated
@@ -5910,8 +5922,10 @@ NOTIFY pgrst, 'reload schema';
 -- --------------------------------------------------------------------------
 
 
--- ===========================================================================
--- INSTITUTE DISCOVERY (migration 032)
+-- ============================================================================
+-- FILE: 032_institute_discovery.sql
+-- ============================================================================
+-- INSTITUTE DISCOVERY
 --   1. institution_profile: admin-curated public-listing columns
 --   2. join_requests + institution_reviews — server-only tables (RLS on,
 --      NO client policies; every read/write goes through server routes on

@@ -58,10 +58,14 @@ CREATE TABLE IF NOT EXISTS marketplace_items (
   url text
 );
 
+-- ============================================================================
+-- FILE: 034_library_store_metadata.sql
+-- ============================================================================
 -- Library (2026-09-24): class -> subject -> chapter browse + school scoping.
 -- Purani rows chalti rahengi (sab nullable, default global audience).
--- (Same block as supabase/migrations/034_library_store_metadata.sql — it lives
---  here next to the CREATE TABLE so a fresh project gets it in one pass.)
+-- Ye block yahan (marketplace_items ki table ke saath) rehta hai taaki ek fresh
+-- project ko sab kuch ek hi pass me mil jaye; migration file alag se maujood hai
+-- pehle se deploy ho chuke projects ke liye.
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS subject text;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS description text;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS topics jsonb;

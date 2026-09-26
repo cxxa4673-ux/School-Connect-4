@@ -315,13 +315,20 @@ npm run build:vercel        # client → dist/, server → server-build/
 npm start                   # node dist/server.cjs
 npm run lint                # tsc --noEmit
 npm test                    # vitest run
-npm run check:schema        # frontend ↔ DB drift + migrations ↔ setup-script coverage
+npm run check:schema        # frontend ↔ DB drift + coverage + BOTH SQL paths applied
+npm run check:sql-applies   # setup script & migrations really run (twice) + converge
 npm run check:chat          # chat schema + Realtime
 npm run test:store-db       # Book Store schema + RLS money rules (real Postgres)
 npm run preview:ai-formatting
 ```
 
 Before a handoff: `npx tsc --noEmit` · `npx vitest run` · `npm run build`.
+CI: `.github/ci.workflow.yml` runs all of it on every push and PR — **ise
+activate karne ke liye ek kadam baki hai**:
+`git mv .github/ci.workflow.yml .github/workflows/ci.yml` (jis bot ne ise banaya
+usko `workflows` permission nahi thi). Usi waqt purani
+`.github/workflows/npm-publish.yml` hata dena — wo private package ko publish
+karne ki koshish karti hai aur hamesha fail hogi.
 
 ---
 
