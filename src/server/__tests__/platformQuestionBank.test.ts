@@ -1,0 +1,132 @@
+/**
+ * Platform-admin question bank listing (GET /api/platform-content/questions).
+ *
+ * What broke: the route ordered by `questions.created_at`, a column no
+ * migration ever created (the base table stops at `tags`; migration 010 only
+ * added `updated_at`/`created_by`). `.order()` sat OUTSIDE the fallback ladder,
+ * so it was applied to every attempt — including `select('*')` — and Postgres
+ * failed the whole query with `42703: column questions.created_at does not
+ * exist`. The owner could ADD questions but the bank list answered
+ * `500 Bank load nahi hua` on every properly-migrated project.
+ *
+ * Migration 037 adds the column; these cases pin the two halves of the fix:
+ * the happy path really orders by `created_at`, and a deploy that has not run
+ * 037 yet still gets its bank instead of a 500.
+ */
+import { describe, expect, it, vi } from 'vitest';
+import { registerPlatformContent } from '../platformContent';
+
+type Handler = (req: any, res: any) => unknown;
+
+/** Minimal Express double: remembers the handler registered per "VERB path". */
+function fakeApp() {
+  const routes = new Map<string, Handler>();
+  const register = (verb: string) => (p: string, ..._mw: unknown[]) => {
+    routes.set(`${verb} ${p}`, _mw[_mw.length - 1] as Handler);
+  };
+  return {
+    app: { get: register('GET'), post: register('POST'), put: register('PUT'), delete: register('DELETE') } as any,
+    routes,
+  };
+}
+
+/** Collects `{ ok, status, body }` the way the route writes it. */
+function fakeRes() {
+  const out: { status: number; body: any } = { status: 200, body: null };
+  const res: any = {
+    status: (s: number) => { out.status = s; return res; },
+    json: (b: any) => { out.body = b; return res; },
+  };
+  return { res, out };
+}
+
+/**
+ * PostgREST double that only knows `columns`: any select/order naming something
+ * else rejects exactly like Postgres does. Records every attempt so the test
+ * can assert on the ladder.
+ */
+function fakeDb(columns: string[], rows: Record<string, unknown>[]) {
+  const attempts: { select: string; order: string }[] = [];
+  const has = (c: string) => c === '*' || columns.includes(c);
+  const from = () => {
+    const state = { select: '', order: '' };
+    const builder: any = {
+      select: (s: string) => { state.select = s; return builder; },
+      order: (c: string) => { state.order = c; return builder; },
+      range: () => builder,
+      is: (c: string) => { if (!has(c)) state.select += `,${c}`; return builder; },
+      eq: () => builder,
+      then: (resolve: (v: unknown) => void) => {
+        attempts.push({ ...state });
+        const named = [...state.select.split(','), state.order].map((c) => c.trim()).filter(Boolean);
+        const missing = named.find((c) => !has(c));
+        // A real deploy can only return columns it has.
+        const projected = rows.map((r) =>
+          Object.fromEntries(Object.entries(r).filter(([k]) => columns.includes(k)))
+        );
+        resolve(
+          missing
+            ? { data: null, count: null, error: { message: `column questions.${missing} does not exist` } }
+            : { data: projected, count: projected.length, error: null }
+        );
+      },
+    };
+    return builder;
+  };
+  return { db: { from } as any, attempts };
+}
+
+const BASE_COLUMNS = [
+  'id', 'exam_type', 'subject', 'chapter', 'topic', 'year', 'difficulty',
+  'question_text', 'question_type', 'options', 'correct_option_index',
+  'explanation', 'author_id', 'deleted_at', 'updated_at',
+];
+
+const ROW = {
+  id: 'q1', exam_type: 'JEE Main', subject: 'Physics', chapter: 'Optics',
+  question_text: 'Q?', options: ['a', 'b'], correct_option_index: 1,
+  created_at: '2026-09-20T10:00:00.000Z', updated_at: '2026-09-19T10:00:00.000Z',
+};
+
+async function loadBank(columns: string[], rows = [ROW]) {
+  const { app, routes } = fakeApp();
+  const { db, attempts } = fakeDb(columns, rows);
+  registerPlatformContent(app, vi.fn(), vi.fn(), () => db, () => true);
+  const handler = routes.get('GET /api/platform-content/questions')!;
+  const { res, out } = fakeRes();
+  await handler({ user: { email: 'owner@example.com', id: 'u1' }, query: {} }, res);
+  return { out, attempts };
+}
+
+describe('platform question bank listing', () => {
+  it('orders by created_at once the column exists (migration 037)', async () => {
+    const { out, attempts } = await loadBank([...BASE_COLUMNS, 'created_at']);
+
+    expect(out.status).toBe(200);
+    expect(out.body.ok).toBe(true);
+    expect(out.body.total).toBe(1);
+    expect(attempts).toHaveLength(1);
+    expect(attempts[0].order).toBe('created_at');
+    expect(out.body.questions[0].createdAt).toBe('2026-09-20T10:00:00.000Z');
+  });
+
+  it('still lists the bank on a deploy that has not run 037 yet', async () => {
+    const { out, attempts } = await loadBank(BASE_COLUMNS);
+
+    expect(out.status).toBe(200);
+    expect(out.body.ok).toBe(true);
+    expect(out.body.questions).toHaveLength(1);
+    // Fell through the created_at attempts and landed on an existing column.
+    expect(attempts.map((a) => a.order)).toEqual(['created_at', 'created_at', 'updated_at']);
+    // `updated_at` stands in for the missing creation time instead of ''.
+    expect(out.body.questions[0].createdAt).toBe('2026-09-19T10:00:00.000Z');
+  });
+
+  it('never orders by a column it did not also select', async () => {
+    const { attempts } = await loadBank(BASE_COLUMNS);
+    for (const a of attempts) {
+      if (a.select === '*') continue;
+      expect(a.select.split(',')).toContain(a.order);
+    }
+  });
+});

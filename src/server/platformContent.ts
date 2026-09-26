@@ -55,8 +55,15 @@ export function registerPlatformContent(
     const limit = Math.min(200, Math.max(1, Number(req.query?.limit) || 100));
     const offset = Math.max(0, Number(req.query?.offset) || 0);
 
-    const buildQuery = (selectStr: string, withDeletedFilter: boolean) => {
-      let q = db.from('questions').select(selectStr, { count: 'exact' }).order('created_at', { ascending: false }).range(offset, offset + limit - 1);
+    // The ORDER column is part of the fallback ladder, not a constant. It used
+    // to be a hard-coded `created_at` applied to EVERY attempt (including the
+    // `select('*')` one), and `questions` had no such column until migration
+    // 037 — so on a fully-migrated project every attempt died with
+    // `42703: column questions.created_at does not exist` and the owner's bank
+    // answered "Bank load nahi hua". A deploy that is behind 037 still has
+    // `updated_at` (migration 010), and the oldest deploys still have `id`.
+    const buildQuery = (selectStr: string, withDeletedFilter: boolean, orderBy: string) => {
+      let q = db.from('questions').select(selectStr, { count: 'exact' }).order(orderBy, { ascending: false }).range(offset, offset + limit - 1);
       if (withDeletedFilter) q = (q as any).is('deleted_at', null);
       if (exam) q = q.eq('exam_type', exam);
       if (subject) q = q.eq('subject', subject);
@@ -67,14 +74,16 @@ export function registerPlatformContent(
     let count: number | null = null;
     let lastErr: any = null;
 
+    const CORE = 'id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id';
     const attempts = [
-      { sel: 'id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id,created_at,deleted_at', del: true },
-      { sel: 'id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id,created_at', del: false },
-      { sel: '*', del: false },
+      { sel: `${CORE},created_at,deleted_at`, del: true, order: 'created_at' },
+      { sel: `${CORE},created_at`, del: false, order: 'created_at' },
+      { sel: `${CORE},updated_at,deleted_at`, del: true, order: 'updated_at' },
+      { sel: '*', del: false, order: 'id' },
     ];
 
     for (const at of attempts) {
-      const { data: d, error, count: c } = await buildQuery(at.sel, at.del);
+      const { data: d, error, count: c } = await buildQuery(at.sel, at.del, at.order);
       if (!error) { data = d as any[]; count = c; break; }
       lastErr = error;
       // only retry if column missing
@@ -106,7 +115,9 @@ export function registerPlatformContent(
           correctOptionIndex: Number(row.correct_option_index ?? (row as any).correctOptionIndex) || 0,
           explanation: String(row.explanation || ''),
           authorId: String(row.author_id || (row as any).authorId || ''),
-          createdAt: String(row.created_at || (row as any).createdAt || ''),
+          // `updated_at` is the best available stand-in on a deploy that has
+          // not run migration 037 yet (the fallback attempt selects it).
+          createdAt: String(row.created_at || row.updated_at || (row as any).createdAt || ''),
         };
       }),
     });

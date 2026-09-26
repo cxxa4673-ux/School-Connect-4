@@ -6448,3 +6448,20 @@ CREATE POLICY "sp_insert_own" ON store_payouts FOR INSERT
       0
     )
   );
+
+-- ============================================================================
+-- FILE: 037_questions_created_at.sql
+-- ============================================================================
+-- `questions.created_at` — the column the platform-admin question bank API has
+-- always read (`.order('created_at')` on every fallback attempt), but which no
+-- migration ever created. Without it that route answered 500 for everyone.
+-- Idempotent: ADD COLUMN IF NOT EXISTS + NULL-only backfill + IF NOT EXISTS index.
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS created_at timestamptz DEFAULT now();
+
+UPDATE questions
+   SET created_at = COALESCE(updated_at, now())
+ WHERE created_at IS NULL;
+
+CREATE INDEX IF NOT EXISTS idx_questions_created_at ON questions(created_at DESC);
+
+NOTIFY pgrst, 'reload schema';

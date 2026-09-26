@@ -87,6 +87,10 @@ npm run test:user-roles-db  # dashboard user-roles view
 1. `dashboard_setup.sql` do baar chalata hai (naya project + dobara paste),
 2. saari migrations documented order me do baar chalata hai,
 3. dono databases ka schema surface compare karta hai — tables, columns,
-   policies, triggers, functions, indexes **bilkul same** hone chahiye.
+   policies, triggers, functions, indexes **bilkul same** hone chahiye,
+4. aur code scan karta hai: jo bhi table/column `src/**` ya `server.ts` me
+   `.from(...)/.select(...)/.eq(...)/.order(...)` me literal likha hai, wo schema
+   me maujood hona chahiye. (Isi ne `questions.created_at` pakda — poora
+   platform-admin question bank 500 de raha tha; migration 037 ne theek kiya.)
 
-Aaj ka baseline: **32 tables · 497 columns · 106 policies · 14 triggers · 20 functions.**
+Aaj ka baseline: **32 tables · 498 columns · 106 policies · 14 triggers · 20 functions.**

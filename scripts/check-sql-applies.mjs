@@ -42,7 +42,7 @@
  */
 
 import { PGlite } from '@electric-sql/pglite';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const MIG_DIR = 'supabase/migrations';
@@ -230,6 +230,92 @@ if (setupOk && migOk) {
       `✅ both paths converge — identical ${a.tables.length} tables, ${a.columns.length} columns, ` +
         `${a.policies.length} policies, ${a.triggers.length} triggers, ${a.functions.length} functions`
     );
+  }
+}
+
+
+// ---------------------------------------------------------------------------
+// D. Does the CODE only name tables/columns that the schema actually has?
+//
+// Steps A–C prove the SQL is sound; they say nothing about whether the client
+// agrees with it. audit-schema-drift.mjs covers dataService's WRITABLE_COLUMNS,
+// but every hand-written PostgREST call (server routes, one-off services) was
+// unchecked — and that is where `questions.created_at` hid: the platform-admin
+// question bank ordered by a column no migration ever created, so the route
+// answered 500 on every correctly-migrated project until migration 037.
+//
+// Deliberately conservative: only literal table names and literal column
+// references are checked, so a dynamic query is skipped rather than guessed at.
+// ---------------------------------------------------------------------------
+if (setupOk) {
+  const CODE_ROOTS = ['src', 'server.ts'];
+  const FILTER_METHODS = 'eq|neq|gt|gte|lt|lte|like|ilike|is|in|contains|containedBy|overlaps|order';
+
+  const walk = (p, out = []) => {
+    const st = statSync(p, { throwIfNoEntry: false });
+    if (!st) return out;
+    if (st.isFile()) {
+      if (/\.(ts|tsx)$/.test(p) && !p.includes('__tests__')) out.push(p);
+      return out;
+    }
+    for (const entry of readdirSync(p)) walk(path.join(p, entry), out);
+    return out;
+  };
+
+  const rows = (await setupDb.query(
+    `SELECT table_name, column_name FROM information_schema.columns WHERE table_schema='public'`
+  )).rows;
+  const schemaCols = new Map();
+  for (const r of rows) {
+    if (!schemaCols.has(r.table_name)) schemaCols.set(r.table_name, new Set());
+    schemaCols.get(r.table_name).add(r.column_name);
+  }
+
+  const findings = [];
+  const files = CODE_ROOTS.flatMap((root) => walk(root));
+  for (const file of files) {
+    const src = readFileSync(file, 'utf8');
+    for (const m of src.matchAll(/\.from\(\s*'([A-Za-z_][\w.]*)'\s*\)/g)) {
+      const table = m[1];
+      // Tables outside `public` (auth.users, storage.objects) are Supabase's own.
+      if (table.includes('.')) continue;
+      if (!schemaCols.has(table)) {
+        findings.push(`${file}: .from('${table}') — no such table or view in public`);
+        continue;
+      }
+      const cols = schemaCols.get(table);
+      // Only look until the next `.from(` so a chain is attributed correctly.
+      let chunk = src.slice(m.index + m[0].length, m.index + m[0].length + 800);
+      const next = chunk.indexOf('.from(');
+      if (next > 0) chunk = chunk.slice(0, next);
+
+      for (const f of chunk.matchAll(new RegExp(`\\.(${FILTER_METHODS})\\(\\s*'([\\w.>-]+)'`, 'g'))) {
+        const col = f[2];
+        // JSON paths (`prefs->theme`) and embedded resources are out of scope.
+        if (col.includes('.') || col.includes('-')) continue;
+        if (!cols.has(col)) findings.push(`${file}: ${table}.${col} via .${f[1]}() — column does not exist`);
+      }
+      for (const sel of chunk.matchAll(/\.select\(\s*'([^']*)'/g)) {
+        const list = sel[1];
+        if (list.includes('*') || list.includes('(')) continue;
+        for (const raw of list.split(',')) {
+          const col = raw.trim().split(':').pop().trim();
+          if (!col || col.includes('.') || col.includes('-')) continue;
+          if (!cols.has(col)) findings.push(`${file}: ${table}.${col} via .select() — column does not exist`);
+        }
+      }
+    }
+  }
+
+  if (findings.length) {
+    for (const f of [...new Set(findings)]) fail(f);
+    console.log(
+      '\n   A PostgREST call naming a missing column fails the WHOLE query with\n' +
+        '   `42703 column … does not exist` — add the column (migration + dashboard_setup.sql)\n' +
+        '   or stop referencing it.'
+    );
+  } else {
+    console.log(`✅ every table/column named by ${files.length} source files exists in the schema`);
   }
 }
 
