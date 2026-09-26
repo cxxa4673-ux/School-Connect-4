@@ -1,0 +1,542 @@
+import { fetchCollection, upsertCollection, upsertCollectionResult } from './dataService';
+import { getStorageMode } from '../lib/config';
+import {
+  PLATFORM_FEE_PCT,
+  type OrderStatus,
+  type SellerStats,
+  type StoreOrder,
+  type StorePayout,
+  type StoreReview,
+} from '../types.store';
+import type { CreateOrderInput, PaymentIntentResult } from './payments';
+import { getActiveGateway } from './payments';
+
+/**
+ * Store service — Book Store ka poora backend logic.
+ *
+ * Data app ke baaki hisson ki tarah ek hi store me jata hai (`store_orders`,
+ * `store_reviews`, `store_payouts`) aur offline/mock mode me localStorage me
+ * cache hota hai. UI ko sirf yahi functions call karne hain.
+ */
+
+const orderKey = (uid: string) => `sc_store_orders_v1_${uid}`;
+/**
+ * Device-level order log.
+ *
+ * Supabase mode me seller apne orders cloud se padhta hai (RLS). Local/demo
+ * mode me koi server nahi hota — agar order sirf buyer ki key me likha jaye to
+ * seller panel hamesha khali dikhta hai aur "Payment received" ka koi rasta hi
+ * nahi bachta. Isliye har order ek shared log me bhi jata hai, aur dono taraf
+ * (buyer + seller) wahi log padhte hain.
+ */
+const ALL_ORDERS_KEY = 'sc_store_orders_v1_all';
+const reviewKey = (uid: string) => `sc_store_reviews_v1_${uid}`;
+/** Reviews bhi device log me — warna kisi student ki rating sirf usi ke phone
+ *  par rehti aur store me koi doosra use dekh hi nahi sakta. */
+const ALL_REVIEWS_KEY = 'sc_store_reviews_v1_all';
+const payoutKey = (uid: string) => `sc_store_payouts_v1_${uid}`;
+
+const newId = (prefix: string): string =>
+  `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+
+const readCache = <T>(key: string, uid: string): T[] => {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+const writeCache = <T>(key: string, uid: string, rows: T[]): void => {
+  try {
+    localStorage.setItem(key, JSON.stringify(rows));
+  } catch {
+    /* storage full/private — Supabase hi source of truth rehta hai */
+  }
+};
+
+/* ------------------------------------------------------------------ orders */
+
+/** Is device par likhe gaye saare orders (buyer aur seller dono ke liye). */
+export const loadAllOrders = (): StoreOrder[] => {
+  try {
+    const raw = localStorage.getItem(ALL_ORDERS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as StoreOrder[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+/**
+ * Ek hi order ki do copies ho sakti hain (buyer ki cache + device log). Jeetne
+ * wali **jo baad me update hui** wo hai (`updatedAt`), warna aakhri copy — warna
+ * purana 'pending' naya 'paid' ko dhak deta hai aur student ko access nahi milta.
+ */
+const mergeOrders = (a: StoreOrder[], b: StoreOrder[]): StoreOrder[] => {
+  const byId = new Map<string, StoreOrder>();
+  for (const o of [...a, ...b]) {
+    const prev = byId.get(o.id);
+    if (!prev) {
+      byId.set(o.id, o);
+      continue;
+    }
+    const prevAt = String(prev.updatedAt || prev.createdAt || '');
+    const nextAt = String(o.updatedAt || o.createdAt || '');
+    // Barabar waqt par PEHLI copy jeetati hai (caller jo upar rakhta hai wahi).
+    byId.set(o.id, nextAt > prevAt ? { ...prev, ...o } : prev);
+  }
+  return [...byId.values()];
+};
+
+/** Device log me orders likho (seller ke status-update ke liye). */
+export const saveDeviceOrders = (rows: StoreOrder[]): void => persistAllOrders(rows);
+
+const persistAllOrders = (rows: StoreOrder[]): void => {
+  try {
+    localStorage.setItem(ALL_ORDERS_KEY, JSON.stringify(mergeOrders(loadAllOrders(), rows)));
+  } catch {
+    /* storage full/private — cloud hi source of truth rahega */
+  }
+};
+
+/**
+ * Apne orders: buyer ke apne (per-uid cache) + device log jisme wo buyer hai
+ * (isi se seller ka "paid" mark karte hi buyer ki list apne aap update hoti hai).
+ */
+export const loadOrders = (uid: string): StoreOrder[] =>
+  mergeOrders(
+    readCache<StoreOrder>(orderKey(uid), uid),
+    loadAllOrders().filter((o) => o.buyerId === uid),
+  );
+
+/**
+ * Order list save karo. Cloud write me sirf **apne** (buyer) orders jate hain —
+ * RLS insert sirf buyer ko deta hai, aur seller ke order uske buyer ne banaye
+ * hote hain. Seller ki taraf ka status change server endpoint se hota hai
+ * (`/api/payments/store/orders/mark-paid`), isliye `cloud: false` pass hota hai.
+ */
+export const saveOrders = (
+  uid: string,
+  rows: StoreOrder[],
+  opts: { cloud?: boolean } = {},
+): void => {
+  writeCache(orderKey(uid), uid, rows);
+  // Device log har baar update hota hai (seller panel isi se chalta hai).
+  persistAllOrders(rows);
+  if (opts.cloud === false) return;
+  const mine = rows.filter((o) => o.buyerId === uid);
+  if (mine.length === 0) return;
+  void upsertCollection('storeOrders', mine as unknown as Record<string, unknown>[]);
+};
+
+export const fetchOrders = async (): Promise<StoreOrder[]> => {
+  if (getStorageMode() !== 'supabase') return [];
+  return fetchCollection<StoreOrder>('storeOrders');
+};
+
+/** Commission aur seller earning ek hi jagah calculate hote hain. */
+export const splitAmount = (
+  amountPaise: number,
+): { platformFeePaise: number; sellerEarningPaise: number } => {
+  const fee = Math.round((amountPaise * PLATFORM_FEE_PCT) / 100);
+  return { platformFeePaise: fee, sellerEarningPaise: amountPaise - fee };
+};
+
+export const buildOrder = (
+  input: CreateOrderInput,
+  intent: PaymentIntentResult,
+  now: string,
+): StoreOrder => {
+  const { platformFeePaise, sellerEarningPaise } = splitAmount(input.amountPaise);
+  return {
+    id: newId('ord'),
+    itemId: input.itemId,
+    itemTitle: input.itemTitle,
+    buyerId: input.buyerId,
+    buyerName: input.buyerName,
+    sellerId: input.sellerId,
+    amountPaise: input.amountPaise,
+    currency: input.currency || 'INR',
+    status: intent.settled ? 'paid' : 'pending',
+    gateway: intent.gateway,
+    gatewayOrderId: intent.gatewayOrderId,
+    platformFeePaise,
+    sellerEarningPaise,
+    createdAt: now,
+    updatedAt: now,
+  };
+};
+
+/**
+ * Naya order: intent banao → order record banao → save karo.
+ * Free item turant `paid` ho jata hai, paid item `pending` rehta hai.
+ */
+export const createOrder = async (
+  input: CreateOrderInput,
+  now: string,
+): Promise<{ order: StoreOrder; checkout?: PaymentIntentResult['checkout'] }> => {
+  const gateway = getActiveGateway();
+  const intent = await gateway.createIntent({
+    orderId: newId('req'),
+    amountPaise: input.amountPaise,
+    currency: input.currency || 'INR',
+    itemTitle: input.itemTitle,
+    buyerId: input.buyerId,
+    buyerName: input.buyerName,
+    buyerEmail: input.buyerEmail,
+    sellerId: input.sellerId,
+  });
+  return { order: buildOrder(input, intent, now), checkout: intent.checkout };
+};
+
+export const updateOrderStatus = (
+  orders: StoreOrder[],
+  orderId: string,
+  status: OrderStatus,
+  now: string,
+  patch: Partial<StoreOrder> = {},
+): StoreOrder[] =>
+  orders.map((o) =>
+    o.id === orderId ? { ...o, ...patch, status, updatedAt: now } : o,
+  );
+
+/** Gateway checkout se aaya payload verify karo (manual me always ok). */
+export const verifyOrderPayment = async (
+  order: StoreOrder,
+  payload?: Record<string, unknown>,
+): Promise<{ ok: boolean; paymentId?: string; error?: string }> => {
+  const gateway = getActiveGateway();
+  if (order.amountPaise === 0) return { ok: true, paymentId: `free_${order.id}` };
+  if (!gateway.verifyPayment) return { ok: true };
+  return gateway.verifyPayment({
+    orderId: order.id,
+    gatewayOrderId: order.gatewayOrderId,
+    payload,
+  });
+};
+
+/* --------------------------------------------------------- entitlements */
+
+/** Jin items ka access mil gaya (free turant, paid payment ke baad). */
+export const entitledItemIds = (orders: StoreOrder[]): string[] =>
+  Array.from(
+    new Set(orders.filter((o) => o.status === 'paid').map((o) => o.itemId)),
+  );
+
+export const ownsItem = (orders: StoreOrder[], itemId: string): boolean =>
+  orders.some((o) => o.itemId === itemId && o.status === 'paid');
+
+export const pendingOrderFor = (
+  orders: StoreOrder[],
+  itemId: string,
+): StoreOrder | undefined =>
+  orders.find((o) => o.itemId === itemId && (o.status === 'pending' || o.status === 'created'));
+
+/**
+ * Jis item ka sabse naya order cancel ho gaya ho use lauta do.
+ *
+ * Isse pata chalta hai ki student ko dobara kharidne dena hai: cancel ke baad
+ * "payment pending" ka pehra hat jata hai, warna ek baar cancel hone par item
+ * hamesha ke liye atak jata (na access, na dobara kharidne ka rasta).
+ */
+export const cancelledOrderFor = (
+  orders: StoreOrder[],
+  itemId: string,
+  buyerId: string,
+): StoreOrder | undefined => {
+  const mine = orders
+    .filter((o) => o.itemId === itemId && (!buyerId || o.buyerId === buyerId))
+    .sort(
+      (a, b) =>
+        Date.parse(String(b.updatedAt || b.createdAt || '')) -
+        Date.parse(String(a.updatedAt || a.createdAt || '')),
+    );
+  return mine[0]?.status === 'cancelled' ? mine[0] : undefined;
+};
+
+/**
+ * Seller pending order cancel karta hai (paisa aaya hi nahi).
+ *
+ * `updatedAt` ko purane waqt se aage badhate hain — mergeOrders isi par
+ * jeetne wali copy chunta hai, warna purana 'pending' record wapas zinda ho
+ * sakta hai. Paid/failed order par koi asar nahi (cancel sirf awaiting
+ * payment par chalta hai), isliye entitlement kabhi nahi tootta.
+ */
+export const cancelOrder = (
+  orders: StoreOrder[],
+  orderId: string,
+  now: string = new Date().toISOString(),
+): StoreOrder[] =>
+  orders.map((o) => {
+    if (o.id !== orderId) return o;
+    if (o.status !== 'pending' && o.status !== 'created') return o;
+    const prev = Date.parse(String(o.updatedAt || o.createdAt || ''));
+    const stamp = Date.parse(now);
+    const at = Number.isFinite(prev) && Number.isFinite(stamp) && stamp <= prev
+      ? new Date(prev + 1).toISOString()
+      : now;
+    return { ...o, status: 'cancelled' as OrderStatus, updatedAt: at };
+  });
+
+/* ----------------------------------------------------- paid file (private) */
+
+/**
+ * Paid/school material ka file URL `store_content` me rehta hai, kyunki
+ * `marketplace_items.url` har signed-in user ko dikhta hai (store catalog) —
+ * usme rakhne ka matlab tha "bina kharide bhi link mil gaya". RLS sirf
+ * kharidne wale / author / us school ko ye row deta hai.
+ *
+ * Local/demo mode me cloud nahi hota, isliye wahan item.url hi file hai.
+ */
+export type StoreContentRow = { itemId: string; url: string };
+
+/** Kya file URL chhupana chahiye? (cloud par paid/school material ke liye haan) */
+export const usesPrivateContent = (opts: {
+  cloud?: boolean;
+  price?: string;
+  audience?: string;
+} = {}): boolean => {
+  const cloud = opts.cloud ?? getStorageMode() === 'supabase';
+  if (!cloud) return false;
+  const paid = !isFreePrice(opts.price);
+  const school = String(opts.audience || '') === 'school';
+  return paid || school;
+};
+
+const isFreePrice = (price?: string): boolean => {
+  const digits = String(price ?? '').replace(/[^0-9]/g, '');
+  return digits === '' || Number(digits) === 0;
+};
+
+/** Apne material ka file URL (owner) private table me likho. */
+export const saveItemContent = async (itemId: string, url: string): Promise<boolean> => {
+  if (!itemId || !url) return false;
+  if (getStorageMode() !== 'supabase') return false;
+  const res = await upsertCollectionResult('storeContent', [
+    { itemId, url, updatedAt: new Date().toISOString() },
+  ]);
+  return res.ok;
+};
+
+/** Jis item ka URL is caller ko dekhne ka haq hai — nahi to null. */
+export const fetchItemContentUrl = async (itemId: string): Promise<string | null> => {
+  if (!itemId || getStorageMode() !== 'supabase') return null;
+  try {
+    const rows = await fetchCollection<StoreContentRow>('storeContent');
+    const hit = rows.find((r) => String(r.itemId) === itemId);
+    return hit?.url ? String(hit.url) : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Item kholne ka URL: private content pehle (cloud), warna listing ka url.
+ * UI ko sirf yahi call karna hai — kahin bhi seedha `item.url` use na ho.
+ */
+export const contentUrlFor = async (item: {
+  id: string;
+  url?: string;
+}): Promise<string | null> => {
+  const privateUrl = await fetchItemContentUrl(item.id);
+  if (privateUrl) return privateUrl;
+  const inline = String(item.url || '').trim();
+  return inline || null;
+};
+
+/* ----------------------------------------------------------------- reviews */
+
+export const loadReviews = (uid: string): StoreReview[] =>
+  readCache(reviewKey(uid), uid);
+
+/** Is device par likhi gayi saari ratings (sabhi students ki). */
+export const loadAllReviews = (): StoreReview[] => {
+  try {
+    const raw = localStorage.getItem(ALL_REVIEWS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as StoreReview[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+const persistAllReviews = (rows: StoreReview[]): void => {
+  try {
+    // Ek review ek hi baar — pehli copy pakki (review badalta nahi).
+    const byId = new Map<string, StoreReview>();
+    for (const r of [...loadAllReviews(), ...rows]) if (!byId.has(r.id)) byId.set(r.id, r);
+    localStorage.setItem(ALL_REVIEWS_KEY, JSON.stringify([...byId.values()]));
+  } catch {
+    /* storage band — cloud hi source of truth */
+  }
+};
+
+/** Device log me reviews likho (test/seed ke liye). */
+export const saveDeviceReviews = (rows: StoreReview[]): void => persistAllReviews(rows);
+
+/** Item par sabki ratings: apni cache ∪ device log (duplicate id ek baar). */
+export const reviewsForItem = (uid: string, itemId: string): StoreReview[] => {
+  const byId = new Map<string, StoreReview>();
+  for (const r of [...loadReviews(uid), ...loadAllReviews()]) {
+    if (r.itemId === itemId && !byId.has(r.id)) byId.set(r.id, r);
+  }
+  return [...byId.values()].sort(
+    (a, b) => Date.parse(String(b.createdAt || '')) - Date.parse(String(a.createdAt || '')),
+  );
+};
+
+export const saveReviews = (uid: string, rows: StoreReview[]): void => {
+  writeCache(reviewKey(uid), uid, rows);
+  persistAllReviews(rows);
+  void upsertCollection('storeReviews', rows as unknown as Record<string, unknown>[]);
+};
+
+export const fetchReviews = async (): Promise<StoreReview[]> => {
+  if (getStorageMode() !== 'supabase') return [];
+  return fetchCollection<StoreReview>('storeReviews');
+};
+
+/** Rating sirf wahi de sakta hai jiska paid order ho — ek order, ek rating. */
+export const canReview = (
+  orders: StoreOrder[],
+  reviews: StoreReview[],
+  itemId: string,
+  userId: string,
+): boolean =>
+  orders.some((o) => o.itemId === itemId && o.buyerId === userId && o.status === 'paid') &&
+  !reviews.some((r) => r.itemId === itemId && r.userId === userId);
+
+export const buildReview = (
+  order: StoreOrder,
+  rating: number,
+  text: string,
+  now: string,
+): StoreReview => ({
+  id: newId('rev'),
+  itemId: order.itemId,
+  orderId: order.id,
+  userId: order.buyerId,
+  userName: order.buyerName,
+  rating: Math.min(5, Math.max(1, Math.round(rating))),
+  text: text.trim() || undefined,
+  createdAt: now,
+});
+
+export const ratingForItem = (
+  reviews: StoreReview[],
+  itemId: string,
+): { rating: number; count: number } => {
+  const mine = reviews.filter((r) => r.itemId === itemId);
+  if (mine.length === 0) return { rating: 0, count: 0 };
+  const sum = mine.reduce((acc, r) => acc + r.rating, 0);
+  return { rating: Math.round((sum / mine.length) * 10) / 10, count: mine.length };
+};
+
+/* ------------------------------------------------------- seller dashboard */
+
+export const computeSellerStats = (
+  orders: StoreOrder[],
+  reviews: StoreReview[],
+  sellerId: string,
+): SellerStats => {
+  const mine = orders.filter((o) => o.sellerId === sellerId);
+  const paid = mine.filter((o) => o.status === 'paid');
+  const grossPaise = paid.reduce((acc, o) => acc + o.amountPaise, 0);
+  const platformFeePaise = paid.reduce((acc, o) => acc + o.platformFeePaise, 0);
+  const netPaise = paid.reduce((acc, o) => acc + o.sellerEarningPaise, 0);
+  const itemIds = new Set(mine.map((o) => o.itemId));
+  const itemReviews = reviews.filter((r) => itemIds.has(r.itemId));
+  const ratingSum = itemReviews.reduce((acc, r) => acc + r.rating, 0);
+  return {
+    grossPaise,
+    platformFeePaise,
+    netPaise,
+    paidOrders: paid.length,
+    booksSold: new Set(paid.map((o) => o.itemId)).size,
+    avgRating:
+      itemReviews.length > 0
+        ? Math.round((ratingSum / itemReviews.length) * 10) / 10
+        : 0,
+    ratingCount: itemReviews.length,
+  };
+};
+
+/** Seller ke apne books (store ki list se) — panel me "Meri books" ke liye. */
+export const sellerItems = <T extends { authorId?: string; sellerId?: string }>(
+  items: T[],
+  sellerId: string,
+): T[] => items.filter((i) => (i.authorId || i.sellerId) === sellerId);
+
+/** Seller ka apna order list (uski books ke orders). */
+export const sellerOrders = (orders: StoreOrder[], sellerId: string): StoreOrder[] =>
+  orders.filter((o) => o.sellerId === sellerId);
+
+/* ---------------------------------------------------------------- payouts */
+
+export const loadPayouts = (uid: string): StorePayout[] => readCache(payoutKey(uid), uid);
+
+export const savePayouts = (
+  uid: string,
+  rows: StorePayout[],
+  opts: { cloud?: boolean } = {},
+): void => {
+  writeCache(payoutKey(uid), uid, rows);
+  if (opts.cloud === false) return;
+  // RLS insert sirf apne payout ka deta hai — doosre seller ke rows cloud par
+  // nahi bhejte (warna poora batch reject ho jata).
+  const mine = rows.filter((p) => p.sellerId === uid);
+  if (mine.length === 0) return;
+  void upsertCollection('storePayouts', mine as unknown as Record<string, unknown>[]);
+};
+
+export const fetchPayouts = async (): Promise<StorePayout[]> => {
+  if (getStorageMode() !== 'supabase') return [];
+  return fetchCollection<StorePayout>('storePayouts');
+};
+
+export const buildPayout = (
+  sellerId: string,
+  amountPaise: number,
+  from: string,
+  to: string,
+  now: string,
+): StorePayout => ({
+  id: newId('po'),
+  sellerId,
+  amountPaise,
+  status: 'pending',
+  periodFrom: from,
+  periodTo: to,
+  createdAt: now,
+});
+
+/**
+ * Kitna paisa payout ke liye taiyar hai = kamai (net) − jo pehle se maanga/
+ * bheja gaya. Kabhi negative nahi — paisa aage nahi khinch sakte.
+ */
+export const availableForPayout = (
+  orders: StoreOrder[],
+  payouts: StorePayout[],
+  sellerId: string,
+): number => {
+  const net = computeSellerStats(orders, [], sellerId).netPaise;
+  const claimed = payouts
+    .filter((p) => p.sellerId === sellerId)
+    .reduce((acc, p) => acc + p.amountPaise, 0);
+  return Math.max(0, net - claimed);
+};
+
+export const payoutSummary = (payouts: StorePayout[]) => ({
+  pendingPaise: payouts
+    .filter((p) => p.status === 'pending')
+    .reduce((a, p) => a + p.amountPaise, 0),
+  paidPaise: payouts
+    .filter((p) => p.status === 'paid')
+    .reduce((a, p) => a + p.amountPaise, 0),
+});

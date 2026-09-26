@@ -272,9 +272,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
      and rating the listing had earned. */
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const [itemMsg, setItemMsg] = useState<string | null>(null);
-  /* FIX(T-010): the student-facing marketplace (StudentMarketplaceView) has a
-     search box; the teacher's own Content Marketplace tab did not, so the one
-     screen where a teacher manages their listings could only be scrolled. */
+  /* FIX(T-010): the student-facing marketplace (Study page) has a search box;
+     the teacher's own Content Marketplace tab did not, so the one screen where
+     a teacher manages their listings could only be scrolled. */
   const [listingSearch, setListingSearch] = useState('');
   const visibleListings = marketplaceItems.filter((i) => {
     const q = listingSearch.trim().toLowerCase();
@@ -2507,6 +2507,24 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {/* Tab 3: Marketplace */}
         {activeTab === 'marketplace' && (
           <div className="space-y-4">
+            {/* Book Store (2026-09-24): yahan ki listings portal ke liye hain.
+                Paid book bechne ke liye class/subject/chapter ke saath Library se
+                publish hota hai — ek hi jagah se sab jagah (Study, PYQ, Store). */}
+            <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs text-amber-200">
+                Book Store me bechna hai (free ya paid)? Library me class → subject →
+                chapter ke saath publish karo — wahi listing Study, PYQ aur Store sab
+                jagah dikhegi, aur bikri/earning "Meri Books / Bikri" me.
+              </span>
+              <button
+                type="button"
+                onClick={() => setCurrentView('ncert' as never)}
+                className="ml-auto px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold"
+              >
+                Library kholo
+              </button>
+            </div>
+
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold text-white uppercase tracking-wide">
                 Marketplace Listings (

@@ -25,6 +25,7 @@ import {
   StreakCounter,
   fireGoalConfetti,
 } from '../ui/animations';
+import { LibraryQuickCard } from './LibraryQuickCard';
 
 const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
   Physics: { text: 'text-blue-300', badge: 'bg-blue-500/20 text-blue-300', hover: 'group-hover:text-blue-400' },
@@ -274,6 +275,63 @@ export const StudentDashboard: React.FC = () => {
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
+      {/* Aaj ka test — the student's next classroom test, top of dashboard */}
+      {currentUser.role === 'student' && currentUser.institutionId && (() => {
+        const mine = tests.filter(
+          (t) =>
+            !t.id.startsWith('practice_') &&
+            t.institutionId === currentUser.institutionId,
+        );
+        const now = Date.now();
+        const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
+          (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
+        const today = mine
+          .filter(
+            (t) =>
+              t.scheduledAt &&
+              new Date(t.scheduledAt).toDateString() ===
+                new Date().toDateString(),
+          )
+          .sort(byDate)[0];
+        const next = mine
+          .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now)
+          .sort(byDate)[0];
+        const pick = today || next;
+        if (!pick) return null;
+        return (
+          <button
+            onClick={() => setCurrentView('test-series')}
+            className="w-full text-left p-3 rounded-xl border border-blue-500/40 bg-blue-950/40 hover:bg-blue-950/60 transition flex flex-wrap items-center gap-x-3 gap-y-1"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-300">
+              <Calendar className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                {today ? 'Aaj ka test' : 'Agla test'}
+              </span>
+              <span className="block text-sm font-bold text-white truncate">
+                {pick.title}
+              </span>
+              <span className="block text-[11px] text-slate-400">
+                {pick.scheduledAt
+                  ? new Date(pick.scheduledAt).toLocaleString([], {
+                      day: 'numeric',
+                      month: 'short',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })
+                  : ''}{' '}
+                · {pick.durationMinutes} min
+              </span>
+            </span>
+            <span className="flex items-center gap-1 text-xs font-semibold text-blue-300">
+              Open <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </button>
+        );
+      })()}
+      {/* Main ki institution discovery se aaya panel — dono dikhte hain. */}
       <AffiliationPanel />
       {/* Parent link requests — student accepts/rejects before parent sees data */}
       {currentUser.incomingChildRequests && currentUser.incomingChildRequests.length > 0 && (
@@ -697,6 +755,9 @@ export const StudentDashboard: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column (2 cols on desktop) */}
         <div className="lg:col-span-2 space-y-6">
+          {/* Library / Book Store / Meri Study — ek tap me (Library hi base hai) */}
+          <LibraryQuickCard />
+
           {/* Quick PYQ Launcher Box */}
           <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div className="flex items-center justify-between mb-3">
@@ -762,7 +823,9 @@ export const StudentDashboard: React.FC = () => {
 
             {/* ✨ Animation: goals list staggers in one-by-one (0.1s, slide from left) */}
             <StaggerList className="space-y-2">
-              {dailyGoals.slice(0, 4).map((goal) => (
+              {/* Sirf AAJ ke goals (Daily Goals page bhi yahi helper use karta
+                  hai) — warna kal ka adhoora goal bhi yahan dikh jata tha. */}
+              {todaysGoals(dailyGoals).slice(0, 4).map((goal) => (
                 <StaggerItem
                   key={goal.id}
                   // ✨ Animation: completing a goal fires the confetti burst (spec #6)

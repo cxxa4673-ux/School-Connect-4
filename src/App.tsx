@@ -57,6 +57,9 @@ const RevisionHub = lazy(() =>
   import('./components/study/RevisionHub').then((m) => ({ default: m.RevisionHub }))
 );
 const NCERTHub = lazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
+const Library = lazy(() => import('./components/study/Library').then((m) => ({ default: m.Library })));
+const BookStore = lazy(() => import('./components/store/BookStore').then((m) => ({ default: m.BookStore })));
+const SellerPanel = lazy(() => import('./components/store/SellerPanel').then((m) => ({ default: m.SellerPanel })));
 const PYQExplorer = lazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
 const TestSeriesList = lazy(() =>
   import('./components/test-engine/TestSeriesList').then((m) => ({ default: m.TestSeriesList }))
@@ -81,9 +84,6 @@ const BookmarksView = lazy(() =>
 );
 const DailyGoalsTracker = lazy(() =>
   import('./components/goals/DailyGoalsTracker').then((m) => ({ default: m.DailyGoalsTracker }))
-);
-const StudentMarketplaceView = lazy(() =>
-  import('./components/marketplace/StudentMarketplaceView').then((m) => ({ default: m.StudentMarketplaceView }))
 );
 const AITools = lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
 const MindMapView = lazy(() => import('./components/mindmap/MindMapView').then((m) => ({ default: m.MindMapView })));
@@ -184,13 +184,15 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'revise':
       return <RevisionHub />;
     case 'ncert':
-      return <NCERTHub />;
+      return <Library />;
     case 'pyq':
       return <PYQExplorer />;
     case 'test-series':
       return <TestSeriesList />;
-    case 'student-marketplace':
-      return <StudentMarketplaceView />;
+    case 'book-store':
+      return <BookStore />;
+    case 'seller-panel':
+      return <SellerPanel />;
     case 'cbt-engine':
     case 'cbt-live':
       return <CBTTestEngine />;

@@ -26,13 +26,14 @@ export const ALL_APP_VIEWS = [
   'test-result', 'ncert', 'syllabus', 'doubt-chat', 'chat', 'history', 'bookmarks',
   'daily-goals', 'tos', 'privacy', 'parent-mirror', 'parent-reports', 'parent-link',
   'parent-tests', 'teacher-portal', 'teacher-batches', 'teacher-create-question',
-  'teacher-create-test', 'teacher-doubts', 'teacher-marketplace', 'student-marketplace',
+  'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
   'institution-portal', 'institution-batches', 'institution-students',
   'institution-faculty', 'institution-tests', 'institution-settings', 'ai-tools',
   'mind-maps', 'analytics', 'friends', 'study-groups', 'forum',
-  // Institute Discovery: the public directory + one institute's public profile
-  // (both open for every signed-in role AND for logged-out visitors), the two
-  // institution-admin screens that feed the directory, and the platform
+  'book-store', 'seller-panel',
+  // Institute Discovery (main): the public directory + one institute's public
+  // profile (open for every signed-in role AND for logged-out visitors), the
+  // two institution-admin screens that feed the directory, and the platform
   // owner's console (render-gated on the platformAdmin capability).
   'institutes', 'institute-profile', 'institution-public-profile',
   'institution-join-requests', 'admin-console',
@@ -71,7 +72,8 @@ export const ROLE_HOME: Record<UserRole, AppView> = {
 };
 
 const STUDENT_ONLY: AppView[] = [
-  'dashboard', 'study', 'revise', 'pyq', 'ncert', 'student-marketplace',
+  'dashboard', 'study', 'revise', 'pyq', 'ncert',
+  'book-store',
   'bookmarks', 'daily-goals', 'ai-tools', 'mind-maps', 'analytics',
   'friends', 'study-groups',
 ];
@@ -130,16 +132,25 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   teacher: [
     'teacher-portal', 'teacher-batches', 'teacher-create-question',
     'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
+    // Apni book bechne/earning dekhne ke liye store pages (sidebar me bhi hain).
+    'book-store', 'seller-panel',
+    // Library: teacher apne school ka material upload/manage karta hai (aur
+    // yahin se Book Store me bhi publish hota hai).
+    'ncert',
     ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, ...SHARED_TOOLS, 'syllabus',
     ...PUBLIC_DIRECTORY, ...CAPABILITY_VIEWS,
   ],
   institution_admin: [
     'institution-portal', 'institution-batches', 'institution-students',
     'institution-faculty', 'institution-tests', 'institution-settings',
-    // Institute Discovery: the admin curates its own public listing and
-    // answers student join requests from these two screens.
+    // Admins live on the independent-candidate side: PYQ yes, Classroom
+    // Tests (the school's scheduled series) no. Scorecards + engine stay so
+    // their own practice attempts still open. (test-series deliberately nahi.)
+    'pyq', 'history', 'test-result', 'cbt-engine', 'cbt-live',
+    'book-store', 'seller-panel', 'ncert',
+    // Institute Discovery: apni public listing + student join requests.
     'institution-public-profile', 'institution-join-requests',
-    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'ai-tools',
+    ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'ai-tools',
     ...PUBLIC_DIRECTORY, ...CAPABILITY_VIEWS,
   ],
 };

@@ -297,21 +297,46 @@ describe('Supabase auth persistence', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
 
     // Personal progress must be scoped to the auth uid rather than the seeded
-    // guest id. Expand a chapter and complete one initially-unchecked topic.
-    fireEvent.click(screen.getByRole('button', { name: 'Expand Ray Optics & Optical Instruments' }));
-    const topic = screen.getByText('Prism Dispersion & Angle of Minimum Deviation');
-    expect(topic.className).not.toMatch(/line-through/);
-    fireEvent.click(topic);
-    expect(topic.className).toMatch(/line-through/);
+    // guest id. NCERT reading progress ("Chapter N padh liya") is the hub's own
+    // personal marker, and it lives in the preparation store — so it has to land
+    // under the authenticated uid's key.
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: true, headers: { get: () => 'application/pdf' } }))
+    );
+    fireEvent.click(screen.getAllByRole('button', { name: /^NCERT · Class 11/ })[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Chapter 1' }));
+    expect((screen.getByLabelText('Chapter 1 read') as HTMLInputElement).checked).toBe(false);
+    fireEvent.click(screen.getByLabelText('Chapter 1 read'));
+    expect((screen.getByLabelText('Chapter 1 read') as HTMLInputElement).checked).toBe(true);
 
     await waitFor(() => {
       const saved = JSON.parse(
-        localStorage.getItem(`sc_syllabus_${TEST_PROFILE.id}`) || '[]'
-      ) as Array<{ topics?: Array<{ id: string; completed: boolean }> }>;
+        localStorage.getItem(`sc_preparation_v1_${TEST_PROFILE.id}`) || '{}'
+      ) as {
+        rows?: Array<{
+          userId?: string;
+          kind?: string;
+          data?: { completed?: boolean };
+        }>;
+      };
       expect(
-        saved.some((chapter) => chapter.topics?.some((row) => row.id === 'top_opt_4' && row.completed))
+        saved.rows?.some(
+          (row) =>
+            row.userId === TEST_PROFILE.id &&
+            row.kind === 'reading' &&
+            row.data?.completed === true
+        )
       ).toBe(true);
     });
+    // The seeded guest bucket must stay untouched — that is the whole point of
+    // the uid-scoped cache.
+    expect(
+      Object.keys(localStorage).some(
+        (key) => key.startsWith('sc_preparation_v1_') && key !== `sc_preparation_v1_${TEST_PROFILE.id}`
+      )
+    ).toBe(false);
+    vi.unstubAllGlobals();
   });
 
   it('re-runs boot restore after React StrictMode cancels the first mount', async () => {

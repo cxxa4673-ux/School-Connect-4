@@ -14,7 +14,20 @@ export interface PracticeEvent {
 export interface PrepRecord {
   id: string;
   userId: string;
-  kind: "practice" | "collection" | "template" | "reading" | "goal" | "weakpack";
+  /** `session` / `reset` / `note` back the PYQ chapter flow: resumable
+   *  practice sessions, scoped progress resets and per-question notes.
+   *  `weakpack` = weak-topic pack. 'stages' (four-stage tracker) retire ho
+   *  chuka hai — dekho migration 20260922120000_remove_preparation_stages. */
+  kind:
+    | "practice"
+    | "collection"
+    | "template"
+    | "reading"
+    | "goal"
+    | "weakpack"
+    | "session"
+    | "reset"
+    | "note";
   data: Record<string, unknown>;
   updatedAt: string;
 }

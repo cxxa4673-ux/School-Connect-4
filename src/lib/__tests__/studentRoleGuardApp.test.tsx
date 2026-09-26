@@ -76,8 +76,21 @@ describe('the URL cannot outrun the role', () => {
     await settle(200);
     expect(document.querySelector('[data-blocked-view]')).toBeNull();
 
-    // Their own portal still works afterwards.
+    // Track rules: an independent student (no institution) keeps the exam-prep
+    // track open, and the school's Classroom Tests stay locked with a notice.
+    await goToView('pyq' as never);
+    await settle(600);
+    expect(document.body.textContent).not.toMatch(/stayed locked for your student account/i);
     await goToView('test-series' as never);
+    await settle(400);
+    expect(document.querySelector('[data-blocked-view]')).toBeTruthy();
+    await act(async () => {
+      (document.querySelector('[data-blocked-view]')?.querySelector('button') as HTMLButtonElement).click();
+    });
+    await settle(200);
+
+    // Their own portal still works afterwards.
+    await goToView('history' as never);
     await settle(600);
     expect(document.body.textContent).not.toMatch(/stayed locked for your student account/i);
   }, 180000);

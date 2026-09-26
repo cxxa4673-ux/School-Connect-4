@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { SubjectName } from '../../types';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search } from 'lucide-react';
+import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { primarySubject } from '../../lib/teacherSubject';
 import { ChapterLinks } from '../study/ChapterLinks';
 
@@ -452,6 +453,13 @@ export const SyllabusTracker: React.FC = () => {
                         </div>
                       ))}
                     </div>
+
+                    {/* Is chapter ka Library material — Library hi base hai, isliye
+                        yahan wahi dikhta hai (teacher/admin wahan badle, yahan turant). */}
+                    <ChapterLibraryStrip
+                      subject={ch.subject as never}
+                      chapter={ch.name}
+                    />
                   </div>
                 )}
               </div>
@@ -802,7 +810,7 @@ export const SyllabusTracker: React.FC = () => {
           <h2 className="text-lg font-bold text-slate-200">Syllabus Tracker khali hai</h2>
           <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
             Aapne abhi koi syllabus upload nahi kiya aur platform pe bhi koi official syllabus publish nahi hua hai.
-            Ye sahi hai — koi fake demo data nahi dikhega. Admin console se syllabus publish hote hi yahan dikhega.
+            Ye sahi hai — yahan koi fake ya nakli data nahi dikhega. Admin console se syllabus publish hote hi yahan dikhega.
           </p>
         </div>
       </div>

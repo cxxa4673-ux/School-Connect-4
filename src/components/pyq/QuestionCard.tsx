@@ -1,0 +1,466 @@
+import React, { useState } from 'react';
+import { useApp } from '../../context/AppContext';
+import { usePreparation } from '../../context/PreparationContext';
+import { questionHasKey } from '../../lib/preparation';
+import { field, button } from '../preparation/PrepUI';
+import { Question } from '../../types';
+import {
+  explainQuestionAI,
+  QuestionExplanationResponse,
+} from '../../services/aiService';
+import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
+import { serverDataPlaneAvailable } from '../../lib/config';
+import { RichText } from '../../utils/mathRenderer';
+import { AiAnswerBody } from '../../utils/richBlocks';
+import {
+  CircleCheck as CheckCircle2,
+  Circle as XCircle,
+  Bookmark,
+  Sparkles,
+  BookOpen,
+} from 'lucide-react';
+
+/**
+ * One practisable PYQ card — options / numerical check / verdict / solution /
+ * AI breakdown / bookmark. Extracted from PYQExplorer so the ExamGoal-style
+ * chapter tabs (All Questions, Mistakes, More…) reuse the exact same card.
+ * All per-question interaction state lives here; the answer key check goes
+ * through authorizedFetch('/api/pyq/check') + explainAuthFailure(res.status, data).
+ */
+export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
+  q,
+  index,
+}) => {
+  const { toggleBookmark, isBookmarked, currentUser } = useApp();
+  const { recordAnswer } = usePreparation();
+
+  const [userChoice, setUserChoice] = useState<number | undefined>(undefined);
+  const [numericDraft, setNumericDraft] = useState('');
+  const [check, setCheck] = useState<
+    | {
+        isCorrect: boolean;
+        correctOptionIndex?: number;
+        explanation?: string;
+        error?: string;
+      }
+    | undefined
+  >(undefined);
+  const [checking, setChecking] = useState(false);
+  const [showExp, setShowExp] = useState(false);
+  const [aiExp, setAiExp] = useState<QuestionExplanationResponse | undefined>(
+    undefined,
+  );
+  const [loadingAi, setLoadingAi] = useState(false);
+  const [aiError, setAiError] = useState('');
+
+  const hasAnswered = userChoice !== undefined;
+  const keyKnown = questionHasKey(q);
+  const effectiveCorrectIdx = keyKnown
+    ? q.correctOptionIndex
+    : check?.correctOptionIndex;
+  const isCorrect = check && !check.error ? check.isCorrect : null;
+  const explanation = (!keyKnown ? check?.explanation : undefined) ?? q.explanation;
+  const bookmarked = isBookmarked(q.id);
+
+  const runServerCheck = async (question: Question, selectedOption?: number) => {
+    setChecking(true);
+    try {
+      // The question may already carry its key on-device (local/demo mode);
+      // the server is only the source of truth when this client does not have
+      // it. Prefer the local key — it can never 401. Without a selectedOption
+      // this is just a key reveal (no verdict yet), same as the server path.
+      if (questionHasKey(question)) {
+        const hasChoice = selectedOption !== undefined;
+        const correct = !hasChoice
+          ? false
+          : question.questionType === 'numerical'
+            ? Math.abs(selectedOption - (question.numericalAnswer ?? 0)) <=
+              (question.numericalTolerance || 0)
+            : selectedOption === question.correctOptionIndex;
+        if (hasChoice) recordAnswer(question, selectedOption!, correct);
+        setCheck({
+          isCorrect: correct,
+          correctOptionIndex: question.correctOptionIndex,
+          explanation: question.explanation,
+        });
+        setChecking(false);
+        return;
+      }
+      // /api/pyq/check needs a signed-in session AND a backend that holds the
+      // answer key. authorizedFetch() supplies whichever credential this login
+      // produced (Supabase JWT or the server's own app session) and retries once
+      // after a refresh — without it every check answered 401 and the student
+      // just saw "Answer check failed". `profile` is what lets it re-mint an
+      // app session when that is the credential in play.
+      const res = await authorizedFetch(
+        '/api/pyq/check',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            questionId: question.id,
+            ...(question.questionType === 'numerical'
+              ? { numericalAnswer: selectedOption }
+              : { selectedOption }),
+          }),
+        },
+        { profile: currentUser as unknown as Record<string, unknown> },
+      );
+      const data = await res.json().catch(() => null);
+      if (data?.ok) {
+        if (selectedOption !== undefined)
+          recordAnswer(question, selectedOption, data.isCorrect === true);
+        setCheck({
+          isCorrect: data.isCorrect === true,
+          correctOptionIndex:
+            typeof data.correctOptionIndex === 'number'
+              ? data.correctOptionIndex
+              : undefined,
+          explanation:
+            typeof data.explanation === 'string' ? data.explanation : undefined,
+        });
+      } else {
+        setCheck({
+          isCorrect: false,
+          // explainAuthFailure (not the status-only authFailureMessage) because
+          // the parsed body is right here, and its `code` is what separates
+          // "your session died" from "this server cannot verify logins" —
+          // two different fixes for the student.
+          error:
+            res.status === 401 || res.status === 403
+              ? explainAuthFailure(res.status, data)
+              : data?.message || `Answer check failed (HTTP ${res.status}).`,
+        });
+      }
+    } catch {
+      setCheck({
+        isCorrect: false,
+        error: 'Could not reach the server. Check your connection and retry.',
+      });
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  const handleSelectOption = (answer: number) => {
+    if (!Number.isFinite(answer)) return;
+    setUserChoice(answer);
+    void runServerCheck(q, answer);
+  };
+
+  const handleToggleExplanation = () => {
+    const opening = !showExp;
+    setShowExp(!showExp);
+    // Opening the solution with no key yet (server mode, unanswered): fetch
+    // the key without a verdict so the solution box is not empty.
+    if (
+      opening &&
+      !keyKnown &&
+      serverDataPlaneAvailable() &&
+      !check &&
+      !checking
+    ) {
+      void runServerCheck(q);
+    }
+  };
+
+  const handleFetchAIExplanation = async () => {
+    if (aiExp) {
+      handleToggleExplanation();
+      return;
+    }
+    setLoadingAi(true);
+    setAiError('');
+    try {
+      const res = await explainQuestionAI(
+        q.questionText,
+        q.options,
+        q.correctOptionIndex,
+        q.subject,
+        q.chapter,
+      );
+      setAiExp(res);
+      setShowExp(true);
+    } catch (e) {
+      console.error(e);
+      setAiError(String((e as Error)?.message || e || 'unknown error'));
+    } finally {
+      setLoadingAi(false);
+    }
+  };
+
+  return (
+    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2.5 hover:border-slate-700 transition">
+      {/* Question Metadata Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold text-blue-400 font-mono">
+            Q{index}.
+          </span>
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+            {q.examType} {q.year}
+          </span>
+          <span className="text-[11px] text-slate-400 font-mono hidden sm:inline">
+            {q.shiftOrSet || `${q.year} Main`}
+          </span>
+          <span className="text-[11px] text-slate-400">•</span>
+          <span className="text-[11px] text-slate-300 font-medium">
+            {q.chapter}
+          </span>
+          <span className="text-[11px] text-slate-500 font-normal">
+            ({q.topic})
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span
+            className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
+              q.difficulty === 'Easy'
+                ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
+                : q.difficulty === 'Medium'
+                  ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
+                  : 'bg-rose-500/10 text-rose-300 border-rose-500/20'
+            }`}
+          >
+            {q.difficulty}
+          </span>
+
+          <button
+            onClick={() => toggleBookmark(q)}
+            className={`p-1.5 rounded-lg border transition ${
+              bookmarked
+                ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
+                : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'
+            }`}
+            title={bookmarked ? 'Remove Bookmark' : 'Bookmark Question'}
+          >
+            <Bookmark
+              className={`w-3.5 h-3.5 ${bookmarked ? 'fill-amber-400' : ''}`}
+            />
+          </button>
+        </div>
+      </div>
+
+      {/* Question Statement */}
+      <div className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line">
+        <RichText text={q.questionText} />
+      </div>
+
+      {q.questionType === 'numerical' && (
+        <form
+          className="flex flex-wrap items-end gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (numericDraft.trim()) handleSelectOption(Number(numericDraft));
+          }}
+        >
+          <label className="text-sm text-slate-300">
+            Numerical answer
+            <input
+              className={field}
+              type="number"
+              step="any"
+              required
+              value={numericDraft}
+              disabled={hasAnswered && !check?.error}
+              onChange={(e) => setNumericDraft(e.target.value)}
+            />
+          </label>
+          <button
+            className={button}
+            disabled={checking || (hasAnswered && !check?.error)}
+          >
+            Check answer
+          </button>
+        </form>
+      )}
+      {/* Options Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        {(q.questionType === 'numerical' ? [] : q.options).map(
+          (opt, optIdx) => {
+            let optStyle =
+              'bg-slate-800/70 border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-slate-600';
+
+            if (hasAnswered) {
+              if (
+                effectiveCorrectIdx !== undefined &&
+                optIdx === effectiveCorrectIdx
+              ) {
+                optStyle =
+                  'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
+              } else if (optIdx === userChoice) {
+                optStyle =
+                  'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
+              } else {
+                optStyle =
+                  'bg-slate-900 border-slate-800 text-slate-500 opacity-60';
+              }
+            }
+
+            return (
+              <button
+                key={optIdx}
+                disabled={checking || (hasAnswered && !check?.error)}
+                onClick={() => handleSelectOption(optIdx)}
+                className={`p-3 rounded-lg border text-left text-xs transition flex items-start gap-2.5 ${optStyle}`}
+              >
+                <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-[10px] font-mono shrink-0 font-bold">
+                  {String.fromCharCode(65 + optIdx)}
+                </span>
+                <span className="flex-1 mt-0.5 leading-snug">{opt}</span>
+                {hasAnswered &&
+                  effectiveCorrectIdx !== undefined &&
+                  optIdx === effectiveCorrectIdx && (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  )}
+                {hasAnswered &&
+                  optIdx === userChoice &&
+                  optIdx !== effectiveCorrectIdx && (
+                    <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                  )}
+              </button>
+            );
+          },
+        )}
+      </div>
+
+      {/* Answer Status & Explanation Action Buttons */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+        <div className="flex items-center gap-2">
+          {hasAnswered && (
+            <div className="flex items-center gap-1.5 text-xs font-semibold">
+              {checking && !check ? (
+                <span className="text-slate-400 flex items-center gap-1">
+                  Checking…
+                </span>
+              ) : check?.error ? (
+                <span className="text-amber-300 flex items-center gap-1">
+                  <XCircle className="w-4 h-4" /> {check.error}{' '}
+                  <button
+                    onClick={() => void runServerCheck(q, userChoice)}
+                    className="underline"
+                  >
+                    Retry answer check
+                  </button>
+                </span>
+              ) : isCorrect === null ? (
+                <span className="text-slate-400 flex items-center gap-1">
+                  Checking…
+                </span>
+              ) : isCorrect ? (
+                <span className="text-emerald-400 flex items-center gap-1">
+                  <CheckCircle2 className="w-4 h-4" /> Correct (+4 Marks)
+                </span>
+              ) : (
+                <span className="text-rose-400 flex items-center gap-1">
+                  <XCircle className="w-4 h-4" /> Incorrect (-1 Mark)
+                </span>
+              )}
+            </div>
+          )}
+          {q.formulaUsed && (
+            <span className="text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700">
+              Formula: {q.formulaUsed}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => void handleFetchAIExplanation()}
+            disabled={loadingAi}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-semibold transition"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+            <span>
+              {loadingAi
+                ? 'Analyzing...'
+                : aiError
+                  ? 'Retry AI Breakdown'
+                  : 'AI Step-by-Step Breakdown'}
+            </span>
+          </button>
+
+          <button
+            onClick={handleToggleExplanation}
+            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
+          >
+            {showExp ? 'Hide Solution' : 'View Solution'}
+          </button>
+        </div>
+
+        {aiError && (
+          <p
+            role="alert"
+            className="text-[11px] leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"
+          >
+            AI explanation nahi mila — {aiError}
+          </p>
+        )}
+      </div>
+
+      {/* Solution & AI Explanation Box */}
+      {showExp && (
+        <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs text-slate-300 animate-fadeIn">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span className="font-bold text-white uppercase tracking-wide flex items-center gap-1.5">
+              <BookOpen className="w-3.5 h-3.5 text-blue-400" />
+              Detailed Answer & Solution:
+            </span>
+            {effectiveCorrectIdx !== undefined ? (
+              <span className="text-emerald-400 font-bold font-mono">
+                Correct: Option {String.fromCharCode(65 + effectiveCorrectIdx)}{' '}
+                ({q.options[effectiveCorrectIdx]})
+              </span>
+            ) : (
+              <span className="text-amber-300 font-semibold">
+                {checking
+                  ? 'Fetching the answer key…'
+                  : check?.error ||
+                    'Answer key unavailable — answer the question above first.'}
+              </span>
+            )}
+          </div>
+
+          <div className="leading-relaxed font-sans text-slate-200">
+            {explanation ? (
+              // The shared AI-answer renderer, not a one-line <RichText>: a
+              // written solution arrives with headings, steps and `$$` blocks,
+              // and this panel was the surface still showing them raw.
+              <AiAnswerBody text={explanation} tone="dark" />
+            ) : (
+              <span className="text-slate-400">
+                No written solution is available for this question yet.
+              </span>
+            )}
+          </div>
+
+          {aiExp && (
+            <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-2 mt-3 text-xs">
+              <div className="font-bold text-blue-300 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                <span>Connect AI Intuition & Shortcut Trick</span>
+              </div>
+              {aiExp.note && (
+                <p className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
+                  {aiExp.note}
+                </p>
+              )}
+              <p className="text-slate-300 font-medium">
+                <RichText text={aiExp.intuition} />
+              </p>
+              <div className="text-amber-300 font-mono text-[11px] bg-slate-900 p-2 rounded border border-slate-800">
+                <strong>Shortcut Trick:</strong>{' '}
+                <RichText text={aiExp.shortcutTrick} />
+              </div>
+              <div className="text-rose-300 text-[11px]">
+                <strong>Common Pitfall:</strong>{' '}
+                <RichText text={aiExp.commonPitfall} />
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};

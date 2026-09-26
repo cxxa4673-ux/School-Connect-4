@@ -94,3 +94,5 @@ re-apply them** on top of the current tree — their content is already merged.
 | [all-fixes.patch](patches/all-fixes.patch) | The auth + demo-isolation fixes described in `reports/HANDOFF.md` |
 | [fix.patch](patches/fix.patch) | Older Vercel-build / Gemini / KaTeX drop |
 | [README_INSTRUCTIONS.txt](patches/README_INSTRUCTIONS.txt) | How those zips/patches were meant to be applied (archival) |
+
+- [LIBRARY_AND_STORE.md](LIBRARY_AND_STORE.md) — Library → Book Store → Study (material, scoping, paisa).

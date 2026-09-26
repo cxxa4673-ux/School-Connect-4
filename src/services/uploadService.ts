@@ -65,6 +65,38 @@ export async function uploadImageFile(file: File): Promise<UploadResult> {
     : { ok: false, error: res.error || 'Upload failed. Please try again.' };
 }
 
+/**
+ * Book / notes ke PDF ka upload.
+ *
+ * Server ka `/api/uploads` pehle se PDF leta hai (Firebase → Supabase Storage
+ * fallback), isliye yahan wahi rasta use hota hai. Book ke liye sirf PDF —
+ * image/video nahi — aur limit wahi jo server par hai (10MB default, bade
+ * books ke liye link wala option rakha gaya hai).
+ */
+export const MAX_BOOK_BYTES = 10 * 1024 * 1024; // 10MB
+
+/** PDF-only validation for a book/notes upload. Null when the file is OK. */
+export function validateBookFile(file: File | null | undefined): string | null {
+  if (!file) return 'Pehle PDF file chuno.';
+  const isPdf =
+    file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  if (!isPdf) return 'Sirf PDF file chalegi (notes/book).';
+  if (file.size > MAX_BOOK_BYTES) {
+    return `File ${Math.round(MAX_BOOK_BYTES / (1024 * 1024))}MB se badi hai — chhoti file chuno ya PDF ka link daalo.`;
+  }
+  return null;
+}
+
+/** Upload a book PDF. Supabase mode → storage URL; local mode → local preview. */
+export async function uploadBookFile(file: File): Promise<UploadResult> {
+  const invalid = validateBookFile(file);
+  if (invalid) return { ok: false, error: invalid };
+  const res = await uploadChatFile(file);
+  return res.ok && res.url
+    ? { ok: true, url: res.url }
+    : { ok: false, error: res.error || 'Upload fail ho gaya. Dobara try karo.' };
+}
+
 /** Read a file as a data URL (demo-mode preview for images). */
 function readAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {

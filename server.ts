@@ -53,6 +53,9 @@ import {
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { extractGenerateLinkTokenHash, isDuplicateEmailError } from './src/server/supabaseMint';
+import { createPaymentRouter } from './src/server/paymentRoutes';
+import { screenUpload } from './src/lib/uploadGuard';
+import { fetchNcertPdf } from './src/server/ncertProxy';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
@@ -749,6 +752,12 @@ const testStartLimiter = makeLimiter(
   60 * 1000,
   20,
   'Too many test starts from this address. Please wait a minute and try again.'
+);
+const storePayLimiter = makeLimiter(
+  'rl:store-pay',
+  60 * 1000,
+  20,
+  'Too many payment requests. Please wait a minute and retry.',
 );
 const downloadLimiter = makeLimiter(
   'rl:download',
@@ -1984,6 +1993,44 @@ app.get('/api/auth/google-check', googleCheckLimiter, async (req: Request, res: 
 // loadRuntimeConfig()) and fills in whatever the bundle is missing. Build-time
 // VITE_ values always win; this only fills gaps. NOTHING secret is served:
 // no service-role key, no EMAIL_API_KEY, no Twilio credentials.
+/** In-app NCERT textbook viewer: proxies the official ncert.nic.in PDFs so
+ *  books open inside School-Connect instead of bouncing to the NCERT site.
+ *  Strict allowlist: https://*.ncert.nic.in/textbook/pdf/*.pdf only. */
+const ncertBookLimiter = makeLimiter(
+  'rl:ncert-book',
+  60 * 1000,
+  60,
+  'Too many book requests. Please wait a minute and retry.',
+);
+/**
+ * Book Store payments — gateway-agnostic. Aaj manual/offline chal raha hai;
+ * RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET env daalte hi wahi live ho jayega
+ * (checkout, signature verify, refund — sab server side taiyar hai).
+ */
+app.use(
+  '/api/payments',
+  createPaymentRouter({
+    requireAuth: requireAppAuth as unknown as (req: Request, res: Response, next: NextFunction) => void,
+    limiter: storePayLimiter,
+    env: envValue,
+  }),
+);
+
+app.get('/api/ncert/book', ncertBookLimiter, async (req: Request, res: Response) => {
+  const src = typeof req.query.src === 'string' ? req.query.src : '';
+  // Poora host/redirect/SSRF logic src/server/ncertProxy.ts me hai (unit-tested).
+  const result = await fetchNcertPdf(src);
+  if (!result.ok) {
+    res.status(result.status).json({ error: result.error });
+    return;
+  }
+  res.setHeader('Content-Type', 'application/pdf');
+  // Ye file doosri site se aa rahi hai — browser ise render kare, sniff na kare.
+  res.setHeader('Content-Disposition', 'inline; filename="ncert-chapter.pdf"');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.send(result.buffer);
+});
+
 app.get('/api/public-config', (_req: Request, res: Response) => {
   const supabaseUrl = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '')
     .trim()
@@ -7653,6 +7700,15 @@ app.post(
     try {
       const file = (req as AuthedRequest).file as Express.Multer.File | undefined;
       if (!file) throw ApiError.badRequest('Attach a file in the "file" field (multipart/form-data).');
+
+      // SECURITY (2026-09-25): file ke asli bytes dekho, sirf client ke bataye
+      // MIME par bharosa mat karo. Warna `image/png` bol kar HTML/SVG bheja ja
+      // sakta tha (SVG ke andar <script>) aur wo storage par stored-XSS ban
+      // jata. Active content yahan saaf reject hota hai.
+      const screen = screenUpload(new Uint8Array(file.buffer), file.mimetype);
+      if (!screen.ok) {
+        throw ApiError.badRequest(screen.reason);
+      }
 
       // Per-user folder + timestamp + crypto suffix keeps names collision-free AND
       // unguessable (M4: the old `<userId>/<timestamp>-<name>` layout was

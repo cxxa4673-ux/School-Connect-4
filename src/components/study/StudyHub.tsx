@@ -1,586 +1,592 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
+import type { ResourceItem, SubjectName } from '../../types';
+import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
+import { contentUrlFor } from '../../services/storeService';
+import { itemMatchesShelf, LIBRARY_SHELVES, visibleLibraryItems } from '../../lib/libraryScope';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
-import { buildChapterResources } from '../../lib/chapterContent';
-import { consumeStudyOpen, requestStudyOpen } from '../../lib/studyHandoff';
-import { isDemoUser } from '../../lib/userScope';
-import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, FileText, GraduationCap, Network, Eye, ChevronRight } from 'lucide-react';
-import { SubjectName } from '../../types';
+import { buildAllChapterResources } from '../../lib/chapterContent';
+import { consumeStudyOpen } from '../../lib/studyHandoff';
+import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
+import { storeBadge } from '../../lib/storeScope';
+import { loadOrders } from '../../services/storeService';
+import { entitledItemIds } from '../../services/storeService';
+import { StaggerItem, StaggerList } from '../ui/animations';
+import {
+  BookOpen,
+  Search,
+  X,
+  Sparkles,
+  FileText,
+  Network,
+  GraduationCap,
+  ExternalLink,
+  Library,
+  Star,
+  ArrowRight,
+  CheckCircle2,
+  Layers,
+  Store,
+} from 'lucide-react';
 
-interface StudyResourceItem {
-  id: string;
-  title: string;
-  subject: SubjectName;
-  type: 'notes' | 'formulas' | 'mindmaps' | 'lectures';
-  readTime: string;
-  badge: string;
-  preview: string;
-  detailedContent?: {
-    summary: string;
-    keyFormulas: string[];
-    importantPoints: string[];
-  };
-  /** Chapter-library items carry full sections instead of the three fixed blocks. */
-  sections?: Array<{ heading: string; body?: string; points?: string[] }>;
-  /** Set for items generated from the bundled chapter knowledge base. */
-  knowledgeId?: string;
-  chapter?: string;
-}
+/**
+ * Study — pehle yahan do page the ("Study" aur "Study Repository") aur dono me
+ * same cheezein alag-alag dikhti thin. Ab ek hi page hai:
+ *
+ *   Explore    — poora material (editorial guides + Library/teacher uploads +
+ *                Book Store ki books), wahi shelves jo Library me hain.
+ *   Meri Study — jise student ne liya/kharida, wahi list (ek hi sach).
+ *
+ * Isliye admin/teacher Library ya Book Store me kuch bhi badle — yahan turant
+ * badal jata hai. AI buttons (formula sheet, quiz, practice) bhi yahin hain.
+ */
+
+type StudyItem = ResourceItem & { readTime?: string; badgeText?: string };
+
+const ICON_FOR: Record<string, React.ReactNode> = {
+  Guides: <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />,
+  Notes: <FileText className="w-3.5 h-3.5" aria-hidden="true" />,
+  'Concept Maps': <Network className="w-3.5 h-3.5" aria-hidden="true" />,
+  'Formula Sheets': <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />,
+  'Lecture Notes': <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />,
+};
+
+const readTimeFor = (item: StudyItem): string => {
+  const points = (item.sections || []).reduce((n, s) => n + (s.points?.length || 0), 0);
+  const words = (item.description || '').split(/\s+/).length + points * 12;
+  return `${Math.max(4, Math.round(words / 60))} min read`;
+};
 
 export const StudyHub: React.FC = () => {
-  const { currentExam, triggerAIQuickPrompt, launchAIFormulaSheet, marketplaceItems, currentUser } = useApp();
-  // Hardcoded sample guides are demo-only; real accounts get the bundled
-  // chapter library (every chapter of their stream) plus faculty uploads.
-  const isRealUser = !isDemoUser(currentUser);
+  const { currentUser, marketplaceItems, currentExam, triggerAIQuickPrompt, launchAIFormulaSheet, setCurrentView } =
+    useApp();
 
-  const [activeTab, setActiveTab] = useState<'all' | 'formulas' | 'mindmaps' | 'lectures'>('all');
-  const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeReadingItem, setActiveReadingItem] = useState<StudyResourceItem | null>(null);
-  const { setCurrentView } = useApp();
+  const [tab, setTab] = useState<'explore' | 'mine'>('explore');
+  const [shelf, setShelf] = useState<string>('All');
+  const [subject, setSubject] = useState<SubjectName | 'All'>('All');
+  const [query, setQuery] = useState('');
+  // Shelf chips ka apna hisaab: jo zyada use hota hai wo pehle (per account).
+  const [usageTick, setUsageTick] = useState(0);
+  const [openItem, setOpenItem] = useState<StudyItem | null>(null);
+  const [openFileNote, setOpenFileNote] = useState('');
+  const [ownedIds, setOwnedIds] = useState<string[]>([]);
 
-  // ---- Chapter library: guide / formula sheet / concept map / lecture notes per chapter ----
-  const { items: knowledge } = useChapterKnowledge();
-  const chapterItems = useMemo<StudyResourceItem[]>(
-    () =>
-      knowledge.flatMap((k) => {
-        const [guide, notes, formulas, map] = buildChapterResources(k);
-        const branches = (k.map.children || []).length;
-        const common = { subject: k.subject, knowledgeId: k.id, chapter: k.chapter };
-        return [
-          {
-            ...common,
-            id: guide.id,
-            title: guide.title,
-            type: 'notes' as const,
-            readTime: `${8 + k.notes.length * 3} min read`,
-            badge: 'Study Guide',
-            preview: k.summary,
-            sections: guide.sections,
-          },
-          {
-            ...common,
-            id: formulas.id,
-            title: formulas.title,
-            type: 'formulas' as const,
-            readTime: `${k.formulas.length} formulas`,
-            badge: 'Formula Sheet',
-            preview: formulas.description || '',
-            sections: formulas.sections,
-          },
-          {
-            ...common,
-            id: map.id,
-            title: map.title,
-            type: 'mindmaps' as const,
-            readTime: `${branches} branches`,
-            badge: 'Concept Map',
-            preview: map.description || '',
-            sections: map.sections,
-          },
-          {
-            ...common,
-            id: notes.id,
-            title: notes.title,
-            type: 'lectures' as const,
-            readTime: `${10 + k.notes.length * 4} min read`,
-            badge: 'Lecture Notes',
-            preview: notes.description || '',
-            sections: notes.sections,
-          },
-        ];
-      }),
-    [knowledge]
+  // Bundled chapter library (main): JSON se ek baar load hote hain.
+  const { items: chapterKnowledge } = useChapterKnowledge();
+  const chapterItems = useMemo<StudyItem[]>(
+    () => buildAllChapterResources(chapterKnowledge) as StudyItem[],
+    [chapterKnowledge],
   );
 
-  // Another screen asked us to open a specific chapter resource.
-  const handoffDone = useRef(false);
+  /**
+   * Cross-screen handoff: mind map / chapter links / revision deck ne "Study me
+   * kholo" bheja ho to us shelf par khulo aur (mil jaye to) wahi item kholo —
+   * `sc_<knowledgeId>_<kind>` id se match hota hai.
+   */
   useEffect(() => {
-    if (handoffDone.current || !chapterItems.length) return;
+    if (!chapterItems.length) return;
     const req = consumeStudyOpen();
-    handoffDone.current = true;
     if (!req) return;
-    const suffix = req.kind === 'formulas' ? '_formulas' : req.kind === 'map' ? '_map' : req.kind === 'notes' ? '_notes' : '_guide';
-    const item = chapterItems.find((it) => it.id === `sc_${req.knowledgeId}${suffix}`);
-    if (item) {
-      setActiveTab(item.type === 'notes' ? 'all' : item.type);
-      setSelectedSubject(item.subject);
-      setActiveReadingItem(item);
-    }
+    const suffix =
+      req.kind === 'formulas' ? '_formulas' : req.kind === 'map' ? '_map' : req.kind === 'notes' ? '_notes' : '_guide';
+    const shelfForKind: Record<string, string> = {
+      guide: 'Guides',
+      notes: 'Notes',
+      formulas: 'Formula Sheets',
+      map: 'Concept Maps',
+    };
+    setTab('explore');
+    setShelf(shelfForKind[req.kind] || 'All');
+    const item = allItems.find((it) => it.id === `sc_${req.knowledgeId}${suffix}`);
+    if (item) setOpenItem(item);
+    // Sirf ek baar — request consume ho chuki hai.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterItems]);
 
-  const demoStudyResources: StudyResourceItem[] = [
-    {
-      id: 'res_1',
-      title: 'Ray Optics & Optical Instruments: Complete Derivations & Sign Convention Guide',
-      subject: 'Physics',
-      type: 'notes',
-      readTime: '15 min read',
-      badge: 'High Yield',
-      preview: 'Covers Cartesian sign conventions, Lens Maker formula derivation, chromatic aberration, and compound microscope magnification.',
-      detailedContent: {
-        summary: 'A comprehensive study guide covering light refraction, total internal reflection, prism minimum deviation, thin lenses in contact, and optical instruments with full ray diagrams.',
-        keyFormulas: [
-          'Lens Maker Formula: 1/f = (μ₂/μ₁ - 1)(1/R₁ - 1/R₂)',
-          'Prism Refraction: μ = sin((A + δ_m)/2) / sin(A/2)',
-          'Compound Microscope: M = -(v₀/u₀) × (1 + D/f_e)',
-          'Astronomical Telescope: M = -f₀/f_e, Tube Length L = f₀ + f_e',
-        ],
-        importantPoints: [
-          'Always measure all distances from optical centre / pole along incident direction as positive.',
-          'Critical angle occurs when ray goes from denser to rarer medium: sin C = 1/μ.',
-          'Power of combination of two thin lenses in contact: P_eq = P₁ + P₂.',
-        ],
-      },
-    },
-    {
-      id: 'res_2',
-      title: 'Aldehydes, Ketones & Carboxylic Acids: Name Reactions & Mechanism Cheat Sheet',
-      subject: 'Chemistry',
-      type: 'formulas',
-      readTime: '10 min read',
-      badge: 'Formula Pack',
-      preview: 'Aldol condensation, Cannizzaro, Clemmensen, Wolff-Kishner, and Hell-Volhard-Zelinsky (HVZ) reactions with step-by-step intermediates.',
-      detailedContent: {
-        summary: 'Organic mechanism cheat sheet containing all required NCERT name reactions, electrophilic attack mechanisms, and diagnostic test distinctions.',
-        keyFormulas: [
-          'Aldol: 2 CH₃CHO + dil. NaOH → CH₃-CH(OH)-CH₂-CHO → CH₃-CH=CH-CHO (with heat)',
-          'Cannizzaro: 2 HCHO + 50% NaOH → HCOONa + CH₃OH',
-          'Clemmensen Reduction: R-CO-R + Zn-Hg/conc. HCl → R-CH₂-R',
-          'Wolff-Kishner: R-CO-R + NH₂NH₂/KOH/glycol + Δ → R-CH₂-R',
-        ],
-        importantPoints: [
-          'Tollens test produces silver mirror with all aldehydes but not ketones.',
-          'Iodoform test gives yellow CHI₃ precipitate for compounds with CH₃-C=O or CH₃-CH(OH) group.',
-          'Carboxylic acids have higher boiling points than alcohols due to stable cyclic dimer formation.',
-        ],
-      },
-    },
-    {
-      id: 'res_3',
-      title: 'Definite Integrals & King Property: 25 High-Frequency PYQ Archetypes',
-      subject: 'Mathematics',
-      type: 'mindmaps',
-      readTime: '20 min read',
-      badge: 'Concept Map',
-      preview: 'Master integral properties: f(a+b-x), periodic properties, Leibniz integral rule, and estimation of definite integrals.',
-      detailedContent: {
-        summary: 'Visual concept mind-map organizing definite integral properties, area under curves, symmetric integration, and reduction formulas.',
-        keyFormulas: [
-          'King Property: ∫[a, b] f(x) dx = ∫[a, b] f(a + b - x) dx',
-          'Periodic Integral: ∫[0, nT] f(x) dx = n ∫[0, T] f(x) dx if f(x+T) = f(x)',
-          'Leibniz Rule: d/dx [∫[u(x), v(x)] f(t) dt] = f(v(x))·v’(x) - f(u(x))·u’(x)',
-          'Odd/Even Function: ∫[-a, a] f(x) dx = 2∫[0, a] f(x) dx (even) or 0 (odd)',
-        ],
-        importantPoints: [
-          'Always test King property first if denominator contains sin x + cos x or symmetrical bounds.',
-          'Check for sign changes when evaluating modulus integrals like ∫ |x - 2| dx.',
-          'For fractional part functions {x}, integrate over integer intervals [k, k+1].',
-        ],
-      },
-    },
-    {
-      id: 'res_4',
-      title: 'Electrostatics & Gauss Law: Visual Vector Fields & Flux Integral Masterclass',
-      subject: 'Physics',
-      type: 'lectures',
-      readTime: '45 min read',
-      badge: 'Lecture Notes',
-      preview: 'Solid angle concepts, flux through non-symmetrical surfaces, and conducting sphere charge distributions.',
-      detailedContent: {
-        summary: 'Comprehensive lecture series breaking down electric flux calculation, spherical and cylindrical Gaussian surfaces, and conductor boundary conditions.',
-        keyFormulas: [
-          'Gauss Law: ∮ E · dA = Q_enclosed / ε₀',
-          'Field of Infinite Line Charge: E = λ / (2πε₀r)',
-          'Field of Infinite Non-conducting Sheet: E = σ / (2ε₀)',
-          'Electrostatic Pressure on Conductor Surface: P = σ² / (2ε₀)',
-        ],
-        importantPoints: [
-          'Electric field inside an isolated charged conductor is always zero in electrostatic equilibrium.',
-          'All excess charge on a conductor resides on the outermost surface.',
-          'Electric potential remains constant throughout the entire volume of a conducting sphere.',
-        ],
-      },
-    },
-    {
-      id: 'res_5',
-      title: 'Genetics & Molecular Basis of Inheritance: Full NCERT Flowcharts & Notes',
-      subject: 'Biology',
-      type: 'notes',
-      readTime: '18 min read',
-      badge: 'High Yield',
-      preview: 'Lac Operon mechanism, DNA replication semi-conservative proof, transcription in prokaryotes vs eukaryotes, and genetic code.',
-      detailedContent: {
-        summary: 'High-yield study notes covering Mendel’s laws, chromosomal theory of inheritance, DNA packaging (nucleosome), and transcription/translation.',
-        keyFormulas: [
-          'Dihybrid Phenotypic Ratio: 9:3:3:1',
-          'Nucleosome: 200 base pairs of DNA wrapped around histone octamer (H2A, H2B, H3, H4 × 2) with H1 linker',
-          'Lac Operon: Inducer is Allolactose / Lactose which binds to repressor protein, inactivating it',
-        ],
-        importantPoints: [
-          'Genetic code is degenerate, universal, unambiguous, and comma-less.',
-          'Meselson and Stahl used ¹⁵N heavy isotope of ammonium chloride to prove semi-conservative DNA replication.',
-          'Human Genome Project identified ~30,000 genes with the largest known gene being Dystrophin (2.4 million bases).',
-        ],
-      },
-    },
-    {
-      id: 'res_6',
-      title: 'Chemical Kinetics & Arrhenius Equation: Rate Law & Half-Life Formulas',
-      subject: 'Chemistry',
-      type: 'formulas',
-      readTime: '12 min read',
-      badge: 'Formula Pack',
-      preview: 'Zero order, first order integrated rate laws, pseudo-first order reactions, activation energy, and collision theory parameters.',
-      detailedContent: {
-        summary: 'Quick revision formula pack with units of rate constants, half-life graphs, and two-temperature Arrhenius calculations.',
-        keyFormulas: [
-          'First Order Rate: k = (2.303 / t) log₁₀( [A]₀ / [A]_t )',
-          'First Order Half-Life: t₁/₂ = 0.693 / k (independent of initial concentration)',
-          'Arrhenius Equation: ln(k₂ / k₁) = (E_a / R) [ 1/T₁ - 1/T₂ ]',
-          'Zero Order Half-Life: t₁/₂ = [A]₀ / (2k)',
-        ],
-        importantPoints: [
-          'Order of a reaction is experimentally determined and can be fractional or zero; molecularity cannot be zero or fractional.',
-          'For a first order reaction, time required for 99.9% completion is approx 10 times the half-life t₁/₂.',
-          'A catalyst lowers the activation energy E_a but does not alter ΔH or equilibrium constant K_eq.',
-        ],
-      },
-    },
-  ];
-  // ZERO-FAKE: real users see empty study hub until platform publishes
-  const studyResources: StudyResourceItem[] = isRealUser ? [] : demoStudyResources;
-
-  // Subjects outside the student's stream (e.g. Biology for a JEE aspirant) stay
-  // reachable through the subject filter but the default list starts focused.
-  const streamSubjects: SubjectName[] | null = /NEET/i.test(currentExam)
-    ? ['Physics', 'Chemistry', 'Biology']
-    : /JEE/i.test(currentExam)
-      ? ['Physics', 'Chemistry', 'Mathematics']
-      : null;
-  // Material teachers / institutions uploaded (Markdown → sections) sits next to
-  // the bundled chapter library so students find it in the same place.
-  const facultyItems = useMemo<StudyResourceItem[]>(
-    () =>
-      (marketplaceItems || [])
-        .filter((item) => !item.isBundled && Array.isArray(item.sections) && item.sections.length > 0)
-        .map((item) => {
-          const type: StudyResourceItem['type'] =
-            item.contentType === 'Formula Sheet' ? 'formulas' : item.contentType === 'Concept Map' ? 'mindmaps' : item.contentType === 'Notes' ? 'lectures' : 'notes';
-          const points = (item.sections || []).reduce((n, sec) => n + (sec.points?.length || 0), 0);
-          return {
-            id: item.id,
-            title: item.title,
-            subject: (item.subject || 'Physics') as SubjectName,
-            type,
-            readTime: `${Math.max(3, Math.round(points / 3) + (item.sections?.length || 0))} min read`,
-            badge: `Faculty · ${item.authorName}`,
-            preview: item.description || (item.sections?.[0]?.body ?? '') || (item.sections?.[0]?.points || []).slice(0, 2).join(' · '),
-            sections: item.sections,
-            chapter: item.topics?.[0],
-          };
-        }),
-    [marketplaceItems]
+  const shelfUsage = useMemo(
+    () => readShelfUsage(currentUser?.id),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [currentUser?.id, usageTick],
   );
-  const allResources = useMemo(() => [...facultyItems, ...chapterItems, ...studyResources], [facultyItems, chapterItems, studyResources]);
-  const streamKnowledgeCount = streamSubjects ? knowledge.filter((k) => streamSubjects.includes(k.subject)).length : knowledge.length;
-  const streamResourceCount = streamSubjects ? allResources.filter((r) => streamSubjects.includes(r.subject)).length : allResources.length;
-  const ctaLabel = (type: StudyResourceItem['type']) =>
-    type === 'formulas' ? 'Open Formula Sheet' : type === 'mindmaps' ? 'Open Concept Map' : type === 'lectures' ? 'Open Lecture Notes' : 'Open Study Guide';
-  const filteredResources = allResources.filter((r) => {
-    if (selectedSubject === 'All' && streamSubjects && !streamSubjects.includes(r.subject) && !searchQuery.trim()) return false;
-    if (activeTab !== 'all' && r.type !== activeTab) return false;
-    if (selectedSubject !== 'All' && r.subject !== selectedSubject) return false;
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      return (
-        r.title.toLowerCase().includes(q) ||
-        r.preview.toLowerCase().includes(q) ||
-        r.badge.toLowerCase().includes(q) ||
-        (r.chapter || '').toLowerCase().includes(q) ||
-        (r.sections || []).some((sec) => sec.heading.toLowerCase().includes(q) || (sec.points || []).some((pt) => pt.toLowerCase().includes(q)))
-      );
+  const shelves = useMemo(() => orderShelvesByUsage(LIBRARY_SHELVES, shelfUsage), [shelfUsage]);
+
+  // Meri Study = student ne jo liya/kharida (Book Store orders + purchasedItems).
+  useEffect(() => {
+    const local = loadOrders(currentUser?.id || 'guest');
+    const merged = Array.from(
+      new Set([...(currentUser?.purchasedItems || []), ...entitledItemIds(local)]),
+    );
+    setOwnedIds(merged);
+  }, [currentUser?.id, currentUser?.purchasedItems]);
+
+  /**
+   * Ek hi list: bundled editorial material + teacher/admin uploads (marketplace
+   * store). Duplicate id ek hi baar — Library me jo hai wahi yahan.
+   */
+  const allItems = useMemo<StudyItem[]>(() => {
+    // School ka material sirf usi school ke bachon ko (wahi rule jo Library me hai).
+    const raw = Array.isArray(marketplaceItems) ? marketplaceItems : [];
+    const authored = visibleLibraryItems(raw, currentUser || {});
+    const authoredIds = new Set(authored.map((i) => i.id));
+    // Main ka bundled chapter library (39 chapters × guide/notes/formula/map)
+    // yahin wali shelves me aata hai — isliye merge ke baad kuch bhi chhupa
+    // nahi rehta, aur handoff (`sc_<chapter>_<kind>`) bhi isi list se khulta hai.
+    const chapterIds = new Set(chapterItems.map((i) => i.id));
+    return [
+      ...STUDY_REPOSITORY_ITEMS.filter((i) => !authoredIds.has(i.id) && !chapterIds.has(i.id)),
+      ...chapterItems,
+      ...authored,
+    ] as StudyItem[];
+  }, [marketplaceItems, currentUser, chapterItems]);
+
+  const subjects = useMemo(() => {
+    const found = new Set<string>();
+    allItems.forEach((i) => {
+      if (i.subject) found.add(i.subject);
+    });
+    return [...found].sort();
+  }, [allItems]);
+
+  const matches = (item: StudyItem) => {
+    if (shelf !== 'All' && !itemMatchesShelf(item, shelf as never)) return false;
+    if (subject !== 'All' && item.subject !== subject) return false;
+    if (query.trim()) {
+      const q = query.trim().toLowerCase();
+      const hay = [
+        item.title,
+        item.description || '',
+        item.authorName || '',
+        item.subject || '',
+        ...(item.topics || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!hay.includes(q)) return false;
     }
     return true;
-  });
+  };
+
+  const exploreItems = useMemo(() => allItems.filter(matches), [allItems, shelf, subject, query]);
+  const myItems = useMemo(
+    () => allItems.filter((i) => ownedIds.includes(i.id)),
+    [allItems, ownedIds],
+  );
+
+  const visible = tab === 'mine' ? myItems : exploreItems;
+
+  const openGuide = (item: StudyItem) => {
+    setOpenItem(item);
+    setOpenFileNote('');
+  };
+
+  /**
+   * File kholo — paid/school material ka link private table me rehta hai (RLS
+   * sirf kharidne wale ko deta hai), isliye seedha `item.url` par bharosa
+   * nahi karte.
+   */
+  const openFile = async (item: StudyItem) => {
+    const url = await contentUrlFor(item);
+    if (!url) {
+      setOpenFileNote('Is material ka file link abhi nahi hai — author se poocho.');
+      return;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-10">
-      {/* Banner */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-blue-950/70 via-slate-900 to-indigo-950 border border-blue-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
-              Study Repository
-            </span>
-            <span className="text-xs text-slate-400 font-mono">Curated for {currentExam} • {streamKnowledgeCount} chapters • {streamResourceCount} resources</span>
+    <div className="space-y-4 max-w-7xl mx-auto pb-10">
+      {/* ---------------------------------------------------------- header */}
+      <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-950/70 via-slate-900 to-indigo-950 border border-blue-500/30 text-white shadow-lg">
+        <div className="flex flex-col md:flex-row md:items-center gap-4">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                Study
+              </span>
+              <span className="text-[11px] text-slate-400 font-mono">
+                {currentExam || 'Aapka exam'} • {allItems.length} material
+              </span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+              Padho, revise karo, practice karo — sab ek jagah
+            </h1>
+            <p className="text-xs text-slate-300">
+              Guides, notes, formula sheets, concept maps aur practice — Library aur Book Store se
+              seedha yahan.
+            </p>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
-            Study Guides, Formula Sheets & Lecture Notes
-          </h1>
-          <p className="text-xs text-slate-300">
-            Text-based chapter guides and formula sheets with AI assistance.
-          </p>
+          <div className="flex flex-wrap items-center gap-2 md:ml-auto">
+            <button
+              type="button"
+              onClick={() => launchAIFormulaSheet(currentExam)}
+              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
+            >
+              <Sparkles className="w-4 h-4 text-blue-200" aria-hidden="true" />
+              AI Formula Sheet
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrentView('book-store' as never)}
+              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs transition"
+            >
+              <Store className="w-4 h-4 text-amber-300" aria-hidden="true" />
+              Book Store
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrentView('ncert' as never)}
+              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs transition"
+            >
+              <Library className="w-4 h-4 text-emerald-300" aria-hidden="true" />
+              Library
+            </button>
+          </div>
         </div>
-
-        <button
-          onClick={() => launchAIFormulaSheet(currentExam)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
-        >
-          <Sparkles className="w-4 h-4 text-blue-200" />
-          <span>Ask AI for Custom Formula Sheet</span>
-        </button>
       </div>
 
-      {/* Navigation Tabs, Search & Filters */}
-      <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 text-xs font-semibold overflow-x-auto max-w-full custom-scrollbar pb-1 sm:pb-0">
-            <button
-              onClick={() => setActiveTab('all')}
-              className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 ${
-                activeTab === 'all' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>All Guides</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('formulas')}
-              className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 ${
-                activeTab === 'formulas' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Formula Sheets</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('mindmaps')}
-              className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 ${
-                activeTab === 'mindmaps' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <Network className="w-3.5 h-3.5" />
-              <span>Concept Maps</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('lectures')}
-              className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 ${
-                activeTab === 'lectures' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <GraduationCap className="w-3.5 h-3.5" />
-              <span>Lecture Notes</span>
-            </button>
+      {/* ------------------------------------------------- tabs + filters */}
+      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm">
+        {/* Tabs (Explore | Meri Study) exactly beech me — 3-column grid par
+            pehla column sirf spacer hai aur search aakhri me, isliye tabs
+            screen ke centre par hi rehte hain (dono side barabar jagah). */}
+        <div className="flex flex-col sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center gap-3">
+          <div
+            aria-hidden="true"
+            className="hidden sm:block order-3 sm:order-1"
+          />
+          <div className="order-1 sm:order-2 mx-auto flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700">
+            {(
+              [
+                ['explore', 'Explore'],
+                ['mine', `Meri Study (${myItems.length})`],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setTab(key)}
+                aria-pressed={tab === key}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
+                  tab === key ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
-          <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <div className="relative order-2 sm:order-3 w-full sm:w-72 sm:justify-self-end">
+            <Search
+              className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+              aria-hidden="true"
+            />
             <input
               type="text"
-              placeholder="Search study material & topics..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Topic, chapter ya teacher dhoondo…"
+              aria-label="Study material me dhoondo"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
               className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
             />
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
-          {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
-            <button
-              key={sub}
-              onClick={() => setSelectedSubject(sub)}
-              className={`px-3 py-1 rounded-md transition whitespace-nowrap ${
-                selectedSubject === sub ? 'bg-slate-700 text-blue-300 font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              {sub}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Resources Grid — ZERO-FAKE */}
-      {filteredResources.length === 0 ? (
-        <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-          <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-slate-200 text-sm font-bold">No study material matches this filter.</p>
-          <p className="text-slate-500 text-xs">Try another tab, subject or search term. Chapter guides, notes, formula sheets and concept maps exist for every chapter of your stream; material your teachers publish appears here too.</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredResources.map((res) => (
-            <div
-              key={res.id}
-              className="p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500/40 transition flex flex-col justify-between space-y-4 shadow-sm"
-            >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                    {res.subject} • {res.badge}
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">{res.readTime}</span>
-                </div>
-
-                <h3 className="text-sm font-bold text-white leading-snug">{res.title}</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">{res.preview}</p>
-              </div>
-
-              <div className="flex items-center justify-between pt-3 border-t border-slate-800 text-xs">
-                <span className="text-slate-400">{res.readTime}</span>
-                <div className="flex items-center gap-2">
+        {tab === 'explore' && (
+          <>
+            {/* Shelves — wahi jo Library me hain */}
+            <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
+              {shelves.map((s) => {
+                const count = allItems.filter((i) => itemMatchesShelf(i, s)).length;
+                return (
                   <button
-                    onClick={() => triggerAIQuickPrompt(`Give me an interactive quiz and study guide on: ${res.title}`)}
-                    className="p-2 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 transition"
-                    title="AI Study Guide"
+                    key={s}
+                    type="button"
+                    data-shelf={s}
+                    title={
+                      s === 'All' || !shelfUsage[s]
+                        ? s
+                        : `${s} — tumne ${shelfUsage[s]} baar khola, isliye aage hai`
+                    }
+                    onClick={() => {
+                      setShelf(s);
+                      // Jo chip chala wo aage aa jaye — agli baar pehle wahi.
+                      if (s !== 'All') {
+                        recordShelfUse(currentUser?.id, s);
+                        setUsageTick((n) => n + 1);
+                      }
+                    }}
+                    aria-pressed={shelf === s}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold border whitespace-nowrap transition ${
+                      shelf === s
+                        ? 'bg-blue-600 border-blue-500 text-white'
+                        : 'bg-slate-800/70 border-slate-700 text-slate-300 hover:text-white'
+                    }`}
                   >
-                    <Sparkles className="w-4 h-4" />
+                    {ICON_FOR[s] || <Layers className="w-3.5 h-3.5" aria-hidden="true" />}
+                    {s}
+                    {count > 0 && <span className="text-[10px] text-slate-400">{count}</span>}
                   </button>
-                  <button
-                    onClick={() => setActiveReadingItem(res)}
-                    className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition flex items-center gap-1.5"
-                  >
-                    <Eye className="w-3.5 h-3.5" />
-                    <span>{ctaLabel(res.type)}</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Interactive Study Guide Modal */}
-      {activeReadingItem && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl max-h-[85vh] overflow-y-auto animate-scaleUp">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div>
-                <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
-                  {activeReadingItem.subject} • {activeReadingItem.badge}
-                </span>
-                <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">
-                  {activeReadingItem.title}
-                </h2>
-              </div>
-              <button
-                onClick={() => setActiveReadingItem(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
-              >
-                <X className="w-5 h-5" />
-              </button>
+                );
+              })}
             </div>
 
-            {/* Chapter-library items: full sections */}
-            {activeReadingItem.sections && (
-              <div className={activeReadingItem.type === 'mindmaps' ? 'grid sm:grid-cols-2 gap-3' : 'space-y-3'}>
-                {activeReadingItem.sections.map((section, idx) => (
-                  <section key={`${section.heading}_${idx}`} className="rounded-xl bg-slate-950 border border-slate-800 p-4">
-                    <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-                      {activeReadingItem.type === 'mindmaps' ? (
-                        <Network className="w-4 h-4 text-purple-300" />
-                      ) : (
-                        <ChevronRight className="w-4 h-4 text-blue-300" />
-                      )}
-                      {section.heading}
-                    </h3>
-                    {section.body && (
-                      <p className={`mt-2 text-xs leading-relaxed ${activeReadingItem.type === 'formulas' ? 'font-mono text-blue-200' : 'text-slate-300'}`}>
-                        {section.body}
-                      </p>
-                    )}
-                    {(section.points || []).length > 0 && (
-                      <ul className="mt-2 space-y-1.5 text-xs text-slate-300">
-                        {section.points!.map((pt, i) => (
-                          <li key={`${pt}_${i}`} className="flex items-start gap-2">
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </section>
+            {subjects.length > 0 && (
+              <div className="flex items-center gap-1.5 bg-slate-800/60 p-1 rounded-lg border border-slate-700 overflow-x-auto custom-scrollbar">
+                {(['All', ...subjects] as const).map((sub) => (
+                  <button
+                    key={sub}
+                    type="button"
+                    onClick={() => setSubject(sub as SubjectName | 'All')}
+                    aria-pressed={subject === sub}
+                    className={`px-3 py-1 rounded-md text-xs whitespace-nowrap transition ${
+                      subject === sub
+                        ? 'bg-slate-700 text-blue-300 font-bold'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {sub}
+                  </button>
                 ))}
               </div>
             )}
+          </>
+        )}
+      </div>
 
-            {/* Overview Summary */}
-            {activeReadingItem.detailedContent && (
-              <div className="space-y-4">
-                <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
-                  <strong className="text-white block mb-1">Executive Summary:</strong>
-                  {activeReadingItem.detailedContent.summary}
-                </div>
-
-                {/* Key Formulas */}
-                <div className="space-y-2.5">
-                  <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wide flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-blue-400" />
-                    <span>Key Mathematical / Chemical Formulae</span>
-                  </h4>
-                  <div className="space-y-1.5">
-                    {activeReadingItem.detailedContent.keyFormulas.map((f, idx) => (
-                      <div key={idx} className="p-3 rounded-lg bg-blue-950/30 border border-blue-500/30 text-xs font-mono text-blue-200">
-                        {f}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Critical Exam Points */}
-                <div className="space-y-2.5">
-                  <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wide flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span>High-Yield Exam Takeaways</span>
-                  </h4>
-                  <div className="space-y-1.5">
-                    {activeReadingItem.detailedContent.importantPoints.map((pt, idx) => (
-                      <div key={idx} className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
-                        <span>{pt}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Footer Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-800">
-              {activeReadingItem.type === 'mindmaps' && activeReadingItem.knowledgeId && (
-                <button
-                  onClick={() => {
-                    requestStudyOpen({ knowledgeId: activeReadingItem.knowledgeId!, kind: 'map' });
-                    setActiveReadingItem(null);
-                    setCurrentView('mind-maps');
-                  }}
-                  className="w-full sm:w-auto px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
-                >
-                  <Network className="w-4 h-4" />
-                  <span>Open in Mind Maps (edit or improve with AI)</span>
-                </button>
-              )}
-              <button
-                onClick={() => {
-                  triggerAIQuickPrompt(`Generate 5 challenging NTA/NEET practice questions with full explanations based on: ${activeReadingItem.title}`);
-                  setActiveReadingItem(null);
-                }}
-                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>Practice with Connect AI</span>
-              </button>
-              <button
-                onClick={() => setActiveReadingItem(null)}
-                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium"
-              >
-                Close
-              </button>
-            </div>
-          </div>
+      {/* ------------------------------------------------------- grid */}
+      {visible.length === 0 ? (
+        <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+          <BookOpen className="w-8 h-8 text-slate-600 mx-auto" aria-hidden="true" />
+          <p className="text-slate-300 text-sm font-semibold">
+            {tab === 'mine'
+              ? 'Meri Study abhi khali hai.'
+              : 'Is filter me kuch nahi mila.'}
+          </p>
+          <p className="text-slate-500 text-xs">
+            {tab === 'mine'
+              ? 'Book Store se koi book lo ya Library kholo — wo yahan apne aap aa jayegi.'
+              : 'Dusra shelf, subject ya search try karo.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => setCurrentView((tab === 'mine' ? 'book-store' : 'ncert') as never)}
+            className="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold"
+          >
+            {tab === 'mine' ? 'Book Store kholo' : 'Library kholo'}
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
         </div>
+      ) : (
+        <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {visible.map((item) => {
+            const badge = storeBadge(item);
+            const owned = ownedIds.includes(item.id);
+            const points = (item.sections || []).reduce((n, s) => n + (s.points?.length || 0), 0);
+            return (
+              <StaggerItem key={item.id}>
+                <motion.article
+                  whileHover={{ y: -3 }}
+                  className="relative h-full p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/40 transition flex flex-col gap-3 shadow-sm"
+                >
+                  <div className="flex items-start gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                      {item.subject || 'General'} • {item.contentType}
+                    </span>
+                    <span className="ml-auto text-[11px] font-mono text-slate-400 whitespace-nowrap">
+                      {readTimeFor(item)}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-bold text-white leading-snug">{item.title}</h3>
+                    {item.description && (
+                      <p className="mt-1 text-xs text-slate-300 leading-relaxed line-clamp-3">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                    <span className="truncate">{item.authorName || 'School Connect'}</span>
+                    {points > 0 && (
+                      <>
+                        <span className="text-slate-600">·</span>
+                        <span>{points} key points</span>
+                      </>
+                    )}
+                    {item.chapter && (
+                      <>
+                        <span className="text-slate-600">·</span>
+                        <span className="truncate">{item.chapter}</span>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="mt-auto flex items-center gap-2 pt-3 border-t border-slate-800">
+                    <span
+                      className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                        owned || badge.kind === 'free'
+                          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                          : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                      }`}
+                    >
+                      {owned ? 'MERI STUDY' : badge.label}
+                    </span>
+                    <div className="ml-auto flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          triggerAIQuickPrompt(
+                            `Give me an interactive quiz and study guide on: ${item.title}`,
+                          )
+                        }
+                        className="p-2 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 transition"
+                        title="AI Study Guide"
+                        aria-label={`AI se padho: ${item.title}`}
+                      >
+                        <Sparkles className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openGuide(item)}
+                        aria-label={`Open ${item.title}`}
+                        className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold transition flex items-center gap-1.5"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                        Padho
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              </StaggerItem>
+            );
+          })}
+        </StaggerList>
       )}
+
+      {/* ------------------------------------------------- detail sheet */}
+      <AnimatePresence>
+        {openItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setOpenItem(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 14 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-label={openItem.title}
+              className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto"
+            >
+              <div className="flex items-start gap-3 border-b border-slate-800 pb-3">
+                <div className="min-w-0">
+                  <span className="text-[11px] font-bold text-blue-400 uppercase tracking-wider">
+                    {openItem.subject || 'General'} • {openItem.contentType}
+                  </span>
+                  <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">{openItem.title}</h2>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    {openItem.authorName || 'School Connect'}
+                    {openItem.classLevel ? ` · ${openItem.classLevel}` : ''}
+                    {openItem.chapter ? ` · ${openItem.chapter}` : ''}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpenItem(null)}
+                  aria-label="Band karo"
+                  className="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              {openItem.description && (
+                <p className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                  {openItem.description}
+                </p>
+              )}
+
+              {(openItem.sections || []).map((section, idx) => (
+                <div key={`${section.heading}-${idx}`} className="space-y-1.5">
+                  <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wide flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                    {section.heading}
+                  </h4>
+                  {section.body && (
+                    <p className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300">
+                      {section.body}
+                    </p>
+                  )}
+                  {(section.points || []).map((point, pIdx) => (
+                    <div
+                      key={pIdx}
+                      className="p-2.5 rounded-lg bg-blue-950/25 border border-blue-500/25 text-xs font-mono text-blue-200 flex items-start gap-2"
+                    >
+                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                      <span>{point}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+
+              {(openItem.rating || 0) > 0 && (
+                <p className="flex items-center gap-1.5 text-[11px] text-amber-300">
+                  <Star className="w-3.5 h-3.5 fill-amber-300" aria-hidden="true" />
+                  {Number(openItem.rating).toFixed(1)}
+                  {openItem.totalRatings ? ` · ${openItem.totalRatings} rating` : ''}
+                </p>
+              )}
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-3 border-t border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerAIQuickPrompt(
+                      `Generate 5 challenging practice questions with full explanations based on: ${openItem.title}`,
+                    );
+                    setOpenItem(null);
+                  }}
+                  className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
+                >
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  Practice with Connect AI
+                </button>
+                {(openItem.url || ownedIds.includes(openItem.id)) && (
+                  <button
+                    type="button"
+                    onClick={() => void openFile(openItem)}
+                    className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    PDF / file kholo ↗
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenItem(null);
+                    setOpenFileNote('');
+                  }}
+                  className="sm:ml-auto px-4 py-2 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-xs font-medium transition"
+                >
+                  Band karo
+                </button>
+                {openFileNote && (
+                  <p role="status" className="text-[11px] text-amber-300">
+                    {openFileNote}
+                  </p>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

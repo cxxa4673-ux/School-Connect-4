@@ -1,0 +1,894 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { useApp } from '../../context/AppContext';
+import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
+import {
+  filterStoreItems,
+  listedStoreItems,
+  sortStoreItems,
+  STORE_SORTS,
+  storeBadge,
+  storeClassOptions,
+  storeSubjectOptions,
+  type StoreSort,
+} from '../../lib/storeScope';
+import {
+  buildReview,
+  canReview,
+  createOrder,
+  cancelledOrderFor,
+  contentUrlFor,
+  entitledItemIds,
+  loadAllOrders,
+  loadOrders,
+  loadReviews,
+  reviewsForItem,
+  pendingOrderFor,
+  ratingForItem,
+  fetchOrders,
+  saveOrders,
+  saveReviews,
+  updateOrderStatus,
+} from '../../services/storeService';
+import {
+  formatPaise,
+  formatPrice,
+  parsePriceToPaise,
+  type StoreItem,
+  type StoreOrder,
+  type StoreReview,
+} from '../../types.store';
+import { StaggerItem, StaggerList } from '../ui/animations';
+import {
+  BookOpen,
+  Search,
+  Star,
+  ShoppingCart,
+  CheckCircle2,
+  Clock,
+  X,
+  Store,
+  Loader2,
+} from 'lucide-react';
+
+/**
+ * Book Store — koi bhi teacher/apni book bech sake.
+ *
+ * Library (school material) se alag: yahan **sab** books hain (global), free
+ * ya paid. Kharidne/le lene par wahi item "Meri Study" (Study page) me chala
+ * jata hai — Library ek hi base rehti hai.
+ *
+ * Payment: gateway configured ho to wahi checkout khulta hai; warna manual
+ * (offline) flow — order `pending` rehta hai aur seller apne panel se
+ * "Payment received" mark karta hai.
+ */
+export const BookStore: React.FC = () => {
+  const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem } =
+    useApp();
+
+  const [classLevel, setClassLevel] = useState<number | 'all'>('all');
+  const [subject, setSubject] = useState<string>('all');
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState<StoreSort>('new');
+  const [orders, setOrders] = useState<StoreOrder[]>(() => loadOrders(currentUser?.id || 'guest'));
+  const [reviews, setReviews] = useState<StoreReview[]>(() => loadReviews(currentUser?.id || 'guest'));
+  const [openItem, setOpenItem] = useState<StoreItem | null>(null);
+  const [busyItemId, setBusyItemId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string>('');
+  const [stars, setStars] = useState(0);
+  const [reviewText, setReviewText] = useState('');
+
+  useEffect(() => {
+    setOrders(loadOrders(currentUser?.id || 'guest'));
+    setReviews(loadReviews(currentUser?.id || 'guest'));
+  }, [currentUser?.id]);
+
+  const allItems = useMemo<StoreItem[]>(() => {
+    const authored = Array.isArray(marketplaceItems) ? marketplaceItems : [];
+    const authoredIds = new Set(authored.map((i) => i.id));
+    return [
+      ...STUDY_REPOSITORY_ITEMS.filter((i) => !authoredIds.has(i.id)),
+      ...authored,
+    ].map((i) => i as StoreItem);
+  }, [marketplaceItems]);
+
+  const listed = useMemo(() => listedStoreItems(allItems), [allItems]);
+  const classOptions = useMemo(() => storeClassOptions(listed), [listed]);
+  const subjectOptions = useMemo(() => storeSubjectOptions(listed), [listed]);
+  const visible = useMemo(
+    () => sortStoreItems(filterStoreItems(listed, { classLevel, subject, query }), sort),
+    [listed, classLevel, subject, query, sort],
+  );
+
+  // Apne paas kya hai: paid orders + profile ki library (purane/legacy purchases).
+  const ownedIds = useMemo(
+    () =>
+      Array.from(
+        new Set([...entitledItemIds(orders), ...(currentUser?.purchasedItems || [])]),
+      ),
+    [orders, currentUser?.purchasedItems],
+  );
+  const isOwned = (item: StoreItem) => ownedIds.includes(item.id) || item.isBundled === true;
+
+  const ratingOf = (item: StoreItem) => {
+    const fromReviews = ratingForItem(reviews, item.id);
+    if (fromReviews.count > 0) return fromReviews;
+    return { rating: Number(item.rating) || 0, count: item.totalRatings || 0 };
+  };
+
+  /** "Free me lo" / "Kharido" — order banao aur access do. */
+  const handleGet = async (item: StoreItem) => {
+    if (!currentUser?.id) return;
+    setBusyItemId(item.id);
+    setNotice('');
+    try {
+      const { order, checkout } = await createOrder(
+        {
+          itemId: item.id,
+          itemTitle: item.title,
+          buyerId: currentUser.id,
+          buyerName: currentUser.name || 'Student',
+          buyerEmail: currentUser.email,
+          sellerId: item.authorId || item.sellerId || 'school-connect',
+          amountPaise: parsePriceToPaise(item.price),
+        },
+        new Date().toISOString(),
+      );
+
+      // Gateway ka checkout (Razorpay) — gateway configured hone par.
+      if (checkout && String(checkout.provider) === 'razorpay') {
+        const launched = launchGatewayCheckout(checkout.payload, async (payload) => {
+          const verified = await verifyThroughServer({ ...(payload as object), orderId: order.id });
+          if (!verified.ok) {
+            const next = updateOrderStatus(
+              [...orders, order],
+              order.id,
+              'failed',
+              new Date().toISOString(),
+            );
+            commitOrders(next);
+            setNotice(`Payment verify nahi ho paya: ${verified.error || 'try again'}`);
+            return;
+          }
+
+          // Access **server** ke record se aata hai. Cloud on ho to wahan se
+          // taaza orders padho (wahi asli sach hai — RLS ab buyer ko khud
+          // 'paid' likhne nahi deta); cloud band ho to local mark chalta hai.
+          const synced = await syncAfterVerified(order.id, verified.paymentId);
+          setNotice(
+            synced
+              ? `Ho gaya! "${item.title}" ab Meri Study me hai.`
+              : `Ho gaya! "${item.title}" ab Meri Study me hai (offline mode).`,
+          );
+        });
+        if (!launched) {
+          commitOrders([...orders, order]);
+          setNotice(
+            `Payment window khul nahi payi. Order book ho gaya hai (${item.title}) — seller payment confirm karega.`,
+          );
+        } else {
+          commitOrders([...orders, order]);
+        }
+      } else {
+        const next = [...orders, order];
+        commitOrders(next);
+        setNotice(
+          order.status === 'paid'
+            ? `Le liya! "${item.title}" ab Meri Study me hai.`
+            : `Order ho gaya: "${item.title}". Payment confirm hone par access mil jayega.`,
+        );
+      }
+    } catch (err) {
+      setNotice(
+        err instanceof Error && err.message
+          ? `Kuch gadbad hui: ${err.message}`
+          : 'Kuch gadbad hui. Dobara try karo.',
+      );
+    } finally {
+      setBusyItemId(null);
+    }
+  };
+
+  /**
+   * Payment verify hone ke baad: cloud se taaza orders laao (asli source of
+   * truth), warna local par 'paid' mark karo. Dono rasto me entitlement
+   * (purchasedItems) update hota hai, isliye Meri Study turant badal jati hai.
+   */
+  const syncAfterVerified = async (orderId: string, paymentId?: string): Promise<boolean> => {
+    try {
+      const fresh = await fetchOrders();
+      if (fresh.length > 0) {
+        setOrders(fresh);
+        saveOrders(currentUser?.id || 'guest', fresh, { cloud: false });
+        const owned = entitledItemIds(fresh);
+        updateUserProfile({
+          purchasedItems: Array.from(
+            new Set([...(currentUser?.purchasedItems || []), ...owned]),
+          ),
+        });
+        return true;
+      }
+    } catch {
+      /* cloud off — neeche local mark */
+    }
+    // Local fallback: order state me ho ya device log me (checkout ke waqt
+    // commit ho chuka hota hai) — dono me se jahan mile wahan 'paid' mark karo.
+    const known = orders.some((o) => o.id === orderId) ? orders : loadAllOrders();
+    const next = updateOrderStatus(known, orderId, 'paid', new Date().toISOString(), {
+      gatewayPaymentId: paymentId,
+    });
+    commitOrders(next);
+    return false;
+  };
+
+  /**
+   * File kholo — paid material ka URL private table se aata hai (RLS sirf
+   * kharidne wale ko deta hai), isliye link listing me kabhi nahi hota.
+   */
+  const [openingFile, setOpeningFile] = useState(false);
+  const openFile = async (item: StoreItem) => {
+    setOpeningFile(true);
+    try {
+      const url = await contentUrlFor(item);
+      if (!url) {
+        setNotice('Is book ka file link abhi upload nahi hua — author se poocho.');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } finally {
+      setOpeningFile(false);
+    }
+  };
+
+  /** Order list save karo; paid hone par item Meri Study (library) me chala jata hai. */
+  const commitOrders = (next: StoreOrder[]) => {
+    setOrders(next);
+    saveOrders(currentUser?.id || 'guest', next);
+    const owned = entitledItemIds(next);
+    const merged = Array.from(new Set([...(currentUser?.purchasedItems || []), ...owned]));
+    updateUserProfile({ purchasedItems: merged });
+  };
+
+  const submitReview = (item: StoreItem) => {
+    const order = orders.find((o) => o.itemId === item.id && o.status === 'paid');
+    if (!order || stars < 1) return;
+    const review = buildReview(order, stars, reviewText, new Date().toISOString());
+    const next = [...reviews, review];
+    setReviews(next);
+    saveReviews(currentUser?.id || 'guest', next);
+    // Item ka average rating client se NAHI likhte: cloud par ye trigger se
+    // banta hai (sc_sync_item_rating) — warna koi author apni rating khud
+    // badha kar dikha sakta tha. Yahan sirf apni local list update hoti hai.
+    setStars(0);
+    setReviewText('');
+    setNotice('Rating de di — dhanyavaad!');
+  };
+
+  const activeOrderFor = (item: StoreItem) =>
+    ownedIds.includes(item.id) ? null : pendingOrderFor(orders, item.id);
+
+  /**
+   * Aakhri order cancel hua tha? (seller ne payment na aane par cancel kiya)
+   * Tab student ko saaf dikhta hai ki wo dobara kharid sakta hai — warna cancel
+   * ka pata hi na chalne se wo sochta rehta ki order abhi pending hai.
+   */
+  /** Mere orders — student ko apne har order ka haal ek jagah dikhe. */
+  const myOrders = useMemo(
+    () =>
+      orders
+        .filter((o) => !currentUser?.id || o.buyerId === currentUser.id)
+        .sort(
+          (a, b) =>
+            Date.parse(String(b.createdAt || '')) - Date.parse(String(a.createdAt || '')),
+        ),
+    [orders, currentUser?.id],
+  );
+  const [showOrders, setShowOrders] = useState(false);
+
+  const pendingCount = myOrders.filter(
+    (o) => o.status === 'pending' || o.status === 'created',
+  ).length;
+
+  const cancelledOrderForItem = (item: StoreItem) =>
+    cancelledOrderFor(orders, item.id, currentUser?.id || '');
+
+  const openDetail = (item: StoreItem) => {
+    setOpenItem(item);
+    setStars(0);
+    setReviewText('');
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto pb-10 space-y-4">
+      {/* Header */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2">
+            <span className="grid place-items-center w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30">
+              <Store className="w-4.5 h-4.5 text-amber-300" aria-hidden="true" />
+            </span>
+            <div>
+              <h1 className="text-lg font-bold text-slate-100">Book Store</h1>
+              <p className="text-[11px] text-slate-400">
+                Har teacher ki book — free ya paid. Kharidne par Meri Study me.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCurrentView('study' as never)}
+            className="ml-auto text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 transition"
+          >
+            Meri Study me jao ↗
+          </button>
+        </div>
+
+        {/* Filters: class → subject → search */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Chip active={classLevel === 'all'} onClick={() => setClassLevel('all')}>
+              Sab class
+            </Chip>
+            {classOptions.map((c) => (
+              <Chip key={c} active={classLevel === c} onClick={() => setClassLevel(c)}>
+                Class {c}
+              </Chip>
+            ))}
+          </div>
+          <div className="relative ml-auto">
+            <Search
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500"
+              aria-hidden="true"
+            />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Book ya teacher dhoondo"
+              aria-label="Book Store me dhoondo"
+              className="w-52 pl-8 pr-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+            />
+          </div>
+        </div>
+
+        {subjectOptions.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <Chip active={subject === 'all'} onClick={() => setSubject('all')}>
+              Sab subject
+            </Chip>
+            {subjectOptions.map((s) => (
+              <Chip key={s} active={subject === s} onClick={() => setSubject(s)}>
+                {s}
+              </Chip>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <p className="text-[11px] text-slate-400">
+            {visible.length} material{visible.length === 1 ? '' : 's'} · {ownedIds.length} aapke paas
+          </p>
+          <label className="ml-auto flex items-center gap-1.5 text-[11px] text-slate-400">
+            <span>Sort:</span>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as StoreSort)}
+              aria-label="Store ka sort"
+              className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-[11px] text-slate-200 focus:outline-none focus:border-blue-500"
+            >
+              {STORE_SORTS.map((sopt) => (
+                <option key={sopt.id} value={sopt.id}>
+                  {sopt.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {notice && (
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200"
+            role="status"
+          >
+            {notice}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mere orders — status ek jagah (pending / paid / cancel) */}
+      {myOrders.length > 0 && (
+        <section className="rounded-2xl border border-slate-800 bg-slate-900/40">
+          <button
+            type="button"
+            onClick={() => setShowOrders((v) => !v)}
+            aria-expanded={showOrders}
+            className="w-full flex items-center gap-2 px-4 py-2.5 text-left"
+          >
+            <ShoppingCart className="w-4 h-4 text-slate-400" aria-hidden="true" />
+            <span className="text-xs font-bold text-slate-200">
+              Mere orders ({myOrders.length})
+            </span>
+            {pendingCount > 0 && (
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                {pendingCount} payment pending
+              </span>
+            )}
+            <span className="ml-auto text-[11px] text-slate-500">
+              {showOrders ? 'Band karo' : 'Dekho'}
+            </span>
+          </button>
+          {showOrders && (
+            <ul className="px-4 pb-3 space-y-1.5">
+              {myOrders.map((o) => {
+                const meta = orderStatusMeta(o.status);
+                return (
+                  <li
+                    key={o.id}
+                    className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
+                  >
+                    <span className="text-xs text-slate-200">{o.itemTitle}</span>
+                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${meta.className}`}>
+                      {meta.label}
+                    </span>
+                    <span className="text-[11px] text-slate-500">
+                      {formatPaise(o.amountPaise)} · {String(o.createdAt || '').slice(0, 10)}
+                    </span>
+                    {o.status === 'cancelled' && (
+                      <span className="text-[11px] text-slate-400">
+                        Item store me hai — dobara kharid sakte ho.
+                      </span>
+                    )}
+                    {listed.some((i) => i.id === o.itemId) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const found = listed.find((i) => i.id === o.itemId);
+                          if (found) openDetail(found);
+                        }}
+                        aria-label={`Kholo ${o.itemTitle}`}
+                        className="ml-auto px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
+                      >
+                        Kholo
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {/* Cards */}
+      {visible.length === 0 ? (
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-8 text-center">
+          <p className="text-sm text-slate-300">Is filter me kuch nahi mila.</p>
+          <p className="mt-1 text-[11px] text-slate-500">
+            Teacher/admin Library me apni book publish kar sakte hain.
+          </p>
+        </div>
+      ) : (
+        <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {visible.map((item) => {
+            const badge = storeBadge(item);
+            const rating = ratingOf(item);
+            const owned = isOwned(item);
+            const pending = activeOrderFor(item);
+            return (
+              <StaggerItem key={item.id}>
+                <motion.article
+                  whileHover={{ y: -3 }}
+                  className="relative h-full rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-col"
+                >
+                  {/* Ribbon / badge */}
+                  <span
+                    className={`absolute -top-2 left-3 px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                      badge.kind === 'free'
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                        : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                    }`}
+                  >
+                    {badge.label}
+                  </span>
+
+                  <div className="flex items-start gap-2 mt-2">
+                    <span className="grid place-items-center w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 shrink-0">
+                      <BookOpen className="w-4 h-4 text-slate-300" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-semibold text-slate-100 leading-snug line-clamp-2">
+                        {item.title}
+                      </h3>
+                      <p className="mt-0.5 text-[11px] text-slate-400 truncate">
+                        {item.authorName || 'School Connect'} · {item.subject || 'General'}
+                        {item.classLevel ? ` · ${item.classLevel}` : ''}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-400">
+                    <span className="flex items-center gap-1 text-amber-300">
+                      <Star className="w-3 h-3 fill-amber-300" aria-hidden="true" />
+                      {rating.rating > 0 ? rating.rating.toFixed(1) : 'New'}
+                    </span>
+                    {rating.count > 0 && <span>({rating.count})</span>}
+                    <span className="text-slate-600">·</span>
+                    <span>{item.contentType}</span>
+                  </div>
+
+                  <div className="mt-auto pt-3 flex items-center gap-2">
+                    {owned ? (
+                      <>
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+                          <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          Aapke paas hai
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setCurrentView('study' as never)}
+                          className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                          Padho
+                        </button>
+                      </>
+                    ) : pending ? (
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300">
+                        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                        Payment pending
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => void handleGet(item)}
+                        disabled={busyItemId === item.id}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition disabled:opacity-60 ${
+                          badge.kind === 'free'
+                            ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                            : 'bg-amber-600 hover:bg-amber-500 text-white'
+                        }`}
+                      >
+                        {busyItemId === item.id ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <ShoppingCart className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                        {badge.kind === 'free' ? 'Free me lo' : `Kharido ${formatPrice(item.price)}`}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => openDetail(item)}
+                      className="ml-auto text-[11px] font-semibold text-slate-300 hover:text-white transition"
+                    >
+                      Dekho
+                    </button>
+                  </div>
+                </motion.article>
+              </StaggerItem>
+            );
+          })}
+        </StaggerList>
+      )}
+
+      {/* Detail sheet */}
+      <AnimatePresence>
+        {openItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
+            onClick={() => setOpenItem(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              className="mx-auto max-w-xl rounded-2xl border border-slate-800 bg-slate-900 p-4"
+              role="dialog"
+              aria-label={openItem.title}
+            >
+              <div className="flex items-start gap-2">
+                <div>
+                  <span
+                    className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                      storeBadge(openItem).kind === 'free'
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                        : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                    }`}
+                  >
+                    {storeBadge(openItem).label}
+                  </span>
+                  <h2 className="mt-1.5 text-base font-bold text-slate-100">{openItem.title}</h2>
+                  <p className="mt-0.5 text-[11px] text-slate-400">
+                    {openItem.authorName || 'School Connect'} · {openItem.subject || 'General'}
+                    {openItem.classLevel ? ` · ${openItem.classLevel}` : ''} · {openItem.contentType}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpenItem(null)}
+                  aria-label="Band karo"
+                  className="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              {openItem.description && (
+                <p className="mt-3 text-xs text-slate-300 leading-relaxed">{openItem.description}</p>
+              )}
+
+              {/* Rating — sirf kharidne wala de sakta hai */}
+              <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                  Rating
+                </p>
+                {isOwned(openItem) && canReview(orders, reviews, openItem.id, currentUser?.id || '') ? (
+                  <div className="mt-2 space-y-2">
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => setStars(n)}
+                          aria-label={`${n} star`}
+                          aria-pressed={stars === n}
+                          className="p-0.5"
+                        >
+                          <Star
+                            className={`w-5 h-5 ${
+                              n <= stars ? 'text-amber-300 fill-amber-300' : 'text-slate-600'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                    <input
+                      value={reviewText}
+                      onChange={(e) => setReviewText(e.target.value)}
+                      placeholder="Kaisi lagi? (optional)"
+                      aria-label="Review likho"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => submitReview(openItem)}
+                      disabled={stars < 1}
+                      className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold disabled:opacity-50"
+                    >
+                      Rating bhejo
+                    </button>
+                  </div>
+                ) : (
+                  <p className="mt-1.5 text-[11px] text-slate-400">
+                    {isOwned(openItem)
+                      ? 'Aapki rating darj ho chuki hai — dhanyavaad!'
+                      : 'Rating wahi de sakta hai jisne ye book li ho.'}
+                  </p>
+                )}
+                <p className="mt-2 text-[11px] text-amber-200">
+                  {(() => {
+                    const r = ratingOf(openItem);
+                    return r.count > 0
+                      ? `${r.rating.toFixed(1)} / 5 · ${r.count} rating`
+                      : 'Abhi koi rating nahi — pehle padhne wale ki raah dekho.';
+                  })()}
+                </p>
+
+                {/* Sabki likhi rating yahan dikhti hai (device log + apni cache) —
+                    sirf khareedne wale hi likh sakte hain, par padhna sabke liye. */}
+                {(() => {
+                  const written = reviewsForItem(
+                    currentUser?.id || 'guest',
+                    openItem.id,
+                  ).filter((r) => (r.text || '').trim());
+                  if (written.length === 0) return null;
+                  return (
+                    <ul className="mt-3 space-y-2 border-t border-slate-800 pt-2">
+                      <li className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Students ne kya likha
+                      </li>
+                      {written.slice(0, 3).map((r) => (
+                        <li key={r.id} className="text-[11px] text-slate-300">
+                          <span className="font-semibold text-slate-200">
+                            {r.userName || 'Student'}
+                          </span>{' '}
+                          <span className="text-amber-300">
+                            {'★'.repeat(Math.max(1, Math.min(5, r.rating)))}
+                          </span>{' '}
+                          <span className="text-slate-500">
+                            {String(r.createdAt || '').slice(0, 10)}
+                          </span>
+                          <p className="text-slate-400">{r.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                })()}
+              </div>
+
+              <div className="mt-4 flex items-center gap-2">
+                {isOwned(openItem) ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => void openFile(openItem)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold disabled:opacity-60"
+                      disabled={openingFile}
+                    >
+                      {openingFile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
+                      File kholo ↗
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenItem(null);
+                        setCurrentView('study' as never);
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-[11px] font-bold"
+                    >
+                      Meri Study me padho
+                    </button>
+                  </>
+                ) : activeOrderFor(openItem) ? (
+                  // Dobara order na ho — pehle wala pending hi rehne do.
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-200 text-[11px] font-bold">
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                    Payment pending — seller confirm karega
+                  </span>
+                ) : (
+                  <>
+                    {cancelledOrderForItem(openItem) && (
+                      <p className="w-full rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] text-red-200">
+                        Pichhla order seller ne cancel kar diya tha (payment nahi aaya) — aap
+                        dobara kharid sakte ho.
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => void handleGet(openItem)}
+                      className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold"
+                    >
+                      {storeBadge(openItem).kind === 'free'
+                        ? 'Free me lo'
+                        : `Kharido ${formatPrice(openItem.price)}`}
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setOpenItem(null)}
+                  className="px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
+                >
+                  Band karo
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+/* --------------------------------------------------------------- helpers */
+
+/**
+ * Order ka status + uska rang. Label wahi shabd use karte hain jo student ne
+ * kabhi dekhe honge (payment pending / paid / cancel) — naya jargon nahi.
+ */
+const orderStatusMeta = (
+  status: StoreOrder['status'],
+): { label: string; className: string } => {
+  switch (status) {
+    case 'paid':
+      return {
+        label: 'Paid',
+        className: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+      };
+    case 'pending':
+    case 'created':
+      return {
+        label: 'Payment pending',
+        className: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+      };
+    case 'cancelled':
+      return { label: 'Cancel hua', className: 'bg-red-500/15 text-red-300 border-red-500/40' };
+    case 'refunded':
+      return { label: 'Refund', className: 'bg-slate-700/40 text-slate-300 border-slate-600' };
+    default:
+      return { label: 'Fail', className: 'bg-red-500/15 text-red-300 border-red-500/40' };
+  }
+};
+
+const Chip: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({
+  active,
+  onClick,
+  children,
+}) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-pressed={active}
+    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+      active
+        ? 'bg-blue-600 border-blue-500 text-white'
+        : 'bg-slate-800/70 border-slate-700 text-slate-300 hover:text-white'
+    }`}
+  >
+    {children}
+  </button>
+);
+
+/**
+ * Gateway checkout — abhi Razorpay ke script se. Script load na ho (ya gateway
+ * configured na ho) to `false` return hota hai aur manual (offline) flow
+ * chalta hai, taaki book bikna kabhi rukega na.
+ */
+type RazorpayHandlerResponse = {
+  razorpay_payment_id?: string;
+  razorpay_order_id?: string;
+  razorpay_signature?: string;
+};
+
+const loadRazorpayScript = (): Promise<boolean> =>
+  new Promise((resolve) => {
+    const w = window as unknown as { Razorpay?: unknown };
+    if (w.Razorpay) return resolve(true);
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+
+const launchGatewayCheckout = (
+  payload: Record<string, unknown>,
+  onDone: (response: RazorpayHandlerResponse) => void,
+): boolean => {
+  const w = window as unknown as {
+    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
+  };
+  if (!w.Razorpay) {
+    void loadRazorpayScript().then((ok) => {
+      if (ok) launchGatewayCheckout(payload, onDone);
+    });
+    return false;
+  }
+  const checkout = new w.Razorpay({
+    ...payload,
+    handler: (response: RazorpayHandlerResponse) => onDone(response),
+    theme: { color: '#2563eb' },
+  });
+  checkout.open();
+  return true;
+};
+
+const verifyThroughServer = async (
+  payload: unknown,
+): Promise<{ ok: boolean; paymentId?: string; error?: string }> => {
+  try {
+    const res = await fetch('/api/payments/razorpay/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      paymentId?: string;
+      error?: string;
+      message?: string;
+    };
+    return { ok: Boolean(data.ok), paymentId: data.paymentId, error: data.error || data.message };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : 'verify failed' };
+  }
+};

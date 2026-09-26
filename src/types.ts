@@ -16,7 +16,18 @@ export type ExamType =
   | 'NDA / CDS'
   | 'Other';
 
-export type SubjectName = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
+export type SubjectName =
+  | 'Physics'
+  | 'Chemistry'
+  | 'Mathematics'
+  | 'Biology'
+  /**
+   * Class 6–10: NCERT me ek hi Science book hoti hai (Physics/Chemistry/Biology
+   * alag nahi), isliye junior classes ka material isi subject par tag hota hai.
+   */
+  | 'Science'
+  /** Demo showcase subject seeded by the PYQ chapter flow (pyqEnrich). */
+  | 'Computer Science';
 
 /** How a parent is related to the child they link to. */
 export type ParentRelationship = 'Father' | 'Mother' | 'Guardian' | 'Sibling' | 'Other';
@@ -345,6 +356,21 @@ export interface Question {
   keyConcept?: string;
   difficulty: 'Easy' | 'Medium' | 'Hard';
   tags: string[];
+  /** ExamGoal-parity PYQ browsing (all optional — older banks simply omit
+   *  them and the UI derives sensible fallbacks): */
+  /** Unit grouping header above chapter lists, e.g. "MECHANICS". */
+  unit?: string;
+  /** Flags the chapter's "Must Do Qs" bucket (year-wise important sets). */
+  mustDo?: boolean;
+  /** Syllabus pills: default 'in'; 'out' = Out of Syllabus, 'reduced'. */
+  syllabusStatus?: 'in' | 'out' | 'reduced';
+  /** Question structure bucket for the filters sheet. */
+  structure?:
+    | 'Matching Table'
+    | 'Odd one Out'
+    | 'Table Data'
+    | 'Assertion Reason'
+    | 'Multiple Statements';
   authorId?: string; // teacher/institution who authored the question
   teacherId?: string; // legacy alias used by TeacherDashboard filters
   /** Display name of the author, mirroring Test/ResourceItem. Added with the
@@ -575,7 +601,18 @@ export interface ResourceItem {
   authorName: string;
   authorId?: string; // owning teacher (used for scoping / ownership checks)
   createdAt: string;
-  contentType: 'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set' | 'Concept Map' | 'Guide';
+  contentType:
+    | 'Notes'
+    | 'Course'
+    | 'Test Series'
+    | 'Formula Sheet'
+    | 'Practice Set'
+    | 'Concept Map'
+    | 'Guide'
+    // Library-only kinds: teacher/admin apni book ya revision paper bhi
+    // daal sakte hain (practice set se alag shelf par dikhte hain).
+    | 'Book'
+    | 'Revision Paper';
   /** Optional repository metadata. Teacher marketplace listings can omit it. */
   subject?: SubjectName;
   description?: string;
@@ -584,16 +621,43 @@ export interface ResourceItem {
   /** Bundled editorial resources are shared reference content, not user-owned rows. */
   isBundled?: boolean;
   url?: string;
+
+  /* ---- Library browse metadata -------------------------------------------
+   * Library is the single source of truth: yahi record Study page, AI
+   * suggestions aur dashboard par bhi dikhta hai, isliye class/subject/
+   * chapter yahin save hote hain (optional — purane rows chalte rahenge). */
+  /** 'Class 11' / 'Class 12' — student apni class dekhta hai, teacher sab. */
+  classLevel?: string;
+  /** Chapter jisme ye material padha jata hai (NCERT chapter title). */
+  chapter?: string;
+  chapterNumber?: number;
   /**
-   * ── Real marketplace (migration 033) ─────────────────────────────────────
-   * 'all'        → har student ko dikhta hai (platform/official content).
-   * 'institution'→ sirf isi school/coaching ke students ko (teacher content).
+   * Kis ko dikhega. Do generation ke values ek hi field me chalte hain:
+   *   • 'school' / 'institution' → sirf usi school ke bachon ko (teacher ka
+   *     apna upload). `schoolId`/`institutionId` se scope hota hai.
+   *   • 'global' / 'all' / undefined → platform-wide (admin/official), sabko.
+   * Scoping helpers (libraryScope/storeScope) dono spelling samajhte hain,
+   * isliye purani rows aur main ki "real marketplace" rows dono chalte hain.
    */
-  audience?: 'all' | 'institution';
-  /** Owning institute (teacher-published rows are stamped with it). */
+  audience?: 'school' | 'global' | 'all' | 'institution';
+  /** Owning school (school uploads ko dusre school ke bachon se chhupata hai). */
+  schoolId?: string;
+  /** Owning institute (teacher-published rows main wale flow se is par stamp hote hain). */
   institutionId?: string;
-  /** Platform-authoritative content — "✓ Official" badge in the repository. */
+  /** Platform-authoritative content — "✓ Official" badge. */
   isOfficial?: boolean;
+  /** Featured row (main ki migration 033 se). */
+  featured?: boolean;
+  /** Kitne logon ne rating di (avg `rating` me hota hai). */
+  totalRatings?: number;
+
+  /* ---- Book Store metadata ----------------------------------------------- */
+  /** true = Book Store (global) me sabko dikhega — free ya paid. */
+  storeVisible?: boolean;
+  /** Publish checklist pass hui to 'approved'; warna 'draft'. */
+  approvalStatus?: 'draft' | 'approved' | 'rejected';
+  /** Kabhi school book bhi bik sakti ho — tab seller ka id yahan rehta hai. */
+  sellerId?: string;
 }
 
 export interface AIChatMessage {

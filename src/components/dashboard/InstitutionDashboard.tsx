@@ -5,6 +5,7 @@ import { Users, Plus, CircleCheck as CheckCircle2, Star, Award, CircleAlert as A
 import { PublicProfilePanel } from './PublicProfilePanel';
 import { JoinRequestsPanel } from './JoinRequestsPanel';
 import { validateLinkedId } from '../../lib/validate';
+import { seesClassroomTests } from '../../lib/trackRules';
 import { STUDENT_PARENT_DIRECTORY, CLASSMATE_DIRECTORY } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
 import { avatarSrc } from '../../lib/avatar';
@@ -751,7 +752,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
         <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex gap-2 text-xs">
           <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
           <div className="text-[11px] text-amber-200 leading-relaxed">
-            <b>Demo account hai:</b> Is account me 480 students, 24 teachers ka showcase data pehle se dikh raha hai — ye demo data hai, aapne upload nahi kiya. Real account banayein to shuruaat me 0 students dikhenge, aur aap jo add karoge wahi dikhega.
+            <b>Showcase account hai:</b> Is account me 480 students, 24 teachers ka sample data pehle se dikh raha hai — ye sirf dikhane ke liye hai, aapne upload nahi kiya. Real account banayein to shuruaat me 0 students dikhenge, aur aap jo add karoge wahi dikhega.
           </div>
         </div>
       ) : realEnrollments.length === 0 && institution.batches.length === 0 ? (
@@ -1183,13 +1184,15 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 tests are authored. It used to read "+ Schedule Institute Test"
                 and then dump the admin on a platform-wide screen with no way
                 back to the campus report. */}
-            <AnimatedButton
-              onClick={() => setCurrentView('test-series')}
-              title="Opens the Test Series — publish the test there and it appears in this campus report"
-              className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold"
-            >
-              + Open Test Series
-            </AnimatedButton>
+            {seesClassroomTests(currentUser) && (
+              <AnimatedButton
+                onClick={() => setCurrentView('test-series')}
+                title="Opens the Test Series — publish the test there and it appears in this campus report"
+                className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold"
+              >
+                + Open Test Series
+              </AnimatedButton>
+            )}
           </div>
 
           {/* Ready-made papers (official JEE Main PYQs with solutions, NEET

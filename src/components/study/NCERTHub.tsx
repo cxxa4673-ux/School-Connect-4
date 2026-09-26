@@ -1,15 +1,39 @@
-import { NCERTReader } from '../preparation/NCERTReader';
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { isDemoUser } from '../../lib/userScope';
+import { usePreparation } from '../../context/PreparationContext';
+import {
+  NCERT_BOOKS,
+  ncertPdf,
+  ncertChaptersFor,
+} from '../../data/ncertBooks';
+import {
+  ncertClassesFor,
+  ncertSubjectsForClass,
+  ncertProxySrc,
+  ncertArchiveSrc,
+} from '../../lib/ncertScope';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
-import { ChapterLinks } from './ChapterLinks';
+
+type NcertSubject =
+  | 'Physics'
+  | 'Chemistry'
+  | 'Mathematics'
+  | 'Biology'
+  /** Class 6–10: NCERT ki ek hi Science book hoti hai (Physics/Chemistry/Biology alag nahi). */
+  | 'Science';
+const isNcertSubject = (s: string): s is NcertSubject =>
+  s === 'Physics' ||
+  s === 'Chemistry' ||
+  s === 'Mathematics' ||
+  s === 'Biology' ||
+  s === 'Science';
 
 interface NCERTChapterData {
   id: string;
   title: string;
-  subject: 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
-  classLevel: 'Class 12' | 'Class 11';
+  subject: NcertSubject;
+  /** 'Class 10'…'Class 12' — curated capsules aur platform content dono. */
+  classLevel: string;
   aiTrapWarning: string;
   readSnippet: string;
   highYieldPoints: string[];
@@ -20,18 +44,262 @@ interface NCERTChapterData {
   }[];
 }
 
-export const NCERTHub: React.FC = () => {
-  const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources, currentUser } = useApp();
-  const isRealUser = !isDemoUser(currentUser);
+/** Kya ye source sach me PDF de raha hai? Timeout ke saath, taaki koi bhi
+ *  latka hua source reader ko hang na kar de (Cloudflare 502 timeout page
+ *  isi wajah se aata tha).
+ *  'unknown' = CORS/network ne probe rok diya — iska matlab ye nahi ki source
+ *  kharaab hai, kyunki iframe me CORS lagu nahi hota. */
+const probePdf = async (src: string): Promise<'pdf' | 'no' | 'unknown'> => {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const res = await fetch(src, { signal: ctrl.signal });
+    const ct = res.headers.get('content-type') || '';
+    return res.ok && ct.includes('pdf') ? 'pdf' : 'no';
+  } catch {
+    return 'unknown';
+  } finally {
+    clearTimeout(timer);
+  }
+};
 
-  // Class comes from the profile (sign-up / onboarding); Class 11 students
-  // land on their own books instead of a default they have to correct.
-  const [selectedClass, setSelectedClass] = useState<'Class 12' | 'Class 11'>(() =>
-    /11/.test(String(currentUser?.standardClass || '')) ? 'Class 11' : 'Class 12'
+/**
+ * Kaam karne wala source yaad rakho (per book+chapter).
+ *
+ * Har chapter kholne par teen source probe karna slow hai, aur NCERT ki site
+ * aksar down rehti hai — jo source pichhli baar chala tha, wahi pehle dikhao.
+ * Cache purana ho jaye ya iframe error de to chain dobara chalti hai, isliye
+ * kabhi dead source par atka nahi rehta.
+ */
+const SOURCE_CACHE_KEY = 'sc_ncert_source_v1';
+const SOURCE_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
+
+type SourceCache = Record<string, { src: string; at: number }>;
+
+const readSourceCache = (): SourceCache => {
+  try {
+    const raw = localStorage.getItem(SOURCE_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' ? (parsed as SourceCache) : {};
+  } catch {
+    return {};
+  }
+};
+
+const rememberSource = (key: string, src: string): void => {
+  try {
+    const cache = readSourceCache();
+    cache[key] = { src, at: Date.now() };
+    localStorage.setItem(SOURCE_CACHE_KEY, JSON.stringify(cache));
+  } catch {
+    /* storage band — sirf cache ka fayda miss hoga */
+  }
+};
+
+const forgetSource = (key: string): void => {
+  try {
+    const cache = readSourceCache();
+    if (cache[key]) {
+      delete cache[key];
+      localStorage.setItem(SOURCE_CACHE_KEY, JSON.stringify(cache));
+    }
+  } catch {
+    /* ignore */
+  }
+};
+
+const cachedSourceFor = (key: string): string | null => {
+  const hit = readSourceCache()[key];
+  if (!hit || !hit.src) return null;
+  if (Date.now() - Number(hit.at || 0) > SOURCE_CACHE_TTL_MS) return null;
+  return hit.src;
+};
+
+type NCERTHubProps = {
+  /** Library ka "School Library" hissa kholne ke liye (empty state se). */
+  onShowSchoolLibrary?: () => void;
+};
+
+export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
+  const {
+    triggerAIQuickPrompt,
+    launchAIFormulaSheet,
+    ncertResources,
+    currentUser,
+    setCurrentView,
+  } = useApp();
+
+  const classes = ncertClassesFor(currentUser);
+  const [selectedClass, setSelectedClass] = useState<number>(classes[0] ?? 12);
+  /* Subject chips selected class se aate hain: Class 10 tak NCERT me Science +
+     Mathematics hai, 11–12 me exam ka PCM/PCB set. Class badalne par galat
+     subject chuna na rahe, isliye pickup bhi yahin hota hai. */
+  const subjects = ncertSubjectsForClass(selectedClass, currentUser);
+  const [selectedSubject, setSelectedSubject] = useState<string>(
+    () => ncertSubjectsForClass(classes[0] ?? 12, currentUser)[0] ?? 'Physics',
   );
-  const [selectedSubject, setSelectedSubject] = useState<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'>('Physics');
+  const changeClass = (cl: number) => {
+    setSelectedClass(cl);
+    setBook('');
+    const next = ncertSubjectsForClass(cl, currentUser);
+    const current = next.find((s) => s === selectedSubject);
+    if (!current) setSelectedSubject(next[0]);
+  };
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingChapter, setActiveReadingChapter] = useState<NCERTChapterData | null>(null);
+
+  /* NCERT-style reader: class apne aap, book select karo, chapter select karo,
+     PDF app ke andar khulti hai — koi extra control nahi. */
+  const { rows, put } = usePreparation();
+  const [book, setBook] = useState('');
+  const [chapter, setChapter] = useState<number | null>(null);
+  const [pdfSrc, setPdfSrc] = useState('');
+  const [pdfLoading, setPdfLoading] = useState(false);
+  const [pdfFallback, setPdfFallback] = useState(false);
+  const pdfTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const entry = NCERT_BOOKS.find((b) => b.id === book);
+  const chapterUrl =
+    chapter !== null && book ? ncertPdf(book, chapter) : null;
+  const saved = rows.find(
+    (r) =>
+      r.kind === 'reading' &&
+      r.data.book === book &&
+      r.data.chapter === chapter,
+  );
+  const isChapterRead = (id: string, n: number) =>
+    rows.some(
+      (r) =>
+        r.kind === 'reading' &&
+        r.data.book === id &&
+        r.data.chapter === n &&
+        r.data.completed === true,
+    );
+  useEffect(
+    () => () => {
+      if (pdfTimer.current) clearTimeout(pdfTimer.current);
+    },
+    [],
+  );
+  const openBook = (id: string) => {
+    setBook(id);
+    setChapter(null);
+    setPdfSrc('');
+    setPdfFallback(false);
+  };
+  const openChapter = (id: string, n: number) => {
+    setBook(id);
+    setChapter(n);
+    put('reading', `${id}:${n}`, {
+      book: id,
+      chapter: n,
+      completed: isChapterRead(id, n),
+    });
+    document
+      .getElementById('ncert-reader-panel')
+      ?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    resolvePdf(id, n);
+  };
+
+  /**
+   * Chapter ka PDF source chuno: pehle wahi jo pichhli baar chala tha (cache),
+   * warna apna proxy → Internet Archive → seedhi NCERT file.
+   *
+   * Teeno hi isi iframe me khulti hain (website par jump nahi hota), har probe
+   * ka timeout hai taaki koi latka hua source reader ko hang na kare, aur
+   * spinner iframe load hone tak chalta hai (30s cap).
+   */
+  const resolvePdf = (id: string, n: number, opts: { skipCache?: boolean } = {}) => {
+    const official = ncertPdf(id, n);
+    if (!official) {
+      setPdfSrc('');
+      setPdfLoading(false);
+      return;
+    }
+    const cacheKey = `${id}:${n}`;
+    const cached = opts.skipCache ? null : cachedSourceFor(cacheKey);
+    if (cached) {
+      setPdfFallback(cached.includes('web.archive.org'));
+      setPdfSrc(cached);
+      startPdfCap();
+      return;
+    }
+
+    const proxied = ncertProxySrc(official, 1);
+    const archived = ncertArchiveSrc(official);
+    setPdfLoading(true);
+    setPdfSrc('');
+
+    void probePdf(proxied)
+      .then(async (proxyState) => {
+        if (proxyState === 'pdf') {
+          setPdfFallback(false);
+          setPdfSrc(proxied);
+          rememberSource(cacheKey, proxied);
+          return;
+        }
+        // NCERT ki site aksar down rehti hai (Cloudflare 502), isliye
+        // archive ko seedhi NCERT file par tarjeeh: sirf tabhi official
+        // file use karo jab archive ne saaf mana kar diya ho.
+        const archiveState = await probePdf(archived);
+        const chosen =
+          archiveState === 'no' ? `${official}#page=1` : archived;
+        setPdfFallback(true);
+        setPdfSrc(chosen);
+        rememberSource(cacheKey, chosen);
+      })
+      .finally(startPdfCap);
+  };
+
+  /** Spinner tabhi band jab iframe load ho (onLoad) ya 30s cap. */
+  const startPdfCap = () => {
+    if (pdfTimer.current) clearTimeout(pdfTimer.current);
+    pdfTimer.current = setTimeout(() => setPdfLoading(false), 30000);
+  };
+
+  /** Iframe ne load hi nahi kiya (ya user ne retry dabaya): cache hatao, dobara. */
+  const retryPdf = () => {
+    if (!book || chapter === null) return;
+    forgetSource(`${book}:${chapter}`);
+    resolvePdf(book, chapter, { skipCache: true });
+  };
+  const toggleRead = (completed: boolean) => {
+    if (chapter === null) return;
+    put('reading', `${book}:${chapter}`, { book, chapter, completed });
+  };
+  const booksInView = NCERT_BOOKS.filter(
+    (b) => b.classLevel === selectedClass && b.subject === selectedSubject,
+  );
+
+  /**
+   * "Padhna jaari rakho" — jahan aakhri baar padha tha wahi ek click me.
+   *
+   * Reading entries hi source hain (put('reading', ...) se banti hain), isliye
+   * yeh har device par apne aap chalta hai. Jo chapter abhi khula hai use skip
+   * karte hain, aur sirf wahi books dikhate hain jo app me hain.
+   */
+  const lastRead = useMemo(() => {
+    const readings = rows
+      .filter(
+        (r) =>
+          r.kind === 'reading' &&
+          r.data.book !== book &&
+          NCERT_BOOKS.some((b) => b.id === r.data.book),
+      )
+      .sort((a, b) => Date.parse(b.updatedAt || '') - Date.parse(a.updatedAt || ''));
+    const top = readings[0];
+    if (!top) return null;
+    const found = NCERT_BOOKS.find((b) => b.id === top.data.book);
+    const n = Number(top.data.chapter);
+    if (!found || !Number.isFinite(n) || n < 1 || n > found.chapters) return null;
+    return { book: found, chapter: n, done: top.data.completed === true };
+  }, [rows, book]);
+
+  const openLastRead = () => {
+    if (!lastRead) return;
+    setSelectedClass(lastRead.book.classLevel);
+    setSelectedSubject(lastRead.book.subject);
+    openChapter(lastRead.book.id, lastRead.chapter);
+  };
 
   const ncertChapters: NCERTChapterData[] = [
     // Class 12 Physics
@@ -311,6 +579,7 @@ export const NCERTHub: React.FC = () => {
   };
 
   const fromContext: NCERTChapterData[] = (ncertResources || [])
+    .filter((r) => isNcertSubject(r.subject))
     .map((r) => {
       const numInTitle = r.chapterTitle.match(/chapter\s*(\d+)/i);
       const title = numInTitle
@@ -319,8 +588,8 @@ export const NCERTHub: React.FC = () => {
       return {
         id: r.id,
         title,
-        subject: r.subject,
-        classLevel: r.standardClass === 'Class 11' ? ('Class 11' as const) : ('Class 12' as const),
+        subject: r.subject as NcertSubject,
+        classLevel: r.standardClass,
         // The shared rows carry formulas + key points rather than an editor's
         // trap note, so surface the read time and derive an honest hint.
         aiTrapWarning: `NCERT-exam focus: ${r.importantFormulas.length} formulae and ${r.keyPoints.length} key points are directly tested. ~${r.readTimeMinutes} min read.`,
@@ -342,11 +611,26 @@ export const NCERTHub: React.FC = () => {
       return !ncertChapters.some((c) => localKey(c.subject, null, c.title) === key);
     });
 
-  // ZERO-FAKE: real users see only platform-published NCERT (fromContext). Hardcoded capsules are demo-only.
-  const allChapters = isRealUser ? fromContext : [...ncertChapters, ...fromContext];
+  const allChapters = [...ncertChapters, ...fromContext];
+
+  // Poora NCERT chapter list of the selected class+subject — curated cards ke
+  // alawa baaki chapters compact rows me dikhte hain, PDF ek click me open.
+  const curatedForScope = allChapters.filter(
+    (c) =>
+      c.classLevel === `Class ${selectedClass}` && c.subject === selectedSubject,
+  );
+  const subjectChapters = ncertChaptersFor(selectedClass, selectedSubject);
+  const q = searchQuery.trim().toLowerCase();
+  const otherChapters = subjectChapters.filter((ref) => {
+    if (q && !ref.title.toLowerCase().includes(q)) return false;
+    const t = ref.title.toLowerCase();
+    return !curatedForScope.some((c) =>
+      c.title.toLowerCase().replace(/\s*\(chapter[^)]*\)\s*/i, '').includes(t),
+    );
+  });
 
   const filteredChapters = allChapters.filter((c) => {
-    if (c.classLevel !== selectedClass) return false;
+    if (c.classLevel !== `Class ${selectedClass}`) return false;
     if (c.subject !== selectedSubject) return false;
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
@@ -361,7 +645,6 @@ export const NCERTHub: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
-      <NCERTReader defaultGrade={selectedClass === 'Class 11' ? '11' : '12'} />
       {/* Header */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
@@ -388,32 +671,47 @@ export const NCERTHub: React.FC = () => {
         </button>
       </div>
 
-      {/* Select Class, Subject & Search */}
-      <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-semibold">
-            <button
-              onClick={() => setSelectedClass('Class 12')}
-              className={`px-3 py-1.5 rounded-lg transition ${
-                selectedClass === 'Class 12' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Class 12 NCERT
-            </button>
-            <button
-              onClick={() => setSelectedClass('Class 11')}
-              className={`px-3 py-1.5 rounded-lg transition ${
-                selectedClass === 'Class 11' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Class 11 NCERT
-            </button>
+      {/* One scope selector for books + highlights: syllabus classes, subjects, search */}
+      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
+            {classes.map((cl) => (
+              <button
+                key={cl}
+                onClick={() => changeClass(cl)}
+                className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
+                  selectedClass === cl
+                    ? 'bg-emerald-600 text-white font-bold'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                Class {cl} NCERT
+              </button>
+            ))}
           </div>
-
-          <div className="relative w-full sm:w-64">
+          <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
+            {subjects.map((sub) => (
+              <button
+                key={sub}
+                onClick={() => {
+                  setSelectedSubject(sub);
+                  setBook('');
+                }}
+                className={`px-3 py-1 rounded-md transition whitespace-nowrap ${
+                  selectedSubject === sub
+                    ? 'bg-slate-700 text-emerald-300 font-bold'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {sub}
+              </button>
+            ))}
+          </div>
+          <div className="relative w-full sm:w-64 sm:ml-auto">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              aria-label="Search NCERT chapters"
               placeholder="Search NCERT chapters & traps..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -421,30 +719,209 @@ export const NCERTHub: React.FC = () => {
             />
           </div>
         </div>
-
-        <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
-          {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
-            <button
-              key={sub}
-              onClick={() => setSelectedSubject(sub)}
-              className={`px-3 py-1 rounded-md transition whitespace-nowrap ${
-                selectedSubject === sub ? 'bg-slate-700 text-emerald-300 font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              {sub}
-            </button>
-          ))}
-        </div>
       </div>
 
-      {/* Chapters Cards — ZERO-FAKE */}
-      {filteredChapters.length === 0 ? (
+      {/* Jahan chhoda tha wahin se — ek click me. */}
+      {lastRead && (
+        <button
+          type="button"
+          onClick={openLastRead}
+          aria-label={`${lastRead.done ? 'Yaad kar lo' : 'Padhna jaari rakho'} — Chapter ${lastRead.chapter}`}
+          className="w-full flex items-center gap-3 p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 hover:bg-emerald-950/35 transition text-left"
+        >
+          <span
+            className={`w-9 h-9 shrink-0 grid place-items-center rounded-lg ${
+              lastRead.done ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'
+            }`}
+            aria-hidden="true"
+          >
+            {lastRead.done ? <CheckCircle2 className="w-4 h-4" /> : <BookOpen className="w-4 h-4" />}
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+              {lastRead.done ? 'Yaad kar lo — yahi chapter padha tha' : 'Padhna jaari rakho'}
+            </span>
+            <span className="block text-sm font-bold text-white truncate">
+              {lastRead.book.name} · Chapter {lastRead.chapter}
+            </span>
+          </span>
+          <span className="ml-auto text-[11px] font-semibold text-emerald-300 whitespace-nowrap">
+            Kholo →
+          </span>
+        </button>
+      )}
+
+      {/* Textbook library + in-app reader (merged with the highlights below) */}
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {booksInView.map((b) => {
+            const done = rows.filter(
+              (r) =>
+                r.kind === 'reading' &&
+                r.data.book === b.id &&
+                r.data.completed === true,
+            ).length;
+            return (
+              <button
+                key={b.id}
+                onClick={() => openBook(b.id)}
+                className={`p-3 text-left rounded-xl border transition ${
+                  book === b.id
+                    ? 'border-emerald-500 bg-emerald-950/30'
+                    : 'border-slate-800 bg-slate-900 hover:border-emerald-500/40'
+                }`}
+              >
+                <p className="text-[11px] text-emerald-400 font-bold uppercase tracking-wider">
+                  NCERT · Class {b.classLevel}
+                </p>
+                <h3 className="text-sm font-bold text-white my-1">{b.name}</h3>
+                <p className="text-[11px] text-slate-400">
+                  {done}/{b.chapters} chapters read · Open →
+                </p>
+              </button>
+            );
+          })}
+          {booksInView.length === 0 && (
+            <div className="p-5 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400 sm:col-span-2 lg:col-span-3 space-y-3">
+              <div className="space-y-1">
+                <p className="text-slate-200 font-semibold">
+                  Class {selectedClass} · {selectedSubject} ki NCERT book file abhi app me nahi hai.
+                </p>
+                <p className="text-xs">
+                  Filhal Class 10–12 ki books app me hain (Class 10: Science + Mathematics; Class
+                  11–12: Physics, Chemistry, Mathematics, Biology). Class 6–9 ki nayi NCERT books
+                  (Ganita Prakash / Curiosity / Exploration) ke official file codes verify hone ke
+                  baad unke liye bhi yahi in-app reader khulega; tab tak official catalog se padho.
+                  Baaki chapters ka material School Library me school teachers upload karte hain.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={onShowSchoolLibrary}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
+                >
+                  School Library kholo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCurrentView('book-store' as never)}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 text-xs font-semibold transition"
+                >
+                  Book Store ↗
+                </button>
+                <a
+                  className="px-3 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-emerald-300 text-xs font-semibold underline transition"
+                  href="https://ncert.nic.in/textbook.php"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official NCERT catalog ↗
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {entry && (
+          <div
+            id="ncert-reader-panel"
+            className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5"
+          >
+            <h3 className="text-sm font-bold text-white">{entry.name}</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {Array.from({ length: entry.chapters }, (_, i) => (
+                <button
+                  key={i}
+                  onClick={() => openChapter(book, i + 1)}
+                  className={`px-3 py-1.5 rounded-lg border text-xs transition ${
+                    chapter === i + 1
+                      ? 'border-emerald-500 bg-emerald-600 text-white font-bold'
+                      : isChapterRead(book, i + 1)
+                        ? 'border-emerald-700 bg-emerald-950/40 text-emerald-300'
+                        : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-emerald-500/40'
+                  }`}
+                >
+                  {isChapterRead(book, i + 1) ? '✓ ' : ''}
+                  Chapter {i + 1}
+                </button>
+              ))}
+            </div>
+            {chapter !== null && chapterUrl && (
+              <>
+                <label className="flex gap-2 items-center text-xs text-slate-300">
+                  <input
+                    type="checkbox"
+                    aria-label={`Chapter ${chapter} read`}
+                    checked={saved?.data.completed === true}
+                    onChange={(e) => toggleRead(e.target.checked)}
+                  />
+                  Chapter {chapter} padh liya
+                </label>
+                {pdfLoading && (
+                  <p className="text-xs text-slate-400 animate-pulse">
+                    PDF load ho raha hai…
+                  </p>
+                )}
+                {pdfSrc && (
+                  <button
+                    type="button"
+                    onClick={retryPdf}
+                    className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 underline"
+                  >
+                    Load nahi hua? Dobara try karo
+                  </button>
+                )}
+                {pdfFallback && (
+                  <p className="text-[11px] text-slate-500">
+                    {pdfSrc.includes('web.archive.org')
+                      ? 'NCERT ki archived copy (Internet Archive) load ho rahi hai.'
+                      : 'Official NCERT file direct load ho rahi hai.'}{' '}
+                    <a
+                      className="text-emerald-300 underline"
+                      href={pdfSrc}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      PDF naye tab me kholo ↗
+                    </a>
+                  </p>
+                )}
+                {pdfSrc && (
+                  <iframe
+                    key={`${book}:${chapter}:${pdfSrc}`}
+                    title={`${entry.name} Chapter ${chapter}`}
+                    src={pdfSrc}
+                    referrerPolicy="no-referrer"
+                    onLoad={() => {
+                      if (pdfTimer.current) clearTimeout(pdfTimer.current);
+                      setPdfLoading(false);
+                    }}
+                    // Source dead: cache se hata do aur chain dobara chalao.
+                    onError={retryPdf}
+                    className="w-full h-[70vh] rounded-xl bg-white border border-slate-700"
+                  />
+                )}
+              </>
+            )}
+          </div>
+        )}
+      </div>
+
+      <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+        Line-by-Line Highlights & Exemplars
+      </p>
+
+      {/* Chapters Cards */}
+      {filteredChapters.length === 0 && otherChapters.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
           <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-slate-300 text-sm font-semibold">{isRealUser ? 'NCERT Hub khali hai — koi fake data nahi' : 'No chapters found for this filter.'}</p>
-          <p className="text-slate-500 text-xs">{isRealUser ? 'Aapne koi NCERT content publish nahi kiya. Admin console se notes publish hote hi yahan dikhenge. Fresh deploy = 0.' : 'Try selecting a different subject, class level, or clearing your search.'}</p>
+          <p className="text-slate-300 text-sm font-semibold">No chapters found for this filter.</p>
+          <p className="text-slate-500 text-xs">Try selecting a different subject, class level, or clearing your search.</p>
         </div>
       ) : (
+        <>
+        {filteredChapters.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredChapters.map((ch) => (
             <div
@@ -471,8 +948,6 @@ export const NCERTHub: React.FC = () => {
                   <strong>NCERT Exam Trap: </strong>
                   {ch.aiTrapWarning}
                 </div>
-
-                <ChapterLinks subject={ch.subject} chapter={ch.title.replace(/\s*\(Chapter\s*\d+\)\s*$/i, '')} />
               </div>
 
               <div className="flex items-center justify-between pt-3 border-t border-slate-800 text-xs">
@@ -503,6 +978,34 @@ export const NCERTHub: React.FC = () => {
             </div>
           ))}
         </div>
+        )}
+        {otherChapters.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {otherChapters.map((ref) => (
+              <div
+                key={`${ref.bookId}-${ref.fileNo}`}
+                className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <p className="text-[11px] text-slate-500">
+                    Chapter {ref.globalNo} · {ref.bookName}
+                  </p>
+                  <h4 className="text-sm font-bold text-white">
+                    {isChapterRead(ref.bookId, ref.fileNo) ? '✓ ' : ''}
+                    {ref.title}
+                  </h4>
+                </div>
+                <button
+                  onClick={() => openChapter(ref.bookId, ref.fileNo)}
+                  className="px-3 py-1.5 rounded-lg border border-emerald-500/50 text-emerald-300 text-xs font-bold hover:bg-emerald-600 hover:text-white transition whitespace-nowrap"
+                >
+                  Open PDF →
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+        </>
       )}
 
       {/* Reader Modal */}

@@ -47,6 +47,11 @@ export const TABLE_MAP = {
   friends: 'study_friends',
   studyGroups: 'study_groups',
   forumThreads: 'forum_threads',
+  // Book Store (2026-09-24): orders → entitlement → reviews → seller payouts.
+  storeOrders: 'store_orders',
+  storeReviews: 'store_reviews',
+  storePayouts: 'store_payouts',
+  storeContent: 'store_content',
 } as const;
 
 /**
@@ -231,9 +236,13 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   marketplaceItems: [
     'id', 'title', 'tag', 'price', 'downloads', 'rating', 'authorName',
     'authorId', 'createdAt', 'contentType', 'url',
-    // Real marketplace (migration 033): rich notes + audience scoping.
-    'description', 'topics', 'sections', 'audience', 'institutionId',
-    'isOfficial', 'featured',
+    // Library browse metadata (class → subject → chapter, school scoping)
+    'subject', 'description', 'topics', 'sections', 'isBundled',
+    'classLevel', 'chapter', 'chapterNumber', 'audience', 'schoolId',
+    // Book Store metadata (global visibility, publish checklist, rating count)
+    'totalRatings', 'storeVisible', 'approvalStatus', 'sellerId',
+    // Real marketplace (migration 033): official/featured rows + institute stamp
+    'institutionId', 'isOfficial', 'featured',
   ],
   exams: ['id', 'label', 'createdAt'],
   classes: ['id', 'label', 'createdAt'],
@@ -282,6 +291,20 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'id', 'userId', 'title', 'body', 'category', 'tags', 'authorName',
     'authorRole', 'authorAvatar', 'createdAt', 'upvotes', 'views', 'isPinned',
     'isResolved', 'replies',
+  ],
+
+  storeContent: ['itemId', 'url'],
+  storeOrders: [
+    'id', 'itemId', 'itemTitle', 'buyerId', 'buyerName', 'sellerId',
+    'amountPaise', 'currency', 'status', 'gateway', 'gatewayOrderId',
+    'gatewayPaymentId', 'platformFeePaise', 'sellerEarningPaise',
+    'createdAt', 'updatedAt',
+  ],
+  storeReviews: [
+    'id', 'itemId', 'orderId', 'userId', 'userName', 'rating', 'text', 'createdAt',
+  ],
+  storePayouts: [
+    'id', 'sellerId', 'amountPaise', 'status', 'periodFrom', 'periodTo', 'createdAt',
   ],
 };
 

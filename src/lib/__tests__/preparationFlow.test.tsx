@@ -16,7 +16,7 @@ import {
 import { AutomaticGoals } from "../../components/preparation/AutomaticGoals";
 import { CustomTestBuilder } from "../../components/preparation/CustomTestBuilder";
 import { BookmarkCollections } from "../../components/preparation/BookmarkCollections";
-import { NCERTReader } from "../../components/preparation/NCERTReader";
+import { NCERTHub } from "../../components/study/NCERTHub";
 import { ReadinessOverview } from "../../components/preparation/ReadinessOverview";
 import { TestHistoryView } from "../../components/history/TestHistoryView";
 import { StructuredSeries } from "../../components/preparation/StructuredSeries";
@@ -175,32 +175,192 @@ describe("connected preparation workflows", () => {
     fireEvent.click(screen.getByText("Copy selected"));
     expect(screen.getByText("Revise optics · 1")).toBeTruthy();
   });
-  it("resumes an explicit NCERT page and tracks chapter completion", () => {
-    mount(<NCERTReader />);
+  it("Class 10 student ko Science + Mathematics ki NCERT books milti hain", () => {
+    state.currentUser = {
+      id: "student-x",
+      name: "X",
+      role: "student",
+      standardClass: "Class 10",
+    } as never;
+    mount(<NCERTHub />);
+    // Class 10 hi scope hai, aur subject NCERT wale (Science + Mathematics)
+    expect(screen.getByRole("button", { name: "Class 10 NCERT" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Class 12 NCERT" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Science" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Mathematics" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Physics" })).toBeNull();
+
+    // Mathematics X = 14 chapters (official jemh101…jemh114)
+    fireEvent.click(screen.getByRole("button", { name: "Mathematics" }));
+    fireEvent.click(screen.getByRole("button", { name: /Mathematics X/ }));
+    expect(screen.getByRole("button", { name: "Chapter 14" })).toBeTruthy();
+
+    // Science X = 13 chapters (official jesc101…jesc113)
+    fireEvent.click(screen.getByRole("button", { name: "Science" }));
+    fireEvent.click(screen.getByRole("button", { name: /Science X/ }));
+    expect(screen.getByRole("button", { name: "Chapter 1" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Chapter 13" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Chapter 14" })).toBeNull();
+  });
+
+  it("opens NCERT chapters in-app and tracks completion", async () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
     fireEvent.click(
       screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
     );
-    fireEvent.change(screen.getByLabelText("PDF page"), {
-      target: { value: "9" },
-    });
-    fireEvent.click(screen.getByText("Save & open reader"));
+    // proxy se PDF mili → same-origin reader
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        headers: { get: () => "application/pdf" },
+      })),
+    );
+    // NCERT-style: chapter select karte hi PDF app ke andar open
+    fireEvent.click(screen.getByRole("button", { name: "Chapter 1" }));
+    await waitFor(() =>
+      expect(
+        screen
+          .getByTitle("Physics XII · Part I Chapter 1")
+          .getAttribute("src"),
+      ).toContain("/api/ncert/book"),
+    );
     expect(
-      screen
-        .getByTitle("Physics XII · Part I chapter file 1")
-        .getAttribute("src"),
-    ).toContain("#page=9");
-    fireEvent.click(screen.getByLabelText("Chapter read"));
+      screen.getByTitle("Physics XII · Part I Chapter 1").getAttribute("src"),
+    ).toContain("leph101");
+    fireEvent.click(screen.getByLabelText("Chapter 1 read"));
     cleanup();
-    mount(<NCERTReader />);
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
+    expect(
+      screen.getByRole("button", { name: /1\/8 chapters read/ }),
+    ).toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+
+  it("proxy fail par Internet Archive ki official copy hi iframe me khulti hai", async () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
     fireEvent.click(
       screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
     );
-    expect((screen.getByLabelText("PDF page") as HTMLInputElement).value).toBe(
-      "9",
+    // proxy dead (502), archive PDF de raha hai → wahi iframe me
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async (
+          src: string,
+        ): Promise<{
+          ok: boolean;
+          status?: number;
+          headers: { get: () => string };
+        }> =>
+          String(src).includes("web.archive.org")
+            ? { ok: true, headers: { get: () => "application/pdf" } }
+            : {
+                ok: false,
+                status: 502,
+                headers: { get: () => "application/json" },
+              },
+      ),
     );
+    fireEvent.click(screen.getByRole("button", { name: "Chapter 3" }));
+    await waitFor(() =>
+      expect(
+        screen
+          .getByTitle("Physics XII · Part I Chapter 3")
+          .getAttribute("src"),
+      ).toContain("web.archive.org/web/2024id_/https://ncert.nic.in/textbook/pdf/leph103.pdf"),
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it("archive probe block ho (CORS) to bhi archive copy hi iframe me aati hai", async () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
+    );
+    // proxy 502, archive CORS ki wajah se reject — iframe me CORS lagu nahi
+    // hota, isliye archive hi chuni jani chahiye (NCERT down hai aajkal)
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (src: string): Promise<unknown> => {
+        if (String(src).includes("web.archive.org")) throw new Error("CORS");
+        return {
+          ok: false,
+          status: 502,
+          headers: { get: () => "application/json" },
+        };
+      }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Chapter 4" }));
+    await waitFor(() =>
+      expect(
+        screen
+          .getByTitle("Physics XII · Part I Chapter 4")
+          .getAttribute("src"),
+      ).toContain("web.archive.org/web/2024id_/https://ncert.nic.in/textbook/pdf/leph104.pdf"),
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it("proxy fail hone par official NCERT PDF usi iframe me direct khulti hai", async () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 502,
+        headers: { get: () => "application/json" },
+      })),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Chapter 2" }));
+    await waitFor(() =>
+      expect(
+        screen
+          .getByTitle("Physics XII · Part I Chapter 2")
+          .getAttribute("src"),
+      ).toContain("https://ncert.nic.in/textbook/pdf/leph102.pdf"),
+    );
+    // book app ke andar hi hai — nayi tab ka sirf fallback link hai
+    expect(screen.getByText(/Official NCERT file direct load ho rahi hai/))
+      .toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+
+  it("highlights me selected subject ke saare NCERT chapters dikhte hain", async () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
+    // curated rich card bhi hai aur baaki chapters compact rows me bhi
+    expect(screen.getByText("Electric Charges and Fields")).toBeTruthy();
     expect(
-      (screen.getByLabelText("Chapter read") as HTMLInputElement).checked,
-    ).toBe(true);
+      screen.getByText(/Ray Optics and Optical Instruments/),
+    ).toBeTruthy();
+    // curated chapter compact list me duplicate nahi hota
+    expect(screen.getAllByText("Wave Optics").length).toBe(1);
+    // ek click me PDF app ke andar open
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        headers: { get: () => "application/pdf" },
+      })),
+    );
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Open PDF →" })[0],
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByTitle("Physics XII · Part I Chapter 1"),
+      ).toBeTruthy(),
+    );
+    vi.unstubAllGlobals();
   });
   it("renders readiness with honest empty values and an actionable next step", () => {
     mount(<ReadinessOverview />);
@@ -249,6 +409,10 @@ describe("connected preparation workflows", () => {
         <Probe />
       </>,
     );
+    // home → subject → chapter → expanded year accordion → question card
+    fireEvent.click(screen.getAllByRole("button", { name: "Explore chapters" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /Optics/ }));
+    fireEvent.click(screen.getByRole("button", { name: /2025/ }));
     fireEvent.change(screen.getByLabelText("Numerical answer"), {
       target: { value: "2" },
     });
@@ -281,5 +445,154 @@ describe("connected preparation workflows", () => {
     expect(screen.getAllByText(/^Paper \d+$/)).toHaveLength(2);
     fireEvent.click(screen.getByRole("button", { name: "Custom" }));
     expect(screen.getAllByText(/^Paper \d+$/)).toHaveLength(1);
+  });
+});
+
+describe('NCERT reader — source cache aur retry', () => {
+  it('jo source ek baar chala, dobara khulte waqt wahi pehle dikhta hai (probe skip)', async () => {
+    localStorage.removeItem('sc_ncert_source_v1');
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole('button', { name: 'Class 12 NCERT' }));
+    fireEvent.click(screen.getByRole('button', { name: /Physics XII · Part I\b/ }));
+
+    const fetchSpy = vi.fn(async () => ({
+      ok: true,
+      headers: { get: () => 'application/pdf' },
+    }));
+    vi.stubGlobal('fetch', fetchSpy);
+    fireEvent.click(screen.getByRole('button', { name: 'Chapter 5' }));
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 5').getAttribute('src'),
+      ).toContain('leph105'),
+    );
+    const probesFirstTime = fetchSpy.mock.calls.length;
+    expect(probesFirstTime).toBeGreaterThan(0);
+    cleanup();
+
+    // Dobara wahi chapter: cache se seedha, koi naya probe nahi.
+    const fetchSpy2 = vi.fn(async () => ({
+      ok: true,
+      headers: { get: () => 'application/pdf' },
+    }));
+    vi.stubGlobal('fetch', fetchSpy2);
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole('button', { name: 'Class 12 NCERT' }));
+    fireEvent.click(screen.getByRole('button', { name: /Physics XII · Part I\b/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Chapter 5' }));
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 5').getAttribute('src'),
+      ).toContain('leph105'),
+    );
+    expect(fetchSpy2).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+    cleanup();
+  });
+
+  it('cache me pada dead source par atakta nahi — retry chain dobara chalata hai', async () => {
+    // Ek purana (ab dead) cached source pada hai — reader usi par nahi atakna chahiye.
+    localStorage.setItem(
+      'sc_ncert_source_v1',
+      JSON.stringify({ 'leph:6': { src: 'https://dead.example/x.pdf', at: Date.now() } }),
+    );
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole('button', { name: 'Class 12 NCERT' }));
+    fireEvent.click(screen.getByRole('button', { name: /Physics XII · Part I\b/ }));
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: true, headers: { get: () => 'application/pdf' } })),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Chapter 6' }));
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 6').getAttribute('src'),
+      ).toContain('leph106'),
+    );
+    // Retry button maujood hai (load na hone par user khud bhi try kar sakta hai).
+    const retry = screen.getByRole('button', { name: /Dobara try karo/ });
+    fireEvent.click(retry);
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 6').getAttribute('src'),
+      ).toContain('leph106'),
+    );
+    vi.unstubAllGlobals();
+  });
+});
+
+describe('NCERT Hub — padhna jaari rakho', () => {
+  it('jahan chhoda tha wahi dikhta hai aur ek click me khulta hai', async () => {
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole('button', { name: 'Class 12 NCERT' }));
+    fireEvent.click(screen.getByRole('button', { name: /Physics XII · Part I\b/ }));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: true, headers: { get: () => 'application/pdf' } })),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Chapter 3' }));
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 3').getAttribute('src'),
+      ).toContain('leph103'),
+    );
+    cleanup();
+
+    // DOBARA khulne par: strip dikhta hai, aur click par wahi chapter khulta hai.
+    mount(<NCERTHub />);
+    const strip = screen.getByRole('button', { name: 'Padhna jaari rakho — Chapter 3' });
+    expect(strip.textContent).toContain('Physics XII · Part I');
+    fireEvent.click(strip);
+    await waitFor(() =>
+      expect(
+        screen.getByTitle('Physics XII · Part I Chapter 3').getAttribute('src'),
+      ).toContain('leph103'),
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it('jo chapter padh liya wo "yaad kar lo" ke roop me dikhta hai', async () => {
+    localStorage.setItem(
+      'sc_preparation_v1_student-a',
+      JSON.stringify({
+        rows: [
+          {
+            id: 'reading:leph1:2',
+            kind: 'reading',
+            key: 'leph1:2',
+            userId: 'student-a',
+            data: { book: 'leph1', chapter: 2, completed: true },
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          },
+        ],
+        events: [],
+      }),
+    );
+    mount(<NCERTHub />);
+    expect(screen.getByText('Yaad kar lo — yahi chapter padha tha')).toBeTruthy();
+    expect(screen.getByText(/Physics XII · Part I · Chapter 2/)).toBeTruthy();
+  });
+
+  it('is class ki book na ho to School Library aur Book Store ke raste dikhte hain', () => {
+    state.currentUser = {
+      id: 'student-a',
+      name: 'A',
+      role: 'student',
+      standardClass: 'Class 9',
+    } as never;
+    const onShowSchoolLibrary = vi.fn();
+    mount(<NCERTHub onShowSchoolLibrary={onShowSchoolLibrary} />);
+
+    // Class 9 ke liye abhi books nahi hain — aur Class 10 tak NCERT ka subject
+    // Science hi hai (Physics sirf 11–12 me alag book hoti hai).
+    expect(
+      screen.getByText(/Class 9 · Science ki NCERT book file abhi app me nahi hai/),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library kholo' }));
+    expect(onShowSchoolLibrary).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /Book Store/ }));
+    expect(state.setCurrentView).toHaveBeenCalledWith('book-store');
   });
 });

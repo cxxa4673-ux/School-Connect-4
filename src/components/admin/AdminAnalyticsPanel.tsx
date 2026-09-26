@@ -37,7 +37,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
   }, [load]);
 
   const handlePurge = async () => {
-    if (!confirm('SARA fake/demo data delete karna hai?\n\n• questions, tests, marketplace_items, test_attempts delete honge\n• profiles / institution_profile me sirf aapka account bachega\n• Ye action undo nahi hota\n\nConfirm ke liye OK dabao.')) return;
+    if (!confirm('SARA ka saara fake/sample data delete karna hai?\n\n• questions, tests, marketplace_items, test_attempts delete honge\n• profiles / institution_profile me sirf aapka account bachega\n• Ye action undo nahi hota\n\nConfirm ke liye OK dabao.')) return;
     setPurging(true);
     setPurgeMsg('');
     const res = await purgePlatformTables(['questions','tests','marketplace_items','test_attempts','bookmarks','daily_goals','chat_messages','chat_channels'], me);

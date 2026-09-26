@@ -1,4 +1,6 @@
-import { ReadinessOverview } from '../preparation/ReadinessOverview';
+import { ReadinessDetails, ReadinessTiles } from '../preparation/ReadinessOverview';
+import { Pill, TileGroup, StatTile, analyticsCardClass } from './AnalyticsUI';
+import { PrepSyncNotice } from '../preparation/PrepUI';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { SubjectName } from '../../types';
 import { useStudy } from '../../context/StudyContext';
@@ -45,7 +47,9 @@ import {
 
 type Tab = 'overview' | 'time' | 'patterns' | 'performance';
 
-const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
+// Card ki ek hi definition — `AnalyticsUI` se (readiness cards bhi wahi
+// use karte hain, isliye dono taraf same shape rehta hai).
+const card = analyticsCardClass;
 const inputCls =
   'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
 const btnPrimary =
@@ -61,6 +65,9 @@ export const StudyAnalyticsView: React.FC = () => {
   const { allSessions, focus, startFocus, pauseFocus, resumeFocus, stopFocus, logSession, deleteSession } = useStudy();
   const { testAttempts, currentUser, triggerAIQuickPrompt, currentExam } = useApp();
   const [tab, setTab] = useState<Tab>('overview');
+  // Readiness ka reporting period bhi isi page ka control hai (pehle wo
+  // upar chipke hue alag panel me tha).
+  const [readinessDays, setReadinessDays] = useState<number>(30);
   const [selectedDay, setSelectedDay] = useState<string | null>(dayKey());
   const [tick, setTick] = useState(0);
   const [manual, setManual] = useState({ minutes: '45', subject: 'Physics' as SubjectName | 'General', topic: '' });
@@ -148,24 +155,25 @@ export const StudyAnalyticsView: React.FC = () => {
 
   return (
     <div className="space-y-5 max-w-[1400px] mx-auto pb-12">
-      <ReadinessOverview />
-      {/* Header */}
+      {/* Header — ek hi hero: exam readiness + study analytics.
+          Pehle yahan upar alag blue "Exam readiness overview" panel hota tha,
+          aur uske neeche ye indigo banner — do design, do page jaisa lagta tha. */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950/70 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-500/30">
-              Study Analytics
-            </span>
+          <div className="flex items-center gap-2 flex-wrap">
+            <Pill tone="indigo">Study Analytics</Pill>
+            <Pill tone="cyan">Exam Readiness</Pill>
             <span className="text-[11px] text-slate-400 font-mono">
-              {testAttempts.length} attempt{testAttempts.length === 1 ? '' : 's'} • {allSessions.length} time blocks
+              {currentExam} • {testAttempts.length} attempt{testAttempts.length === 1 ? '' : 's'} •{' '}
+              {allSessions.length} time blocks
             </span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
             {currentUser.name?.split(' ')[0] || 'You'}, here is exactly how you study
           </h1>
           <p className="text-xs text-slate-300 max-w-2xl">
-            Heatmap calendar, time tracking and pattern analysis — all computed from your real sessions and
-            finished CBT attempts.
+            Exam readiness, heatmap calendar, time tracking and pattern analysis — sab tumhare asli sessions
+            aur finished CBT attempts se. Koi predicted percentile ya rank nahi.
           </p>
         </div>
 
@@ -188,22 +196,36 @@ export const StudyAnalyticsView: React.FC = () => {
         </div>
       </div>
 
-      {/* Stat tiles */}
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-        {statTiles.map((tile) => {
-          const Icon = tile.icon;
-          return (
-            <div key={tile.label} className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">{tile.label}</span>
-                <Icon className={`w-4 h-4 ${tile.tone}`} />
-              </div>
-              <p className="text-2xl font-black text-white mt-1.5">{tile.value}</p>
-              <p className="text-[10px] text-slate-500 mt-0.5 leading-tight">{tile.hint}</p>
-            </div>
-          );
-        })}
-      </div>
+      {/* Storage/sync ki halat — readiness ka hissa pehle yahan dikhata tha, aur
+          wo honesty signal rehna chahiye (device par hai ya cloud par). */}
+      <PrepSyncNotice />
+
+      {/* Stat tiles — do group, ek hi tile design:
+          1) exam readiness (coverage/accuracy/tests/speed), 2) study time. */}
+      <ReadinessTiles days={readinessDays} onDaysChange={setReadinessDays} showPeriod />
+
+      <TileGroup
+        id="study-time-tiles"
+        icon={Clock}
+        title="Study time"
+        tone="text-cyan-300"
+        hint="Focus timer, logged blocks aur finished tests — sab isi device par gine gaye"
+        columns="grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
+      >
+        {statTiles.map((tile) => (
+          <StatTile
+            key={tile.label}
+            label={tile.label}
+            value={tile.value}
+            icon={tile.icon}
+            tone={tile.tone}
+            hint={tile.hint}
+          />
+        ))}
+      </TileGroup>
+
+      {/* Readiness ka detail: kamzor chapters + next action (wahi cards) */}
+      <ReadinessDetails days={readinessDays} />
 
       {flash && (
         <div className="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-sm">
