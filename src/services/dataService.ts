@@ -342,6 +342,32 @@ const ROW_KEY_FIELD: Partial<Record<CollectionKey, string>> = {
   storeContent: 'itemId',
 };
 
+/**
+ * Collections a signed-in client may INSERT but never UPDATE.
+ *
+ * The three Book Store tables are written by the buyer/seller and then owned by
+ * the backend: `store_orders` may only be moved to `paid` by the server routes
+ * (gateway verify / seller settle), `store_reviews` and `store_payouts` have an
+ * INSERT policy and no UPDATE policy at all.
+ *
+ * The client re-sends the WHOLE list on every save, so from the second write
+ * onwards the batch carried rows that already exist. `ON CONFLICT DO UPDATE`
+ * then hit the missing UPDATE policy and PostgreSQL rejected the entire
+ * statement with `new row violates row-level security policy` — the buyer's
+ * second purchase (and every review after the first) only survived because the
+ * bisect path re-sent the rest one by one, at the cost of a real failure being
+ * recorded and a "sync issue" shown for a store that was actually fine.
+ *
+ * `ignoreDuplicates` turns those writes into `ON CONFLICT DO NOTHING`, which
+ * needs no UPDATE privilege: new rows land, existing rows are left to the
+ * backend that owns them.
+ */
+const INSERT_ONLY_COLLECTIONS: ReadonlySet<CollectionKey> = new Set([
+  'storeOrders',
+  'storeReviews',
+  'storePayouts',
+]);
+
 /** App-side field that identifies a row of this collection (default `id`). */
 function rowKeyField(collection: CollectionKey): string {
   return ROW_KEY_FIELD[collection] || 'id';
@@ -917,6 +943,9 @@ async function writeRowsOnce<RowType extends Record<string, unknown>>(
         // `id` for every collection except store_content, whose PK is item_id
         // and which has no id column at all (see ROW_KEY_FIELD).
         onConflict: keyColumn,
+        // DO NOTHING instead of DO UPDATE where the client is only allowed to
+        // insert (see INSERT_ONLY_COLLECTIONS).
+        ignoreDuplicates: INSERT_ONLY_COLLECTIONS.has(collection),
         // PostgREST fills JSON keys missing from some rows of a bulk upsert
         // with NULL; `missing=default` makes it use the column DEFAULT
         // instead. Without this, a row that legitimately omitted a

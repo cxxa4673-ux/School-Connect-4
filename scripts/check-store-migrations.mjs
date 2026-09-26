@@ -16,6 +16,8 @@
  *   - a review needs a real paid order for that item
  *   - the item rating aggregate is trigger-computed, not client-written
  *   - a seller cannot claim a payout larger than his actual earnings
+ *   - a seller cannot REWRITE that earning (038: money columns are not grantable)
+ *   - the buyer's "save my orders again" write does not need an UPDATE right
  *   - paid material URLs (store_content) are readable only by entitled users
  *   - exam/class option catalogues are writable by institution_admin only
  */
@@ -34,7 +36,7 @@ const OUTSIDER = '44444444-4444-4444-8444-444444444444';
 
 /** Minimal slice of the pre-existing schema the store migrations build on. */
 await db.exec(`
-CREATE ROLE anon; CREATE ROLE authenticated;
+CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
 CREATE SCHEMA auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql AS $$
   SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
@@ -95,7 +97,11 @@ const FILES = [
   '036_exam_class_options_admin_only.sql',
 ];
 for (let pass = 0; pass < 2; pass++) for (const f of FILES) await db.exec(sqlFile(f));
+// Supabase's default privileges GRANT ALL on every new public relation to
+// anon + authenticated, so reproduce that BEFORE 038 — the whole point of that
+// migration is to take the dangerous half of those grants back.
 await db.exec(`GRANT ALL ON public.store_orders, public.store_reviews, public.store_payouts, public.store_content TO authenticated;`);
+for (let pass = 0; pass < 2; pass++) await db.exec(sqlFile('038_store_order_money_columns_locked.sql'));
 console.log('PASS: store migrations apply twice (idempotent), real PostgreSQL engine');
 
 // Every column the app writes (WRITABLE_COLUMNS in src/services/dataService.ts).
@@ -211,6 +217,69 @@ assert.ok(
 console.log('PASS: payout claim capped at (paid earnings − pending claims)');
 
 // ---------------------------------------------------------------------------
+// 3b. …and he cannot rewrite the earning the cap is computed from (038)
+//
+// `so_update_seller` lets the seller update his own order row, and RLS picks
+// rows, not columns — so before 038 the cap above was one statement away from
+// meaningless: UPDATE the order's seller_earning_paise, then claim it.
+// ---------------------------------------------------------------------------
+assert.ok(
+  await denied(`UPDATE store_orders SET seller_earning_paise = 9999999 WHERE id='o_pending'`),
+  'seller rewrote his own earning — the payout cap can be inflated at will'
+);
+assert.ok(
+  await denied(`UPDATE store_orders SET amount_paise = 1 WHERE id='o_pending'`),
+  'seller rewrote the order amount'
+);
+assert.ok(
+  await denied(`UPDATE store_orders SET buyer_id = '${TEACHER}' WHERE id='o_pending'`),
+  'seller reassigned the buyer of an order'
+);
+// Offline settlement must still work — that is the whole point of the policy.
+await db.query(`UPDATE store_orders SET status='paid', updated_at=now() WHERE id='o_pending'`);
+console.log('PASS: seller may settle status, but amount/earning/buyer are not writable from a browser');
+
+// ---------------------------------------------------------------------------
+// 3c. The buyer re-saving his order list must not need an UPDATE right
+//
+// The client re-sends the WHOLE list on every save. With ON CONFLICT DO UPDATE
+// that hit the missing buyer UPDATE policy and PostgreSQL threw away the whole
+// statement — including the brand-new order in the same batch. dataService now
+// sends these tables with `ignoreDuplicates` (DO NOTHING), which is what this
+// pins.
+// ---------------------------------------------------------------------------
+await asUser(STUDENT);
+assert.ok(
+  await denied(
+    `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, status)
+     VALUES ('o_pending', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 'pending'),
+            ('o_new', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 'pending')
+     ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status`
+  ),
+  'buyer could UPDATE an existing order — the store policies changed'
+);
+assert.equal(
+  (await db.query(`SELECT 1 FROM store_orders WHERE id='o_new'`)).rows.length,
+  0,
+  'sanity: the rejected DO UPDATE batch must not have written anything'
+);
+await db.query(
+  `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, status)
+   VALUES ('o_pending', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 'pending'),
+          ('o_new', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 'pending')
+   ON CONFLICT (id) DO NOTHING`
+);
+assert.equal(
+  (await db.query(`SELECT 1 FROM store_orders WHERE id='o_new'`)).rows.length,
+  1,
+  'insert-or-ignore did not land the new order'
+);
+await asOwner();
+await db.query(`DELETE FROM store_orders WHERE id='o_new'`);
+await asUser(TEACHER);
+console.log('PASS: buyer can re-send his order list (insert-or-ignore) without an UPDATE right');
+
+// ---------------------------------------------------------------------------
 // 4. Paid material URL is entitlement-gated
 // ---------------------------------------------------------------------------
 await asUser(OUTSIDER);
@@ -250,6 +319,6 @@ assert.equal((await db.query(`SELECT 1 FROM exam_options WHERE id='JEE Main'`)).
 console.log('PASS: only institution_admin may write exam_options/class_options');
 
 console.log(
-  '\nPASS: supabase/migrations/034,035,036 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
+  '\nPASS: supabase/migrations/034,035,036,038 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
 );
 await db.close();

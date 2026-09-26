@@ -6465,3 +6465,23 @@ UPDATE questions
 CREATE INDEX IF NOT EXISTS idx_questions_created_at ON questions(created_at DESC);
 
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 038_store_order_money_columns_locked.sql
+-- ============================================================================
+-- Order ke paise wale columns browser se badle na ja sakein. 035 ka payout
+-- pehra (claim <= asli kamai) bekaar tha kyunki seller apne hi order ka
+-- `seller_earning_paise` update kar sakta tha. RLS row chunti hai, column
+-- nahi — isliye column-level GRANT (wahi tareeka jo 004 `questions` par
+-- istemal karti hai). service_role (server routes) par koi rok nahi.
+REVOKE UPDATE ON public.store_orders FROM authenticated;
+GRANT UPDATE (status, gateway, gateway_payment_id, updated_at)
+  ON public.store_orders TO authenticated;
+
+REVOKE UPDATE ON public.store_reviews FROM authenticated;
+REVOKE UPDATE ON public.store_payouts FROM authenticated;
+
+GRANT ALL ON public.store_orders, public.store_reviews, public.store_payouts
+  TO service_role;
+
+NOTIFY pgrst, 'reload schema';

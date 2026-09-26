@@ -100,3 +100,32 @@ describe('store_content is keyed by item_id, not id', () => {
     });
   });
 });
+
+/**
+ * The three Book Store tables are INSERT-only for a signed-in client: the
+ * buyer inserts an order, the server (gateway verify / seller settle) owns
+ * every later change, and reviews/payouts have no UPDATE policy at all.
+ *
+ * The client re-sends the WHOLE list on every save, so from the second save
+ * onwards `ON CONFLICT DO UPDATE` hit that missing UPDATE policy and Postgres
+ * threw away the entire statement — including the brand-new row travelling
+ * with it. Verified against a real engine in scripts/check-store-migrations.mjs;
+ * this pins the client half (`ignoreDuplicates` → ON CONFLICT DO NOTHING).
+ */
+describe('store writes the client may only insert', () => {
+  it.each([
+    ['storeOrders', 'store_orders'],
+    ['storeReviews', 'store_reviews'],
+    ['storePayouts', 'store_payouts'],
+  ])('%s is sent as insert-or-ignore', async (collection, table) => {
+    await upsertCollectionResult(collection as 'storeOrders', [{ id: 'row-1' }]);
+    const call = mock.calls.find((c) => c.table === table);
+    expect((call?.args[1] as { ignoreDuplicates?: boolean }).ignoreDuplicates).toBe(true);
+  });
+
+  it('every other collection still upserts (local edits must reach the cloud)', async () => {
+    await upsertCollectionResult('flashcards', [{ id: 'fc-1', front: 'a' }]);
+    const call = mock.calls.find((c) => c.table === 'flashcards');
+    expect((call?.args[1] as { ignoreDuplicates?: boolean }).ignoreDuplicates).toBe(false);
+  });
+});

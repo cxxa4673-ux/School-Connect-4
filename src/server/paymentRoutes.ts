@@ -41,6 +41,34 @@ const razorpayCreds = (env: (n: string) => string): RazorpayCredentials | null =
   return { keyId, keySecret };
 };
 
+/**
+ * Ids jo URL filter me jate hain (PostgREST `or=(...)`, `id=eq....`).
+ *
+ * `encodeURIComponent` brackets/dots ko escape NAHI karta, isliye bina safai ke
+ * ek banaya hua orderId `or=(...)` expression ko tod kar apna filter ghusa
+ * sakta tha. App ke saare ids `ord_…` / `pay_…` / uuid jaise hain, to safe
+ * charset hi kaafi hai.
+ */
+const sanitizeId = (value: unknown, maxLength = 80): string =>
+  String(value ?? '')
+    .trim()
+    .replace(/[^A-Za-z0-9_-]/g, '')
+    .slice(0, maxLength);
+
+/**
+ * Item ke price label se paise — client ke `parsePriceToPaise`
+ * (src/types.store.ts) ka hubahu server-side jodidar. Dono ka natija same hona
+ * chahiye, warna asli keemat aur charge ki gayi rakam alag ho jayengi.
+ */
+const priceToPaise = (price: unknown): number => {
+  if (typeof price === 'number') return Number.isFinite(price) ? Math.round(price) : 0;
+  const raw = String(price ?? '').trim().toLowerCase();
+  if (!raw || raw === 'free' || raw === '0') return 0;
+  const num = Number(raw.replace(/[^0-9.]/g, ''));
+  if (!Number.isFinite(num) || num <= 0) return 0;
+  return Math.round(num * 100);
+};
+
 /** Amount paise me, valid integer, 1 se 10 lakh rupaye tak. */
 const sanitizeAmount = (value: unknown): number | null => {
   const n = Number(value);
@@ -180,13 +208,59 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         return res.status(400).json({ ok: false, error: 'signature_mismatch' });
       }
 
+      // Signature sirf itna sabit karta hai ki "is razorpay order ke against ye
+      // payment hua". Kitna hua — ye wo NAHI batata, aur `/razorpay/order` ka
+      // amount client se aata hai. Matlab bina is check ke: ₹1 ka apna order
+      // banao, ₹1 do, aur verify me ₹500 wali book ka `orderId` bhej do →
+      // access mil jata tha. Isliye asli payment gateway se poochte hain.
+      const payment = await (async (): Promise<
+        { ok: true; amount: number; orderId: string; status: string } | { ok: false; reason: string }
+      > => {
+        try {
+          const auth = Buffer.from(`${creds.keyId}:${creds.keySecret}`).toString('base64');
+          const upstream = await httpFetch(
+            `https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`,
+            { headers: { Authorization: `Basic ${auth}` }, signal: AbortSignal.timeout(15000) },
+          );
+          if (!upstream.ok) return { ok: false, reason: `HTTP ${upstream.status}` };
+          const data = (await upstream.json().catch(() => ({}))) as Record<string, unknown>;
+          const amount = Number(data.amount);
+          if (!Number.isFinite(amount)) return { ok: false, reason: 'no amount in response' };
+          return {
+            ok: true,
+            amount,
+            orderId: String(data.order_id || ''),
+            status: String(data.status || ''),
+          };
+        } catch (err) {
+          return { ok: false, reason: err instanceof Error ? err.message : 'lookup failed' };
+        }
+      })();
+
+      if (!payment.ok) {
+        // Paisa shayad kat gaya ho — par bina tasdeek ke access dena isse bura
+        // hai. Order 'pending' hi rehta hai, seller manually settle kar sakta
+        // hai, aur client dobara verify kar sakta hai.
+        return res.status(502).json({
+          ok: false,
+          error: 'verification_unavailable',
+          message: `Payment abhi confirm nahi ho paya (${payment.reason}) — thodi der me dobara try karo.`,
+        });
+      }
+      if (payment.orderId && payment.orderId !== orderId) {
+        return res.status(400).json({ ok: false, error: 'order_mismatch' });
+      }
+      if (payment.status && !['captured', 'authorized'].includes(payment.status)) {
+        return res.status(400).json({ ok: false, error: 'payment_not_captured', status: payment.status });
+      }
+
       // Signature sahi hai — ab order ko **server par** paid karo.
       //
       // Pehle client khud apne order ko 'paid' mark karta tha, matlab browser
       // console se koi bhi bina paise ke access le sakta tha aur seller ki
       // kamai bhi jhoothi ban jati thi. RLS bhi ab buyer ko 'paid' nahi likhne
       // deta, isliye sirf yahi (service-role) rasta bacha hai.
-      const orderKey = String(body.orderId || '').trim();
+      const orderKey = sanitizeId(body.orderId);
       const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
       const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
       const serviceKey = env('SUPABASE_SERVICE_ROLE_KEY');
@@ -211,10 +285,10 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       // Order dhundo: pehle hamara orderId (client ne bheja), warna gateway
       // order id se — dono me se jo mile.
       const filter = orderKey
-        ? `or=(id.eq.${encodeURIComponent(orderKey)},gateway_order_id.eq.${encodeURIComponent(orderKey)})`
-        : `gateway_order_id=eq.${encodeURIComponent(orderId)}`;
+        ? `or=(id.eq.${orderKey},gateway_order_id.eq.${orderKey})`
+        : `gateway_order_id=eq.${sanitizeId(orderId)}`;
       const found = await select(
-        `store_orders?${filter}&select=id,status,buyer_id&limit=1`,
+        `store_orders?${filter}&select=id,status,buyer_id,item_id,amount_paise,gateway_order_id&limit=1`,
       );
       const order = found?.[0];
       if (!order) {
@@ -228,6 +302,28 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       }
       if (String(order.status || '') === 'paid') {
         return res.json({ ok: true, paymentId, gatewayOrderId: orderId, cloudUpdated: true, status: 'paid' });
+      }
+      // Kisi aur razorpay order ka payment is order par nahi chipkaya ja sakta.
+      const bookedGatewayOrder = String(order.gateway_order_id || '');
+      if (bookedGatewayOrder && bookedGatewayOrder !== orderId) {
+        return res.status(400).json({ ok: false, error: 'order_mismatch' });
+      }
+
+      // Kitna dena THA: asli keemat listing se aati hai, order row se nahi —
+      // order row buyer ke browser se insert hoti hai, to usme likha
+      // `amount_paise` khud bharosemand nahi.
+      const items = await select(
+        `marketplace_items?id=eq.${sanitizeId(order.item_id)}&select=id,price`,
+      );
+      const listedPaise = items?.[0] ? priceToPaise(items[0].price) : 0;
+      const orderPaise = Number(order.amount_paise) || 0;
+      const duePaise = Math.max(listedPaise, orderPaise);
+      if (duePaise > 0 && payment.amount < duePaise) {
+        return res.status(400).json({
+          ok: false,
+          error: 'amount_mismatch',
+          message: 'Payment ki rakam book ki keemat se kam hai — order paid nahi kiya gaya.',
+        });
       }
 
       const patch = await fetch(
@@ -330,7 +426,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         });
       }
 
-      const orderId = String((req.body || {}).orderId || '').trim();
+      const orderId = sanitizeId((req.body || {}).orderId);
       const callerId = String(
         (req as Request & { user?: { id?: string } }).user?.id || '',
       ).trim();
@@ -347,7 +443,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       };
 
       const orders = await select(
-        `store_orders?id=eq.${encodeURIComponent(orderId)}&select=id,item_id,seller_id,status`,
+        `store_orders?id=eq.${orderId}&select=id,item_id,seller_id,status`,
       );
       const order = orders?.[0];
       if (!order) {
@@ -357,16 +453,27 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       // seller_id usi ka ho).
       if (String(order.seller_id || '') !== callerId) {
         const items = await select(
-          `marketplace_items?id=eq.${encodeURIComponent(String(order.item_id || ''))}&select=id,author_id`,
+          `marketplace_items?id=eq.${sanitizeId(order.item_id)}&select=id,author_id`,
         );
         const authorId = String(items?.[0]?.author_id || '');
         if (authorId !== callerId) {
           return res.status(403).json({ ok: false, error: 'not_your_book' });
         }
       }
+      // Sirf wahi order paid ho sakta hai jo abhi payment ka intezaar kar raha
+      // hai. Bina is guard ke seller ek REFUNDED order ko dobara 'paid' kar ke
+      // buyer ko access wapas de sakta tha (paisa lautane ke baad bhi), aur
+      // apni kamai ka hisaab bhi badal sakta tha. Pehle se paid order par ye
+      // call chup-chaap kaamyab maani jati hai (idempotent retry).
+      if (String(order.status || '') === 'paid') {
+        return res.json({ ok: true, orderId, status: 'paid' });
+      }
+      if (order.status !== 'pending' && order.status !== 'created') {
+        return res.status(409).json({ ok: false, error: 'not_payable', status: order.status });
+      }
 
       const update = await fetch(
-        `${url}/rest/v1/store_orders?id=eq.${encodeURIComponent(orderId)}`,
+        `${url}/rest/v1/store_orders?id=eq.${orderId}`,
         {
           method: 'PATCH',
           headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
@@ -410,7 +517,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         });
       }
 
-      const orderId = String((req.body || {}).orderId || '').trim();
+      const orderId = sanitizeId((req.body || {}).orderId);
       const callerId = String(
         (req as Request & { user?: { id?: string } }).user?.id || '',
       ).trim();
@@ -427,7 +534,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       };
 
       const orders = await select(
-        `store_orders?id=eq.${encodeURIComponent(orderId)}&select=id,item_id,seller_id,status`,
+        `store_orders?id=eq.${orderId}&select=id,item_id,seller_id,status`,
       );
       const order = orders?.[0];
       if (!order) {
@@ -435,7 +542,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       }
       if (String(order.seller_id || '') !== callerId) {
         const items = await select(
-          `marketplace_items?id=eq.${encodeURIComponent(String(order.item_id || ''))}&select=id,author_id`,
+          `marketplace_items?id=eq.${sanitizeId(order.item_id)}&select=id,author_id`,
         );
         const authorId = String(items?.[0]?.author_id || '');
         if (authorId !== callerId) {
@@ -447,7 +554,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       }
 
       const update = await fetch(
-        `${url}/rest/v1/store_orders?id=eq.${encodeURIComponent(orderId)}`,
+        `${url}/rest/v1/store_orders?id=eq.${orderId}`,
         {
           method: 'PATCH',
           headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
