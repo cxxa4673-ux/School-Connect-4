@@ -171,7 +171,11 @@ describe('fetchCollection — soft-delete filter against read views', () => {
     await fetchCollection('tests');
 
     expect(mocks.calls).toHaveLength(1);
-    expect(mocks.calls[0].source).toBe('tests');
+    // Migration 043 moved the client's read to `tests_readable` (same row, no
+    // `questions` column, so a scheduled paper cannot be read early) — the
+    // view still exposes `deleted_at`, so the soft-delete filter must survive
+    // the move.
+    expect(mocks.calls[0].source).toBe('tests_readable');
     expect(deletedAtFilters(0)).toEqual([{ op: 'is', col: 'deleted_at', value: null }]);
   });
 

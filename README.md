@@ -320,6 +320,7 @@ npm run check:sql-applies   # setup script & migrations really run (twice) + con
 npm run check:chat          # chat schema + Realtime
 npm run test:store-db       # Book Store schema + RLS money/rating rules (real Postgres)
 npm run test:parent-link-db # parent<->child link columns cannot be self-granted
+npm run test:embargo-db     # a scheduled paper cannot be read before its time
 npm run preview:ai-formatting
 ```
 

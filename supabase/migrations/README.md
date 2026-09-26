@@ -79,6 +79,7 @@ npm run check:schema        # drift + coverage + auth DDL + setup sync + apply/c
 npm run check:sql-applies   # sirf apply/converge wala hissa
 npm run test:store-db       # Book Store RLS (paise + star rating ke rules)
 npm run test:parent-link-db # parent<->child link columns (bachche ke data ka gate)
+npm run test:embargo-db     # scheduled paper time se pehle na khule
 npm run test:preparation-db # preparation records
 npm run test:user-roles-db  # dashboard user-roles view
 ```
@@ -94,4 +95,4 @@ npm run test:user-roles-db  # dashboard user-roles view
    me maujood hona chahiye. (Isi ne `questions.created_at` pakda — poora
    platform-admin question bank 500 de raha tha; migration 037 ne theek kiya.)
 
-Aaj ka baseline: **32 tables · 498 columns · 106 policies · 16 triggers · 23 functions.**
+Aaj ka baseline: **32 tables · 526 columns · 106 policies · 17 triggers · 25 functions.**

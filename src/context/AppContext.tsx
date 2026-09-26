@@ -85,7 +85,7 @@ import { mergeRemoteMessages } from '../lib/chatMerge';
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
-import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
+import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';
@@ -96,6 +96,7 @@ import { trackEvent } from '../lib/analytics';
 import { forViewer, userFacingMessage } from '../lib/userFacingError';
 import { primarySubject } from '../lib/teacherSubject';
 import { accountScopedKeysFor } from '../lib/accountScopedStorage';
+import { embargoMessage, isTestEmbargoed } from '../lib/testEmbargo';
 
 /**
  * Onboarding completion is persisted per user id (D).
@@ -392,6 +393,11 @@ interface AppContextType {
   tests: Test[];
   activeTest: Test | null;
   startCBTTest: (test: Test) => void;
+  /** Why the last Start was refused (scheduled paper not open yet), if any. */
+  testPaperNotice: string | null;
+  /** True while the paper of the active test is being fetched (RPC, 043). */
+  testPaperLoading: boolean;
+  clearTestPaperNotice: () => void;
   currentAttempt: TestAttempt | null;
   submitTestAttempt: (attempt: TestAttempt) => void;
   viewAttemptResult: (attempt: TestAttempt) => void;
@@ -899,6 +905,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // screen instead of always resetting to the dashboard.
   const [currentView, setCurrentViewState] = useState<AppView>(() => viewFromUrl() ?? 'dashboard');
   const [blockedView, setBlockedView] = useState<AppView | null>(null);
+  // Set when a student taps Start on a paper that has not opened yet (043).
+  const [testPaperNotice, setTestPaperNotice] = useState<string | null>(null);
+  // True while `test_paper()` is in flight — the engine shows "loading the
+  // paper" instead of its "this test has no questions" error card.
+  const [testPaperLoading, setTestPaperLoading] = useState(false);
   const dismissBlockedView = () => setBlockedView(null);
   // F2: the ONLY navigation entry point. Cross-role views (?view= deep links
   // included — popstate flows through here too) land on the role home instead
@@ -5214,8 +5225,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setCurrentView('parent-mirror');
       return;
     }
+    // A scheduled paper stays shut until its time (migration 043 enforces the
+    // same rule in the database; this is so the student gets a sentence
+    // instead of a failed request). Author + staff preview as before.
+    if (isTestEmbargoed(test, currentUser)) {
+      setTestPaperNotice(embargoMessage(test));
+      return;
+    }
+    setTestPaperNotice(null);
     setActiveTest(test);
     setCurrentView('cbt-engine');
+    // Cloud mode hands out the paper itself only through `test_paper()` — the
+    // row the list was built from carries every other column but no questions.
+    void hydrateTestPaper(test);
+  };
+
+  /**
+   * Pull `tests.questions` for a test that is open, and merge it into state.
+   *
+   * Local/demo mode already holds the paper, and so does the teacher who just
+   * wrote it; this is the read path for everybody else now that the column is
+   * not client-readable (043).
+   */
+  const hydrateTestPaper = async (test: Test): Promise<void> => {
+    if (getStorageModeFromConfig() !== 'supabase') return;
+    if (Array.isArray(test.questions) && test.questions.length > 0) return;
+    setTestPaperLoading(true);
+    const result = await fetchTestPaper(test.id).finally(() => setTestPaperLoading(false));
+    if (!result.ok) {
+      // `locked` should not happen (the caller checked), but if the clocks
+      // disagree the database wins — say so rather than showing an empty paper.
+      if (result.reason === 'locked') {
+        setTestPaperNotice(embargoMessage(test));
+        setActiveTest(null);
+        setCurrentView('test-series');
+      }
+      return;
+    }
+    const paper = result.questions as unknown as Test['questions'];
+    if (!Array.isArray(paper) || paper.length === 0) return;
+    setTests((prev) => prev.map((t) => (t.id === test.id ? { ...t, questions: paper } : t)));
+    setActiveTest((prev) => (prev && prev.id === test.id ? { ...prev, questions: paper } : prev));
   };
 
   const submitTestAttempt = (attempt: TestAttempt) => {
@@ -7289,6 +7339,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         tests: accountDataReady ? tests : [],
         activeTest,
         startCBTTest,
+        testPaperNotice,
+        testPaperLoading,
+        clearTestPaperNotice: () => setTestPaperNotice(null),
         currentAttempt: accountDataReady ? currentAttempt : null,
         submitTestAttempt,
         dataSyncErrors,

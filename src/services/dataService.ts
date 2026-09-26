@@ -22,6 +22,7 @@ import { beginWrite } from '../lib/writeStatus';
 import { getStorageMode } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
 import { Question, UserRole, ChatChannel, ChatMessage } from '../types';
+import { parseLockedUntil } from '../lib/testEmbargo';
 
 /** Collection keys in the client map to Supabase table names. */
 export const TABLE_MAP = {
@@ -65,6 +66,11 @@ export const TABLE_MAP = {
  */
 const READ_VIEW_MAP: Partial<Record<CollectionKey, string>> = {
   questions: 'questions_safe',
+  // Migration 043 revoked SELECT on `tests.questions` (the paper selection), so
+  // a scheduled mock cannot be read days early. `tests_readable` is the same
+  // row without that one column — every list, card and dashboard keeps working,
+  // and the paper itself comes from the `test_paper()` RPC when it opens.
+  tests: 'tests_readable',
 };
 
 export type CollectionKey = keyof typeof TABLE_MAP;
@@ -718,7 +724,11 @@ const QUARANTINE_MAX_ROWS = 200;
  * question bank is not, and 800 PATCHes per edit is worse than an honest
  * "this collection is too large to sync from the browser".
  */
-const UPSERT_BLOCKED_TABLES: ReadonlySet<string> = new Set(['profiles', 'questions']);
+// `tests` joined this list with migration 043: `ON CONFLICT DO UPDATE` reads
+// every column it writes, and `tests.questions` is no longer SELECT-able by the
+// client — so the whole statement would fail with 42501 even for the teacher
+// who owns the paper. UPDATE-then-INSERT needs no read at all.
+const UPSERT_BLOCKED_TABLES: ReadonlySet<string> = new Set(['profiles', 'questions', 'tests']);
 
 /**
  * Tables DISCOVERED at runtime to reject `ON CONFLICT`.
@@ -1709,4 +1719,47 @@ export async function writePreparationRows(rows: import('../lib/preparation').Pr
   }
   clearCollectionError('preparation_records');
   return {ok:true,rows:data.map(r => dbToRow<import('../lib/preparation').PrepRecord>(r))};
+}
+
+/**
+ * The paper of one test (`tests.questions`), fetched the only way a browser
+ * can since migration 043: through `test_paper()`.
+ *
+ * The column itself is not readable by the client, so a scheduled mock cannot
+ * be pulled out of the API before it opens. The RPC applies the same
+ * visibility rule as the row policy and then the embargo, so the three
+ * outcomes are: the paper, `locked` (with the instant it opens), or `denied`.
+ */
+export type TestPaperResult =
+  | { ok: true; questions: Record<string, unknown>[] }
+  | { ok: false; reason: 'locked'; opensAt: number | null; message: string }
+  | { ok: false; reason: 'denied' | 'unavailable'; message: string };
+
+export async function fetchTestPaper(testId: string): Promise<TestPaperResult> {
+  const supabase = getSupabase();
+  if (getStorageMode() !== 'supabase' || !supabase) {
+    return { ok: false, reason: 'unavailable', message: 'No backend configured.' };
+  }
+  const id = String(testId || '').trim();
+  if (!id) return { ok: false, reason: 'unavailable', message: 'A test id is required.' };
+
+  const { data, error } = await supabase.rpc('test_paper', { p_test_id: id });
+  if (error) {
+    const lockedUntil = parseLockedUntil(error.message);
+    if (lockedUntil !== null) {
+      return {
+        ok: false,
+        reason: 'locked',
+        opensAt: lockedUntil,
+        message: `This paper opens on ${new Date(lockedUntil).toLocaleString()}.`,
+      };
+    }
+    if (/not_allowed|not_signed_in|permission denied/i.test(error.message || '')) {
+      return { ok: false, reason: 'denied', message: 'You do not have access to this paper.' };
+    }
+    // A deployment without migration 043 answers "function does not exist" —
+    // the caller falls back to whatever copy it already holds.
+    return { ok: false, reason: 'unavailable', message: error.message || 'Paper unavailable.' };
+  }
+  return { ok: true, questions: Array.isArray(data) ? (data as Record<string, unknown>[]) : [] };
 }
