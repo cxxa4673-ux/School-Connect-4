@@ -18,6 +18,7 @@
  *   - a seller cannot claim a payout larger than his actual earnings
  *   - a seller cannot REWRITE that earning (038: money columns are not grantable)
  *   - a seller cannot FAKE his own star rating (040: aggregate is trigger-only)
+ *   - a buyer cannot invent the amount or the fee split (041)
  *   - the buyer's "save my orders again" write does not need an UPDATE right
  *   - paid material URLs (store_content) are readable only by entitled users
  *   - exam/class option catalogues are writable by institution_admin only
@@ -107,6 +108,7 @@ for (let pass = 0; pass < 2; pass++) for (const f of FILES) await db.exec(sqlFil
 await db.exec(`GRANT ALL ON public.store_orders, public.store_reviews, public.store_payouts, public.store_content TO authenticated;`);
 for (let pass = 0; pass < 2; pass++) await db.exec(sqlFile('038_store_order_money_columns_locked.sql'));
 for (let pass = 0; pass < 2; pass++) await db.exec(sqlFile('040_item_rating_aggregate_locked.sql'));
+for (let pass = 0; pass < 2; pass++) await db.exec(sqlFile('041_store_order_amount_integrity.sql'));
 console.log('PASS: store migrations apply twice (idempotent), real PostgreSQL engine');
 
 // Every column the app writes (WRITABLE_COLUMNS in src/services/dataService.ts).
@@ -166,14 +168,54 @@ assert.ok(
 console.log('PASS: buyer cannot mark his own order paid for a priced book');
 
 await db.query(
-  `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, status)
-   VALUES ('o_pending', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 'pending')`
+  `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, platform_fee_paise, seller_earning_paise, status)
+   VALUES ('o_pending', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 4485, 25415, 'pending')`
 );
 await db.query(
-  `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, status)
-   VALUES ('o_free', 'itm_free', '${STUDENT}', '${TEACHER}', 0, 'paid')`
+  `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, platform_fee_paise, seller_earning_paise, status)
+   VALUES ('o_free', 'itm_free', '${STUDENT}', '${TEACHER}', 0, 0, 0, 'paid')`
 );
 console.log("PASS: a pending order and a genuinely free 'paid' order are allowed");
+
+// 2a. The money on that order is not the buyer's to choose (041).
+//     Before it, the browser could file a pending order with fee 0 / earning
+//     10x / a negative amount — and since the seller may settle status
+//     offline and the payout cap is "paid orders' seller_earning", that
+//     invented number turned straight into a withdrawable balance.
+const orderSql = (id, item, amount, fee, earning, status = 'pending') =>
+  `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, platform_fee_paise, seller_earning_paise, status)
+   VALUES ('${id}', '${item}', '${STUDENT}', '${TEACHER}', ${amount}, ${fee}, ${earning}, '${status}')`;
+await asUser(STUDENT);
+for (const [label, sql] of [
+  ['platform fee dropped to zero', orderSql('o_nofee', 'itm_paid', 29900, 0, 29900)],
+  ['seller earning inflated 10x', orderSql('o_fat', 'itm_paid', 29900, 4485, 299000)],
+  ['negative amount', orderSql('o_neg', 'itm_paid', -100, 0, -100)],
+  ['amount that is not the listed price', orderSql('o_rich', 'itm_paid', 10000000, 1500000, 8500000)],
+  ['split that does not add up', orderSql('o_bad', 'itm_paid', 29900, 1, 1)],
+]) {
+  assert.ok(await denied(sql), `buyer could file an order with ${label}`);
+}
+// The honest one still goes through.
+await db.query(orderSql('o_honest', 'itm_paid', 29900, 4485, 25415));
+await asOwner();
+await db.query(`DELETE FROM store_orders WHERE id='o_honest'`);
+console.log('PASS: order amount = listed price, and fee + earning = amount (041)');
+
+// 2a-bis. The commission percentage lives in TWO places — TS and SQL. If they
+//         drift, every real purchase starts failing the insert policy.
+const feePctSql = Number(
+  (await db.query('SELECT sc_platform_fee_pct() AS pct')).rows[0].pct
+);
+const feePctTs = Number(
+  /PLATFORM_FEE_PCT\s*=\s*(\d+)/.exec(readFileSync(`${repo}/src/types.store.ts`, 'utf8'))?.[1]
+);
+assert.equal(
+  feePctSql,
+  feePctTs,
+  `sc_platform_fee_pct() is ${feePctSql}% but src/types.store.ts says ${feePctTs}% — purchases would be rejected`
+);
+console.log(`PASS: platform fee agrees in TS and SQL (${feePctTs}%)`);
+await asUser(STUDENT); // the checks below continue as the buyer
 
 assert.ok(
   await denied(
@@ -289,9 +331,9 @@ console.log('PASS: seller may settle status, but amount/earning/buyer are not wr
 await asUser(STUDENT);
 assert.ok(
   await denied(
-    `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, status)
-     VALUES ('o_pending', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 'pending'),
-            ('o_new', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 'pending')
+    `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, platform_fee_paise, seller_earning_paise, status)
+     VALUES ('o_pending', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 4485, 25415, 'pending'),
+            ('o_new', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 4485, 25415, 'pending')
      ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status`
   ),
   'buyer could UPDATE an existing order — the store policies changed'
@@ -302,9 +344,9 @@ assert.equal(
   'sanity: the rejected DO UPDATE batch must not have written anything'
 );
 await db.query(
-  `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, status)
-   VALUES ('o_pending', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 'pending'),
-          ('o_new', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 'pending')
+  `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, platform_fee_paise, seller_earning_paise, status)
+   VALUES ('o_pending', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 4485, 25415, 'pending'),
+          ('o_new', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 4485, 25415, 'pending')
    ON CONFLICT (id) DO NOTHING`
 );
 assert.equal(
@@ -357,6 +399,6 @@ assert.equal((await db.query(`SELECT 1 FROM exam_options WHERE id='JEE Main'`)).
 console.log('PASS: only institution_admin may write exam_options/class_options');
 
 console.log(
-  '\nPASS: supabase/migrations/034,035,036,038,040 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
+  '\nPASS: supabase/migrations/034,035,036,038,040,041 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
 );
 await db.close();

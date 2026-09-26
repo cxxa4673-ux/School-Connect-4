@@ -332,7 +332,10 @@ describe('study store return contract', () => {
     click('generate map');
 
     await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
-    expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1);
+    // The title flips as soon as the store resolves; the rendered count lands
+    // on the next commit. Under a loaded full-suite run those two are not the
+    // same tick, which made this assertion flaky — wait for the count too.
+    await waitFor(() => expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1));
     // "Ray Optics" has an editorial map, so the student gets real content, not a scaffold.
     expect(screen.getByTestId('newest-map-title').textContent).toBe('Ray Optics and Optical Instruments');
     expect(screen.getByTestId('newest-map-root-note').textContent).toMatch(/School-Connect editorial map/i);
@@ -346,7 +349,10 @@ describe('study store return contract', () => {
     click('generate unknown map');
 
     await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
-    expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1);
+    // The title flips as soon as the store resolves; the rendered count lands
+    // on the next commit. Under a loaded full-suite run those two are not the
+    // same tick, which made this assertion flaky — wait for the count too.
+    await waitFor(() => expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1));
     expect(screen.getByTestId('newest-map-title').textContent).toBe('Zorbian Flux Theory — Local Starter');
     expect(screen.getByTestId('newest-map-root-note').textContent).toMatch(/local starter outline/i);
     expect(document.title).toMatch(/editable local starter map/i);
@@ -359,7 +365,10 @@ describe('study store return contract', () => {
     click('import editorial map');
 
     await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
-    expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1);
+    // The title flips as soon as the store resolves; the rendered count lands
+    // on the next commit. Under a loaded full-suite run those two are not the
+    // same tick, which made this assertion flaky — wait for the count too.
+    await waitFor(() => expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1));
     expect(screen.getByTestId('newest-map-title').textContent).toBe('Coordination Compounds');
     expect(document.title).toMatch(/Coordination Compounds/);
   });
