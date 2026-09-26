@@ -95,6 +95,7 @@ import { requestAutomaticSignOut, clearAutomaticSignOutLog } from '../lib/autoSi
 import { trackEvent } from '../lib/analytics';
 import { forViewer, userFacingMessage } from '../lib/userFacingError';
 import { primarySubject } from '../lib/teacherSubject';
+import { accountScopedKeysFor } from '../lib/accountScopedStorage';
 
 /**
  * Onboarding completion is persisted per user id (D).
@@ -3878,6 +3879,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       localStorage.removeItem('sc_classes');
       // AI chat history is namespaced per user id (`aiChat_<uid>`).
       localStorage.removeItem(`sc_aiChat_${uid}`);
+      // Focus-timer stats and daily-challenge XP/coins are per account too
+      // (see src/lib/accountScopedStorage.ts) — leaving them behind handed
+      // the next person on this device somebody else's totals.
+      for (const key of accountScopedKeysFor(uid)) localStorage.removeItem(key);
       localStorage.removeItem(onboardingKey(uid));
       localStorage.removeItem('sc_currentUser');
       try {

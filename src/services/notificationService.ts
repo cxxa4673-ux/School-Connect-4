@@ -251,7 +251,13 @@ export const notificationService = {
     const prefs = this.getPreferences();
     const now = new Date();
     const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    const dayStamp = now.toISOString().slice(0, 10);
+    // LOCAL date, not `toISOString()`. The window above is local wall-clock
+    // time, so a UTC stamp keyed "already fired today" to a different day for
+    // every user east of Greenwich — and around a timezone change (travel,
+    // DST) the same local day could map to a stamp that had already been used,
+    // silently swallowing that day's reminder. Same rule as
+    // `localDayKey()` in src/lib/dailyGoals.ts and the Pomodoro day key.
+    const dayStamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const fired = firedStore();
 
     // 09:00 daily challenge ready

@@ -6,6 +6,12 @@
  * doing the work. State is persisted in localStorage (Supabase sync optional).
  */
 
+import {
+  DAILY_CHALLENGES_KEY,
+  POMODORO_STATS_KEY,
+  readAccountScoped,
+  writeAccountScoped,
+} from './accountScopedStorage';
 export type ChallengeType =
   | 'goal'
   | 'test'
@@ -30,7 +36,7 @@ export interface ChallengeProgress extends ChallengeDef {
   id: string;
 }
 
-const STATE_KEY = 'sc_daily_challenges';
+const STATE_KEY = DAILY_CHALLENGES_KEY;
 
 interface SavedState {
   date: string;
@@ -94,9 +100,9 @@ export function getTodaysChallenges(date = new Date()): ChallengeDef[] {
   return result;
 }
 
-function loadState(): SavedState {
+function loadState(userId?: string): SavedState {
   try {
-    const raw = localStorage.getItem(STATE_KEY);
+    const raw = readAccountScoped(STATE_KEY, userId);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<SavedState> | null;
       if (parsed && typeof parsed === 'object') {
@@ -128,18 +134,16 @@ function loadState(): SavedState {
   return { date: todayKey(), xp: 0, coins: 0, completed: {}, lifetimeXp: 0, lifetimeCoins: 0 };
 }
 
-function saveState(state: SavedState): void {
-  try {
-    localStorage.setItem(STATE_KEY, JSON.stringify(state));
-  } catch {
-    /* ignore */
-  }
+function saveState(state: SavedState, userId?: string): void {
+  writeAccountScoped(STATE_KEY, userId, JSON.stringify(state));
 }
 
 /** Read focus minutes / early-bird from the Pomodoro widget's stats. */
-function pomodoroToday(): { minutes: number; earlyBird: boolean } {
+function pomodoroToday(userId?: string): { minutes: number; earlyBird: boolean } {
   try {
-    const raw = localStorage.getItem('sc_pomodoro_stats');
+    // Per account: on a shared device the previous user's focus minutes used
+    // to complete THIS user's "Deep Focus" challenge.
+    const raw = readAccountScoped(POMODORO_STATS_KEY, userId);
     if (!raw) return { minutes: 0, earlyBird: false };
     const stats = JSON.parse(raw) as Record<
       string,
@@ -165,6 +169,11 @@ function pomodoroToday(): { minutes: number; earlyBird: boolean } {
 }
 
 export interface ChallengeContextInput {
+  /**
+   * Whose XP/coins these are. Device-global state meant a second account on
+   * the same browser opened the dashboard on somebody else's totals.
+   */
+  userId?: string;
   goalsDoneToday: number;
   testsToday: number;
   bestAccuracyToday: number; // 0-100
@@ -180,8 +189,8 @@ export function evaluateChallenges(input: ChallengeContextInput): {
   totalCoins: number;
 } {
   const defs = getTodaysChallenges();
-  const state = loadState();
-  const pomo = pomodoroToday();
+  const state = loadState(input.userId);
+  const pomo = pomodoroToday(input.userId);
   let xp = state.xp;
   let coins = state.coins;
   const carriedXp = state.lifetimeXp || 0;
@@ -236,7 +245,7 @@ export function evaluateChallenges(input: ChallengeContextInput): {
 
   // One write for the whole pass (the per-challenge `saveState` above was
   // stringifying the entire state up to three times per render).
-  saveState(state);
+  saveState(state, input.userId);
 
   return {
     challenges,
@@ -248,9 +257,10 @@ export function evaluateChallenges(input: ChallengeContextInput): {
 }
 
 /** Reset today's state (utility). */
-export function resetDailyChallenges(): void {
+export function resetDailyChallenges(userId?: string): void {
   try {
-    localStorage.removeItem(STATE_KEY);
+    localStorage.removeItem(`${STATE_KEY}_${String(userId || '').trim() || 'guest'}`);
+    localStorage.removeItem(STATE_KEY); // legacy, pre-scoping
   } catch {
     /* ignore */
   }

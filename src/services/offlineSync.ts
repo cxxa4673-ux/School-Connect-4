@@ -231,8 +231,24 @@ class OfflineSyncService {
     const action = queue.find((a) => a.id === actionId);
     if (!action) return false;
 
-    action.attempts = 0; // Reset attempts
-    return this.processAction(action);
+    // The queue is the source of truth, so the outcome has to be WRITTEN back.
+    // Before this, a manual retry that succeeded left the action sitting in the
+    // queue: the badge never cleared and the next pass re-sent the same row
+    // (duplicate key → "failed" for something that was already delivered).
+    // A retry that fails counts as one attempt, otherwise `attempts = 0` would
+    // also switch off the exponential backoff in `processQueue`.
+    action.attempts = 0;
+    action.lastAttempt = undefined;
+    const ok = await this.processAction(action);
+    if (ok) {
+      await this.removeFromQueue(action.id);
+    } else {
+      action.attempts = 1;
+      action.lastAttempt = Date.now();
+      await this.updateInQueue(action);
+    }
+    this.notifyListeners();
+    return ok;
   }
 
   // ========================================================================
