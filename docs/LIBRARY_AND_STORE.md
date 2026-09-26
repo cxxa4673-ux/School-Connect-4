@@ -156,10 +156,19 @@ yahi dikhata hai).
 
 ## Deploy checklist
 
-1. `public/dashboard_setup.sql` (ya `supabase/dashboard_setup.sql`) Supabase par
-   ek baar chalao — isme `store_orders` / `store_reviews` / `store_payouts` / `store_content` aur
-   `marketplace_items` ke naye columns hain. **Iske bina cloud saves chupchap
-   fail hote hain** (app local cache se chalti rahegi).
+1. **Naya project:** `public/dashboard_setup.sql` (ya `supabase/dashboard_setup.sql`)
+   Supabase par ek baar chalao — isme `store_orders` / `store_reviews` /
+   `store_payouts` / `store_content` aur `marketplace_items` ke naye columns hain.
+   **Iske bina cloud saves chupchap fail hote hain** (app local cache se chalti
+   rahegi).
+
+   **Pehle se chal raha project:** sirf ye do migration chalao —
+   `supabase/migrations/034_library_store_metadata.sql` aur
+   `supabase/migrations/035_book_store.sql` (dono idempotent hain).
+   2026-09-26 tak ye SQL sirf setup script me thi, migration file thi hi nahi —
+   isliye har purane project me store ki tables missing thin aur "Publish to
+   Store" / order / payout chupchap fail hote the. Verify:
+   `npm run check:schema` (drift) aur `npm run test:store-db` (real Postgres RLS).
 2. PDF upload ke liye storage configured hona chahiye (`/api/uploads` —
    Firebase Storage ya Supabase Storage).
 3. Razorpay on karna ho: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`,
@@ -187,5 +196,8 @@ yahi dikhata hai).
 | `src/services/payments/` | gateway contract + registry + manual + Razorpay |
 | `src/server/paymentRoutes.ts` | server-side order/verify/refund/mark-paid/cancel |
 | `supabase/dashboard_setup.sql` | tables + RLS (orders, reviews, payouts, paid content) |
+| `supabase/migrations/034_library_store_metadata.sql` | `marketplace_items` ke library/store columns |
+| `supabase/migrations/035_book_store.sql` | store tables + RLS + rating trigger (same as setup script) |
+| `scripts/check-store-migrations.mjs` | `npm run test:store-db` — RLS money rules, real Postgres |
 | `src/lib/uploadGuard.ts` | upload ke asli bytes check (HTML/SVG reject) |
 | `src/server/ncertProxy.ts` | NCERT proxy + redirect/SSRF guard |

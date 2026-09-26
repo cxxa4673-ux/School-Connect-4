@@ -42,7 +42,7 @@ npm install      # install deps
 npm run dev      # dev server http://0.0.0.0:3000
 npm run lint     # tsc --noEmit type-check
 npm test         # vitest unit tests
-npm run check:schema   # schema drift + auth-schema DDL guard + setup-SQL sync
+npm run check:schema   # schema drift + migrations<->setup coverage + auth DDL guard + setup-SQL sync
 npm run build    # production build -> dist/
 npm start        # serve production build
 ```
@@ -55,7 +55,10 @@ npm start        # serve production build
 4. **Route/View** → component under `src/components/`, lazy-load in `App.tsx`,
    add the view id to the `AppView` union in `AppContext.tsx`
 5. **DB table** → migration in `supabase/migrations/`, add table to `TABLE_MAP`
-   + `WRITABLE_COLUMNS` in `src/services/dataService.ts`
+   + `WRITABLE_COLUMNS` in `src/services/dataService.ts`, **and** fold the same
+   SQL into `supabase/dashboard_setup.sql` + `npm run sync:setup-sql`.
+   Migration-only = fresh projects break; setup-only = deployed projects break.
+   `npm run check:schema` fails on either.
    - **Never DDL the `auth` schema.** On hosted Supabase `auth.users` is owned by
      `supabase_auth_admin` while migrations and the SQL editor run as the
      non-superuser `postgres`, so `ALTER TABLE auth.users …` fails the Supabase

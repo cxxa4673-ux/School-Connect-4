@@ -315,8 +315,9 @@ npm run build:vercel        # client → dist/, server → server-build/
 npm start                   # node dist/server.cjs
 npm run lint                # tsc --noEmit
 npm test                    # vitest run
-npm run check:schema        # frontend ↔ DB drift
+npm run check:schema        # frontend ↔ DB drift + migrations ↔ setup-script coverage
 npm run check:chat          # chat schema + Realtime
+npm run test:store-db       # Book Store schema + RLS money rules (real Postgres)
 npm run preview:ai-formatting
 ```
 

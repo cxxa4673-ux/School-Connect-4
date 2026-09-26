@@ -31,7 +31,9 @@
 -- returns a single boolean about the CALLER's own row; it exposes nothing an
 -- authenticated user could not already read.
 --
--- Idempotent: safe to re-run.
+-- Idempotent: safe to re-run (every CREATE POLICY is preceded by a matching
+-- DROP POLICY IF EXISTS — without that a second paste died with
+-- `42710: policy "eo_insert_admin" ... already exists`).
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
@@ -63,15 +65,18 @@ DROP POLICY IF EXISTS "eo_insert_auth" ON exam_options;
 DROP POLICY IF EXISTS "eo_update_auth" ON exam_options;
 DROP POLICY IF EXISTS "eo_delete_auth" ON exam_options;
 
+DROP POLICY IF EXISTS "eo_insert_admin" ON exam_options;
 CREATE POLICY "eo_insert_admin" ON exam_options
   FOR INSERT TO authenticated
   WITH CHECK (public.is_institution_admin());
 
+DROP POLICY IF EXISTS "eo_update_admin" ON exam_options;
 CREATE POLICY "eo_update_admin" ON exam_options
   FOR UPDATE TO authenticated
   USING (public.is_institution_admin())
   WITH CHECK (public.is_institution_admin());
 
+DROP POLICY IF EXISTS "eo_delete_admin" ON exam_options;
 CREATE POLICY "eo_delete_admin" ON exam_options
   FOR DELETE TO authenticated
   USING (public.is_institution_admin());
@@ -83,15 +88,18 @@ DROP POLICY IF EXISTS "co_insert_auth" ON class_options;
 DROP POLICY IF EXISTS "co_update_auth" ON class_options;
 DROP POLICY IF EXISTS "co_delete_auth" ON class_options;
 
+DROP POLICY IF EXISTS "co_insert_admin" ON class_options;
 CREATE POLICY "co_insert_admin" ON class_options
   FOR INSERT TO authenticated
   WITH CHECK (public.is_institution_admin());
 
+DROP POLICY IF EXISTS "co_update_admin" ON class_options;
 CREATE POLICY "co_update_admin" ON class_options
   FOR UPDATE TO authenticated
   USING (public.is_institution_admin())
   WITH CHECK (public.is_institution_admin());
 
+DROP POLICY IF EXISTS "co_delete_admin" ON class_options;
 CREATE POLICY "co_delete_admin" ON class_options
   FOR DELETE TO authenticated
   USING (public.is_institution_admin());

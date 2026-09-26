@@ -60,6 +60,8 @@ CREATE TABLE IF NOT EXISTS marketplace_items (
 
 -- Library (2026-09-24): class -> subject -> chapter browse + school scoping.
 -- Purani rows chalti rahengi (sab nullable, default global audience).
+-- (Same block as supabase/migrations/034_library_store_metadata.sql — it lives
+--  here next to the CREATE TABLE so a fresh project gets it in one pass.)
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS subject text;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS description text;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS topics jsonb;
@@ -77,6 +79,14 @@ ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS total_ratings integer DEF
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS store_visible boolean DEFAULT false;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS approval_status text DEFAULT 'draft';
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS seller_id text;
+
+-- Store catalog / Library / seller panel lookups (migration 034).
+CREATE INDEX IF NOT EXISTS idx_marketplace_store_visible
+  ON marketplace_items (store_visible, approval_status);
+CREATE INDEX IF NOT EXISTS idx_marketplace_school
+  ON marketplace_items (school_id, class_level);
+CREATE INDEX IF NOT EXISTS idx_marketplace_seller
+  ON marketplace_items (seller_id);
 
 ALTER TABLE marketplace_items ENABLE ROW LEVEL SECURITY;
 

@@ -1889,6 +1889,132 @@ $$;
 
 
 -- ============================================================================
+-- FILE: 026_institution_faculty_roster.sql
+-- ============================================================================
+-- `institution_profile.teachers` only ever held bare IDs, so an admin who
+-- onboarded a teacher by School-Connect ID saw an empty Faculty tab. This
+-- mirrors `enrolled_students` (migration 015) for staff.
+ALTER TABLE institution_profile
+  ADD COLUMN IF NOT EXISTS enrolled_teachers jsonb DEFAULT '[]';
+
+COMMENT ON COLUMN institution_profile.enrolled_teachers IS
+  'Verified faculty roster rows written by the admin "Add Faculty" flow: [{teacherId, teacherName, subject, qualifications, experience, avatar, addedAt}].';
+
+
+-- ============================================================================
+-- FILE: 028_parent_syllabus_mirror.sql
+-- ============================================================================
+-- Migration 016 (H5) gave parents SELECT on their linked children's
+-- `test_attempts`, but `student_syllabus_records` stayed owner-only
+-- (`ssr_select_own`). So a parent's "Live Syllabus" query ALWAYS came back
+-- empty and the UI papered over it with the parent's OWN curriculum copy.
+-- Writes stay owner-only — a parent can never edit a child's tracker.
+DROP POLICY IF EXISTS "ssr_select_parent" ON student_syllabus_records;
+CREATE POLICY "ssr_select_parent" ON student_syllabus_records FOR SELECT
+  TO authenticated
+  USING (
+    EXISTS (
+      SELECT 1 FROM profiles p
+      WHERE p.id = (select auth.uid())::text
+        AND p.role = 'parent'
+        AND (
+          student_syllabus_records.school_connect_id = ANY (p.linked_child_ids)
+          OR student_syllabus_records.student_id IN (
+            SELECT c.id FROM profiles c WHERE c.school_connect_id = ANY (p.linked_child_ids)
+          )
+        )
+    )
+  );
+
+
+-- ============================================================================
+-- FILE: 029_restrict_exam_class_options.sql
+-- ============================================================================
+-- `exam_options` / `class_options` are GLOBAL reference tables. Migration 006
+-- left them writable by ANY authenticated user, so a signed-in student could
+-- open `?view=institution-settings` and delete "JEE Main" for EVERY account.
+-- Writes are now institution_admin only; SELECT stays open to everyone so the
+-- dropdowns keep working. The role check goes through a SECURITY DEFINER
+-- helper (same pattern as 018's `get_my_profile()`) to avoid re-entering the
+-- RLS-protected `profiles` policies from inside a policy.
+CREATE OR REPLACE FUNCTION public.is_institution_admin()
+RETURNS boolean
+LANGUAGE sql
+SECURITY DEFINER
+STABLE
+SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1
+      FROM public.profiles p
+     WHERE p.id = (SELECT auth.uid())::text
+       AND p.role = 'institution_admin'
+  );
+$$;
+
+REVOKE ALL ON FUNCTION public.is_institution_admin() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.is_institution_admin() FROM anon;
+GRANT EXECUTE ON FUNCTION public.is_institution_admin() TO authenticated;
+
+-- exam_options — anyone may read, only an institution admin may write.
+-- The `_staff` policies from 022 are dropped too: RLS policies are OR-ed, so
+-- leaving them in place would keep every teacher able to delete a global exam
+-- (the exact thing this file exists to stop), and only the institution
+-- dashboard (admin-only route) ever writes these tables.
+DROP POLICY IF EXISTS "eo_insert_auth" ON exam_options;
+DROP POLICY IF EXISTS "eo_update_auth" ON exam_options;
+DROP POLICY IF EXISTS "eo_delete_auth" ON exam_options;
+DROP POLICY IF EXISTS "eo_insert_staff" ON exam_options;
+DROP POLICY IF EXISTS "eo_update_staff" ON exam_options;
+DROP POLICY IF EXISTS "eo_delete_staff" ON exam_options;
+
+DROP POLICY IF EXISTS "eo_insert_admin" ON exam_options;
+CREATE POLICY "eo_insert_admin" ON exam_options
+  FOR INSERT TO authenticated
+  WITH CHECK (public.is_institution_admin());
+
+DROP POLICY IF EXISTS "eo_update_admin" ON exam_options;
+CREATE POLICY "eo_update_admin" ON exam_options
+  FOR UPDATE TO authenticated
+  USING (public.is_institution_admin())
+  WITH CHECK (public.is_institution_admin());
+
+DROP POLICY IF EXISTS "eo_delete_admin" ON exam_options;
+CREATE POLICY "eo_delete_admin" ON exam_options
+  FOR DELETE TO authenticated
+  USING (public.is_institution_admin());
+
+-- class_options — same rule
+DROP POLICY IF EXISTS "co_insert_auth" ON class_options;
+DROP POLICY IF EXISTS "co_update_auth" ON class_options;
+DROP POLICY IF EXISTS "co_delete_auth" ON class_options;
+DROP POLICY IF EXISTS "co_insert_staff" ON class_options;
+DROP POLICY IF EXISTS "co_update_staff" ON class_options;
+DROP POLICY IF EXISTS "co_delete_staff" ON class_options;
+
+DROP POLICY IF EXISTS "co_insert_admin" ON class_options;
+CREATE POLICY "co_insert_admin" ON class_options
+  FOR INSERT TO authenticated
+  WITH CHECK (public.is_institution_admin());
+
+DROP POLICY IF EXISTS "co_update_admin" ON class_options;
+CREATE POLICY "co_update_admin" ON class_options
+  FOR UPDATE TO authenticated
+  USING (public.is_institution_admin())
+  WITH CHECK (public.is_institution_admin());
+
+DROP POLICY IF EXISTS "co_delete_admin" ON class_options;
+CREATE POLICY "co_delete_admin" ON class_options
+  FOR DELETE TO authenticated
+  USING (public.is_institution_admin());
+
+COMMENT ON TABLE exam_options IS
+  'Global target-exam catalogue. Readable by every authenticated user; writable only by institution_admin (migration 029).';
+COMMENT ON TABLE class_options IS
+  'Global class/standard catalogue. Readable by every authenticated user; writable only by institution_admin (migration 029).';
+
+
+-- ============================================================================
 -- FILE: 20260919090000_chat_membership_lockdown.sql
 -- ============================================================================
 -- A sender id alone is not permission to inject into a guessed channel id.
@@ -2597,9 +2723,10 @@ CREATE TRIGGER guard_institution_affiliation BEFORE INSERT OR UPDATE ON public.i
 -- Optional attempt status is distinct from the existing target exam year.
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS attempt_status text;
 
--- ===========================================================================
--- PLATFORM CONTENT (migration 033) — real marketplace + official content
--- ===========================================================================
+-- ============================================================================
+-- FILE: 033_platform_content.sql
+-- ============================================================================
+-- Real marketplace + official content (audience scoping, official/featured).
 ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS description text DEFAULT '';
 ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS topics jsonb DEFAULT '[]';
 ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS sections jsonb DEFAULT '[]';
@@ -2664,8 +2791,9 @@ ALTER TABLE public.preparation_records
 NOTIFY pgrst, 'reload schema';
 
 -- ============================================================================
--- BOOK STORE (2026-09-24) — koi bhi teacher/admin apni book bech sake
+-- FILE: 035_book_store.sql
 -- ============================================================================
+-- BOOK STORE (2026-09-24) — koi bhi teacher/admin apni book bech sake
 -- Design: paisa hamesha integer "paise" me (₹299 = 29900). Order → entitlement
 -- (student ko access) → review (sirf kharidne wala rating de sakta hai) →
 -- payout (seller ki earning, platform commission ke baad).
