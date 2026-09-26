@@ -77,7 +77,8 @@ CREATE OR REPLACE FUNCTION …
 ```bash
 npm run check:schema        # drift + coverage + auth DDL + setup sync + apply/converge
 npm run check:sql-applies   # sirf apply/converge wala hissa
-npm run test:store-db       # Book Store RLS (paise ke rules)
+npm run test:store-db       # Book Store RLS (paise + star rating ke rules)
+npm run test:parent-link-db # parent<->child link columns (bachche ke data ka gate)
 npm run test:preparation-db # preparation records
 npm run test:user-roles-db  # dashboard user-roles view
 ```
@@ -93,4 +94,4 @@ npm run test:user-roles-db  # dashboard user-roles view
    me maujood hona chahiye. (Isi ne `questions.created_at` pakda — poora
    platform-admin question bank 500 de raha tha; migration 037 ne theek kiya.)
 
-Aaj ka baseline: **32 tables · 498 columns · 106 policies · 14 triggers · 20 functions.**
+Aaj ka baseline: **32 tables · 498 columns · 106 policies · 16 triggers · 22 functions.**

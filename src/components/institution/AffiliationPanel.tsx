@@ -58,7 +58,7 @@ export function AffiliationPanel({ allowRequest = false }: { allowRequest?: bool
     </div>)}
     {!admin && user.institutionId && user.institutionId !== 'indep' && <p className="text-sm text-emerald-300">Linked to {user.institutionName || user.institutionId}</p>}
     {!admin && waiting?.status === 'pending' && <div className="text-sm text-amber-200">⏳ Waiting for {waiting.institutionName} to approve your request. <button className={button} disabled={busy} onClick={() => run(app.cancelInstitutionRequest)}>Cancel request</button></div>}
-    {!admin && waiting?.status === 'rejected' && <div className="text-sm text-rose-300">Your request to {waiting.institutionName} was declined. You can send another request. <button className={button} onClick={app.dismissRejectedInstitutionRequest}>Dismiss</button></div>}
+    {!admin && waiting?.status === 'rejected' && <div className="text-sm text-rose-300">Your request to {waiting.institutionName} was declined. You can send another request. <button className={button} disabled={busy} onClick={() => run(app.dismissRejectedInstitutionRequest)}>Dismiss</button></div>}
     {!admin && allowRequest && (!user.institutionId || user.institutionId === 'indep') && waiting?.status !== 'pending' && <form className="space-y-2" onSubmit={e => { e.preventDefault(); void run(async () => {
       if (!preview) { const r = await app.lookupInstitutionByCode(code); if (r.ok) setPreview(r.institutionName || ''); return r; }
       const r = await app.requestInstitutionLink(code, note); if (r.ok) { setPreview(''); setCode(''); setNote(''); } return r;

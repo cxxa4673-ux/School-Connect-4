@@ -318,7 +318,8 @@ npm test                    # vitest run
 npm run check:schema        # frontend ↔ DB drift + coverage + BOTH SQL paths applied
 npm run check:sql-applies   # setup script & migrations really run (twice) + converge
 npm run check:chat          # chat schema + Realtime
-npm run test:store-db       # Book Store schema + RLS money rules (real Postgres)
+npm run test:store-db       # Book Store schema + RLS money/rating rules (real Postgres)
+npm run test:parent-link-db # parent<->child link columns cannot be self-granted
 npm run preview:ai-formatting
 ```
 

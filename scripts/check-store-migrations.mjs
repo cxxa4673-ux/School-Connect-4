@@ -17,6 +17,7 @@
  *   - the item rating aggregate is trigger-computed, not client-written
  *   - a seller cannot claim a payout larger than his actual earnings
  *   - a seller cannot REWRITE that earning (038: money columns are not grantable)
+ *   - a seller cannot FAKE his own star rating (040: aggregate is trigger-only)
  *   - the buyer's "save my orders again" write does not need an UPDATE right
  *   - paid material URLs (store_content) are readable only by entitled users
  *   - exam/class option catalogues are writable by institution_admin only
@@ -40,6 +41,9 @@ CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
 CREATE SCHEMA auth;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql AS $$
   SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+-- 040's guard asks WHO is writing, exactly like the institution guard does.
+CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS
+  $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'anon') $$;
 GRANT USAGE ON SCHEMA public, auth TO authenticated, anon;
 
 CREATE TABLE public.profiles (
@@ -102,6 +106,7 @@ for (let pass = 0; pass < 2; pass++) for (const f of FILES) await db.exec(sqlFil
 // migration is to take the dangerous half of those grants back.
 await db.exec(`GRANT ALL ON public.store_orders, public.store_reviews, public.store_payouts, public.store_content TO authenticated;`);
 for (let pass = 0; pass < 2; pass++) await db.exec(sqlFile('038_store_order_money_columns_locked.sql'));
+for (let pass = 0; pass < 2; pass++) await db.exec(sqlFile('040_item_rating_aggregate_locked.sql'));
 console.log('PASS: store migrations apply twice (idempotent), real PostgreSQL engine');
 
 // Every column the app writes (WRITABLE_COLUMNS in src/services/dataService.ts).
@@ -132,8 +137,12 @@ VALUES ('itm_paid', 'Physics Master', '₹299', '${TEACHER}', '${TEACHER}', true
 INSERT INTO store_content (item_id, url) VALUES ('itm_paid', 'https://files/paid.pdf');
 `);
 
-const asUser = (uid) => db.exec(`SET ROLE authenticated; SET request.jwt.claim.sub='${uid}';`);
-const asOwner = () => db.exec(`RESET ROLE; SET request.jwt.claim.sub='';`);
+const asUser = (uid) => db.exec(
+  `SET ROLE authenticated; SET request.jwt.claim.sub='${uid}'; SET request.jwt.claim.role='authenticated';`
+);
+const asOwner = () => db.exec(
+  `RESET ROLE; SET request.jwt.claim.sub=''; SET request.jwt.claim.role='service_role';`
+);
 const denied = async (sql, params = []) => {
   try {
     await db.query(sql, params);
@@ -191,6 +200,35 @@ const item = (await db.query(`SELECT rating, total_ratings FROM marketplace_item
 assert.equal(Number(item.rating), 4);
 assert.equal(Number(item.total_ratings), 1);
 console.log('PASS: item rating aggregate is computed by the trigger, not by the client');
+
+// 2b. …and the seller cannot simply write the aggregate himself (040).
+//     RLS picks rows, not columns, so `item_write_own` let the seller run
+//     `UPDATE marketplace_items SET rating=5, total_ratings=120` — a "4.9★
+//     (120 ratings)" badge on a paid book with no reviews behind it. The same
+//     hole also let an ordinary item save overwrite the real aggregate with
+//     whatever stale number the browser happened to hold.
+await asUser(TEACHER);
+await db.query(`UPDATE marketplace_items SET rating=5, total_ratings=120 WHERE id='itm_paid'`);
+await asOwner();
+const tampered = (await db.query(`SELECT rating, total_ratings FROM marketplace_items WHERE id='itm_paid'`)).rows[0];
+assert.equal(Number(tampered.rating), 4, 'seller rewrote his own star rating');
+assert.equal(Number(tampered.total_ratings), 1, 'seller rewrote his own rating count');
+
+// A brand-new item cannot arrive pre-rated either.
+await asUser(TEACHER);
+await db.query(
+  `INSERT INTO marketplace_items (id, title, tag, price, author_name, author_id, seller_id, store_visible, approval_status, rating, total_ratings)
+   VALUES ('itm_prerated', 'Pre-rated', 'Book', 199, 'T', '${TEACHER}', '${TEACHER}', true, 'approved', 5, 250)`
+);
+// Editing the row must still work — the guard pins two columns, it never
+// rejects the write (that would break every ordinary "save item" click).
+await db.query(`UPDATE marketplace_items SET title='Pre-rated v2' WHERE id='itm_prerated'`);
+await asOwner();
+const fresh = (await db.query(`SELECT title, rating, total_ratings FROM marketplace_items WHERE id='itm_prerated'`)).rows[0];
+assert.equal(fresh.title, 'Pre-rated v2', 'seller could no longer edit his own item');
+assert.equal(Number(fresh.rating), 0, 'a new item arrived pre-rated');
+assert.equal(Number(fresh.total_ratings), 0, 'a new item arrived with a rating count');
+console.log('PASS: seller cannot fake (or stale-overwrite) his own star rating');
 
 // ---------------------------------------------------------------------------
 // 3. Payouts: a seller can only claim what he actually earned
@@ -319,6 +357,6 @@ assert.equal((await db.query(`SELECT 1 FROM exam_options WHERE id='JEE Main'`)).
 console.log('PASS: only institution_admin may write exam_options/class_options');
 
 console.log(
-  '\nPASS: supabase/migrations/034,035,036,038 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
+  '\nPASS: supabase/migrations/034,035,036,038,040 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
 );
 await db.close();

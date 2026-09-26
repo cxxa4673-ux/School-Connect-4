@@ -377,7 +377,7 @@ interface AppContextType {
   /** Student withdraws their still-pending join request (both sides cleaned). */
   cancelInstitutionRequest: () => Promise<{ ok: boolean; message: string }>;
   /** Student dismisses a REJECTED join-request notice so it stops showing. */
-  dismissRejectedInstitutionRequest: () => void;
+  dismissRejectedInstitutionRequest: () => Promise<{ ok: boolean; message: string }>;
   /** Student accepts/declines an admin's enrollment invite. */
   respondToInstitutionInvite: (inviteId: string, accept: boolean) => Promise<{ ok: boolean; message: string }>;
   /** Admin approves a pending student join request (optionally into a batch). */
@@ -4742,11 +4742,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return { ok: true, message: 'Request cancelled.' };
   };
 
-  /** Student dismisses the "your request was declined" notice. */
-  const dismissRejectedInstitutionRequest = () => {
-    if (currentUser.sentInstitutionRequest && currentUser.sentInstitutionRequest.status !== 'pending') {
-      updateUserProfile({ sentInstitutionRequest: null });
+  /**
+   * Student dismisses the "your request was declined" notice.
+   *
+   * Cloud mode has to go through the approval API: `sent_institution_request`
+   * is a guarded column that browser writes never touch, so clearing it in
+   * memory hid the notice only until the next reload — the declined request
+   * sat in the row forever and came straight back.
+   */
+  const dismissRejectedInstitutionRequest = async (): Promise<{ ok: boolean; message: string }> => {
+    const notice = currentUser.sentInstitutionRequest;
+    if (!notice || notice.status === 'pending') {
+      return { ok: false, message: 'There is no declined request to dismiss.' };
     }
+    if (getStorageModeFromConfig() === 'supabase') {
+      const result = await institutionLinkPost(
+        '/api/institution-link/dismiss',
+        {},
+        currentUser as unknown as Record<string, unknown>,
+      );
+      // Server refused (offline / backend not configured): keep showing the
+      // notice instead of pretending it is gone — it would be back on the
+      // next load anyway.
+      if (!result.ok) return result;
+    }
+    updateUserProfile({ sentInstitutionRequest: null });
+    return { ok: true, message: 'Notice dismissed. You can send a fresh request.' };
   };
 
   /**

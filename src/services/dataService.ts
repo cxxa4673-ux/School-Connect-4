@@ -173,13 +173,24 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   currentUser: [
     'id', 'name', 'email', 'role', 'accountType', 'schoolConnectId', 'avatar',
     'targetExam', 'standardClass', 'institutionId', 'institutionName',
-    'linkedChildIds', 'bio', 'qualifications', 'rating', 'totalRatings',
+    'bio', 'qualifications', 'rating', 'totalRatings',
     'bloodGroup', 'phone', 'city', 'createdAt', 'enrolledBatches',
     'subject', 'subjects', 'experience', 'department', 'designation',
     'availability', 'attemptYear', 'attemptStatus', 'relationship', 'notificationPrefs',
-    'purchasedItems', 'sentChildRequests', 'incomingChildRequests',
-    // Institution↔student approval flows (mirrors the child-link columns).
-    'sentInstitutionRequest', 'incomingInstitutionInvites',
+    'purchasedItems',
+    // Deliberately NOT here — every affiliation column is owned by a
+    // service-role API and guarded in the database:
+    //   `sentInstitutionRequest` / `incomingInstitutionInvites`
+    //        -> institution approval API, trigger `guard_institution_affiliation`
+    //   `linkedChildIds` / `sentChildRequests` / `incomingChildRequests`
+    //        -> parent-link API, trigger `guard_child_link_columns` (039)
+    // `linked_child_ids` is the ONLY thing standing between a parent account
+    // and a child's data (policies `attempt_select_parent` /
+    // `syllabus_select_parent`), and the client used to send it with every
+    // profile save — so a browser could grant itself any student's SC-ID and
+    // read their scorecards (reproduced on a real engine; see
+    // scripts/check-parent-link-guard.mjs). The client still READS all five;
+    // the truth arrives with the next profile load / "Refresh link status".
   ],
   tests: [
     'id', 'title', 'durationMinutes', 'totalMarks', 'targetExam', 'testType',
@@ -516,6 +527,10 @@ function rowToDb<RowType extends Record<string, unknown>>(
     // Request queues are service-owned. A stale open tab must never upsert
     // an old queue over another user's decision.
     if (collection === 'currentUser' && ['sentInstitutionRequest', 'incomingInstitutionInvites'].includes(key)) continue;
+    // Same rule for the parent↔child queues and the roster they gate: the
+    // parent-link API owns them, and `linked_child_ids` decides whether this
+    // account may read a child's attempts at all.
+    if (collection === 'currentUser' && ['linkedChildIds', 'sentChildRequests', 'incomingChildRequests'].includes(key)) continue;
     if (collection === 'currentUser' && row.role === 'student' && ['institutionId', 'institutionName', 'enrolledBatches'].includes(key)) continue;
     if (collection === 'institution' && ['joinRequests', 'pendingInvites'].includes(key)) continue;
     const snake = toSnake(key);

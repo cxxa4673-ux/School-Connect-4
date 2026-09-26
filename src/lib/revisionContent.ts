@@ -8,6 +8,7 @@
 import type { ChapterKnowledge } from '../data/chapterKnowledge';
 import type { Flashcard, Question, SubjectName } from '../types';
 import type { PracticeEvent } from './preparation';
+import { mulberry32, shuffled as shuffledCopy } from './shuffle';
 
 export interface LibraryCard {
   /** Stable within its deck — combined with the deck id it gives the card a deterministic id. */
@@ -105,18 +106,6 @@ export function examStreamSubjects(exam: string | null | undefined): SubjectName
   return null;
 }
 
-/** Small seeded PRNG so a drill is stable within a session but different each day/attempt. */
-function mulberry32(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 export interface DrillOptions {
   exam?: string | null;
   subjects?: SubjectName[] | null;
@@ -140,12 +129,8 @@ export function pickDrillQuestions(questions: Question[], opts: DrillOptions = {
     if (opts.chapter && q.chapter !== opts.chapter) return false;
     return true;
   });
-  const rand = mulberry32(opts.seed ?? Date.now());
-  const shuffledPool = pool.slice();
-  for (let i = shuffledPool.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rand() * (i + 1));
-    [shuffledPool[i], shuffledPool[j]] = [shuffledPool[j], shuffledPool[i]];
-  }
+  // Seeded so a drill is stable within a session but different each attempt.
+  const shuffledPool = shuffledCopy(pool, mulberry32(opts.seed ?? Date.now()));
   // Unsolved questions first; already-correct ones only fill the remaining slots.
   const solved = opts.answeredCorrectly;
   const shuffled = solved ? [...shuffledPool.filter((q) => !solved.has(q.id)), ...shuffledPool.filter((q) => solved.has(q.id))] : shuffledPool;

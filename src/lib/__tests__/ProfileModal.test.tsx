@@ -442,9 +442,27 @@ describe('ProfileModal', () => {
       for (const field of [
         'attemptYear', 'relationship', 'designation', 'subjects', 'bio',
         'availability', 'notificationPrefs', 'phone', 'city',
-        'linkedChildIds', 'sentChildRequests', 'incomingChildRequests',
       ]) {
         expect(allowed.has(field), `${field} is not persistable`).toBe(true);
+      }
+    });
+
+    /**
+     * The mirror image of the rule above: affiliation state is owned by the
+     * service-role APIs (parent-link + institution approval) and guarded in
+     * the database. The modal only DISPLAYS it. Sending it from here was a
+     * privilege escalation (`linked_child_ids` is the parent's read gate on a
+     * child's attempts), and a stale tab could also wipe a pending link
+     * request or an accepted link with its old copy of the arrays.
+     */
+    it('never claims the API-owned affiliation columns', async () => {
+      const { WRITABLE_COLUMNS } = await import('../../services/dataService');
+      const allowed = new Set(WRITABLE_COLUMNS.currentUser);
+      for (const field of [
+        'linkedChildIds', 'sentChildRequests', 'incomingChildRequests',
+        'sentInstitutionRequest', 'incomingInstitutionInvites',
+      ]) {
+        expect(allowed.has(field), `${field} must not be client-written`).toBe(false);
       }
     });
   });
