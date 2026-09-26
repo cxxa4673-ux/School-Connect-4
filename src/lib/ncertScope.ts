@@ -1,4 +1,4 @@
-import { UserProfile } from '../types';
+import { SubjectName, UserProfile } from '../types';
 
 /**
  * NCERT syllabus scope per exam — which class levels' books a learner sees.
@@ -19,13 +19,25 @@ const EXAM_CLASSES: Record<string, number[]> = {
 };
 
 /** NCERT subjects the exam syllabus actually uses (boards use all four). */
-const EXAM_SUBJECTS: Record<string, string[]> = {
+const EXAM_SUBJECTS: Record<string, SubjectName[]> = {
   'JEE Main': ['Physics', 'Chemistry', 'Mathematics'],
   'JEE Advanced': ['Physics', 'Chemistry', 'Mathematics'],
   'NEET UG': ['Physics', 'Chemistry', 'Biology'],
 };
 
-const ALL_NCERT_SUBJECTS = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+const ALL_NCERT_SUBJECTS: SubjectName[] = [
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+  'Biology',
+];
+
+/**
+ * Class 6–10 me NCERT ke paas Physics/Chemistry/Biology alag books nahi hain —
+ * ek hi "Science" book hai, aur Mathematics. Isliye junior classes ka subject
+ * set alag hai: 'Science' + 'Mathematics'.
+ */
+const JUNIOR_SUBJECTS: SubjectName[] = ['Science', 'Mathematics'];
 
 export const ncertClassesFor = (
   u: Pick<UserProfile, 'targetExam' | 'standardClass'>,
@@ -37,12 +49,25 @@ export const ncertClassesFor = (
   return [11, 12];
 };
 
+/**
+ * Ek class ke liye kaunse subjects ki NCERT books dikhni chahiye.
+ * Class 10 tak `Science` + `Mathematics`; 11–12 me exam ka subject set
+ * (JEE = PCM, NEET = PCB, warna chaaron).
+ */
+export const ncertSubjectsForClass = (
+  classLevel: number,
+  u?: Pick<UserProfile, 'targetExam'>,
+): SubjectName[] => {
+  if (classLevel <= 10) return [...JUNIOR_SUBJECTS];
+  return u?.targetExam && EXAM_SUBJECTS[u.targetExam]
+    ? [...EXAM_SUBJECTS[u.targetExam]]
+    : [...ALL_NCERT_SUBJECTS];
+};
+
 export const ncertSubjectsFor = (
-  u: Pick<UserProfile, 'targetExam'>,
+  u: Pick<UserProfile, 'targetExam' | 'standardClass'>,
 ): string[] =>
-  u.targetExam && EXAM_SUBJECTS[u.targetExam]
-    ? EXAM_SUBJECTS[u.targetExam]
-    : ALL_NCERT_SUBJECTS;
+  ncertSubjectsForClass(ncertClassesFor(u)[0] ?? 11, u);
 
 /** In-app reader source: the official PDF streamed through our own proxy so
  *  the book opens inside School-Connect, not on the NCERT website. */

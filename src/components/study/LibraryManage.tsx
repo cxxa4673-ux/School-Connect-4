@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ResourceItem, SubjectName } from '../../types';
 import { ncertChaptersFor } from '../../data/ncertBooks';
+import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { isLibraryStaff } from '../../lib/libraryScope';
 import { publishChecklist } from '../../lib/storeScope';
 import { uploadBookFile, MAX_BOOK_BYTES } from '../../services/uploadService';
@@ -22,7 +23,12 @@ import {
   Link2,
 } from 'lucide-react';
 
-const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+/**
+ * Subject list class se aati hai (ncertScope.ncertSubjectsForClass): Class 6–10
+ * me NCERT ke paas ek hi Science book hoti hai, 11–12 me chaar subjects. Isi
+ * vocabulary par Library ka class → subject → chapter browse chalta hai, warna
+ * Class 10 ka Science material kahin fit nahi hota.
+ */
 const CLASSES = [6, 7, 8, 9, 10, 11, 12];
 
 const MATERIAL_TYPES: ResourceItem['contentType'][] = [
@@ -298,14 +304,19 @@ export const LibraryManage: React.FC = () => {
         </select>
         <select
           value={draft.classLevel}
-          onChange={(e) =>
+          onChange={(e) => {
+            const classLevel = Number(e.target.value);
+            const allowed = ncertSubjectsForClass(classLevel);
             setDraft({
               ...draft,
-              classLevel: Number(e.target.value),
+              classLevel,
+              // Class badalne par purana subject agar us class me nahi hai
+              // (Physics → Class 10) to pehla valid subject chuno.
+              subject: allowed.includes(draft.subject) ? draft.subject : allowed[0],
               chapter: '',
               customChapter: '',
-            })
-          }
+            });
+          }}
           className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
         >
           {CLASSES.map((c) => (
@@ -326,7 +337,7 @@ export const LibraryManage: React.FC = () => {
           }
           className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
         >
-          {SUBJECTS.map((s) => (
+          {ncertSubjectsForClass(draft.classLevel).map((s) => (
             <option key={s} value={s}>
               {s}
             </option>

@@ -7,6 +7,8 @@ aata hai, isliye ek jagah ka badlav poore app me dikhta hai.
 ```
         ┌───────────────────────── Library (ncert view) ─────────────────────────┐
         │  1) NCERT Hub      — official NCERT books (class → book → chapter → PDF)│
+        │     Class 10 (Science/Maths) + Class 11–12 (PCMB); 6–9 ki nayi NCF     │
+        │     books ke official codes verify hone par hi add hongi               │
         │  2) School Library — class → subject → chapter → shelves               │
         │     + staff ke liye "Upload / manage material"                         │
         └───────────────┬───────────────────────────────────────────────┬────────┘
@@ -81,7 +83,10 @@ sabse zyada use wali shelf, barabar hone par purana order (row naache nahi).
 Library → **Upload / manage material**:
 
 1. Title, type (Book/Guide/Notes/Concept Map/Formula Sheet/Practice Set/Revision Paper/Test Series)
-2. Class 6–12, subject, NCERT chapter (ya apna chapter)
+2. Class 6–12, subject, NCERT chapter (ya apna chapter) — **subject list class
+   se aati hai**: Class 6–10 me NCERT ke paas ek hi Science book hoti hai,
+   isliye wahan `Science` + `Mathematics`, aur 11–12 me
+   Physics/Chemistry/Mathematics/Biology
 3. **PDF upload karo** (file storage) **ya** link paste karo
 4. Book Store me bechna hai to: **price** (`Free` / `299`) + "Book Store me publish karo"
 5. Auto-checklist: naam/type/subject/class/valid link zaroori; **NCERT material

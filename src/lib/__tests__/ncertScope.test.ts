@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ncertClassesFor,
   ncertSubjectsFor,
+  ncertSubjectsForClass,
   ncertProxySrc,
   ncertArchiveSrc, } from '../ncertScope';
 
@@ -25,6 +26,33 @@ describe('NCERT syllabus scope', () => {
   it('board learners get exactly their own class', () => {
     expect(ncertClassesFor({ targetExam: 'CBSE Class 10' })).toEqual([10]);
     expect(ncertClassesFor({ targetExam: 'CBSE Class 12' })).toEqual([12]);
+  });
+  it('Class 6–10 me NCERT ke subjects Science + Mathematics hain', () => {
+    expect(ncertSubjectsFor({ targetExam: 'CBSE Class 10' })).toEqual([
+      'Science',
+      'Mathematics',
+    ]);
+    expect(ncertSubjectsFor({ standardClass: 'Class 10' })).toEqual([
+      'Science',
+      'Mathematics',
+    ]);
+    expect(ncertSubjectsFor({ standardClass: 'Class 6' })).toEqual([
+      'Science',
+      'Mathematics',
+    ]);
+    // Class ke hisaab se helper: 10 tak junior set, 11 se chaar
+    expect(ncertSubjectsForClass(10)).toEqual(['Science', 'Mathematics']);
+    expect(ncertSubjectsForClass(11)).toEqual([
+      'Physics',
+      'Chemistry',
+      'Mathematics',
+      'Biology',
+    ]);
+    expect(ncertSubjectsForClass(12, { targetExam: 'NEET UG' })).toEqual([
+      'Physics',
+      'Chemistry',
+      'Biology',
+    ]);
   });
   it('NCERT down ho to archive copy hi reader me chalti hai', () => {
     const official = 'https://ncert.nic.in/textbook/pdf/leph101.pdf';

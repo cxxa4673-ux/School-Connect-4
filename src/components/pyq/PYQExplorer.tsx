@@ -82,6 +82,12 @@ const subjectAccent: Record<SubjectName, { chip: string; icon: React.ReactNode }
       chip: 'bg-cyan-950/60 border-cyan-500/30 text-cyan-300',
       icon: <Cpu className="w-5 h-5" aria-hidden="true" />,
     },
+    // Class 6–10 ka NCERT Science (Library/Store me tag hota hai) — PYQ ke
+    // subject chips me nahi, par Record<SubjectName> complete rehna chahiye.
+    Science: {
+      chip: 'bg-teal-950/60 border-teal-500/30 text-teal-300',
+      icon: <Atom className="w-5 h-5" aria-hidden="true" />,
+    },
   };
 
 const rowPrimary =

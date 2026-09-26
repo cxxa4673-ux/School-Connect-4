@@ -8,21 +8,32 @@ import {
 } from '../../data/ncertBooks';
 import {
   ncertClassesFor,
-  ncertSubjectsFor,
+  ncertSubjectsForClass,
   ncertProxySrc,
   ncertArchiveSrc,
 } from '../../lib/ncertScope';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
 
-type NcertSubject = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
+type NcertSubject =
+  | 'Physics'
+  | 'Chemistry'
+  | 'Mathematics'
+  | 'Biology'
+  /** Class 6–10: NCERT ki ek hi Science book hoti hai (Physics/Chemistry/Biology alag nahi). */
+  | 'Science';
 const isNcertSubject = (s: string): s is NcertSubject =>
-  s === 'Physics' || s === 'Chemistry' || s === 'Mathematics' || s === 'Biology';
+  s === 'Physics' ||
+  s === 'Chemistry' ||
+  s === 'Mathematics' ||
+  s === 'Biology' ||
+  s === 'Science';
 
 interface NCERTChapterData {
   id: string;
   title: string;
   subject: NcertSubject;
-  classLevel: 'Class 12' | 'Class 11';
+  /** 'Class 10'…'Class 12' — curated capsules aur platform content dono. */
+  classLevel: string;
   aiTrapWarning: string;
   readSnippet: string;
   highYieldPoints: string[];
@@ -119,11 +130,21 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
   } = useApp();
 
   const classes = ncertClassesFor(currentUser);
-  const subjects = ncertSubjectsFor(currentUser);
   const [selectedClass, setSelectedClass] = useState<number>(classes[0] ?? 12);
+  /* Subject chips selected class se aate hain: Class 10 tak NCERT me Science +
+     Mathematics hai, 11–12 me exam ka PCM/PCB set. Class badalne par galat
+     subject chuna na rahe, isliye pickup bhi yahin hota hai. */
+  const subjects = ncertSubjectsForClass(selectedClass, currentUser);
   const [selectedSubject, setSelectedSubject] = useState<string>(
-    subjects[0] ?? 'Physics',
+    () => ncertSubjectsForClass(classes[0] ?? 12, currentUser)[0] ?? 'Physics',
   );
+  const changeClass = (cl: number) => {
+    setSelectedClass(cl);
+    setBook('');
+    const next = ncertSubjectsForClass(cl, currentUser);
+    const current = next.find((s) => s === selectedSubject);
+    if (!current) setSelectedSubject(next[0]);
+  };
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingChapter, setActiveReadingChapter] = useState<NCERTChapterData | null>(null);
 
@@ -568,7 +589,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
         id: r.id,
         title,
         subject: r.subject as NcertSubject,
-        classLevel: r.standardClass === 'Class 11' ? ('Class 11' as const) : ('Class 12' as const),
+        classLevel: r.standardClass,
         // The shared rows carry formulas + key points rather than an editor's
         // trap note, so surface the read time and derive an honest hint.
         aiTrapWarning: `NCERT-exam focus: ${r.importantFormulas.length} formulae and ${r.keyPoints.length} key points are directly tested. ~${r.readTimeMinutes} min read.`,
@@ -657,10 +678,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
             {classes.map((cl) => (
               <button
                 key={cl}
-                onClick={() => {
-                  setSelectedClass(cl);
-                  setBook('');
-                }}
+                onClick={() => changeClass(cl)}
                 className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
                   selectedClass === cl
                     ? 'bg-emerald-600 text-white font-bold'
@@ -770,9 +788,11 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                   Class {selectedClass} · {selectedSubject} ki NCERT book file abhi app me nahi hai.
                 </p>
                 <p className="text-xs">
-                  Filhal Class 11–12 (Physics, Chemistry, Mathematics, Biology) ki books app me
-                  hain — baaki chapters ka material School Library me school teachers upload karte
-                  hain.
+                  Filhal Class 10–12 ki books app me hain (Class 10: Science + Mathematics; Class
+                  11–12: Physics, Chemistry, Mathematics, Biology). Class 6–9 ki nayi NCERT books
+                  (Ganita Prakash / Curiosity / Exploration) ke official file codes verify hone ke
+                  baad unke liye bhi yahi in-app reader khulega; tab tak official catalog se padho.
+                  Baaki chapters ka material School Library me school teachers upload karte hain.
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2">

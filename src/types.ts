@@ -21,6 +21,11 @@ export type SubjectName =
   | 'Chemistry'
   | 'Mathematics'
   | 'Biology'
+  /**
+   * Class 6–10: NCERT me ek hi Science book hoti hai (Physics/Chemistry/Biology
+   * alag nahi), isliye junior classes ka material isi subject par tag hota hai.
+   */
+  | 'Science'
   /** Demo showcase subject seeded by the PYQ chapter flow (pyqEnrich). */
   | 'Computer Science';
 

@@ -118,12 +118,54 @@ describe('Library page', () => {
     ];
     mount();
     // Default NCERT Hub: Class 9 ki book nahi hai → doosre raaste dikhte hain.
+    // Class 9 ki NCERT books abhi app me nahi hain (Class 10 tak ka default
+    // subject Science hai).
     expect(
-      screen.getByText(/Class 9 · Physics ki NCERT book file abhi app me nahi hai/),
+      screen.getByText(/Class 9 · Science ki NCERT book file abhi app me nahi hai/),
     ).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'School Library kholo' }));
     // Section switch ho gaya: School Library ka material dikhne laga.
     expect(screen.getByText('Class 9 Motion Notes')).toBeTruthy();
+  });
+
+  it('Class 10 School Library me subject Science + Mathematics hain (NCERT wale)', () => {
+    state.currentUser = {
+      id: 'student-a',
+      name: 'A',
+      role: 'student',
+      standardClass: 'Class 10',
+      institutionId: '',
+    };
+    state.marketplaceItems = [
+      item({
+        id: 'sci10',
+        title: 'Electricity Numericals',
+        subject: 'Science',
+        classLevel: 'Class 10',
+        chapter: 'Electricity',
+        audience: 'global',
+      }),
+      item({
+        id: 'phy12',
+        title: 'Ray Optics Practice Set',
+        subject: 'Physics',
+        classLevel: 'Class 12',
+        audience: 'global',
+      }),
+    ];
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library' }));
+    // Class 10 ke subjects: NCERT me ek hi Science book hai, physics alag nahi
+    expect(screen.getByRole('button', { name: 'Science' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Mathematics' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Physics' })).toBeNull();
+    // Class 10 Science ka material apne NCERT chapter ke neeche dikhta hai,
+    // dusri class ka material nahi.
+    expect(screen.getByText('Electricity Numericals')).toBeTruthy();
+    expect(screen.queryByText('Ray Optics Practice Set')).toBeNull();
+    const chapterSelect = screen.getByRole('combobox') as HTMLSelectElement;
+    const chapterNames = Array.from(chapterSelect.options).map((o) => o.textContent);
+    expect(chapterNames.some((t) => (t || '').includes('Electricity'))).toBe(true);
   });
 
   it('do sections: NCERT Hub aur School Library', () => {

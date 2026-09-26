@@ -28,12 +28,17 @@ import {
 } from 'lucide-react';
 import { NCERTHub } from './NCERTHub';
 import { takeLibraryFocus } from '../../lib/libraryFocus';
+import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { LibraryManage } from './LibraryManage';
 
-const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
-const isSubject = (s: string): s is SubjectName =>
-  s === 'Physics' || s === 'Chemistry' || s === 'Mathematics' || s === 'Biology';
+/**
+ * Class 6–10 me NCERT ke subjects alag hain ('Science' + 'Mathematics'), 11–12
+ * me chaar. Shelf ka chapter list bhi isi class+subject par khulta hai, isliye
+ * dono ek hi source (`ncertSubjectsForClass`) se aate hain.
+ */
+const classSubjects = (classLevel: number): SubjectName[] =>
+  ncertSubjectsForClass(classLevel);
 
 const SHELF_ICON: Record<LibraryShelf, React.ReactNode> = {
   All: <LibraryIcon className="w-3.5 h-3.5" />,
@@ -163,16 +168,47 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
       ? initial.classLevel
       : (classOptions[0]?.value ?? 11),
   );
-  const [subject, setSubject] = useState<SubjectName>(
-    isSubject(user.standardClass || '') ? (user.standardClass as SubjectName) : SUBJECTS[0],
-  );
+  const allowed = useMemo(() => visibleLibraryItems(items, user), [items, user]);
+
+  /**
+   * Us class ke subject chips: NCERT ke subjects pehle (Class 6–10 me Science +
+   * Mathematics, 11–12 me chaar), phir wahi subjects jinme teachers ne pehle se
+   * material upload kiya ho. Isse junior class ka purana Physics/Chemistry
+   * material chhup nahi jata.
+   */
+  const chipsFor = (cls: number): SubjectName[] => {
+    const base = classSubjects(cls);
+    const scope = itemsForClass(allowed, cls);
+    const extra = scope
+      .map((i) => i.subject)
+      .filter((s): s is SubjectName => !!s && !base.includes(s));
+    return [...base, ...Array.from(new Set(extra))];
+  };
+  const subjectChips = useMemo(() => chipsFor(classLevel), [allowed, classLevel]);
+
+  const [subject, setSubject] = useState<SubjectName>(() => {
+    const chips = chipsFor(classLevel);
+    // Focus (PYQ chapter page → Library) apna subject laata hai — Class 10 ka
+    // Science focus Physics par na gire, isliye pehle usi ko maano.
+    const wanted = initial?.subject as SubjectName | undefined;
+    if (wanted && chips.includes(wanted)) return wanted;
+    // Warna wo subject jo waqai material rakhta hai, warna class ka pehla.
+    const scope = itemsForClass(allowed, classLevel);
+    return chips.find((s) => scope.some((i) => i.subject === s)) ?? chips[0];
+  });
+  /** Class badalne par subject usi class me valid rehna chahiye. */
+  const changeClass = (next: number) => {
+    setClassLevel(next);
+    setChapter('');
+    const chips = chipsFor(next);
+    if (!chips.includes(subject)) setSubject(chips[0]);
+  };
   const [chapter, setChapter] = useState<string>(initial?.chapter || '');
   const [shelf, setShelf] = useState<LibraryShelf>('All');
   // Jo shelf zyada use hoti hai wo pehle (per account, Study page ke saath shared).
   const [usageTick, setUsageTick] = useState(0);
   const [selected, setSelected] = useState<ResourceItem | null>(null);
 
-  const allowed = useMemo(() => visibleLibraryItems(items, user), [items, user]);
   const chapters = useMemo(
     () => libraryChaptersFor(allowed, classLevel, subject),
     [allowed, classLevel, subject],
@@ -243,10 +279,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
             <button
               key={c.value}
               type="button"
-              onClick={() => {
-                setClassLevel(c.value);
-                setChapter('');
-              }}
+              onClick={() => changeClass(c.value)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 classLevel === c.value
                   ? 'bg-emerald-500 text-slate-900'
@@ -259,7 +292,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] uppercase tracking-wide text-slate-400 w-16">Subject</span>
-          {SUBJECTS.map((s) => (
+          {subjectChips.map((s) => (
             <button
               key={s}
               type="button"

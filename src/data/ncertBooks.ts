@@ -226,6 +226,58 @@ export const NCERT_BOOKS = [
       "Biodiversity and Conservation",
     ],
   },
+  /* ── Class 10 (board year) ────────────────────────────────────────────────
+   * NCERT ki rationalised Class X editions. Chapter order = official PDF
+   * numbering: Science `jesc101…jesc113` (13 chapters) aur Mathematics
+   * `jemh101…jemh114` (14 chapters, Constructions retire hone ke baad ka
+   * renumbered order). Class 6–9 ki nayi NCF books (Ganita Prakash / Curiosity
+   * / Exploration) ke official file codes alag hain — wo yahan tabhi aayenge
+   * jab unke codes verify ho jayein, warna hum jhoothi list nahi banate. */
+  {
+    id: "jesc1",
+    name: "Science X",
+    subject: "Science",
+    classLevel: 10,
+    chapters: 13,
+    chapterTitles: [
+      "Chemical Reactions and Equations",
+      "Acids, Bases and Salts",
+      "Metals and Non-metals",
+      "Carbon and its Compounds",
+      "Life Processes",
+      "Control and Coordination",
+      "How do Organisms Reproduce?",
+      "Heredity",
+      "Light – Reflection and Refraction",
+      "The Human Eye and the Colourful World",
+      "Electricity",
+      "Magnetic Effects of Electric Current",
+      "Our Environment",
+    ],
+  },
+  {
+    id: "jemh1",
+    name: "Mathematics X",
+    subject: "Mathematics",
+    classLevel: 10,
+    chapters: 14,
+    chapterTitles: [
+      "Real Numbers",
+      "Polynomials",
+      "Pair of Linear Equations in Two Variables",
+      "Quadratic Equations",
+      "Arithmetic Progressions",
+      "Triangles",
+      "Coordinate Geometry",
+      "Introduction to Trigonometry",
+      "Some Applications of Trigonometry",
+      "Circles",
+      "Areas Related to Circles",
+      "Surface Areas and Volumes",
+      "Statistics",
+      "Probability",
+    ],
+  },
 ] as const;
 
 export function ncertPdf(book: string, chapter: number) {

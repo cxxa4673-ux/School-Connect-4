@@ -175,6 +175,34 @@ describe("connected preparation workflows", () => {
     fireEvent.click(screen.getByText("Copy selected"));
     expect(screen.getByText("Revise optics · 1")).toBeTruthy();
   });
+  it("Class 10 student ko Science + Mathematics ki NCERT books milti hain", () => {
+    state.currentUser = {
+      id: "student-x",
+      name: "X",
+      role: "student",
+      standardClass: "Class 10",
+    } as never;
+    mount(<NCERTHub />);
+    // Class 10 hi scope hai, aur subject NCERT wale (Science + Mathematics)
+    expect(screen.getByRole("button", { name: "Class 10 NCERT" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Class 12 NCERT" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Science" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Mathematics" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Physics" })).toBeNull();
+
+    // Mathematics X = 14 chapters (official jemh101…jemh114)
+    fireEvent.click(screen.getByRole("button", { name: "Mathematics" }));
+    fireEvent.click(screen.getByRole("button", { name: /Mathematics X/ }));
+    expect(screen.getByRole("button", { name: "Chapter 14" })).toBeTruthy();
+
+    // Science X = 13 chapters (official jesc101…jesc113)
+    fireEvent.click(screen.getByRole("button", { name: "Science" }));
+    fireEvent.click(screen.getByRole("button", { name: /Science X/ }));
+    expect(screen.getByRole("button", { name: "Chapter 1" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Chapter 13" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Chapter 14" })).toBeNull();
+  });
+
   it("opens NCERT chapters in-app and tracks completion", async () => {
     mount(<NCERTHub />);
     fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
@@ -557,8 +585,10 @@ describe('NCERT Hub — padhna jaari rakho', () => {
     const onShowSchoolLibrary = vi.fn();
     mount(<NCERTHub onShowSchoolLibrary={onShowSchoolLibrary} />);
 
+    // Class 9 ke liye abhi books nahi hain — aur Class 10 tak NCERT ka subject
+    // Science hi hai (Physics sirf 11–12 me alag book hoti hai).
     expect(
-      screen.getByText(/Class 9 · Physics ki NCERT book file abhi app me nahi hai/),
+      screen.getByText(/Class 9 · Science ki NCERT book file abhi app me nahi hai/),
     ).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'School Library kholo' }));
     expect(onShowSchoolLibrary).toHaveBeenCalled();
