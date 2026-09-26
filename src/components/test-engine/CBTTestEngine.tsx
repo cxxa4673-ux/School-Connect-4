@@ -95,7 +95,11 @@ export const CBTTestEngine: React.FC = () => {
 
   // Initialize: restore an in-progress attempt if one exists, else start fresh.
   useEffect(() => {
-    if (activeTest && !initialized) {
+    // Wait for the paper. Since migration 043 the questions arrive a moment
+    // after the test row (`test_paper()` RPC), and initialising against an
+    // empty array clamped a resumed attempt back to question 1 and started the
+    // timer while the student was still looking at a spinner.
+    if (activeTest && !initialized && safeQuestions(activeTest).length > 0) {
       const testId = activeTest.id;
       const saved = loadSaved(testId);
       if (saved && saved.responses && Object.keys(saved.responses).length > 0) {

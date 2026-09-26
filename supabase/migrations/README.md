@@ -95,4 +95,4 @@ npm run test:user-roles-db  # dashboard user-roles view
    me maujood hona chahiye. (Isi ne `questions.created_at` pakda — poora
    platform-admin question bank 500 de raha tha; migration 037 ne theek kiya.)
 
-Aaj ka baseline: **32 tables · 526 columns · 106 policies · 17 triggers · 25 functions.**
+Aaj ka baseline: **32 tables · 526 columns · 106 policies · 17 triggers · 26 functions.**

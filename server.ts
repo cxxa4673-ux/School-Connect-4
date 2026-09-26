@@ -811,6 +811,29 @@ function requireAiAuth(req: Request, res: Response, next: NextFunction): void {
 // Redis outage degrades to unmetered AI instead of killing every AI feature.
 async function claimAiBudgetMw(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
+    // The per-user DAILY TOKEN cap used to live in /api/ai/chat only, so the
+    // five analysis routes (weakness, smart-revision, study-content,
+    // progress-report, explain-question) spent tokens with no cap at all and
+    // without even counting them — a student out of chat budget just moved to
+    // another button and kept spending. The cap belongs on the same middleware
+    // every AI route already shares.
+    const capUid = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (capUid && (await aiUserOverTokenCap(capUid))) {
+      const usedTokens = await aiTokenUsedToday(capUid).catch(() => 0);
+      // Numbers, never the constant's name: the response-body guard treats an
+      // UPPER_SNAKE token inside a sentence as a credential leaking to clients.
+      const cap = AI_DAILY_TOKEN_CAP;
+      res.status(429).json({
+        error: 'Too Many Requests',
+        message:
+          `You have used ${usedTokens.toLocaleString('en-IN')} of the ${cap.toLocaleString('en-IN')} AI tokens allowed today, ` +
+          'so the tutor is paused until midnight. Shorter questions use far fewer tokens — ask the important ones first.',
+        tokensUsedToday: usedTokens,
+        tokenCap: AI_DAILY_TOKEN_CAP,
+        resetsAt: `${todayStr()}T23:59:59`,
+      });
+      return;
+    }
     if (await claimAiBudget(aiBudgetKey(req))) {
       next();
       return;
@@ -1157,16 +1180,37 @@ function todayStr(): string {
   return `${d.getFullYear()}-${m}-${day}`;
 }
 
-/** Sum of tokens used today for a user (Supabase mode). Returns 0 if unknown. */
+/**
+ * Sum of tokens used today for a user (Supabase mode). Returns 0 if unknown.
+ *
+ * The sum is computed IN the database (migration 044). Reading the rows and
+ * adding them here silently under-counted every user who made more than 1000
+ * AI calls in a day: PostgREST caps a response at `max-rows` (1000 on Supabase)
+ * and a client cannot raise it, so the cap simply stopped applying to exactly
+ * the heaviest users. The row scan stays as the fallback for a deployment that
+ * has not applied 044 yet.
+ */
 async function aiTokenUsedToday(userId: string): Promise<number> {
   const supabase = getSupabaseRest();
   if (!supabase || !userId) return 0;
+  const day = todayStr();
+  try {
+    const { data, error } = await supabase.rpc('ai_tokens_used_today', {
+      p_user_id: userId,
+      p_date: day,
+    });
+    if (!error) return Number(data) || 0;
+    // PGRST202 / 42883 = the function is not deployed on this project.
+    if (!/could not find the function|does not exist/i.test(error.message || '')) return 0;
+  } catch {
+    /* fall through to the row scan */
+  }
   try {
     const { data, error } = await supabase
       .from('ai_usage_log')
       .select('tokens_used')
       .eq('user_id', userId)
-      .eq('date', todayStr());
+      .eq('date', day);
     if (error) return 0;
     return (data || []).reduce((sum: number, r: any) => sum + (Number(r.tokens_used) || 0), 0);
   } catch {
@@ -1179,6 +1223,19 @@ async function aiUserOverTokenCap(userId: string): Promise<boolean> {
   if (!userId) return false;
   const used = await aiTokenUsedToday(userId);
   return used >= AI_DAILY_TOKEN_CAP;
+}
+
+/**
+ * Count one provider answer against the caller's daily budget.
+ *
+ * Every AI route walks `generateWithFallback()`, but only the chat route used
+ * to record what it spent — so five routes were invisible to the cap they are
+ * now subject to.
+ */
+function recordAiUsageFrom(req: Request, result: { tokens?: number } | null | undefined): void {
+  const uid = String((req as Request & { user?: { id?: string } }).user?.id || '');
+  const tokens = Number(result?.tokens || 0);
+  if (uid && tokens > 0) void recordAiTokenUsage(uid, tokens);
 }
 
 /** Record tokens used, incrementing the user's daily total. Fire-and-forget. */
@@ -8745,6 +8802,7 @@ Provide a structured JSON response with:
         label: 'weakness-analysis',
       });
       if (!result) throw new Error('no AI provider could answer');
+      recordAiUsageFrom(req, result);
 
       const parsed = parseAiJson(result.text) || {};
       res.json({
@@ -8814,6 +8872,7 @@ Output valid JSON with structure:
         label: 'smart-revision',
       });
       if (!result) throw new Error('no AI provider could answer');
+      recordAiUsageFrom(req, result);
       // Unreadable model output must not ship as a 200 with no `days` —
       // fall through to the data-derived week, labelled `local`.
       const norm = normalizeRevisionPlan(parseAiJson(result.text));
@@ -8988,6 +9047,7 @@ MIND-MAP SHAPE — build a printed chapter revision poster, not a table of conte
           label: 'study-content',
         });
         if (result) {
+          recordAiUsageFrom(req, result);
           const { cards, mindmap } = normaliseStudyContent(parseAiJson(result.text));
           if (cards.length || mindmap?.nodes.length) {
             return res.json({ ok: true, source: result.provider, want, flashcards: cards, mindmap });
@@ -9156,6 +9216,7 @@ Return valid JSON with keys:
         label: 'progress-report',
       });
       if (!result) throw new Error('no AI provider could answer');
+      recordAiUsageFrom(req, result);
       // Shape-guard (BUG-AI-1): a model reply that is not a report must not
       // reach the client as `{}` — ParentDashboard renders `.map()` over
       // keyStrengths/areasNeedingSupport and would crash. Serve the local
@@ -9256,6 +9317,7 @@ Provide JSON:
       label: 'explain-question',
     });
     if (!result) throw new Error('no AI provider could answer');
+    recordAiUsageFrom(req, result);
     const explanationNote = result.truncated ? TRUNCATION_HINT : undefined;
 
     // Shape-guard (BUG-AI-1): garbage model output falls back to the same
