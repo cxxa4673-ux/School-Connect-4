@@ -3464,7 +3464,14 @@ ALTER TABLE public.tests ADD COLUMN IF NOT EXISTS question_count integer NOT NUL
 CREATE OR REPLACE FUNCTION public.sync_test_question_count()
 RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$
 BEGIN
-  NEW.question_count := coalesce(jsonb_array_length(coalesce(NEW.questions, '[]'::jsonb)), 0);
+  -- `jsonb_array_length` ek non-array par EXCEPTION phenkta hai ("cannot get
+  -- array length of a non-array"). Agar kisi purani row me `questions` galti
+  -- se object/null/string hai, to bina is guard ke us test ka har save (aur
+  -- neeche wala backfill, yaani poori migration) fail ho jata.
+  NEW.question_count := CASE
+    WHEN jsonb_typeof(NEW.questions) = 'array' THEN jsonb_array_length(NEW.questions)
+    ELSE 0
+  END;
   RETURN NEW;
 END $$;
 
@@ -3475,8 +3482,14 @@ CREATE TRIGGER sync_test_question_count
 
 -- Purani rows ka backfill (trigger sirf nayi likhai par chalta hai).
 UPDATE public.tests
-   SET question_count = coalesce(jsonb_array_length(coalesce(questions, '[]'::jsonb)), 0)
- WHERE question_count IS DISTINCT FROM coalesce(jsonb_array_length(coalesce(questions, '[]'::jsonb)), 0);
+   SET question_count = CASE
+     WHEN jsonb_typeof(questions) = 'array' THEN jsonb_array_length(questions)
+     ELSE 0
+   END
+ WHERE question_count IS DISTINCT FROM CASE
+     WHEN jsonb_typeof(questions) = 'array' THEN jsonb_array_length(questions)
+     ELSE 0
+   END;
 
 GRANT SELECT (question_count) ON public.tests TO authenticated;
 

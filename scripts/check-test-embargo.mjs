@@ -262,6 +262,26 @@ await mustPass(
   (rows) => Number(rows[0].question_count) === 3
 );
 
+// A legacy / malformed `questions` value must not brick the table: the count
+// trigger runs on EVERY write, and `jsonb_array_length` throws on a non-array
+// ("cannot get array length of a non-array"), which would fail the save and
+// even the migration's own backfill.
+await asService();
+await mustPass(
+  'a test whose paper is not an array still saves (count falls back to 0)',
+  `INSERT INTO public.tests (id, title, institution_id, author_id, questions)
+   VALUES ('t_weird', 'Legacy row', 'inst_A', '${TEACHER}', '{}'::jsonb)
+   RETURNING question_count`,
+  (rows) => Number(rows[0].question_count) === 0
+);
+await mustPass(
+  'and a paper that is a bare string too',
+  `INSERT INTO public.tests (id, title, institution_id, author_id, questions)
+   VALUES ('t_str', 'Odd paper', 'inst_A', '${TEACHER}', '"oops"'::jsonb)
+   RETURNING question_count`,
+  (rows) => Number(rows[0].question_count) === 0
+);
+
 // The client contract that goes with all of the above.
 const ds = read('src/services/dataService.ts').split('\n').map((l) => l.replace(/\/\/.*/, '')).join('\n');
 if (/UPSERT_BLOCKED_TABLES[^=]*=\s*new Set\(\[[^\]]*'tests'/.test(ds)) {
