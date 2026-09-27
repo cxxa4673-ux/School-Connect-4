@@ -462,6 +462,16 @@ describe('9.8 — the INFO findings are addressed too', () => {
    * the same as helpful, so all of them were closed.
    */
   const read = (rel: string) => readFileSync(path.resolve(__dirname, rel), 'utf8');
+  /**
+   * Same file, with runs of whitespace collapsed.
+   *
+   * These checks look for SENTENCES the UI shows the user, but JSX wraps them
+   * across lines — so `/… cannot be edited here/` stopped matching the moment
+   * the paragraph reflowed, even though the copy was right there on screen.
+   * A guard that fails on a line break is a false alarm, which is as bad as no
+   * guard at all. Use this for prose; keep `read()` for code shape.
+   */
+  const readProse = (rel: string) => read(rel).replace(/\s+/g, ' ');
 
   it('every data-gated disabled control explains why it is disabled', () => {
     const bm = read('../../components/bookmarks/BookmarksView.tsx');
@@ -512,7 +522,7 @@ describe('9.8 — the INFO findings are addressed too', () => {
   });
 
   it('the profile modal says why the email is not an editable field', () => {
-    const modal = read('../../components/modals/ProfileModal.tsx');
+    const modal = readProse('../../components/modals/ProfileModal.tsx');
     expect(modal, 'the reason is stated, not left silent').toMatch(
       /email is your sign-in identifier, so it cannot be edited here/i
     );

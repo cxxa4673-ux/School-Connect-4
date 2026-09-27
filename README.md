@@ -321,6 +321,7 @@ npm run check:chat          # chat schema + Realtime
 npm run test:store-db       # Book Store schema + RLS money/rating rules (real Postgres)
 npm run test:parent-link-db # parent<->child link columns cannot be self-granted
 npm run test:embargo-db     # a scheduled paper cannot be read before its time
+npm run audit:teacher       # full teacher-account audit suite (~13 min, findings JSON)
 npm run preview:ai-formatting
 ```
 
