@@ -102,6 +102,10 @@ CREATE POLICY "test_delete_scoped" ON public.tests FOR DELETE
 DROP POLICY IF EXISTS "question_update_staff" ON public.questions;
 DROP POLICY IF EXISTS "question_delete_auth" ON public.questions;
 DROP POLICY IF EXISTS "question_delete_staff" ON public.questions;
+-- Apne hi naam bhi drop karo, warna dobara run karne par
+-- `42710: policy "question_update_scoped" ... already exists` aata hai.
+DROP POLICY IF EXISTS "question_update_scoped" ON public.questions;
+DROP POLICY IF EXISTS "question_delete_scoped" ON public.questions;
 
 CREATE POLICY "question_update_scoped" ON public.questions FOR UPDATE
   TO authenticated

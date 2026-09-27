@@ -1,0 +1,116 @@
+# ============================================================================
+# ⚠️  ISE ACTIVE KARNE KE LIYE EK KADAM BAKI HAI
+#
+#     git mv .github/ci.workflow.yml .github/workflows/ci.yml
+#     git commit -m "ci: enable the guard pipeline" && git push
+#
+# (Ye file yahan is liye padi hai kyunki jis GitHub App ne ise banaya usko
+#  `workflows` permission nahi hai — wo `.github/workflows/` me kuch likh hi
+#  nahi sakta. Content bilkul taiyar hai, sirf jagah badalni hai.)
+#
+# SAATH HI: `.github/workflows/npm-publish.yml` hatana chahiye. Wo release par
+# `npm publish` karti hai, par ye package `"private": true` hai — matlab wo job
+# hamesha fail hogi. Uska `npm test` wala kaam ab neeche wali CI karti hai.
+# ============================================================================
+
+# ============================================================================
+# CI — har push aur har PR par repo ke apne guards chalte hain.
+#
+# WHY THIS FILE EXISTS
+# --------------------
+# Is repo me pehle se achhe guards likhe hain (tsc, 2000+ vitest tests, schema
+# drift audit, setup-SQL sync check, real-Postgres migration tests) — par unhe
+# chalane wala koi nahi tha. `.github/workflows/npm-publish.yml` sirf release
+# par chalti thi, isliye:
+#
+#   * Book Store ki 4 tables + 9 columns hafton tak `supabase/migrations/` se
+#     missing rahin (sirf dashboard_setup.sql me thin) aur kisi ko pata nahi
+#     chala — `npm run check:schema` red tha, par kabhi chala hi nahi.
+#   * migration 029 "idempotent" claim karti thi par dobara chalane par
+#     42710 se marti thi.
+#
+# Ab har push/PR par ye sab automatic hai. Jobs jaan-bujh kar alag hain taaki
+# failure ek nazar me samajh aaye: "schema red hai" vs "tests red hain".
+# ============================================================================
+
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  # Manually bhi chala sakte ho (Actions tab -> Run workflow).
+  workflow_dispatch:
+
+# Ek hi branch par naya push aaye to purana run cancel — CI minutes bachte hain.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # --------------------------------------------------------------------------
+  # Sabse tez job pehle: type-check + production build.
+  # --------------------------------------------------------------------------
+  build:
+    name: Type-check + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: tsc --noEmit
+        run: npm run lint
+      - name: Production build (vite + esbuild)
+        run: npm run build
+
+  # --------------------------------------------------------------------------
+  # Database guards. Inhe alag rakha hai kyunki ye seconds me chalte hain aur
+  # inka red hona hamesha "deploy mat karo" matlab rakhta hai.
+  # --------------------------------------------------------------------------
+  schema:
+    name: DB schema guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Frontend <-> DB drift, setup coverage, and both SQL paths applied
+        run: npm run check:schema
+
+      - name: Preparation records migrations (real PostgreSQL)
+        run: npm run test:preparation-db
+
+      - name: Dashboard user-roles migration (real PostgreSQL)
+        run: npm run test:user-roles-db
+
+      - name: Book Store schema + RLS money rules (real PostgreSQL)
+        run: npm run test:store-db
+
+  # --------------------------------------------------------------------------
+  # Poora unit/component suite (~13 min). Sabse aakhir me kyunki sabse lamba.
+  # --------------------------------------------------------------------------
+  test:
+    name: Unit + component tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test

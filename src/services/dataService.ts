@@ -22,6 +22,7 @@ import { beginWrite } from '../lib/writeStatus';
 import { getStorageMode } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
 import { Question, UserRole, ChatChannel, ChatMessage } from '../types';
+import { parseLockedUntil } from '../lib/testEmbargo';
 
 /** Collection keys in the client map to Supabase table names. */
 export const TABLE_MAP = {
@@ -65,6 +66,11 @@ export const TABLE_MAP = {
  */
 const READ_VIEW_MAP: Partial<Record<CollectionKey, string>> = {
   questions: 'questions_safe',
+  // Migration 043 revoked SELECT on `tests.questions` (the paper selection), so
+  // a scheduled mock cannot be read days early. `tests_readable` is the same
+  // row without that one column — every list, card and dashboard keeps working,
+  // and the paper itself comes from the `test_paper()` RPC when it opens.
+  tests: 'tests_readable',
 };
 
 export type CollectionKey = keyof typeof TABLE_MAP;
@@ -173,13 +179,24 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   currentUser: [
     'id', 'name', 'email', 'role', 'accountType', 'schoolConnectId', 'avatar',
     'targetExam', 'standardClass', 'institutionId', 'institutionName',
-    'linkedChildIds', 'bio', 'qualifications', 'rating', 'totalRatings',
+    'bio', 'qualifications', 'rating', 'totalRatings',
     'bloodGroup', 'phone', 'city', 'createdAt', 'enrolledBatches',
     'subject', 'subjects', 'experience', 'department', 'designation',
     'availability', 'attemptYear', 'attemptStatus', 'relationship', 'notificationPrefs',
-    'purchasedItems', 'sentChildRequests', 'incomingChildRequests',
-    // Institution↔student approval flows (mirrors the child-link columns).
-    'sentInstitutionRequest', 'incomingInstitutionInvites',
+    'purchasedItems',
+    // Deliberately NOT here — every affiliation column is owned by a
+    // service-role API and guarded in the database:
+    //   `sentInstitutionRequest` / `incomingInstitutionInvites`
+    //        -> institution approval API, trigger `guard_institution_affiliation`
+    //   `linkedChildIds` / `sentChildRequests` / `incomingChildRequests`
+    //        -> parent-link API, trigger `guard_child_link_columns` (039)
+    // `linked_child_ids` is the ONLY thing standing between a parent account
+    // and a child's data (policies `attempt_select_parent` /
+    // `syllabus_select_parent`), and the client used to send it with every
+    // profile save — so a browser could grant itself any student's SC-ID and
+    // read their scorecards (reproduced on a real engine; see
+    // scripts/check-parent-link-guard.mjs). The client still READS all five;
+    // the truth arrives with the next profile load / "Refresh link status".
   ],
   tests: [
     'id', 'title', 'durationMinutes', 'totalMarks', 'targetExam', 'testType',
@@ -316,6 +333,66 @@ function toSnake(key: string): string {
 /** snake_case → camelCase. e.g. `school_connect_id` → `schoolConnectId`. */
 function toCamel(key: string): string {
   return key.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
+}
+
+// ---------------------------------------------------------------------------
+// Which column identifies a row
+// ---------------------------------------------------------------------------
+/**
+ * Every table here is keyed by `id` — except `store_content`, whose PRIMARY KEY
+ * is `item_id` and which has NO `id` column at all (one private file URL per
+ * marketplace item; a second key would let the same item have two URLs).
+ *
+ * This used to be hard-coded as `'id'` in three places, so every write to
+ * `store_content` was rejected by Postgres with
+ * `42703: column "id" does not exist` — the ON CONFLICT target does not exist.
+ * In practice: a teacher published a PAID book, `saveItemContent()` returned
+ * false, and the buyer who paid could never open the file (the listing URL is
+ * deliberately empty for paid material — that is the whole point of the private
+ * table). It was invisible until now because the table itself was missing from
+ * `supabase/migrations/` (fixed in 035), so the call never got as far as a real
+ * ON CONFLICT.
+ *
+ * Keys are app-side field names; `rowKeyColumn()` converts to the DB column.
+ */
+const ROW_KEY_FIELD: Partial<Record<CollectionKey, string>> = {
+  storeContent: 'itemId',
+};
+
+/**
+ * Collections a signed-in client may INSERT but never UPDATE.
+ *
+ * The three Book Store tables are written by the buyer/seller and then owned by
+ * the backend: `store_orders` may only be moved to `paid` by the server routes
+ * (gateway verify / seller settle), `store_reviews` and `store_payouts` have an
+ * INSERT policy and no UPDATE policy at all.
+ *
+ * The client re-sends the WHOLE list on every save, so from the second write
+ * onwards the batch carried rows that already exist. `ON CONFLICT DO UPDATE`
+ * then hit the missing UPDATE policy and PostgreSQL rejected the entire
+ * statement with `new row violates row-level security policy` — the buyer's
+ * second purchase (and every review after the first) only survived because the
+ * bisect path re-sent the rest one by one, at the cost of a real failure being
+ * recorded and a "sync issue" shown for a store that was actually fine.
+ *
+ * `ignoreDuplicates` turns those writes into `ON CONFLICT DO NOTHING`, which
+ * needs no UPDATE privilege: new rows land, existing rows are left to the
+ * backend that owns them.
+ */
+const INSERT_ONLY_COLLECTIONS: ReadonlySet<CollectionKey> = new Set([
+  'storeOrders',
+  'storeReviews',
+  'storePayouts',
+]);
+
+/** App-side field that identifies a row of this collection (default `id`). */
+function rowKeyField(collection: CollectionKey): string {
+  return ROW_KEY_FIELD[collection] || 'id';
+}
+
+/** DB column that identifies a row of this collection (default `id`). */
+function rowKeyColumn(collection: CollectionKey): string {
+  return toSnake(rowKeyField(collection));
 }
 
 /** Convert an app collection row into a DB-safe snake_case object. */
@@ -456,6 +533,10 @@ function rowToDb<RowType extends Record<string, unknown>>(
     // Request queues are service-owned. A stale open tab must never upsert
     // an old queue over another user's decision.
     if (collection === 'currentUser' && ['sentInstitutionRequest', 'incomingInstitutionInvites'].includes(key)) continue;
+    // Same rule for the parent↔child queues and the roster they gate: the
+    // parent-link API owns them, and `linked_child_ids` decides whether this
+    // account may read a child's attempts at all.
+    if (collection === 'currentUser' && ['linkedChildIds', 'sentChildRequests', 'incomingChildRequests'].includes(key)) continue;
     if (collection === 'currentUser' && row.role === 'student' && ['institutionId', 'institutionName', 'enrolledBatches'].includes(key)) continue;
     if (collection === 'institution' && ['joinRequests', 'pendingInvites'].includes(key)) continue;
     const snake = toSnake(key);
@@ -643,7 +724,11 @@ const QUARANTINE_MAX_ROWS = 200;
  * question bank is not, and 800 PATCHes per edit is worse than an honest
  * "this collection is too large to sync from the browser".
  */
-const UPSERT_BLOCKED_TABLES: ReadonlySet<string> = new Set(['profiles', 'questions']);
+// `tests` joined this list with migration 043: `ON CONFLICT DO UPDATE` reads
+// every column it writes, and `tests.questions` is no longer SELECT-able by the
+// client — so the whole statement would fail with 42501 even for the teacher
+// who owns the paper. UPDATE-then-INSERT needs no read at all.
+const UPSERT_BLOCKED_TABLES: ReadonlySet<string> = new Set(['profiles', 'questions', 'tests']);
 
 /**
  * Tables DISCOVERED at runtime to reject `ON CONFLICT`.
@@ -740,12 +825,15 @@ const ROW_BY_ROW_MAX_ROWS = 50;
 async function writeRowWithoutUpsert(
   table: string,
   row: Record<string, unknown>,
-  supabase: NonNullable<ReturnType<typeof getSupabase>>
+  supabase: NonNullable<ReturnType<typeof getSupabase>>,
+  // DB column that identifies the row — `id` everywhere except store_content
+  // (see ROW_KEY_FIELD).
+  keyColumn = 'id'
 ): Promise<{ ok: true } | { ok: false; error: string; grant: boolean }> {
   // Nothing to write (every column was filtered out) — not an error.
   if (Object.keys(row).length === 0) return { ok: true };
 
-  const id = row.id;
+  const id = row[keyColumn];
   // No key to match on → a plain INSERT is the only statement that can work.
   if (typeof id !== 'string' && typeof id !== 'number') {
     const { error } = await supabase.from(table).insert(row, { defaultToNull: false });
@@ -756,12 +844,12 @@ async function writeRowWithoutUpsert(
   // Never rewrite the column we match on (and `profiles.role` is trigger-locked
   // anyway — migration 016 silently restores it for non-service-role callers).
   const patch = { ...row };
-  delete patch.id;
+  delete patch[keyColumn];
 
   const updated = await supabase
     .from(table)
     .update(patch, { count: 'exact' })
-    .eq('id', id);
+    .eq(keyColumn, id);
 
   if (updated.error) {
     return {
@@ -795,7 +883,8 @@ async function writeRowWithoutUpsert(
 async function writeRowsWithoutUpsert(
   table: string,
   payload: Record<string, unknown>[],
-  supabase: NonNullable<ReturnType<typeof getSupabase>>
+  supabase: NonNullable<ReturnType<typeof getSupabase>>,
+  keyColumn = 'id'
 ): Promise<
   | { ok: true }
   | { ok: false; error: string; rowLevel: false; failed?: { id: string; error: string }[] }
@@ -815,7 +904,7 @@ async function writeRowsWithoutUpsert(
 
   const failed: { id: string; error: string }[] = [];
   for (const row of payload) {
-    const outcome = await writeRowWithoutUpsert(table, row, supabase);
+    const outcome = await writeRowWithoutUpsert(table, row, supabase, keyColumn);
     if (outcome.ok) continue;
     if (outcome.grant) {
       // Whole-table problem: report it, let the caller decide, do not keep going.
@@ -827,7 +916,7 @@ async function writeRowsWithoutUpsert(
       // re-sends the whole batch.
       return { ok: false, error: outcome.error, rowLevel: false };
     }
-    failed.push({ id: String(row.id ?? ''), error: outcome.error });
+    failed.push({ id: String(row[keyColumn] ?? ''), error: outcome.error });
   }
   if (failed.length === 0) return { ok: true };
   return { ok: false, error: failed[0].error, rowLevel: false, failed };
@@ -844,6 +933,7 @@ async function writeRowsOnce<RowType extends Record<string, unknown>>(
   | { ok: false; error: string; rowLevel: boolean; failed?: { id: string; error: string }[] }
 > {
   const MAX_COLUMN_RETRIES = 8;
+  const keyColumn = rowKeyColumn(collection);
   // One retry per unknown column, bounded so a pathological schema can never
   // loop. Each retry rewrites the payload through `rowToDb`, which now skips
   // every column the live database has told us it does not have.
@@ -855,7 +945,7 @@ async function writeRowsOnce<RowType extends Record<string, unknown>>(
       // Column-restricted tables can never take an `ON CONFLICT` from a client
       // (see UPSERT_BLOCKED_TABLES) — write them row-by-row instead.
       if (tableBlocksUpsert(table)) {
-        const outcome = await writeRowsWithoutUpsert(table, payload, supabase);
+        const outcome = await writeRowsWithoutUpsert(table, payload, supabase, keyColumn);
         if (outcome.ok) return { ok: true };
         // Same "the deployed schema is behind this client" retry as below: one
         // row already told us a column does not exist, so drop it and re-send.
@@ -875,7 +965,12 @@ async function writeRowsOnce<RowType extends Record<string, unknown>>(
       }
 
       const { error } = await supabase.from(table).upsert(payload, {
-        onConflict: 'id',
+        // `id` for every collection except store_content, whose PK is item_id
+        // and which has no id column at all (see ROW_KEY_FIELD).
+        onConflict: keyColumn,
+        // DO NOTHING instead of DO UPDATE where the client is only allowed to
+        // insert (see INSERT_ONLY_COLLECTIONS).
+        ignoreDuplicates: INSERT_ONLY_COLLECTIONS.has(collection),
         // PostgREST fills JSON keys missing from some rows of a bulk upsert
         // with NULL; `missing=default` makes it use the column DEFAULT
         // instead. Without this, a row that legitimately omitted a
@@ -963,6 +1058,9 @@ async function upsertWithIsolation<RowType extends Record<string, unknown>>(
   supabase: NonNullable<ReturnType<typeof getSupabase>>,
   table: string
 ): Promise<Isolated<RowType>> {
+  // App-side rows are camelCase, so identity lives under the camel key
+  // (`itemId` for storeContent, `id` everywhere else).
+  const keyField = rowKeyField(collection);
   const first = await writeRowsOnce(collection, rows, supabase, table);
   if (first.ok) return { ok: true, failed: [], landed: rows };
 
@@ -974,7 +1072,7 @@ async function upsertWithIsolation<RowType extends Record<string, unknown>>(
       ok: false,
       error: first.error,
       failed: first.failed,
-      landed: rows.filter((row) => !refused.has(String(row.id ?? ''))),
+      landed: rows.filter((row) => !refused.has(String(row[keyField] ?? ''))),
     };
   }
 
@@ -984,7 +1082,7 @@ async function upsertWithIsolation<RowType extends Record<string, unknown>>(
     // A single row that failed on its own is already isolated by definition.
     const failed =
       first.rowLevel && rows.length === 1
-        ? [{ id: String(rows[0].id ?? ''), error: first.error }]
+        ? [{ id: String(rows[0][keyField] ?? ''), error: first.error }]
         : [];
     return { ok: false, error: first.error, failed, landed: [] };
   }
@@ -1018,15 +1116,17 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
   // on. `complete('error')` below never crashes the UI; it just marks the write
   // as failed for the tracked collections.
   const tracked = collection === 'currentUser' || collection === 'institution';
+  const keyField = rowKeyField(collection);
+  const rowKey = (row: Record<string, unknown>) => String(row[keyField] ?? '');
   const pending = new Map<string, (status: 'synced' | 'error') => void>();
   if (tracked) {
-    for (const row of rows) pending.set(String(row.id), beginWrite(`${collection}:${row.id}`));
+    for (const row of rows) pending.set(rowKey(row), beginWrite(`${collection}:${rowKey(row)}`));
   }
   /** Resolve one row's acknowledgement exactly once. */
   const ack = (row: RowType, status: 'synced' | 'error') => {
-    const done = pending.get(String(row.id));
+    const done = pending.get(rowKey(row));
     if (done) {
-      pending.delete(String(row.id));
+      pending.delete(rowKey(row));
       done(status);
     }
   };
@@ -1073,8 +1173,8 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
   console.warn(`[dataService] Upsert to ${table} rejected:`, outcome.error);
   recordCollectionError(table, outcome.error || `Upsert to ${table} was rejected.`);
   if (tracked) {
-    const landed = new Set(outcome.landed.map((row) => String(row.id)));
-    rows.forEach((row) => ack(row, landed.has(String(row.id)) ? 'synced' : 'error'));
+    const landed = new Set(outcome.landed.map((row) => rowKey(row)));
+    rows.forEach((row) => ack(row, landed.has(rowKey(row)) ? 'synced' : 'error'));
   }
   return {
     ok: false,
@@ -1388,7 +1488,7 @@ export async function deleteRow(collection: CollectionKey, rowId: string): Promi
 
   const table = TABLE_MAP[collection];
   try {
-    await supabase.from(table).delete().eq('id', rowId);
+    await supabase.from(table).delete().eq(rowKeyColumn(collection), rowId);
   } catch (err) {
     console.warn(`[dataService] Delete from ${table} failed:`, err);
   }
@@ -1435,7 +1535,10 @@ export async function softDeleteRow(collection: CollectionKey, rowId: string): P
   if (!SOFT_DELETE_TABLES.has(table)) return;
 
   try {
-    await supabase.from(table).update({ deleted_at: new Date().toISOString() }).eq('id', rowId);
+    await supabase
+      .from(table)
+      .update({ deleted_at: new Date().toISOString() })
+      .eq(rowKeyColumn(collection), rowId);
   } catch (err) {
     console.warn(`[dataService] Soft delete on ${table} failed:`, err);
   }
@@ -1616,4 +1719,47 @@ export async function writePreparationRows(rows: import('../lib/preparation').Pr
   }
   clearCollectionError('preparation_records');
   return {ok:true,rows:data.map(r => dbToRow<import('../lib/preparation').PrepRecord>(r))};
+}
+
+/**
+ * The paper of one test (`tests.questions`), fetched the only way a browser
+ * can since migration 043: through `test_paper()`.
+ *
+ * The column itself is not readable by the client, so a scheduled mock cannot
+ * be pulled out of the API before it opens. The RPC applies the same
+ * visibility rule as the row policy and then the embargo, so the three
+ * outcomes are: the paper, `locked` (with the instant it opens), or `denied`.
+ */
+export type TestPaperResult =
+  | { ok: true; questions: Record<string, unknown>[] }
+  | { ok: false; reason: 'locked'; opensAt: number | null; message: string }
+  | { ok: false; reason: 'denied' | 'unavailable'; message: string };
+
+export async function fetchTestPaper(testId: string): Promise<TestPaperResult> {
+  const supabase = getSupabase();
+  if (getStorageMode() !== 'supabase' || !supabase) {
+    return { ok: false, reason: 'unavailable', message: 'No backend configured.' };
+  }
+  const id = String(testId || '').trim();
+  if (!id) return { ok: false, reason: 'unavailable', message: 'A test id is required.' };
+
+  const { data, error } = await supabase.rpc('test_paper', { p_test_id: id });
+  if (error) {
+    const lockedUntil = parseLockedUntil(error.message);
+    if (lockedUntil !== null) {
+      return {
+        ok: false,
+        reason: 'locked',
+        opensAt: lockedUntil,
+        message: `This paper opens on ${new Date(lockedUntil).toLocaleString()}.`,
+      };
+    }
+    if (/not_allowed|not_signed_in|permission denied/i.test(error.message || '')) {
+      return { ok: false, reason: 'denied', message: 'You do not have access to this paper.' };
+    }
+    // A deployment without migration 043 answers "function does not exist" —
+    // the caller falls back to whatever copy it already holds.
+    return { ok: false, reason: 'unavailable', message: error.message || 'Paper unavailable.' };
+  }
+  return { ok: true, questions: Array.isArray(data) ? (data as Record<string, unknown>[]) : [] };
 }

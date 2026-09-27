@@ -65,6 +65,29 @@ describe('approval-gated institution links', () => {
     expect(f.student.sent_institution_request.status).toBe('rejected');
     expect((await f.call('request', 'student', { institutionCode: 'SC-INS-1234' })).ok).toBe(true);
   });
+  /**
+   * `sent_institution_request` is a guarded column: the DB trigger
+   * `guard_institution_affiliation` refuses ANY browser write that changes it.
+   * So "Dismiss" on a declined request needed a server action — without one the
+   * notice came back on the next reload, and the client profile (null) now
+   * disagreed with the row (rejected request), which made every later profile
+   * save fail with 'Use institution approval API'.
+   */
+  it('dismiss clears a declined notice, but never a pending request', async () => {
+    const f = fixture();
+    expect((await f.call('dismiss', 'student')).message).toBe('Nothing to dismiss.');
+
+    const r = await f.call('request', 'student', { institutionCode: 'SC-INS-1234' });
+    expect((await f.call('dismiss', 'student')).ok).toBe(false);
+    expect(f.student.sent_institution_request.id).toBe(r.request.id);
+
+    await f.call('respond', 'admin', { requestId: r.request.id, accept: false });
+    expect(f.student.sent_institution_request.status).toBe('rejected');
+    expect((await f.call('dismiss', 'admin')).ok).toBe(false);
+    expect((await f.call('dismiss', 'student')).ok).toBe(true);
+    expect(f.student.sent_institution_request).toBeNull();
+  });
+
   it('invite waits for the student, and approval cancels a sent request', async () => {
     const f = fixture(); await f.call('request', 'student', { institutionCode: 'SC-INS-1234' });
     const r = await f.call('invite', 'admin', { studentCode: 'SC-STU-1234', invite: { batchId: 'b1' } });

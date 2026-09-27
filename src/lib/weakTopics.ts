@@ -16,6 +16,7 @@ import type { ChapterKnowledge } from '../data/chapterKnowledge';
 import type { Question, SubjectName, TestAttempt } from '../types';
 import { findChapterKnowledge, normalizeChapterKey } from './chapterContent';
 import type { WrongAnswer } from './revisionContent';
+import { mulberry32, shuffled } from './shuffle';
 
 const SUBJECTS: readonly string[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 
@@ -231,17 +232,6 @@ export const weakDeckName = (w: WeakTopic): string => `Weak · ${w.chapter}`.sli
 /* Booster test                                                         */
 /* ------------------------------------------------------------------ */
 
-const mulberry32 = (seed: number) => {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-};
-
 const chapterKeys = (w: WeakTopic, knowledge: ChapterKnowledge[]): string[] => {
   const k = w.knowledgeId ? knowledge.find((x) => x.id === w.knowledgeId) : undefined;
   const names = k ? [k.chapter, ...(k.aliases || [])] : [w.chapter];
@@ -285,14 +275,7 @@ export function pickBoosterQuestions(questions: Question[], weak: WeakTopic[], k
   const perTopic = Math.max(1, Math.min(opts.perTopic ?? 5, 25));
   const max = Math.max(1, Math.min(opts.max ?? 15, 60));
   const rand = mulberry32(opts.seed ?? 1);
-  const shuffle = <T,>(arr: T[]): T[] => {
-    const out = arr.slice();
-    for (let i = out.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(rand() * (i + 1));
-      [out[i], out[j]] = [out[j], out[i]];
-    }
-    return out;
-  };
+  const shuffle = <T,>(arr: T[]): T[] => shuffled(arr, rand);
   const pool = questions.filter((q) => q && q.examType === opts.exam && q.questionText);
   const seen = new Set<string>();
   const buckets = weak.map((w) => {

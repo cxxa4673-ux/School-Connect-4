@@ -13,7 +13,7 @@ import { notificationService } from '../../services/notificationService';
 import { localDayKey } from '../../lib/activity';
 
 export const DailyChallenges: React.FC = () => {
-  const { dailyGoals, testAttempts } = useApp();
+  const { dailyGoals, testAttempts, currentUser } = useApp();
 
   const data = useMemo(() => {
     const goalsDoneToday = todaysGoals(dailyGoals).filter((g) => g.isDone).length;
@@ -43,8 +43,9 @@ export const DailyChallenges: React.FC = () => {
       return run;
     })();
 
-    return evaluateChallenges({ goalsDoneToday, testsToday, bestAccuracyToday, streakDays });
-  }, [dailyGoals, testAttempts]);
+    // userId: XP/coins are this account's, not the device's.
+    return evaluateChallenges({ userId: currentUser?.id, goalsDoneToday, testsToday, bestAccuracyToday, streakDays });
+  }, [dailyGoals, testAttempts, currentUser?.id]);
 
   const completedCount = data.challenges.filter((c) => c.isCompleted).length;
 

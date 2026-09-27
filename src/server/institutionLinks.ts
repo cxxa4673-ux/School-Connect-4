@@ -8,7 +8,7 @@ export function registerInstitutionLinks(app: Express, auth: any, limiter: any, 
   const array = (x: any): any[] => Array.isArray(x) ? x : [];
   const linked = (p: any) => p.institution_id && p.institution_id !== 'indep';
   const mask = (email: string) => email ? email.replace(/^(.).*(@.*)$/, '$1***$2') : undefined;
-  for (const action of ['lookup', 'request', 'respond', 'invite', 'invite-respond', 'cancel', 'withdraw', 'refresh']) {
+  for (const action of ['lookup', 'request', 'respond', 'invite', 'invite-respond', 'cancel', 'withdraw', 'refresh', 'dismiss']) {
     app.post(`/api/institution-link/${action}`, auth, limiter, async (req: Request, res) => {
       try {
         const db = getDb();
@@ -46,6 +46,30 @@ export function registerInstitutionLinks(app: Express, auth: any, limiter: any, 
           institutionStudentCount: array(inst.enrolled_students).length } : {};
         if (action === 'lookup') return inst ? res.json({ ok: true, message: `Found: ${inst.name}`, ...preview }) : fail('No institution found with that code.');
         if (action === 'refresh') return res.json({ ok: true, message: 'Status refreshed.', profile: caller, institution: inst });
+
+        /**
+         * Student clears the "your request was declined" notice.
+         *
+         * This needs a server action because `sent_institution_request` is
+         * guarded: `guard_institution_affiliation` rejects any browser write
+         * that changes it, and the client (correctly) never sends the column.
+         * So the Dismiss button only cleared the copy in memory — nothing in
+         * the database changed and the "your request was declined" notice was
+         * back on the very next reload, for good. Only a FINISHED request can
+         * be dismissed; a pending one must go through `cancel`, which also
+         * cleans the institution's inbox.
+         */
+        if (action === 'dismiss') {
+          if (caller.role !== 'student') return fail('Only the student can dismiss this notice.');
+          const notice = caller.sent_institution_request;
+          if (!notice) return res.json({ ok: true, message: 'Nothing to dismiss.' });
+          if (pending(notice)) return fail('This request is still pending — cancel it instead.');
+          const { error: dismissError } = await db.rpc('apply_institution_link_changes', {
+            changes: [{ table: 'profiles', row: caller, patch: { sent_institution_request: null } }],
+          });
+          if (dismissError) throw dismissError;
+          return res.json({ ok: true, message: 'Notice dismissed.' });
+        }
 
         // Accumulate updates; the service-only RPC commits all mirrors atomically.
         const changes: { table: string; row: any; patch: any }[] = [];

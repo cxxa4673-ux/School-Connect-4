@@ -1008,8 +1008,14 @@ CREATE TABLE IF NOT EXISTS marketplace_items (
   url text
 );
 
+-- ============================================================================
+-- FILE: 034_library_store_metadata.sql
+-- ============================================================================
 -- Library (2026-09-24): class -> subject -> chapter browse + school scoping.
 -- Purani rows chalti rahengi (sab nullable, default global audience).
+-- Ye block yahan (marketplace_items ki table ke saath) rehta hai taaki ek fresh
+-- project ko sab kuch ek hi pass me mil jaye; migration file alag se maujood hai
+-- pehle se deploy ho chuke projects ke liye.
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS subject text;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS description text;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS topics jsonb;
@@ -1027,6 +1033,14 @@ ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS total_ratings integer DEF
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS store_visible boolean DEFAULT false;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS approval_status text DEFAULT 'draft';
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS seller_id text;
+
+-- Store catalog / Library / seller panel lookups (migration 034).
+CREATE INDEX IF NOT EXISTS idx_marketplace_store_visible
+  ON marketplace_items (store_visible, approval_status);
+CREATE INDEX IF NOT EXISTS idx_marketplace_school
+  ON marketplace_items (school_id, class_level);
+CREATE INDEX IF NOT EXISTS idx_marketplace_seller
+  ON marketplace_items (seller_id);
 
 ALTER TABLE marketplace_items ENABLE ROW LEVEL SECURITY;
 
@@ -5237,6 +5251,132 @@ $$;
 
 
 -- ============================================================================
+-- FILE: 026_institution_faculty_roster.sql
+-- ============================================================================
+-- `institution_profile.teachers` only ever held bare IDs, so an admin who
+-- onboarded a teacher by School-Connect ID saw an empty Faculty tab. This
+-- mirrors `enrolled_students` (migration 015) for staff.
+ALTER TABLE institution_profile
+  ADD COLUMN IF NOT EXISTS enrolled_teachers jsonb DEFAULT '[]';
+
+COMMENT ON COLUMN institution_profile.enrolled_teachers IS
+  'Verified faculty roster rows written by the admin "Add Faculty" flow: [{teacherId, teacherName, subject, qualifications, experience, avatar, addedAt}].';
+
+
+-- ============================================================================
+-- FILE: 028_parent_syllabus_mirror.sql
+-- ============================================================================
+-- Migration 016 (H5) gave parents SELECT on their linked children's
+-- `test_attempts`, but `student_syllabus_records` stayed owner-only
+-- (`ssr_select_own`). So a parent's "Live Syllabus" query ALWAYS came back
+-- empty and the UI papered over it with the parent's OWN curriculum copy.
+-- Writes stay owner-only — a parent can never edit a child's tracker.
+DROP POLICY IF EXISTS "ssr_select_parent" ON student_syllabus_records;
+CREATE POLICY "ssr_select_parent" ON student_syllabus_records FOR SELECT
+  TO authenticated
+  USING (
+    EXISTS (
+      SELECT 1 FROM profiles p
+      WHERE p.id = (select auth.uid())::text
+        AND p.role = 'parent'
+        AND (
+          student_syllabus_records.school_connect_id = ANY (p.linked_child_ids)
+          OR student_syllabus_records.student_id IN (
+            SELECT c.id FROM profiles c WHERE c.school_connect_id = ANY (p.linked_child_ids)
+          )
+        )
+    )
+  );
+
+
+-- ============================================================================
+-- FILE: 029_restrict_exam_class_options.sql
+-- ============================================================================
+-- `exam_options` / `class_options` are GLOBAL reference tables. Migration 006
+-- left them writable by ANY authenticated user, so a signed-in student could
+-- open `?view=institution-settings` and delete "JEE Main" for EVERY account.
+-- Writes are now institution_admin only; SELECT stays open to everyone so the
+-- dropdowns keep working. The role check goes through a SECURITY DEFINER
+-- helper (same pattern as 018's `get_my_profile()`) to avoid re-entering the
+-- RLS-protected `profiles` policies from inside a policy.
+CREATE OR REPLACE FUNCTION public.is_institution_admin()
+RETURNS boolean
+LANGUAGE sql
+SECURITY DEFINER
+STABLE
+SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1
+      FROM public.profiles p
+     WHERE p.id = (SELECT auth.uid())::text
+       AND p.role = 'institution_admin'
+  );
+$$;
+
+REVOKE ALL ON FUNCTION public.is_institution_admin() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.is_institution_admin() FROM anon;
+GRANT EXECUTE ON FUNCTION public.is_institution_admin() TO authenticated;
+
+-- exam_options — anyone may read, only an institution admin may write.
+-- The `_staff` policies from 022 are dropped too: RLS policies are OR-ed, so
+-- leaving them in place would keep every teacher able to delete a global exam
+-- (the exact thing this file exists to stop), and only the institution
+-- dashboard (admin-only route) ever writes these tables.
+DROP POLICY IF EXISTS "eo_insert_auth" ON exam_options;
+DROP POLICY IF EXISTS "eo_update_auth" ON exam_options;
+DROP POLICY IF EXISTS "eo_delete_auth" ON exam_options;
+DROP POLICY IF EXISTS "eo_insert_staff" ON exam_options;
+DROP POLICY IF EXISTS "eo_update_staff" ON exam_options;
+DROP POLICY IF EXISTS "eo_delete_staff" ON exam_options;
+
+DROP POLICY IF EXISTS "eo_insert_admin" ON exam_options;
+CREATE POLICY "eo_insert_admin" ON exam_options
+  FOR INSERT TO authenticated
+  WITH CHECK (public.is_institution_admin());
+
+DROP POLICY IF EXISTS "eo_update_admin" ON exam_options;
+CREATE POLICY "eo_update_admin" ON exam_options
+  FOR UPDATE TO authenticated
+  USING (public.is_institution_admin())
+  WITH CHECK (public.is_institution_admin());
+
+DROP POLICY IF EXISTS "eo_delete_admin" ON exam_options;
+CREATE POLICY "eo_delete_admin" ON exam_options
+  FOR DELETE TO authenticated
+  USING (public.is_institution_admin());
+
+-- class_options — same rule
+DROP POLICY IF EXISTS "co_insert_auth" ON class_options;
+DROP POLICY IF EXISTS "co_update_auth" ON class_options;
+DROP POLICY IF EXISTS "co_delete_auth" ON class_options;
+DROP POLICY IF EXISTS "co_insert_staff" ON class_options;
+DROP POLICY IF EXISTS "co_update_staff" ON class_options;
+DROP POLICY IF EXISTS "co_delete_staff" ON class_options;
+
+DROP POLICY IF EXISTS "co_insert_admin" ON class_options;
+CREATE POLICY "co_insert_admin" ON class_options
+  FOR INSERT TO authenticated
+  WITH CHECK (public.is_institution_admin());
+
+DROP POLICY IF EXISTS "co_update_admin" ON class_options;
+CREATE POLICY "co_update_admin" ON class_options
+  FOR UPDATE TO authenticated
+  USING (public.is_institution_admin())
+  WITH CHECK (public.is_institution_admin());
+
+DROP POLICY IF EXISTS "co_delete_admin" ON class_options;
+CREATE POLICY "co_delete_admin" ON class_options
+  FOR DELETE TO authenticated
+  USING (public.is_institution_admin());
+
+COMMENT ON TABLE exam_options IS
+  'Global target-exam catalogue. Readable by every authenticated user; writable only by institution_admin (migration 029).';
+COMMENT ON TABLE class_options IS
+  'Global class/standard catalogue. Readable by every authenticated user; writable only by institution_admin (migration 029).';
+
+
+-- ============================================================================
 -- FILE: 20260919090000_chat_membership_lockdown.sql
 -- ============================================================================
 -- A sender id alone is not permission to inject into a guessed channel id.
@@ -5285,7 +5425,10 @@ CREATE POLICY "message_update_own" ON public.chat_messages
   );
 
 
--- 20260919100000: atomic study-group membership and lookup indexes.
+-- ============================================================================
+-- FILE: 20260919100000_join_study_group.sql
+-- ============================================================================
+-- Atomic study-group membership and lookup indexes.
 -- Joining cannot be an upsert: INSERT is owner-only and UPDATE requires
 -- existing membership. Atomically add only the caller; never trust a supplied
 -- roster, owner id, name or role. Also update an already-created group chat.
@@ -5398,6 +5541,11 @@ CREATE POLICY "test_delete_scoped" ON public.tests FOR DELETE
 DROP POLICY IF EXISTS "question_update_staff" ON public.questions;
 DROP POLICY IF EXISTS "question_delete_auth" ON public.questions;
 DROP POLICY IF EXISTS "question_delete_staff" ON public.questions;
+
+-- Apne hi naam bhi drop karo, warna setup dobara chalane par
+-- `42710: policy "question_update_scoped" ... already exists` aata hai.
+DROP POLICY IF EXISTS "question_update_scoped" ON public.questions;
+DROP POLICY IF EXISTS "question_delete_scoped" ON public.questions;
 
 CREATE POLICY "question_update_scoped" ON public.questions FOR UPDATE
   TO authenticated
@@ -5774,8 +5922,10 @@ NOTIFY pgrst, 'reload schema';
 -- --------------------------------------------------------------------------
 
 
--- ===========================================================================
--- INSTITUTE DISCOVERY (migration 032)
+-- ============================================================================
+-- FILE: 032_institute_discovery.sql
+-- ============================================================================
+-- INSTITUTE DISCOVERY
 --   1. institution_profile: admin-curated public-listing columns
 --   2. join_requests + institution_reviews — server-only tables (RLS on,
 --      NO client policies; every read/write goes through server routes on
@@ -5945,9 +6095,10 @@ CREATE TRIGGER guard_institution_affiliation BEFORE INSERT OR UPDATE ON public.i
 -- Optional attempt status is distinct from the existing target exam year.
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS attempt_status text;
 
--- ===========================================================================
--- PLATFORM CONTENT (migration 033) — real marketplace + official content
--- ===========================================================================
+-- ============================================================================
+-- FILE: 033_platform_content.sql
+-- ============================================================================
+-- Real marketplace + official content (audience scoping, official/featured).
 ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS description text DEFAULT '';
 ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS topics jsonb DEFAULT '[]';
 ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS sections jsonb DEFAULT '[]';
@@ -6012,8 +6163,9 @@ ALTER TABLE public.preparation_records
 NOTIFY pgrst, 'reload schema';
 
 -- ============================================================================
--- BOOK STORE (2026-09-24) — koi bhi teacher/admin apni book bech sake
+-- FILE: 035_book_store.sql
 -- ============================================================================
+-- BOOK STORE (2026-09-24) — koi bhi teacher/admin apni book bech sake
 -- Design: paisa hamesha integer "paise" me (₹299 = 29900). Order → entitlement
 -- (student ko access) → review (sirf kharidne wala rating de sakta hai) →
 -- payout (seller ki earning, platform commission ke baad).
@@ -6296,3 +6448,623 @@ CREATE POLICY "sp_insert_own" ON store_payouts FOR INSERT
       0
     )
   );
+
+-- ============================================================================
+-- FILE: 037_questions_created_at.sql
+-- ============================================================================
+-- `questions.created_at` — the column the platform-admin question bank API has
+-- always read (`.order('created_at')` on every fallback attempt), but which no
+-- migration ever created. Without it that route answered 500 for everyone.
+-- Idempotent: ADD COLUMN IF NOT EXISTS + NULL-only backfill + IF NOT EXISTS index.
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS created_at timestamptz DEFAULT now();
+
+UPDATE questions
+   SET created_at = COALESCE(updated_at, now())
+ WHERE created_at IS NULL;
+
+CREATE INDEX IF NOT EXISTS idx_questions_created_at ON questions(created_at DESC);
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 038_store_order_money_columns_locked.sql
+-- ============================================================================
+-- Order ke paise wale columns browser se badle na ja sakein. 035 ka payout
+-- pehra (claim <= asli kamai) bekaar tha kyunki seller apne hi order ka
+-- `seller_earning_paise` update kar sakta tha. RLS row chunti hai, column
+-- nahi — isliye column-level GRANT (wahi tareeka jo 004 `questions` par
+-- istemal karti hai). service_role (server routes) par koi rok nahi.
+REVOKE UPDATE ON public.store_orders FROM authenticated;
+GRANT UPDATE (status, gateway, gateway_payment_id, updated_at)
+  ON public.store_orders TO authenticated;
+
+REVOKE UPDATE ON public.store_reviews FROM authenticated;
+REVOKE UPDATE ON public.store_payouts FROM authenticated;
+
+GRANT ALL ON public.store_orders, public.store_reviews, public.store_payouts
+  TO service_role;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 039_parent_link_columns_locked.sql
+-- ============================================================================
+-- Parent↔child link columns ko browser se badalna band.
+--
+-- PROBLEM (privilege escalation, browser console se pahunch me):
+--   `profiles.linked_child_ids` hi woh ekloata gate hai jiske bharose parent
+--   apne bachche ka data padh pata hai --
+--     * policy "attempt_select_parent"  (test_attempts)
+--     * policy "syllabus_select_parent" (student_syllabus_records)
+--   aur profile ki apni row par client ko UPDATE ka haq hai (policy
+--   "profile_update_own"). Matlab: koi bhi parent account bana kar apni hi row
+--   me `linked_child_ids = {SC-STU-1234}` likh de, aur us student ke saare
+--   test attempts + syllabus records padh le. App khud yeh column har profile
+--   save me bhejti thi, to yeh koi theoretical baat nahi thi.
+--
+--   Isi tarah `sent_child_requests` / `incoming_child_requests`: server
+--   (/api/parent-link/*) inhe service-role se likhta hai, par client apni
+--   poori profile bhejte waqt inhe stale/farzi copy se overwrite kar deta tha
+--   -- student ke paas "ghost request" reh jata tha (parent ne cancel kiya to
+--   sirf parent ki taraf se hata) aur accept hone ke baad bhi parent ka purana
+--   `linked_child_ids` link ko chup-chaap mita sakta tha.
+--
+-- FIX: institution wale `guard_institution_affiliation` ka hi pattern --
+-- teeno columns sirf service_role (parent-link API) badal sakta hai. Naye
+-- profile INSERT me bhi yeh khali hone chahiye, warna delete+reinsert se wahi
+-- escalation wapas aa jata.
+--
+-- Client side: `WRITABLE_COLUMNS.currentUser` se yeh teeno hata diye gaye hain,
+-- isliye normal profile save (naam, avatar, target exam...) pehle jaisa chalta
+-- rahega -- woh in columns ko chhoota hi nahi.
+--
+-- Idempotent. Baar-baar chalana safe hai.
+
+CREATE OR REPLACE FUNCTION public.guard_child_link_columns()
+RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$
+DECLARE empty_ids boolean;
+BEGIN
+  -- Server (service-role key) aur DB owner par koi rok nahi: parent-link
+  -- endpoints wahin se dono profile rows likhte hain.
+  IF auth.role() = 'service_role' OR current_user IN ('postgres', 'supabase_admin') THEN
+    RETURN NEW;
+  END IF;
+
+  IF TG_OP = 'INSERT' THEN
+    empty_ids := coalesce(array_length(NEW.linked_child_ids, 1), 0) = 0;
+    IF NOT empty_ids
+       OR coalesce(NEW.sent_child_requests, '[]'::jsonb) <> '[]'::jsonb
+       OR coalesce(NEW.incoming_child_requests, '[]'::jsonb) <> '[]'::jsonb THEN
+      RAISE EXCEPTION 'Use parent link API';
+    END IF;
+  ELSE
+    IF NEW.linked_child_ids IS DISTINCT FROM OLD.linked_child_ids
+       OR NEW.sent_child_requests IS DISTINCT FROM OLD.sent_child_requests
+       OR NEW.incoming_child_requests IS DISTINCT FROM OLD.incoming_child_requests THEN
+      RAISE EXCEPTION 'Use parent link API';
+    END IF;
+  END IF;
+
+  RETURN NEW;
+END $$;
+
+DROP TRIGGER IF EXISTS guard_child_link_columns ON public.profiles;
+CREATE TRIGGER guard_child_link_columns
+  BEFORE INSERT OR UPDATE ON public.profiles
+  FOR EACH ROW EXECUTE FUNCTION public.guard_child_link_columns();
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 040_item_rating_aggregate_locked.sql
+-- ============================================================================
+-- Book Store ki star-rating browser se likhi na ja sake.
+--
+-- PROBLEM:
+--   `marketplace_items.rating` aur `.total_ratings` review trigger
+--   (`sc_sync_item_rating` / `trg_store_reviews_sync`) se bante hain -- yaani
+--   sirf asli `store_reviews` rows se. Lekin seller ko apni hi item row par
+--   UPDATE ka haq hai (policy `item_write_own` / 035), aur RLS row chunti hai,
+--   column nahi. To seller console se seedha
+--       UPDATE marketplace_items SET rating = 5, total_ratings = 120 ...
+--   chala kar ek bhi review ke bina "4.9★ (120 ratings)" chipka sakta tha --
+--   ek paid book par yeh seedha kharidaar ke saath dhokha hai. (Asli engine
+--   par verify kiya gaya: yeh UPDATE accept ho raha tha.)
+--
+--   Non-malicious roop bhi utna hi asli hai: app har item save me `rating` /
+--   `totalRatings` bhejti hai, isliye teacher ka sirf title badalna bhi purani
+--   (stale) local value se asli aggregate ko overwrite kar deta tha.
+--
+-- FIX:
+--   BEFORE INSERT OR UPDATE trigger jo non-service-role writes me in dono
+--   columns ko chup-chaap wapas asli value par pin kar deta hai (naye row par
+--   0). Chup-chaap isliye -- exception phenkne se poora item save toot jata,
+--   aur client in columns ko bhejna band nahi karega. Wahi pattern
+--   `guard_channel_members` pehle se use karta hai.
+--
+--   `sc_sync_item_rating` SECURITY DEFINER hai (owner = postgres), isliye asli
+--   review-sync is pehre se nahi rukta. service_role (server routes) bhi azaad.
+--
+-- Idempotent. Baar-baar chalana safe hai.
+
+CREATE OR REPLACE FUNCTION public.lock_item_rating_aggregate()
+RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$
+BEGIN
+  IF auth.role() = 'service_role' OR current_user IN ('postgres', 'supabase_admin') THEN
+    RETURN NEW;
+  END IF;
+
+  IF TG_OP = 'INSERT' THEN
+    -- Nayi item ki rating hamesha 0 se shuru hoti hai; reviews hi use badlenge.
+    NEW.rating := 0;
+    NEW.total_ratings := 0;
+  ELSE
+    NEW.rating := OLD.rating;
+    NEW.total_ratings := OLD.total_ratings;
+  END IF;
+
+  RETURN NEW;
+END $$;
+
+DROP TRIGGER IF EXISTS lock_item_rating_aggregate ON public.marketplace_items;
+CREATE TRIGGER lock_item_rating_aggregate
+  BEFORE INSERT OR UPDATE ON public.marketplace_items
+  FOR EACH ROW EXECUTE FUNCTION public.lock_item_rating_aggregate();
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 041_store_order_amount_integrity.sql
+-- ============================================================================
+-- Order ki rakam aur uska fee-split browser se gadha na ja sake.
+--
+-- PROBLEM 1 — buyer khud order ki rakam aur split likh raha tha.
+--   `so_insert_buyer` (035) sirf yeh dekhti thi ki buyer apna hi order bana
+--   raha hai aur status 'paid' na ho. Paise ke teen columns par koi rok nahi
+--   thi, isliye browser console se yeh teeno chal jate the (asli engine par
+--   verify kiya):
+--       amount 29900, platform_fee 0,   seller_earning 29900   -- platform fee gayab
+--       amount 29900, platform_fee 0,   seller_earning 299000  -- kamai 10 guna
+--       amount -100,  platform_fee 0,   seller_earning -100    -- negative order
+--   Seller apne order ka status 'paid' kar sakta hai (offline settle), aur
+--   payout ki limit "paid orders ki seller_earning" se banti hai -- yaani
+--   yeh gadhi hui kamai seedha payout claim me badal jati thi.
+--
+-- PROBLEM 2 — `sc_price_paise()` ka naam paise kehta tha, lauta rupaye raha tha.
+--   Purana version sirf non-digit hata deta tha: '₹299' -> 299 (jabki asli
+--   299 rupaye = 29900 paise). App dono jagah (src/types.store.ts
+--   `parsePriceToPaise`, src/server/paymentRoutes.ts `priceToPaise`) x100
+--   karti hai. Ab tak yeh farq chhupa raha kyunki function sirf "free hai ya
+--   nahi" ke liye use hota tha (0 dono me 0), par is migration ko asli keemat
+--   chahiye -- aur agla banda ise kisi aur jagah use karta to 100 guna kam
+--   paisa charge hota.
+--
+-- FIX
+--   a) `sc_price_paise` ab TS wale parser ka hubahu jodidar hai
+--      (digits + dashamlav -> numeric -> x100, kachra -> 0).
+--   b) `so_insert_buyer` me paise ke rules: non-negative, fee + earning =
+--      amount, aur amount = item ki listed keemat.
+--   c) Table-level CHECK (NOT VALID, taki purani rows deploy na roke) --
+--      seller/offline settle ke raste bhi split ko tod na sakein.
+--
+-- Idempotent. Baar-baar chalana safe hai.
+
+-- a0) Platform commission ek hi jagah se: TS ka `PLATFORM_FEE_PCT`
+--     (src/types.store.ts) aur yeh function hamesha barabar hone chahiye --
+--     `scripts/check-store-migrations.mjs` dono ko padh kar milata hai. Iske
+--     bina buyer fee = 0 bhej kar platform ka poora commission seller ko gift
+--     kar sakta tha (split ka jod to phir bhi sahi rehta tha).
+CREATE OR REPLACE FUNCTION sc_platform_fee_pct() RETURNS integer
+LANGUAGE sql IMMUTABLE AS $$ SELECT 15 $$;
+
+-- a) Rupaye label -> asli paise.
+CREATE OR REPLACE FUNCTION sc_price_paise(p text) RETURNS integer
+LANGUAGE sql IMMUTABLE AS $$
+  WITH parsed AS (
+    SELECT
+      lower(btrim(coalesce(p, ''))) AS raw,
+      regexp_replace(lower(btrim(coalesce(p, ''))), '[^0-9.]', '', 'g') AS digits
+  )
+  SELECT CASE
+    WHEN raw IN ('', 'free', '0') THEN 0
+    -- '1.2.3' jaisa kachra: TS me Number() NaN deta hai, yahan 0.
+    WHEN digits !~ '^[0-9]*\.?[0-9]+$' THEN 0
+    WHEN digits::numeric <= 0 THEN 0
+    ELSE LEAST(round(digits::numeric * 100), 2147483647)::integer
+  END
+  FROM parsed;
+$$;
+
+-- b) Buyer ka insert: apna order, asli keemat, seedha split.
+DROP POLICY IF EXISTS "so_insert_buyer" ON store_orders;
+CREATE POLICY "so_insert_buyer" ON store_orders FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    buyer_id = auth.uid()::text
+    -- Paise kabhi negative nahi, aur platform fee + seller ki kamai
+    -- hamesha poori rakam ke barabar.
+    AND amount_paise >= 0
+    AND platform_fee_paise >= 0
+    AND seller_earning_paise >= 0
+    AND platform_fee_paise + seller_earning_paise = amount_paise
+    -- ...aur fee wahi jo app leti hai (round(amount * pct / 100)) --
+    -- warna buyer fee 0 bhej kar platform ka commission seller ko de deta.
+    AND platform_fee_paise = round(amount_paise * sc_platform_fee_pct() / 100.0)
+    -- Rakam wahi jo item par likhi hai (free item = 0).
+    AND amount_paise = COALESCE(
+      (SELECT sc_price_paise(m.price) FROM marketplace_items m WHERE m.id = item_id),
+      0
+    )
+    AND (
+      status IN ('pending', 'created')
+      -- 'paid' sirf tab jab item waqai free hai (amount upar pin ho chuka).
+      OR (status = 'paid' AND amount_paise = 0)
+    )
+  );
+
+-- c) Wahi ganit table par bhi, har raste ke liye. NOT VALID: purani rows
+--    check nahi hotin (deploy kabhi fail na ho), nayi/badli hui rows hoti hain.
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'store_orders_money_split_chk'
+      AND conrelid = 'public.store_orders'::regclass
+  ) THEN
+    ALTER TABLE public.store_orders
+      ADD CONSTRAINT store_orders_money_split_chk
+      CHECK (
+        amount_paise >= 0
+        AND platform_fee_paise >= 0
+        AND seller_earning_paise >= 0
+        AND platform_fee_paise + seller_earning_paise = amount_paise
+      ) NOT VALID;
+  END IF;
+END $$;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 042_profile_directory_signed_in_only.sql
+-- ============================================================================
+-- Student directory ab sirf signed-in logon ko dikhega, internet ko nahi.
+--
+-- PROBLEM:
+--   `profile_select_dir` policy `USING (true)` ke saath **anon** aur
+--   authenticated dono ko di gayi thi, aur `profiles` par anon ke paas
+--   column-level SELECT grants the:
+--       id, name, role, school_connect_id, avatar, standard_class,
+--       institution_id, institution_name, linked_child_ids
+--   anon key browser bundle me hoti hai (hona bhi chahiye), matlab bina login
+--   kiye koi bhi seedha
+--       GET /rest/v1/profiles?select=name,school_connect_id,standard_class,institution_name
+--   maar kar poori directory utha sakta tha: har bachche ka naam, class,
+--   school aur uska School-Connect ID. Yeh ID hi parent-link / friend-request
+--   / institute-invite ka capability code hai, aur `linked_child_ids` to yeh
+--   bhi bata deta tha ki kaunsa parent kis bachche se juda hai. Ek K-12 app ke
+--   liye yeh public listing nahi honi chahiye.
+--
+--   Client ka koi bhi flow anon ke roop me profiles nahi padhta --
+--   classmate/teacher directory, SC-ID lookup aur khud ki preferences, teeno
+--   sign-in ke baad chalte hain. Public institute directory server route
+--   (/api/institutions/public) se aati hai, jo service role use karta hai.
+--
+-- FIX:
+--   * `profile_select_dir` ab sirf `authenticated` ke liye.
+--   * anon se `profiles` ka SELECT poora REVOKE (column grants bhi).
+--   Signed-in users ke liye kuch nahi badla -- wahi narrow column set.
+--
+-- Idempotent. Baar-baar chalana safe hai.
+
+DROP POLICY IF EXISTS "profile_select_dir" ON profiles;
+CREATE POLICY "profile_select_dir" ON profiles FOR SELECT
+  TO authenticated
+  USING (true);
+
+-- Column grants: anon ke saare SELECT haq wapas, authenticated ke wahi purane.
+REVOKE SELECT ON public.profiles FROM anon;
+GRANT SELECT (
+  id, name, role, school_connect_id, avatar, standard_class,
+  institution_id, institution_name, linked_child_ids
+) ON public.profiles TO authenticated;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 043_test_paper_embargo.sql
+-- ============================================================================
+-- Scheduled paper ab apne time se pehle kisi student ko nahi milega.
+--
+-- PROBLEM:
+--   Teacher `scheduled_at` set karta hai (Sunday 10:00), par woh sirf dikhane
+--   aur sort karne ke liye tha:
+--     * test row bante hi poori institution ko dikh jata tha,
+--     * `tests.questions` (paper ka asli selection, answers pehle se scrub)
+--       usi row me hota tha, yaani `GET /rest/v1/tests?select=questions` se
+--       koi bhi student itwar se pehle poora paper padh leta tha,
+--     * app me start karne par bhi koi time gate nahi tha.
+--   (Question ka TEXT bank ka content hai -- wo secret nahi. Secret yeh hai ki
+--    paper me kaun se sawaal chune gaye hain, yaani `tests.questions`.)
+--
+-- FIX (teen hisse):
+--   1. `tests.questions` column par se client ka SELECT haq wapas. Baaki har
+--      column pehle jaisa padha ja sakta hai (list, title, schedule, marks).
+--   2. `public.tests_readable` view (security_invoker) -- wahi table, bina
+--      `questions` ke. Client ki list isi se aati hai, isliye `select('*')`
+--      ab bhi chalta hai (yahi pattern `questions_safe` ka hai).
+--   3. `public.test_paper(test_id)` RPC (SECURITY DEFINER) -- paper tabhi
+--      deta hai jab caller us test ko dekh sakta ho AUR
+--         scheduled_at NULL ho, ya beet chuka ho,
+--         ya caller khud author / teacher / institution_admin ho (preview).
+--      Warna `paper_locked` / `not_allowed` raise karta hai. Server ka
+--      scoring (service role) pehle jaisa chalta hai.
+--
+-- Client side: `READ_VIEW_MAP.tests = tests_readable`, test start karte waqt
+-- paper RPC se aata hai, aur UI par lock + countdown (src/lib/testEmbargo.ts).
+--
+-- Idempotent. Baar-baar chalana safe hai.
+
+-- ---------------------------------------------------------------------------
+-- 1. Column-level lock: sab kuch padho, paper mat padho.
+-- ---------------------------------------------------------------------------
+REVOKE SELECT ON public.tests FROM anon, authenticated;
+GRANT SELECT (
+  id, title, duration_minutes, total_marks, target_exam, test_type, subject,
+  chapter, year, instructions, author_name, difficulty, attempts_count,
+  avg_score, created_at, deleted_at, updated_at, created_by, updated_by,
+  author_id, institution_id, is_public, marks_per_question, negative_marks,
+  series_title, scheduled_at
+) ON public.tests TO authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 1b. Sawaalon ki GINTI paper ka hissa nahi hai -- card use dikhata hai
+--     ("Questions 30"), aur ab jab paper column client se chhup gaya hai to
+--     ginti alag column me chahiye. Trigger hi ise bharta hai, client nahi.
+-- ---------------------------------------------------------------------------
+ALTER TABLE public.tests ADD COLUMN IF NOT EXISTS question_count integer NOT NULL DEFAULT 0;
+
+CREATE OR REPLACE FUNCTION public.sync_test_question_count()
+RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$
+BEGIN
+  -- `jsonb_array_length` ek non-array par EXCEPTION phenkta hai ("cannot get
+  -- array length of a non-array"). Agar kisi purani row me `questions` galti
+  -- se object/null/string hai, to bina is guard ke us test ka har save (aur
+  -- neeche wala backfill, yaani poori migration) fail ho jata.
+  NEW.question_count := CASE
+    WHEN jsonb_typeof(NEW.questions) = 'array' THEN jsonb_array_length(NEW.questions)
+    ELSE 0
+  END;
+  RETURN NEW;
+END $$;
+
+DROP TRIGGER IF EXISTS sync_test_question_count ON public.tests;
+CREATE TRIGGER sync_test_question_count
+  BEFORE INSERT OR UPDATE ON public.tests
+  FOR EACH ROW EXECUTE FUNCTION public.sync_test_question_count();
+
+-- Purani rows ka backfill (trigger sirf nayi likhai par chalta hai).
+UPDATE public.tests
+   SET question_count = CASE
+     WHEN jsonb_typeof(questions) = 'array' THEN jsonb_array_length(questions)
+     ELSE 0
+   END
+ WHERE question_count IS DISTINCT FROM CASE
+     WHEN jsonb_typeof(questions) = 'array' THEN jsonb_array_length(questions)
+     ELSE 0
+   END;
+
+GRANT SELECT (question_count) ON public.tests TO authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 2. Wildcard-friendly read surface (client `select('*')`).
+--    security_invoker: view apne aap me koi haq nahi deta -- RLS aur column
+--    grants dono caller ke hi lagte hain.
+-- ---------------------------------------------------------------------------
+DROP VIEW IF EXISTS public.tests_readable;
+CREATE VIEW public.tests_readable
+WITH (security_invoker = true)
+AS
+SELECT
+  id, title, duration_minutes, total_marks, target_exam, test_type, subject,
+  chapter, year, instructions, author_name, difficulty, attempts_count,
+  avg_score, created_at, deleted_at, updated_at, created_by, updated_by,
+  author_id, institution_id, is_public, marks_per_question, negative_marks,
+  series_title, scheduled_at, question_count
+FROM public.tests;
+
+REVOKE ALL ON public.tests_readable FROM anon;
+GRANT SELECT ON public.tests_readable TO authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 3. Paper sirf RPC se, aur sirf time aane par.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.test_paper(p_test_id text)
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  t public.tests%ROWTYPE;
+  caller_id text := (select auth.uid())::text;
+  caller_role text;
+  caller_institution text;
+BEGIN
+  IF caller_id IS NULL OR caller_id = '' THEN
+    RAISE EXCEPTION 'not_signed_in' USING ERRCODE = '42501';
+  END IF;
+
+  SELECT * INTO t FROM public.tests WHERE id = p_test_id AND deleted_at IS NULL;
+  IF NOT FOUND THEN
+    RETURN NULL;
+  END IF;
+
+  SELECT role, institution_id INTO caller_role, caller_institution
+    FROM public.profiles WHERE id = caller_id;
+
+  -- Wahi visibility jo policy `test_select_scoped` me hai.
+  IF NOT (
+    coalesce(t.is_public, false)
+    OR t.author_id = caller_id
+    OR (t.institution_id IS NOT NULL AND t.institution_id = caller_institution)
+  ) THEN
+    RAISE EXCEPTION 'not_allowed' USING ERRCODE = '42501';
+  END IF;
+
+  -- Embargo: sirf student par lagta hai, paper banane walon par nahi.
+  IF t.scheduled_at IS NOT NULL
+     AND t.scheduled_at > now()
+     AND t.author_id IS DISTINCT FROM caller_id
+     AND coalesce(caller_role, 'student') NOT IN ('teacher', 'institution_admin') THEN
+    RAISE EXCEPTION 'paper_locked_until %', to_char(t.scheduled_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')
+      USING ERRCODE = '42501';
+  END IF;
+
+  RETURN coalesce(t.questions, '[]'::jsonb);
+END $$;
+
+REVOKE ALL ON FUNCTION public.test_paper(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.test_paper(text) TO authenticated, service_role;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 044_ai_tokens_used_today.sql
+-- ============================================================================
+-- Daily AI token cap ab poore din ka hisaab ginta hai, sirf pehli 1000 rows ka
+-- nahi.
+--
+-- PROBLEM:
+--   `ai_usage_log` append-only hai (migration 012 UPDATE mana karti hai), yaani
+--   har AI call ki ek row. Server cap check karne ke liye rows ko padh kar khud
+--   jodta tha:
+--       from('ai_usage_log').select('tokens_used').eq(...)   -> reduce(sum)
+--   PostgREST har response par max-rows (Supabase par 1000) lagata hai, aur
+--   client se ise badhaya nahi ja sakta. Matlab jis user ne aaj 1000 se zyada
+--   AI call ki (chhoti-chhoti calls: explain, revision, flashcards…), uska
+--   total chup-chaap kat kar aata tha — cap us din ke liye bekaar ho jata.
+--
+-- FIX:
+--   Ginti database me hi ho. SECURITY DEFINER isliye ki `ai_usage_log` par
+--   client ko SELECT nahi hai (aur hona bhi nahi chahiye) -- yeh function sirf
+--   service_role (server) chalata hai.
+--   Din ka key server hi bhejta hai (`todayStr()` server-local hai, aur rows
+--   bhi usi se likhi jati hain) -- warna UTC/local ka farq aadhi raat ke aas
+--   paas galat jawab deta.
+--
+-- Idempotent. Baar-baar chalana safe hai.
+
+CREATE OR REPLACE FUNCTION public.ai_tokens_used_today(p_user_id text, p_date text)
+RETURNS integer
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT coalesce(sum(coalesce(tokens_used, 0)), 0)::integer
+    FROM public.ai_usage_log
+   WHERE user_id = p_user_id
+     AND date = p_date;
+$$;
+
+REVOKE ALL ON FUNCTION public.ai_tokens_used_today(text, text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.ai_tokens_used_today(text, text) TO service_role;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 045_public_tests_after_embargo.sql
+-- ============================================================================
+-- 043 ki apni regression: signed-out (anon) public test browsing tut gaya tha.
+--
+-- KYA HUA:
+--   043 ne `tests` ka table-level SELECT anon + authenticated dono se hata kar
+--   sirf `authenticated` ko baaki columns wapas diye, aur `tests_readable` bhi
+--   sirf authenticated ko. Par `tests` par ek anon policy pehle se hai --
+--   `anon_select_tests_public` (public, non-institution papers) -- jiske
+--   bharose server ka public route (`/api/tests/:id`, anon key wali deployment)
+--   aur public browsing chalti hai. Grant hatte hi wo "permission denied for
+--   table tests" dene lagi.
+--
+-- FIX:
+--   1. anon ko wahi non-paper columns wapas (paper column ab bhi kisi ko nahi).
+--   2. `tests_readable` anon ko bhi (view security_invoker hai, to uske andar
+--      bhi wahi policy + column grants lagti hain -- yaani anon ko sirf public
+--      papers hi dikhenge).
+--   3. `test_paper()` ab anon ko bhi jawab deta hai, par sirf tab jab paper
+--      PUBLIC ho, kisi institution ka na ho, aur uska schedule aa chuka ho.
+--      (Signed-in logon ke liye niyam bilkul wahi hai jo 043 me tha.)
+--
+-- Idempotent. Baar-baar chalana safe hai.
+
+GRANT SELECT (
+  id, title, duration_minutes, total_marks, target_exam, test_type, subject,
+  chapter, year, instructions, author_name, difficulty, attempts_count,
+  avg_score, created_at, deleted_at, updated_at, created_by, updated_by,
+  author_id, institution_id, is_public, marks_per_question, negative_marks,
+  series_title, scheduled_at, question_count
+) ON public.tests TO anon;
+
+GRANT SELECT ON public.tests_readable TO anon;
+
+CREATE OR REPLACE FUNCTION public.test_paper(p_test_id text)
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  t public.tests%ROWTYPE;
+  caller_id text := (select auth.uid())::text;
+  caller_role text;
+  caller_institution text;
+  is_staff boolean := false;
+BEGIN
+  SELECT * INTO t FROM public.tests WHERE id = p_test_id AND deleted_at IS NULL;
+  IF NOT FOUND THEN
+    RETURN NULL;
+  END IF;
+
+  IF caller_id IS NULL OR caller_id = '' THEN
+    -- Signed-out: sirf sach much public paper, aur sirf time ke baad.
+    IF NOT (coalesce(t.is_public, false) AND t.institution_id IS NULL) THEN
+      RAISE EXCEPTION 'not_allowed' USING ERRCODE = '42501';
+    END IF;
+    IF t.scheduled_at IS NOT NULL AND t.scheduled_at > now() THEN
+      RAISE EXCEPTION 'paper_locked_until %', to_char(t.scheduled_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')
+        USING ERRCODE = '42501';
+    END IF;
+    RETURN coalesce(t.questions, '[]'::jsonb);
+  END IF;
+
+  SELECT role, institution_id INTO caller_role, caller_institution
+    FROM public.profiles WHERE id = caller_id;
+  is_staff := coalesce(caller_role, 'student') IN ('teacher', 'institution_admin');
+
+  -- Wahi visibility jo policy `test_select_scoped` me hai.
+  IF NOT (
+    coalesce(t.is_public, false)
+    OR t.author_id = caller_id
+    OR (t.institution_id IS NOT NULL AND t.institution_id = caller_institution)
+  ) THEN
+    RAISE EXCEPTION 'not_allowed' USING ERRCODE = '42501';
+  END IF;
+
+  -- Embargo: sirf student par lagta hai, paper banane walon par nahi.
+  IF t.scheduled_at IS NOT NULL
+     AND t.scheduled_at > now()
+     AND t.author_id IS DISTINCT FROM caller_id
+     AND NOT is_staff THEN
+    RAISE EXCEPTION 'paper_locked_until %', to_char(t.scheduled_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')
+      USING ERRCODE = '42501';
+  END IF;
+
+  RETURN coalesce(t.questions, '[]'::jsonb);
+END $$;
+
+REVOKE ALL ON FUNCTION public.test_paper(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.test_paper(text) TO anon, authenticated, service_role;
+
+NOTIFY pgrst, 'reload schema';

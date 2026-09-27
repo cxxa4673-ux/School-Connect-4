@@ -7,6 +7,7 @@ import { serverDataPlaneAvailable } from '../../lib/config';
 import confetti from 'canvas-confetti';
 import { Clock, ChevronLeft, ChevronRight, FileText, Send, Layers } from 'lucide-react';
 import { RichText } from '../../utils/mathRenderer';
+import { embargoCountdown, embargoOpensAt, formatEmbargoTime, isTestEmbargoed } from '../../lib/testEmbargo';
 
 // Helper to read/write the in-progress test from localStorage (crash/refresh safe).
 const persistKey = (testId: string) => `sc_active_test_${testId}`;
@@ -69,7 +70,7 @@ function canScoreLocally(questions: Question[]): boolean {
 }
 
 export const CBTTestEngine: React.FC = () => {
-  const { activeTest, submitTestAttempt, currentUser, setCurrentView, childDisplayName } = useApp();
+  const { activeTest, submitTestAttempt, currentUser, setCurrentView, childDisplayName, testPaperLoading } = useApp();
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [secondsRemaining, setSecondsRemaining] = useState(0);
@@ -94,7 +95,11 @@ export const CBTTestEngine: React.FC = () => {
 
   // Initialize: restore an in-progress attempt if one exists, else start fresh.
   useEffect(() => {
-    if (activeTest && !initialized) {
+    // Wait for the paper. Since migration 043 the questions arrive a moment
+    // after the test row (`test_paper()` RPC), and initialising against an
+    // empty array clamped a resumed attempt back to question 1 and started the
+    // timer while the student was still looking at a spinner.
+    if (activeTest && !initialized && safeQuestions(activeTest).length > 0) {
       const testId = activeTest.id;
       const saved = loadSaved(testId);
       if (saved && saved.responses && Object.keys(saved.responses).length > 0) {
@@ -234,7 +239,42 @@ export const CBTTestEngine: React.FC = () => {
     );
   }
 
+  // A scheduled paper cannot be opened by a deep link either. The database
+  // refuses the paper anyway (migration 043 / `test_paper()`), so without this
+  // the student would land on an empty engine instead of a clear sentence.
+  if (isTestEmbargoed(activeTest, currentUser)) {
+    const opensAt = embargoOpensAt(activeTest);
+    return (
+      <div className="p-8 text-center space-y-4 max-w-lg mx-auto">
+        <h2 className="text-lg font-bold text-amber-300">This paper has not opened yet</h2>
+        <p className="text-xs text-slate-400 leading-relaxed">
+          “{activeTest.title}” opens {opensAt !== null ? formatEmbargoTime(opensAt) : 'later'}
+          {opensAt !== null ? ` (${embargoCountdown(opensAt)})` : ''}. Your teacher set that time —
+          the questions are not on this device until then.
+        </p>
+        <button
+          onClick={() => setCurrentView('test-series')}
+          className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
+        >
+          Back to Test Series
+        </button>
+      </div>
+    );
+  }
+
   const questions = safeQuestions(activeTest);
+
+  // The paper arrives from `test_paper()` a moment after the engine mounts
+  // (migration 043 — it is not part of the test row any more). Say "loading"
+  // for that moment instead of the hard "no questions" error below.
+  if (questions.length === 0 && testPaperLoading) {
+    return (
+      <div className="p-8 text-center space-y-3 max-w-lg mx-auto">
+        <h2 className="text-lg font-bold text-white">Loading the paper…</h2>
+        <p className="text-xs text-slate-400">Fetching “{activeTest.title}” from your institution.</p>
+      </div>
+    );
+  }
 
   // A4: a test whose questions never reached this client cannot be attempted.
   // Show why instead of dereferencing `undefined` below.

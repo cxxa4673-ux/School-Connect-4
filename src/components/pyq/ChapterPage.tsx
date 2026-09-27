@@ -12,6 +12,7 @@ import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { ownAttempts } from '../../lib/preparation';
 import { mustDoOf, structureOf } from '../../lib/pyqEnrich';
+import { shuffleInPlace } from '../../lib/shuffle';
 import {
   scopeKey,
   resetAtFor,
@@ -192,8 +193,10 @@ export const ChapterPage: React.FC<{
     const list = [...filteredQs];
     if (order === 'new') list.sort((a, b) => b.year - a.year);
     if (order === 'old') list.sort((a, b) => a.year - b.year);
-    if (order === 'random')
-      list.sort(() => Math.random() - 0.5);
+    // Fisher-Yates, not `sort(() => Math.random() - 0.5)`: that comparator is
+    // inconsistent, so the engine's sort left the same questions near the top
+    // over and over — the opposite of what "Random" is for.
+    if (order === 'random') shuffleInPlace(list);
     return list;
   }, [filteredQs, order]);
 

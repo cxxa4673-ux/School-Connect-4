@@ -48,6 +48,17 @@ let upstream: ReturnType<typeof vi.fn>;
 const KEY_ID = 'rzp_test_keyid';
 const KEY_SECRET = 'test_secret_value';
 
+/**
+ * Razorpay ka `GET /v1/payments/{id}` jawab. Verify route ab isse poochta hai
+ * ki WAQAI kitna paisa aaya — signature sirf "ye payment is order ka hai"
+ * batata hai, rakam nahi.
+ */
+const paymentLookup = (over: Record<string, unknown> = {}) =>
+  new Response(
+    JSON.stringify({ id: 'pay_1', order_id: 'order_rzp_1', amount: 29900, status: 'captured', ...over }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } },
+  );
+
 beforeAll(async () => {
   const noKeys = await startServer(() => '');
   serverWithoutKeys = noKeys.server;
@@ -171,6 +182,7 @@ describe('POST /razorpay/verify — signature check', () => {
 
   it('sahi signature par ok', async () => {
     const paymentId = 'pay_123';
+    upstream.mockResolvedValue(paymentLookup({ id: paymentId, order_id: 'order_ABC' }));
     const res = await post(`${baseWithKeys}/razorpay/verify`, {
       razorpay_order_id: 'order_ABC',
       razorpay_payment_id: paymentId,
@@ -357,6 +369,11 @@ describe('POST /store/orders/cancel', () => {
  */
 describe('POST /razorpay/verify — order server par paid karta hai', () => {
   const realFetch = globalThis.fetch;
+  /** Razorpay lookup (amount ki tasdeek) — har test apna jawab set karta hai. */
+  let razorpay: ReturnType<typeof vi.fn>;
+  beforeEach(() => {
+    razorpay = vi.fn().mockResolvedValue(paymentLookup());
+  });
   const startWithServiceKey = (callerId: string) =>
     new Promise<{ server: http.Server; base: string }>((resolve) => {
       const app = express();
@@ -379,7 +396,7 @@ describe('POST /razorpay/verify — order server par paid karta hai', () => {
                   : n === 'SUPABASE_SERVICE_ROLE_KEY'
                     ? 'svc_key'
                     : '',
-          fetchImpl: (() => undefined) as never,
+          fetchImpl: razorpay as unknown as typeof fetch,
         }),
       );
       const server = app.listen(0, '127.0.0.1', () => {
@@ -439,6 +456,7 @@ describe('POST /razorpay/verify — order server par paid karta hai', () => {
   });
 
   it('dusre student ke order par verify nahi chalta (403)', async () => {
+    razorpay.mockResolvedValue(paymentLookup({ id: 'pay_9', order_id: 'order_rzp_9', amount: 29900 }));
     stubCloud((url, init) => {
       if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
       if (url.includes('store_orders')) {
@@ -478,6 +496,122 @@ describe('POST /razorpay/verify — order server par paid karta hai', () => {
       });
       expect(res.status).toBe(400);
       expect(res.body.error).toBe('signature_mismatch');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  /**
+   * Signature ₹1 wale apne order ka bhi bilkul sahi banta hai — `/razorpay/order`
+   * amount client se leta hai. Isliye rakam ki tasdeek listing ki keemat se
+   * hoti hai (order row bhi buyer ke browser se aati hai, wo bhi bharosemand
+   * nahi).
+   */
+  it('kam paisa de kar mehngi book nahi khulti (amount_mismatch, koi PATCH nahi)', async () => {
+    razorpay.mockResolvedValue(paymentLookup({ order_id: 'order_rzp_1', amount: 100 }));
+    const calls = stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (url.includes('store_orders')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [
+            { id: 'ord-1', status: 'pending', buyer_id: 'stu-1', item_id: 'itm-1', amount_paise: 100 },
+          ],
+        };
+      }
+      if (url.includes('marketplace_items')) {
+        return { ok: true, status: 200, json: async () => [{ id: 'itm-1', price: '₹299' }] };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startWithServiceKey('stu-1');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_1',
+        razorpay_payment_id: 'pay_1',
+        razorpay_signature: signatureFor('order_rzp_1', 'pay_1'),
+        orderId: 'ord-1',
+      });
+      expect(res.status).toBe(400);
+      expect(res.body.error).toBe('amount_mismatch');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('poori keemat par order paid hota hai', async () => {
+    razorpay.mockResolvedValue(paymentLookup({ order_id: 'order_rzp_1', amount: 29900 }));
+    const calls = stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (url.includes('store_orders')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [
+            { id: 'ord-1', status: 'pending', buyer_id: 'stu-1', item_id: 'itm-1', amount_paise: 29900 },
+          ],
+        };
+      }
+      if (url.includes('marketplace_items')) {
+        return { ok: true, status: 200, json: async () => [{ id: 'itm-1', price: '₹299' }] };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startWithServiceKey('stu-1');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_1',
+        razorpay_payment_id: 'pay_1',
+        razorpay_signature: signatureFor('order_rzp_1', 'pay_1'),
+        orderId: 'ord-1',
+      });
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe('paid');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(true);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('gateway se tasdeek na ho paye to order paid nahi hota (502)', async () => {
+    razorpay.mockRejectedValue(new Error('network down'));
+    const calls = stubCloud(() => ({ ok: true, status: 200, json: async () => [] }));
+    const { server, base } = await startWithServiceKey('stu-1');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_1',
+        razorpay_payment_id: 'pay_1',
+        razorpay_signature: signatureFor('order_rzp_1', 'pay_1'),
+        orderId: 'ord-1',
+      });
+      expect(res.status).toBe(502);
+      expect(res.body.error).toBe('verification_unavailable');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('kisi aur razorpay order ka payment is order par nahi chipkta', async () => {
+    razorpay.mockResolvedValue(paymentLookup({ order_id: 'order_rzp_OTHER', amount: 29900 }));
+    const calls = stubCloud(() => ({ ok: true, status: 200, json: async () => [] }));
+    const { server, base } = await startWithServiceKey('stu-1');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_1',
+        razorpay_payment_id: 'pay_1',
+        razorpay_signature: signatureFor('order_rzp_1', 'pay_1'),
+        orderId: 'ord-1',
+      });
+      expect(res.status).toBe(400);
+      expect(res.body.error).toBe('order_mismatch');
       expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
     } finally {
       server.close();

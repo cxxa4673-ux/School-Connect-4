@@ -15,6 +15,12 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Play, Pause, RotateCcw, Settings as SettingsIcon, X, Bell, Flame } from 'lucide-react';
 import { motion } from 'motion/react';
 import { notificationService } from '../../services/notificationService';
+import {
+  POMODORO_STATS_KEY,
+  readAccountScoped,
+  writeAccountScoped,
+} from '../../lib/accountScopedStorage';
+import { useOptionalApp } from '../../context/AppContext';
 
 type Mode = 'study' | 'break' | 'long';
 
@@ -40,7 +46,7 @@ interface DayStat {
 
 const DEFAULT_SETTINGS: TimerSettings = { study: 25, break: 5, long: 15, longInterval: 4 };
 const SETTINGS_KEY = 'sc_pomodoro_settings';
-const STATS_KEY = 'sc_pomodoro_stats';
+const STATS_KEY = POMODORO_STATS_KEY;
 const NOTIFY_DISMISS_KEY = 'sc_pomodoro_notify_dismissed';
 
 const dayKey = (d = new Date()): string => {
@@ -73,9 +79,11 @@ function loadSettings(): TimerSettings {
   return DEFAULT_SETTINGS;
 }
 
-function loadStats(): Record<string, DayStat> {
+function loadStats(userId?: string): Record<string, DayStat> {
   try {
-    const raw = localStorage.getItem(STATS_KEY);
+    // Per account. These minutes feed the daily-challenge XP, so on a shared
+    // device they used to hand the next user somebody else's focus credit.
+    const raw = readAccountScoped(STATS_KEY, userId);
     if (raw) {
       const p = JSON.parse(raw) as Record<string, Partial<DayStat>>;
       if (p && typeof p === 'object') {
@@ -126,8 +134,12 @@ function playChime(): void {
 }
 
 export const StudyTimer: React.FC = () => {
+  // `useOptionalApp` (not `useApp`): the widget is also rendered in isolation
+  // by tests and by the signed-out preview, where there is no provider.
+  const app = useOptionalApp();
+  const userId = app?.currentUser?.id;
   const [settings, setSettings] = useState<TimerSettings>(loadSettings);
-  const [stats, setStats] = useState<Record<string, DayStat>>(loadStats);
+  const [stats, setStats] = useState<Record<string, DayStat>>(() => loadStats(userId));
   const [mode, setMode] = useState<Mode>('study');
   const [running, setRunning] = useState(false);
   const [remaining, setRemaining] = useState(DEFAULT_SETTINGS.study * 60);
@@ -150,12 +162,17 @@ export const StudyTimer: React.FC = () => {
     }
   }, [settings]);
   useEffect(() => {
-    try {
-      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
-    } catch {
-      /* ignore */
-    }
-  }, [stats]);
+    writeAccountScoped(STATS_KEY, userId, JSON.stringify(stats));
+  }, [stats, userId]);
+
+  // Account switch on the same device (sign out → sign in): reload the new
+  // user's own stats instead of keeping the previous one's on screen.
+  const loadedFor = useRef<string | undefined>(userId);
+  useEffect(() => {
+    if (loadedFor.current === userId) return;
+    loadedFor.current = userId;
+    setStats(loadStats(userId));
+  }, [userId]);
 
   // Reset remaining when settings change and not running
   useEffect(() => {

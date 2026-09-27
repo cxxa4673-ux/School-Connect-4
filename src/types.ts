@@ -396,6 +396,12 @@ export interface Test {
   seriesTitle?: string;
   /** Optional recommended practice date, not an access-control lock. */
   scheduledAt?: string;
+  /**
+   * How many questions the paper has. Kept by a database trigger, because the
+   * paper itself (`tests.questions`) is not readable by the client until a
+   * scheduled test opens — the card still has to say "Questions 30".
+   */
+  questionCount?: number;
   subject?: SubjectName | 'All';
   chapter?: string;
   year?: number;

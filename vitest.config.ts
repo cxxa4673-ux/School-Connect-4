@@ -22,5 +22,7 @@ export default defineConfig({
       'src/lib/__tests__/zzprobe*.test.tsx',
     ],
     globals: true,
+    // Raises Testing Library's 1s async budget for jsdom files — see the file.
+    setupFiles: ['./vitest.setup.ts'],
   },
 });

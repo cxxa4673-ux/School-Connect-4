@@ -2,7 +2,13 @@ import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
 import { StructuredSeries } from '../preparation/StructuredSeries';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Play, Search } from 'lucide-react';
+import { Lock, Play, Search } from 'lucide-react';
+import {
+  embargoCountdown,
+  embargoOpensAt,
+  formatEmbargoTime,
+  isTestEmbargoed,
+} from '../../lib/testEmbargo';
 // ✨ Animation: page fade, spring buttons, lift cards, stagger list
 import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 
@@ -10,7 +16,7 @@ export const TestSeriesList: React.FC<{
   /** 'classroom' = school-side scheduled tests; 'prep' = independent exam prep. */
   context?: 'classroom' | 'prep';
 }> = ({ context = 'classroom' }) => {
-  const { tests, startCBTTest, currentUser, currentExam, setCurrentView } = useApp();
+  const { tests, startCBTTest, currentUser, currentExam, setCurrentView, testPaperNotice, clearTestPaperNotice } = useApp();
   // NH4: a parent can open this screen via URL even though it is not in the
   // sidebar — the old Start buttons silently bounced back to the dashboard.
   const isParent = currentUser.role === 'parent';
@@ -130,6 +136,18 @@ export const TestSeriesList: React.FC<{
         </div>
       </div>
 
+      {testPaperNotice && (
+        <div
+          role="status"
+          className="flex items-start justify-between gap-3 p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-200 text-xs"
+        >
+          <span>{testPaperNotice}</span>
+          <button type="button" onClick={clearTestPaperNotice} className="font-bold text-amber-300">
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {/* Test Cards Grid — ZERO-FAKE */}
       {filteredTests.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
@@ -140,6 +158,10 @@ export const TestSeriesList: React.FC<{
       <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredTests.map((test) => {
           const isAIBooster = test.testType === 'AI Booster';
+          // A scheduled paper is announced but not openable until its time —
+          // the author and staff preview it as before (see lib/testEmbargo).
+          const locked = isTestEmbargoed(test, currentUser);
+          const opensAt = embargoOpensAt(test);
           return (
             <StaggerItem key={test.id} className="h-full">
             <AnimatedCard
@@ -175,7 +197,7 @@ export const TestSeriesList: React.FC<{
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
                   <div className="p-2 rounded bg-slate-800/80 border border-slate-700/80">
                     <span className="text-[10px] text-slate-400 block">Questions</span>
-                    <span className="font-bold text-white font-mono">{test.questions?.length || 0}</span>
+                    <span className="font-bold text-white font-mono">{test.questions?.length || test.questionCount || 0}</span>
                   </div>
                   <div className="p-2 rounded bg-slate-800/80 border border-slate-700/80">
                     <span className="text-[10px] text-slate-400 block">Time</span>
@@ -188,7 +210,19 @@ export const TestSeriesList: React.FC<{
                 </div>
 
                 {/* ✨ Animation: spring start button (hover 1.05 / tap 0.95) */}
-                {isParent ? (
+                {locked && opensAt !== null ? (
+                  <button
+                    type="button"
+                    disabled
+                    title={`This paper opens ${formatEmbargoTime(opensAt)}`}
+                    className="w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 bg-slate-800 border border-slate-700 text-slate-400 cursor-not-allowed"
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>
+                      Locked · {formatEmbargoTime(opensAt)} ({embargoCountdown(opensAt)})
+                    </span>
+                  </button>
+                ) : isParent ? (
                   <AnimatedButton
                     onClick={() => setCurrentView('parent-mirror')}
                     className="w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 shadow-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300"

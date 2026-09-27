@@ -22,6 +22,11 @@ import {
   getTodaysChallenges,
   resetDailyChallenges,
 } from '../dailyChallenges';
+import {
+  DAILY_CHALLENGES_KEY,
+  POMODORO_STATS_KEY,
+  accountScopedKey,
+} from '../accountScopedStorage';
 
 /** Pin "now" to a local wall-clock date (jsdom runs in the sandbox TZ). */
 function setNow(isoLocal: string) {
@@ -43,14 +48,14 @@ const localToday = (): string => {
  */
 function seedPomodoro(minutes: number) {
   localStorage.setItem(
-    'sc_pomodoro_stats',
+    accountScopedKey(POMODORO_STATS_KEY),
     JSON.stringify({ [localToday()]: { pomodoros: 2, minutes } })
   );
 }
 
 function seedEarlyBird(minutes: number, firstHour: number) {
   localStorage.setItem(
-    'sc_pomodoro_stats',
+    accountScopedKey(POMODORO_STATS_KEY),
     JSON.stringify({ [localToday()]: { pomodoros: 2, minutes, firstHour } })
   );
 }
@@ -122,7 +127,7 @@ describe('daily challenges — XP/coins', () => {
 
   it('survives a corrupt / partial saved state', () => {
     localStorage.setItem(
-      'sc_daily_challenges',
+      accountScopedKey(DAILY_CHALLENGES_KEY),
       JSON.stringify({ date: 'not-a-date', xp: 'lots', coins: null, completed: 7 })
     );
     setNow('2026-09-15T08:00:00');
@@ -150,10 +155,61 @@ describe('daily challenges — early bird is judged by the session, not by now',
 /** Progress value the module derives for `early_bird`, whatever the rotation. */
 function earlyBirdProgress(firstHour: number): number {
   localStorage.setItem(
-    'sc_pomodoro_stats',
+    accountScopedKey(POMODORO_STATS_KEY),
     JSON.stringify({ [localToday()]: { pomodoros: 1, minutes: 25, firstHour } })
   );
   const res = evaluateChallenges(NOTHING_DONE);
   const early = res.challenges.find((c) => c.type === 'early_bird');
   return early ? early.current : -1;
 }
+
+/**
+ * Shared device (parent + child, siblings, a coaching-lab machine): XP, coins
+ * and focus minutes lived under device-global keys, so the second account to
+ * sign in opened the dashboard on somebody else's totals and got credit for
+ * their Pomodoro sessions.
+ */
+describe('daily challenges are per account, not per device', () => {
+  it('does not show one account the other account\'s XP and focus minutes', () => {
+    setNow('2026-09-15T11:00:00');
+
+    // Student A studies 60 minutes and finishes everything.
+    localStorage.setItem(
+      accountScopedKey(POMODORO_STATS_KEY, 'user_a'),
+      JSON.stringify({ [localToday()]: { pomodoros: 3, minutes: 60, firstHour: 7 } })
+    );
+    const a = evaluateChallenges({ ...ALL_DONE, userId: 'user_a' });
+    expect(a.totalXp).toBeGreaterThan(0);
+
+    // Student B signs in on the same browser: clean slate.
+    const b = evaluateChallenges({ ...NOTHING_DONE, userId: 'user_b' });
+    expect(b.totalXp).toBe(0);
+    expect(b.totalCoins).toBe(0);
+    expect(b.challenges.every((c) => !c.isCompleted)).toBe(true);
+    const focus = b.challenges.find((c) => c.type === 'study_time');
+    if (focus) expect(focus.current).toBe(0);
+
+    // ...and A's own totals survive B's visit.
+    const againA = evaluateChallenges({ ...ALL_DONE, userId: 'user_a' });
+    expect(againA.totalXp).toBe(a.totalXp);
+  });
+
+  it('adopts a legacy unscoped state once, then keeps it off the next account', () => {
+    setNow('2026-09-15T11:00:00');
+    localStorage.setItem(
+      'sc_pomodoro_stats',
+      JSON.stringify({ [localToday()]: { pomodoros: 2, minutes: 50, firstHour: 7 } })
+    );
+
+    // First account to look adopts the pre-scoping value...
+    const first = evaluateChallenges({ ...NOTHING_DONE, userId: 'user_a' });
+    const firstFocus = first.challenges.find((c) => c.type === 'study_time');
+    if (firstFocus) expect(firstFocus.current).toBe(50);
+    expect(localStorage.getItem('sc_pomodoro_stats')).toBeNull();
+
+    // ...and the next one does not inherit it.
+    const second = evaluateChallenges({ ...NOTHING_DONE, userId: 'user_b' });
+    const secondFocus = second.challenges.find((c) => c.type === 'study_time');
+    if (secondFocus) expect(secondFocus.current).toBe(0);
+  });
+});
