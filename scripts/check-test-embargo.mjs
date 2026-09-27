@@ -87,7 +87,9 @@ INSERT INTO public.profiles (id, name, email, role, school_connect_id, instituti
 INSERT INTO public.tests (id, title, institution_id, is_public, author_id, scheduled_at, questions) VALUES
   ('t_future',  'Sunday mock', 'inst_A', false, '${TEACHER}', now() + interval '2 days', '[{"id":"q1","questionText":"Secret question"}]'),
   ('t_open',    'Opened mock', 'inst_A', false, '${TEACHER}', now() - interval '1 hour', '[{"id":"q2","questionText":"Open question"}]'),
-  ('t_nosched', 'Practice',    'inst_A', false, '${TEACHER}', NULL,                      '[{"id":"q3","questionText":"Anytime question"}]');
+  ('t_nosched', 'Practice',    'inst_A', false, '${TEACHER}', NULL,                      '[{"id":"q3","questionText":"Anytime question"}]'),
+  ('t_public_open',   'Public open',   NULL, true, '${TEACHER}', now() - interval '1 hour', '[{"id":"q4","questionText":"Public question"}]'),
+  ('t_public_future', 'Public future', NULL, true, '${TEACHER}', now() + interval '2 days', '[{"id":"q5","questionText":"Public later"}]');
 `);
 
 let failures = 0;
@@ -142,7 +144,7 @@ await mustFail(
 await mustPass(
   'student still sees title, schedule and marks through tests_readable',
   `SELECT id, title, scheduled_at, total_marks FROM public.tests_readable ORDER BY id`,
-  (rows) => rows.length === 3 && rows.some((r) => r.id === 't_future' && r.title === 'Sunday mock')
+  (rows) => rows.length === 5 && rows.some((r) => r.id === 't_future' && r.title === 'Sunday mock')
 );
 
 // 3-5. The RPC is the only door, and it knows the clock.
@@ -203,6 +205,36 @@ await mustPass(
   'service role still reads the paper column (server-side scoring)',
   `SELECT questions FROM public.tests WHERE id = 't_future'`,
   (rows) => JSON.stringify(rows[0].questions).includes('Secret question')
+);
+
+// 045: signed-out public browsing must keep working (the server's public test
+// route runs on the anon key when a deployment has no service key) — but only
+// for a genuinely public paper, and only once it has opened.
+await db.exec(`RESET ROLE; SET ROLE anon; SET request.jwt.claim.sub = ''; SET request.jwt.claim.role = 'anon'; SET request.jwt.claims = '{"role":"anon"}';`);
+await mustPass(
+  'anon still lists a public test (title, schedule, count)',
+  `SELECT id, title, question_count FROM public.tests_readable WHERE id = 't_public_open'`,
+  (rows) => rows.length === 1
+);
+await mustFail(
+  'anon still cannot read the paper column',
+  `SELECT questions FROM public.tests WHERE id = 't_public_open'`,
+  'permission denied'
+);
+await mustPass(
+  'anon gets the paper of an OPEN public test through the RPC',
+  `SELECT test_paper('t_public_open') AS paper`,
+  (rows) => JSON.stringify(rows[0].paper).includes('Public question')
+);
+await mustFail(
+  'anon cannot get a public paper before it opens',
+  `SELECT test_paper('t_public_future')`,
+  'paper_locked_until'
+);
+await mustFail(
+  "anon cannot get an institution paper at all",
+  `SELECT test_paper('t_open')`,
+  'not_allowed'
 );
 
 // The card still needs the paper SIZE even while the paper itself is hidden.

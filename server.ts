@@ -6847,14 +6847,28 @@ app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res:
     // (question text is the product), but it must only serve PUBLIC tests —
     // drafts/private tests stay 404 here even when the service-role fallback
     // client is in use (it bypasses RLS).
-    const { data: test, error: tErr } = await supabase.from('tests').select('id,title,duration_minutes,total_marks,target_exam,test_type,subject,chapter,year,instructions,difficulty,is_public,institution_id,deleted_at,questions').eq('id', testId).maybeSingle();
+    // The paper column (`tests.questions`) is not readable by anon/authenticated
+    // any more (migration 043: a scheduled paper must not be downloadable
+    // before it opens), so this route reads the row WITHOUT it and asks
+    // `test_paper()` for the selection. The function applies the same public /
+    // embargo rules, and it answers the service-role client too.
+    const { data: test, error: tErr } = await supabase.from('tests').select('id,title,duration_minutes,total_marks,target_exam,test_type,subject,chapter,year,instructions,difficulty,is_public,institution_id,deleted_at,scheduled_at').eq('id', testId).maybeSingle();
     if (tErr || !test) return res.status(404).json({ error: 'Not Found', message: 'Test not found.' });
     if ((test as any).is_public !== true || (test as any).institution_id || (test as any).deleted_at) {
       return res.status(404).json({ error: 'Not Found', message: 'Test not found.' });
     }
+    const scheduledAt = Date.parse(String((test as any).scheduled_at || ''));
+    if (Number.isFinite(scheduledAt) && scheduledAt > Date.now()) {
+      return res.status(409).json({
+        error: 'PAPER_LOCKED',
+        message: 'This paper opens at its scheduled time.',
+        opensAt: new Date(scheduledAt).toISOString(),
+      });
+    }
 
     // Fetch the questions WITHOUT answer columns.
-    const selectedIds = storedQuestionIds((test as any).questions);
+    const { data: paperJson } = await supabase.rpc('test_paper', { p_test_id: testId });
+    const selectedIds = storedQuestionIds(paperJson);
     const publicQuestions = supabase.from('questions').select(ANSWER_COLUMNS_REMOVED).is('deleted_at', null);
     const { data: qRows, error: qErr } = selectedIds ? await publicQuestions.in('id', selectedIds) : await publicQuestions.eq('test_id', testId);
     if (selectedIds && qRows?.length !== selectedIds.length) return res.status(409).json({error: 'INCOMPLETE_PAPER', message: 'Some test questions are unavailable.'});
