@@ -37,6 +37,7 @@ const state = vi.hoisted(() => ({
   currentView: 'dashboard' as string,
   currentUser: null as unknown as UserProfile,
   setCurrentView: vi.fn(),
+  switchRole: vi.fn(),
   setIsSidebarOpen: vi.fn(),
   setIsProfileModalOpen: vi.fn(),
   bookmarks: [] as any[],

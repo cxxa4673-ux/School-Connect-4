@@ -5,7 +5,7 @@ import { todaysGoals } from '../../lib/dailyGoals';
 import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
 import { seesPYQ, seesClassroomTests } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
-import { getStorageMode } from '../../lib/config';
+import { getStorageMode, canSwitchRoles } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
 
 interface NavItem {
@@ -21,6 +21,7 @@ export const Sidebar: React.FC = () => {
     currentView,
     setCurrentView,
     currentUser,
+    switchRole,
     bookmarks,
     dailyGoals,
     testAttempts,
@@ -340,6 +341,47 @@ export const Sidebar: React.FC = () => {
               </div>
             </div>
           </button>
+
+          {/* Quick Role Switcher in Sidebar (Demo / Local Mode) */}
+          {canSwitchRoles() && (
+            <div className="p-2 rounded-xl bg-slate-900/90 border border-slate-700/60 space-y-1.5">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-cyan-400" />
+                  <span>Switch Role</span>
+                </span>
+                <span className="text-[9px] px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-300 font-medium">Demo</span>
+              </div>
+              <div className="grid grid-cols-4 gap-1">
+                {[
+                  { id: 'student' as const, label: 'Student', icon: GraduationCap, activeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/60' },
+                  { id: 'parent' as const, label: 'Parent', icon: Users, activeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/60' },
+                  { id: 'teacher' as const, label: 'Teacher', icon: BookOpen, activeClass: 'bg-purple-500/20 text-purple-300 border-purple-500/60' },
+                  { id: 'institution_admin' as const, label: 'Admin', icon: Building2, activeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/60' },
+                ].map((r) => {
+                  const Icon = r.icon;
+                  const isCurrent = currentUser.role === r.id;
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => (typeof switchRole === 'function' ? switchRole(r.id) : undefined)}
+                      className={`flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg border text-[10px] transition active:scale-95 ${
+                        isCurrent
+                          ? `${r.activeClass} font-bold shadow-sm`
+                          : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/60 text-slate-400 hover:text-white'
+                      }`}
+                      title={`Switch to ${r.label} Persona`}
+                      aria-label={`Switch to ${r.label} role`}
+                    >
+                      <Icon className="w-3.5 h-3.5 mb-0.5" />
+                      <span className="text-[9px] truncate">{r.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
         {/* 1. STUDENT ONLY NAVIGATION */}
         {currentUser.role === 'student' && (
