@@ -57,6 +57,7 @@ export const Navbar: React.FC = () => {
     childDisplayName,
     dailyGoals,
     institution,
+    platformAdmin,
   } = useApp();
 
   const [copiedId, setCopiedId] = useState(false);
@@ -638,13 +639,26 @@ export const Navbar: React.FC = () => {
                       </div>
                     </div>
                   )}
-                  <div className="border-t border-slate-700 pt-1 mt-1">
+                  <div className="border-t border-slate-700 pt-1 mt-1 space-y-0.5">
+                    {(isDemoUser(currentUser) || platformAdmin) && (
+                      <button
+                        onClick={() => {
+                          setCurrentView('admin-console');
+                          setIsRoleDropdownOpen(false);
+                        }}
+                        className="w-full text-left px-3 py-2 text-emerald-400 hover:bg-slate-700 flex items-center gap-2 transition"
+                      >
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="flex-1 font-semibold">Platform Admin Console</span>
+                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">Admin</span>
+                      </button>
+                    )}
                     <button
                       onClick={() => {
                         setIsAuthModalOpen(true);
                         setIsRoleDropdownOpen(false);
                       }}
-                      className="w-full text-left px-3 py-2 text-blue-400 hover:bg-slate-700 flex items-center gap-2"
+                      className="w-full text-left px-3 py-2 text-blue-400 hover:bg-slate-700 flex items-center gap-2 transition"
                     >
                       <ShieldCheck className="w-3.5 h-3.5" />
                       <span>Create Custom Account</span>

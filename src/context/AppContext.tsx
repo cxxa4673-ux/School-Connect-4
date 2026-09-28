@@ -1280,6 +1280,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setInstitution(loadLocal('institution', INITIAL_INSTITUTION));
       setCurrentExamState(loadLocal<ExamType>('currentExam', 'JEE Main'));
       setActiveChannelId(loadLocal<string>('activeChannelId', 'chan_stu_tch_phy'));
+      setStudentSyllabusRecords(loadLocal('studentSyllabusRecords', INITIAL_STUDENT_SYLLABUS_RECORDS));
+      setMarketplaceItems(loadLocal('marketplaceItems', INITIAL_MARKETPLACE_ITEMS));
+      setQuestions(loadLocal('questions', SAMPLE_QUESTIONS));
+      setSyllabus(loadLocal('syllabus', INITIAL_SYLLABUS));
     } else {
       // Real user: strictly isolate mock data!
       setTestAttempts(filterScopedAttempts(stripDemoRecords(loadLocal<TestAttempt[]>(`testAttempts_${currentUser.id}`, []), currentUser), currentUser));
@@ -3123,6 +3127,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setPlatformAdmin(false);
       return;
     }
+    // Demo sandbox users get preview admin access to test the platform console
+    if (isDemoUser(currentUser)) {
+      setPlatformAdmin(true);
+      return;
+    }
+    // Real registered users must be verified against server-side PLATFORM_ADMIN_EMAIL(S)
     let alive = true;
     fetchPlatformAdminStatus({ id: currentUser.id, email: currentUser.email })
       .then((isAdmin) => {

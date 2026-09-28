@@ -431,6 +431,26 @@ describe('ProfileModal', () => {
       expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(false);
       expect(state.setIsRoleSheetOpen).toHaveBeenCalledWith(true);
     });
+
+    it('shows direct persona switcher cards in demo mode and switches role on click', () => {
+      state.storageMode = 'local';
+      state.currentUser = makeUser({ id: 'user_stu_1', email: 'aarav.sharma@gmail.com', role: 'student' });
+      state.isOpen = true;
+      render(<ProfileModal />);
+      expect(screen.getByText('Switch Role / Preview Persona')).toBeTruthy();
+      const teacherBtn = screen.getByRole('button', { name: 'Switch to Teacher persona' });
+      expect(teacherBtn).toBeTruthy();
+      fireEvent.click(teacherBtn);
+      expect(state.switchRole).toHaveBeenCalledWith('teacher');
+    });
+
+    it('hides direct persona switcher cards for real users and in supabase mode', () => {
+      state.storageMode = 'local';
+      state.currentUser = makeUser({ id: 'u_real_99', email: 'student.real@myschool.org', role: 'student' });
+      state.isOpen = true;
+      render(<ProfileModal />);
+      expect(screen.queryByText('Switch Role / Preview Persona')).toBeNull();
+    });
   });
 
   // A profile field that is missing from this allow-list updates local state

@@ -22,12 +22,15 @@ import { getStorageMode } from '../../lib/config';
 import { todaysGoals } from '../../lib/dailyGoals';
 import { validatePassword } from '../../lib/validate';
 import { normalizePhoneE164 } from '../../lib/phoneE164';
+import { isDemoUser } from '../../lib/userScope';
+import { INITIAL_PROFILES, INITIAL_INSTITUTION } from '../../data/mockData';
 import type {
   ExamType,
   Institution,
   ParentRelationship,
   SubjectName,
   UserProfile,
+  UserRole,
 } from '../../types';
 import {
   User,
@@ -53,6 +56,7 @@ import {
   Star,
   LogOut,
   Sparkles,
+  ChevronRight,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { uploadImageFile } from '../../services/uploadService';
@@ -104,6 +108,7 @@ export const ProfileModal: React.FC = () => {
     isProfileModalOpen,
     setIsProfileModalOpen,
     currentUser,
+    switchRole,
     updateUserProfile,
     institution,
     updateInstitution,
@@ -426,6 +431,19 @@ export const ProfileModal: React.FC = () => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
+  };
+
+  const handleRoleSwitch = (targetRole: UserRole) => {
+    if (targetRole === currentUser.role) return;
+    switchRole(targetRole);
+    if (INITIAL_PROFILES[targetRole]) {
+      setDraft(INITIAL_PROFILES[targetRole]);
+      if (targetRole === 'institution_admin') {
+        setInstDraft(INITIAL_INSTITUTION);
+      }
+    }
+    setIsEditing(false);
+    setEditError(null);
   };
 
   const toggleSubject = (subject: SubjectName) => {
@@ -791,6 +809,113 @@ export const ProfileModal: React.FC = () => {
             </button>
           )}
         </div>
+
+        {/* Demo Mode Role Switcher Bar (Gated exclusively to demo sessions so real users never see it) */}
+        {canSwitchRoles() && isDemoUser(currentUser) && (
+          <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Switch Role / Preview Persona</span>
+              </span>
+              <span className="text-[9px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-semibold border border-blue-500/30">
+                Demo Mode
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-400 leading-snug">
+              Tap any role to immediately switch your active profile and inspect its portal:
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
+              {[
+                {
+                  id: 'student' as UserRole,
+                  label: 'Student',
+                  name: 'Aarav',
+                  icon: GraduationCap,
+                  color: 'text-cyan-400',
+                  activeClass: 'border-cyan-500 bg-cyan-950/40 text-cyan-200 ring-1 ring-cyan-500/50 shadow-sm shadow-cyan-500/20',
+                  badgeBg: 'bg-cyan-500/20 text-cyan-300',
+                },
+                {
+                  id: 'parent' as UserRole,
+                  label: 'Parent',
+                  name: 'Rajesh',
+                  icon: Users,
+                  color: 'text-emerald-400',
+                  activeClass: 'border-emerald-500 bg-emerald-950/40 text-emerald-200 ring-1 ring-emerald-500/50 shadow-sm shadow-emerald-500/20',
+                  badgeBg: 'bg-emerald-500/20 text-emerald-300',
+                },
+                {
+                  id: 'teacher' as UserRole,
+                  label: 'Teacher',
+                  name: 'Dr. Rao',
+                  icon: BookOpen,
+                  color: 'text-purple-400',
+                  activeClass: 'border-purple-500 bg-purple-950/40 text-purple-200 ring-1 ring-purple-500/50 shadow-sm shadow-purple-500/20',
+                  badgeBg: 'bg-purple-500/20 text-purple-300',
+                },
+                {
+                  id: 'institution_admin' as UserRole,
+                  label: 'Admin',
+                  name: 'Dir. Verma',
+                  icon: Building2,
+                  color: 'text-amber-400',
+                  activeClass: 'border-amber-500 bg-amber-950/40 text-amber-200 ring-1 ring-amber-500/50 shadow-sm shadow-amber-500/20',
+                  badgeBg: 'bg-amber-500/20 text-amber-300',
+                },
+              ].map((r) => {
+                const Icon = r.icon;
+                const isSelected = currentUser.role === r.id;
+                return (
+                  <button
+                    key={r.id}
+                    type="button"
+                    onClick={() => handleRoleSwitch(r.id)}
+                    className={`p-2.5 rounded-xl border text-left transition-all duration-150 flex flex-col justify-between gap-1 active:scale-95 ${
+                      isSelected
+                        ? `${r.activeClass}`
+                        : 'bg-slate-900 hover:bg-slate-800/90 border-slate-700/80 text-slate-300 hover:text-white'
+                    }`}
+                    title={`Switch to ${r.label} Persona (${r.name})`}
+                    aria-label={`Switch to ${r.label} persona`}
+                  >
+                    <div className="flex items-center justify-between w-full">
+                      <Icon className={`w-4 h-4 ${isSelected ? r.color : 'text-slate-400'}`} />
+                      {isSelected ? (
+                        <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${r.badgeBg}`}>
+                          Active
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-xs font-bold block truncate text-white">{r.label}</span>
+                      <span className="text-[10px] text-slate-400 truncate block">{r.name}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Platform Admin Console Quick Link */}
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs text-slate-300">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span className="font-semibold text-emerald-300">Platform Admin Panel</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsProfileModalOpen(false);
+                  setCurrentView('admin-console');
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold transition flex items-center gap-1 active:scale-95"
+              >
+                <span>Open Admin Console</span>
+                <ChevronRight className="w-3 h-3" />
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Unique School-Connect ID Display & Copy */}
         <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/40 space-y-1.5">
