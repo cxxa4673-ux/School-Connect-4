@@ -6,7 +6,6 @@
  * the app instead of a chat transcript:
  *
  *   flashcard deck  → Revise › Flashcards (deck "Weak · <chapter>")
- *   mind map        → Mind Maps (AI-enhanced version of the bundled chapter map)
  *   revision notes  → Revise › Weak topics + Short notes (AI, or the editorial notes when AI is off)
  *   7-day plan      → `/api/ai/smart-revision`, or an on-device week
  *   booster test    → verified bank questions from the weak chapters (never model output)
@@ -126,7 +125,7 @@ export interface UseWeakTopicPack {
 
 export function useWeakTopicPack(): UseWeakTopicPack {
   const { currentUser, institution, currentExam, testAttempts, questions } = useApp();
-  const { flashcards, mindMaps, generateCardsWithAI, importLibraryCards, generateMindMapWithAI, importEditorialMindMap } = useStudy();
+  const { flashcards, generateCardsWithAI, importLibraryCards } = useStudy();
   const { rows, events, put, startPractice } = usePreparation();
   const { items: knowledge, ready } = useChapterKnowledge();
 
@@ -284,45 +283,7 @@ export function useWeakTopicPack(): UseWeakTopicPack {
           note(`  flashcards: using the chapter deck “${lib.deck}” (${r.added + r.existing} cards, bundled)`);
         }
 
-        // 2. Mind map --------------------------------------------------------
-        const prevMapAlive = prev?.mapId && mindMaps.some((m) => m.id === prev.mapId);
-        if (prevMapAlive && (prev!.mapSource === 'ai' || !aiOK)) {
-          item.mapId = prev!.mapId;
-          item.mapSource = prev!.mapSource;
-          note(`  mind map: kept the existing map`);
-        } else if (aiOK) {
-          const res = await generateMindMapWithAI(k ? k.chapter : w.chapter, subjectFor(w), k ? { baseKnowledgeId: k.id } : undefined);
-          if (res.ok && res.mapId) {
-            item.mapId = res.mapId;
-            item.mapSource = res.source;
-            if (res.source === 'ai') {
-              aiUsed = true;
-              note(`  mind map: AI extended the ${k ? 'editorial' : 'chapter'} map`);
-            } else {
-              giveUpAI('mind map');
-              note(`  mind map: ${res.source === 'editorial' ? 'opened the editorial map' : 'created a starter map'}`);
-            }
-          } else {
-            giveUpAI(res.message || 'mind map');
-          }
-        }
-        if (!item.mapId && k) {
-          const existing = mindMaps.find((m) => m.chapter === k.chapter && m.userId === currentUser.id);
-          if (existing) {
-            item.mapId = existing.id;
-            item.mapSource = existing.title.includes('AI') ? 'ai' : 'editorial';
-            note(`  mind map: linked your existing “${existing.title}” map`);
-          } else {
-            const res = await importEditorialMindMap(k.id);
-            if (res.ok && res.mapId) {
-              item.mapId = res.mapId;
-              item.mapSource = 'editorial';
-              note(`  mind map: added the editorial map for ${k.chapter}`);
-            }
-          }
-        }
-
-        // 3. Revision notes --------------------------------------------------
+        // 2. Revision notes --------------------------------------------------
         if (aiOK) {
           try {
             const r = await runStudyTool({
@@ -424,9 +385,6 @@ export function useWeakTopicPack(): UseWeakTopicPack {
     stale,
     generateCardsWithAI,
     importLibraryCards,
-    mindMaps,
-    generateMindMapWithAI,
-    importEditorialMindMap,
     currentExam,
     questions,
     events,

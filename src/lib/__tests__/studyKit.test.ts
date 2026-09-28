@@ -12,8 +12,7 @@ import {
   isDue,
   learnerAiContext,
 } from '../studyKit';
-import { edgePath, layoutRadialTree, nodeSize, ringRadius } from '../mindMapLayout';
-import type { Flashcard, ForumThread, MindMapNode, StudySession } from '../../types';
+import type { Flashcard, ForumThread, StudySession } from '../../types';
 
 const DAY = 86_400_000;
 
@@ -231,54 +230,6 @@ describe('sortThreads', () => {
     const unanswered = sortThreads(withResolved, 'unanswered', 'u1').map((t) => t.id);
     expect(unanswered).not.toContain('answered'); // resolved threads are out of the tab
     expect(unanswered).toEqual(['ask', 'top', 'new']); // fewest replies first, then newest
-  });
-});
-
-describe('mindMapLayout', () => {
-  const tree: MindMapNode[] = [
-    { id: 'r', label: 'Ray Optics', parentId: null },
-    { id: 'a', label: 'Reflection', parentId: 'r' },
-    { id: 'b', label: 'Refraction', parentId: 'r' },
-    { id: 'a1', label: 'Mirror formula', parentId: 'a' },
-  ];
-
-  it('centres the root and pushes children to wider rings', () => {
-    const layout = layoutRadialTree(tree);
-    expect(layout.nodes).toHaveLength(4);
-    expect(layout.depth).toBe(2);
-    expect(layout.byId.r.x).toBeCloseTo(0, 6);
-    expect(layout.byId.r.y).toBeCloseTo(0, 6);
-    expect(ringRadius(1)).toBeLessThan(ringRadius(2));
-
-    const d = (id: string) => Math.hypot(layout.byId[id].x, layout.byId[id].y);
-    expect(d('a')).toBeGreaterThan(d('r'));
-    expect(d('a1')).toBeGreaterThan(d('a'));
-  });
-
-  it('spreads siblings apart and pushes an only child off the 3 o\'clock axis', () => {
-    const layout = layoutRadialTree(tree);
-    const angleDiff = Math.abs(layout.byId.a.angle - layout.byId.b.angle);
-    expect(angleDiff).toBeGreaterThan(0.1);
-    const single = layoutRadialTree([
-      { id: 'r', label: 'R', parentId: null },
-      { id: 'k', label: 'Only child', parentId: 'r' },
-    ]);
-    expect(single.byId.k.x).not.toBeCloseTo(0, 6);
-  });
-
-  it('re-parents orphans to the root and never duplicates a node', () => {
-    const layout = layoutRadialTree([
-      { id: 'r', label: 'R', parentId: null },
-      { id: 'ghost', label: 'Dangling', parentId: 'does-not-exist' },
-    ]);
-    expect(layout.nodes).toHaveLength(2);
-    expect(layout.byId.ghost.parentId).toBe('r');
-  });
-
-  it('sizes the root wider than a leaf and draws a quadratic branch', () => {
-    expect(nodeSize('Ray Optics', 0).w).toBeGreaterThan(nodeSize('Lens', 1).w);
-    expect(nodeSize('x'.repeat(400), 2).w).toBeLessThanOrEqual(210);
-    expect(edgePath({ x: 0, y: 0 }, { x: 100, y: 50 })).toMatch(/^M 0 0 Q .* 100 50$/);
   });
 });
 

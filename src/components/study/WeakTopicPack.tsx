@@ -115,7 +115,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
     setCurrentView('pyq');
   };
   const openMap = (item: WeakPackItem) => {
-    if (item.knowledgeId) requestStudyOpen({ knowledgeId: item.knowledgeId, kind: 'map', mapId: item.mapId });
+    if (item.knowledgeId) requestStudyOpen({ knowledgeId: item.knowledgeId, kind: 'map' });
     setCurrentView('mind-maps');
   };
   const openDeck = (deck: string) => {
@@ -339,9 +339,8 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                   <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 border border-slate-800 px-3 py-2">
                     <span className="inline-flex items-center gap-2 text-slate-200">
                       <Network className="w-3.5 h-3.5 text-violet-300" /> Mind map
-                      <SourceBadge source={item.mapSource} />
                     </span>
-                    {item.mapId ? (
+                    {item.knowledgeId ? (
                       <button type="button" onClick={() => openMap(item)} className="text-cyan-300 font-bold hover:underline">
                         Open map
                       </button>

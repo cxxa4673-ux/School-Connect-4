@@ -392,157 +392,20 @@ describe('ForumView', () => {
   });
 });
 
-describe('MindMapView', () => {
-  it('renders a saved map and the empty state otherwise', () => {
+describe('MindMapView (paper-format viewer)', () => {
+  it('shows the empty state when no concept maps are uploaded', () => {
     render(<MindMapView />);
-    expect(screen.queryByText('Ray Optics Map')).not.toBeTruthy();
-
-    study.mindMaps = [
-      { id: 'mm1', userId: 'u1', title: 'Ray Optics Map', subject: 'Physics', nodes: mindNodes, createdAt: iso(now), updatedAt: iso(now) },
-    ];
-    render(<MindMapView />);
-    expect(screen.getByText('Ray Optics Map')).toBeTruthy();
+    expect(screen.getByText(/Abhi koi mind map upload nahi hua/i)).toBeTruthy();
+    // The interactive builder is gone — there are no editable branch chips/inputs.
+    expect(screen.queryByTestId('mm-branch-name')).toBeNull();
+    expect(screen.queryByTestId('mm-chip-b1')).toBeNull();
   });
 
-  it('selects a branch via the chip list (no SVG hit required)', () => {
-    study.mindMaps = [
-      {
-        id: 'mm1',
-        userId: 'u1',
-        title: 'Ray Optics Map',
-        subject: 'Physics',
-        nodes: [
-          { id: 'root', label: 'Central Node', parentId: null },
-          { id: 'b1', label: 'Branch 1', parentId: 'root' },
-          { id: 'b2', label: 'RenameTarget', parentId: 'root' },
-        ],
-        createdAt: iso(now),
-        updatedAt: iso(now),
-      },
-    ];
+  it('renders the class / subject / chapter pickers', () => {
     render(<MindMapView />);
-    fireEvent.click(screen.getByTestId('mm-chip-b1'));
-    expect(screen.getByTestId('mm-selected-label').textContent).toMatch(/Branch 1/i);
-    expect(screen.getByTestId('mm-rename-btn')).toBeTruthy();
-  });
-
-  it('edits and explicitly saves details for the selected branch', () => {
-    study.mindMaps = [
-      {
-        id: 'mm1',
-        userId: 'u1',
-        title: 'Ray Optics Map',
-        subject: 'Physics',
-        nodes: [
-          { id: 'root', label: 'Central Node', parentId: null },
-          { id: 'b1', label: 'Reflection', parentId: 'root', note: 'Old detail' },
-        ],
-        createdAt: iso(now),
-        updatedAt: iso(now),
-      },
-    ];
-    render(<MindMapView />);
-    fireEvent.click(screen.getByTestId('mm-chip-b1'));
-    const details = screen.getByTestId('mm-branch-details') as HTMLTextAreaElement;
-    expect(details.value).toBe('Old detail');
-
-    fireEvent.change(details, { target: { value: 'Angle of incidence equals angle of reflection.' } });
-    expect(screen.getByText('Unsaved changes')).toBeTruthy();
-    fireEvent.click(screen.getByTestId('mm-save-branch-details'));
-
-    expect(study.updateMindMapNode).toHaveBeenCalledWith('mm1', 'b1', {
-      note: 'Angle of incidence equals angle of reflection.',
-    });
-    expect(screen.getByText(/details will be here when you reopen/i)).toBeTruthy();
-  });
-
-  it('renames a branch via inline-edit and dispatches through the unified update path', () => {
-    study.mindMaps = [
-      {
-        id: 'mm1',
-        userId: 'u1',
-        title: 'Ray Optics Map',
-        subject: 'Physics',
-        nodes: [
-          { id: 'root', label: 'Central Node', parentId: null },
-          { id: 'b1', label: 'Branch 1', parentId: 'root' },
-          { id: 'b2', label: 'RenameTarget', parentId: 'root' },
-        ],
-        createdAt: iso(now),
-        updatedAt: iso(now),
-      },
-    ];
-    render(<MindMapView />);
-    fireEvent.click(screen.getByTestId('mm-chip-b2'));
-    fireEvent.click(screen.getByTestId('mm-rename-btn'));
-
-    const renameInput = screen.getByTestId('mm-rename-b2');
-    fireEvent.change(renameInput, { target: { value: 'Refraction Index' } });
-    fireEvent.keyDown(renameInput, { key: 'Enter' });
-
-    expect(study.updateMindMapNode).toHaveBeenCalledWith('mm1', 'b2', {
-      label: 'Refraction Index',
-      name: 'Refraction Index',
-    });
-  });
-
-  it('ensures double-click rename handler dispatches the same update path', () => {
-    study.mindMaps = [
-      {
-        id: 'mm1',
-        userId: 'u1',
-        title: 'Ray Optics Map',
-        subject: 'Physics',
-        nodes: [
-          { id: 'root', label: 'Central Node', parentId: null },
-          { id: 'b1', label: 'Branch 1', parentId: 'root' },
-        ],
-        createdAt: iso(now),
-        updatedAt: iso(now),
-      },
-    ];
-    render(<MindMapView />);
-    const nodeG = screen.getByTestId('mm-node-b1');
-    fireEvent.doubleClick(nodeG);
-    const renameInput = screen.getByTestId('mm-rename-b1');
-    expect(renameInput).toBeTruthy();
-    fireEvent.change(renameInput, { target: { value: 'Prism Dispersion' } });
-    fireEvent.blur(renameInput);
-
-    expect(study.updateMindMapNode).toHaveBeenCalledWith('mm1', 'b1', {
-      label: 'Prism Dispersion',
-      name: 'Prism Dispersion',
-    });
-  });
-
-  it('saves branch details with an edited branch name persisting name and label', () => {
-    study.mindMaps = [
-      {
-        id: 'mm1',
-        userId: 'u1',
-        title: 'Ray Optics Map',
-        subject: 'Physics',
-        nodes: [
-          { id: 'root', label: 'Central Node', parentId: null },
-          { id: 'b1', label: 'Reflection', parentId: 'root', note: 'Old detail' },
-        ],
-        createdAt: iso(now),
-        updatedAt: iso(now),
-      },
-    ];
-    render(<MindMapView />);
-    fireEvent.click(screen.getByTestId('mm-chip-b1'));
-    const nameInput = screen.getByTestId('mm-branch-name') as HTMLInputElement;
-    expect(nameInput.value).toBe('Reflection');
-
-    fireEvent.change(nameInput, { target: { value: 'Law of Reflection' } });
-    fireEvent.click(screen.getByTestId('mm-save-branch-details'));
-
-    expect(study.updateMindMapNode).toHaveBeenCalledWith('mm1', 'b1', {
-      label: 'Law of Reflection',
-      name: 'Law of Reflection',
-      note: 'Old detail',
-    });
+    expect(screen.getByLabelText('Class')).toBeTruthy();
+    expect(screen.getByLabelText('Subject')).toBeTruthy();
+    expect(screen.getByLabelText('Chapter')).toBeTruthy();
   });
 });
 
