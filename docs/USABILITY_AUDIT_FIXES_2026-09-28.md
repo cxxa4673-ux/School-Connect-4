@@ -1,0 +1,357 @@
+# Usability audit fixes — Student Academic Dashboard
+
+*2026-09-28 · branch `arena/01a0e88c-school-connect-4`*
+
+The 12 findings below are the heuristic audit of the live page
+`https://school-connect-4-bvtv.vercel.app/?view=dashboard` ("Student Academic
+Dashboard · Boards CBT & AI Mentor | School-Connect"). Eleven were Minor, one
+(#3) was Major. This document records, for every finding, the **root cause** and
+the **minimal fix that was applied** — HTML, CSS, ARIA or copy, staying inside
+the existing markup vocabulary and keeping the page accessible in both themes.
+
+The page was fixed, not restyled: every change either removes a value that had
+no system behind it or replaces a one-off with the shared primitive.
+
+---
+
+## 0. The four root causes
+
+The 12 findings look like 12 separate problems. They are four:
+
+| Root cause | Findings it produced | Where it was fixed |
+|---|---|---|
+| A. No text-colour ramp — every component picked its own Tailwind step | #1 (and the low-contrast part of #4/#8/#9/#11) | `src/index.css` — "Design tokens" ramp |
+| B. No radius scale — Tailwind's 7-step ramp + arbitrary values, chosen per component | #2 | `src/index.css` — `@theme` radius scale |
+| C. No button vocabulary — 44 hand-rolled buttons | #3 | new `src/components/ui/Button.tsx` + `Chip.tsx`, then migrate |
+| D. Per-component copy decisions — `truncate` on a fixed-width rail, ALL-CAPS on multi-word labels, sub-12px text with no floor | #5, #6, #7, #10, #12 (+ #4, #8, #9, #11 for size) | Sidebar `renderNavList` / `renderSectionHeading`, LibraryQuickCard, StudentDashboard, `src/index.css` typography floor |
+
+---
+
+## 1. Measured result
+
+All three consistency metrics are reproducible from the source tree:
+
+```bash
+npm run build          # values are resolved through the real built CSS
+npm run check:design   # add --strict to fail on regressions, --debug for values
+```
+
+`scripts/audit-design-tokens.mjs` counts, for this page's component scope:
+
+* distinct resolved text colours,
+* distinct resolved border radii (including inline `borderRadius:`),
+* distinct button styles — the tuple of background / text colour / border /
+  radius / font-size / padding on every `<button>`, with `<Button>` and `<Chip>`
+  expanded through their own variant and size maps.
+
+| Metric | Live audit | Before fix (same script, `main`) | After fix | Aim |
+|---|---|---|---|---|
+| Text colours | 22 | 27 | **9** | ≤ 12 |
+| Border radii | 8 | 9 | **5** | ≤ 6 |
+| Button styles | 44 | 12 | **5** | ≤ 5 |
+
+(Before-fix numbers come from stashing this branch's changes and re-running the
+same script against `main`; the script's scope is slightly wider than a single
+render — it also sees colours in inactive branches — which is why its baseline
+is 27 rather than 22.)
+
+After fix, in detail (`npm run check:design --debug`):
+
+* colours — `#f8fafc` strong · `#cbd5e1` body · `#94a3b8` muted ·
+  `#93c5fd` blue · `#67e8f9` cyan · `#6ee7b7` emerald · `#fcd34d` amber ·
+  `#c4b5fd` violet · `#fda4af` rose
+* radii — `4px` · `8px` · `12px` · `16px` · `9999px`
+* buttons — the five variants of `Button.tsx` (primary · secondary · ghost ·
+  success · danger), all on one geometry
+
+The toggle switches in Notification settings are counted separately: a
+`role="switch"` on/off track is a different control family, not a sixth button.
+
+---
+
+## 2. Issue by issue
+
+### #1 — 22 distinct text colours (Minor)
+
+**Root cause.** There was no text ramp. Components reached for whatever Tailwind
+step looked right locally — `text-slate-300` next to `text-slate-400` for the
+same kind of helper copy, `text-emerald-300` / `-400` / `-500` for what is the
+same "good news" accent, `text-purple-400` where the neighbouring card used
+`text-violet-400`. Nothing was individually wrong; the *sum* had no system, and
+the quietest steps (`slate-500`) were being used for body copy.
+
+**Fix.** One semantic ramp in `src/index.css`, and the palette utilities collapse
+onto it:
+
+```css
+:root {                       /* html.light re-declares the same names */
+  --sc-text-strong: #f8fafc;  /* headings, key numbers, text on an accent fill */
+  --sc-text-body:   #cbd5e1;  /* default reading colour */
+  --sc-text-muted:  #94a3b8;  /* captions, helper copy */
+  --sc-text-inverse:#020617;  /* text on a light/amber fill */
+  --sc-accent-blue: #93c5fd;  /* one step per hue family, not four */
+  /* cyan · emerald · amber · violet · rose */
+}
+
+@layer utilities {
+  .text-white, .text-slate-50, .text-slate-100, .text-slate-200 { color: var(--sc-text-strong); }
+  .text-slate-300 { color: var(--sc-text-body); }
+  .text-slate-400, .text-slate-500, .text-gray-400, .text-gray-500 { color: var(--sc-text-muted); }
+  .text-blue-200, .text-blue-300, .text-blue-400, .text-sky-300, .text-indigo-400 { color: var(--sc-accent-blue); }
+  /* … one rule per hue family */
+}
+```
+
+Three details that make it safe:
+
+* it lives in `@layer utilities`, so pseudo-class variants still win —
+  `hover:text-white` keeps working (bare CSS would have outranked every layered
+  utility and silently killed it);
+* it re-declares **colour only** — sizes, weights and spacing are untouched, so
+  nothing reflows;
+* the light theme (`html.light`) declares the same variable names with
+  light-surface values, so both themes read from **one** ramp instead of the
+  previous hand-written light overrides.
+
+### #2 — 8 distinct border radii (Minor)
+
+**Root cause.** Tailwind exposes seven radius steps plus arbitrary values, and
+the page used all of them: `rounded` (4px) for the challenge list, `rounded-md`
+for badges, `rounded-lg` for buttons, `rounded-xl` for tiles, `rounded-2xl` for
+cards, `rounded-full` for pills, plus `rounded-[2px]` / `rounded-[3px]` /
+inline `borderRadius: 10` for heat-map cells and chart tooltips.
+
+**Fix.** Collapse the **scale**, not the classes — five roles, declared once in
+`@theme`:
+
+```css
+@theme {
+  --radius-xs: 4px;    /* chips, dots, heat-map cells, progress pips */
+  --radius-sm: 4px;
+  --radius-md: 8px;    /* buttons, inputs, badges  */
+  --radius-lg: 8px;
+  --radius-xl: 12px;   /* nested tiles, list rows  */
+  --radius-2xl: 16px;  /* cards, panels, modals    */
+  --radius-3xl: 16px;
+  --radius-full: 9999px;
+}
+```
+
+Because the tokens are the scale itself, responsive pairs stay valid
+(`sm:rounded-2xl` still differs from `rounded-lg` at the right breakpoint) and
+the two arbitrary cell radii became the named `rounded-xs` step. The one inline
+`borderRadius: 10` in the Recharts tooltip was normalised to `12` (the `-xl`
+step) in `PerformanceTrendsAnalytics.tsx`.
+
+### #3 — 44 distinct button styles (Major)
+
+**Root cause.** There was no button. Every call-to-action hand-rolled its own
+padding, radius, font size, weight, border and hover treatment, so two buttons
+doing the same job looked like they came from different products — and the same
+"open this section" link was a 2px-shorter, differently-rounded button in one
+card than in the next.
+
+**Fix.** A closed vocabulary — `src/components/ui/Button.tsx`:
+
+```tsx
+// variant = COLOUR only
+primary    bg-blue-600    text-white          hover:bg-blue-500
+secondary  bg-slate-800   text-slate-200      border-slate-700 hover:bg-slate-700
+ghost      bg-transparent text-slate-300      hover:bg-slate-800 hover:text-white
+success    bg-emerald-600 text-white          hover:bg-emerald-500
+danger     bg-rose-600    text-white          hover:bg-rose-500
+
+// size = GEOMETRY only
+md  min-h-9 px-3.5 py-2 gap-2 text-xs
+sm  min-h-8 px-3   py-1.5 gap-1.5 text-xs
+```
+
+* geometry is padding-based (`min-h-*`, not `h-*`), so a wrapped label or a
+  three-line tile grows instead of becoming a different style;
+* `loading` disables the button **and** exposes `aria-busy`;
+* `fullWidth` / `align="left"` / `wrap` cover rows and tiles without touching
+  colour or padding;
+* the spring hover/press scale is skipped under `prefers-reduced-motion`;
+* it renders a real `<button type="button">`, so the app-wide `:focus-visible`
+  ring and keyboard activation apply for free.
+
+`src/components/ui/Chip.tsx` is the companion for filters and tab strips. A chip
+is a button with a persistent state, so it reuses the shared geometry and two of
+the five palettes — unselected = `secondary`, selected = `primary` — and carries
+`aria-pressed`. That is what stops a filter row from adding new styles: it adds
+*states*, not looks.
+
+Migration in this change (page scope + the widgets it mounts):
+
+| File | Before | After |
+|---|---|---|
+| `layout/Navbar.tsx` | 21 bespoke buttons (`AnimatedButton` + raw `<button>`) | `Button` (ghost brand, secondary/primary toggles, ghost menus) |
+| `layout/Sidebar.tsx` | 9 | `Button` in `renderNavList` (active = primary, inactive = ghost) |
+| `dashboard/StudentDashboard.tsx` | 37 | `Button` + `Chip` (CTAs, accept/decline, subject tabs, goal rows) |
+| `dashboard/PerformanceTrendsAnalytics.tsx` | 6 | `Button` (sync, empty-state CTA, history link) + `Chip` (4 metric tabs) |
+| `dashboard/LibraryQuickCard.tsx` | 4 | one `secondary` style for all three tiles, accent rides on the icon |
+| `study/StudyTimer.tsx` | 6 | `Button` (controls, save) + `Chip` (mode tabs) |
+| `ui/ExportButton.tsx` | 3 | trigger → `secondary`, menu items → `ghost` |
+| `settings/NotificationSettings.tsx` | 2 | `danger` / `secondary` |
+| `institution/AffiliationPanel.tsx` | 10 | `Button` (`secondary`, approve → `success`, decline → `danger`) |
+| `dashboard/RevisionSchedule.tsx` | 1 | `Button variant="primary"` |
+
+Two side-effects worth calling out, because they were accessibility bugs the
+restyle removed:
+
+* StudentDashboard goal rows were `<div onClick>` — mouse-only, unfocusable and
+  unannounced. They are now real buttons with `aria-pressed={goal.isDone}`, so
+  the done state is carried by something other than colour + line-through.
+* StudentDashboard subject tabs and the analytics metric tabs were colour-only
+  toggles; they are now `Chip`s with `aria-pressed`.
+
+### #4 — 10px product tagline in the navbar (Minor)
+
+**Root cause.** `text-[10px]` — an arbitrary size below any legible floor, used
+for the only copy that explains what the product is.
+
+**Fix.** `text-[10px]` → `text-xs` on the span in `Navbar.tsx` (line ~345). The
+text itself, the `hidden sm:inline` responsive rule and the
+`group-hover:text-slate-300` treatment are unchanged.
+
+### #5 — Truncated "Previous Year Questions (PYQs)" (Minor)
+
+**Root cause.** The nav label carried `truncate` inside a fixed-width rail, and
+the optional badge competed for the same row — the label lost, so it clipped
+with no tooltip and no way to read the rest.
+
+**Fix.** In Sidebar's `renderNavList`, the label wraps (two lines is normal for
+navigation) and the badge reserves its own space:
+
+```tsx
+<Button variant={isActive ? 'primary' : 'ghost'} fullWidth align="left" wrap …>
+  <span className="flex min-w-0 items-center gap-2.5">
+    <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+    <span className="min-w-0">{item.label}</span>   {/* was: truncate */}
+  </span>
+  {item.badge !== undefined && <span className="ml-auto shrink-0 …">{item.badge}</span>}
+</Button>
+```
+
+### #6 — ALL-CAPS "Tools & Performance" (Minor)
+
+**Root cause.** The section label was `text-[10px] uppercase tracking-wider`
+inside a plain `<div>`: all-caps applied indiscriminately to a 19-character
+phrase (removing the word-shape cues readers scan with), at a size below the
+floor, and with no heading semantics for screen readers.
+
+**Fix.** `renderSectionHeading` now renders a real `<h2>` in sentence case, and
+each group is wrapped in `<nav aria-labelledby={headingId}>` — so the groups also
+appear in a screen reader's heading list and as named landmarks:
+
+```tsx
+<h2 id={id} className="px-2 py-1 text-xs font-bold tracking-wide …">{label}</h2>
+```
+
+### #7 — Truncated "Study Analytics & Readiness" (Minor)
+
+**Root cause and fix.** Same as #5 — one shared cause, one shared fix.
+
+### #8 — 11px "…flashcards due for review today" (Minor)
+
+**Root cause.** `text-[11px]` on a real sentence of body copy in the sidebar
+footer, again below the floor.
+
+**Fix.** `text-xs text-slate-400 leading-snug`. The conditional copy (flashcards
+due / goals active / empty state) and the `<strong>` emphasis are unchanged.
+
+### #9 — 10px streak hint (Minor)
+
+**Root cause.** `text-[10px]` on the "Complete a daily goal to start your
+streak." helper line — the only instruction in the streak card.
+
+**Fix.** `text-xs text-slate-400 mt-1` in `StudentDashboard.tsx` (line ~692).
+
+### #10 — ALL-CAPS "Padhai ka saara saamaan" (Minor)
+
+**Root cause.** `uppercase tracking-wide` on a 23-character Hinglish heading —
+all-caps hurts scanning and, for a mixed-case language string, just looks shouty.
+
+**Fix.** `text-sm font-bold text-white` — the class is removed; the heading text
+(the Hinglish copy) is untouched. CSS-only change, so the library test that
+asserts the heading text keeps passing.
+
+### #11 — 11px "NCERT books + apni class ka material" (Minor)
+
+**Root cause.** `text-[11px]` on the tile hint.
+
+**Fix.** `text-xs text-slate-400` in `LibraryQuickCard.tsx`.
+
+### #12 — Truncated chapter name (Minor)
+
+**Root cause.** The syllabus row paired `truncate max-w-[180px]` with a
+mono percentage in the same flex row: "Aldehydes, Ketones & Carboxylic Acids"
+clipped to "Aldehydes, Ketones & Carbo…", and the fixed max-width meant even a
+wide card could not show it.
+
+**Fix.** The name wraps; the percentage reserves its own space:
+
+```tsx
+<div className="flex items-start justify-between gap-2 text-xs">
+  <span className="min-w-0 font-semibold text-slate-200">{ch.name}</span>
+  <span className="shrink-0 font-mono text-xs font-semibold text-blue-400">{pct}%</span>
+</div>
+```
+
+---
+
+## 3. Accessibility held constant
+
+* No label, `aria-label`, `title` or visible text was removed by any fix.
+* New interactive rows/tabs are real `<button>`s with `aria-pressed`; the
+  sidebar's active item keeps `aria-current="page"`; nav groups are named
+  landmarks (`<nav aria-labelledby>`).
+* Decorative icons that sit next to a text label are `aria-hidden="true"`.
+* Contrast: the ramp's quietest step (`--sc-text-muted`) is used for secondary
+  copy only, and both themes resolve from the same semantic names (the light
+  theme declares its own values for them).
+* Reduced motion: the new button/chip springs are skipped under
+  `prefers-reduced-motion` (the app's existing global motion rules are
+  unchanged).
+* Two mouse-only `<div onClick>` controls found during the migration were made
+  keyboard-reachable as part of #3.
+
+## 4. Verification
+
+| Check | Result |
+|---|---|
+| `npm run lint` (`tsc --noEmit`) | pass |
+| `npm run build` | pass (Vite, ~15 s) |
+| `npm run check:design` | pass — 9 / 5 / 5 (aims ≤ 12 / ≤ 6 / ≤ 5) |
+| `npx vitest run` | 189 files, 2048 tests: all pass except the pre-existing `devTextHidden.test.tsx` offender (`ProfileModal.tsx:821`, a file this change does not touch) |
+
+Two regressions were caught by the suite during the migration and fixed:
+
+* `AffiliationPanel`'s "Verify institution / Send join request" control was an
+  implicit `type="submit"` inside its lookup form; `Button` defaults to
+  `type="button"`, so the form no longer submitted. It now passes
+  `type="submit"` explicitly (and the test that covers the whole admin-approval
+  flow passes again).
+* `designSystemGuard.test.ts` locks the page-scope files against a new
+  hand-rolled `<button>`.
+
+Browser-level verification (screenshotting the rendered page to read computed
+styles) is **not** possible in this environment — the sandbox has no Chromium
+build and the browser CDNs are unreachable — so the metrics are computed from
+the source tree resolved against the built stylesheet, and the dev server is
+left running so the rendered page can be inspected by eye.
+
+## 5. Follow-ups (not part of this change)
+
+* Other views (chat, PYQ, test engine, study, admin…) still hand-roll buttons —
+  `Button` / `Chip` are ready to be adopted incrementally, and
+  `scripts/audit-design-tokens.mjs` can be pointed at another view by extending
+  `PAGE_FILES`.
+* 61 occurrences of `text-[9px]`–`text-[11px]` remain in the page's components;
+  they now render at the 12px floor via the CSS rule, but the four audited
+  elements were also rewritten to `text-xs` so the intent is visible in the
+  markup.
+* The `dark:text-white` pairs in `ConnectAIAssistant.tsx` rely on the dark
+  variant still winning over the new `.text-white` ramp rule — true today
+  (variant classes do not match the bare `.text-white` selector), worth a visual
+  check whenever that view is touched.

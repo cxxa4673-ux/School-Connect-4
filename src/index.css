@@ -16,6 +16,31 @@
 @theme {
   --color-slate-850: #172135;
   --color-slate-750: #293850;
+
+  /* Radius scale — usability audit 2026-09-28 (issue 2).
+   *
+   * The page rendered 8 different corner radii because every component picked
+   * its own step off Tailwind's 7-step ramp (rounded / -md / -lg / -xl / -2xl /
+   * -3xl / -full) plus two arbitrary values. Collapsing the SCALE itself — rather
+   * than overriding individual classes — is what makes the fix safe: responsive
+   * variants (`rounded-xl sm:rounded-2xl`) still work, because both sides of the
+   * pair resolve through these same tokens.
+   *
+   * Five values, one per role:
+   *   xs      4px  — chips, dots, heat-map cells, progress pips
+   *   control 8px  — buttons, inputs, badges           (-md, -lg)
+   *   tile   12px  — nested tiles, list rows           (-xl)
+   *   card   16px  — cards, panels, modals             (-2xl, -3xl)
+   *   pill   9999px — pills, avatars, progress tracks  (-full)
+   */
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+  --radius-full: 9999px;
 }
 
 /* App-level defaults. <html> always gets either .dark or .light. */
@@ -84,12 +109,15 @@ html.light {
 }
 
 /* Light-mode text ramp — targeted at the TEXT classes only, so light-first
-   fills like bg-slate-100 are never touched. (slate-500/600 already resolve
-   to readable #64748b / #475569 in light mode, so they need no override.) */
-html.light [class*="text-slate-100"] { color: #0f172a; }
-html.light [class*="text-slate-200"] { color: #1e293b; }
-html.light [class*="text-slate-300"] { color: #334155; }
-html.light [class*="text-slate-400"] { color: #47566b; }
+   fills like bg-slate-100 are never touched. Values are the light half of the
+   semantic ramp declared in "Design tokens" below (see issue 1 of the
+   2026-09-28 usability audit), so both themes read from one palette.
+   (slate-600/700 are NOT remapped: they are the authored "dark ink on a light
+   fill" pair used by the auth screens' light-first markup.) */
+html.light [class*="text-slate-100"] { color: var(--sc-text-strong); }
+html.light [class*="text-slate-200"] { color: var(--sc-text-strong); }
+html.light [class*="text-slate-300"] { color: var(--sc-text-body); }
+html.light [class*="text-slate-400"] { color: var(--sc-text-muted); }
 
 /* Light-mode shadows: softer, larger and slate-tinted — Tailwind's default
    black shadows look harsh on a light UI. Coloured shadows
@@ -271,6 +299,163 @@ html.light [class*="text-slate-800"][class*="dark:text-white"] {
 /* Note: no hover:text rule is needed for hover:bg-slate-100/200 — in light
    mode those hover fills STAY light (slate-100/200 are not remapped), so the
    element's normal dark text remains correct. */
+
+/* ==========================================================================
+ * Design tokens — usability audit 2026-09-28 (issues 1, 2 and 3)
+ * ==========================================================================
+ *
+ * The dashboard was rendering 22 distinct text colours because every component
+ * reached for its own step of the palette (`text-slate-300` here,
+ * `text-slate-400` there, `text-emerald-300` / `-400` / `-500` for what is the
+ * same accent). Nothing was broken on its own; the *sum* had no system, so the
+ * page read as less cohesive than it is — and, because the quietest steps
+ * (slate-400/500) were the ones used for body copy, the palette drift was also
+ * the cause of the too-small/low-contrast text findings.
+ *
+ * Fix: one semantic ramp, ten values, and the palette classes collapse onto it.
+ *
+ *   strong   #f8fafc  — headings, key numbers, text on an accent fill
+ *   body     #cbd5e1  — default reading colour
+ *   muted    #94a3b8  — captions, helper copy (was slate-400/500)
+ *   inverse  #020617  — text that sits ON a light/amber fill
+ *   accent   one step per hue family: blue · cyan · emerald · amber · violet · rose
+ *
+ * `--sc-accent-violet` deliberately absorbs purple/indigo (and amber absorbs
+ * yellow/orange): those pairs were only ever used as the same "accent" intent
+ * with a different Tailwind step, never with distinct meaning.
+ */
+:root {
+  --sc-text-strong: #f8fafc;
+  --sc-text-body: #cbd5e1;
+  --sc-text-muted: #94a3b8;
+  --sc-text-inverse: #020617;
+  --sc-accent-blue: #93c5fd; /* blue-300 */
+  --sc-accent-cyan: #67e8f9; /* cyan-300 */
+  --sc-accent-emerald: #6ee7b7; /* emerald-300 */
+  --sc-accent-amber: #fcd34d; /* amber-300 */
+  --sc-accent-violet: #c4b5fd; /* violet-300 */
+  --sc-accent-rose: #fda4af; /* rose-300 */
+}
+
+html.light {
+  /* Same ramp, remapped for light surfaces (matches the accent remap above). */
+  --sc-text-strong: #0f172a;
+  --sc-text-body: #1e293b;
+  --sc-text-muted: #47566b;
+  --sc-text-inverse: #020617;
+  --sc-accent-blue: #1d4ed8;
+  --sc-accent-cyan: #0e7490;
+  --sc-accent-emerald: #047857;
+  --sc-accent-amber: #b45309;
+  --sc-accent-violet: #6d28d9;
+  --sc-accent-rose: #be123c;
+}
+
+/* The ramp lives in @layer utilities (not bare CSS) on purpose: bare rules
+   outrank EVERY layered rule, which would silently kill `hover:text-white`
+   (a layered utility whose only job is to beat the element's own colour on
+   hover). Inside the layer, Tailwind's own specificity ordering still applies —
+   pseudo-class variants win over the base utility, and these rules (emitted
+   after Tailwind's) win over the base utility too. */
+@layer utilities {
+  /* Neutral ramp: 3 steps where there used to be 7. */
+  .text-white,
+  .text-slate-50,
+  .text-slate-100,
+  .text-slate-200 {
+    color: var(--sc-text-strong);
+  }
+  .text-slate-300 {
+    color: var(--sc-text-body);
+  }
+  .text-slate-400,
+  .text-slate-500,
+  .text-gray-400,
+  .text-gray-500 {
+    color: var(--sc-text-muted);
+  }
+  /* Text that sits ON a light/amber fill (the institution and goals CTAs use
+     `text-slate-950` on `bg-amber-*`). Deliberately NOT slate-900/slate-800:
+     those steps are authored as `text-slate-900 dark:text-white` pairs, and a
+     base utility emitted after Tailwind's rules would outrank the `dark:`
+     variant at equal specificity (light text would turn near-black on dark
+     surfaces). */
+  .text-slate-950 {
+    color: var(--sc-text-inverse);
+  }
+
+  /* Accent ramp: one value per hue family (was 4–5 steps per family). */
+  .text-blue-200,
+  .text-blue-300,
+  .text-blue-400,
+  .text-blue-500,
+  .text-sky-300,
+  .text-sky-400,
+  .text-indigo-300,
+  .text-indigo-400 {
+    color: var(--sc-accent-blue);
+  }
+  .text-cyan-200,
+  .text-cyan-300,
+  .text-cyan-400,
+  .text-teal-300,
+  .text-sky-200 {
+    color: var(--sc-accent-cyan);
+  }
+  .text-emerald-200,
+  .text-emerald-300,
+  .text-emerald-400,
+  .text-green-300,
+  .text-green-400,
+  .text-teal-400 {
+    color: var(--sc-accent-emerald);
+  }
+  .text-amber-200,
+  .text-amber-300,
+  .text-amber-400,
+  .text-amber-500,
+  .text-yellow-300,
+  .text-yellow-400,
+  .text-orange-300,
+  .text-orange-400 {
+    color: var(--sc-accent-amber);
+  }
+  .text-violet-300,
+  .text-violet-400,
+  .text-purple-300,
+  .text-purple-400,
+  .text-purple-500 {
+    color: var(--sc-accent-violet);
+  }
+  .text-rose-300,
+  .text-rose-400,
+  .text-rose-500,
+  .text-red-300,
+  .text-red-400,
+  .text-pink-300,
+  .text-pink-400 {
+    color: var(--sc-accent-rose);
+  }
+
+  /* Typography floor — usability audit 2026-09-28 (issues 4, 8, 9, 11).
+   *
+   * The audit flagged four separate elements for 10px/11px body copy, but the
+   * sizes were not the bug: there was simply no floor. Any author could write
+   * `text-[9px]` and nothing stopped them, exactly like any author could write
+   * their own button.
+   *
+   * Arbitrary sizes below 12px now resolve to the 12px step, so the whole app
+   * inherits the floor. Deliberately a *size* floor only — the fix must not
+   * touch colour, weight or spacing, so dense rows keep their layout and simply
+   * become readable. Named steps (text-xs and up) are untouched.
+   */
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 0.75rem; /* 12px — Tailwind's text-xs */
+    line-height: 1rem;
+  }
+}
 
 /* Smooth theme switching — colour/background only, never transforms (so the
    motion/react animations are unaffected). */

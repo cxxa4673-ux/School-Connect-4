@@ -11,6 +11,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, FileText, BarChart3, Loader2, Check, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Button } from './Button';
 import { useApp } from '../../context/AppContext';
 import { buildActivitySummary } from '../../lib/activity';
 import { exportTestResults, exportProgressReport } from '../../utils/pdfExport';
@@ -124,18 +125,17 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
 
   return (
     <div className={`relative ${className}`} ref={ref}>
-      <button
-        type="button"
+      <Button
+        variant="secondary"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 px-3 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
         aria-haspopup="menu"
         aria-expanded={open}
         title="Download PDF report"
       >
-        {busy ? <Loader2 className="w-4 h-4 animate-spin text-blue-400" /> : <Download className="w-4 h-4" />}
+        {busy ? <Loader2 className="w-4 h-4 animate-spin text-blue-400" aria-hidden="true" /> : <Download className="w-4 h-4" aria-hidden="true" />}
         <span className="hidden sm:inline">{busy ? 'Exporting…' : label}</span>
-        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
+        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </Button>
 
       <AnimatePresence>
         {open && (
@@ -147,32 +147,34 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
             className="absolute right-0 mt-2 w-56 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl py-1.5 z-50"
             role="menu"
           >
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
               onClick={() => run('test')}
               disabled={busy !== null || testAttempts.length === 0}
-              className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-left text-xs text-slate-200 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
               role="menuitem"
             >
-              <FileText className="w-4 h-4 text-blue-400" />
-              <span>
+              <FileText className="w-4 h-4 text-blue-400" aria-hidden="true" />
+              <span className="flex-1">
                 Test Result PDF
-                <span className="block text-[10px] text-slate-500">Latest attempt scorecard</span>
+                <span className="block text-xs text-slate-400 font-normal">Latest attempt scorecard</span>
               </span>
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
               onClick={() => run('progress')}
               disabled={busy !== null}
-              className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-left text-xs text-slate-200 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
               role="menuitem"
             >
-              <BarChart3 className="w-4 h-4 text-emerald-400" />
-              <span>
+              <BarChart3 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+              <span className="flex-1">
                 Progress Report PDF
-                <span className="block text-[10px] text-slate-500">Scores, syllabus, streaks</span>
+                <span className="block text-xs text-slate-400 font-normal">Scores, syllabus, streaks</span>
               </span>
-            </button>
+            </Button>
           </motion.div>
         )}
       </AnimatePresence>

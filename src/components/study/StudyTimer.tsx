@@ -14,6 +14,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Play, Pause, RotateCcw, Settings as SettingsIcon, X, Bell, Flame } from 'lucide-react';
 import { motion } from 'motion/react';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { notificationService } from '../../services/notificationService';
 import {
   POMODORO_STATS_KEY,
@@ -329,28 +331,27 @@ export const StudyTimer: React.FC = () => {
           </div>
           <h3 className="text-sm font-bold text-white tracking-tight">Focus Timer</h3>
         </div>
-        <button
-          type="button"
+        <Button
+          variant="ghost"
           onClick={() => setShowSettings(true)}
-          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition"
           title="Timer settings"
           aria-label="Timer settings"
         >
-          <SettingsIcon className="w-4 h-4" />
-        </button>
+          <SettingsIcon className="w-4 h-4" aria-hidden="true" />
+        </Button>
       </div>
 
       {/* Mode tabs */}
       <div className="flex gap-1 p-0.5 mb-4 bg-slate-950/60 rounded-lg border border-slate-800 text-[11px] font-semibold">
         {([['study', 'Focus'], ['break', 'Break'], ['long', 'Long']] as [Mode, string][]).map(([m, label]) => (
-          <button
+          <Chip
             key={m}
-            type="button"
+            selected={mode === m}
             onClick={() => switchMode(m)}
-            className={`flex-1 py-1.5 rounded-md transition ${mode === m ? 'bg-slate-800 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
+            className="flex-1"
           >
             {label}
-          </button>
+          </Chip>
         ))}
       </div>
 
@@ -375,7 +376,7 @@ export const StudyTimer: React.FC = () => {
             <span className="text-3xl font-black font-mono text-white tabular-nums">
               {mm}:{ss}
             </span>
-            <span className="text-[10px] uppercase tracking-wider text-slate-400 mt-1">
+            <span className="text-xs text-slate-400 mt-1">
               {mode === 'study' ? 'stay focused' : 'recharge'}
             </span>
           </div>
@@ -384,24 +385,23 @@ export const StudyTimer: React.FC = () => {
 
       {/* Controls */}
       <div className="flex items-center justify-center gap-3 mb-4">
-        <button
-          type="button"
+        {/* The mode colour stays on the progress ring, where it reads as the
+            timer's state; the control itself is the shared primary button. */}
+        <Button
+          variant="primary"
           onClick={handleStartPause}
           aria-label={running ? 'Pause timer' : 'Start timer'}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm text-white shadow-lg transition active:scale-95"
-          style={{ backgroundColor: modeColor }}
         >
-          {running ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
+          {running ? <Pause className="w-4 h-4" aria-hidden="true" /> : <Play className="w-4 h-4 fill-white" aria-hidden="true" />}
           {running ? 'Pause' : 'Start'}
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="secondary"
           onClick={handleReset}
           aria-label="Reset timer"
-          className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95"
         >
-          <RotateCcw className="w-4 h-4" />
-        </button>
+          <RotateCcw className="w-4 h-4" aria-hidden="true" />
+        </Button>
       </div>
 
       {/* Session stats */}
@@ -438,9 +438,9 @@ export const StudyTimer: React.FC = () => {
           <div className="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h4 className="text-sm font-bold text-white">Timer Settings</h4>
-              <button type="button" onClick={() => setShowSettings(false)} className="text-slate-400 hover:text-white" aria-label="Close settings">
-                <X className="w-4 h-4" />
-              </button>
+              <Button variant="ghost" onClick={() => setShowSettings(false)}  aria-label="Close settings">
+                <X className="w-4 h-4" aria-hidden="true" />
+              </Button>
             </div>
             {([
               ['study', 'Focus duration (min)'],
@@ -460,8 +460,10 @@ export const StudyTimer: React.FC = () => {
                 />
               </label>
             ))}
-            <button
-              type="button"
+            <Button
+              variant="primary"
+              fullWidth
+              className="mt-2"
               onClick={() => {
                 if ('Notification' in window && Notification.permission === 'default') {
                   Notification.requestPermission().catch(() => undefined);
@@ -469,10 +471,9 @@ export const StudyTimer: React.FC = () => {
                 }
                 setShowSettings(false);
               }}
-              className="w-full mt-2 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center justify-center gap-1.5"
             >
-              <Bell className="w-3.5 h-3.5" /> Save & enable alerts
-            </button>
+              <Bell className="w-3.5 h-3.5" aria-hidden="true" /> Save &amp; enable alerts
+            </Button>
           </div>
         </div>
       )}

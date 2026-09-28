@@ -9,6 +9,7 @@ import { avatarSrc } from '../../lib/avatar';
 import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode, canSwitchRoles } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
+import { Button } from '../ui/Button';
 
 interface NavItem {
   id: AppView;
@@ -214,52 +215,71 @@ export const Sidebar: React.FC = () => {
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
   ];
 
-  const renderNavList = (items: NavItem[], activeTheme: 'blue' | 'emerald' | 'purple' | 'amber') => {
-    const activeColorClasses = {
-      blue: 'bg-blue-600 text-white font-semibold shadow-sm',
-      emerald: 'bg-emerald-600 text-white font-semibold shadow-sm',
-      purple: 'bg-purple-600 text-white font-semibold shadow-sm',
-      amber: 'bg-amber-600 text-white font-semibold shadow-sm',
-    }[activeTheme];
+  /**
+   * Section heading for the sidebar groups.
+   *
+   * Audit issue 6 ("Tools & Performance" rendered as 19 characters of ALL CAPS):
+   * `uppercase` was applied to every group label, including multi-word phrases.
+   * All-caps removes the word-shape cues readers use to scan, so it is reserved
+   * here for nothing — these render in sentence case, as real <h2> headings so
+   * the groups also show up in a screen reader's heading list. A11y: each
+   * heading's id is referenced by its <nav aria-labelledby>, which turns every
+   * group into a named navigation landmark (jump between them with a
+   * screen reader's landmark shortcuts).
+   */
+  const renderSectionHeading = (id: string, label: string, accentClass = 'text-slate-400', icon?: React.ReactNode) => (
+    <h2 id={id} className={`px-2 py-1 text-xs font-bold tracking-wide ${accentClass} flex items-center justify-between`}>
+      <span>{label}</span>
+      {icon}
+    </h2>
+  );
 
-    return (
-      <div className="space-y-0.5">
-        {items.map((item) => {
-          const Icon = item.icon;
-          const isActive = currentView === item.id;
-          return (
-            <button
-              key={item.id + item.label}
-              onClick={() => handleNavClick(item.id)}
-              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-medium transition group ${
-                isActive
-                  ? activeColorClasses
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-              }`}
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <Icon
-                  className={`w-4 h-4 shrink-0 transition ${
-                    isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
-                  }`}
-                />
-                <span className="truncate">{item.label}</span>
-              </div>
-              {item.badge !== undefined && (
-                <span
-                  className={`text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded border ${
-                    item.badgeColor || (isActive ? 'bg-black/20 text-white border-white/20' : 'bg-slate-800 text-slate-400 border-slate-700')
-                  }`}
-                >
-                  {item.badge}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
-    );
-  };
+  /**
+   * One nav list = one <nav> landmark = one Button vocabulary
+   * (src/components/ui/Button.tsx: active = primary, inactive = ghost).
+   *
+   * Audit issues 5 and 7: labels such as "Previous Year Questions (PYQs)" and
+   * "Study Analytics & Readiness" were rendered with `truncate`, so inside the
+   * 256px rail they were clipped to "Previous Year Questions (PYQ…" — with no
+   * tooltip and no way to read the rest. The cause was the fixed-width rail
+   * plus a `truncate` label competing with the badge for the same row. Fix:
+   * the label is allowed to wrap (two lines is normal for navigation) and the
+   * badge is `shrink-0` so it never squeezes the text.
+   */
+  const renderNavList = (items: NavItem[], headingId: string) => (
+    <nav aria-labelledby={headingId} className="space-y-0.5">
+      {items.map((item) => {
+        const Icon = item.icon;
+        const isActive = currentView === item.id;
+        return (
+          <Button
+            key={item.id + item.label}
+            variant={isActive ? 'primary' : 'ghost'}
+            fullWidth
+            align="left"
+            wrap
+            onClick={() => handleNavClick(item.id)}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            <span className="flex min-w-0 items-center gap-2.5">
+              <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="min-w-0">{item.label}</span>
+            </span>
+            {item.badge !== undefined && (
+              <span
+                className={`ml-auto shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                  item.badgeColor ||
+                  (isActive ? 'bg-black/20 text-white border-white/20' : 'bg-slate-800 text-slate-400 border-slate-700')
+                }`}
+              >
+                {item.badge}
+              </span>
+            )}
+          </Button>
+        );
+      })}
+    </nav>
+  );
 
   return (
     <>
@@ -302,23 +322,23 @@ export const Sidebar: React.FC = () => {
           {/* Top Header with Collapse/Close Button */}
           <div className="flex items-center justify-between pb-2 border-b border-slate-800/80">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <h2 className="text-xs font-bold tracking-wide text-slate-400">
                 Navigation Menu
-              </span>
+              </h2>
               <span className="text-[10px] px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-300 font-mono">
                 {currentUser.role.replace('_', ' ')}
               </span>
             </div>
 
-            <button
+            <Button
+              variant="ghost"
               onClick={() => setIsSidebarOpen(false)}
-              className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition"
               title="Hide Navigation Sidebar"
               aria-label="Close sidebar"
             >
-              <PanelLeftClose className="w-4 h-4 hidden lg:block" />
-              <X className="w-4 h-4 lg:hidden" />
-            </button>
+              <PanelLeftClose className="w-4 h-4 hidden lg:block" aria-hidden="true" />
+              <X className="w-4 h-4 lg:hidden" aria-hidden="true" />
+            </Button>
           </div>
 
           {/* User Profile Card - opens the same profile modal as the navbar
@@ -327,19 +347,22 @@ export const Sidebar: React.FC = () => {
               and screen-reader users could not reach) and given its own
               aria-label so it is not announced as a duplicate of the navbar
               control (L3). */}
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            fullWidth
+            align="left"
+            wrap
             onClick={() => setIsProfileModalOpen(true)}
-            className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 flex items-center gap-2.5 cursor-pointer active:scale-[0.98] transition group w-full text-left"
+            className="gap-2.5"
             title="Edit Profile"
             aria-label={`Edit profile for ${currentUser.name || 'your account'} (sidebar)`}
           >
-            <div className="w-9 h-9 rounded-full overflow-hidden bg-slate-700 shrink-0 border border-cyan-400/40 group-hover:border-cyan-400 transition">
-              <img src={avatarSrc(currentUser.avatar)} alt={currentUser.name} className="w-full h-full object-cover" />
-            </div>
-            <div className="flex flex-col min-w-0 flex-1">
-              <span className="text-xs font-bold text-white truncate group-hover:text-cyan-300 transition-colors">{currentUser.name}</span>
-              <div className="flex items-center gap-1 text-[10px] text-slate-400">
+            <span className="w-9 h-9 rounded-full overflow-hidden bg-slate-700 shrink-0 border border-cyan-400/40">
+              <img src={avatarSrc(currentUser.avatar)} alt="" className="w-full h-full object-cover" />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate text-xs font-bold text-white">{currentUser.name}</span>
+              <span className="flex items-center gap-1 text-[10px] text-slate-400">
                 <span className={`capitalize font-semibold ${
                   currentUser.role === 'student' ? 'text-cyan-400' :
                   currentUser.role === 'parent' ? 'text-emerald-400' :
@@ -347,64 +370,62 @@ export const Sidebar: React.FC = () => {
                 }`}>
                   {currentUser.role.replace('_', ' ')}
                 </span>
-                <span>•</span>
-                <span className="font-mono text-[9px] text-slate-300">{currentUser.schoolConnectId}</span>
-              </div>
-            </div>
-          </button>
+                <span aria-hidden="true">•</span>
+                <span className="font-mono text-[10px] text-slate-300">{currentUser.schoolConnectId}</span>
+              </span>
+            </span>
+          </Button>
 
           {/* Quick Role Switcher in Sidebar (Demo Mode only — hidden for real users) */}
           {canSwitchRoles() && isDemoUser(currentUser) && (
             <div className="p-2 rounded-xl bg-slate-900/90 border border-slate-700/60 space-y-1.5">
               <div className="flex items-center justify-between px-1">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-cyan-400" />
+                <h2 className="text-xs font-bold text-slate-400 flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-cyan-400" aria-hidden="true" />
                   <span>Switch Role</span>
-                </span>
-                <span className="text-[9px] px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-300 font-medium">Demo</span>
+                </h2>
+                <span className="text-[10px] px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-300 font-medium">Demo</span>
               </div>
+              {/* 4 roles × the shared vocabulary: the current role is `primary`,
+                  the other three are `ghost` — so the switcher costs the page two
+                  styles, not five. Role accents stay on the icons. */}
               <div className="grid grid-cols-4 gap-1">
                 {[
-                  { id: 'student' as const, label: 'Student', icon: GraduationCap, activeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/60' },
-                  { id: 'parent' as const, label: 'Parent', icon: Users, activeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/60' },
-                  { id: 'teacher' as const, label: 'Teacher', icon: BookOpen, activeClass: 'bg-purple-500/20 text-purple-300 border-purple-500/60' },
-                  { id: 'institution_admin' as const, label: 'Admin', icon: Building2, activeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/60' },
+                  { id: 'student' as const, label: 'Student', icon: GraduationCap },
+                  { id: 'parent' as const, label: 'Parent', icon: Users },
+                  { id: 'teacher' as const, label: 'Teacher', icon: BookOpen },
+                  { id: 'institution_admin' as const, label: 'Admin', icon: Building2 },
                 ].map((r) => {
                   const Icon = r.icon;
                   const isCurrent = currentUser.role === r.id;
                   return (
-                    <button
+                    <Button
                       key={r.id}
-                      type="button"
+                      variant={isCurrent ? 'primary' : 'ghost'}
+                      fullWidth
                       onClick={() => (typeof switchRole === 'function' ? switchRole(r.id) : undefined)}
-                      className={`flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg border text-[10px] transition active:scale-95 ${
-                        isCurrent
-                          ? `${r.activeClass} font-bold shadow-sm`
-                          : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/60 text-slate-400 hover:text-white'
-                      }`}
+                      className="flex-col gap-0.5"
                       title={`Switch to ${r.label} Persona`}
                       aria-label={`Switch to ${r.label} role`}
+                      aria-current={isCurrent ? 'true' : undefined}
                     >
-                      <Icon className="w-3.5 h-3.5 mb-0.5" />
-                      <span className="text-[9px] truncate">{r.label}</span>
-                    </button>
+                      <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span className="text-[10px]">{r.label}</span>
+                    </Button>
                   );
                 })}
               </div>
-              <button
-                type="button"
+              <Button
+                variant="success"
+                fullWidth
                 onClick={() => handleNavClick('admin-console')}
-                className={`w-full px-2 py-1 rounded-lg border text-[10px] flex items-center justify-center gap-1.5 transition active:scale-95 ${
-                  currentView === 'admin-console'
-                    ? 'bg-emerald-600 text-white font-bold border-emerald-500 shadow-sm'
-                    : 'bg-emerald-950/30 hover:bg-emerald-900/40 border-emerald-500/30 text-emerald-300'
-                }`}
                 title="Open Platform Admin Console"
                 aria-label="Open Platform Admin Console"
+                aria-current={currentView === 'admin-console' ? 'page' : undefined}
               >
-                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Platform Admin Console</span>
-              </button>
+              </Button>
             </div>
           )}
 
@@ -412,25 +433,23 @@ export const Sidebar: React.FC = () => {
         {currentUser.role === 'student' && (
           <>
             <div className="space-y-1">
-              <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                <span>Core Navigation</span>
-              </div>
-              {renderNavList(studentPrimaryItems, 'blue')}
+              {renderSectionHeading('sidebar-core-heading', 'Core Navigation')}
+              {renderNavList(studentPrimaryItems, 'sidebar-core-heading')}
             </div>
 
             <div className="space-y-1">
-              <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                <span>Tools & Performance</span>
-              </div>
-              {renderNavList(studentToolsItems, 'blue')}
+              {renderSectionHeading('sidebar-tools-heading', 'Tools & Performance')}
+              {renderNavList(studentToolsItems, 'sidebar-tools-heading')}
             </div>
 
             <div className="space-y-1">
-              <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                <span>Community</span>
-                <Users className="w-3 h-3 text-slate-500" />
-              </div>
-              {renderNavList(studentCommunityItems, 'blue')}
+              {renderSectionHeading(
+                'sidebar-community-heading',
+                'Community',
+                'text-slate-400',
+                <Users className="w-3 h-3 text-slate-500" aria-hidden="true" />,
+              )}
+              {renderNavList(studentCommunityItems, 'sidebar-community-heading')}
             </div>
           </>
         )}
@@ -438,33 +457,39 @@ export const Sidebar: React.FC = () => {
         {/* 2. PARENT ONLY NAVIGATION */}
         {currentUser.role === 'parent' && (
           <div className="space-y-1">
-            <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center justify-between">
-              <span>Parental Guard Portal</span>
-              <Users className="w-3.5 h-3.5 text-emerald-400" />
-            </div>
-            {renderNavList(parentMenuItems, 'emerald')}
+            {renderSectionHeading(
+              'sidebar-parent-heading',
+              'Parental Guard Portal',
+              'text-emerald-400',
+              <Users className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />,
+            )}
+            {renderNavList(parentMenuItems, 'sidebar-parent-heading')}
           </div>
         )}
 
         {/* 3. TEACHER ONLY NAVIGATION */}
         {currentUser.role === 'teacher' && (
           <div className="space-y-1">
-            <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-purple-400 flex items-center justify-between">
-              <span>Faculty Portal</span>
-              <GraduationCap className="w-3.5 h-3.5 text-purple-400" />
-            </div>
-            {renderNavList(teacherMenuItems, 'purple')}
+            {renderSectionHeading(
+              'sidebar-faculty-heading',
+              'Faculty Portal',
+              'text-purple-400',
+              <GraduationCap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />,
+            )}
+            {renderNavList(teacherMenuItems, 'sidebar-faculty-heading')}
           </div>
         )}
 
         {/* 4. INSTITUTION ADMIN ONLY NAVIGATION */}
         {currentUser.role === 'institution_admin' && (
           <div className="space-y-1">
-            <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-400 flex items-center justify-between">
-              <span>Institutional Command</span>
-              <Building2 className="w-3.5 h-3.5 text-amber-400" />
-            </div>
-            {renderNavList(institutionMenuItems, 'amber')}
+            {renderSectionHeading(
+              'sidebar-campus-heading',
+              'Institutional Command',
+              'text-amber-400',
+              <Building2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />,
+            )}
+            {renderNavList(institutionMenuItems, 'sidebar-campus-heading')}
           </div>
         )}
 
@@ -473,25 +498,24 @@ export const Sidebar: React.FC = () => {
             learns this section exists, and the API re-verifies on every call. */}
         {platformAdmin && (
           <div className="space-y-1">
-            <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 flex items-center justify-between">
-              <span>Platform</span>
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-            </div>
-            <div className="space-y-0.5">
-              <button
+            {renderSectionHeading(
+              'sidebar-platform-heading',
+              'Platform',
+              'text-emerald-300',
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" aria-hidden="true" />,
+            )}
+            <nav aria-labelledby="sidebar-platform-heading" className="space-y-0.5">
+              <Button
+                variant={currentView === 'admin-console' ? 'primary' : 'ghost'}
+                fullWidth
+                align="left"
                 onClick={() => handleNavClick('admin-console')}
-                className={`w-full flex items-center justify-between px-2.5 py-2 rounded-md text-xs font-medium transition ${
-                  currentView === 'admin-console'
-                    ? 'bg-emerald-600 text-white font-semibold shadow-sm'
-                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                }`}
+                aria-current={currentView === 'admin-console' ? 'page' : undefined}
               >
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4" />
-                  Admin Console
-                </span>
-              </button>
-            </div>
+                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Admin Console</span>
+              </Button>
+            </nav>
           </div>
         )}
       </div>
@@ -504,7 +528,7 @@ export const Sidebar: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5 text-blue-400" />
               <span>AI Progress Guard</span>
             </div>
-            <p className="text-[11px] text-slate-400 leading-snug">
+            <p className="text-xs text-slate-400 leading-snug">
               {dueCount > 0 ? (
                 <>
                   <strong className="text-slate-200">{dueCount} flashcard{dueCount === 1 ? '' : 's'}</strong> due for review today.
@@ -526,7 +550,7 @@ export const Sidebar: React.FC = () => {
               <Users className="w-3.5 h-3.5 text-emerald-400" />
               <span>Child Mirror Mode</span>
             </div>
-            <p className="text-[11px] text-slate-400 leading-snug">
+            <p className="text-xs text-slate-400 leading-snug">
               Syncing live CBT attempts and study logs from <strong className="text-slate-200">{childDisplayName}</strong>.
             </p>
           </div>
@@ -538,7 +562,7 @@ export const Sidebar: React.FC = () => {
               <GraduationCap className="w-3.5 h-3.5 text-purple-400" />
               <span>Faculty Desk</span>
             </div>
-            <p className="text-[11px] text-slate-400 leading-snug">
+            <p className="text-xs text-slate-400 leading-snug">
               Curate questions, monitor batch accuracy, and answer doubts for <strong className="text-slate-200">{institution?.name || 'your institution'}</strong>.
             </p>
           </div>
@@ -550,7 +574,7 @@ export const Sidebar: React.FC = () => {
               <Building2 className="w-3.5 h-3.5 text-amber-400" />
               <span>Institute Hub</span>
             </div>
-            <p className="text-[11px] text-slate-400 leading-snug">
+            <p className="text-xs text-slate-400 leading-snug">
               {/* Real institution name + live roster count — no hardcoded academy/figures. */}
               Managing <strong className="text-slate-200">{currentUser.institutionName || institution?.name || 'your institution'}</strong>
               {institution?.totalStudents > 0 && <> • {institution.totalStudents.toLocaleString('en-IN')} enrolled aspirants</>}.
@@ -558,22 +582,32 @@ export const Sidebar: React.FC = () => {
           </div>
         )}
 
-        {/* Legal links */}
-        <div className="flex items-center gap-1.5 pt-1">
-          <button
-            onClick={() => setCurrentView('tos')}
-            className="text-[10px] text-slate-500 hover:text-blue-300 transition py-1 px-1.5"
+        {/* Legal links — real <a> elements: they ARE navigation, they open in a
+            new tab / can be copied, and the legal pages are reachable while
+            signed out (App.tsx renders them for guests too). */}
+        <nav aria-label="Legal" className="flex items-center gap-1.5 pt-1">
+          <a
+            href="?view=tos"
+            onClick={(e) => {
+              e.preventDefault();
+              setCurrentView('tos');
+            }}
+            className="rounded-md px-1.5 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
           >
             Terms
-          </button>
-          <span className="text-slate-700 text-[10px]">•</span>
-          <button
-            onClick={() => setCurrentView('privacy')}
-            className="text-[10px] text-slate-500 hover:text-blue-300 transition py-1 px-1.5"
+          </a>
+          <span aria-hidden="true" className="text-[10px] text-slate-400">•</span>
+          <a
+            href="?view=privacy"
+            onClick={(e) => {
+              e.preventDefault();
+              setCurrentView('privacy');
+            }}
+            className="rounded-md px-1.5 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
           >
             Privacy
-          </button>
-        </div>
+          </a>
+        </nav>
       </div>
     </aside>
     </>

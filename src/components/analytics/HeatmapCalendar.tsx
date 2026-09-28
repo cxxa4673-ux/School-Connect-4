@@ -78,7 +78,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
         <div className="flex items-center gap-1 text-[10px] text-slate-500">
           <span>Less</span>
           {LEVEL_BG.map((bg, i) => (
-            <span key={i} className={`w-2.5 h-2.5 rounded-[3px] ${bg}`} />
+            <span key={i} className={`w-2.5 h-2.5 rounded-xs ${bg}`} />
           ))}
           <span>More</span>
         </div>
@@ -132,7 +132,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
                       title={`${new Date(`${cell.day}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })} — ${
                         cell.inFuture ? 'future date, nothing logged yet' : `${cell.minutes} min`
                       }`}
-                      className={`w-[13px] h-[13px] rounded-[3px] transition ${LEVEL_BG[cell.level]} ${
+                      className={`w-[13px] h-[13px] rounded-xs transition ${LEVEL_BG[cell.level]} ${
                         cell.inFuture ? 'opacity-25 cursor-not-allowed' : 'hover:ring-2 hover:ring-blue-400/70'
                       } ${isToday ? 'ring-1 ring-cyan-300' : ''} ${isSelected ? 'ring-2 ring-white' : ''}`}
                     />

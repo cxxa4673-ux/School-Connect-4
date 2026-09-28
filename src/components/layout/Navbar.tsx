@@ -27,11 +27,8 @@ import { avatarSrc } from '../../lib/avatar';
 import { localDayKey } from '../../lib/dailyGoals';
 // ✨ Animation: motion/react + navbar slide-down + spring buttons (spec #2 & #7)
 import { motion, AnimatePresence } from 'motion/react';
-import {
-  navbarSlideDuration,
-  StreakCounter,
-  AnimatedButton,
-} from '../ui/animations';
+import { navbarSlideDuration, StreakCounter } from '../ui/animations';
+import { Button } from '../ui/Button';
 import { useTheme } from '../../context/ThemeContext';
 
 export const Navbar: React.FC = () => {
@@ -242,14 +239,10 @@ export const Navbar: React.FC = () => {
         {/* Brand & 3-Line Menu Toggle */}
         <div className="flex items-center gap-2.5 sm:gap-3">
           {/* 3-Line Hamburger Menu Button */}
-          <button
+          <Button
             id="sidebar-hamburger-toggle-button"
+            variant={isSidebarOpen ? 'primary' : 'secondary'}
             onClick={toggleSidebar}
-            className={`w-9 h-9 rounded-lg border transition-all duration-200 flex items-center justify-center ${
-              isSidebarOpen
-                ? 'bg-blue-600/20 text-blue-300 border-blue-500/40 hover:bg-blue-600/30'
-                : 'bg-slate-800/90 text-slate-300 border-slate-700 hover:bg-slate-700 hover:text-white'
-            }`}
             title={
               isSidebarOpen
                 ? 'Hide Side Navigation Bar'
@@ -259,14 +252,16 @@ export const Navbar: React.FC = () => {
             aria-expanded={isSidebarOpen}
             aria-controls="core-navigation-sidebar"
           >
-            <Menu className="w-5 h-5" />
-          </button>
+            <Menu className="w-5 h-5" aria-hidden="true" />
+          </Button>
 
           {/* School-Connect Logo with Dynamic Role Home Navigation */}
-          <button
+          <Button
             id="school-connect-main-logo-button"
+            variant="ghost"
+            align="left"
             onClick={handleLogoClick}
-            className="flex items-center gap-2.5 font-bold tracking-tight text-left group cursor-pointer focus:outline-none select-none transition-transform duration-150 active:scale-95"
+            className="group gap-2.5 tracking-tight"
             title={getRoleHomeTitle()}
             aria-label={getRoleHomeTitle()}
           >
@@ -315,7 +310,10 @@ export const Navbar: React.FC = () => {
                     : currentUser.role}
                 </span>
               </div>
-              <span className="text-[10px] text-slate-400 font-medium leading-tight hidden sm:inline group-hover:text-slate-300 transition-colors mt-0.5">
+              {/* Audit issue 4: this tagline was text-[10px] — below the 12px
+                  legibility floor for body copy (and the only thing explaining
+                  what the product is, right in the header). */}
+              <span className="text-xs text-slate-400 font-medium leading-tight hidden sm:inline group-hover:text-slate-300 transition-colors mt-0.5">
                 {currentUser.role === 'parent'
                   ? '👨‍👩‍👧 Parent Live Mirror Dashboard'
                   : currentUser.role === 'teacher'
@@ -325,49 +323,48 @@ export const Navbar: React.FC = () => {
                       : '⚡ CBT Mock & AI Prep Ecosystem'}
               </span>
             </div>
-          </button>
+          </Button>
 
           {/* Exam Selector Dropdown - ONLY for Student */}
           {currentUser.role === 'student' && (
             <div className="relative hidden md:block" ref={examDropdownRef}>
-              <button
+              <Button
+                variant="secondary"
                 onClick={() => setIsExamDropdownOpen(!isExamDropdownOpen)}
-                className="flex items-center gap-1.5 text-xs font-semibold h-9 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-200 transition"
                 title="Change Target Exam"
                 aria-haspopup="menu"
                 aria-expanded={isExamDropdownOpen}
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
                 <span>{examYearLabel}</span>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-              </button>
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+              </Button>
 
               {isExamDropdownOpen && (
                 <div
                   className="absolute left-0 mt-1 w-44 bg-slate-800 border border-slate-700 rounded-lg shadow-xl py-1 z-50 text-xs"
                   onMouseLeave={() => setIsExamDropdownOpen(false)}
                 >
-                  <div className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-700">
+                  <div className="px-3 py-1 text-xs font-semibold text-slate-400 border-b border-slate-700">
                     Target Exam
                   </div>
                   {availableExams.map((exam) => (
-                    <button
+                    <Button
                       key={exam}
+                      variant={currentExam === exam ? 'primary' : 'ghost'}
+                      fullWidth
+                      align="left"
                       onClick={() => {
                         setCurrentExam(exam);
                         setIsExamDropdownOpen(false);
                       }}
-                      className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-slate-700 transition ${
-                        currentExam === exam
-                          ? 'text-blue-400 font-bold bg-slate-700/50'
-                          : 'text-slate-300'
-                      }`}
+                      aria-current={currentExam === exam ? 'true' : undefined}
                     >
-                      <span>{exam}</span>
+                      <span className="flex-1">{exam}</span>
                       {currentExam === exam && (
-                        <Check className="w-3.5 h-3.5 text-blue-400" />
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
                       )}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               )}
@@ -376,22 +373,22 @@ export const Navbar: React.FC = () => {
 
           {/* Role Status Pills for Non-Student Roles */}
           {currentUser.role === 'parent' && (
-            <button
-              type="button"
+            <Button
+              variant="secondary"
               onClick={() => setCurrentView('parent-link')}
+              className="hidden md:inline-flex"
               title="Manage linked children"
-              className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium hover:bg-emerald-500/20 transition"
             >
-              <Users className="w-3.5 h-3.5 text-emerald-400" />
+              <Users className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
               <span>
                 Monitoring: <strong>{childDisplayName}</strong>
               </span>
-            </button>
+            </Button>
           )}
 
           {currentUser.role === 'teacher' && (
-            <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-medium">
-              <BookOpen className="w-3.5 h-3.5 text-purple-400" />
+            <div className="hidden md:flex items-center gap-2 rounded-md min-h-9 px-3.5 py-2 text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-200">
+              <BookOpen className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />
               {/* Real subject/department from the profile — never a hardcoded "Physics Dept". */}
               <span>
                 Faculty Desk
@@ -409,8 +406,8 @@ export const Navbar: React.FC = () => {
           )}
 
           {currentUser.role === 'institution_admin' && (
-            <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium">
-              <Building2 className="w-3.5 h-3.5 text-amber-400" />
+            <div className="hidden md:flex items-center gap-2 rounded-md min-h-9 px-3.5 py-2 text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-200">
+              <Building2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
               {/* Real institution name — never a hardcoded academy. */}
               <span>
                 Institute Admin
@@ -462,39 +459,39 @@ export const Navbar: React.FC = () => {
           {/* ✨ Animation: spring ID pill button (hover 1.05 / tap 0.95, stiffness 400) */}
           {/* All right-cluster controls share the same h-9 + rounded-lg metric so
               the row reads as one even strip (they used to be 4 different heights). */}
-          <AnimatedButton
+          <Button
+            variant="secondary"
             onClick={copyConnectId}
-            className="hidden sm:flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-blue-500/30 text-xs font-mono text-blue-300 group"
+            className="hidden sm:inline-flex"
             title="Click to copy your unique School-Connect ID for Parents or Institutions"
           >
-            <span className="text-[10px] text-slate-400">ID:</span>
-            <span className="font-bold">{currentUser.schoolConnectId}</span>
+            <span className="text-xs text-slate-400 font-mono">ID:</span>
+            <span className="font-bold font-mono text-blue-300">{currentUser.schoolConnectId}</span>
             {copiedId ? (
-              <Check className="w-3 h-3 text-emerald-400" />
+              <Check className="w-3 h-3 text-emerald-400" aria-hidden="true" />
             ) : (
-              <Copy className="w-3 h-3 text-slate-400 group-hover:text-blue-300" />
+              <Copy className="w-3 h-3 text-slate-400" aria-hidden="true" />
             )}
-          </AnimatedButton>
+          </Button>
 
           {/* Proactive Connect AI Tutor Button (Navbar on Desktop, bottom bar on Mobile) */}
           {/* ✨ Animation: spring Connect AI button (hover 1.05 / tap 0.95) */}
           {!NO_ASSISTANT_VIEWS.has(currentView) && (
-            <AnimatedButton
+            <Button
+              variant={isAIAssistantOpen ? 'primary' : 'secondary'}
               onClick={() => setIsAIAssistantOpen(!isAIAssistantOpen)}
-              className={`hidden md:flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-medium border ${
-                isAIAssistantOpen
-                  ? 'bg-blue-600 border-blue-500 text-white shadow-lg shadow-blue-500/20'
-                  : 'bg-gradient-to-r from-blue-900/50 to-indigo-900/50 border-blue-500/40 text-blue-200 hover:border-blue-400'
-              }`}
+              className="hidden md:inline-flex"
+              aria-pressed={isAIAssistantOpen}
+              aria-label="Connect AI tutor"
             >
-              <Sparkles className="w-3.5 h-3.5 text-blue-300 animate-pulse" />
-              <span className="font-semibold">Connect AI</span>
-            </AnimatedButton>
+              <Sparkles className="w-3.5 h-3.5 text-blue-300 animate-pulse" aria-hidden="true" />
+              <span>Connect AI</span>
+            </Button>
           )}
 
           {/* Dark / Light mode toggle — animated sun/moon swap (Feature: theme) */}
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={toggleTheme}
             aria-label={
               theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
@@ -502,7 +499,7 @@ export const Navbar: React.FC = () => {
             title={
               theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
             }
-            className="relative flex items-center justify-center w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition overflow-hidden"
+            className="relative overflow-hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               {theme === 'dark' ? (
@@ -529,7 +526,7 @@ export const Navbar: React.FC = () => {
                 </motion.span>
               )}
             </AnimatePresence>
-          </button>
+          </Button>
 
           {/* Role Switcher — visible ONLY where switching actually works
               (local mode, no Supabase backend). In Supabase mode the role is
@@ -538,9 +535,9 @@ export const Navbar: React.FC = () => {
               it matches switchRole() enforcement exactly. */}
           {canSwitchRoles() && (
             <div className="relative" ref={roleDropdownRef}>
-              <button
+              <Button
+                variant="secondary"
                 onClick={handleRoleButtonClick}
-                className="flex items-center gap-1.5 h-9 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-xs font-medium text-slate-200 transition"
                 title="Preview another persona (Student, Parent, Teacher, Institution)"
                 aria-haspopup="menu"
                 aria-expanded={isRoleDropdownOpen}
@@ -559,15 +556,15 @@ export const Navbar: React.FC = () => {
                 <span className="capitalize font-bold text-xs">
                   {currentUser.role.replace('_', ' ')}
                 </span>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-              </button>
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+              </Button>
 
               {isRoleDropdownOpen && (
                 <div
                   className="absolute right-0 mt-1 w-52 bg-slate-800 border border-slate-700 rounded-lg shadow-2xl py-1 z-50 text-xs"
                   onMouseLeave={() => setIsRoleDropdownOpen(false)}
                 >
-                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-700 flex items-center justify-between">
+                  <div className="px-3 py-1.5 text-xs font-bold text-slate-400 border-b border-slate-700 flex items-center justify-between">
                     {/* FIX(M11): "Switch Role / Dual-Entry" told a teacher with a real
                       account that this changes their role. It does not — switchRole()
                       swaps the live session's lens only, and the account record keeps
@@ -582,8 +579,11 @@ export const Navbar: React.FC = () => {
                     const Icon = item.icon;
                     const isCurrent = currentUser.role === role;
                     return (
-                      <button
+                      <Button
                         key={role}
+                        variant={isCurrent ? 'primary' : 'ghost'}
+                        fullWidth
+                        align="left"
                         onClick={() => {
                         // FIX(M11): a confirmed real account gets one chance to
                         // read what this does before the session changes.
@@ -594,23 +594,19 @@ export const Navbar: React.FC = () => {
                         switchRole(role);
                         setIsRoleDropdownOpen(false);
                         }}
-                        className={`w-full text-left px-3 py-2 flex items-center gap-2 hover:bg-slate-700 transition ${
-                          isCurrent
-                            ? 'bg-slate-700/60 font-bold text-white'
-                            : 'text-slate-300'
-                        }`}
+                        aria-current={isCurrent ? 'true' : undefined}
                       >
-                        <Icon className="w-3.5 h-3.5 text-slate-400" />
+                        <Icon className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                         <span className="flex-1">{item.label}</span>
                         {isCurrent && (
-                          <Check className="w-3.5 h-3.5 text-blue-400" />
+                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
                         )}
-                      </button>
+                      </Button>
                     );
                   })}
                   {pendingRole && (
                     <div className="mx-2 my-2 p-2.5 rounded-lg bg-slate-900 border border-amber-500/40 space-y-2">
-                      <p className="text-[10px] leading-snug text-slate-300">
+                      <p className="text-xs leading-snug text-slate-300">
                         Previewing the{' '}
                         <span className="font-bold text-white capitalize">
                           {pendingRole.replace('_', ' ')}
@@ -620,49 +616,55 @@ export const Navbar: React.FC = () => {
                         back in with your email to return to it.
                       </p>
                       <div className="flex gap-1.5">
-                        <button
+                        <Button
+                          variant="primary"
+                          className="flex-1"
                           onClick={() => {
                             switchRole(pendingRole);
                             setPendingRole(null);
                             setIsRoleDropdownOpen(false);
                           }}
-                          className="flex-1 px-2 py-1.5 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold transition"
                         >
                           Preview anyway
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          className="flex-1"
                           onClick={() => setPendingRole(null)}
-                          className="flex-1 px-2 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] font-bold transition"
                         >
                           Cancel
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   )}
                   <div className="border-t border-slate-700 pt-1 mt-1 space-y-0.5">
                     {(isDemoUser(currentUser) || platformAdmin) && (
-                      <button
+                      <Button
+                        variant="ghost"
+                        fullWidth
+                        align="left"
                         onClick={() => {
                           setCurrentView('admin-console');
                           setIsRoleDropdownOpen(false);
                         }}
-                        className="w-full text-left px-3 py-2 text-emerald-400 hover:bg-slate-700 flex items-center gap-2 transition"
                       >
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="flex-1 font-semibold">Platform Admin Console</span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">Admin</span>
-                      </button>
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                        <span className="flex-1 text-emerald-400">Platform Admin Console</span>
+                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">Admin</span>
+                      </Button>
                     )}
-                    <button
+                    <Button
+                      variant="ghost"
+                      fullWidth
+                      align="left"
                       onClick={() => {
                         setIsAuthModalOpen(true);
                         setIsRoleDropdownOpen(false);
                       }}
-                      className="w-full text-left px-3 py-2 text-blue-400 hover:bg-slate-700 flex items-center gap-2 transition"
                     >
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>Create Custom Account</span>
-                    </button>
+                      <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span className="flex-1 text-blue-400">Create Custom Account</span>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -671,10 +673,10 @@ export const Navbar: React.FC = () => {
 
           {/* User Profile Avatar / Modal Trigger */}
           {/* ✨ Animation: spring avatar button (hover 1.05 / tap 0.95) */}
-          <AnimatedButton
+          <Button
+            variant="ghost"
             onClick={() => setIsProfileModalOpen(true)}
-            className="flex items-center justify-center w-9 h-9 rounded-lg hover:bg-slate-800 border border-transparent hover:border-slate-700"
-            title="Edit Profile"
+                        title="Edit Profile"
             aria-label={`Edit profile for ${currentUser.name || 'your account'} (top bar)`}
           >
             <img
@@ -684,19 +686,19 @@ export const Navbar: React.FC = () => {
               decoding="async"
               className="w-7 h-7 shrink-0 rounded-full object-cover border border-blue-500/50"
             />
-          </AnimatedButton>
+          </Button>
 
           {/* Sign Out (only for real, authenticated accounts) */}
           {isAuthenticated && (
             /* ✨ Animation: spring sign-out button (hover 1.05 / tap 0.95) */
-            <AnimatedButton
+            <Button
+              variant="ghost"
               onClick={() => logoutAccount()}
-              className="flex items-center justify-center w-9 h-9 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 border border-transparent hover:border-slate-700"
-              title="Sign Out"
+                            title="Sign Out"
               aria-label="Sign Out"
             >
-              <LogOut className="w-4 h-4" />
-            </AnimatedButton>
+              <LogOut className="w-4 h-4" aria-hidden="true" />
+            </Button>
           )}
         </div>
       </div>

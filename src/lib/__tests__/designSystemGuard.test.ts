@@ -1,0 +1,136 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+/**
+ * Inventory guard for the design system (usability audit 2026-09-28, issues 1–3).
+ *
+ * The three consistency findings — 22 text colours, 8 radii, 44 button styles —
+ * were not caused by one bad component. They happened because nothing stopped
+ * the next component from inventing its own button, its own accent step or its
+ * own corner radius. This test is that "nothing": it classifies the buttons on
+ * the audited page and locks the two rules that keep the vocabulary closed.
+ *
+ *   1. `Button.tsx` owns exactly five variants (colour) and two sizes (geometry),
+ *      and the two never mix inside one class string.
+ *   2. The ?view=dashboard files contain no hand-rolled `<button>` — the only
+ *      exception is a `role="switch"`, which is a different control family.
+ *   3. The typography floor and the radius scale are still in `src/index.css`.
+ *
+ * A new bespoke button fails this test until somebody either adopts `Button`
+ * or moves the file out of the audited page scope — which is exactly the
+ * decision that was missed 44 times.
+ *
+ * The full metric audit (resolved colours/radii/styles against the built CSS)
+ * lives in `scripts/audit-design-tokens.mjs`, run with `npm run check:design`.
+ */
+
+const ROOT = path.resolve(__dirname, '../../..');
+const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8');
+
+/** Same list as the audit script: everything the dashboard shell renders. */
+const PAGE_FILES = [
+  'src/components/layout/Navbar.tsx',
+  'src/components/layout/Sidebar.tsx',
+  'src/components/dashboard/StudentDashboard.tsx',
+  'src/components/dashboard/LibraryQuickCard.tsx',
+  'src/components/dashboard/DailyChallenges.tsx',
+  'src/components/dashboard/PerformanceTrendsAnalytics.tsx',
+  'src/components/dashboard/RevisionSchedule.tsx',
+  'src/components/institution/AffiliationPanel.tsx',
+  'src/components/settings/NotificationSettings.tsx',
+  'src/components/study/StudyTimer.tsx',
+  'src/components/ui/ExportButton.tsx',
+  'src/components/ui/HeatmapCalendar.tsx',
+];
+
+/** Comments explain markup; they are not markup. */
+const stripComments = (source: string) =>
+  source
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .split('\n')
+    .filter((line) => !/^\s*\/\//.test(line))
+    .join('\n');
+
+const buttonFactory = read('src/components/ui/Button.tsx');
+const chipFactory = read('src/components/ui/Chip.tsx');
+
+const pickMap = (source: string, name: string) => {
+  const start = source.indexOf(`const ${name}`);
+  const end = source.indexOf('};', start);
+  return [...source.slice(start, end).matchAll(/(\w+):\s*'([^']*)'/g)].map((m) => [m[1], m[2]] as const);
+};
+
+describe('design system — button vocabulary', () => {
+  const variants = pickMap(buttonFactory, 'VARIANT_CLASSES');
+  const sizes = pickMap(buttonFactory, 'SIZE_CLASSES');
+
+  it('declares five colour-only variants and two geometry-only sizes', () => {
+    expect(variants.map(([name]) => name)).toEqual(['primary', 'secondary', 'ghost', 'success', 'danger']);
+    expect(sizes.map(([name]) => name)).toEqual(['md', 'sm']);
+  });
+
+  it('keeps geometry out of variants and colour out of sizes', () => {
+    const geometry = /(^|\s)(px-|py-|p-|min-h-|h-|gap-|rounded|text-(?:xs|sm|base|lg))($|\s)/;
+    const colour = /(^|\s)(bg-|text-(?:white|slate|blue|emerald|rose|amber|cyan|violet|purple|red|green|yellow|sky|indigo|gray)|border-(?:slate|white|transparent)\b)/;
+    for (const [name, classes] of variants) {
+      expect(`${name}: ${classes}`).not.toMatch(geometry);
+    }
+    for (const [name, classes] of sizes) {
+      expect(`${name}: ${classes}`).not.toMatch(colour);
+    }
+  });
+
+  it('uses the shared palettes for the chip states, so filters add states not styles', () => {
+    // selected → primary palette, unselected → secondary palette
+    const selected = (chipFactory.match(/const SELECTED_CLASSES = '([^']*)'/) || [])[1] || '';
+    const unselected = (chipFactory.match(/const UNSELECTED_CLASSES = '([^']*)'/) || [])[1] || '';
+    const primary = variants.find(([name]) => name === 'primary')![1];
+    const secondary = variants.find(([name]) => name === 'secondary')![1];
+    for (const util of ['bg-blue-600', 'text-white']) expect(primary).toContain(util);
+    for (const util of ['bg-blue-600', 'text-white']) expect(selected).toContain(util);
+    for (const util of ['bg-slate-800', 'text-slate-200', 'border-slate-700']) expect(secondary).toContain(util);
+    for (const util of ['bg-slate-800', 'text-slate-200', 'border-slate-700']) expect(unselected).toContain(util);
+  });
+
+  it('labels the chip state for assistive tech', () => {
+    expect(chipFactory).toMatch(/aria-pressed=\{selected\}/);
+    expect(buttonFactory).toMatch(/aria-busy=\{loading \|\| undefined\}/);
+  });
+});
+
+describe('design system — the dashboard page has no hand-rolled buttons', () => {
+  it.each(PAGE_FILES)('%s only renders <Button>/<Chip> (or a role="switch")', (file) => {
+    const source = stripComments(read(file));
+    const raw = [...source.matchAll(/<button((?:[^>]|\n)*?)>/g)].map((m) => m[1]);
+    expect(raw.filter((tag) => !/role="switch"/.test(tag))).toEqual([]);
+    expect(source).not.toMatch(/<AnimatedButton/);
+  });
+});
+
+describe('design system — tokens are still the only scale', () => {
+  const css = read('src/index.css');
+
+  it('keeps the 12px typography floor for arbitrary sub-12px sizes', () => {
+    expect(css).toMatch(/\.text-\\\[9px\\\],\s*\.text-\\\[10px\\\],\s*\.text-\\\[11px\\\]\s*\{[^}]*font-size:\s*0\.75rem/);
+  });
+
+  it('collapses Tailwind’s radius ramp to five roles', () => {
+    for (const [token, value] of [
+      ['--radius-xs', '4px'],
+      ['--radius-md', '8px'],
+      ['--radius-xl', '12px'],
+      ['--radius-2xl', '16px'],
+      ['--radius-full', '9999px'],
+    ]) {
+      expect(css).toMatch(new RegExp(`${token}:\\s*${value}`));
+    }
+  });
+
+  it('declares one semantic text ramp for both themes', () => {
+    for (const token of ['--sc-text-strong', '--sc-text-body', '--sc-text-muted']) {
+      // once under :root (dark) and once under html.light
+      expect(css.split(token).length - 1).toBeGreaterThanOrEqual(2);
+    }
+  });
+});
