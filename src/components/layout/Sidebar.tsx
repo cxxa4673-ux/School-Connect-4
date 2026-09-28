@@ -5,6 +5,7 @@ import { todaysGoals } from '../../lib/dailyGoals';
 import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
 import { seesPYQ, seesClassroomTests } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
+import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode, canSwitchRoles } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
 
@@ -342,8 +343,8 @@ export const Sidebar: React.FC = () => {
             </div>
           </button>
 
-          {/* Quick Role Switcher in Sidebar (Demo / Local Mode) */}
-          {canSwitchRoles() && (
+          {/* Quick Role Switcher in Sidebar (Demo Mode only — hidden for real users) */}
+          {canSwitchRoles() && isDemoUser(currentUser) && (
             <div className="p-2 rounded-xl bg-slate-900/90 border border-slate-700/60 space-y-1.5">
               <div className="flex items-center justify-between px-1">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">

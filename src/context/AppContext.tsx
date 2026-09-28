@@ -3127,11 +3127,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setPlatformAdmin(false);
       return;
     }
-    // In demo/local mode or when role switching is enabled, allow platformAdmin access so the user can inspect the admin console!
-    if (getStorageModeFromConfig() !== 'supabase' || isDemoUser(currentUser)) {
+    // Demo sandbox users get preview admin access to test the platform console
+    if (isDemoUser(currentUser)) {
       setPlatformAdmin(true);
       return;
     }
+    // Real registered users must be verified against server-side PLATFORM_ADMIN_EMAIL(S)
     let alive = true;
     fetchPlatformAdminStatus({ id: currentUser.id, email: currentUser.email })
       .then((isAdmin) => {

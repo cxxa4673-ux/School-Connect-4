@@ -22,6 +22,7 @@ import { getStorageMode } from '../../lib/config';
 import { todaysGoals } from '../../lib/dailyGoals';
 import { validatePassword } from '../../lib/validate';
 import { normalizePhoneE164 } from '../../lib/phoneE164';
+import { isDemoUser } from '../../lib/userScope';
 import { INITIAL_PROFILES, INITIAL_INSTITUTION } from '../../data/mockData';
 import type {
   ExamType,
@@ -809,8 +810,8 @@ export const ProfileModal: React.FC = () => {
           )}
         </div>
 
-        {/* Demo Mode Role Switcher Bar */}
-        {canSwitchRoles() && (
+        {/* Demo Mode Role Switcher Bar (Gated exclusively to demo sessions so real users never see it) */}
+        {canSwitchRoles() && isDemoUser(currentUser) && (
           <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">

@@ -24,6 +24,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
     setCurrentView,
     setIsAuthModalOpen,
     currentExam,
+    platformAdmin,
   } = useApp();
 
   const [touchStartY, setTouchStartY] = useState<number | null>(null);
@@ -262,52 +263,54 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
             );
           })}
 
-          {/* Platform Admin Console Option */}
-          <div
-            onClick={() => {
-              setIsRoleSheetOpen(false);
-              setCurrentView('admin-console');
-            }}
-            className="p-3.5 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 hover:bg-emerald-900/30 text-slate-300 transition-all duration-200 cursor-pointer active:scale-[0.98]"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-sm text-white">Platform Admin Console</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">
-                      Super Admin
-                    </span>
+          {/* Platform Admin Console Option (Available in demo sessions or for verified platform admins) */}
+          {(isDemoUser(currentUser) || platformAdmin) && (
+            <div
+              onClick={() => {
+                setIsRoleSheetOpen(false);
+                setCurrentView('admin-console');
+              }}
+              className="p-3.5 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 hover:bg-emerald-900/30 text-slate-300 transition-all duration-200 cursor-pointer active:scale-[0.98]"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <ShieldCheck className="w-5 h-5" />
                   </div>
-                  <p className="text-[11px] font-medium text-slate-300">Platform-Wide Control Room</p>
-                  <p className="text-[11px] text-slate-400 leading-snug">
-                    Question Bank, Test Composer, Go-Live Approvals, Notes Publisher & Platform Analytics.
-                  </p>
+
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-bold text-sm text-white">Platform Admin Console</span>
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">
+                        Super Admin
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-medium text-slate-300">Platform-Wide Control Room</p>
+                    <p className="text-[11px] text-slate-400 leading-snug">
+                      Question Bank, Test Composer, Go-Live Approvals, Notes Publisher & Platform Analytics.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex items-center pt-1">
+                  <div className="w-6 h-6 rounded-full border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </div>
                 </div>
               </div>
 
-              <div className="shrink-0 flex items-center pt-1">
-                <div className="w-6 h-6 rounded-full border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </div>
+              <div className="mt-3 pt-2.5 border-t border-slate-800/70 flex items-center gap-1.5 flex-wrap">
+                {['Approvals Queue', 'Test Composer', 'Platform Question Bank', 'Global Analytics'].map((h, i) => (
+                  <span
+                    key={i}
+                    className="text-[10px] px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/60 font-medium"
+                  >
+                    • {h}
+                  </span>
+                ))}
               </div>
             </div>
-
-            <div className="mt-3 pt-2.5 border-t border-slate-800/70 flex items-center gap-1.5 flex-wrap">
-              {['Approvals Queue', 'Test Composer', 'Platform Question Bank', 'Global Analytics'].map((h, i) => (
-                <span
-                  key={i}
-                  className="text-[10px] px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/60 font-medium"
-                >
-                  • {h}
-                </span>
-              ))}
-            </div>
-          </div>
+          )}
         </div>
 
         {/* FIX(M11): confirm before replacing a REAL signed-in session with a
