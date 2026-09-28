@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { SubjectName, ChatChannelType, ChatAttachment, ChatMessage } from '../../types';
 import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, History, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare, MoreHorizontal, Reply, Copy, Pin } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
@@ -103,44 +105,38 @@ const buildFeedItems = (messages: ChatMessage[], myId: string): FeedItem[] => {
 };
 
 /**
- * One role-filter chip. Every tab used to carry its own saturated colour
- * (indigo, blue, purple, rose, emerald) plus an emoji, so the strip above the
- * list was the loudest thing on the screen. One accent for "active", neutral
- * for the rest, and lucide icons instead of emoji so it matches the rest of
- * the app.
+ * One role-filter chip.
+ *
+ * Audit #3/#12: every tab used to carry its own saturated colour plus an emoji,
+ * and the row also carried a duplicate "+" button for each Add action that the
+ * header already offers. It is now the shared filter primitive — same geometry
+ * and the same two palettes as every other toggle in the app, `aria-pressed` for
+ * the state — and the duplicate "+" buttons are gone (the header keeps the one
+ * real Add action per role).
  */
+/**
+ * Emoji / reaction glyph cells (the reaction row in the message menu, the
+ * reactions pinned under a bubble, and the emoji picker grid). They are buttons
+ * — they are focusable and fire on Enter/Space — but they are GLYPH cells in a
+ * dense picker, not part of the button vocabulary: the shared button geometry
+ * (36px tall, 12px label padding) would turn a 6-column emoji grid into a wall
+ * of chips. One class string, used by all three, keeps them one style; the
+ * `data-glyph-cell` marker keeps `npm run check:design` honest about the fact
+ * that they are deliberately outside that vocabulary.
+ */
+const GLYPH_CELL =
+  'grid h-9 w-9 place-items-center rounded-full text-base transition hover:scale-110 hover:bg-slate-800 focus-visible:bg-slate-800';
+
 const FilterTab: React.FC<{
   active: boolean;
   onClick: () => void;
   icon?: React.ElementType;
   label: string;
 }> = ({ active, onClick, icon: Icon, label }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-pressed={active}
-    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
-      active
-        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/25'
-        : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200'
-    }`}
-  >
-    {Icon && <Icon className="h-3.5 w-3.5" />}
+  <Chip selected={active} onClick={onClick}>
+    {Icon && <Icon className="h-3.5 w-3.5" aria-hidden="true" />}
     <span>{label}</span>
-  </button>
-);
-
-/** The little "+" that sits beside the tabs it belongs to. */
-const QuickAdd: React.FC<{ onClick: () => void; label: string }> = ({ onClick, label }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    title={label}
-    aria-label={label}
-    className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-slate-700 bg-slate-800 font-bold text-slate-300 transition hover:border-indigo-500 hover:bg-indigo-600 hover:text-white"
-  >
-    +
-  </button>
+  </Chip>
 );
 
 /**
@@ -174,17 +170,20 @@ const MenuAction: React.FC<{
   danger?: boolean;
   onClick: () => void;
 }> = ({ icon: Icon, label, danger, onClick }) => (
-  <button
-    type="button"
+  /* Audit #3: a menu row is a button. It uses the shared ghost recipe; the
+     destructive variant is carried by the label colour, exactly like the other
+     "ghost + accent span" actions in the app. */
+  <Button
+    variant="ghost"
+    fullWidth
+    align="left"
     role="menuitem"
     onClick={onClick}
-    className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition ${
-      danger ? 'text-rose-300 hover:bg-rose-500/15 hover:text-rose-200' : 'text-slate-200 hover:bg-slate-800 hover:text-white'
-    }`}
+    className="gap-2.5"
   >
-    <Icon className="h-3.5 w-3.5 shrink-0" />
-    <span>{label}</span>
-  </button>
+    <Icon className={`h-3.5 w-3.5 shrink-0 ${danger ? 'text-rose-400' : ''}`} aria-hidden="true" />
+    <span className={danger ? 'text-rose-300' : undefined}>{label}</span>
+  </Button>
 );
 
 export const DoubtChatSystem: React.FC = () => {
@@ -911,13 +910,9 @@ export const DoubtChatSystem: React.FC = () => {
           aria-label={`Choose ${hints} from your device`}
           tabIndex={-1}
         />
-        <button
-          type="button"
-          onClick={() => fileInputRef.current?.click()}
-          className="w-full px-3 py-2.5 rounded-xl border border-dashed border-slate-600 hover:border-indigo-500 hover:bg-indigo-600/10 text-slate-300 text-xs font-semibold transition"
-        >
-          📂 Choose {hints} from your device
-        </button>
+        <Button variant="secondary" fullWidth onClick={() => fileInputRef.current?.click()}>
+          <span aria-hidden="true">📂</span> Choose {hints} from your device
+        </Button>
         {selectedFile ? (
           <div className="p-2.5 rounded-xl bg-slate-900 border border-emerald-500/30 flex items-center justify-between gap-2">
             <span className="text-emerald-300 text-[10px] font-mono truncate">{selectedFile.name}</span>
@@ -1059,6 +1054,13 @@ export const DoubtChatSystem: React.FC = () => {
 
   return (
     <div id="doubt-chat-system-container" className="flex h-full min-h-0 w-full flex-col">
+      {/* Audit #7: the page had no top-level heading — its highest heading was
+          the H2 "Messages" inside the conversation column, so the document had
+          no primary title for a screen reader's heading list (and no outline
+          root for search engines). The chat view is a full-height messenger with
+          no visual title slot, so the H1 is visually hidden: present for AT and
+          crawlers, invisible in the design. */}
+      <h1 className="sr-only">Chat — messages, doubts and class groups</h1>
       {/* Sleek WhatsApp/Instagram Style Messenger Container.
           Flush (no radius/border/shadow) on phones — a messenger there is the
           whole screen, not a card floating in a page — and an inset card from
@@ -1096,81 +1098,84 @@ export const DoubtChatSystem: React.FC = () => {
             </div>
 
             {/* Role-Specific Action Buttons.
-                One primary per role (indigo) and one quiet secondary — two solid
-                saturated buttons side by side read as two competing CTAs, and on
-                a phone the labels did not fit anyway, so below `sm` they are
-                icon-only with the name kept for assistive tech. */}
+                Audit #13: these used to be solid, saturated fills that out-shouted
+                the conversation list. The chat column exists for READING, so every
+                Add action here is the muted shared `secondary` Button and the
+                view's one saturated action is the composer's Send. Below `sm` the
+                labels would not fit, so they go icon-only and keep their name for
+                assistive tech through `aria-label`. */}
             {currentUser.role === 'student' && (
               <div className="flex shrink-0 items-center gap-1.5">
                 {/* FIX(N-2): this opens the ADD CLASSMATE modal but was labelled
                     "Add Student" — the copy a teacher sees. A student adding a
                     peer is adding a classmate. */}
-                <button
+                {/* Audit #13: this used to be a solid, saturated fill that
+                    out-shouted the conversation list — the sidebar is for
+                    READING messages, so its two Add actions are quiet
+                    secondaries and the page's one primary action is the
+                    composer's Send. Audit #12 removed the duplicate copies of
+                    these two from the filter row below. */}
+                <Button
                   id="add-student-btn"
-                  type="button"
+                  variant="secondary"
                   onClick={() => openClassmatePicker()}
                   aria-label="Add Classmate"
                   title="Add a classmate by Unique ID"
-                  className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-500 sm:px-3 sm:py-1.5"
                 >
-                  <UserPlus className="h-3.5 w-3.5" />
+                  <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Add Classmate</span>
-                </button>
+                </Button>
                 {/* FIX(N-1): the student's filter tabs include "Teachers", so a
                     student must be able to add one by ID. */}
-                <button
+                <Button
                   id="add-teacher-for-student-btn"
-                  type="button"
+                  variant="secondary"
                   onClick={() => openTeacherPicker()}
                   aria-label="Add Teacher"
                   title="Add a teacher by their School-Connect ID"
-                  className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-2.5 py-2 text-xs font-bold text-slate-200 transition hover:border-emerald-500/50 hover:bg-slate-800 hover:text-white sm:px-3 sm:py-1.5"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Add Teacher</span>
-                </button>
+                </Button>
               </div>
             )}
 
             {currentUser.role === 'parent' && (
-              <button
+              <Button
                 id="add-teacher-btn"
-                type="button"
+                variant="secondary"
                 onClick={() => openTeacherPicker()}
                 aria-label="Add Teacher"
                 title="Contact Child's Subject Teachers"
-                className="flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-500 sm:px-3 sm:py-1.5"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Add Teacher</span>
-              </button>
+              </Button>
             )}
 
             {currentUser.role === 'teacher' && (
               <div className="flex shrink-0 items-center gap-1.5">
                 {/* FIX(M15): the missing action — reach a student directly. */}
-                <button
+                <Button
                   id="add-student-for-teacher-btn"
-                  type="button"
+                  variant="secondary"
                   onClick={() => openStudentPicker()}
                   aria-label="Add Student"
                   title="Add a student by their School-Connect ID"
-                  className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-500 sm:px-3 sm:py-1.5"
                 >
-                  <UserPlus className="h-3.5 w-3.5" />
+                  <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Add Student</span>
-                </button>
-                <button
+                </Button>
+                <Button
                   id="add-parent-btn"
-                  type="button"
+                  variant="secondary"
                   onClick={() => openParentPicker()}
                   aria-label="Add Parent"
                   title="Message Student's Parent"
-                  className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-2.5 py-2 text-xs font-bold text-slate-200 transition hover:border-indigo-500/50 hover:bg-slate-800 hover:text-white sm:px-3 sm:py-1.5"
                 >
-                  <UserPlus className="h-3.5 w-3.5" />
+                  <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Add Parent</span>
-                </button>
+                </Button>
               </div>
             )}
           </div>
@@ -1178,11 +1183,12 @@ export const DoubtChatSystem: React.FC = () => {
           {/* Teacher-Only: Class Switcher Button (Same size, directly beneath the add button / top bar) */}
           {currentUser.role === 'teacher' && (
             <div className="px-3 pt-2.5 pb-1 relative">
-              <button
+              <Button
                 id="teacher-class-switcher-btn"
-                type="button"
+                variant="secondary"
+                fullWidth
                 onClick={() => setIsClassDropdownOpen((prev) => !prev)}
-                className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-slate-900 to-indigo-950/80 hover:from-slate-800 hover:to-indigo-900 text-slate-100 text-xs font-bold border border-indigo-500/30 hover:border-indigo-400 transition flex items-center justify-between shadow-sm"
+                className="justify-between"
                 /* FIX(INFO): the title promised "Switch teaching class batch"
                    even with zero batches, so the control looked actionable and
                    then opened an empty list. Say what is actually true. */
@@ -1207,8 +1213,11 @@ export const DoubtChatSystem: React.FC = () => {
                     </span>
                   </div>
                 </div>
-                <ChevronDown className={`w-4 h-4 text-indigo-300 transition-transform ${isClassDropdownOpen ? 'rotate-180' : ''}`} />
-              </button>
+                <ChevronDown
+                  className={`w-4 h-4 text-indigo-300 transition-transform ${isClassDropdownOpen ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </Button>
 
               {/* Class Dropdown Menu */}
               {isClassDropdownOpen && (
@@ -1248,24 +1257,27 @@ export const DoubtChatSystem: React.FC = () => {
                     teacherClasses.map((cls) => {
                       const isSelected = cls.id === selectedTeacherClassId;
                       return (
-                        <button
+                        <Button
                           key={cls.id}
-                          type="button"
+                          variant={isSelected ? 'primary' : 'ghost'}
+                          fullWidth
+                          align="left"
+                          wrap
+                          role="option"
+                          aria-selected={isSelected}
                           onClick={() => handleTeacherClassChange(cls)}
-                          className={`w-full p-2.5 rounded-xl text-left transition flex items-center justify-between gap-2 text-xs ${
-                            isSelected
-                              ? 'bg-indigo-600 text-white font-bold shadow-sm'
-                              : 'text-slate-300 hover:bg-slate-900 hover:text-white'
-                          }`}
+                          className="justify-between gap-2"
                         >
-                          <div className="min-w-0">
-                            <p className="truncate font-semibold">{cls.name}</p>
-                            <p className={`text-[10px] truncate ${isSelected ? 'text-indigo-100' : 'text-slate-400'}`}>
+                          <span className="min-w-0">
+                            <span className="block truncate text-xs font-semibold">{cls.name}</span>
+                            {/* text-slate-300 on the selected blue fill keeps ~9:1
+                                contrast; text-indigo-100 was 3.9:1. */}
+                            <span className={`block truncate text-xs ${isSelected ? 'text-slate-300' : 'text-slate-400'}`}>
                               {cls.subject} • {cls.studentCount} Students • {cls.schedule}
-                            </p>
-                          </div>
-                          {isSelected && <Check className="w-4 h-4 text-white shrink-0" />}
-                        </button>
+                            </span>
+                          </span>
+                          {isSelected && <Check className="w-4 h-4 shrink-0" aria-hidden="true" />}
+                        </Button>
                       );
                     })
                     )}
@@ -1305,9 +1317,6 @@ export const DoubtChatSystem: React.FC = () => {
                   icon={GraduationCap}
                   label="Teachers"
                 />
-                {/* FIX(N-1): the Teachers tab had no "+" of its own, so a student
-                    staring at an empty Teachers list had no way to fill it. */}
-                <QuickAdd onClick={() => openTeacherPicker()} label="Add Teacher" />
                 <FilterTab
                   active={studentTab === 'groups'}
                   onClick={() => setStudentTab('groups')}
@@ -1326,7 +1335,6 @@ export const DoubtChatSystem: React.FC = () => {
                   icon={Heart}
                   label="Family"
                 />
-                <QuickAdd onClick={() => openClassmatePicker()} label="Add Classmate" />
               </div>
             )}
 
@@ -1340,7 +1348,6 @@ export const DoubtChatSystem: React.FC = () => {
                   icon={GraduationCap}
                   label="Child's Teachers"
                 />
-                <QuickAdd onClick={() => openTeacherPicker()} label="Add Teacher" />
               </div>
             )}
 
@@ -1367,8 +1374,6 @@ export const DoubtChatSystem: React.FC = () => {
                   label="Class Group"
                 />
                 {/* FIX(M15): the Students tab had no "+" of its own. */}
-                <QuickAdd onClick={() => openStudentPicker()} label="Add Student" />
-                <QuickAdd onClick={() => openParentPicker()} label="Add Parent" />
               </div>
             )}
           </div>
@@ -1384,28 +1389,19 @@ export const DoubtChatSystem: React.FC = () => {
                 {currentUser.role === 'student' && (
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                     {(studentTab === 'all' || studentTab === 'classmates') && (
-                      <button
-                        type="button"
-                        onClick={openClassmatePicker}
-                        className="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl"
-                      >
+                      <Button variant="primary" onClick={openClassmatePicker}>
                         Find a Classmate
-                      </button>
+                      </Button>
                     )}
                     {(studentTab === 'all' || studentTab === 'teachers') && (
-                      <button
-                        type="button"
-                        onClick={openTeacherPicker}
-                        className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl"
-                      >
+                      <Button variant="secondary" onClick={openTeacherPicker}>
                         Find a Teacher
-                      </button>
+                      </Button>
                     )}
                     {studentTab === 'groups' && (
-                      <button type="button" onClick={() => setCurrentView('study-groups')}
-                        className="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl">
+                      <Button variant="secondary" onClick={() => setCurrentView('study-groups')}>
                         Browse or create study groups
-                      </button>
+                      </Button>
                     )}
                     {studentTab === 'family' && (
                       <p className="text-[11px] text-slate-400">Link a parent account before starting a family chat.</p>
@@ -1413,33 +1409,21 @@ export const DoubtChatSystem: React.FC = () => {
                   </div>
                 )}
                 {currentUser.role === 'parent' && (
-                  <button
-                    type="button"
-                    onClick={() => openTeacherPicker()}
-                    className="mt-3 px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl"
-                  >
+                  <Button variant="primary" onClick={() => openTeacherPicker()} className="mt-3">
                     Contact Child&apos;s Teachers
-                  </button>
+                  </Button>
                 )}
                 {currentUser.role === 'teacher' && (
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                     {/* FIX(M15): an empty chat screen offered a teacher only
                         "Message a Parent" — no way to reach a student, so the
                         doubt queue could never fill from this side. */}
-                    <button
-                      type="button"
-                      onClick={() => openStudentPicker()}
-                      className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl"
-                    >
+                    <Button variant="primary" onClick={() => openStudentPicker()}>
                       Add a Student by Unique ID
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openParentPicker()}
-                      className="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl"
-                    >
+                    </Button>
+                    <Button variant="secondary" onClick={() => openParentPicker()}>
                       Message a Parent
-                    </button>
+                    </Button>
                   </div>
                 )}
               </div>
@@ -1500,12 +1484,15 @@ export const DoubtChatSystem: React.FC = () => {
                         >
                           <glyph.Icon className="h-3 w-3" />
                         </span>
-                        <h4 className="flex min-w-0 items-center gap-1 text-[13px] font-bold text-white">
+                        {/* Audit #8: this was an <h4> under the sidebar's <h2>
+                            — a skipped level. Each conversation row is a sibling
+                            of the "Messages" heading, so it is an <h3>. */}
+                        <h3 className="flex min-w-0 items-center gap-1 text-[13px] font-bold text-white">
                           <span className="truncate">{channel.title}</span>
                           {channel.isPinned && (
                             <Pin className="h-3 w-3 shrink-0 fill-amber-400/20 text-amber-400" aria-label="Pinned" />
                           )}
-                        </h4>
+                        </h3>
                         <span className="ml-auto flex shrink-0 items-center gap-1.5">
                           <span className="text-[11px] text-slate-500">
                             {lastMsg?.timestamp || channel.lastMessageTime}
@@ -1531,7 +1518,7 @@ export const DoubtChatSystem: React.FC = () => {
                         <div className="mt-1 flex items-center gap-1.5">
                           {showChild && (
                             <span className="truncate rounded-md border border-blue-800/40 bg-blue-950/70 px-1.5 py-0.5 text-[10px] font-semibold text-blue-300">
-                              Child: <strong className="font-bold text-blue-100">{channel.studentName}</strong>
+                              Child: <strong className="font-bold text-blue-300">{channel.studentName}</strong>
                             </span>
                           )}
                           {channel.isDoubtChannel &&
@@ -1567,14 +1554,15 @@ export const DoubtChatSystem: React.FC = () => {
               <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-800 bg-slate-950 px-2.5 py-2.5 shadow-md z-10 sm:gap-3 sm:px-4 sm:py-3">
                 <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   {/* Back button for mobile */}
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
                     onClick={() => setMobileChatView('list')}
                     aria-label="Back to conversations"
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-800/70 text-slate-300 transition hover:bg-slate-700 hover:text-white md:hidden"
+                    title="Back to conversations"
+                    className="shrink-0 md:hidden"
                   >
-                    <ArrowLeft className="h-4 w-4" />
-                  </button>
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  </Button>
 
                   <div className="relative shrink-0">
                     <img
@@ -1599,7 +1587,11 @@ export const DoubtChatSystem: React.FC = () => {
                         {getChannelBadge(activeChannel.type, activeChannel.subject, activeChannel.standardClass)}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 flex items-center gap-1.5 min-w-0">
+                    {/* Audit #6: this meta line (delivery status, "Classmate •
+                        SC-…") was text-[11px]; it is body copy, so it takes the
+                        12px step. `min-w-0` + `truncate` on the parts keep the
+                        row from pushing the header actions off a narrow phone. */}
+                    <p className="text-xs text-slate-400 flex items-center gap-1.5 min-w-0">
                       {/* Delivery transport: instant (Realtime) or a few seconds
                           (the fallback poll). In local mode there is no server at
                           all, so say that out loud instead of showing nothing:
@@ -1645,7 +1637,7 @@ export const DoubtChatSystem: React.FC = () => {
                       </span>
                       </>
                       )}
-                      <span className="shrink-0 text-slate-600">•</span>
+                      <span className="shrink-0 text-slate-400" aria-hidden="true">•</span>
                       {typingLabel ? (
                         <span className="flex min-w-0 items-center gap-1.5 font-bold text-indigo-300">
                           <span className="flex items-end gap-0.5">
@@ -1673,71 +1665,68 @@ export const DoubtChatSystem: React.FC = () => {
                 <div className="flex shrink-0 items-center gap-1.5">
                   {/* 1-Click Switcher: Personal Doubt ↔ Class Group */}
                   {(activeChannel.type === 'student_teacher' || activeChannel.type === 'class_group') && (
-                    <button
-                      type="button"
+                    <Button
+                      variant="secondary"
                       onClick={handleTogglePersonalOrGroup}
-                      className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-2.5 text-xs font-bold text-slate-200 shadow-sm transition hover:border-indigo-500 hover:bg-indigo-600 hover:text-white"
                       title={
                         activeChannel.type === 'student_teacher'
                           ? `Switch to ${activeChannel.subject || ''} Class Group`
                           : `Switch to 1-on-1 Teacher Chat`
                       }
                     >
-                      <ArrowRightLeft className="w-3.5 h-3.5 text-indigo-400" />
+                      <ArrowRightLeft className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" />
                       <span className="hidden lg:inline">
                         {activeChannel.type === 'student_teacher' ? 'Class Group' : '1-on-1 Teacher'}
                       </span>
-                    </button>
+                    </Button>
                   )}
 
                   {/* Call history — the call log is written to `calls`; this is
                       the screen that finally lets you read it back. */}
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
                     onClick={() => setIsCallHistoryOpen(true)}
-                    className="grid h-9 w-9 place-items-center rounded-xl bg-slate-800/70 text-slate-300 transition hover:bg-slate-700 hover:text-white"
                     title="Call history"
                     aria-label="Call history"
                   >
-                    <History className="w-4 h-4" />
-                  </button>
+                    <History className="w-4 h-4" aria-hidden="true" />
+                  </Button>
 
                   {/* Audio Call — real WebRTC (see src/lib/webrtc.ts) */}
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
                     onClick={() => handleStartCall('audio')}
-                    className="grid h-9 w-9 place-items-center rounded-xl bg-slate-800/70 text-slate-300 transition hover:bg-slate-700 hover:text-white"
                     title="Start an audio call"
+                    aria-label="Start an audio call"
                   >
-                    <Phone className="w-4 h-4" />
-                  </button>
+                    <Phone className="w-4 h-4" aria-hidden="true" />
+                  </Button>
 
                   {/* Video Call — real WebRTC */}
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
                     onClick={() => handleStartCall('video')}
-                    className="grid h-9 w-9 place-items-center rounded-xl bg-slate-800/70 text-slate-300 transition hover:bg-slate-700 hover:text-white"
                     title="Start a video call"
+                    aria-label="Start a video call"
                   >
-                    <Video className="w-4 h-4" />
-                  </button>
+                    <Video className="w-4 h-4" aria-hidden="true" />
+                  </Button>
 
                   {/* Resolve Doubt button for teachers */}
                   {activeChannel.type === 'student_teacher' && (
-                    <button
-                      type="button"
+                    <Button
+                      variant={activeChannel.isResolved ? 'secondary' : 'primary'}
                       onClick={() => resolveDoubt(activeChannel.id)}
-                      className={`flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-bold transition ${
-                        activeChannel.isResolved
-                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                          : 'border-transparent bg-indigo-600 text-white hover:bg-indigo-500'
-                      }`}
+                      aria-pressed={Boolean(activeChannel.isResolved)}
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <CheckCircle2
+                        className={`w-3.5 h-3.5 ${activeChannel.isResolved ? 'text-emerald-400' : ''}`}
+                        aria-hidden="true"
+                      />
                       <span className="hidden sm:inline">
                         {activeChannel.isResolved ? 'Resolved' : 'Mark Resolved'}
                       </span>
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>
@@ -1772,7 +1761,7 @@ export const DoubtChatSystem: React.FC = () => {
                     <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-indigo-600/15 text-indigo-300">
                       <MessageSquare className="h-6 w-6" />
                     </div>
-                    <h4 className="text-sm font-bold text-white">No messages yet</h4>
+                    <h3 className="text-sm font-bold text-white">No messages yet</h3>
                     <p className="mx-auto mt-1 max-w-[17rem] text-xs leading-relaxed text-slate-400">
                       {activeChannel.type === 'student_teacher'
                         ? 'Ask your first doubt — it stays between you and this teacher.'
@@ -1786,17 +1775,15 @@ export const DoubtChatSystem: React.FC = () => {
                     </p>
                     <div className="mt-3.5 flex flex-wrap justify-center gap-1.5">
                       {starterPrompts.map((prompt) => (
-                        <button
+                        <Chip
                           key={prompt}
-                          type="button"
                           onClick={() => {
                             setInputText(prompt);
                             composerRef.current?.focus();
                           }}
-                          className="rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-indigo-500 hover:bg-indigo-600/15 hover:text-white"
                         >
                           {prompt}
-                        </button>
+                        </Chip>
                       ))}
                     </div>
                   </div>
@@ -1902,21 +1889,20 @@ export const DoubtChatSystem: React.FC = () => {
                                 className="w-full text-sm px-2 py-1.5 rounded-lg bg-slate-950 border border-indigo-500/50 text-white focus:outline-none"
                               />
                               <div className="flex items-center justify-end gap-1.5 text-[10px]">
-                                <button type="button" onClick={() => setEditingMessage(null)} className="text-slate-300 hover:text-white font-bold">
+                                <Button variant="ghost" onClick={() => setEditingMessage(null)}>
                                   Cancel
-                                </button>
-                                <button
-                                  type="button"
+                                </Button>
+                                <Button
+                                  variant="primary"
                                   disabled={!editingMessage.text.trim()}
                                   onClick={() => {
                                     if (!activeChannel) return;
                                     editChatMessage(activeChannel.id, msg.id, editingMessage.text.trim());
                                     setEditingMessage(null);
                                   }}
-                                  className="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold"
                                 >
                                   Save
-                                </button>
+                                </Button>
                               </div>
                             </div>
                           ) : (
@@ -2046,7 +2032,7 @@ export const DoubtChatSystem: React.FC = () => {
                                   return (
                                     <div
                                       key={att.id}
-                                      className="p-3 rounded-xl bg-slate-950/90 border border-indigo-500/40 text-indigo-200 space-y-1.5"
+                                      className="p-3 rounded-xl bg-slate-950/90 border border-indigo-500/40 text-slate-200 space-y-1.5"
                                     >
                                       <div className="flex items-center gap-1.5 text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
                                         <Code2 className="w-3.5 h-3.5" />
@@ -2085,7 +2071,7 @@ export const DoubtChatSystem: React.FC = () => {
                           {/* Message time, ticks and the actions trigger */}
                           <div
                             className={`mt-1 flex items-center gap-1.5 text-[11px] ${
-                              isMine ? 'justify-end text-indigo-100/90' : 'justify-start text-slate-400'
+                              isMine ? 'justify-end text-slate-300' : 'justify-start text-slate-400'
                             }`}
                           >
                             {copiedId === msg.id && (
@@ -2096,19 +2082,15 @@ export const DoubtChatSystem: React.FC = () => {
                             {isMine &&
                               (failedSet.has(msg.id) ? (
                                 <span
-                                  className="flex items-center gap-1 text-rose-200"
+                                  className="flex items-center gap-1 text-rose-300"
                                   title="Not delivered — this message never reached the server"
                                   aria-label="Not delivered"
                                 >
                                   <AlertTriangle className="h-3.5 w-3.5 text-rose-300" />
                                   <span className="text-[10px] font-bold uppercase tracking-wide">Not sent</span>
-                                  <button
-                                    type="button"
-                                    onClick={retryChatSync}
-                                    className="underline decoration-dotted hover:text-white"
-                                  >
-                                    Retry
-                                  </button>
+                                  <Button variant="ghost" onClick={retryChatSync} className="px-1 py-0 min-h-0">
+                                    <span className="underline decoration-dotted">Retry</span>
+                                  </Button>
                                 </span>
                               ) : (
                                 <span title="Delivered to the server" aria-label="Delivered">
@@ -2116,19 +2098,19 @@ export const DoubtChatSystem: React.FC = () => {
                                 </span>
                               ))}
                             {!msg.isDeleted && (
-                              <button
-                                type="button"
+                              <Button
+                                variant="ghost"
                                 onClick={() => setActionMenuId(menuOpen ? null : msg.id)}
                                 aria-label="Message actions"
                                 title="Message actions"
                                 aria-haspopup="menu"
                                 aria-expanded={menuOpen}
-                                className={`rounded p-0.5 transition hover:bg-black/15 dark:hover:bg-white/20 ${
+                                className={`min-h-0 px-1 py-0.5 ${
                                   menuOpen ? 'opacity-100' : 'opacity-70 md:opacity-0 md:group-hover:opacity-100'
                                 }`}
                               >
-                                <MoreHorizontal className="h-3.5 w-3.5" />
-                              </button>
+                                <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                              </Button>
                             )}
                           </div>
                         </div>
@@ -2138,9 +2120,14 @@ export const DoubtChatSystem: React.FC = () => {
                             here, so they exist on a phone too. */}
                         {menuOpen && (
                           <>
+                            {/* Structural control: a full-screen click-catcher with no
+                                surface of its own, so it is not part of the button
+                                vocabulary (the audit script counts it separately). */}
                             <button
                               type="button"
                               aria-label="Close message actions"
+                              tabIndex={-1}
+                              data-structural=""
                               className="fixed inset-0 z-40 cursor-default"
                               onClick={() => setActionMenuId(null)}
                             />
@@ -2160,9 +2147,11 @@ export const DoubtChatSystem: React.FC = () => {
                                       handleAddReaction(msg.id, emoji);
                                       setActionMenuId(null);
                                     }}
-                                    className="grid h-8 w-8 place-items-center rounded-full text-base transition hover:scale-110 hover:bg-slate-800"
+                                    aria-label={`React with ${emoji}`}
+                                    data-glyph-cell=""
+                                    className={GLYPH_CELL}
                                   >
-                                    {emoji}
+                                    <span aria-hidden="true">{emoji}</span>
                                   </button>
                                 ))}
                               </div>
@@ -2227,13 +2216,19 @@ export const DoubtChatSystem: React.FC = () => {
                                 type="button"
                                 onClick={() => handleAddReaction(msg.id, r.emoji)}
                                 title={`${r.count} reaction${r.count === 1 ? '' : 's'} — tap to toggle yours`}
-                                className={`rounded-full border px-1.5 py-0.5 text-[11px] shadow-xs transition hover:scale-105 ${
+                                aria-label={`${r.emoji} reaction${r.count === 1 ? '' : 's'}${
+                                  r.mine ? ', yours — tap to remove' : ' — tap to add yours'
+                                }`}
+                                aria-pressed={r.mine}
+                                data-glyph-cell=""
+                                className={`${GLYPH_CELL} h-7 w-auto min-w-7 gap-0.5 rounded-full border px-1.5 text-xs shadow-xs ${
                                   r.mine
-                                    ? 'border-indigo-500/50 bg-indigo-600/25 text-indigo-100'
+                                    ? 'border-indigo-500/50 bg-indigo-600/25 text-slate-100'
                                     : 'border-slate-700 bg-slate-800 text-slate-200'
                                 }`}
                               >
-                                {r.emoji} {r.count > 1 ? r.count : ''}
+                                <span aria-hidden="true">{r.emoji}</span>
+                                {r.count > 1 && <span className="text-[10px]" aria-hidden="true">{r.count}</span>}
                               </button>
                             ))}
                           </div>
@@ -2252,41 +2247,43 @@ export const DoubtChatSystem: React.FC = () => {
                     input bar down every time a message arrived while you were
                     reading history. */}
                 {hasNewMessages && (
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
                     onClick={scrollToLatest}
                     aria-label="New messages — jump to latest"
-                    className="absolute -top-9 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-slate-100 shadow-xl transition hover:bg-slate-800"
+                    className="absolute -top-12 left-1/2 z-30 -translate-x-1/2"
                   >
-                    <ChevronDown className="h-3.5 w-3.5 text-indigo-400" />
+                    <ChevronDown className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
                     <span>New messages</span>
-                  </button>
+                  </Button>
                 )}
                 {/* Mic unavailable notice — never pretend a recording happened */}
                 {micError && (
                   <div className="mb-2 p-2 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-[11px] flex items-start gap-2">
                     <Mic className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                     <span className="flex-1">{micError}</span>
-                    <button type="button" onClick={() => setMicError('')} className="text-amber-300 hover:text-white" aria-label="Dismiss">
-                      <X className="w-3.5 h-3.5" />
-                    </button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => setMicError('')}
+                      title="Dismiss"
+                      aria-label="Dismiss the microphone notice"
+                      className="min-h-0 px-1 py-0.5"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Button>
                   </div>
                 )}
                 {/* Delivery failure — the other person did NOT get these */}
                 {chatSyncError && (
-                  <div className="flex items-center gap-2.5 p-2.5 mb-2 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-[11px]">
+                  <div className="flex items-center gap-2.5 p-2.5 mb-2 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs">
                     <AlertTriangle className="w-4 h-4 text-rose-300 shrink-0" />
                     <p className="flex-1 min-w-0">
                       <strong>Message not delivered.</strong> {chatSyncError.message} It is saved on
                       this device — retry when the connection is back.
                     </p>
-                    <button
-                      type="button"
-                      onClick={retryChatSync}
-                      className="shrink-0 px-2.5 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-[11px] font-bold"
-                    >
+                    <Button variant="danger" onClick={retryChatSync} className="shrink-0">
                       Retry
-                    </button>
+                    </Button>
                   </div>
                 )}
 
@@ -2301,21 +2298,13 @@ export const DoubtChatSystem: React.FC = () => {
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={cancelVoiceRecording}
-                        className="px-3 py-1 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:text-white"
-                      >
+                      <Button variant="secondary" onClick={cancelVoiceRecording}>
                         Cancel
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleSendVoiceNote}
-                        className="px-3 py-1 rounded-xl bg-rose-600 text-white text-xs font-bold flex items-center gap-1 shadow-md shadow-rose-600/30"
-                      >
-                        <Send className="w-3 h-3" />
+                      </Button>
+                      <Button variant="danger" onClick={handleSendVoiceNote}>
+                        <Send className="w-3 h-3" aria-hidden="true" />
                         <span>Send Voice</span>
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 ) : (
@@ -2330,41 +2319,44 @@ export const DoubtChatSystem: React.FC = () => {
                           </p>
                           <p className="truncate text-[11px] text-slate-400">{replyTo.text}</p>
                         </div>
-                        <button
-                          type="button"
+                        <Button
+                          variant="ghost"
                           onClick={() => setReplyTo(null)}
+                          title="Cancel reply"
                           aria-label="Cancel reply"
-                          className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                          className="min-h-0 px-1 py-1"
                         >
-                          <X className="h-3.5 w-3.5" />
-                        </button>
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Button>
                       </div>
                     )}
 
                     <form onSubmit={handleSend} className="flex items-end gap-1.5 sm:gap-2">
                       {/* Attach Media Menu Trigger */}
-                      <button
-                        type="button"
+                      <Button
+                        variant="secondary"
                         onClick={() => setIsAttachModalOpen(true)}
-                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-900 text-slate-400 transition hover:bg-slate-800 hover:text-indigo-400"
+                        className="shrink-0"
                         title="Attach Image, Video, File, Formula, Question"
-                        aria-label="Attach image, video, file, formula or question" // FIX(a7): icon-only control
+                        // FIX(a7): icon-only control — the accessible name the
+                        // title attribute alone cannot be relied on to provide.
+                        aria-label="Attach image, video, file, formula or question"
                       >
-                        <Paperclip className="h-[18px] w-[18px]" />
-                      </button>
+                        <Paperclip className="h-[18px] w-[18px]" aria-hidden="true" />
+                      </Button>
 
                       {/* Emoji Picker Button */}
                       <div className="relative shrink-0">
-                        <button
-                          type="button"
+                        <Button
+                          variant="secondary"
                           onClick={() => setShowEmojiPicker((prev) => !prev)}
-                          className="grid h-10 w-10 place-items-center rounded-full bg-slate-900 text-slate-400 transition hover:bg-slate-800 hover:text-amber-400"
-                          title="Add Emoji"
                           aria-label="Add emoji"
+                          title="Add Emoji"
                           aria-expanded={showEmojiPicker}
+                          aria-haspopup="menu"
                         >
-                          <Smile className="h-[18px] w-[18px]" />
-                        </button>
+                          <Smile className="h-[18px] w-[18px]" aria-hidden="true" />
+                        </Button>
 
                         {/* Emoji Popup — a grid now; the old single row of ten
                             overflowed a narrow phone and never closed itself. */}
@@ -2373,6 +2365,8 @@ export const DoubtChatSystem: React.FC = () => {
                             <button
                               type="button"
                               aria-label="Close emoji picker"
+                              tabIndex={-1}
+                              data-structural=""
                               className="fixed inset-0 z-30 cursor-default"
                               onClick={() => setShowEmojiPicker(false)}
                             />
@@ -2383,9 +2377,11 @@ export const DoubtChatSystem: React.FC = () => {
                                     key={emoji}
                                     type="button"
                                     onClick={() => handleAddEmoji(emoji)}
-                                    className="grid h-9 w-9 place-items-center rounded-xl text-lg transition hover:scale-110 hover:bg-slate-800"
+                                    aria-label={`Insert ${emoji}`}
+                                    data-glyph-cell=""
+                                    className={GLYPH_CELL}
                                   >
-                                    {emoji}
+                                    <span aria-hidden="true">{emoji}</span>
                                   </button>
                                 ))}
                               </div>
@@ -2428,10 +2424,11 @@ export const DoubtChatSystem: React.FC = () => {
 
                       {/* Voice Record or Send Button */}
                       {inputText.trim() ? (
-                        <button
+                        <Button
                           id="send-message-btn"
                           type="submit"
-                          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-indigo-600 text-white shadow-md shadow-indigo-600/30 transition hover:bg-indigo-500 active:scale-95"
+                          variant="primary"
+                          className="shrink-0"
                           title="Send Message"
                           // FIX(a5): icon-only control with no text node. `title` is
                           // only a last-resort accessible name and is not reliably
@@ -2439,19 +2436,19 @@ export const DoubtChatSystem: React.FC = () => {
                           // "button". Same class as a1/a2 in ConnectAIAssistant.
                           aria-label="Send message"
                         >
-                          <Send className="h-[18px] w-[18px]" />
-                        </button>
+                          <Send className="h-[18px] w-[18px]" aria-hidden="true" />
+                        </Button>
                       ) : (
-                        <button
+                        <Button
                           id="record-voice-btn"
-                          type="button"
+                          variant="secondary"
                           onClick={startVoiceRecording}
-                          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-900 text-slate-400 shadow-xs transition hover:bg-rose-600 hover:text-white active:scale-95"
+                          className="shrink-0"
                           title="Record Voice Note (uses microphone)"
                           aria-label="Record voice note" // FIX(a6): icon-only control
                         >
-                          <Mic className="h-[18px] w-[18px]" />
-                        </button>
+                          <Mic className="h-[18px] w-[18px]" aria-hidden="true" />
+                        </Button>
                       )}
                     </form>
                   </>
@@ -2483,16 +2480,18 @@ export const DoubtChatSystem: React.FC = () => {
                 <Paperclip className="w-4 h-4 text-indigo-400" />
                 <span>Add Rich Attachment to Doubt</span>
               </h3>
-              <button
-                type="button"
+              <Button
+                variant="ghost"
                 onClick={() => {
                   setIsAttachModalOpen(false);
                   setSelectedAttachType(null);
                 }}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                title="Close"
+                aria-label="Close attachment options"
+                className="min-h-0 px-1 py-1"
               >
-                <X className="w-4 h-4" />
-              </button>
+                <X className="w-4 h-4" aria-hidden="true" />
+              </Button>
             </div>
 
             {/* Attachment Type Chooser */}
@@ -2507,21 +2506,20 @@ export const DoubtChatSystem: React.FC = () => {
                 const Icon = item.icon;
                 const isSel = selectedAttachType === item.type;
                 return (
-                  <button
+                  <Button
                     key={item.type}
-                    type="button"
+                    variant={isSel ? 'primary' : 'secondary'}
+                    fullWidth
+                    wrap
+                    aria-pressed={isSel}
                     onClick={() => setSelectedAttachType(item.type)}
-                    className={`p-2.5 rounded-2xl flex flex-col items-center gap-1.5 border transition ${
-                      isSel
-                        ? 'border-indigo-500 bg-indigo-600/20 text-white font-bold'
-                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:text-white hover:border-slate-700'
-                    }`}
+                    className="flex-col gap-1.5 px-2"
                   >
-                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${item.color}`}>
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span className="text-[10px] font-medium">{item.label}</span>
-                  </button>
+                    <span className={`w-8 h-8 rounded-xl flex items-center justify-center ${item.color}`}>
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-medium">{item.label}</span>
+                  </Button>
                 );
               })}
             </div>
@@ -2644,34 +2642,36 @@ export const DoubtChatSystem: React.FC = () => {
 
             {/* Modal Actions */}
             <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
-              <button
-                type="button"
+              <Button
+                variant="secondary"
                 onClick={() => {
                   setIsAttachModalOpen(false);
                   setSelectedAttachType(null);
                 }}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition"
               >
                 Cancel
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
+                variant="primary"
+                loading={isUploadingAttachment}
+                disabled={!selectedAttachType}
                 onClick={handleSendAttachment}
-                disabled={!selectedAttachType || isUploadingAttachment}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-1.5"
               >
                 {isUploadingAttachment ? (
                   <>
-                    <span className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                    <span
+                      className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin"
+                      aria-hidden="true"
+                    />
                     <span>Uploading…</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-3.5 h-3.5" />
+                    <Send className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Send Attachment</span>
                   </>
                 )}
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -2748,13 +2748,9 @@ export const DoubtChatSystem: React.FC = () => {
               <h3 className="text-base font-black text-white">Call nahi ho sakta abhi</h3>
               <p className="text-xs text-slate-400 mt-1">{callNotice}</p>
             </div>
-            <button
-              type="button"
-              onClick={() => setCallNotice(null)}
-              className="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold"
-            >
+            <Button variant="primary" onClick={() => setCallNotice(null)} className="px-5">
               Back to chat
-            </button>
+            </Button>
           </div>
         </div>
       )}

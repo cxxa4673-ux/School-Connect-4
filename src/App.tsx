@@ -456,8 +456,17 @@ const AppShell: React.FC = () => {
               ? // Flush to the edges on phones (a messenger is not a "card in a
                 // page"), inset on desktop. `pb-16` keeps the composer clear of
                 // the fixed mobile tab bar; md: resets the padding on all sides.
-                'flex flex-1 flex-col min-w-0 min-h-0 overflow-hidden p-0 pb-16 md:p-4 lg:p-6'
-              : 'flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10'
+                //
+                // Audit #10 (cramped gutter): the content column sat 16–24px away
+                // from the sidebar's vertical divider, which read as "attached"
+                // to the navigation. The full-height card now keeps a real gutter
+                // (32px at xl) so the divider and the card are clearly separate.
+                'flex flex-1 flex-col min-w-0 min-h-0 overflow-hidden p-0 pb-16 md:p-4 lg:p-6 xl:p-8'
+              : // Same gutter rule for the scrolling views: 24px on small
+                // screens, 32px from `sm`, 40px from `lg` — enough that a page
+                // title never crowds the sidebar divider. `max-w-7xl mx-auto`
+                // inside the views keeps the extra space from stretching text.
+                'flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-4 sm:px-6 lg:px-10 py-6 pb-24 lg:pb-10'
           }
         >
           {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area.

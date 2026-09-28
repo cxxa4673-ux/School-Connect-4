@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSyncStatus, offlineSync } from '../../services/offlineSync';
+import { Button } from '../ui/Button';
 
 /**
  * OfflineIndicator - Shows offline/syncing status
@@ -34,7 +35,7 @@ export function OfflineIndicator() {
     <div
       role="status"
       aria-live="polite"
-      className={`fixed bottom-20 lg:bottom-4 left-4 z-40 px-4 py-2 rounded-lg shadow-lg text-white text-sm font-medium transition-all ${
+      className={`fixed bottom-20 lg:bottom-4 left-4 z-40 px-3 py-1.5 rounded-lg shadow-lg text-white text-xs font-medium transition-all ${
         isOffline || hasDropped
           ? 'bg-red-500 animate-pulse'
           : isSyncing
@@ -66,14 +67,14 @@ export function OfflineIndicator() {
               ? '1 change could not be saved — please try it again.'
               : `${status.droppedActions.length} changes could not be saved — please try them again.`}
           </span>
-          <button
-            type="button"
+          <Button
+            variant="ghost"
             onClick={() => offlineSync.clearDropped()}
-            className="ml-1 rounded-md bg-white/20 hover:bg-white/30 px-2 py-0.5 text-xs font-semibold transition"
             aria-label="Dismiss sync warning"
+            title="Dismiss"
           >
-            OK
-          </button>
+            <span className="text-white">OK</span>
+          </Button>
         </div>
       )}
     </div>

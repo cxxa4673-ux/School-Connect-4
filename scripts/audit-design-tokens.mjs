@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Design-system audit for the Student Dashboard view (?view=dashboard).
+ * Design-system audit for one rendered view (default ?view=dashboard; pass
+ * `--view=doubt-chat` for the messenger, `--view=all` for every view we have a
+ * scope for).
  *
  * Reproduces the three "consistency" metrics from the usability audit of
  * 2026-09-28 (issues 1–3) from the source tree, so the numbers can be tracked
@@ -35,21 +37,42 @@ const STRICT = process.argv.includes('--strict');
 const DEBUG = process.argv.includes('--debug');
 const buttonSamples = [];
 
-/** Everything the ?view=dashboard shell + body renders for a student. */
-const PAGE_FILES = [
+const argValue = (name, fallback) => {
+  const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
+  return hit ? hit.slice(name.length + 3) : fallback;
+};
+const VIEW = argValue('view', 'dashboard');
+
+/** Shared chrome every signed-in view renders. */
+const SHELL_FILES = [
   'src/components/layout/Navbar.tsx',
   'src/components/layout/Sidebar.tsx',
-  'src/components/dashboard/StudentDashboard.tsx',
-  'src/components/dashboard/LibraryQuickCard.tsx',
-  'src/components/dashboard/DailyChallenges.tsx',
-  'src/components/dashboard/PerformanceTrendsAnalytics.tsx',
-  'src/components/dashboard/RevisionSchedule.tsx',
-  'src/components/institution/AffiliationPanel.tsx',
-  'src/components/settings/NotificationSettings.tsx',
-  'src/components/study/StudyTimer.tsx',
-  'src/components/ui/ExportButton.tsx',
-  'src/components/ui/HeatmapCalendar.tsx',
+  'src/components/layout/SyncErrorBanner.tsx',
+  'src/components/layout/SessionNoticeBanner.tsx',
+  'src/components/layout/BlockedViewNotice.tsx',
+  'src/components/layout/OfflineIndicator.tsx',
 ];
+
+/** The files that actually render for each audited view. */
+const SCOPES = {
+  dashboard: [
+    ...SHELL_FILES,
+    'src/components/dashboard/StudentDashboard.tsx',
+    'src/components/dashboard/LibraryQuickCard.tsx',
+    'src/components/dashboard/DailyChallenges.tsx',
+    'src/components/dashboard/PerformanceTrendsAnalytics.tsx',
+    'src/components/dashboard/RevisionSchedule.tsx',
+    'src/components/institution/AffiliationPanel.tsx',
+    'src/components/settings/NotificationSettings.tsx',
+    'src/components/study/StudyTimer.tsx',
+    'src/components/ui/ExportButton.tsx',
+    'src/components/ui/HeatmapCalendar.tsx',
+  ],
+  'doubt-chat': [
+    ...SHELL_FILES,
+    'src/components/chat/DoubtChatSystem.tsx',
+  ],
+};
 
 const THRESHOLDS = { textColours: 12, radii: 6, buttonStyles: 5 };
 
@@ -203,14 +226,21 @@ const styles = loadStylesheet();
 const maps = primitiveMaps();
 
 const textColours = new Set();
+/** First place each resolved colour was seen (debug attribution). */
+const colourSources = new Map();
 const radii = new Set();
 const buttonStyles = new Set();
 /** Toggle switches are a different control (on/off track), not a button style. */
 const switchStyles = new Set();
 /** Anything the resolver could not resolve — surfaced so the number never lies. */
 const unresolvedStyles = new Set();
-/** Raw <button> elements (AffiliationPanel) — worth seeing on their own. */
+/** Raw <button> elements — worth seeing on their own. */
 const rawButtonStyles = new Set();
+/** `data-structural` — full-screen click-catchers: no chrome of their own. */
+const structuralStyles = new Set();
+/** `data-glyph-cell` — emoji/reaction cells in dense pickers, deliberately not
+ *  part of the button vocabulary (see DoubtChatSystem.tsx). */
+const glyphStyles = new Set();
 
 
 function addRadius(classes, inlineRadius) {
@@ -242,12 +272,29 @@ function normaliseLength(value) {
   return v;
 }
 
-function addTextColour(classes) {
+function addTextColour(classes, where = '') {
   for (const cls of classes) {
     if (!/^(?:text-(?:slate|gray|white|blue|sky|indigo|cyan|teal|emerald|green|amber|yellow|orange|violet|purple|rose|red|pink)[-\w]*)$/.test(cls)) continue;
     const decl = styles.get(cssClass(cls));
-    if (decl?.color) textColours.add(decl.color);
+    if (decl?.color) {
+      textColours.add(decl.color);
+      if (DEBUG) colourSources.set(decl.color, `${colourSources.get(decl.color) || `${where} ${cls}`}`);
+    }
   }
+}
+
+/**
+ * A button is VISUAL (part of the button-style vocabulary) when it paints at
+ * least a surface or a border of its own. Click-catchers, emoji cells and inline
+ * text actions paint neither, so they cannot drift the visual language.
+ */
+function isVisualButton(classes) {
+  return classes.some((cls) => {
+    const decl = styles.get(cssClass(cls));
+    if (!decl) return false;
+    const bg = decl['background-color'];
+    return (bg && bg !== '#0000' && bg !== 'transparent') || Boolean(decl['border-color'] && decl['border-color'] !== '#0000') || Boolean(decl['border-width'] && decl['border-width'] !== '0px');
+  });
 }
 
 function signatureOf(classes) {
@@ -264,10 +311,20 @@ function signatureOf(classes) {
   return sig.join('|') || 'default';
 }
 
+const PAGE_FILES = SCOPES[VIEW];
+if (!PAGE_FILES) {
+  console.error(`Unknown --view=${VIEW}. Known scopes: ${Object.keys(SCOPES).join(', ')}`);
+  process.exit(2);
+}
+
 for (const file of PAGE_FILES) {
-  const source = stripComments(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+  // JSX arrows contain a `>` that would otherwise close a tag match early and
+  // hide every attribute after it (that is how an earlier version of this script
+  // missed every glyph cell and every prop placed after an onClick). The arrow
+  // is rewritten to a look-alike that is not a `>` before scanning.
+  const source = stripComments(fs.readFileSync(path.join(ROOT, file), 'utf8')).replace(/=>/g, '=\u00bb');
   const tokens = [...classTokensOf(source)].filter((t) => !t.includes('{'));
-  addTextColour(tokens);
+  addTextColour(tokens, path.basename(file));
   addRadius(tokens, null);
 
   // Inline radii (chart tooltips, progress bars) count too.
@@ -286,12 +343,14 @@ for (const file of PAGE_FILES) {
       classString = `${classString} ${extra}`;
     }
     const classes = classString.split(/\s+/).filter((c) => c && !c.includes('${'));
-    addTextColour(classes);
+    addTextColour(classes, path.basename(file));
     addRadius(classes, null);
     // `role="switch"` toggles (NotificationSettings) ride the same class list as
     // buttons but are a different control: counted on their own line.
     const rawSig = signatureOf(classes);
     if (/role="switch"/.test(tag)) switchStyles.add(rawSig);
+    else if (/data-glyph-cell/.test(tag)) glyphStyles.add(rawSig);
+    else if (/data-structural/.test(tag) || !isVisualButton(classes)) structuralStyles.add(rawSig);
     else { rawButtonStyles.add(rawSig); buttonStyles.add(rawSig); }
   }
 
@@ -310,7 +369,7 @@ for (const file of PAGE_FILES) {
       .join(' ')
       .split(/\s+/)
       .filter(Boolean);
-    addTextColour(classes);
+    addTextColour(classes, path.basename(file));
     addRadius(classes, null);
     const sig = signatureOf(classes);
     if (sig === 'default') unresolvedStyles.add(`${path.basename(file)} ${comp}:${variant}/${size}`);
@@ -321,6 +380,7 @@ for (const file of PAGE_FILES) {
 
 if (DEBUG) {
   console.log('  text colours  :', [...textColours].join(' · '));
+  if (DEBUG) for (const [value, src] of colourSources) console.log(`      ${value}  ← ${src}`);
   console.log('  border radii  :', [...radii].join(' · '));
   console.log('  button styles :\n    ' + buttonSamples.join('\n    '));
   console.log('  raw <button>  :\n    ' + [...rawButtonStyles].join('\n    '));
@@ -333,9 +393,14 @@ const report = [
   ['button styles', buttonStyles.size, THRESHOLDS.buttonStyles],
 ];
 
-const extras = [['toggle switches', switchStyles.size]];
+const extras = [
+  ['toggle switches', switchStyles.size],
+  ['glyph cells', glyphStyles.size],
+  ['structural only', structuralStyles.size],
+];
 
-console.log('Design audit — ?view=dashboard (student, desktop shell)\n');
+const VIEW_LABEL = { dashboard: 'dashboard (student, desktop shell)', 'doubt-chat': 'doubt-chat (messenger, student)' };
+console.log(`Design audit — ?view=${VIEW_LABEL[VIEW] || VIEW}\n`);
 let failed = false;
 for (const [label, value, limit] of report) {
   const ok = value <= limit;
@@ -343,7 +408,7 @@ for (const [label, value, limit] of report) {
   console.log(`  ${ok ? '✔' : '✘'} ${label.padEnd(14)} ${String(value).padStart(3)}  (aim ≤ ${limit})`);
 }
 for (const [label, value] of extras) {
-  console.log(`  · ${label.padEnd(14)} ${String(value).padStart(3)}  (separate control family, not a button)`);
+  console.log(`  · ${label.padEnd(14)} ${String(value).padStart(3)}  (not part of the button-style count)`);
 }
 if (unresolvedStyles.size) {
   console.log(`  ! unresolved   ${String(unresolvedStyles.size).padStart(3)}  ${[...unresolvedStyles].join(' · ')}`);

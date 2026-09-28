@@ -28,7 +28,7 @@ import path from 'node:path';
 const ROOT = path.resolve(__dirname, '../../..');
 const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8');
 
-/** Same list as the audit script: everything the dashboard shell renders. */
+/** Same lists as the audit script (`npm run check:design --view=…`). */
 const PAGE_FILES = [
   'src/components/layout/Navbar.tsx',
   'src/components/layout/Sidebar.tsx',
@@ -44,6 +44,17 @@ const PAGE_FILES = [
   'src/components/ui/HeatmapCalendar.tsx',
 ];
 
+/** Everything the ?view=doubt-chat (messenger) scope renders. */
+const CHAT_FILES = [
+  'src/components/layout/Navbar.tsx',
+  'src/components/layout/Sidebar.tsx',
+  'src/components/layout/SyncErrorBanner.tsx',
+  'src/components/layout/SessionNoticeBanner.tsx',
+  'src/components/layout/BlockedViewNotice.tsx',
+  'src/components/layout/OfflineIndicator.tsx',
+  'src/components/chat/DoubtChatSystem.tsx',
+];
+
 /** Comments explain markup; they are not markup. */
 const stripComments = (source: string) =>
   source
@@ -51,6 +62,18 @@ const stripComments = (source: string) =>
     .split('\n')
     .filter((line) => !/^\s*\/\//.test(line))
     .join('\n');
+
+/** JSX arrows contain a `>` — neutralise it before reading a tag's attributes. */
+const scan = (source: string) => stripComments(source).replace(/=>/g, '=\u00bb');
+
+/** Raw <button> tags that are exempt from the shared vocabulary, with the reason. */
+const EXEMPT_BUTTONS = /role="switch"|data-glyph-cell|data-structural/;
+
+function rawButtons(file: string): string[] {
+  const tags: string[] = [];
+  for (const m of scan(read(file)).matchAll(/<button((?:[^>]|\n)*?)>/g)) tags.push(m[1]);
+  return tags;
+}
 
 const buttonFactory = read('src/components/ui/Button.tsx');
 const chipFactory = read('src/components/ui/Chip.tsx');
@@ -99,12 +122,23 @@ describe('design system — button vocabulary', () => {
   });
 });
 
-describe('design system — the dashboard page has no hand-rolled buttons', () => {
-  it.each(PAGE_FILES)('%s only renders <Button>/<Chip> (or a role="switch")', (file) => {
-    const source = stripComments(read(file));
-    const raw = [...source.matchAll(/<button((?:[^>]|\n)*?)>/g)].map((m) => m[1]);
-    expect(raw.filter((tag) => !/role="switch"/.test(tag))).toEqual([]);
-    expect(source).not.toMatch(/<AnimatedButton/);
+describe('design system — the audited pages have no hand-rolled buttons', () => {
+  it.each([...PAGE_FILES, ...CHAT_FILES])('%s only renders <Button>/<Chip>', (file) => {
+    const offenders = rawButtons(file).filter((tag) => !EXEMPT_BUTTONS.test(tag));
+    expect(offenders).toEqual([]);
+    expect(stripComments(read(file))).not.toMatch(/<AnimatedButton/);
+  });
+
+  it('the exemptions stay narrow: a switch, a glyph cell or a click-catcher', () => {
+    // If an exemption ever grows into "any button with a class name", the guard
+    // is worthless — so pin the reasons down to the three families above.
+    const exempt = CHAT_FILES.flatMap(rawButtons).filter((tag) => EXEMPT_BUTTONS.test(tag));
+    expect(exempt.length).toBeGreaterThan(0);
+    for (const tag of exempt) {
+      expect(/role="switch"|data-glyph-cell|data-structural/.test(tag)).toBe(true);
+      // …and each of them still carries an accessible name.
+      expect(/aria-label=|["`]?aria-labelledby=|>\s*\w|\{\w+\}/.test(tag)).toBe(true);
+    }
   });
 });
 

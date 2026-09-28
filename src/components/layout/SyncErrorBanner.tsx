@@ -12,6 +12,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
+import { Button } from '../ui/Button';
 
 /**
  * `dataSyncErrors` is keyed by the SUPABASE TABLE NAME and its `message` is the
@@ -71,22 +72,26 @@ export function SyncErrorBanner(): React.ReactElement | null {
   };
 
   return (
-    <div className="mx-4 sm:mx-6 lg:mx-8 mt-3 rounded-lg border border-amber-500/40 bg-amber-950/40 px-4 py-2.5 text-sm text-amber-200 flex items-center gap-3">
-      <span aria-hidden>⚠️</span>
-      <p className="flex-1 min-w-0 truncate">
+    /* Audit #9: this banner was `px-4 py-2.5 text-sm` with three lines of copy,
+       so it pushed the whole view down — most visibly on the chat screen, which
+       is exactly one viewport tall. Same information, one dense line: smaller
+       type, tighter padding, truncation instead of wrapping, and the retry is a
+       shared ghost button (audit #3) rather than a bespoke amber pill. */
+    <div
+      role="status"
+      aria-live="polite"
+      className="mx-4 sm:mx-6 lg:mx-8 mt-2 flex items-center gap-2.5 rounded-lg border border-amber-500/40 bg-amber-950/40 px-3 py-1.5 text-xs text-amber-200"
+    >
+      <span aria-hidden="true">⚠️</span>
+      <p className="min-w-0 flex-1 truncate">
         <strong>Sync issue{more > 0 ? 's' : ''}:</strong> {areaLabel(table)}
         {more > 0 ? ` (+${more} more)` : ''} —{' '}
         {userFacingMessage(first.message, SYNC_FALLBACK)} Shown data may be
         cached. Your work is safe on this device.
       </p>
-      <button
-        type="button"
-        onClick={handleRetry}
-        disabled={retrying}
-        className="shrink-0 rounded-md border border-amber-500/50 px-2.5 py-1 text-xs font-semibold hover:bg-amber-500/10 disabled:opacity-50"
-      >
-        {retrying ? 'Retrying...' : 'Retry'}
-      </button>
+      <Button variant="ghost" onClick={handleRetry} loading={retrying}>
+        <span className="text-amber-200">Retry</span>
+      </Button>
     </div>
   );
 }

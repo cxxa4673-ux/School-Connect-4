@@ -1,9 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useApp, AppView } from '../../context/AppContext';
 import { visibleLibraryItems } from '../../lib/libraryScope';
 import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
-import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, ChevronDown, Network, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
 import { seesPYQ, seesClassroomTests } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { isDemoUser } from '../../lib/userScope';
@@ -18,6 +18,25 @@ interface NavItem {
   badge?: string | number;
   badgeColor?: string;
 }
+
+/**
+ * One navigation group = one block.
+ *
+ * Audit #11: the group headings sat only a few pixels from the rows around them,
+ * so the label, the hairline that follows it and the first item all read as one
+ * crowded cluster. Each group now carries its own divider and real breathing
+ * room, and each heading is its own collapse control (audit #14), so a long rail
+ * can be folded down to the sections the user actually works in.
+ */
+const NAV_GROUP = 'space-y-1.5 border-t border-slate-800/70 pt-3';
+
+/**
+ * Audit #14: the rail stacks EVERY destination the role can open in one column,
+ * so finding one entry means scanning all of them. The groups are therefore
+ * disclosures — expanded on first load (navigation must never hide itself) and
+ * remembered per device under this key.
+ */
+const NAV_COLLAPSED_KEY = 'sc-sidebar-collapsed-groups';
 
 export const Sidebar: React.FC = () => {
   const {
@@ -38,8 +57,37 @@ export const Sidebar: React.FC = () => {
     channels,
     childDisplayName,
     childMirror,
-    platformAdmin,
-  } = useApp();
+    platformAdmin } = useApp();
+
+  /**
+   * Which nav groups the user folded away (audit #14). Seeded from the device so
+   * the choice survives a reload; every failure path (private mode, blocked
+   * storage, bad JSON) falls back to "all groups open", which is the safe
+   * default for navigation.
+   */
+  const [collapsedGroups, setCollapsedGroups] = useState<string[]>(() => {
+    try {
+      const raw = window.localStorage.getItem(NAV_COLLAPSED_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((v) => typeof v === 'string') : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const toggleGroup = (id: string) => {
+    setCollapsedGroups((prev) => {
+      const next = prev.includes(id) ? prev.filter((v) => v !== id) : [...prev, id];
+      try {
+        window.localStorage.setItem(NAV_COLLAPSED_KEY, JSON.stringify(next));
+      } catch {
+        /* storage unavailable — the fold just does not persist */
+      }
+      return next;
+    });
+  };
+
+  const isGroupCollapsed = (id: string) => collapsedGroups.includes(id);
 
   // Study-layer badges come from the real saved data (decks, maps, requests,
   // groups, unanswered threads) — never a fixed string.
@@ -131,16 +179,16 @@ export const Sidebar: React.FC = () => {
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'syllabus', label: 'Syllabus Tracker', icon: MapPin, badge: syllabusBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'mind-maps', label: 'Mind Map & Flashcards', icon: Network, badge: dueCount > 0 ? `${dueCount} due` : conceptMapCount > 0 ? `${conceptMapCount} maps` : 'Up to date', badgeColor: dueCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'revise', label: 'Revise', icon: RotateCcw, badge: 'Formulas · Notes · Drills', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
-    { id: 'study', label: 'Study', icon: BookOpen, badge: 'Guides + Meri Study', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
+    { id: 'revise', label: 'Revise', icon: RotateCcw },
+    { id: 'study', label: 'Study', icon: BookOpen },
     ...(seesPYQ(currentUser)
       ? [{ id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: (questions || []).length > 0 ? (questions || []).length : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' } as NavItem]
       : []),
     ...(seesClassroomTests(currentUser)
-      ? [{ id: 'test-series', label: 'Classroom Tests', icon: Timer, badge: 'CBT Mode', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' } as NavItem]
+      ? [{ id: 'test-series', label: 'Classroom Tests', icon: Timer } as NavItem]
       : []),
     { id: 'ncert', label: 'Library', icon: Library },
-    { id: 'book-store', label: 'Book Store', icon: Store, badge: 'Books', badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
+    { id: 'book-store', label: 'Book Store', icon: Store },
     { id: 'history', label: 'My Tests History', icon: History, badge: totalAttempts },
     { id: 'bookmarks', label: 'Bookmark Questions', icon: Bookmark, badge: totalBookmarks },
   ];
@@ -148,12 +196,12 @@ export const Sidebar: React.FC = () => {
   const studentCommunityItems: NavItem[] = [
     { id: 'friends', label: 'Friends', icon: UserPlus, badge: incomingRequests.length > 0 ? `${incomingRequests.length} new` : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'study-groups', label: 'Study Groups', icon: Users, badge: studyGroups.length > 0 ? studyGroups.length : undefined },
-    { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : 'Start one' },
+    { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : undefined },
   ];
 
   const studentToolsItems: NavItem[] = [
     { id: 'daily-goals', label: 'Daily Goals & Targets', icon: CheckSquare, badge: activeGoalsCount > 0 ? `${activeGoalsCount} Left` : 'Done', badgeColor: activeGoalsCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'analytics', label: 'Study Analytics & Readiness', icon: BarChart3, badge: 'Heatmap', badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
+    { id: 'analytics', label: 'Analytics & Readiness', icon: BarChart3 },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
   ];
 
@@ -165,7 +213,7 @@ export const Sidebar: React.FC = () => {
     { id: 'parent-mirror', label: 'Child Live Overview', icon: Users, badge: parentSyncBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'syllabus', label: 'Child Syllabus Progress', icon: MapPin, badge: parentSyncBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
-    { id: 'parent-reports', label: 'AI Progress Guard Reports', icon: Sparkles, badge: 'AI', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
+    { id: 'parent-reports', label: 'AI Progress Guard Reports', icon: Sparkles },
     { id: 'parent-tests', label: 'CBT Test Scorecards', icon: Award, badge: totalAttempts },
     // Badge shows the REAL number of linked children — the old `|| 1` fallback
     // claimed a link existed even for a parent with no child linked yet.
@@ -186,10 +234,10 @@ export const Sidebar: React.FC = () => {
     { id: 'teacher-doubts', label: 'Doubt Resolution Queue', icon: HelpCircle, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'teacher-create-question', label: '+ Add Question / PYQ', icon: FilePlus },
     { id: 'teacher-create-test', label: '+ Compose Test', icon: Timer },
-    { id: 'test-series', label: 'Classroom Tests', icon: ListChecks, badge: 'Schedule & manage', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
+    { id: 'test-series', label: 'Classroom Tests', icon: ListChecks },
     { id: 'teacher-marketplace', label: 'Content Marketplace', icon: ShoppingBag, badge: marketplaceBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'ncert', label: 'Library', icon: Library, badge: 'Upload / manage', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee, badge: 'Earning', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'ncert', label: 'Library', icon: Library },
+    { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee },
     { id: 'book-store', label: 'Book Store', icon: Store },
     { id: 'study-groups', label: 'Study Groups', icon: Users, badge: studyGroups.length > 0 ? studyGroups.length : undefined },
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : undefined },
@@ -203,14 +251,14 @@ export const Sidebar: React.FC = () => {
     { id: 'institution-batches', label: 'Active Batches', icon: Building2, badge: institutionBatchBadge, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
     { id: 'institution-students', label: 'Enrolled Students', icon: Users, badge: institutionStudentBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'institution-faculty', label: 'Faculty Showcase', icon: GraduationCap, badge: institutionTeacherBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
-    { id: 'institution-tests', label: 'Campus CBT Exams & Ranks', icon: Award, badge: 'Sync', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'institution-tests', label: 'Campus CBT Exams & Ranks', icon: Award },
     { id: 'institution-public-profile', label: 'Public Profile', icon: Globe, badge: (institution.listingStatus || 'off') === 'approved' ? 'LIVE' : (institution.listingStatus || 'off') === 'pending' ? '⏳' : 'New', badgeColor: (institution.listingStatus || 'off') === 'approved' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
     { id: 'institution-join-requests', label: 'Join Requests', icon: UserPlus },
     { id: 'institutes', label: 'Explore Institutes', icon: Compass },
-    { id: 'institution-settings', label: 'Exams & Classes', icon: Settings, badge: 'Edit', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
-    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: 'Exam prep', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'ncert', label: 'Library', icon: Library, badge: 'Upload / manage', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee, badge: 'Earning', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'institution-settings', label: 'Exams & Classes', icon: Settings },
+    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion },
+    { id: 'ncert', label: 'Library', icon: Library },
+    { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee },
     { id: 'book-store', label: 'Book Store', icon: Store },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
   ];
@@ -227,12 +275,35 @@ export const Sidebar: React.FC = () => {
    * group into a named navigation landmark (jump between them with a
    * screen reader's landmark shortcuts).
    */
-  const renderSectionHeading = (id: string, label: string, accentClass = 'text-slate-400', icon?: React.ReactNode) => (
-    <h2 id={id} className={`px-2 py-1 text-xs font-bold tracking-wide ${accentClass} flex items-center justify-between`}>
-      <span>{label}</span>
-      {icon}
-    </h2>
-  );
+  const renderSectionHeading = (id: string, label: string, accentClass = 'text-slate-400', icon?: React.ReactNode) => {
+    const collapsed = isGroupCollapsed(id);
+    return (
+      <h2 id={id} className="px-0.5">
+        {/* A disclosure inside the heading, not a heading that happens to be
+            clickable: `aria-expanded` + `aria-controls` name the exact list this
+            control folds, and the chevron is decorative (`aria-hidden`) because
+            the state is already spoken. */}
+        <Button
+          variant="ghost"
+          fullWidth
+          onClick={() => toggleGroup(id)}
+          aria-expanded={!collapsed}
+          aria-controls={`${id}-list`}
+          title={collapsed ? `Show ${label}` : `Hide ${label}`}
+          className="tracking-wide"
+        >
+          {icon}
+          <span className={`min-w-0 flex-1 text-left ${accentClass}`}>{label}</span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 shrink-0 transition-transform motion-reduce:transition-none ${
+              collapsed ? '-rotate-90' : ''
+            }`}
+            aria-hidden="true"
+          />
+        </Button>
+      </h2>
+    );
+  };
 
   /**
    * One nav list = one <nav> landmark = one Button vocabulary
@@ -247,7 +318,7 @@ export const Sidebar: React.FC = () => {
    * badge is `shrink-0` so it never squeezes the text.
    */
   const renderNavList = (items: NavItem[], headingId: string) => (
-    <nav aria-labelledby={headingId} className="space-y-0.5">
+    <nav id={`${headingId}-list`} hidden={isGroupCollapsed(headingId)} aria-labelledby={headingId} className="space-y-0.5">
       {items.map((item) => {
         const Icon = item.icon;
         const isActive = currentView === item.id;
@@ -432,17 +503,17 @@ export const Sidebar: React.FC = () => {
         {/* 1. STUDENT ONLY NAVIGATION */}
         {currentUser.role === 'student' && (
           <>
-            <div className="space-y-1">
+            <div className={NAV_GROUP}>
               {renderSectionHeading('sidebar-core-heading', 'Core Navigation')}
               {renderNavList(studentPrimaryItems, 'sidebar-core-heading')}
             </div>
 
-            <div className="space-y-1">
+            <div className={NAV_GROUP}>
               {renderSectionHeading('sidebar-tools-heading', 'Tools & Performance')}
               {renderNavList(studentToolsItems, 'sidebar-tools-heading')}
             </div>
 
-            <div className="space-y-1">
+            <div className={NAV_GROUP}>
               {renderSectionHeading(
                 'sidebar-community-heading',
                 'Community',
@@ -456,7 +527,7 @@ export const Sidebar: React.FC = () => {
 
         {/* 2. PARENT ONLY NAVIGATION */}
         {currentUser.role === 'parent' && (
-          <div className="space-y-1">
+          <div className={NAV_GROUP}>
             {renderSectionHeading(
               'sidebar-parent-heading',
               'Parental Guard Portal',
@@ -469,7 +540,7 @@ export const Sidebar: React.FC = () => {
 
         {/* 3. TEACHER ONLY NAVIGATION */}
         {currentUser.role === 'teacher' && (
-          <div className="space-y-1">
+          <div className={NAV_GROUP}>
             {renderSectionHeading(
               'sidebar-faculty-heading',
               'Faculty Portal',
@@ -482,7 +553,7 @@ export const Sidebar: React.FC = () => {
 
         {/* 4. INSTITUTION ADMIN ONLY NAVIGATION */}
         {currentUser.role === 'institution_admin' && (
-          <div className="space-y-1">
+          <div className={NAV_GROUP}>
             {renderSectionHeading(
               'sidebar-campus-heading',
               'Institutional Command',
@@ -497,14 +568,19 @@ export const Sidebar: React.FC = () => {
             account's email matches PLATFORM_ADMIN_EMAIL(S). Everyone else never
             learns this section exists, and the API re-verifies on every call. */}
         {platformAdmin && (
-          <div className="space-y-1">
+          <div className={NAV_GROUP}>
             {renderSectionHeading(
               'sidebar-platform-heading',
               'Platform',
               'text-emerald-300',
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" aria-hidden="true" />,
             )}
-            <nav aria-labelledby="sidebar-platform-heading" className="space-y-0.5">
+            <nav
+              id="sidebar-platform-heading-list"
+              hidden={isGroupCollapsed('sidebar-platform-heading')}
+              aria-labelledby="sidebar-platform-heading"
+              className="space-y-1.5"
+            >
               <Button
                 variant={currentView === 'admin-console' ? 'primary' : 'ghost'}
                 fullWidth

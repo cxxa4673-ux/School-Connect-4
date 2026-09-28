@@ -323,7 +323,7 @@ wide card could not show it.
 | `npm run lint` (`tsc --noEmit`) | pass |
 | `npm run build` | pass (Vite, ~15 s) |
 | `npm run check:design` | pass — 9 / 5 / 5 (aims ≤ 12 / ≤ 6 / ≤ 5) |
-| `npx vitest run` | 189 files, 2048 tests: all pass except the pre-existing `devTextHidden.test.tsx` offender (`ProfileModal.tsx:821`, a file this change does not touch) |
+| `npx vitest run` | 190 files / 2067 tests — 189 files / 2066 tests pass; the only failure is the pre-existing `devTextHidden.test.tsx` offender at `ProfileModal.tsx:821` (a file this change does not touch; the failure reproduces on `main`) |
 
 Two regressions were caught by the suite during the migration and fixed:
 
@@ -347,6 +347,10 @@ left running so the rendered page can be inspected by eye.
   `Button` / `Chip` are ready to be adopted incrementally, and
   `scripts/audit-design-tokens.mjs` can be pointed at another view by extending
   `PAGE_FILES`.
+* `layout/MobileBottomNavigation.tsx` keeps its tab-bar layout on purpose: it is
+  a bar of icon-over-label columns with a raised centre action, not a row of
+  content buttons. It already uses the radius scale, the text ramp and the 12px
+  floor, so it does not contribute a new style to the vocabulary.
 * 61 occurrences of `text-[9px]`–`text-[11px]` remain in the page's components;
   they now render at the 12px floor via the CSS rule, but the four audited
   elements were also rewritten to `text-xs` so the intent is visible in the
