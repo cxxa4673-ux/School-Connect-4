@@ -124,17 +124,18 @@ const mindNodes: MindMapNode[] = [
 
 const study = vi.hoisted(() => ({
   flashcards: [] as any[],
-  decks: [] as { name: string; total: number; due: number }[],
+  decks: [] as { name: string; total: number; due: number; mastered: number }[],
   dueCount: 1,
   addFlashcard: vi.fn(() => ({ ...card, id: 'fcnew' })),
   updateFlashcard: vi.fn(),
   deleteFlashcard: vi.fn(),
-  reviewFlashcard: vi.fn(),
+  reviewFlashcard: vi.fn(() => ({ intervalDays: 3, dueAt: iso(now) })),
   undoLastReview: vi.fn(() => false),
   canUndo: false,
   toggleMastered: vi.fn(),
   resetScheduling: vi.fn(),
   importQuestionAsCard: vi.fn(() => true),
+  importLibraryCards: vi.fn(() => ({ added: 0, existing: 0, skipped: 0 })),
   generateCardsWithAI: vi.fn(async () => ({ ok: false, message: 'AI provider not configured.' })),
   mindMaps: [] as any[],
   createMindMap: vi.fn(),
@@ -215,7 +216,7 @@ const app = vi.hoisted(() => ({
 vi.mock('../../context/StudyContext', () => ({ useStudy: () => study }));
 vi.mock('../../context/AppContext', () => ({ useApp: () => ({ ...app }) }));
 
-import { FlashcardStudio } from '../../components/study/FlashcardStudio';
+import { MapsWithCards } from '../../components/study/MapsWithCards';
 import { BookmarksView } from '../../components/bookmarks/BookmarksView';
 import { StudyGroupsView } from '../../components/social/StudyGroupsView';
 import { ForumView } from '../../components/forum/ForumView';
@@ -240,71 +241,57 @@ beforeEach(() => {
   vi.spyOn(window, 'confirm').mockImplementation(() => true);
 });
 
-describe('FlashcardStudio', () => {
+describe('MapsWithCards', () => {
   it('shows the empty state when there is nothing to study', () => {
-    render(<FlashcardStudio />);
-    expect(screen.getByText(/No cards in this deck yet/i)).toBeTruthy();
+    render(<MapsWithCards />);
+    fireEvent.click(screen.getByTestId('cards-tab'));
+    expect(screen.getByText(/Is deck me abhi cards nahi hain/i)).toBeTruthy();
   });
 
   it('studies the due card and reports the grade back to the store', () => {
     study.flashcards = [card];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 1 }];
+    study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }];
     study.dueCount = 1;
-    render(<FlashcardStudio />);
+    render(<MapsWithCards />);
+    fireEvent.click(screen.getByTestId('cards-tab'));
 
-    fireEvent.click(screen.getByText(/click to reveal/i));
+    fireEvent.click(screen.getByTestId('flip-card'));
     expect(screen.getByText(/1\/f = \(mu - 1\)/i)).toBeTruthy();
 
-    fireEvent.click(screen.getByText('Good'));
+    fireEvent.click(screen.getByTestId('grade-good'));
     expect(study.reviewFlashcard).toHaveBeenCalledWith(card.id, 'good');
+    expect(screen.getByText(/Aayegi: 3 din me/i)).toBeTruthy();
   });
 
-  it('marks the current card mastered via the study toolbar', () => {
+  it('requeues a forgotten card through the "Nahi yaad" grade', () => {
     study.flashcards = [card];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 1 }];
+    study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }];
     study.dueCount = 1;
-    render(<FlashcardStudio />);
+    render(<MapsWithCards />);
+    fireEvent.click(screen.getByTestId('cards-tab'));
+    fireEvent.click(screen.getByTestId('flip-card'));
+    fireEvent.click(screen.getByTestId('grade-again'));
+    expect(study.reviewFlashcard).toHaveBeenCalledWith(card.id, 'again');
+  });
+
+  it('marks the current card mastered via the card menu', () => {
+    study.flashcards = [card];
+    study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }];
+    study.dueCount = 1;
+    render(<MapsWithCards />);
+    fireEvent.click(screen.getByTestId('cards-tab'));
+    fireEvent.click(screen.getByTestId('card-menu'));
     fireEvent.click(screen.getByTestId('mark-mastered'));
     expect(study.toggleMastered).toHaveBeenCalledWith(card.id);
   });
 
-  it('opens the full interactive reviewer from a Manage-decks card without grading it', () => {
-    const scheduled = { ...card, dueAt: iso(new Date(now.getTime() + 86_400_000)) };
-    study.flashcards = [scheduled];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 0 }];
-    study.dueCount = 0;
-    render(<FlashcardStudio />);
-
-    fireEvent.click(screen.getByRole('button', { name: /Manage decks/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Open interactive reviewer for Lens maker formula/i }));
-
-    expect(screen.getByText(/click to reveal/i)).toBeTruthy();
-    expect(study.reviewFlashcard).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByText(/click to reveal/i));
-    expect(screen.getByRole('button', { name: /^Good/i })).toBeTruthy();
-  });
-
-  it('resets only the selected deck and promises a distinct zero-due state', () => {
+  it('deletes a card from the card menu without leaving the studio', () => {
     study.flashcards = [card];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 1 }];
-    study.dueCount = 1;
-    render(<FlashcardStudio />);
-
-    fireEvent.click(screen.getByRole('button', { name: /Ray Optics/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Reset schedule for Ray Optics/i }));
-
-    expect(study.resetScheduling).toHaveBeenCalledWith('Ray Optics');
-    expect(screen.getByText(/0 due now; fresh review starts tomorrow/i)).toBeTruthy();
-  });
-
-  it('lets a deck card be edited and deleted from Manage decks', () => {
-    study.flashcards = [card];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 1 }];
-    render(<FlashcardStudio />);
-    fireEvent.click(screen.getByRole('button', { name: /Manage decks/i }));
-    expect(screen.getByText('Lens maker formula?')).toBeTruthy();
-
-    fireEvent.click(screen.getByTitle('Delete'));
+    study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }];
+    render(<MapsWithCards />);
+    fireEvent.click(screen.getByTestId('cards-tab'));
+    fireEvent.click(screen.getByTestId('card-menu'));
+    fireEvent.click(screen.getByText(/^Delete$/));
     expect(study.deleteFlashcard).toHaveBeenCalledWith(card.id);
   });
 });
@@ -573,16 +560,13 @@ describe('StudyAnalyticsView', () => {
 
 describe('RevisionHub tabs', () => {
   it('switches every tab without blanking the panel', () => {
-    study.flashcards = [card];
-    study.decks = [{ name: 'Ray Optics', total: 1, due: 1 }];
-    study.dueCount = 1;
     render(<PreparationProvider><RevisionHub /></PreparationProvider>);
-    // TAB A is the studio now (persisted decks), not a hardcoded list.
-    expect(screen.getByText(/Interactive Flashcards/i)).toBeTruthy();
+    // Flashcards moved to Mind Map & Flashcards — Revise opens on Formula Sheets.
+    expect(screen.getByRole('button', { name: /Formula Sheets/i })).toBeTruthy();
     const before = document.body.textContent || '';
-    expect(before).toContain('Lens maker formula?');
+    expect(before).not.toMatch(/Something went wrong/i);
 
-    for (const label of [/Formula Sheets/i, /Mistake Notebook/i, /5-Min Rapid Drill/i, /Short Notes \(/i]) {
+    for (const label of [/Mistake Notebook/i, /5-Min Rapid Drill/i, /Short Notes \(/i]) {
       fireEvent.click(screen.getByRole('button', { name: label }));
       const text = document.body.textContent || '';
       expect(text.length).toBeGreaterThan(200);

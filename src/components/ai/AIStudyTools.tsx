@@ -1261,7 +1261,7 @@ export const AIStudyTools: React.FC = () => {
                   } catch {
                     /* ignore */
                   }
-                  setCurrentView?.('revise');
+                  setCurrentView?.('mind-maps');
                 }}
               />
             ) : (

@@ -99,6 +99,15 @@ const REVISION_KEY = 'sc_pending_revision_open';
 /** Deck the studio should focus next time it mounts (shared with the AI generator). */
 export const LAST_DECK_KEY = 'sc_last_ai_deck';
 
+/** Open a flashcard deck in the Mind Map & Flashcards section (no revision-tab request). */
+export function requestDeckOpen(deck: string): void {
+  try {
+    sessionStorage.setItem(LAST_DECK_KEY, deck);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function requestRevisionOpen(req: RevisionOpenRequest): void {
   try {
     sessionStorage.setItem(REVISION_KEY, JSON.stringify(req));

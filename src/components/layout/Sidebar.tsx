@@ -39,7 +39,7 @@ export const Sidebar: React.FC = () => {
 
   // Study-layer badges come from the real saved data (decks, maps, requests,
   // groups, unanswered threads) — never a fixed string.
-  const { dueCount, mindMaps, incomingRequests, studyGroups, forumThreads } = useStudy();
+  const { dueCount, incomingRequests, studyGroups, forumThreads } = useStudy();
 
   // Pending goals for TODAY only — older unfinished goals are not today's debt.
   const activeGoalsCount = todaysGoals(dailyGoals).filter((g) => !g.isDone).length;
@@ -117,8 +117,8 @@ export const Sidebar: React.FC = () => {
     { id: 'institutes', label: 'Explore Institutes', icon: Compass },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'syllabus', label: 'Syllabus Tracker', icon: MapPin, badge: syllabusBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
-    { id: 'revise', label: 'Revise & Flashcards', icon: RotateCcw, badge: dueCount > 0 ? `${dueCount} due` : 'Up to date', badgeColor: dueCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'mind-maps', label: 'Mind Maps', icon: Network, badge: mindMaps.length > 0 ? mindMaps.length : undefined },
+    { id: 'mind-maps', label: 'Mind Map & Flashcards', icon: Network, badge: dueCount > 0 ? `${dueCount} due` : 'Up to date', badgeColor: dueCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'revise', label: 'Revise', icon: RotateCcw, badge: 'Formulas · Notes · Drills', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'study', label: 'Study', icon: BookOpen, badge: 'Guides + Meri Study', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     ...(seesPYQ(currentUser)
       ? [{ id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: (questions || []).length > 0 ? (questions || []).length : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' } as NavItem]

@@ -558,10 +558,10 @@ export const ConnectAIAssistant: React.FC = () => {
               } catch {
                 /* ignore */
               }
-              if (!actions.some((a) => a.action === 'VIEW_REVISION')) {
+              if (!actions.some((a) => a.action === 'OPEN_FLASHCARDS')) {
                 actions.push({
-                  label: `Study “${deck.title}” in Revision Hub`,
-                  action: 'VIEW_REVISION',
+                  label: `Study “${deck.title}” in Mind Map & Flashcards`,
+                  action: 'OPEN_FLASHCARDS',
                 });
               }
             }
@@ -1717,7 +1717,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 <Layers className="w-3.5 h-3.5 shrink-0" />
                                 <span>
                                   {lastImportedDeck.added} cards saved to “
-                                  {lastImportedDeck.title}” in Revision Hub
+                                  {lastImportedDeck.title}” in Mind Map &amp; Flashcards
                                 </span>
                                 <button
                                   type="button"
@@ -1731,7 +1731,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                     } catch {
                                       /* ignore */
                                     }
-                                    setCurrentView('revise');
+                                    setCurrentView('mind-maps');
                                     setIsAIAssistantOpen(false);
                                   }}
                                 >
