@@ -383,8 +383,6 @@ export interface WeakPackItem {
   deck?: string;
   deckCards?: number;
   deckSource?: 'ai' | 'library';
-  mapId?: string;
-  mapSource?: 'ai' | 'editorial' | 'scaffold';
   notes?: {
     text: string;
     source: 'ai' | 'editorial';

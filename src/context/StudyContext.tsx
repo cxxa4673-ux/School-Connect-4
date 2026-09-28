@@ -4,8 +4,6 @@ import type {
   Flashcard,
   ForumReply,
   ForumThread,
-  MindMap,
-  MindMapNode,
   Question,
   ReviewGrade,
   StudyGroup,
@@ -30,9 +28,6 @@ import {
   sortFriends,
 } from '../lib/studyKit';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
-import { buildLocalMindMapOutline } from '../lib/mindMapStarter';
-import { loadChapterKnowledge, type ChapterKnowledge } from '../data/chapterKnowledge';
-import { findChapterKnowledge, knowledgeOutlineText, knowledgeToOutline, type OutlineNode } from '../lib/chapterContent';
 
 /**
  * StudyContext — the state behind the study-layer features:
@@ -52,7 +47,6 @@ import { findChapterKnowledge, knowledgeOutlineText, knowledgeToOutline, type Ou
  */
 
 export const MAX_CARDS_TOTAL = 1500;
-const MAX_MAPS = 60;
 const MAX_SESSIONS_KEPT = 1200;
 
 interface FocusState {
@@ -106,23 +100,6 @@ interface StudyContextType {
   ) => { added: number; existing: number; skipped: number };
   generateCardsWithAI: (topic: string, subject: Flashcard['subject'], deck?: string) => Promise<{ ok: boolean; added: number; message: string }>;
 
-  // ---- Mind maps ----
-  mindMaps: MindMap[];
-  createMindMap: (input: { title: string; subject: MindMap['subject']; chapter?: string; rootLabel?: string }) => MindMap;
-  deleteMindMap: (id: string) => void;
-  renameMindMap: (id: string, title: string) => void;
-  addMindMapNode: (mapId: string, parentId: string, label: string) => void;
-  updateMindMapNode: (mapId: string, nodeId: string, patch: Partial<MindMapNode>) => void;
-  deleteMindMapNode: (mapId: string, nodeId: string) => void;
-  generateMindMapWithAI: (
-    topic: string,
-    subject: MindMap['subject'],
-    options?: { baseKnowledgeId?: string }
-  ) => Promise<{ ok: boolean; mapId?: string; message: string; source?: 'ai' | 'editorial' | 'scaffold' }>;
-  /** Opens a bundled School-Connect chapter map as an editable, persisted map of the user's own. */
-  importEditorialMindMap: (knowledgeId: string) => Promise<{ ok: boolean; mapId?: string; message: string }>;
-  refetchMindMaps?: () => Promise<void>;
-  invalidateMindMapCache?: () => void;
 
   // ---- Time tracking ----
   studySessions: StudySession[];
@@ -197,94 +174,8 @@ const STARTER_CARDS: Omit<Flashcard, 'id' | 'userId' | 'dueAt' | 'intervalDays' 
   { deck: 'Starter Deck', subject: 'Chemistry', front: 'CFSE for an octahedral complex', back: 'CFSE = (−0.4·n(t₂g) + 0.6·n(eg))Δ₀ + mP. Strong-field ligands (CN⁻, CO) enlarge Δ₀ and push the complex low-spin.', formula: 'CFSE = (−0.4p + 0.6q)Δₒ + mP', difficulty: 'High Yield', isPublic: true },
 ];
 
-/** Seed maps so the Mind Map screen is never an empty box on first visit. */
-const STARTER_MAPS: { title: string; subject: MindMap['subject']; chapter: string; root: string; branches: { label: string; children: string[] }[] }[] = [
-  {
-    title: 'Ray Optics — Full Chapter Map',
-    subject: 'Physics',
-    chapter: 'Ray Optics & Optical Instruments',
-    root: 'Ray Optics',
-    branches: [
-      { label: 'Reflection', children: ['Plane mirror: m = +1', 'Spherical: 1/f = 2/R', 'Sign convention (Cartesian)'] },
-      { label: 'Refraction', children: ['Snell: μ₁sin i = μ₂sin r', 'Critical angle: sin C = 1/μ', 'Total internal reflection'] },
-      { label: 'Prisms', children: ['δ = i + e − A', 'μ = sin((A+δm)/2)/sin(A/2)', 'Minimum deviation'] },
-      { label: 'Lenses', children: ['Lens Maker formula', '1/v − 1/u = 1/f', 'Power P = 1/f(m)', 'Combination: P = P₁ + P₂'] },
-      { label: 'Instruments', children: ['Microscope: M = −v₀/u₀(1 + D/fₑ)', 'Telescope: M = −f₀/fₑ', 'Tube length = f₀ + fₑ'] },
-    ],
-  },
-  {
-    title: 'Definite Integrals — Property Map',
-    subject: 'Mathematics',
-    chapter: 'Definite Integrals',
-    root: 'Definite Integrals',
-    branches: [
-      { label: 'Basic Properties', children: ['∫ₐᵇ = −∫ᵇₐ', '∫ₐᵇ = ∫ₐᶜ + ∫ᶜᵇ', '∫ₐᵃ = 0'] },
-      { label: 'Symmetry', children: ['f(2a − x) even/odd rule', 'King property', 'Even × odd → 0 on [−a, a]'] },
-      { label: 'Reduction Tricks', children: ['∫₀^{π/2} sinⁿdx', 'Wallis formula', 'f(a+b−x) substitution'] },
-      { label: 'Applications', children: ['Area between curves', 'Leibniz rule (differentiation under ∫)', 'Estimation bounds'] },
-    ],
-  },
-];
-
-const MAP_COLORS = ['blue', 'emerald', 'amber', 'rose', 'purple', 'cyan'] as const;
-
 const nowIso = () => new Date().toISOString();
 const rid = (prefix: string) => `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-
-/**
- * Early starter maps used globally repeated ids (`mm_starter_0`, etc.). Since
- * `mind_maps.id` is the database primary key, the second real account to edit a
- * starter could not sync it. Give each owner's starter rows a deterministic id
- * and transparently migrate/dedupe old local or remote rows.
- */
-function scopeStarterMapIds(rows: MindMap[], userId: string): MindMap[] {
-  const byId = new Map<string, MindMap>();
-  for (const row of rows) {
-    const legacy = row.userId === userId ? /^mm_starter_(\d+)$/.exec(row.id) : null;
-    const next = legacy ? { ...row, id: `mm_starter_${userId}_${legacy[1]}` } : row;
-    const prior = byId.get(next.id);
-    if (!prior || String(next.updatedAt || '') >= String(prior.updatedAt || '')) byId.set(next.id, next);
-  }
-  return Array.from(byId.values());
-}
-
-/**
- * Merges local and remote mind maps without letting older snapshots overwrite newer edits.
- * Prevents stale snapshot rehydration bugs where in-flight or older remote fetch overwrites
- * local node renaming or edits.
- */
-export function mergeMindMaps(localMaps: MindMap[], remoteMaps: MindMap[]): MindMap[] {
-  const mapById = new Map<string, MindMap>();
-  for (const local of localMaps) {
-    if (local?.id) mapById.set(local.id, local);
-  }
-  for (const remote of remoteMaps) {
-    if (!remote?.id) continue;
-    const local = mapById.get(remote.id);
-    if (!local) {
-      mapById.set(remote.id, remote);
-    } else {
-      const localStamp = String(local.updatedAt || (local as any).updated_at || local.createdAt || '');
-      const remoteStamp = String(remote.updatedAt || (remote as any).updated_at || remote.createdAt || '');
-      if (remoteStamp > localStamp) {
-        // Remote map is newer, but preserve any local node that has newer label/notes than remote
-        const localNodes = new Map(local.nodes.map((n) => [n.id, n]));
-        const mergedNodes = remote.nodes.map((rn) => {
-          const ln = localNodes.get(rn.id);
-          if (ln && (!rn.label || rn.label === 'Untitled') && ln.label && ln.label !== 'Untitled') {
-            return { ...rn, label: ln.label, name: ln.name ?? ln.label };
-          }
-          return rn;
-        });
-        mapById.set(remote.id, { ...remote, nodes: mergedNodes });
-      } else {
-        // Local map is newer or equal: keep local to prevent stale overwrite!
-        mapById.set(local.id, local);
-      }
-    }
-  }
-  return Array.from(mapById.values());
-}
 
 /**
  * Starter flashcards originally repeated `fc_starter_0..5` for every account.
@@ -431,37 +322,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const undoRef = useRef<{ id: string; snapshot: Flashcard }[]>([]);
   const [canUndo, setCanUndo] = useState(false);
 
-  // ------------------------------------------------------------------ Mind maps
-  const seedMaps = useCallback((): MindMap[] => {
-    const stamp = nowIso();
-    return STARTER_MAPS.map((m, mi) => {
-      const rootId = 'root';
-      const nodes: MindMapNode[] = [{ id: rootId, label: m.root, parentId: null }];
-      m.branches.forEach((b, bi) => {
-        const bid = `n_${mi}_${bi}`;
-        nodes.push({ id: bid, label: b.label, parentId: rootId, color: (['blue', 'emerald', 'amber', 'rose', 'purple', 'cyan'] as const)[bi % 6] });
-        b.children.forEach((child, ci) => {
-          nodes.push({ id: `${bid}_${ci}`, label: child, parentId: bid });
-        });
-      });
-      return {
-        id: `mm_starter_${uid}_${mi}`,
-        userId: uid,
-        title: m.title,
-        subject: m.subject,
-        chapter: m.chapter,
-        nodes,
-        isPublic: true,
-        createdAt: stamp,
-        updatedAt: stamp,
-      };
-    });
-  }, [uid]);
-
-  const [mindMaps, setMindMaps] = useState<MindMap[]>(() =>
-    scopeStarterMapIds(loadLocal<MindMap[]>(storageKey('mindMaps'), seedMaps()), uid)
-  );
-
   // ------------------------------------------------------------ Time tracking
   const [studySessions, setStudySessions] = useState<StudySession[]>(() => loadLocal<StudySession[]>(storageKey('studySessions'), []));
   const [focus, setFocus] = useState<FocusState>(() => {
@@ -525,7 +385,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // --------------------------------------------------- write-through to local
   useEffect(() => saveLocal(storageKey('flashcards'), stripDemoRecords(flashcards, currentUser)), [flashcards, storageKey, currentUser, saveLocal]);
-  useEffect(() => saveLocal(storageKey('mindMaps'), stripDemoRecords(mindMaps, currentUser)), [mindMaps, storageKey, currentUser, saveLocal]);
   useEffect(() => saveLocal(storageKey('studySessions'), stripDemoRecords(studySessions, currentUser)), [studySessions, storageKey, currentUser, saveLocal]);
   useEffect(() => saveLocal(storageKey('friends'), friendRows), [friendRows, storageKey, saveLocal]);
   useEffect(() => saveLocal(storageKey('studyGroups'), stripDemoRecords(studyGroups, currentUser)), [studyGroups, storageKey, currentUser, saveLocal]);
@@ -537,10 +396,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (currentUser.profileHydrationPending) return;
     upsertCollection('flashcards', stripDemoRecords(flashcards, currentUser) as unknown as Record<string, unknown>[]);
   }, [flashcards, currentUser]);
-  useEffect(() => {
-    if (currentUser.profileHydrationPending) return;
-    upsertCollection('mindMaps', stripDemoRecords(mindMaps, currentUser) as unknown as Record<string, unknown>[]);
-  }, [mindMaps, currentUser]);
   useEffect(() => {
     if (currentUser.profileHydrationPending) return;
     upsertCollection('studySessions', stripDemoRecords(studySessions, currentUser) as unknown as Record<string, unknown>[]);
@@ -582,9 +437,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     (async () => {
       try {
-        const [cardsDb, mapsDb, sessDb, friendsA, friendsB, groupsDb, threadsDb] = await Promise.all([
+        const [cardsDb, sessDb, friendsA, friendsB, groupsDb, threadsDb] = await Promise.all([
           fetchCollection<Flashcard>('flashcards', { user_id: uid }),
-          fetchCollection<MindMap>('mindMaps', { user_id: uid }),
           fetchCollection<StudySession>('studySessions', { user_id: uid }),
           fetchCollection<FriendEntry>('friends', { user_id: uid }),
           fetchCollection<FriendEntry>('friends', { friend_id: uid }),
@@ -594,10 +448,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (cancelled) return;
         const scoped = (rows: any[]) => stripDemoRecords(Array.isArray(rows) ? rows : [], currentUser);
         if (cardsDb.length) setFlashcards(scopeStarterCardIds(scoped(cardsDb), uid));
-        if (mapsDb.length) {
-          const scopedRemote = scopeStarterMapIds(scoped(mapsDb), uid);
-          setMindMaps((current) => mergeMindMaps(current, scopedRemote));
-        }
         if (sessDb.length) setStudySessions(scoped(sessDb));
         // A friendship is one row per side: mine (user_id = me) plus any request
         // somebody else filed against me (friend_id = me).
@@ -636,7 +486,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const demo = isDemoUser(currentUser);
     const k = (name: string) => (demo ? name : `${name}_${uid}`);
     setFlashcards(scopeStarterCardIds(loadLocal<Flashcard[]>(k('flashcards'), seedCards()), uid));
-    setMindMaps(scopeStarterMapIds(loadLocal<MindMap[]>(k('mindMaps'), seedMaps()), uid));
     setStudySessions(loadLocal<StudySession[]>(k('studySessions'), []));
     setFriendRows(loadLocal<FriendEntry[]>(k('friends'), []));
     setStudyGroups(loadLocal<StudyGroup[]>(k('studyGroups'), []));
@@ -908,322 +757,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [addFlashcard, currentExam, commitCards]
   );
 
-  /* ======================= MIND MAP ACTIONS ======================= */
-
-  const touchMap = (map: MindMap): MindMap => ({ ...map, updatedAt: nowIso() });
-
-  const createMindMap = useCallback<StudyContextType['createMindMap']>(
-    (input) => {
-      const title = (input.title || 'Untitled map').trim().slice(0, 90);
-      const rootLabel = input.rootLabel?.trim().slice(0, 40) || title;
-      const stamp = nowIso();
-      const map: MindMap = {
-        id: rid('mm'),
-        userId: uid,
-        title,
-        subject: input.subject || 'General',
-        chapter: input.chapter?.trim().slice(0, 90),
-        nodes: [{ id: 'root', label: rootLabel, name: rootLabel, parentId: null }],
-        createdAt: stamp,
-        updatedAt: stamp,
-      };
-      setMindMaps((prev) => {
-        const next = [map, ...prev].slice(0, MAX_MAPS);
-        const scopedNext = stripDemoRecords(next, currentUser);
-        saveLocal(storageKey('mindMaps'), scopedNext);
-        if (!currentUser.profileHydrationPending) {
-          upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
-        }
-        return next;
-      });
-      return map;
-    },
-    [currentUser, saveLocal, storageKey, uid]
-  );
-
-  const deleteMindMap = useCallback((id: string) => {
-    setMindMaps((prev) => {
-      const next = prev.filter((m) => m.id !== id);
-      const scopedNext = stripDemoRecords(next, currentUser);
-      saveLocal(storageKey('mindMaps'), scopedNext);
-      return next;
-    });
-    void deleteRow('mindMaps', id);
-  }, [currentUser, saveLocal, storageKey]);
-
-  const renameMindMap = useCallback((id: string, title: string) => {
-    const t = title.trim().slice(0, 90);
-    if (!t) return;
-    setMindMaps((prev) => {
-      const next = prev.map((m) => (m.id === id ? touchMap({ ...m, title: t }) : m));
-      const scopedNext = stripDemoRecords(next, currentUser);
-      saveLocal(storageKey('mindMaps'), scopedNext);
-      if (!currentUser.profileHydrationPending) {
-        upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
-      }
-      return next;
-    });
-  }, [currentUser, saveLocal, storageKey]);
-
-  const addMindMapNode = useCallback((mapId: string, parentId: string, label: string) => {
-    const text = label.trim().slice(0, 120);
-    if (!text) return;
-    setMindMaps((prev) => {
-      const next = prev.map((m) => {
-        if (m.id !== mapId) return m;
-        if (m.nodes.length >= 400) return m;
-        // A new first-level branch takes the next palette colour; deeper nodes
-        // inherit their parent's so a branch reads as one unit.
-        const branches = m.nodes.filter((n) => n.parentId === 'root');
-        const parent = m.nodes.find((n) => n.id === parentId);
-        const color =
-          parentId === 'root' ? MAP_COLORS[branches.length % MAP_COLORS.length] : parent?.color;
-        return touchMap({ ...m, nodes: [...m.nodes, { id: rid('n'), label: text, name: text, parentId, color }] });
-      });
-      const scopedNext = stripDemoRecords(next, currentUser);
-      saveLocal(storageKey('mindMaps'), scopedNext);
-      if (!currentUser.profileHydrationPending) {
-        upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
-      }
-      return next;
-    });
-  }, [currentUser, saveLocal, storageKey]);
-
-  const updateMindMapNode = useCallback((mapId: string, nodeId: string, patch: Partial<MindMapNode>) => {
-    const rawLabel = patch.label ?? patch.name;
-    const cleanLabel = rawLabel !== undefined ? rawLabel.trim().slice(0, 120) : undefined;
-    const normalizedPatch: Partial<MindMapNode> = {
-      ...patch,
-      ...(cleanLabel !== undefined ? { label: cleanLabel || 'Untitled', name: cleanLabel || 'Untitled' } : {}),
-    };
-
-    setMindMaps((prev) => {
-      const next = prev.map((m) =>
-        m.id === mapId
-          ? touchMap({
-              ...m,
-              nodes: m.nodes.map((n) => (n.id === nodeId ? { ...n, ...normalizedPatch, id: n.id, parentId: n.parentId } : n)),
-            })
-          : m
-      );
-      const scopedNext = stripDemoRecords(next, currentUser);
-      saveLocal(storageKey('mindMaps'), scopedNext);
-      if (!currentUser.profileHydrationPending) {
-        upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
-      }
-      return next;
-    });
-  }, [currentUser, saveLocal, storageKey]);
-
-  const deleteMindMapNode = useCallback((mapId: string, nodeId: string) => {
-    if (nodeId === 'root') return; // a map without a centre is not a map
-    setMindMaps((prev) => {
-      const next = prev.map((m) => {
-        if (m.id !== mapId) return m;
-        const doomed = new Set<string>([nodeId]);
-        // Cascade: grow the doomed set until it is closed under parenthood.
-        let grew = true;
-        while (grew) {
-          grew = false;
-          for (const n of m.nodes) {
-            if (n.parentId && doomed.has(n.parentId) && !doomed.has(n.id)) {
-              doomed.add(n.id);
-              grew = true;
-            }
-          }
-        }
-        return touchMap({ ...m, nodes: m.nodes.filter((n) => !doomed.has(n.id)) });
-      });
-      const scopedNext = stripDemoRecords(next, currentUser);
-      saveLocal(storageKey('mindMaps'), scopedNext);
-      if (!currentUser.profileHydrationPending) {
-        upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
-      }
-      return next;
-    });
-  }, [currentUser, saveLocal, storageKey]);
-
-  const invalidateMindMapCache = useCallback(() => {
-    const scoped = stripDemoRecords(mindMaps, currentUser);
-    saveLocal(storageKey('mindMaps'), scoped);
-  }, [mindMaps, currentUser, saveLocal, storageKey]);
-
-  const refetchMindMaps = useCallback(async () => {
-    const demo = isDemoUser(currentUser);
-    const k = (name: string) => (demo ? name : `${name}_${uid}`);
-    const localCached = loadLocal<MindMap[]>(k('mindMaps'), []);
-    if (localCached.length) {
-      setMindMaps((current) => mergeMindMaps(current, scopeStarterMapIds(localCached, uid)));
-    }
-    if (getStorageMode() === 'supabase') {
-      try {
-        const mapsDb = await fetchCollection<MindMap>('mindMaps', { user_id: uid });
-        if (mapsDb.length) {
-          const scoped = stripDemoRecords(Array.isArray(mapsDb) ? mapsDb : [], currentUser);
-          setMindMaps((current) => mergeMindMaps(current, scopeStarterMapIds(scoped, uid)));
-        }
-      } catch {
-        /* best-effort */
-      }
-    }
-  }, [currentUser, uid, loadLocal]);
-
-  const flattenGenerated = useCallback(
-    (nodes: OutlineNode[], parentId: string, depth: number, out: MindMapNode[], palette: MindMap['nodes'][number]['color'][]) => {
-      for (const n of nodes.slice(0, depth === 0 ? 8 : 6)) {
-        const id = rid('n');
-        const parentColor = out.find((x) => x.id === parentId)?.color;
-        out.push({
-          id,
-          label: String(n.label || '').slice(0, 120) || 'Idea',
-          parentId,
-          color: depth === 0 ? palette[out.filter((x) => x.parentId === 'root').length % palette.length] : parentColor,
-          ...(n.note ? { note: String(n.note).slice(0, 600) } : {}),
-        });
-        if (Array.isArray(n.children) && n.children.length && depth < 2) {
-          flattenGenerated(n.children, id, depth + 1, out, palette);
-        }
-      }
-    },
-    []
-  );
-
-  /**
-   * Builds a persisted map from an outline tree. Shared by the AI draft, the
-   * editorial import and the fallback scaffold so all three land in storage the
-   * same way `createMindMap` does (the AI draft used to live only in memory).
-   */
-  const commitOutlineMap = useCallback(
-    (input: { title: string; subject: MindMap['subject']; chapter: string; rootLabel: string; nodes: OutlineNode[]; rootNote?: string }) => {
-      const stamp = nowIso();
-      const nodes: MindMapNode[] = [
-        { id: 'root', label: input.rootLabel.slice(0, 80), name: input.rootLabel.slice(0, 80), parentId: null, ...(input.rootNote ? { note: input.rootNote } : {}) },
-      ];
-      flattenGenerated(input.nodes, 'root', 0, nodes, [...MAP_COLORS]);
-      const map: MindMap = {
-        id: rid('mm'),
-        userId: uid,
-        title: input.title.slice(0, 90),
-        subject: input.subject,
-        chapter: input.chapter.slice(0, 90),
-        nodes,
-        createdAt: stamp,
-        updatedAt: stamp,
-      };
-      setMindMaps((prev) => {
-        const next = [map, ...prev].slice(0, MAX_MAPS);
-        const scopedNext = stripDemoRecords(next, currentUser);
-        saveLocal(storageKey('mindMaps'), scopedNext);
-        if (!currentUser.profileHydrationPending) {
-          upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
-        }
-        return next;
-      });
-      return map;
-    },
-    [currentUser, flattenGenerated, saveLocal, storageKey, uid]
-  );
-
-  const editorialMap = useCallback(
-    (k: ChapterKnowledge, titleSuffix = '') => {
-      const outline = knowledgeToOutline(k);
-      return commitOutlineMap({
-        title: `${k.chapter}${titleSuffix}`,
-        subject: k.subject,
-        chapter: k.chapter,
-        rootLabel: outline.title,
-        nodes: outline.nodes,
-        rootNote: `School-Connect editorial map for ${k.chapter} (${k.classLevel}). ${k.summary}`,
-      });
-    },
-    [commitOutlineMap]
-  );
-
-  const importEditorialMindMap = useCallback<StudyContextType['importEditorialMindMap']>(
-    async (knowledgeId) => {
-      const all = await loadChapterKnowledge().catch(() => [] as ChapterKnowledge[]);
-      const k = all.find((x) => x.id === knowledgeId);
-      if (!k) return { ok: false, message: 'That chapter map is not available in this version.' };
-      const map = editorialMap(k);
-      return { ok: true, mapId: map.id, message: `Opened the School-Connect map for “${k.chapter}” — every branch is now yours to edit.` };
-    },
-    [editorialMap]
-  );
-
-  const generateMindMapWithAI = useCallback<StudyContextType['generateMindMapWithAI']>(
-    async (topic, subject, options) => {
-      const cleanTopic = topic.trim().replace(/\s+/g, ' ').slice(0, 90) || 'Untitled topic';
-
-      // The bundled chapter map (if this topic has one) is the AI's starting
-      // point: it is sent along so the model improves a correct skeleton instead
-      // of inventing one, and it is also the fallback when no provider answers.
-      const all = await loadChapterKnowledge().catch(() => [] as ChapterKnowledge[]);
-      const baseKnowledge =
-        (options?.baseKnowledgeId ? all.find((k) => k.id === options.baseKnowledgeId) : undefined) ??
-        findChapterKnowledge(all, subject === 'General' ? undefined : subject, cleanTopic);
-
-      const res = await generateStudyContent({
-        topic: cleanTopic,
-        subject,
-        examType: currentExam,
-        kind: 'mindmap',
-        count: 6,
-        baseOutline: baseKnowledge ? knowledgeOutlineText(baseKnowledge) : undefined,
-      });
-
-      const hasProviderTree = Boolean(res.ok && res.mindmap && res.mindmap.nodes.length);
-      if (hasProviderTree && res.mindmap) {
-        const map = commitOutlineMap({
-          title: baseKnowledge ? `${baseKnowledge.chapter} — AI enhanced` : cleanTopic,
-          subject,
-          chapter: baseKnowledge?.chapter || cleanTopic,
-          rootLabel: res.mindmap.title || cleanTopic,
-          nodes: res.mindmap.nodes,
-          rootNote: baseKnowledge
-            ? `AI-enhanced version of the School-Connect editorial map for ${baseKnowledge.chapter}. Compare with the bundled map and keep what helps you.`
-            : undefined,
-        });
-        return {
-          ok: true,
-          mapId: map.id,
-          source: 'ai',
-          message: baseKnowledge
-            ? `AI improved the School-Connect map for “${baseKnowledge.chapter}” and opened it.`
-            : `Mind map for “${cleanTopic}” created and opened.`,
-        };
-      }
-
-      if (baseKnowledge) {
-        const map = editorialMap(baseKnowledge);
-        return {
-          ok: true,
-          mapId: map.id,
-          source: 'editorial',
-          message: `AI is unavailable right now, so the School-Connect map for “${baseKnowledge.chapter}” was opened instead — it is complete and fully editable.`,
-        };
-      }
-
-      // Provider/network/auth failures must not make concept mapping a dead end.
-      // The fallback is deliberately a scaffold (prompts to fill), not fabricated
-      // facts, and its name/note/message all identify it as local content.
-      const generated = buildLocalMindMapOutline(cleanTopic, subject);
-      const map = commitOutlineMap({
-        title: `${cleanTopic} — Local Starter`,
-        subject,
-        chapter: cleanTopic,
-        rootLabel: generated.title || cleanTopic,
-        nodes: generated.nodes,
-        rootNote: 'Local starter outline created because the AI provider was unavailable. Replace these prompts with your own branch details.',
-      });
-      return {
-        ok: true,
-        mapId: map.id,
-        source: 'scaffold',
-        message: `AI is unavailable, so an editable local starter map for “${cleanTopic}” was created and opened.`,
-      };
-    },
-    [commitOutlineMap, currentExam, editorialMap]
-  );
 
   /* ======================= TIME TRACKING ======================= */
 
@@ -1863,17 +1396,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       importQuestionAsCard,
       importLibraryCards,
       generateCardsWithAI,
-      mindMaps,
-      createMindMap,
-      deleteMindMap,
-      renameMindMap,
-      addMindMapNode,
-      updateMindMapNode,
-      deleteMindMapNode,
-      generateMindMapWithAI,
-      importEditorialMindMap,
-      refetchMindMaps,
-      invalidateMindMapCache,
       studySessions,
       allSessions,
       logSession,
@@ -1912,9 +1434,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [
       flashcards, decks, dueCount, cardsHydrated, addFlashcard, updateFlashcard, deleteFlashcard, reviewFlashcard, undoLastReview,
       canUndo,
-      toggleMastered, resetScheduling, importQuestionAsCard, importLibraryCards, generateCardsWithAI, mindMaps, createMindMap,
-      deleteMindMap, renameMindMap, addMindMapNode, updateMindMapNode, deleteMindMapNode, generateMindMapWithAI,
-      refetchMindMaps, invalidateMindMapCache, studySessions,
+      toggleMastered, resetScheduling, importQuestionAsCard, importLibraryCards, generateCardsWithAI, studySessions,
       allSessions, logSession, deleteSession, focus, startFocus, pauseFocus, resumeFocus, stopFocus, friendRows, friends,
       incomingRequests, outgoingRequests, sendFriendRequest, acceptFriendRequest, declineFriendRequest, removeFriend,
       messageFriend, studyGroups, discoverableGroups, createGroup, joinGroupByCode, leaveGroup, deleteGroup, postGroupAnnouncement, openGroupChat,
