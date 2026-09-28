@@ -55,6 +55,7 @@ import {
   Star,
   LogOut,
   Sparkles,
+  ChevronRight,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { uploadImageFile } from '../../services/uploadService';
@@ -892,6 +893,25 @@ export const ProfileModal: React.FC = () => {
                   </button>
                 );
               })}
+            </div>
+
+            {/* Platform Admin Console Quick Link */}
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs text-slate-300">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span className="font-semibold text-emerald-300">Platform Admin Panel</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsProfileModalOpen(false);
+                  setCurrentView('admin-console');
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold transition flex items-center gap-1 active:scale-95"
+              >
+                <span>Open Admin Console</span>
+                <ChevronRight className="w-3 h-3" />
+              </button>
             </div>
           </div>
         )}

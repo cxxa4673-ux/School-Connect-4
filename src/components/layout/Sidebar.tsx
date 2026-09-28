@@ -380,6 +380,20 @@ export const Sidebar: React.FC = () => {
                   );
                 })}
               </div>
+              <button
+                type="button"
+                onClick={() => handleNavClick('admin-console')}
+                className={`w-full px-2 py-1 rounded-lg border text-[10px] flex items-center justify-center gap-1.5 transition active:scale-95 ${
+                  currentView === 'admin-console'
+                    ? 'bg-emerald-600 text-white font-bold border-emerald-500 shadow-sm'
+                    : 'bg-emerald-950/30 hover:bg-emerald-900/40 border-emerald-500/30 text-emerald-300'
+                }`}
+                title="Open Platform Admin Console"
+                aria-label="Open Platform Admin Console"
+              >
+                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                <span>Platform Admin Console</span>
+              </button>
             </div>
           )}
 
