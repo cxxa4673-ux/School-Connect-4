@@ -5,7 +5,7 @@ import { ncertChaptersFor } from '../../data/ncertBooks';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { isLibraryStaff } from '../../lib/libraryScope';
 import { publishChecklist } from '../../lib/storeScope';
-import { uploadBookFile, MAX_BOOK_BYTES } from '../../services/uploadService';
+import { uploadBookFile, uploadChatFile, MAX_BOOK_BYTES } from '../../services/uploadService';
 import {
   contentUrlFor,
   saveItemContent,
@@ -108,6 +108,10 @@ export const LibraryManage: React.FC = () => {
     [draft.classLevel, draft.subject],
   );
 
+  // A Concept Map (mind map) is usually a single-page image OR a PDF, so its
+  // upload accepts both; every other material type stays PDF-only.
+  const isMap = draft.contentType === 'Concept Map';
+
   const mine = useMemo(
     () =>
       marketplaceItems.filter(
@@ -128,10 +132,12 @@ export const LibraryManage: React.FC = () => {
     setUploading(true);
     setMsg(null);
     try {
-      const res = await uploadBookFile(file);
+      // Mind maps allow an image or a PDF (uploadChatFile validates both);
+      // other material stays PDF-only via uploadBookFile.
+      const res = isMap ? await uploadChatFile(file) : await uploadBookFile(file);
       if (res.ok && res.url) {
         setDraft((d) => ({ ...d, url: res.url as string }));
-        setMsg({ kind: 'ok', text: `PDF upload ho gayi: ${file.name}` });
+        setMsg({ kind: 'ok', text: `File upload ho gayi: ${file.name}` });
       } else {
         setMsg({ kind: 'err', text: res.error || 'Upload fail ho gaya.' });
       }
@@ -375,11 +381,15 @@ export const LibraryManage: React.FC = () => {
             ) : (
               <Upload className="w-3.5 h-3.5" aria-hidden="true" />
             )}
-            {uploading ? 'Upload ho rahi hai…' : 'PDF upload karo'}
+            {uploading
+              ? 'Upload ho rahi hai…'
+              : isMap
+                ? 'Mind map (image / PDF) upload karo'
+                : 'PDF upload karo'}
             <input
               type="file"
-              accept="application/pdf,.pdf"
-              aria-label="PDF file chuno"
+              accept={isMap ? 'application/pdf,.pdf,image/*' : 'application/pdf,.pdf'}
+              aria-label={isMap ? 'Mind map image ya PDF chuno' : 'PDF file chuno'}
               className="hidden"
               onChange={(e) => void pickFile(e.target.files?.[0])}
             />
@@ -392,7 +402,8 @@ export const LibraryManage: React.FC = () => {
           Meri bikri / earning ↗
         </button>
         <span className="text-[10px] text-slate-500">
-            PDF, max {Math.round(MAX_BOOK_BYTES / (1024 * 1024))}MB
+            {isMap ? 'Image ya PDF' : 'PDF'}, max {Math.round(MAX_BOOK_BYTES / (1024 * 1024))}MB
+            {isMap ? ' · mind map ek-page image sabse achhi dikhti hai' : ''}
           </span>
         </div>
 

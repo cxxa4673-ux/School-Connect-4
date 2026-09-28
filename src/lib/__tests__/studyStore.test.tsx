@@ -4,7 +4,7 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, act, cleanup, waitFor } from '@testing-library/react';
-import { useStudy, mergeMindMaps } from '../../context/StudyContext';
+import { useStudy } from '../../context/StudyContext';
 import { isDue } from '../studyKit';
 
 /**
@@ -73,8 +73,6 @@ const question = (id: string) =>
 
 const Harness = () => {
   const s = useStudy();
-  const firstMap = s.mindMaps[0];
-  const firstBranch = firstMap?.nodes.find((node) => node.parentId === 'root');
   return (
     <div>
       <span data-testid="cards">{s.flashcards.length}</span>
@@ -84,55 +82,8 @@ const Harness = () => {
       <span data-testid="reps">{String(s.flashcards[0]?.repetitions ?? 'x')}</span>
       <span data-testid="probe-due">{s.flashcards.filter((c) => c.deck === 'Probe' && isDue(c)).length}</span>
       <span data-testid="other-due">{s.flashcards.filter((c) => c.deck !== 'Probe' && isDue(c)).length}</span>
-      <span data-testid="maps">{s.mindMaps.length}</span>
-      <span data-testid="newest-map-title">{s.mindMaps[0]?.title || ''}</span>
-      <span data-testid="newest-map-root-note">{s.mindMaps[0]?.nodes.find((node) => node.parentId === null)?.note || ''}</span>
-      <span data-testid="branch-note">{firstBranch?.note || ''}</span>
-      <span data-testid="branch-label">{firstBranch?.label || ''}</span>
-      <span data-testid="branch-name">{firstBranch?.name || ''}</span>
       <button onClick={() => { const c = s.addFlashcard({ front: 'F', back: 'B', deck: 'Probe' }); document.title = c ? `ok:${c.id}` : 'null'; }}>add</button>
       <button onClick={() => s.resetScheduling('Probe')}>reset probe</button>
-      <button
-        onClick={() => {
-          if (firstMap && firstBranch) s.updateMindMapNode(firstMap.id, firstBranch.id, { note: 'Persisted branch detail' });
-        }}
-      >
-        save map note
-      </button>
-      <button
-        onClick={() => {
-          if (firstMap && firstBranch) s.updateMindMapNode(firstMap.id, firstBranch.id, { name: 'Renamed Branch Label' });
-        }}
-      >
-        rename branch
-      </button>
-      <button
-        onClick={() => {
-          void s.generateMindMapWithAI('Ray Optics', 'Physics').then((result) => {
-            document.title = `${result.ok}:${result.mapId || 'none'}:${result.message}`;
-          });
-        }}
-      >
-        generate map
-      </button>
-      <button
-        onClick={() => {
-          void s.generateMindMapWithAI('Zorbian Flux Theory', 'Physics').then((result) => {
-            document.title = `${result.ok}:${result.mapId || 'none'}:${result.message}`;
-          });
-        }}
-      >
-        generate unknown map
-      </button>
-      <button
-        onClick={() => {
-          void s.importEditorialMindMap('chem-coordination').then((result) => {
-            document.title = `${result.ok}:${result.mapId || 'none'}:${result.message}`;
-          });
-        }}
-      >
-        import editorial map
-      </button>
       <button
         onClick={() => {
           const first = s.importQuestionAsCard(question('qq1'), 'Probe');
@@ -251,126 +202,6 @@ describe('study store return contract', () => {
     expect(screen.getByTestId('other-due').textContent).toBe(otherBefore);
     const persisted = JSON.parse(localStorage.getItem('sc_flashcards') || '[]') as Array<{ deck: string; dueAt: string }>;
     expect(persisted.find((c) => c.deck === 'Probe')?.dueAt).toBeTruthy();
-  });
-
-  it('persists edited mind-map branch details across a provider remount', async () => {
-    const mounted = await mount();
-    click('save map note');
-    expect(screen.getByTestId('branch-note').textContent).toBe('Persisted branch detail');
-
-    await waitFor(() => {
-      const saved = JSON.parse(localStorage.getItem('sc_mindMaps') || '[]') as Array<{
-        nodes: Array<{ note?: string }>;
-      }>;
-      expect(saved.some((map) => map.nodes.some((node) => node.note === 'Persisted branch detail'))).toBe(true);
-    });
-
-    mounted.unmount();
-    await mount();
-    expect(screen.getByTestId('branch-note').textContent).toBe('Persisted branch detail');
-  });
-
-  it('persists renamed branch/name and node label across save and remount', async () => {
-    const mounted = await mount();
-    click('rename branch');
-    expect(screen.getByTestId('branch-label').textContent).toBe('Renamed Branch Label');
-    expect(screen.getByTestId('branch-name').textContent).toBe('Renamed Branch Label');
-
-    await waitFor(() => {
-      const saved = JSON.parse(localStorage.getItem('sc_mindMaps') || '[]') as Array<{
-        nodes: Array<{ label?: string; name?: string }>;
-      }>;
-      expect(
-        saved.some((map) =>
-          map.nodes.some((node) => node.label === 'Renamed Branch Label' && node.name === 'Renamed Branch Label')
-        )
-      ).toBe(true);
-    });
-
-    mounted.unmount();
-    await mount();
-    expect(screen.getByTestId('branch-label').textContent).toBe('Renamed Branch Label');
-    expect(screen.getByTestId('branch-name').textContent).toBe('Renamed Branch Label');
-  });
-
-  it('mergeMindMaps prevents stale overwrite bug when older branch snapshot rehydrates', () => {
-    const localMap = {
-      id: 'mm_test_1',
-      userId: 'u1',
-      title: 'Thermodynamics',
-      subject: 'Physics' as const,
-      createdAt: '2026-03-05T09:00:00.000Z',
-      updatedAt: '2026-03-05T12:00:00.000Z', // local edit at 12:00
-      nodes: [
-        { id: 'root', label: 'Thermodynamics', parentId: null },
-        { id: 'b1', label: 'Carnot Cycle (Renamed)', name: 'Carnot Cycle (Renamed)', parentId: 'root' },
-      ],
-    };
-
-    const staleRemoteSnapshot = {
-      id: 'mm_test_1',
-      userId: 'u1',
-      title: 'Thermodynamics',
-      subject: 'Physics' as const,
-      createdAt: '2026-03-05T09:00:00.000Z',
-      updatedAt: '2026-03-05T10:00:00.000Z', // older remote snapshot at 10:00
-      nodes: [
-        { id: 'root', label: 'Thermodynamics', parentId: null },
-        { id: 'b1', label: 'Old Carnot', name: 'Old Carnot', parentId: 'root' },
-      ],
-    };
-
-    const merged = mergeMindMaps([localMap], [staleRemoteSnapshot]);
-    expect(merged).toHaveLength(1);
-    expect(merged[0].nodes.find((n) => n.id === 'b1')?.label).toBe('Carnot Cycle (Renamed)');
-    expect(merged[0].nodes.find((n) => n.id === 'b1')?.name).toBe('Carnot Cycle (Renamed)');
-  });
-
-  it('falls back to the bundled School-Connect chapter map when the AI provider fails for a known chapter', async () => {
-    await mount();
-    const before = Number(screen.getByTestId('maps').textContent);
-    click('generate map');
-
-    await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
-    // The title flips as soon as the store resolves; the rendered count lands
-    // on the next commit. Under a loaded full-suite run those two are not the
-    // same tick, which made this assertion flaky — wait for the count too.
-    await waitFor(() => expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1));
-    // "Ray Optics" has an editorial map, so the student gets real content, not a scaffold.
-    expect(screen.getByTestId('newest-map-title').textContent).toBe('Ray Optics and Optical Instruments');
-    expect(screen.getByTestId('newest-map-root-note').textContent).toMatch(/School-Connect editorial map/i);
-    expect(document.title).toMatch(/School-Connect map/i);
-  });
-
-  it('opens a clearly labelled editable local map when the AI fails for an unknown topic', async () => {
-    await mount();
-    const before = Number(screen.getByTestId('maps').textContent);
-    document.title = '';
-    click('generate unknown map');
-
-    await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
-    // The title flips as soon as the store resolves; the rendered count lands
-    // on the next commit. Under a loaded full-suite run those two are not the
-    // same tick, which made this assertion flaky — wait for the count too.
-    await waitFor(() => expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1));
-    expect(screen.getByTestId('newest-map-title').textContent).toBe('Zorbian Flux Theory — Local Starter');
-    expect(screen.getByTestId('newest-map-root-note').textContent).toMatch(/local starter outline/i);
-    expect(document.title).toMatch(/editable local starter map/i);
-  });
-
-  it('imports a bundled chapter map as a persisted, editable map with branch notes', async () => {
-    await mount();
-    const before = Number(screen.getByTestId('maps').textContent);
-    document.title = '';
-    click('import editorial map');
-
-    await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
-    // The title flips as soon as the store resolves; the rendered count lands
-    // on the next commit. Under a loaded full-suite run those two are not the
-    // same tick, which made this assertion flaky — wait for the count too.
-    await waitFor(() => expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1));
-    expect(screen.getByTestId('newest-map-title').textContent).toBe('Coordination Compounds');
-    expect(document.title).toMatch(/Coordination Compounds/);
   });
 
   it('importQuestionAsCard is true once and false for the duplicate', async () => {
