@@ -33,7 +33,7 @@ export const MobileBottomNavigation: React.FC = () => {
   const homeView = getHomeView();
   const isHomeActive = currentView === homeView || currentView === 'dashboard';
   // 'ncert' yahan nahi hai — Library ka apna tab hai (warna dono highlight hote).
-  const isStudyActive = ['pyq', 'test-series', 'study', 'revise', 'syllabus', 'history', 'bookmarks'].includes(currentView);
+  const isStudyActive = ['pyq', 'test-series', 'study', 'revise', 'mind-maps', 'syllabus', 'history', 'bookmarks'].includes(currentView);
   const isChatActive = ['doubt-chat', 'chat', 'teacher-doubts'].includes(currentView);
   // Library page = NCERT Hub + School Library. Book Store / seller panel bhi
   // wahin se khulte hain, isliye un par bhi Library highlighted rehti hai.

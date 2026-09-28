@@ -484,7 +484,7 @@ describe('9.8 — the INFO findings are addressed too', () => {
       /no bookmarked questions to practise yet/i
     );
 
-    const fc = read('../../components/study/FlashcardStudio.tsx');
+    const fc = read('../../components/study/MapsWithCards.tsx');
     expect(fc, 'Import bookmarks explains its disabled state').toMatch(
       /you have not bookmarked any PYQs yet/i
     );

@@ -86,7 +86,9 @@ const DailyGoalsTracker = lazy(() =>
   import('./components/goals/DailyGoalsTracker').then((m) => ({ default: m.DailyGoalsTracker }))
 );
 const AITools = lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
-const MindMapView = lazy(() => import('./components/mindmap/MindMapView').then((m) => ({ default: m.MindMapView })));
+const MapsWithCards = lazy(() =>
+  import('./components/study/MapsWithCards').then((m) => ({ default: m.MapsWithCards }))
+);
 const StudyAnalyticsView = lazy(() =>
   import('./components/analytics/StudyAnalyticsView').then((m) => ({ default: m.StudyAnalyticsView }))
 );
@@ -213,7 +215,7 @@ const useActiveViewElement = (): React.ReactNode => {
       return <AITools />;
     // ----- Study layer & community (added with the 12-feature build-out) -----
     case 'mind-maps':
-      return <MindMapView />;
+      return <MapsWithCards />;
     case 'analytics':
       return <StudyAnalyticsView />;
     case 'friends':

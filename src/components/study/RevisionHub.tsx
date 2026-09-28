@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { FlashcardStudio } from './FlashcardStudio';
 import { FormulaBrowser } from './FormulaBrowser';
 import { RapidDrill } from './RapidDrill';
 import { ShortNotesGrid } from './ShortNotesGrid';
@@ -13,23 +12,24 @@ import { examTargetLabel } from '../../lib/examSchedule';
 import { buildChapterDeck, latestWrongAnswers } from '../../lib/revisionContent';
 import { consumeRevisionOpen, LAST_DECK_KEY, type RevisionTab } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
-import { RotateCcw, Zap, Bookmark, TriangleAlert as AlertTriangle, Sparkles, Flame, Brain, FileText, Target } from 'lucide-react';
+import { RotateCcw, Zap, Bookmark, TriangleAlert as AlertTriangle, Sparkles, Flame, FileText, Target } from 'lucide-react';
 import type { SubjectName } from '../../types';
 
 const SEEDED_FLAG = (uid: string) => `sc_revision_seeded_${uid}`;
 
 export const RevisionHub: React.FC = () => {
   const { currentExam, bookmarks, questions, currentUser, institution, triggerAIQuickPrompt, setCurrentView } = useApp();
-  const { flashcards: savedCards, dueCount, cardsHydrated, importLibraryCards } = useStudy();
+  const { flashcards: savedCards, cardsHydrated, importLibraryCards } = useStudy();
   const { events } = usePreparation();
   const { items, ready } = useChapterKnowledge();
 
   const pending = useRef(consumeRevisionOpen());
-  const [activeTab, setActiveTab] = useState<RevisionTab>(pending.current?.tab || 'flashcards');
+  const [activeTab, setActiveTab] = useState<RevisionTab>(
+    pending.current && pending.current.tab !== 'flashcards' ? pending.current.tab : 'formulas'
+  );
   const [focusKnowledgeId, setFocusKnowledgeId] = useState<string | null>(
     pending.current && pending.current.tab !== 'flashcards' ? pending.current.knowledgeId || null : null
   );
-  const [studioKey, setStudioKey] = useState(0);
   const [seedNote, setSeedNote] = useState<string | null>(null);
 
   const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
@@ -82,12 +82,30 @@ export const RevisionHub: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, cardsHydrated, currentUser.id, scopedChapters.length]);
 
-  // A cross-link asked for a specific chapter deck: add it (idempotent) and open it.
+  // Flashcards moved to the "Mind Map & Flashcards" section — legacy handoffs
+  // (chapter links, solution panels, AI decks) follow them there.
   useEffect(() => {
     const req = pending.current;
-    if (!req || req.tab !== 'flashcards' || !req.knowledgeId || !ready || !cardsHydrated) return;
+    if (!req || req.tab !== 'flashcards' || !ready || !cardsHydrated) return;
     pending.current = null;
-    openDeckRef.current(req.knowledgeId);
+    const k = req.knowledgeId ? items.find((x) => x.id === req.knowledgeId) : undefined;
+    if (k) {
+      const deck = buildChapterDeck(k);
+      importLibraryCards(deck.cards, deck.deck, deck.id);
+      try {
+        sessionStorage.setItem(LAST_DECK_KEY, deck.deck);
+      } catch {
+        /* ignore */
+      }
+    } else if (req.deck) {
+      try {
+        sessionStorage.setItem(LAST_DECK_KEY, req.deck);
+      } catch {
+        /* ignore */
+      }
+    }
+    setCurrentView('mind-maps');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, cardsHydrated]);
 
   useEffect(() => {
@@ -96,7 +114,7 @@ export const RevisionHub: React.FC = () => {
     return () => window.clearTimeout(t);
   }, [seedNote]);
 
-  /** Open (adding it first if needed) the flashcard deck of a chapter. */
+  /** Open (adding it first if needed) the flashcard deck of a chapter — now lives in Mind Map & Flashcards. */
   const openDeck = (knowledgeId: string) => {
     openDeckRef.current(knowledgeId);
   };
@@ -113,14 +131,13 @@ export const RevisionHub: React.FC = () => {
       }
     }
     setFocusKnowledgeId(null);
-    setActiveTab('flashcards');
-    setStudioKey((n) => n + 1);
+    setCurrentView('mind-maps');
   };
   const openTab = (tab: RevisionTab, knowledgeId?: string) => {
     setFocusKnowledgeId(knowledgeId || null);
     setActiveTab(tab);
   };
-  /** Open the flashcard studio on a deck by name (the weak-topic pack's AI decks have no chapter id). */
+  /** Open a flashcard deck by name in Mind Map & Flashcards (the weak-topic pack's AI decks have no chapter id). */
   const openDeckByName = (deck: string) => {
     try {
       sessionStorage.setItem(LAST_DECK_KEY, deck);
@@ -128,8 +145,7 @@ export const RevisionHub: React.FC = () => {
       /* ignore */
     }
     setFocusKnowledgeId(null);
-    setActiveTab('flashcards');
-    setStudioKey((n) => n + 1);
+    setCurrentView('mind-maps');
   };
 
   const tabCls = (tab: RevisionTab) =>
@@ -193,13 +209,6 @@ export const RevisionHub: React.FC = () => {
           <Target className="w-4 h-4" />
           Weak Topics · AI Pack
         </button>
-        <button onClick={() => openTab('flashcards')} className={tabCls('flashcards')}>
-          <Brain className="w-4 h-4" />
-          <span>
-            Interactive Flashcards ({savedCards.length})
-            {dueCount > 0 && <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-500/30">{dueCount} due</span>}
-          </span>
-        </button>
         <button onClick={() => openTab('formulas')} className={tabCls('formulas')}>
           <Zap className="w-4 h-4" />
           <span>Formula Sheets ({formulaCount})</span>
@@ -226,14 +235,6 @@ export const RevisionHub: React.FC = () => {
           onOpenFormulas={(id) => openTab('formulas', id)}
           onOpenNotes={(id) => openTab('shortnotes', id)}
           onOpenDrill={(id) => openTab('quick-quiz', id)}
-        />
-      )}
-      {activeTab === 'flashcards' && (
-        <FlashcardStudio
-          key={studioKey}
-          focusKnowledgeId={focusKnowledgeId}
-          initialMode={focusKnowledgeId ? 'library' : undefined}
-          onOpenTab={(tab, knowledgeId) => openTab(tab, knowledgeId)}
         />
       )}
       {activeTab === 'formulas' && (

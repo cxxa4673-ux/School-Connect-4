@@ -4,7 +4,7 @@ import { AiAnswerBody } from '../../utils/richBlocks';
 import { RichText } from '../../utils/mathRenderer';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge, relatedFormulas, structureSolution } from '../../lib/chapterContent';
-import { requestRevisionOpen, requestStudyOpen } from '../../lib/studyHandoff';
+import { requestDeckOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { useApp } from '../../context/AppContext';
 
 /**
@@ -62,8 +62,8 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
   };
   const openDeck = () => {
     if (!knowledge) return;
-    requestRevisionOpen({ tab: 'flashcards', knowledgeId: knowledge.id, deck: knowledge.chapter });
-    setCurrentView('revise');
+    requestDeckOpen(knowledge.chapter);
+    setCurrentView('mind-maps');
   };
 
   const dark = tone === 'dark';

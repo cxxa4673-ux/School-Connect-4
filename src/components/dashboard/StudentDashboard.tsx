@@ -743,10 +743,10 @@ export const StudentDashboard: React.FC = () => {
         <StaggerItem>
         {/* ✨ Animation: spring chip button (hover 1.05 / tap 0.95) */}
         <AnimatedButton
-          onClick={() => setCurrentView('revise')}
+          onClick={() => setCurrentView('mind-maps')}
           className="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 min-h-[38px]"
         >
-          <span>⚡ Formula Flashcards</span>
+          <span>⚡ Mind Map &amp; Flashcards</span>
         </AnimatedButton>
         </StaggerItem>
       </StaggerList>
