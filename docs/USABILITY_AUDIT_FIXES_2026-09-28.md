@@ -481,3 +481,74 @@ Verification: `tsc` ✅ · `npm run build` ✅ · `check:design` — dashboard *
 (`teacherAudit11Tabs`, which drives every tab and reads `aria-current`) is green
 against the migrated bar.
 
+---
+
+## 8. Round 4 — the sign-in surface (`--view=auth`)
+
+The auth screens were the last big pocket of hand-rolled controls, and the
+account modal (`AuthModal` → `auth/AuthForm`) mounts on **every** signed-in page,
+so it belonged in the dashboard and messenger scopes in spirit even though the
+login page itself is a different URL. They now have their own scope:
+
+```bash
+node scripts/audit-design-tokens.mjs --view=auth
+```
+
+| Metric | Before | After | Aim |
+|---|---|---|---|
+| text colours | 18 | **11** | ≤ 12 |
+| border radii | 5 | **5** | ≤ 6 |
+| button styles | **20** | **4** | ≤ 5 |
+| structural-only controls | 15 | **0** | (not counted) |
+
+**47 controls across 7 files** — `LoginPage`, `AuthCard`, `auth/AuthForm`,
+`AuthForm` (the standalone card), `PhoneOtpForm`, `GoogleLoginDoctor`,
+`AuthModal` — went onto the shared vocabulary:
+
+* submits (email/password, OTP, reset) → `primary` / `success`, all `fullWidth`;
+* secondary actions (check-again, resend, copy, back, the eye toggles) →
+  `secondary` / `ghost`;
+* the two channel segments, the sign-in/sign-up switch, the entry-type tiles and
+  the role picker → `Chip`.
+
+**The one new primitive is a 6-line alias.** Three of those rows are real
+`tablist`/`radiogroup` members, and the auth suites query them exactly that way
+(`getByRole('tab', { name: /Phone OTP/i })`, `getByRole('radio', { name: 'Student' })`).
+`Chip` is a `role="button"` announcing `aria-pressed`, which is not valid on a tab
+or a radio, so `ChipChoice` in `Chip.tsx` renders Chip's geometry and palettes
+with the state attribute the element's own family defines. The visual result is
+the app's chip; the semantics stay the ones the screens already had (and the
+tests keep their hooks).
+
+**Google sign-in lost its white chip.** `bg-slate-50 text-slate-800` was a
+permanently light surface on a dark card — a sixth button style doing `secondary`'s
+job. It is `secondary` now, like every other "sign in with…" affordance.
+
+**Colour.** The auth scope had two skins (the dark card and the standalone light
+one), and the light skin's ink steps had drifted: `slate-600`/`slate-700`/
+`slate-800`/`slate-900` were all "dark text on a light fill", and `indigo-600`,
+`indigo-700`, `rose-600`, `emerald-700` were four separate accent choices for two
+meanings. They collapse to `text-slate-800` for light-skin ink, with the two
+status colours kept apart on purpose (`rose-600` error, `emerald-700` success —
+both readable on white). The dark skin's `text-amber-400`, `emerald-400`,
+`red-400` and `blue-200` were *renames only*: `.text-amber-300/-400`,
+`.text-emerald-300/-400`, `.text-red-300/-400` and `.text-blue-200/-300` already
+resolve to one token each, so the markup now says what it means. `text-slate-600`
+on the dark page became the ramp's muted step.
+
+**Typography.** All 72 `text-[9px]`–`text-[11px]` in the seven files are now
+`text-xs`, so nothing in the scope leans on the CSS floor.
+
+Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=auth` **11 / 5 /
+4** ✅ (and dashboard 9 / 5 / 5, doubt-chat 9 / 5 / 5, ai-assistant 11 / 5 / 5
+unchanged) · `check:buttons` **602 → 514** raw `<button>`s in 64 files · the auth
+suites (`standaloneAuthForm`, `loginFlow`, `phoneOtpForm`, `phoneOtpPending`,
+`emailOtpReload`, `smsDeadEnd`, `googleLoginDoctor`, `authPersistence`,
+`oauthCallbackCleanup`, `passwordPolicyParity`, `passwordProbe`, `localOtp`,
+`phoneAuth`, `phoneOtpChannel`, `googleFallback`, `googleLoginCheck`) ✅ 183
+tests · `designSystemGuard` (the seven files joined `AUTH_FILES`) and
+`buttonVocabularyRatchet` ✅ · `viewCoverageSweep` (student) ✅.
+
+Still on the auth side: `OnboardingPage.tsx` (5) — the post-signup flow, a
+separate scope with its own surfaces.
+

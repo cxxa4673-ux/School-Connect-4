@@ -90,6 +90,17 @@ const SCOPES = {
   // both. Its buttons are already on the shared vocabulary; folding its palette
   // is the next instalment (see the fix log's follow-ups).
   'ai-assistant': [...SHELL_FILES, 'src/components/ai/ConnectAIAssistant.tsx'],
+  // The sign-in surface: the full-screen page, the shared form it renders (also
+  // the modal every signed-in page can open), the OTP forms and the doctor panel.
+  auth: [
+    'src/components/auth/LoginPage.tsx',
+    'src/components/auth/AuthCard.tsx',
+    'src/components/auth/AuthForm.tsx',
+    'src/components/AuthForm.tsx',
+    'src/components/auth/PhoneOtpForm.tsx',
+    'src/components/auth/GoogleLoginDoctor.tsx',
+    'src/components/modals/AuthModal.tsx',
+  ],
   'doubt-chat': [
     ...SHELL_FILES,
     'src/components/chat/DoubtChatSystem.tsx',
@@ -434,6 +445,7 @@ const VIEW_LABEL = {
   dashboard: '(every signed-in role)',
   'doubt-chat': '(messenger, student)',
   'ai-assistant': '(AI mentor overlay, dashboard)',
+  auth: '(sign-in page + the account modal)',
 };
 console.log(`Design audit — ?view=${VIEW} ${VIEW_LABEL[VIEW] || ''}`.trimEnd() + '\n');
 let failed = false;

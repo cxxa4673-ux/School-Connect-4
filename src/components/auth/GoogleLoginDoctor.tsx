@@ -24,6 +24,8 @@ import { clearRememberedBrokenRoute, prefetchGoogleLoginCheck } from '../../lib/
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { isBackendMissing } from '../../lib/config';
 import type { GoogleRouteCheck } from '../../lib/googleCheckTypes';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
 
 /**
  * "Login check" — the on-screen half of the server-side diagnostics
@@ -180,15 +182,10 @@ export const GoogleLoginDoctor: React.FC = () => {
 
   const copyRow = (url: string, label: string) => (
     <div key={url} className="flex items-center gap-1.5">
-      <code className="flex-1 text-[10px] font-mono text-cyan-300 break-all">{url}</code>
-      <button
-        type="button"
-        onClick={() => copy(url)}
-        aria-label={label}
-        className="shrink-0 p-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200"
-      >
-        {copied === url ? <CheckCircle2 className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-      </button>
+      <code className="flex-1 text-xs font-mono text-cyan-300 break-all">{url}</code>
+      <Button variant="secondary" onClick={() => copy(url)} aria-label={label}>
+        {copied === url ? <CheckCircle2 className="w-3 h-3 text-emerald-300" /> : <Copy className="w-3 h-3" />}
+      </Button>
     </div>
   );
 
@@ -204,18 +201,18 @@ export const GoogleLoginDoctor: React.FC = () => {
         <div className="flex items-start gap-2">
           <Icon className={`w-4 h-4 shrink-0 mt-px ${toneCls[meta.icon]}`} />
           <div className="min-w-0 space-y-1">
-            <p className="text-[11px] font-bold text-slate-200">
+            <p className="text-xs font-bold text-slate-200">
               {row.label}{' '}
               <span className={`font-semibold ${toneCls[meta.icon]}`}>— {meta.label}</span>
               {row.provider && row.provider !== 'none' ? (
                 <span className="ml-1 font-normal text-slate-500">({row.provider})</span>
               ) : null}
             </p>
-            <p className="text-[10px] leading-relaxed text-slate-400 break-words">{row.detail}</p>
+            <p className="text-xs leading-relaxed text-slate-400 break-words">{row.detail}</p>
             {row.fix.length ? (
               <ul className="space-y-0.5 pt-0.5">
                 {row.fix.map((step) => (
-                  <li key={step} className="text-[10px] leading-relaxed text-slate-400 break-words">
+                  <li key={step} className="text-xs leading-relaxed text-slate-400 break-words">
                     • {step}
                   </li>
                 ))}
@@ -233,21 +230,21 @@ export const GoogleLoginDoctor: React.FC = () => {
       <div key={row.route} className="rounded-lg bg-slate-800/70 border border-slate-700 p-2.5 space-y-1.5">
         <div className="flex items-start gap-2">
           {meta.icon === 'ok' ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-px text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-px text-emerald-300" />
           ) : meta.icon === 'bad' ? (
             <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-rose-400" />
           ) : (
-            <HelpCircle className="w-4 h-4 shrink-0 mt-px text-amber-400" />
+            <HelpCircle className="w-4 h-4 shrink-0 mt-px text-amber-300" />
           )}
           <div className="min-w-0 space-y-1">
-            <p className="text-[11px] font-bold text-slate-200">
+            <p className="text-xs font-bold text-slate-200">
               {row.route === 'supabase' ? 'Supabase OAuth route' : 'Firebase popup route'}{' '}
               <span className={`font-semibold ${toneCls[meta.icon]}`}>— {meta.label}</span>
             </p>
-            <p className="text-[10px] leading-relaxed text-slate-400 break-words">{row.detail}</p>
+            <p className="text-xs leading-relaxed text-slate-400 break-words">{row.detail}</p>
             {row.redirectUri ? copyRow(row.redirectUri, `Copy ${row.route} redirect URI`) : null}
             {row.clientId ? (
-              <p className="text-[10px] text-slate-500 break-all">OAuth client: {row.clientId}</p>
+              <p className="text-xs text-slate-500 break-all">OAuth client: {row.clientId}</p>
             ) : null}
           </div>
         </div>
@@ -260,28 +257,19 @@ export const GoogleLoginDoctor: React.FC = () => {
 
   return (
     <div className="space-y-2" data-testid="google-login-doctor">
-      <button
-        type="button"
-        onClick={() => (open ? setOpen(false) : void runCheck())}
-        className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 hover:text-slate-200 transition"
-      >
+      <Button variant="ghost" onClick={() => (open ? setOpen(false) : void runCheck())}>
         {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <HelpCircle className="w-3 h-3" />}
         {broken ? 'Login channels me problem hai — fix dekho' : 'Login check karo (Google / Email / SMS)'}
-      </button>
+      </Button>
 
       {open ? (
         <div className="rounded-xl bg-slate-900/80 border border-slate-700 p-3 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-bold text-slate-200">Login diagnosis</p>
-            <button
-              type="button"
-              onClick={() => void runCheck()}
-              disabled={busy}
-              className="inline-flex items-center gap-1 text-[10px] font-semibold text-cyan-300 hover:text-cyan-200 disabled:opacity-60"
-            >
+            <p className="text-xs font-bold text-slate-200">Login diagnosis</p>
+            <Button variant="ghost" onClick={() => void runCheck()} disabled={busy}>
               {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
               Re-check
-            </button>
+            </Button>
           </div>
 
           {/* The 2026-09-12 incident, made un-missable: /api/public-config 404ing
@@ -292,10 +280,10 @@ export const GoogleLoginDoctor: React.FC = () => {
               className="rounded-lg bg-rose-500/10 border border-rose-500/40 p-2.5 space-y-1"
               data-testid="backend-missing"
             >
-              <p className="text-[11px] font-bold text-rose-200">
+              <p className="text-xs font-bold text-rose-300">
                 BACKEND MISSING (404) — is page serve karne wala Vercel project is repo se connected nahi hai
               </p>
-              <p className="text-[10px] leading-relaxed text-rose-200/85">
+              <p className="text-xs leading-relaxed text-rose-300/85">
                 <code className="font-mono">/api/public-config</code> 404 deta hai, matlab yahan koi backend function
                 deploy hi nahi hai — isliye EMAIL aur SMS OTP dono yahin se kabhi nahi jayenge (provider keys sahi ho
                 ya nahi). Asli deployment jahan ye repo deploy hota hai:{' '}
@@ -309,7 +297,7 @@ export const GoogleLoginDoctor: React.FC = () => {
           ) : null}
 
           {failed ? (
-            <p className="text-[10px] leading-relaxed text-amber-300">
+            <p className="text-xs leading-relaxed text-amber-300">
               Server se verdict nahi mil paya (endpoint unavailable ya network slow). Deployment purani
               ho sakti hai — latest build deploy karo, phir dobara try karo.
             </p>
@@ -321,7 +309,7 @@ export const GoogleLoginDoctor: React.FC = () => {
 
               {report?.routes?.length ? (
                 <div className="space-y-2 pt-1">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
                     Google routes (detail)
                   </p>
                   {report.routes.map(googleRouteRow)}
@@ -330,18 +318,18 @@ export const GoogleLoginDoctor: React.FC = () => {
 
               {report?.addRedirectUris?.length ? (
                 <div className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-2.5 space-y-1.5">
-                  <p className="text-[10px] font-bold text-amber-200">
+                  <p className="text-xs font-bold text-amber-200">
                     Google Cloud Console → Credentials → OAuth client → Authorized redirect URIs me add karo:
                   </p>
                   {report.addRedirectUris.map((uri) => copyRow(uri, 'Copy redirect URI'))}
-                  <p className="text-[10px] text-amber-200/80">
+                  <p className="text-xs text-amber-200/80">
                     SAVE → 5 minute wait (Google propagate hone me time lagta hai) → Re-check dabao.
                   </p>
                   <a
                     href="https://console.cloud.google.com/apis/credentials"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[10px] font-semibold text-cyan-300 hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-300 hover:underline"
                   >
                     Open Google Cloud Console <ExternalLink className="w-3 h-3" />
                   </a>
@@ -349,7 +337,7 @@ export const GoogleLoginDoctor: React.FC = () => {
               ) : null}
 
               {panel.client?.storageMode ? (
-                <p className="text-[10px] leading-relaxed text-slate-500">
+                <p className="text-xs leading-relaxed text-slate-500">
                   Is browser ka build:{' '}
                   <b className="text-slate-300">
                     {panel.client.storageMode === 'supabase' ? 'Supabase mode' : 'LOCAL mode (Supabase connect nahi)'}
@@ -360,13 +348,13 @@ export const GoogleLoginDoctor: React.FC = () => {
                 </p>
               ) : null}
 
-              <p className="text-[10px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 Raw verdict: <code className="font-mono">/api/auth/diagnostics</code>
                 {panel.checkedAt ? ` · checked ${new Date(panel.checkedAt).toLocaleTimeString()}` : ''}
               </p>
             </>
           ) : (
-            <p className="text-[10px] leading-relaxed text-slate-400">
+            <p className="text-xs leading-relaxed text-slate-400">
               Check chal raha hai… (server Google, email provider aur Firebase Phone se pooch raha hai —
               koi mail ya SMS nahi bhejta)
             </p>

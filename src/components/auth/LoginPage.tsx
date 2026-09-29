@@ -20,6 +20,8 @@ import { DevOnly, NotDev } from './DevOnly';
 // The standalone two-tab spec card stays reachable behind an explicit opt-in
 // (`?auth=standalone` or a stored choice); everyone else gets the dark card.
 import StandaloneAuthForm from '../AuthForm';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
 
 /** How long we wait for the OAuth handshake before declaring it failed. */
 const OAUTH_TIMEOUT_MS = 12000;
@@ -240,7 +242,7 @@ export const LoginPage: React.FC = () => {
           </div>
           <div className="space-y-2">
             <h2 className="text-xl font-bold text-slate-100 flex items-center justify-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-400" />
+              <Sparkles className="w-5 h-5 text-amber-300" />
               {oauthPhase === 'switching' ? 'Finishing Google Sign-In' : 'Completing Google Sign-In'}
             </h2>
             <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
@@ -250,14 +252,14 @@ export const LoginPage: React.FC = () => {
             </p>
           </div>
           <div className="py-2.5 px-4 rounded-xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center gap-2 text-xs text-slate-300">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <ShieldCheck className="w-4 h-4 text-emerald-300" />
             <span>Encrypted OAuth 2.0 Handshake Active</span>
           </div>
         </div>
       ) : oauthPhase === 'error' ? (
         <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl relative z-10 animate-scaleUp">
           <div className="mx-auto w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center">
-            <XCircle className="w-7 h-7 text-red-400" />
+            <XCircle className="w-7 h-7 text-rose-300" />
           </div>
           <div className="space-y-2 text-center">
             <h2 className="text-xl font-bold text-slate-100">
@@ -295,10 +297,10 @@ export const LoginPage: React.FC = () => {
               {/* Hindi explanation box */}
               <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 space-y-3">
                 <div className="flex items-start gap-2">
-                  <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <p className="text-xs font-bold text-amber-200">Error 400: redirect_uri_mismatch kya hai?</p>
-                    <p className="text-[11px] leading-relaxed text-amber-100/90">
+                    <p className="text-xs leading-relaxed text-amber-100/90">
                       Ye tumhari galti nahi hai — Google Cloud Console me OAuth client me Supabase ka callback URL add nahi hai,
                       isliye Google ne request ko block kar diya. Admin ko ek baar ye URL add karna hoga, phir sabke liye thik ho jayega.
                     </p>
@@ -309,7 +311,7 @@ export const LoginPage: React.FC = () => {
               {/* Exact URLs to copy — BOTH routes, because Google's block page
                   never says which one it rejected. */}
               <div className="space-y-2">
-                <p className="text-[11px] font-bold text-slate-200 uppercase tracking-wide">Step 1 — Ye URLs copy karo:</p>
+                <p className="text-xs font-bold text-slate-200 uppercase tracking-wide">Step 1 — Ye URLs copy karo:</p>
                 {(checklist.length
                   ? checklist.map((row) => ({ key: row.route, url: row.url, why: row.why }))
                   : [{ key: 'supabase', url: supabaseCallback, why: 'Supabase OAuth callback' }]
@@ -317,19 +319,14 @@ export const LoginPage: React.FC = () => {
                   <div key={row.key} className="space-y-1">
                     <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-800 border border-slate-700">
                       <code className="flex-1 text-xs font-mono text-cyan-300 break-all leading-relaxed">{row.url}</code>
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(row.url, row.key)}
-                        className="shrink-0 p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition"
-                        title="Copy URL"
-                      >
-                        {copied === row.key ? <CheckCircle className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                      </button>
+                      <Button variant="secondary" onClick={() => handleCopy(row.url, row.key)} title="Copy URL">
+                        {copied === row.key ? <CheckCircle className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
+                      </Button>
                     </div>
-                    <p className="text-[10px] text-slate-500">{row.why}</p>
+                    <p className="text-xs text-slate-500">{row.why}</p>
                   </div>
                 ))}
-                <p className="text-[10px] text-slate-500">Google Cloud Console → Credentials → tumhara Web OAuth client → "Authorized redirect URIs" me paste karo (dono add karna safe hai)</p>
+                <p className="text-xs text-slate-500">Google Cloud Console → Credentials → tumhara Web OAuth client → "Authorized redirect URIs" me paste karo (dono add karna safe hai)</p>
               </div>
 
               {/* Live verdict from the server: it asks Google which route works. */}
@@ -338,7 +335,7 @@ export const LoginPage: React.FC = () => {
               {/* Step by step Hindi guide */}
               <div className="rounded-xl bg-slate-800/60 border border-slate-700/60 p-4 space-y-2.5">
                 <p className="text-xs font-bold text-slate-100">🔧 Thik kaise kare (2 minute):</p>
-                <ol className="space-y-1.5 text-[11px] leading-relaxed text-slate-300 list-decimal list-inside">
+                <ol className="space-y-1.5 text-xs leading-relaxed text-slate-300 list-decimal list-inside">
                   <li>Google Cloud Console kholo: <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline inline-flex items-center gap-1">console.cloud.google.com/apis/credentials <ExternalLink className="w-3 h-3" /></a></li>
                   <li>Apna project select karo (jisme OAuth client banaya hai)</li>
                   <li>Neeche "OAuth 2.0 Client IDs" me apna <b>Web application</b> client par click karo</li>
@@ -351,38 +348,34 @@ export const LoginPage: React.FC = () => {
                     : [supabaseCallback.replace('/auth/v1/callback', '')]
                   ).map((origin) => (
                     <div key={origin} className="flex items-center gap-2 p-1.5 rounded-lg bg-slate-900/60 border border-slate-700/40">
-                      <code className="flex-1 text-[11px] font-mono text-slate-300">{origin}</code>
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(origin, origin)}
-                        className="shrink-0 p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
-                      >
-                        {copied === origin ? <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                      </button>
+                      <code className="flex-1 text-xs font-mono text-slate-300">{origin}</code>
+                      <Button variant="secondary" onClick={() => handleCopy(origin, origin)}>
+                        {copied === origin ? <CheckCircle className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+                      </Button>
                     </div>
                   ))}
                 </div>
-                <p className="text-[11px] leading-relaxed text-slate-400">6. <b>SAVE</b> dabao → 2-3 minute wait karo (Google ko propagate hone me time lagta hai) → phir "Continue with Google" dobara try karo</p>
+                <p className="text-xs leading-relaxed text-slate-400">6. <b>SAVE</b> dabao → 2-3 minute wait karo (Google ko propagate hone me time lagta hai) → phir "Continue with Google" dobara try karo</p>
               </div>
 
               {/* Supabase check */}
               <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 p-3 space-y-2">
-                <p className="text-[11px] font-bold text-blue-200">Supabase me bhi check karo:</p>
-                <p className="text-[11px] leading-relaxed text-blue-100/90">
+                <p className="text-xs font-bold text-blue-300">Supabase me bhi check karo:</p>
+                <p className="text-xs leading-relaxed text-blue-100/90">
                   Supabase Dashboard → Authentication → Providers → Google me Client ID aur Client Secret sahi paste hai ya nahi.
                   Wahan se copy karke Google Cloud wala same Client ID use ho raha hai, ye confirm karo.
                 </p>
-                <a href="https://supabase.com/dashboard/project/igntipwjfzrcyvzikjql/auth/providers" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-blue-300 hover:underline">
+                <a href="https://supabase.com/dashboard/project/igntipwjfzrcyvzikjql/auth/providers" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-blue-300 hover:underline">
                   Supabase Auth Providers kholo <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
 
               {/* Temporary workaround */}
               <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3 space-y-1.5">
-                <p className="text-[11px] font-bold text-emerald-200 flex items-center gap-1.5">
+                <p className="text-xs font-bold text-emerald-200 flex items-center gap-1.5">
                   <CheckCircle className="w-3.5 h-3.5" /> Temporary workaround:
                 </p>
-                <p className="text-[11px] leading-relaxed text-emerald-100/90">
+                <p className="text-xs leading-relaxed text-emerald-100/90">
                   Jab tak redirect URI fix nahi hota, tum <b>Email + Password</b> ya <b>Mobile OTP</b> se turant login kar sakte ho.
                   Ya phir Firebase backup se Google try kar sakte ho (agar Firebase me Google enabled hai, to app apne aap wahan se retry karega).
                 </p>
@@ -392,33 +385,23 @@ export const LoginPage: React.FC = () => {
           ) : null}
 
           <div className="flex flex-col gap-2.5">
-            <button
-              type="button"
-              onClick={() => {
+            <Button variant="primary" fullWidth onClick={() => {
                 clearOAuthUrl();
                 window.location.replace(window.location.origin);
-              }}
-              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition flex items-center justify-center gap-2"
-            >
+              }}>
               <RotateCcw className="w-4 h-4" />
               Retry Login
-            </button>
-            <button
-              type="button"
-              onClick={() => {
+            </Button>
+            <Button variant="secondary" fullWidth onClick={() => {
                 setOauthPhase('idle');
                 setOauthError('');
                 setOauthErrorCode('');
                 clearOAuthUrl();
-              }}
-              className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition"
-            >
+              }}>
               Use email &amp; password instead
-            </button>
+            </Button>
             {isMismatch && (
-              <button
-                type="button"
-                onClick={() => {
+              <Button variant="success" fullWidth onClick={() => {
                   // Try Firebase Google directly as emergency fallback
                   clearOAuthUrl();
                   setOauthPhase('switching');
@@ -433,13 +416,11 @@ export const LoginPage: React.FC = () => {
                       setOauthPhase('error');
                     }
                   })();
-                }}
-                className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition flex items-center justify-center gap-2"
-              >
+                }}>
                 {isDevPanelEnabled()
                   ? '🔄 Firebase se Google try karo (backup)'
                   : '🔄 Try Google again (alternate route)'}
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -463,7 +444,7 @@ export const LoginPage: React.FC = () => {
         <a href="?view=tos" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Terms of Service <span className="sr-only">(opens in a new tab)</span></a>
         <a href="?view=privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Privacy Policy <span className="sr-only">(opens in a new tab)</span></a>
       </nav>
-      <p className="text-center text-[11px] text-slate-600 mt-4 relative z-10">
+      <p className="text-center text-xs text-slate-400 mt-4 relative z-10">
         © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
       </p>
     </div>

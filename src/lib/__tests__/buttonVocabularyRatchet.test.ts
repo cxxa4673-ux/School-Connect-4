@@ -69,6 +69,15 @@ const AUDITED_FILES = [
   // dashboard opens (measured separately by scripts/audit-design-tokens.mjs
   // --view=ai-assistant, because it carries its own light+dark palette).
   'src/components/ai/ConnectAIAssistant.tsx',
+  // ?view=auth scope: the sign-in page and the account modal every signed-in
+  // page can open (the modal renders the shared auth/AuthForm).
+  'src/components/auth/LoginPage.tsx',
+  'src/components/auth/AuthCard.tsx',
+  'src/components/auth/AuthForm.tsx',
+  'src/components/AuthForm.tsx',
+  'src/components/auth/PhoneOtpForm.tsx',
+  'src/components/auth/GoogleLoginDoctor.tsx',
+  'src/components/modals/AuthModal.tsx',
 ];
 
 const EXEMPT = /data-glyph-cell|data-structural|role="switch"/;
