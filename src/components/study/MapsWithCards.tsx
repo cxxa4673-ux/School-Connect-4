@@ -1,4 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { Flashcard, ReviewGrade } from '../../types';
@@ -38,9 +41,6 @@ import { requestPyqOpen, requestRevisionOpen, requestStudyOpen, LAST_DECK_KEY } 
 
 const inputCls =
   'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500';
-const btnPrimary =
-  'inline-flex items-center justify-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-cyan-600/25 active:scale-95 disabled:opacity-50 transition';
-
 type Tab = 'map' | 'cards';
 type Grade = Extract<ReviewGrade, 'again' | 'good'>;
 
@@ -269,13 +269,13 @@ export const MapsWithCards: React.FC = () => {
           className={`px-4 py-2.5 rounded-xl text-sm border flex items-center justify-between gap-2 ${
             toast.kind === 'ok'
               ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200'
-              : 'bg-rose-500/10 border-rose-500/40 text-rose-200'
+              : 'bg-rose-500/10 border-rose-500/40 text-rose-300'
           }`}
         >
           <span>{toast.text}</span>
-          <button onClick={() => setToast(null)} aria-label="Band karo">
+          <Button variant="ghost" onClick={() => setToast(null)} aria-label="Band karo">
             <X className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
       )}
 
@@ -294,8 +294,8 @@ export const MapsWithCards: React.FC = () => {
             <span
               className={`text-[11px] font-bold px-3 py-1.5 rounded-full border ${
                 dueCount > 0
-                  ? 'bg-amber-400/20 text-amber-100 border-amber-300/40'
-                  : 'bg-emerald-400/20 text-emerald-100 border-emerald-300/40'
+                  ? 'bg-amber-400/20 text-amber-300 border-amber-300/40'
+                  : 'bg-emerald-400/20 text-emerald-300 border-emerald-300/40'
               }`}
             >
               {dueCount > 0 ? `${dueCount} due today` : 'Sab revise ho gaya'}
@@ -304,27 +304,13 @@ export const MapsWithCards: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-1.5 bg-white/10 border border-white/20 rounded-xl p-1 mt-4 w-fit">
-          <button
-            type="button"
-            onClick={() => setTab('map')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
-              tab === 'map' ? 'bg-white text-cyan-900' : 'text-cyan-100 hover:bg-white/15'
-            }`}
-            data-testid="map-tab"
-          >
+          <Chip selected={tab === 'map'} onClick={() => setTab('map')} data-testid="map-tab">
             <Network className="w-3.5 h-3.5 inline mr-1.5" /> Mind Map
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('cards')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
-              tab === 'cards' ? 'bg-white text-cyan-900' : 'text-cyan-100 hover:bg-white/15'
-            }`}
-            data-testid="cards-tab"
-          >
+          </Chip>
+          <Chip selected={tab === 'cards'} onClick={() => setTab('cards')} data-testid="cards-tab">
             <Flame className="w-3.5 h-3.5 inline mr-1.5" /> Cards
             {dueCount > 0 && <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/30 border border-amber-300/40">{dueCount} due</span>}
-          </button>
+          </Chip>
         </div>
       </div>
 
@@ -382,23 +368,18 @@ export const MapsWithCards: React.FC = () => {
             </div>
 
             <div className="relative">
-              <button
-                type="button"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-purple-600/25 hover:bg-purple-600/40 border border-purple-500/40 text-[11px] font-bold text-purple-100 transition"
-                onClick={(e) => {
+              <Button variant="secondary" onClick={(e) => {
                   e.stopPropagation();
                   setAddOpen((v) => !v);
-                }}
-                data-testid="add-cards-btn"
-              >
+                }} data-testid="add-cards-btn">
                 <Sparkles className="w-3.5 h-3.5" /> Add cards
-              </button>
+              </Button>
               {addOpen && (
                 <div
                   className="absolute right-0 z-20 mt-2 w-72 p-3 rounded-xl bg-slate-900 border border-purple-500/40 shadow-2xl space-y-2"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <p className="text-[11px] font-bold text-purple-200 uppercase tracking-wide">AI se topic deck</p>
+                  <p className="text-[11px] font-bold text-purple-300 uppercase tracking-wide">AI se topic deck</p>
                   <input
                     className={`${inputCls} w-full`}
                     placeholder="Topic — jaise “Electrochemistry”"
@@ -416,25 +397,19 @@ export const MapsWithCards: React.FC = () => {
                       </option>
                     ))}
                   </select>
-                  <button className={`${btnPrimary} w-full`} disabled={isGenerating || !aiTopic.trim()} onClick={() => void generateDeck()}>
+                  <Button variant="primary" fullWidth disabled={isGenerating || !aiTopic.trim()} onClick={() => void generateDeck()}>
                     {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                     {isGenerating ? 'Cards likh rahe hain…' : 'Deck banao'}
-                  </button>
+                  </Button>
                   <div className="border-t border-slate-800 pt-2">
-                    <button
-                      type="button"
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 disabled:opacity-40"
-                      onClick={importAllBookmarks}
-                      disabled={bookmarks.length === 0}
-                      title={
+                    <Button variant="secondary" fullWidth onClick={importAllBookmarks} disabled={bookmarks.length === 0} title={
                         bookmarks.length === 0
                           ? 'Disabled — you have not bookmarked any PYQs yet. Bookmark a question from the PYQ bank and it becomes importable here.'
                           : 'Bookmarked PYQs ko flashcards banao'
-                      }
-                    >
+                      }>
                       <Bookmark className="w-3.5 h-3.5 text-amber-300" /> Import {bookmarks.length} bookmark
                       {bookmarks.length === 1 ? '' : 's'}
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -450,7 +425,7 @@ export const MapsWithCards: React.FC = () => {
           {/* study area */}
           {!current ? (
             <div className="p-8 rounded-2xl bg-slate-900 border border-dashed border-slate-700 text-center space-y-3">
-              <Check className="w-8 h-8 text-emerald-400 mx-auto" />
+              <Check className="w-8 h-8 text-emerald-300 mx-auto" />
               <p className="text-sm font-bold text-white">
                 {scoped.length === 0 ? 'Is deck me abhi cards nahi hain' : ahead ? 'Khatam — itna hi tha' : 'Aaj ka revision ho gaya!'}
               </p>
@@ -470,32 +445,26 @@ export const MapsWithCards: React.FC = () => {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {scoped.length > 0 && !ahead && (
-                  <button
-                    className={btnPrimary}
-                    onClick={() => {
+                  <Button variant="primary" onClick={() => {
                       setAhead(true);
                       setIndex(0);
                       setFlipped(false);
-                    }}
-                  >
+                    }}>
                     Aage padh lo (study ahead)
-                  </button>
+                  </Button>
                 )}
-                <button
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200"
-                  onClick={() => setTab('map')}
-                >
+                <Button variant="secondary" onClick={() => setTab('map')}>
                   <Network className="w-3.5 h-3.5" /> Mind map dekho
-                </button>
+                </Button>
               </div>
             </div>
           ) : editing ? (
             <div className="p-4 rounded-2xl bg-slate-900 border border-cyan-500/30 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white">Card edit karo</h3>
-                <button className="text-slate-400 hover:text-white" onClick={() => setEditing(null)} aria-label="Cancel">
+                <Button variant="ghost" onClick={() => setEditing(null)} aria-label="Cancel">
                   <X className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
               <label className="block">
                 <span className="text-[10px] uppercase tracking-wide text-slate-400 font-bold">Sawaal (front)</span>
@@ -522,9 +491,9 @@ export const MapsWithCards: React.FC = () => {
                   value={editDraft.formula}
                   onChange={(e) => setEditDraft({ ...editDraft, formula: e.target.value })}
                 />
-                <button className={btnPrimary} onClick={saveEdit}>
+                <Button variant="primary" onClick={saveEdit}>
                   Save
-                </button>
+                </Button>
               </div>
             </div>
           ) : (
@@ -549,7 +518,10 @@ export const MapsWithCards: React.FC = () => {
                 />
               </div>
 
+              // The card IS the surface: its fill is the deck's identity and the
+              // whole card is the hit area, so it keeps its own look, marked.
               <button
+                data-surface=""
                 onClick={() => setFlipped((f) => !f)}
                 className="w-full text-left p-6 sm:p-10 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-700 hover:border-cyan-500/50 transition min-h-[240px] flex flex-col justify-between shadow-xl"
                 data-testid="flip-card"
@@ -574,88 +546,59 @@ export const MapsWithCards: React.FC = () => {
 
               {flipped ? (
                 <div className="grid grid-cols-2 gap-2">
-                  <button
-                    onClick={() => grade('again')}
-                    className="bg-rose-600 hover:bg-rose-500 text-white rounded-xl px-4 py-4 text-sm font-bold transition active:scale-95"
-                    data-testid="grade-again"
-                  >
+                  <Button variant="danger" onClick={() => grade('again')} data-testid="grade-again">
                     Nahi yaad <span className="block text-[9px] font-mono opacity-80">1 · dobara</span>
-                  </button>
-                  <button
-                    onClick={() => grade('good')}
-                    className="bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl px-4 py-4 text-sm font-bold transition active:scale-95"
-                    data-testid="grade-good"
-                  >
+                  </Button>
+                  <Button variant="success" onClick={() => grade('good')} data-testid="grade-good">
                     Yaad hua <span className="block text-[9px] font-mono opacity-80">2 · aage</span>
-                  </button>
+                  </Button>
                 </div>
               ) : (
                 <div className="flex items-center justify-between gap-2">
-                  <button
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[12px] font-bold text-slate-200"
-                    onClick={() => setFlipped(true)}
-                  >
+                  <Button variant="secondary" className="flex-1" onClick={() => setFlipped(true)}>
                     Jawab dikhao
-                  </button>
+                  </Button>
                   <div className="relative">
-                    <button
-                      className="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300"
-                      onClick={(e) => {
+                    <Button variant="secondary" onClick={(e) => {
                         e.stopPropagation();
                         setMenuOpen((v) => !v);
-                      }}
-                      aria-label="Card options"
-                      data-testid="card-menu"
-                    >
+                      }} aria-label="Card options" data-testid="card-menu">
                       <MoreHorizontal className="w-4 h-4" />
-                    </button>
+                    </Button>
                     {menuOpen && (
                       <div
                         className="absolute right-0 z-20 mt-2 w-52 p-1.5 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <button
-                          className="w-full text-left px-3 py-2 rounded-lg text-[11px] font-bold text-slate-200 hover:bg-slate-800"
-                          onClick={() => markCurrentMastered(current)}
-                          data-testid="mark-mastered"
-                        >
-                          <Check className="w-3.5 h-3.5 inline mr-1.5 text-emerald-400" />
+                        <Button variant="ghost" className="w-full justify-start" onClick={() => markCurrentMastered(current)} data-testid="mark-mastered">
+                          <Check className="w-3.5 h-3.5 inline mr-1.5 text-emerald-300" />
                           {current.mastered ? 'Mastered hatayo' : 'Mark mastered'}
-                        </button>
-                        <button
-                          className="w-full text-left px-3 py-2 rounded-lg text-[11px] font-bold text-slate-200 hover:bg-slate-800"
-                          onClick={() => {
+                        </Button>
+                        <Button variant="ghost" className="w-full justify-start" onClick={() => {
                             setEditing(current);
                             setEditDraft({ front: current.front, back: current.back, formula: current.formula || '' });
                             setMenuOpen(false);
-                          }}
-                        >
+                          }}>
                           <PencilLine className="w-3.5 h-3.5 inline mr-1.5 text-cyan-300" /> Edit
-                        </button>
-                        <button
-                          className="w-full text-left px-3 py-2 rounded-lg text-[11px] font-bold text-rose-300 hover:bg-rose-500/10"
-                          onClick={() => {
+                        </Button>
+                        <Button variant="danger" className="w-full justify-start" onClick={() => {
                             setMenuOpen(false);
                             if (window.confirm('Ye card delete kar dein?')) {
                               deleteFlashcard(current.id);
                               setIndex(0);
                               setToast({ kind: 'ok', text: 'Card delete ho gayi.' });
                             }
-                          }}
-                        >
+                          }}>
                           <Trash2 className="w-3.5 h-3.5 inline mr-1.5" /> Delete
-                        </button>
-                        <button
-                          className="w-full text-left px-3 py-2 rounded-lg text-[11px] font-bold text-purple-200 hover:bg-purple-500/10"
-                          onClick={() => {
+                        </Button>
+                        <Button variant="ghost" className="w-full justify-start" onClick={() => {
                             setMenuOpen(false);
                             triggerAIQuickPrompt(
                               `Explain this flashcard answer more deeply so I actually understand it:\nQ: ${current.front}\nA: ${current.back}`
                             );
-                          }}
-                        >
+                          }}>
                           <Sparkles className="w-3.5 h-3.5 inline mr-1.5" /> AI se samjhao
-                        </button>
+                        </Button>
                       </div>
                     )}
                   </div>
@@ -667,53 +610,33 @@ export const MapsWithCards: React.FC = () => {
               {/* chapter related links — one quiet row */}
               {currentChapter && (
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] pt-1">
-                  <button
-                    type="button"
-                    className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"
-                    onClick={() => {
+                  <Button variant="ghost" onClick={() => {
                       requestStudyOpen({ knowledgeId: currentChapter.knowledgeId, kind: 'guide' });
                       setCurrentView('study');
-                    }}
-                  >
+                    }}>
                     <BookOpen className="w-3 h-3" /> Guide
-                  </button>
-                  <button
-                    type="button"
-                    className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"
-                    onClick={() => {
+                  </Button>
+                  <Button variant="ghost" onClick={() => {
                       requestRevisionOpen({ tab: 'formulas', knowledgeId: currentChapter.knowledgeId });
                       setCurrentView('revise');
-                    }}
-                  >
+                    }}>
                     <Target className="w-3 h-3" /> Formulas
-                  </button>
-                  <button
-                    type="button"
-                    className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"
-                    onClick={() => {
+                  </Button>
+                  <Button variant="ghost" onClick={() => {
                       requestRevisionOpen({ tab: 'shortnotes', knowledgeId: currentChapter.knowledgeId });
                       setCurrentView('revise');
-                    }}
-                  >
+                    }}>
                     <FileText className="w-3 h-3" /> Notes
-                  </button>
-                  <button
-                    type="button"
-                    className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"
-                    onClick={() => setTab('map')}
-                  >
+                  </Button>
+                  <Button variant="ghost" onClick={() => setTab('map')}>
                     <Network className="w-3 h-3" /> Mind map
-                  </button>
-                  <button
-                    type="button"
-                    className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"
-                    onClick={() => {
+                  </Button>
+                  <Button variant="ghost" onClick={() => {
                       requestPyqOpen({ subject: currentChapter.subject, chapter: currentChapter.chapter });
                       setCurrentView('pyq');
-                    }}
-                  >
+                    }}>
                     <Target className="w-3 h-3 text-rose-300" /> PYQs
-                  </button>
+                  </Button>
                 </div>
               )}
 

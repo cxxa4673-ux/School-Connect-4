@@ -78,9 +78,18 @@ const AUDITED_FILES = [
   'src/components/auth/PhoneOtpForm.tsx',
   'src/components/auth/GoogleLoginDoctor.tsx',
   'src/components/modals/AuthModal.tsx',
+  // ?view=pyq scope: the explorer, the subject and chapter pages, and the
+  // question card they all render.
+  'src/components/pyq/PYQExplorer.tsx',
+  'src/components/pyq/SubjectPage.tsx',
+  'src/components/pyq/ChapterPage.tsx',
+  'src/components/pyq/QuestionCard.tsx',
+  // ?view=flashcards scope: the flashcard studio (the app shell it renders is
+  // already audited above).
+  'src/components/study/MapsWithCards.tsx',
 ];
 
-const EXEMPT = /data-glyph-cell|data-structural|data-stateful|role="switch"/;
+const EXEMPT = /data-glyph-cell|data-structural|data-stateful|data-surface|role="switch"/;
 
 describe('button vocabulary — the migration ratchet', () => {
   it('no file hand-rolls more buttons than its budget', () => {

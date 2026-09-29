@@ -75,6 +75,10 @@ const PYQ_FILES = [
   'src/components/pyq/QuestionCard.tsx',
 ];
 
+/** The ?view=flashcards studio (mind map + cards) — the shell files it renders
+ *  are already in PAGE_FILES, so only the studio itself is new here. */
+const FLASHCARDS_FILES = ['src/components/study/MapsWithCards.tsx'];
+
 /** Everything the ?view=doubt-chat (messenger) scope renders. */
 const CHAT_FILES = [
   'src/components/layout/Navbar.tsx',
@@ -106,7 +110,7 @@ const stripComments = (source: string) =>
 const scan = (source: string) => stripComments(source).replace(/=>/g, '=\u00bb');
 
 /** Raw <button> tags that are exempt from the shared vocabulary, with the reason. */
-const EXEMPT_BUTTONS = /role="switch"|data-glyph-cell|data-structural|data-stateful/;
+const EXEMPT_BUTTONS = /role="switch"|data-glyph-cell|data-structural|data-stateful|data-surface/;
 
 function rawButtons(file: string): string[] {
   const tags: string[] = [];
@@ -162,7 +166,7 @@ describe('design system — button vocabulary', () => {
 });
 
 describe('design system — the audited pages have no hand-rolled buttons', () => {
-  it.each([...PAGE_FILES, ...CHAT_FILES, ...AUTH_FILES, ...PYQ_FILES])('%s only renders <Button>/<Chip>', (file) => {
+  it.each([...PAGE_FILES, ...CHAT_FILES, ...AUTH_FILES, ...PYQ_FILES, ...FLASHCARDS_FILES])('%s only renders <Button>/<Chip>', (file) => {
     const offenders = rawButtons(file).filter((tag) => !EXEMPT_BUTTONS.test(tag));
     expect(offenders).toEqual([]);
     expect(stripComments(read(file))).not.toMatch(/<AnimatedButton/);

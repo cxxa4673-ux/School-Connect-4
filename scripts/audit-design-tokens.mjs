@@ -101,6 +101,14 @@ const SCOPES = {
     'src/components/auth/GoogleLoginDoctor.tsx',
     'src/components/modals/AuthModal.tsx',
   ],
+  // The flashcards studio (mind maps + cards), behind ?view=mind-maps.
+  flashcards: [
+    'src/components/study/MapsWithCards.tsx',
+    'src/components/layout/Navbar.tsx',
+    'src/components/layout/Sidebar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
+    'src/components/modals/ProfileModal.tsx',
+  ],
   // The PYQ feature: the explorer home, the subject and chapter pages and the
   // question card they all render.
   pyq: [
@@ -286,7 +294,11 @@ const switchStyles = new Set();
 const unresolvedStyles = new Set();
 /** Raw <button> elements — worth seeing on their own. */
 const rawButtonStyles = new Set();
-/** `data-structural` — full-screen click-catchers: no chrome of their own. */
+/**
+ * `data-structural` — full-screen click-catchers: no chrome of their own.
+ * `data-surface` — a content surface that is clickable as a whole (the
+ * flashcard's flip target): its fill belongs to the content, not to a control.
+ */
 const structuralStyles = new Set();
 /** `data-glyph-cell` — emoji/reaction cells in dense pickers, deliberately not
  *  part of the button vocabulary (see DoubtChatSystem.tsx). */
@@ -400,7 +412,7 @@ for (const file of PAGE_FILES) {
     const rawSig = signatureOf(classes);
     if (/role="switch"/.test(tag)) switchStyles.add(rawSig);
     else if (/data-glyph-cell/.test(tag)) glyphStyles.add(rawSig);
-    else if (/data-structural/.test(tag) || !isVisualButton(classes)) structuralStyles.add(rawSig);
+    else if (/data-structural|data-surface/.test(tag) || !isVisualButton(classes)) structuralStyles.add(rawSig);
     else { rawButtonStyles.add(rawSig); buttonStyles.add(rawSig); }
   }
 
@@ -455,6 +467,7 @@ const VIEW_LABEL = {
   'ai-assistant': '(AI mentor overlay, dashboard)',
   auth: '(sign-in page + the account modal)',
   pyq: '(previous-year questions: explorer → subject → chapter)',
+  flashcards: '(the flashcards studio: mind map + cards)',
 };
 console.log(`Design audit — ?view=${VIEW} ${VIEW_LABEL[VIEW] || ''}`.trimEnd() + '\n');
 let failed = false;

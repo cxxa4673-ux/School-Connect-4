@@ -622,3 +622,52 @@ tests · `pyqWiring` + `chapterContent` ✅ 18 tests · `preparationFlow` +
 `studyViews` + `dailyTargetsPage` ✅ 49 tests · `viewCoverageSweep` (student,
 which mounts the PYQ views) ✅.
 
+---
+
+## 10. Round 6 — the flashcards studio (`--view=flashcards`)
+
+`?view=mind-maps` renders one screen with two faces (the mind map and the card
+deck) and its own cyan/purple skin. It was the most colourful page left in the
+drawer: **16 text colours and 13 button styles** inside the app shell.
+
+```bash
+node scripts/audit-design-tokens.mjs --view=flashcards
+```
+
+| Metric | Before | After | Aim |
+|---|---|---|---|
+| text colours | **16** | **9** | ≤ 12 |
+| border radii | 5 | **5** | ≤ 6 |
+| button styles | **13** | **5** | ≤ 5 |
+| structural-only controls | 6 | **1** | (not counted) |
+
+**23 of its 24 controls joined the vocabulary.** The studio's own `btnPrimary`
+(cyan, `rounded-xl`) was a seventh primary: *create deck*, *save edit* and
+*study ahead* are `primary` now; the slate tool buttons (*import bookmarks*,
+*back to map*, *Jawab dikhao*, the card-options kebab) are `secondary`; the
+toast's *Band karo*, the inline links and the five quick-links at the bottom are
+`ghost`; **Nahi yaad** → `danger`, **Yaad hua** → `success`; the map/cards switch
+is a `Chip` pair (both `data-testid`s intact).
+
+**The flip card is a surface, not a control.** The whole deck card is clickable,
+but its fill is the card's identity (a gradient), and it is a `240px`-tall
+panel — none of the five variants describes it. It is the first `data-surface`
+control: a *content surface that is clickable as a whole*. The audit, the guard
+and the ratchet all recognise the name, so a page cannot hide a bespoke button
+behind it: the marker says what the element is.
+
+**Colour.** All the folds were downward steps *within* a family, which the ramp
+already resolves to one token each: `amber-100 → 300`, `purple-100/200 → 300`
+(the AI row and the add-card pill), `emerald-100 → 300`, `emerald-400 → 300`,
+`rose-200 → 300`. Two colours left with the migration itself: the tabs'
+`text-cyan-900` / `text-cyan-100` (a Chip paints its own label).
+
+Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=flashcards`
+**9 / 5 / 5** ✅ (dashboard 9 / 5 / 5, doubt-chat 9 / 5 / 5, ai-assistant 11 / 5 /
+5, auth 11 / 5 / 4, pyq 10 / 5 / 5 — all unchanged) · `check:buttons` ✅ — budget
+**460 → 437** raw `<button>`s in 63 files · `designSystemGuard` +
+`buttonVocabularyRatchet` ✅ 79 tests (the studio's `data-testid` hooks —
+`flip-card`, `grade-again`, `grade-good`, `card-menu`, `mark-mastered` — still
+found by `studyViews`) · `studyViews` + `preparationFlow` ✅ 41 tests ·
+`viewCoverageSweep` (student, which mounts `mind-maps`) ✅.
+
