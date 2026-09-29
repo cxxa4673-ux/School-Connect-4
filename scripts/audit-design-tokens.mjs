@@ -100,6 +100,7 @@ const SCOPES = {
     'src/components/auth/PhoneOtpForm.tsx',
     'src/components/auth/GoogleLoginDoctor.tsx',
     'src/components/modals/AuthModal.tsx',
+    'src/components/auth/OnboardingPage.tsx',
   ],
   // The mistake notebook (?view=mistakes) — the student's own error log and the
   // weakest-chapter drill, inside the app shell.
@@ -494,7 +495,7 @@ const VIEW_LABEL = {
   dashboard: '(every signed-in role)',
   'doubt-chat': '(messenger, student)',
   'ai-assistant': '(AI mentor overlay, dashboard)',
-  auth: '(sign-in page + the account modal)',
+  auth: '(sign-in page + the account modal + the post-signup flow)',
   pyq: '(previous-year questions: explorer → subject → chapter)',
   flashcards: '(the flashcards studio: mind map + cards)',
   'test-engine': '(the CBT exam engine)',

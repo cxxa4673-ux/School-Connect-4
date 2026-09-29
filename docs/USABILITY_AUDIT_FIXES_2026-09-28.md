@@ -824,3 +824,51 @@ Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=mistakes`
 `teacherAudit7Structural` + `autoLogoutLoop` ✅ 54 tests · `viewCoverageSweep`
 (student, which mounts `mistakes`) ✅.
 
+---
+
+## 15. Round 11 — the post-signup flow (`--view=auth`, onboarding)
+
+The last five raw controls in the auth scope were in `OnboardingPage` — the
+three-step "finish your account" flow the router renders right after signup
+(`App.tsx:425`). It shares the auth scope's palette, so it belongs in the same
+measurement:
+
+```bash
+node scripts/audit-design-tokens.mjs --view=auth
+```
+
+| Metric | Before (7 files) | Before (+ onboarding) | After | Aim |
+|---|---|---|---|---|
+| text colours | 11 | 12 | **12** | ≤ 12 |
+| border radii | 5 | 5 | **5** | ≤ 6 |
+| button styles | 4 | **7** | **4** | ≤ 5 |
+
+The scope label now reads *"sign-in page + the account modal + the post-signup
+flow"*.
+
+**Five controls joined the vocabulary.** The two *Back* buttons → `secondary`,
+*Next* and *Continue to dashboard* → `primary` (`flex-1` kept), and the four role
+cards ("Teacher", "Student", "Parent", "Institution" — icon, title, description)
+→ `Chip` with a card layout (`w-full flex-col items-start …`).
+
+**Why the role cards stay `role="button"`, not radios.** The end-to-end signup
+audit picks them with `getByRole('button', { name: /^Teacher/ })`
+(`teacherAudit5Behaviour.test.tsx:57`). A `radiogroup` would be defensible design,
+but it would break the flow's contract for no gain: `Chip` already announces the
+choice (`aria-pressed`), and the card is a pressed-button family with a live
+selected style.
+
+Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=auth`
+**12 / 5 / 4** ✅ (the other nine scopes unchanged) · `check:buttons` ✅ — budget
+**359 → 354** raw `<button>`s in 59 files · `designSystemGuard` +
+`buttonVocabularyRatchet` + `signupOptionsParity` + `roleClickThrough` ✅ 71
+tests · the nine auth suites (`standaloneAuthForm`, `loginFlow`, `phoneOtpForm`,
+`phoneOtpPending`, `emailOtpReload`, `smsDeadEnd`, `googleLoginDoctor`,
+`authPersistence`, `oauthCallbackCleanup`) ✅ 65 tests.
+
+**The migration queue is empty.** Every file the audits named — the four
+`?view=dashboard` roles, the messenger and its dialogs, the AI overlay, the
+sign-in surface, the PYQ flow, the flashcard studio, the exam engine, the
+bookmarks shelf, the forum and the mistake notebook — is on the shared
+vocabulary, and the ratchet keeps the rest of the repo from growing back.
+

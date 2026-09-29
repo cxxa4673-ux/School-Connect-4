@@ -65,6 +65,7 @@ const AUTH_FILES = [
   'src/components/auth/PhoneOtpForm.tsx',
   'src/components/auth/GoogleLoginDoctor.tsx',
   'src/components/modals/AuthModal.tsx',
+  'src/components/auth/OnboardingPage.tsx',
 ];
 
 /** Everything the ?view=pyq scope renders (previous-year questions). */

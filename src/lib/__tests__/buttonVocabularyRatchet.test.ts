@@ -78,6 +78,7 @@ const AUDITED_FILES = [
   'src/components/auth/PhoneOtpForm.tsx',
   'src/components/auth/GoogleLoginDoctor.tsx',
   'src/components/modals/AuthModal.tsx',
+  'src/components/auth/OnboardingPage.tsx',
   // ?view=pyq scope: the explorer, the subject and chapter pages, and the
   // question card they all render.
   'src/components/pyq/PYQExplorer.tsx',
