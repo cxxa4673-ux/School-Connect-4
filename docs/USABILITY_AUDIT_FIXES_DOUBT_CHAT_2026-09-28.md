@@ -496,7 +496,7 @@ left running so the rendered page can be inspected by eye.
 ## 5. Follow-ups (not part of this change)
 
 * The other pages (PYQ, test engine, study, admin, auth, store…) still hand-roll
-  buttons — **354 across 59 files**, counted by
+  buttons — **341 across 58 files**, counted by
   `node scripts/button-inventory.mjs` (674 before §6 took the first instalment
   off the queue and the dashboard's parent role the second; see also the
   dashboard log's §6). They are not part of either audit, and fixing them

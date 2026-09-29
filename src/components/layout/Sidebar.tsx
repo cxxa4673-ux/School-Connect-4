@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { useApp, AppView } from '../../context/AppContext';
-import { visibleLibraryItems } from '../../lib/libraryScope';
 import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
 import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, ChevronDown, Network, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
@@ -91,20 +90,18 @@ export const Sidebar: React.FC = () => {
 
   // Study-layer badges come from the real saved data (decks, maps, requests,
   // groups, unanswered threads) — never a fixed string.
-  const { dueCount, incomingRequests, studyGroups, forumThreads } = useStudy();
+  const { dueCount, incomingRequests } = useStudy();
 
-  // Mind Map & Flashcards badge helper: how many uploaded concept maps this user can see.
-  const conceptMapCount = useMemo(
-    () =>
-      visibleLibraryItems((marketplaceItems || []).filter((i) => !i.isBundled), currentUser).filter(
-        (i) => i.contentType === 'Concept Map',
-      ).length,
-    [marketplaceItems, currentUser],
-  );
-
+  /**
+   * Audit #12 (rail density): every row used to carry a chip — totals for
+   * history/bookmarks/maps, "Up to date"/"Done" states, group sizes — so the
+   * eye had to filter six numbers before it could pick a destination. A badge
+   * now means one thing only: *there is something waiting for you*
+   * (unread, behind, due, new request, goals left). The plain totals live on
+   * the page the row opens; nothing is lost, only un-shouted.
+   */
   // Pending goals for TODAY only — older unfinished goals are not today's debt.
   const activeGoalsCount = todaysGoals(dailyGoals).filter((g) => !g.isDone).length;
-  const totalBookmarks = bookmarks.length;
   // C6: a local-mode parent's own `testAttempts` are always empty — the badge
   // must count the LINKED CHILD's attempts (Supabase mode already scopes
   // `testAttempts` to the child via RLS, so only local needs the mirror).
@@ -178,29 +175,29 @@ export const Sidebar: React.FC = () => {
     { id: 'institutes', label: 'Explore Institutes', icon: Compass },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'syllabus', label: 'Syllabus Tracker', icon: MapPin, badge: syllabusBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
-    { id: 'mind-maps', label: 'Mind Map & Flashcards', icon: Network, badge: dueCount > 0 ? `${dueCount} due` : conceptMapCount > 0 ? `${conceptMapCount} maps` : 'Up to date', badgeColor: dueCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'mind-maps', label: 'Mind Map & Flashcards', icon: Network, badge: dueCount > 0 ? `${dueCount} due` : undefined, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
     { id: 'revise', label: 'Revise', icon: RotateCcw },
     { id: 'study', label: 'Study', icon: BookOpen },
     ...(seesPYQ(currentUser)
-      ? [{ id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: (questions || []).length > 0 ? (questions || []).length : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' } as NavItem]
+      ? [{ id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion } as NavItem]
       : []),
     ...(seesClassroomTests(currentUser)
       ? [{ id: 'test-series', label: 'Classroom Tests', icon: Timer } as NavItem]
       : []),
     { id: 'ncert', label: 'Library', icon: Library },
     { id: 'book-store', label: 'Book Store', icon: Store },
-    { id: 'history', label: 'My Tests History', icon: History, badge: totalAttempts },
-    { id: 'bookmarks', label: 'Bookmark Questions', icon: Bookmark, badge: totalBookmarks },
+    { id: 'history', label: 'My Tests History', icon: History },
+    { id: 'bookmarks', label: 'Bookmark Questions', icon: Bookmark },
   ];
 
   const studentCommunityItems: NavItem[] = [
     { id: 'friends', label: 'Friends', icon: UserPlus, badge: incomingRequests.length > 0 ? `${incomingRequests.length} new` : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'study-groups', label: 'Study Groups', icon: Users, badge: studyGroups.length > 0 ? studyGroups.length : undefined },
-    { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : undefined },
+    { id: 'study-groups', label: 'Study Groups', icon: Users },
+    { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare },
   ];
 
   const studentToolsItems: NavItem[] = [
-    { id: 'daily-goals', label: 'Daily Goals & Targets', icon: CheckSquare, badge: activeGoalsCount > 0 ? `${activeGoalsCount} Left` : 'Done', badgeColor: activeGoalsCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'daily-goals', label: 'Daily Goals & Targets', icon: CheckSquare, badge: activeGoalsCount > 0 ? `${activeGoalsCount} Left` : undefined, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
     { id: 'analytics', label: 'Analytics & Readiness', icon: BarChart3 },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
   ];
@@ -239,8 +236,8 @@ export const Sidebar: React.FC = () => {
     { id: 'ncert', label: 'Library', icon: Library },
     { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee },
     { id: 'book-store', label: 'Book Store', icon: Store },
-    { id: 'study-groups', label: 'Study Groups', icon: Users, badge: studyGroups.length > 0 ? studyGroups.length : undefined },
-    { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : undefined },
+    { id: 'study-groups', label: 'Study Groups', icon: Users },
+    { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
     { id: 'institutes', label: 'Explore Institutes', icon: Compass },
   ];

@@ -877,3 +877,94 @@ sign-in surface, the PYQ flow, the flashcard studio, the exam engine, the
 bookmarks shelf, the forum and the mistake notebook — is on the shared
 vocabulary, and the ratchet keeps the rest of the repo from growing back.
 
+---
+
+## 16. Round 12 — the study hub (`--view=study`, 14 findings)
+
+A third audit, this time of `?view=study`: 17 text colours, 26 button styles,
+five typography findings, one outline gap, one ragged grid, one grouping
+problem, one density problem, one spacing problem and one redundant action.
+
+**Scope note.** The audit ran against the deployed build (main). Several of its
+findings are the *same shell* elements the earlier rounds already fixed, so this
+section records, per issue, the before (main) and the after (this branch) with
+the check that proves it. The new scope:
+
+```bash
+node scripts/audit-design-tokens.mjs --view=study
+```
+
+| Metric | Main's shell + StudyHub | After | Aim |
+|---|---|---|---|
+| text colours | 14 | **10** | ≤ 12 |
+| border radii | 5 | **5** | ≤ 6 |
+| button styles | **31** | **5** | ≤ 5 |
+
+(The audit's own counters read 17 / 26 on the deployed page; this script
+collapses Tailwind steps that resolve to the same oklch, so it reports a smaller
+absolute number for the same page. Both are inside the aims now.)
+
+### Issue by issue
+
+1. **17 text colours** — the study page itself painted five families (blue,
+   amber, emerald, cyan, purple) for four meanings, on top of the shell's ramp.
+   Fix: the 13 raw controls on `StudyHub` moved onto `Button`/`Chip`, which
+   paint from the five-variant palette; the page's own `text-cyan-400` /
+   `text-purple-300` accents came from the shell (already folded in rounds 2–5).
+   Measured: **10 colours**, aim met.
+2. **26 button styles (Major)** — 13 hand-rolled controls on the hub (three
+   different blues for "primary", a `p-2` icon button that was a fourth, a
+   border-only "Band karo", chips with two different selected colours) plus the
+   shell's. Fix: all 13 → `Button` (`primary`/`secondary`/`ghost`) or `Chip`
+   (`selected=`); the shell's were already migrated. Measured: **5 styles**,
+   aim met. `StudyHub` now has **0 raw `<button>`s**.
+3. **10px tagline** (`#school-connect-main-logo-button`) — *already fixed*: the
+   tagline is `text-xs` (Navbar.tsx:316), and `src/index.css` resolves any
+   arbitrary sub-12px size to the 12px step.
+4. **Truncated sidebar label** (`truncate` → "Previous Year Questions (PYQ…") —
+   *already fixed*: `renderNavList` wraps the label (`min-w-0`, `wrap`) and the
+   badge is `shrink-0`, so the full label is readable in the 256px rail.
+5. **19 characters of ALL CAPS** ("Tools & Performance") — *already fixed*: the
+   group label is a sentence-case `<h2>` disclosure.
+6. **Truncated "Study Analytics & Readiness"** — same fix as #4 (`truncate`
+   removed from nav labels).
+7. **11px "525 flashcards due today"** — *already fixed*: the footer banner is
+   `text-xs` (Sidebar.tsx:607).
+8. **11px "Boards • 166 material"** — fixed here: the hub header's meta line was
+   `text-[11px]`; it is `text-xs` now (14 sub-12px occurrences in the file).
+9. **H1 → H3 skip** — fixed here: the material card's title is an `<h2>` (the
+   page's own level), and the detail sheet's section headings stepped down to
+   `<h3>` under the dialog's `<h2>` — the same skip, one screen away.
+10. **Ragged card heights** — fixed here: the card's body is `flex-1` and the
+    `StaggerItem` wrapper carries `h-full`, so every card in a grid row stretches
+    to the tallest and the action row (`AI` / `Padho`) is pinned to one line.
+    Titles can still wrap: the fix removes the *raggedness*, not the content.
+11. **Search isolated on the far right** — fixed here: the centred three-column
+    grid (spacer · tabs · search) is gone; the tabs are left-aligned and the
+    search sits in the **same row as the category shelves**, so "kis shelf me" and
+    "kya dhoondo" read as one decision. `studyHubMerged`'s layout contract was
+    updated with it (it used to pin the very arrangement the audit flagged).
+12. **Dense sidebar (Major)** — fixed here (with the disclosures from round 4):
+    a badge now means *something is waiting for you*. Removed the standing totals
+    and states — tests-history count, bookmarks count, question-bank count, "N
+    maps" / "Up to date", study-group and forum sizes, "Done" — leaving unread
+    chat, syllabus-behind, flashcards-due, friend requests and goals-left. Seven
+    chips left the rail; the numbers still live on the page each row opens.
+13. **Tightly clustered utility buttons** — fixed here: the right cluster's gap
+    went `gap-2` → `gap-3` (8px → 12px) with the same 36px targets, so the ID
+    pill, AI, role switcher and profile are no longer adjacent hit areas.
+14. **Redundant "Library"** — fixed here: the header button is gone (the sidebar
+    owns Library as a primary destination). The library is still reachable from
+    the empty state's *Library kholo*, which only appears when a filter matches
+    nothing — a recovery path, not a second primary.
+
+### Verification
+
+`tsc` ✅ · `npm run build` ✅ · `check:design --view=study` **10 / 5 / 5** ✅
+(the other ten scopes unchanged) · `check:buttons` ✅ — budget **354 → 341** raw
+`<button>`s in 58 files · `designSystemGuard` **61 tests** (new `STUDY_FILES`) +
+`buttonVocabularyRatchet` ✅ · `studyHubMerged` (17) + `studyViews` +
+`preparationFlow` + `dailyTargetsPage` ✅ 66 · `Sidebar` +
+`sidebarNavMatchesViewRoles` + `MobileBottomNavigation` + `checklistPatterns`
+✅ 38 · `viewCoverageSweep` (student) ✅ · `roleClickThrough` (4 roles) ✅.
+

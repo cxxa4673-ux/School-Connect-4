@@ -12,6 +12,9 @@ import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/s
 import { storeBadge } from '../../lib/storeScope';
 import { loadOrders } from '../../services/storeService';
 import { entitledItemIds } from '../../services/storeService';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import {
   BookOpen,
@@ -22,7 +25,6 @@ import {
   Network,
   GraduationCap,
   ExternalLink,
-  Library,
   Star,
   ArrowRight,
   CheckCircle2,
@@ -201,10 +203,10 @@ export const StudyHub: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
                 Study
               </span>
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-400 font-mono">
                 {currentExam || 'Aapka exam'} • {allItems.length} material
               </span>
             </div>
@@ -217,91 +219,85 @@ export const StudyHub: React.FC = () => {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 md:ml-auto">
-            <button
-              type="button"
+            <Button
+              variant="primary"
+             
               onClick={() => launchAIFormulaSheet(currentExam)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
             >
               <Sparkles className="w-4 h-4 text-blue-200" aria-hidden="true" />
               AI Formula Sheet
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="secondary"
+             
               onClick={() => setCurrentView('book-store' as never)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs transition"
             >
               <Store className="w-4 h-4 text-amber-300" aria-hidden="true" />
               Book Store
-            </button>
-            <button
-              type="button"
-              onClick={() => setCurrentView('ncert' as never)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs transition"
-            >
-              <Library className="w-4 h-4 text-emerald-300" aria-hidden="true" />
-              Library
-            </button>
+            </Button>
+            {/* Audit #14: the header used to repeat "Library" as a button,
+                while the sidebar already has Library as a primary destination —
+                two "primary" ways to the same place, which is a wayfinding
+                smell rather than a shortcut. The sidebar owns it now, and the
+                library's own empty state is the only second entry point. */}
           </div>
         </div>
       </div>
 
       {/* ------------------------------------------------- tabs + filters */}
       <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm">
-        {/* Tabs (Explore | Meri Study) exactly beech me — 3-column grid par
-            pehla column sirf spacer hai aur search aakhri me, isliye tabs
-            screen ke centre par hi rehte hain (dono side barabar jagah). */}
-        <div className="flex flex-col sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center gap-3">
-          <div
-            aria-hidden="true"
-            className="hidden sm:block order-3 sm:order-1"
-          />
-          <div className="order-1 sm:order-2 mx-auto flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700">
+        {/* Tabs first, left-aligned: the centred 3-column grid that used to
+            hold them pushed the search to the far edge of the panel, away from
+            the filters it belongs with (audit #11). */}
+        <div className="flex items-center gap-1 self-start bg-slate-800/80 p-1 rounded-xl border border-slate-700">
             {(
               [
                 ['explore', 'Explore'],
                 ['mine', `Meri Study (${myItems.length})`],
               ] as const
             ).map(([key, label]) => (
-              <button
+              <Chip
+                selected={tab === key}
                 key={key}
-                type="button"
+               
                 onClick={() => setTab(key)}
                 aria-pressed={tab === key}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
-                  tab === key ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-                }`}
               >
                 {label}
-              </button>
+              </Chip>
             ))}
-          </div>
-
-          <div className="relative order-2 sm:order-3 w-full sm:w-72 sm:justify-self-end">
-            <Search
-              className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <input
-              type="text"
-              placeholder="Topic, chapter ya teacher dhoondo…"
-              aria-label="Study material me dhoondo"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
-            />
-          </div>
         </div>
 
         {tab === 'explore' && (
           <>
+            {/* Find + filter as ONE group (audit #11): the category shelves and
+                the search sit in the same row on desktop, so "kis shelf me" and
+                "kya dhoondna hai" read as the same decision — and the search
+                stays visible on the "Meri Study" tab below. */}
+            <div className="flex flex-col lg:flex-row lg:items-center gap-2">
+              <div className="relative order-1 lg:order-2 w-full lg:w-72 lg:shrink-0 lg:ml-auto">
+              <Search
+                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                placeholder="Topic, chapter ya teacher dhoondo…"
+                aria-label="Study material me dhoondo"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+              />
+            </div>
             {/* Shelves — wahi jo Library me hain */}
-            <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
+            <div className="order-2 lg:order-1 flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 lg:flex-1">
               {shelves.map((s) => {
                 const count = allItems.filter((i) => itemMatchesShelf(i, s)).length;
                 return (
-                  <button
+                  <Chip
+                    selected={shelf === s}
                     key={s}
-                    type="button"
+                   
                     data-shelf={s}
                     title={
                       s === 'All' || !shelfUsage[s]
@@ -317,36 +313,28 @@ export const StudyHub: React.FC = () => {
                       }
                     }}
                     aria-pressed={shelf === s}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold border whitespace-nowrap transition ${
-                      shelf === s
-                        ? 'bg-blue-600 border-blue-500 text-white'
-                        : 'bg-slate-800/70 border-slate-700 text-slate-300 hover:text-white'
-                    }`}
                   >
                     {ICON_FOR[s] || <Layers className="w-3.5 h-3.5" aria-hidden="true" />}
                     {s}
-                    {count > 0 && <span className="text-[10px] text-slate-400">{count}</span>}
-                  </button>
+                    {count > 0 && <span className="text-xs text-slate-400">{count}</span>}
+                  </Chip>
                 );
               })}
+            </div>
             </div>
 
             {subjects.length > 0 && (
               <div className="flex items-center gap-1.5 bg-slate-800/60 p-1 rounded-lg border border-slate-700 overflow-x-auto custom-scrollbar">
                 {(['All', ...subjects] as const).map((sub) => (
-                  <button
+                  <Chip
+                    selected={subject === sub}
                     key={sub}
-                    type="button"
+                   
                     onClick={() => setSubject(sub as SubjectName | 'All')}
                     aria-pressed={subject === sub}
-                    className={`px-3 py-1 rounded-md text-xs whitespace-nowrap transition ${
-                      subject === sub
-                        ? 'bg-slate-700 text-blue-300 font-bold'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
                   >
                     {sub}
-                  </button>
+                  </Chip>
                 ))}
               </div>
             )}
@@ -368,14 +356,15 @@ export const StudyHub: React.FC = () => {
               ? 'Book Store se koi book lo ya Library kholo — wo yahan apne aap aa jayegi.'
               : 'Dusra shelf, subject ya search try karo.'}
           </p>
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            className="mt-1"
+           
             onClick={() => setCurrentView((tab === 'mine' ? 'book-store' : 'ncert') as never)}
-            className="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold"
           >
             {tab === 'mine' ? 'Book Store kholo' : 'Library kholo'}
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       ) : (
         <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -383,23 +372,30 @@ export const StudyHub: React.FC = () => {
             const badge = storeBadge(item);
             const owned = ownedIds.includes(item.id);
             const points = (item.sections || []).reduce((n, s) => n + (s.points?.length || 0), 0);
+            // `h-full` on the wrapper too: the article's own h-full needs a
+            // parent with a definite height, otherwise the grid stretch never
+            // reaches it (audit #10).
             return (
-              <StaggerItem key={item.id}>
+              <StaggerItem key={item.id} className="h-full">
                 <motion.article
                   whileHover={{ y: -3 }}
                   className="relative h-full p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/40 transition flex flex-col gap-3 shadow-sm"
                 >
                   <div className="flex items-start gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
                       {item.subject || 'General'} • {item.contentType}
                     </span>
-                    <span className="ml-auto text-[11px] font-mono text-slate-400 whitespace-nowrap">
+                    <span className="ml-auto text-xs font-mono text-slate-400 whitespace-nowrap">
                       {readTimeFor(item)}
                     </span>
                   </div>
 
-                  <div>
-                    <h3 className="text-sm font-bold text-white leading-snug">{item.title}</h3>
+                  {/* The body grows so the action row can be pinned to the
+                      bottom of every card: titles/descriptions differ in length,
+                      so without this the "AI" and "Padho" buttons sit at
+                      different heights across a row (audit #10). */}
+                  <div className="flex-1">
+                    <h2 className="text-sm font-bold text-white leading-snug">{item.title}</h2>
                     {item.description && (
                       <p className="mt-1 text-xs text-slate-300 leading-relaxed line-clamp-3">
                         {item.description}
@@ -407,7 +403,7 @@ export const StudyHub: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                     <span className="truncate">{item.authorName || 'School Connect'}</span>
                     {points > 0 && (
                       <>
@@ -425,7 +421,7 @@ export const StudyHub: React.FC = () => {
 
                   <div className="mt-auto flex items-center gap-2 pt-3 border-t border-slate-800">
                     <span
-                      className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                      className={`px-2 py-0.5 rounded-md text-xs font-bold border ${
                         owned || badge.kind === 'free'
                           ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
                           : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
@@ -434,28 +430,28 @@ export const StudyHub: React.FC = () => {
                       {owned ? 'MERI STUDY' : badge.label}
                     </span>
                     <div className="ml-auto flex items-center gap-1.5">
-                      <button
-                        type="button"
+                      <Button
+                        variant="secondary"
+                       
                         onClick={() =>
                           triggerAIQuickPrompt(
                             `Give me an interactive quiz and study guide on: ${item.title}`,
                           )
                         }
-                        className="p-2 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 transition"
                         title="AI Study Guide"
                         aria-label={`AI se padho: ${item.title}`}
                       >
                         <Sparkles className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
+                      </Button>
+                      <Button
+                        variant="primary"
+                       
                         onClick={() => openGuide(item)}
                         aria-label={`Open ${item.title}`}
-                        className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold transition flex items-center gap-1.5"
                       >
                         <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                         Padho
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 </motion.article>
@@ -486,24 +482,24 @@ export const StudyHub: React.FC = () => {
             >
               <div className="flex items-start gap-3 border-b border-slate-800 pb-3">
                 <div className="min-w-0">
-                  <span className="text-[11px] font-bold text-blue-400 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
                     {openItem.subject || 'General'} • {openItem.contentType}
                   </span>
                   <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">{openItem.title}</h2>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     {openItem.authorName || 'School Connect'}
                     {openItem.classLevel ? ` · ${openItem.classLevel}` : ''}
                     {openItem.chapter ? ` · ${openItem.chapter}` : ''}
                   </p>
                 </div>
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
+                 
                   onClick={() => setOpenItem(null)}
                   aria-label="Band karo"
-                  className="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
-                </button>
+                </Button>
               </div>
 
               {openItem.description && (
@@ -514,10 +510,10 @@ export const StudyHub: React.FC = () => {
 
               {(openItem.sections || []).map((section, idx) => (
                 <div key={`${section.heading}-${idx}`} className="space-y-1.5">
-                  <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wide flex items-center gap-2">
+                  <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wide flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                     {section.heading}
-                  </h4>
+                  </h3>
                   {section.body && (
                     <p className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300">
                       {section.body}
@@ -536,7 +532,7 @@ export const StudyHub: React.FC = () => {
               ))}
 
               {(openItem.rating || 0) > 0 && (
-                <p className="flex items-center gap-1.5 text-[11px] text-amber-300">
+                <p className="flex items-center gap-1.5 text-xs text-amber-300">
                   <Star className="w-3.5 h-3.5 fill-amber-300" aria-hidden="true" />
                   {Number(openItem.rating).toFixed(1)}
                   {openItem.totalRatings ? ` · ${openItem.totalRatings} rating` : ''}
@@ -544,41 +540,42 @@ export const StudyHub: React.FC = () => {
               )}
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-3 border-t border-slate-800">
-                <button
-                  type="button"
+                <Button
+                  variant="primary"
+                 
                   onClick={() => {
                     triggerAIQuickPrompt(
                       `Generate 5 challenging practice questions with full explanations based on: ${openItem.title}`,
                     );
                     setOpenItem(null);
                   }}
-                  className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
                 >
                   <Sparkles className="w-4 h-4" aria-hidden="true" />
                   Practice with Connect AI
-                </button>
+                </Button>
                 {(openItem.url || ownedIds.includes(openItem.id)) && (
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
+                   
                     onClick={() => void openFile(openItem)}
-                    className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1.5"
                   >
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     PDF / file kholo ↗
-                  </button>
+                  </Button>
                 )}
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
+                  className="sm:ml-auto"
+                 
                   onClick={() => {
                     setOpenItem(null);
                     setOpenFileNote('');
                   }}
-                  className="sm:ml-auto px-4 py-2 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-xs font-medium transition"
                 >
                   Band karo
-                </button>
+                </Button>
                 {openFileNote && (
-                  <p role="status" className="text-[11px] text-amber-300">
+                  <p role="status" className="text-xs text-amber-300">
                     {openFileNote}
                   </p>
                 )}

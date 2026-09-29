@@ -102,6 +102,15 @@ const SCOPES = {
     'src/components/modals/AuthModal.tsx',
     'src/components/auth/OnboardingPage.tsx',
   ],
+  // The study hub (?view=study) — the one page that merges the old "Study" and
+  // "Study Repository" screens, inside the app shell.
+  study: [
+    'src/components/study/StudyHub.tsx',
+    'src/components/layout/Navbar.tsx',
+    'src/components/layout/Sidebar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
+    'src/components/modals/ProfileModal.tsx',
+  ],
   // The mistake notebook (?view=mistakes) — the student's own error log and the
   // weakest-chapter drill, inside the app shell.
   mistakes: [
@@ -502,6 +511,7 @@ const VIEW_LABEL = {
   bookmarks: '(the saved-questions shelf)',
   forum: '(the community forum)',
   mistakes: '(the mistake notebook + weakest-chapter drill)',
+  study: '(the study hub, inside the app shell)',
 };
 console.log(`Design audit — ?view=${VIEW} ${VIEW_LABEL[VIEW] || ''}`.trimEnd() + '\n');
 let failed = false;

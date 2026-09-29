@@ -52,7 +52,6 @@
   "src/components/study/RevisionHub.tsx": 7,
   "src/components/study/ShortNotesGrid.tsx": 12,
   "src/components/study/SolutionPanel.tsx": 6,
-  "src/components/study/StudyHub.tsx": 13,
   "src/components/study/WeakTopicPack.tsx": 19,
   "src/components/syllabus/SyllabusTracker.tsx": 12,
   "src/components/test-engine/CBTTestEngine.tsx": 2,

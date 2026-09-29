@@ -453,8 +453,12 @@ export const Navbar: React.FC = () => {
           </div>
         )}
 
-        {/* Right: Unique School-Connect ID, AI Assistant, Role Switcher, Profile */}
-        <div className="flex items-center gap-2">
+        {/* Right: Unique School-Connect ID, AI Assistant, Role Switcher, Profile.
+            Audit #13: five controls sat in one row with 8px between them, so a
+            mis-tap could land on your profile (or sign out) instead of the ID
+            pill. 12px + the components' own min-h-9 keeps the strip tight but
+            separates the targets. */}
+        <div className="flex items-center gap-3">
           {/* Unique School-Connect ID Pill */}
           {/* ✨ Animation: spring ID pill button (hover 1.05 / tap 0.95, stiffness 400) */}
           {/* All right-cluster controls share the same h-9 + rounded-lg metric so
