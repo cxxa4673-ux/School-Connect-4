@@ -92,7 +92,10 @@ function readStandaloneOptIn(): boolean {
  * auto-detecting email-or-mobile field). Slate-based classes keep it inside
  * the app's light/dark remap like every other screen.
  */
-export const LoginPage: React.FC = () => {
+export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean }> = ({
+  brandHeadingLevel = 1,
+  compact = false,
+}) => {
   const [standalone] = useState(readStandaloneOptIn);
 
   /**
@@ -219,14 +222,29 @@ export const LoginPage: React.FC = () => {
   const originChecklist = googleOriginChecklist();
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden">
+    <div
+      className={`${
+        // `compact`: the public SEO landing renders its own heading above this
+        // card, so claiming the full viewport would push the sign-in form below
+        // the fold on a phone.
+        compact ? 'min-h-[62vh]' : 'min-h-screen'
+      } bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden`}
+    >
       {/* Background glow accents */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Brand header */}
+      {/* Brand header.
+          SEO: the public landing that wraps this card owns the page's single H1
+          (see `components/seo/PublicSeoLanding.tsx`), so when it is present the
+          lockup steps down to an H2 — otherwise `?view=revise` shipped two H1s,
+          and the brand name is not what the page is about. */}
       <div className="text-center mb-6 relative z-10">
-        <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">School-Connect</h1>
+        {brandHeadingLevel === 2 ? (
+          <h2 className="text-3xl font-extrabold text-slate-100 tracking-tight">School-Connect</h2>
+        ) : (
+          <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">School-Connect</h1>
+        )}
         <p className="text-sm text-slate-400 mt-1.5">CBT &amp; AI Academic Ecosystem</p>
       </div>
 

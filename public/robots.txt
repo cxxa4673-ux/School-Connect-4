@@ -1,0 +1,16 @@
+# https://school-connect-4-bvtv.vercel.app/robots.txt
+#
+# Everything under /api/ is a JSON endpoint (auth, AI, payments) — there is
+# nothing in it worth a crawl and no HTML to render. The app shell is served
+# from / with `?view=` query routes; the ones listed in the sitemap each render
+# their own public landing for a signed-out visitor, which is exactly what a
+# crawler is.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /setup.html
+Disallow: /dashboard_setup.sql
+Disallow: /setup_part
+
+Sitemap: https://school-connect-4-bvtv.vercel.app/sitemap.xml

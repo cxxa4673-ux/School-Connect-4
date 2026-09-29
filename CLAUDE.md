@@ -82,6 +82,23 @@ npm start        # serve production build
 - The floating AI bot (`ConnectAIAssistant`) is intentionally **not mounted** in
   chat views (`doubt-chat`, `chat`, `teacher-doubts`) — see `App.tsx`.
 
+## SEO / AEO / GEO (read before touching metadata)
+
+- A crawler opening `?view=…` has **no session**, so what it indexes is the
+  signed-out render. Signed-out views therefore render a **public landing**
+  (`src/components/seo/PublicSeoLanding.tsx`) around the sign-in card, with the
+  copy in `src/data/seoLandingContent.ts`. See `docs/SEO_AEO_GEO.md`.
+- **One H1 per page.** The landing owns it; `LoginPage` drops its brand lockup
+  to an H2 for this reason (`brandHeadingLevel`).
+- Metadata lives in **one** place: `src/lib/seo.ts` (site constants, tag writer,
+  JSON-LD node builders). The static `index.html` head is the no-JS fallback and
+  carries the site-wide `#ld-site` graph; a mounted view removes it and owns the
+  page-shaped nodes instead, so two graphs never disagree.
+- **Never invent numbers.** Every figure in metadata or landing copy must be
+  countable from `data/` (39 chapter records, 304 formulas, the bundled banks).
+- If you add a public landing view, add its copy, its URL to
+  `public/sitemap.xml`, and a case to `src/lib/__tests__/seoLanding.test.tsx`.
+
 ## Chat / UI conventions
 
 - Messenger look: own bubbles `bg-indigo-600`, incoming `bg-slate-800`, both on

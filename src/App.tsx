@@ -35,6 +35,8 @@ import { LoginPage } from './components/auth/LoginPage';
 import { OnboardingPage } from './components/auth/OnboardingPage';
 import { LegalPage } from './components/layout/LegalPages';
 import { NotFoundView } from './components/layout/NotFoundView';
+import { PublicSeoLanding } from './components/seo/PublicSeoLanding';
+import { landingForView } from './data/seoLandingContent';
 import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
 import { canAccessView } from './lib/viewRoute';
 import { preferencesManager } from './lib/preferences';
@@ -417,8 +419,23 @@ const AppShell: React.FC = () => {
     );
   }
 
+  /**
+   * Signed-out: the sign-in card sits inside the PUBLIC landing page for the
+   * requested view.
+   *
+   * SEO/AEO: a crawler landing on `/?view=revise` has no session, so it used to
+   * get the auth card and nothing else — one H1, no H2s, no links, no schema
+   * and no answer-shaped text. The landing supplies the real page around the
+   * card (takeaway, definition, question headings, comparison, FAQ, internal
+   * and external links, JSON-LD) and it is the same DOM a human sees, so
+   * nothing is served to bots only.
+   */
   if (!isAuthenticated) {
-    return <LoginPage />;
+    return (
+      <PublicSeoLanding content={landingForView(currentView)}>
+        <LoginPage brandHeadingLevel={2} compact />
+      </PublicSeoLanding>
+    );
   }
 
   if (needsOnboarding) {
