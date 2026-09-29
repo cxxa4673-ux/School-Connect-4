@@ -8,7 +8,9 @@ The 14 findings below are the heuristic audit of the live page
 `https://school-connect-4-bvtv.vercel.app/?view=doubt-chat` ("School-Connect |
 CBT & AI Academic Ecosystem" — the messenger). Ten were Minor, four were Major:
 #3 (26 button styles), #7 (no `<h1>`), #12 (duplicate Add actions) and #14 (the
-rail's density).
+rail's density). The six dialogs the page opens
+(add-classmate / add-teacher / add-parent, call history, the call overlay, the
+media lightbox) are part of the same scope and were migrated in the same pass.
 
 This document records, for every finding, the **root cause** and the **minimal
 fix that was applied** — HTML, CSS, ARIA or copy, staying inside the existing
@@ -81,16 +83,23 @@ After fix, in detail (`npm run check:design --view=doubt-chat --debug`):
   success · danger), all on one geometry, plus, counted separately: `2` glyph
   cells and `1` structural click-catcher
 
-Raw `<button>` tags in `DoubtChatSystem.tsx`: **48 → 5**, and the five that
-remain are controls the shared vocabulary cannot express. Each carries an
+The scope also includes the six dialogs the page's own buttons open
+(`AddClassmateModal`, `AddTeacherModal`, `AddParentModal`, `CallHistoryPanel`,
+`CallOverlay`, `MediaLightboxModal`): they mount on demand, but a hand-rolled
+button inside them is still a style the user meets on this page, so they were
+migrated in the same pass and the metric above is measured with them in scope.
+
+Raw `<button>` tags across those seven files: **72 → 11**, and every one of the
+eleven is a control the shared vocabulary cannot express. Each carries an
 explicit marker and is pinned by
 `src/lib/__tests__/designSystemGuard.test.ts`:
 
 | Remaining raw button | Why it is not a `Button` |
 |---|---|
 | 2 × invisible click-catcher (`data-structural`, `tabIndex={-1}`) | A full-screen "tap anywhere to close" layer: not focusable, not announced |
-| 2 × emoji cell (`data-glyph-cell`) | The label *is* a single glyph inside a grid cell |
-| 1 × reaction pill (`data-glyph-cell`) | Glyph + count on a pill whose geometry comes from the count |
+| 2 × emoji cell, 1 × reaction pill (`data-glyph-cell`) | The label *is* a single glyph inside a grid cell |
+| 5 × call control (`data-glyph-cell`) | Accept / decline / mute / camera / hang-up: a call's primary controls are 48–56px discs whose shape carries the meaning and whose hit area must stay thumb-sized |
+| 1 × video play button (`data-glyph-cell`) | A 64px circular control centred over the video frame |
 
 ---
 
@@ -165,9 +174,17 @@ const MenuAction: React.FC<{ icon: …; label: string; danger?: boolean; onClick
   );
 ```
 
-The result is 5 styles for the whole view (14 buttons' worth of variety
-removed), and one rule that a reviewer can check: *a variant changes colour
-only, a size changes geometry only*.
+The same pass covered the six dialogs (24 more raw buttons: the modals' close
+buttons, the ID-connect submits, the class/subject filter chips — now `Chip`s —
+the directory rows' Message / Open Chat / Chat actions, the call panel's
+controls and the lightbox's zoom/play/close). Two things were deliberately *not*
+forced into the rectangle: the call controls and the lightbox play button keep
+their disc geometry, marked `data-glyph-cell` and covered by the guard test, for
+the same reason the emoji cells do — their shape is the control.
+
+The result is 5 styles for the whole view (24 buttons' worth of variety removed),
+and one rule that a reviewer can check: *a variant changes colour only, a size
+changes geometry only*.
 
 `src/lib/__tests__/designSystemGuard.test.ts` now covers this file too, so the
 next hand-rolled `<button>` in the chat scope fails the build unless it carries
@@ -209,6 +226,13 @@ header actions off the row.
 
 The separators inside the line became `aria-hidden` so a screen reader hears
 "Classmate SC-PAR-3492" instead of "bullet".
+
+**Same fix, same pass.** While the dialogs were in scope, all **71** remaining
+`text-[9px]` / `text-[10px]` / `text-[11px]` occurrences across the seven chat
+files were rewritten to `text-xs` (`DoubtChatSystem` 45, the six dialogs 26).
+They already *rendered* at the 12px floor thanks to the CSS rule shipped with the
+dashboard fix — this just makes the intent visible in the markup instead of
+relying on a floor to rescue it.
 
 ### #7 — no `<h1>` on the page (Major)
 
@@ -412,7 +436,12 @@ that make this a fix rather than a trick:
   their `role="menu"`, and the sync/session/blocked banners keep
   `role="status"` + `aria-live="polite"` after being made one line tall.
 * Icon-only buttons all carry an accessible name (`aria-label`), added where the
-  old markup relied on `title` alone.
+  old markup relied on `title` alone (the lightbox zoom and play controls, the
+  chat header's back/call/attach/emoji/send/record icons, the modal close
+  buttons).
+* Contrast bugs found while folding the palette were fixed, not filed: the linked
+  student's name in AddParentModal was `text-indigo-950` on an `indigo-950/60`
+  panel (~1.1:1, unreadable) and is now the ramp's strong step.
 * `role="menuitem"` is preserved on the message-actions rows; the menus keep
   their `role="menu"` containers.
 * Contrast was raised, never lowered: timestamps `indigo-100/90` (3.9:1) →
@@ -431,7 +460,7 @@ that make this a fix rather than a trick:
 |---|---|
 | `npm run lint` (`tsc --noEmit`) | pass |
 | `npm run build` | pass (Vite) |
-| `npm run check:design -- --view=doubt-chat` | pass — 9 / 5 / 5 (aims ≤ 12 / ≤ 6 / ≤ 5) |
+| `npm run check:design -- --view=doubt-chat` | pass — 9 / 5 / 5 (aims ≤ 12 / ≤ 6 / ≤ 5) **with the six dialogs in scope** |
 | `npm run check:design` (dashboard scope, unchanged) | pass — 9 / 5 / 5 |
 | `npx vitest run` | 190 files / 2078 tests — **189 files / 2077 tests pass**; the only failure is the **pre-existing** `devTextHidden.test.tsx` offender at `ProfileModal.tsx:821`, which reproduces on the base commit and is in a file this change does not touch |
 | `npx vitest run src/lib/__tests__/viewCoverageSweep.test.tsx` | pass — all 46 views × 4 roles still render with no dead ends (guards the #12 removals) |
@@ -454,11 +483,6 @@ left running so the rendered page can be inspected by eye.
 
 ## 5. Follow-ups (not part of this change)
 
-* The six chat *modals* (`AddClassmateModal`, `AddTeacherModal`,
-  `AddParentModal`, `CallHistoryPanel`, `CallOverlay`, `MediaLightboxModal`)
-  still own their button styling. They are mounted on demand rather than on first
-  paint, so they are outside the audited view's scope — but they are the obvious
-  next migration, and `check:design --view=…` already accepts a new scope.
 * `devTextHidden.test.tsx` flags `ProfileModal.tsx:821 [demo-talk] Demo Mode`.
   The line is genuinely gated (`canSwitchRoles() && isDemoUser(currentUser)`) —
   the test's `GATE_TOKEN` just does not know those two predicates. The fix is one
@@ -468,6 +492,6 @@ left running so the rendered page can be inspected by eye.
 * The other views (PYQ, test engine, study, admin, settings) still hand-roll
   buttons; `Button`/`Chip` and the audit script are ready to be pointed at them
   by extending `SCOPES` in `scripts/audit-design-tokens.mjs`.
-* `text-[9px]`–`text-[11px]` occurrences elsewhere in the app now render at the
-  12px floor via the CSS rule from the dashboard change; the chat scope's own
-  offenders were rewritten to `text-xs` so the intent is visible in the markup.
+* `text-[9px]`–`text-[11px]` occurrences in *other* views still render at the
+  12px floor via the CSS rule from the dashboard change. The seven audited chat
+  files no longer contain any (see #6).

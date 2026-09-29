@@ -53,6 +53,12 @@ const CHAT_FILES = [
   'src/components/layout/BlockedViewNotice.tsx',
   'src/components/layout/OfflineIndicator.tsx',
   'src/components/chat/DoubtChatSystem.tsx',
+  'src/components/chat/AddClassmateModal.tsx',
+  'src/components/chat/AddTeacherModal.tsx',
+  'src/components/chat/AddParentModal.tsx',
+  'src/components/chat/CallHistoryPanel.tsx',
+  'src/components/chat/CallOverlay.tsx',
+  'src/components/chat/MediaLightboxModal.tsx',
 ];
 
 /** Comments explain markup; they are not markup. */

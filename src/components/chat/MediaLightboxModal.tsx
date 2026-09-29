@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { X, ZoomIn, ZoomOut, Play, Pause } from 'lucide-react';
+import { Button } from '../ui/Button';
 import { ChatAttachment } from '../../types';
 import { PLACEHOLDER_IMAGE } from '../../lib/remoteImageFallback';
 
@@ -43,33 +44,31 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
         <div className="flex items-center gap-2">
           {attachment.type === 'image' && (
             <>
-              <button
-                type="button"
+              {/* Audit #3: these two carried a `title` and nothing else. A title
+                  is only a last-resort accessible name, so each now has a real
+                  `aria-label` as well as the shared ghost geometry. */}
+              <Button
+                variant="ghost"
                 onClick={() => setZoomLevel((z) => Math.max(0.6, z - 0.2))}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+                aria-label="Zoom out"
                 title="Zoom Out"
               >
-                <ZoomOut className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
+                <ZoomOut className="w-4 h-4" aria-hidden="true" />
+              </Button>
+              <Button
+                variant="ghost"
                 onClick={() => setZoomLevel((z) => Math.min(2.5, z + 0.2))}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+                aria-label="Zoom in"
                 title="Zoom In"
               >
-                <ZoomIn className="w-4 h-4" />
-              </button>
+                <ZoomIn className="w-4 h-4" aria-hidden="true" />
+              </Button>
             </>
           )}
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white transition"
-            title="Close"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <Button variant="ghost" onClick={onClose} aria-label="Close" title="Close">
+            <X className="w-5 h-5 text-rose-300" aria-hidden="true" />
+          </Button>
         </div>
       </div>
 
@@ -95,13 +94,21 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
 
-            {/* Play/Pause Center Button */}
+            {/* Play/Pause Centre Button — a 64px circular media control: its
+                geometry IS the control, so it stays a marked glyph cell rather
+                than being crushed into the rectangular Button grid. */}
             <button
               type="button"
+              data-glyph-cell=""
               onClick={() => setIsPlaying(!isPlaying)}
-              className="absolute w-16 h-16 rounded-full bg-indigo-600/90 hover:bg-indigo-500 text-white flex items-center justify-center shadow-2xl transition transform active:scale-95"
+              aria-label={isPlaying ? 'Pause video' : 'Play video'}
+              className="absolute grid h-16 w-16 place-items-center rounded-full bg-indigo-600/90 text-white shadow-2xl transition hover:bg-indigo-500 active:scale-95"
             >
-              {isPlaying ? <Pause className="w-8 h-8 fill-current" /> : <Play className="w-8 h-8 fill-current ml-1" />}
+              {isPlaying ? (
+                <Pause className="w-8 h-8 fill-current" aria-hidden="true" />
+              ) : (
+                <Play className="w-8 h-8 fill-current ml-1" aria-hidden="true" />
+              )}
             </button>
 
             {/* Video Controls Bar */}
@@ -112,7 +119,7 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
                 <span className="font-mono text-slate-400">{attachment.duration || '02:45'}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded font-bold">
+                <span className="text-xs bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded font-bold">
                   HD 1080p
                 </span>
               </div>

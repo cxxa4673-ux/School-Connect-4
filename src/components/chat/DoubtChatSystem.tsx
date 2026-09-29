@@ -915,16 +915,16 @@ export const DoubtChatSystem: React.FC = () => {
         </Button>
         {selectedFile ? (
           <div className="p-2.5 rounded-xl bg-slate-900 border border-emerald-500/30 flex items-center justify-between gap-2">
-            <span className="text-emerald-300 text-[10px] font-mono truncate">{selectedFile.name}</span>
-            <span className="text-[10px] text-slate-400 shrink-0">{formatBytes(selectedFile.size)}</span>
+            <span className="text-emerald-300 text-xs font-mono truncate">{selectedFile.name}</span>
+            <span className="text-xs text-slate-400 shrink-0">{formatBytes(selectedFile.size)}</span>
           </div>
         ) : (
-          <p className="text-[10px] text-slate-500">
+          <p className="text-xs text-slate-500">
             Choose a file from this device to send. Max 10MB — images, PDF, or a short video/audio clip.
           </p>
         )}
         {fileError && (
-          <div className="p-2 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-300 text-[11px]">
+          <div className="p-2 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs">
             {fileError}
           </div>
         )}
@@ -1014,35 +1014,35 @@ export const DoubtChatSystem: React.FC = () => {
     switch (type) {
       case 'parent_teacher':
         return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 flex items-center gap-1">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 flex items-center gap-1">
             <Users className="w-3 h-3 text-emerald-400" />
             <span>Parent-Faculty Link {subject ? `• ${subject}` : ''}</span>
           </span>
         );
       case 'student_teacher':
         return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/25 flex items-center gap-1">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/25 flex items-center gap-1">
             <GraduationCap className="w-3 h-3 text-blue-400" />
             <span>1-on-1 Faculty {subject ? `• ${subject}` : ''}</span>
           </span>
         );
       case 'class_group':
         return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 flex items-center gap-1">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 flex items-center gap-1">
             <Users className="w-3 h-3 text-indigo-400" />
             <span>Class Group {subject ? `• ${subject}` : ''}</span>
           </span>
         );
       case 'peer_student':
         return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/25 flex items-center gap-1">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/25 flex items-center gap-1">
             <User className="w-3 h-3 text-purple-400" />
             <span>Classmate (P2P)</span>
           </span>
         );
       case 'student_parent':
         return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/25 flex items-center gap-1">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/25 flex items-center gap-1">
             <Heart className="w-3 h-3 text-rose-400" />
             <span>Family Link</span>
           </span>
@@ -1091,7 +1091,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <h2 className="flex items-center gap-1 truncate text-sm font-bold text-white">
                   <span>Messages</span>
                 </h2>
-                <span className="block truncate font-mono text-[10px] text-slate-400">
+                <span className="block truncate font-mono text-xs text-slate-400">
                   ID: <strong className="text-indigo-300">{currentUser.schoolConnectId}</strong>
                 </span>
               </div>
@@ -1205,7 +1205,7 @@ export const DoubtChatSystem: React.FC = () => {
                     <School className="w-3.5 h-3.5" />
                   </div>
                   <div className="text-left truncate">
-                    <span className="block text-[10px] text-indigo-300 font-semibold uppercase tracking-wider">
+                    <span className="block text-xs text-indigo-300 font-semibold uppercase tracking-wider">
                       Teaching Class
                     </span>
                     <span className="text-xs font-bold text-white truncate block">
@@ -1225,9 +1225,9 @@ export const DoubtChatSystem: React.FC = () => {
                   id="teacher-class-dropdown-menu"
                   className="chat-pop absolute left-3 right-3 top-full mt-1.5 bg-slate-950 border border-indigo-500/40 rounded-2xl shadow-2xl z-30 overflow-hidden divide-y divide-slate-800/80"
                 >
-                  <div className="p-2.5 bg-slate-900/90 flex items-center justify-between text-[11px] text-slate-300 font-semibold">
+                  <div className="p-2.5 bg-slate-900/90 flex items-center justify-between text-xs text-slate-300 font-semibold">
                     <span>Select Teaching Batch</span>
-                    <span className="text-indigo-400 font-mono text-[10px]">
+                    <span className="text-indigo-400 font-mono text-xs">
                       {teacherClasses.length} Classes Assigned
                     </span>
                   </div>
@@ -1242,10 +1242,10 @@ export const DoubtChatSystem: React.FC = () => {
                         parent by School-Connect ID. */}
                     {teacherClasses.length === 0 ? (
                       <div className="p-3 space-y-2">
-                        <p className="text-[11px] text-slate-300 font-semibold">
+                        <p className="text-xs text-slate-300 font-semibold">
                           No batch has been assigned to you yet.
                         </p>
-                        <p className="text-[10px] text-slate-400 leading-relaxed">
+                        <p className="text-xs text-slate-400 leading-relaxed">
                           Batches are created and assigned by your institution admin, and they will
                           show up here as soon as one is. Meanwhile you can still reach anyone
                           directly — use <span className="text-emerald-300 font-semibold">Add Student</span> or{' '}
@@ -1309,7 +1309,7 @@ export const DoubtChatSystem: React.FC = () => {
 
             {/* 1. STUDENT FILTER TABS (All, Teachers, Groups, Classmates, Family) */}
             {currentUser.role === 'student' && (
-              <div className="no-scrollbar scrollbar-none flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]">
+              <div className="no-scrollbar scrollbar-none flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs">
                 <FilterTab active={studentTab === 'all'} onClick={() => setStudentTab('all')} label="All" />
                 <FilterTab
                   active={studentTab === 'teachers'}
@@ -1340,7 +1340,7 @@ export const DoubtChatSystem: React.FC = () => {
 
             {/* 2. PARENT FILTER TABS (Only All & Teachers — Classmate, Group & Family removed per user request) */}
             {currentUser.role === 'parent' && (
-              <div className="no-scrollbar scrollbar-none flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]">
+              <div className="no-scrollbar scrollbar-none flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs">
                 <FilterTab active={parentTab === 'all'} onClick={() => setParentTab('all')} label="All Chats" />
                 <FilterTab
                   active={parentTab === 'teachers'}
@@ -1353,7 +1353,7 @@ export const DoubtChatSystem: React.FC = () => {
 
             {/* 3. TEACHER FILTER TABS (All, Parents, Students, Class Groups — Classmate, Teacher & Family removed per user request) */}
             {currentUser.role === 'teacher' && (
-              <div className="no-scrollbar scrollbar-none flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]">
+              <div className="no-scrollbar scrollbar-none flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs">
                 <FilterTab active={teacherTab === 'all'} onClick={() => setTeacherTab('all')} label="All" />
                 <FilterTab
                   active={teacherTab === 'parents'}
@@ -1404,7 +1404,7 @@ export const DoubtChatSystem: React.FC = () => {
                       </Button>
                     )}
                     {studentTab === 'family' && (
-                      <p className="text-[11px] text-slate-400">Link a parent account before starting a family chat.</p>
+                      <p className="text-xs text-slate-400">Link a parent account before starting a family chat.</p>
                     )}
                   </div>
                 )}
@@ -1494,11 +1494,11 @@ export const DoubtChatSystem: React.FC = () => {
                           )}
                         </h3>
                         <span className="ml-auto flex shrink-0 items-center gap-1.5">
-                          <span className="text-[11px] text-slate-500">
+                          <span className="text-xs text-slate-500">
                             {lastMsg?.timestamp || channel.lastMessageTime}
                           </span>
                           {(channel.unreadCount || 0) > 0 && !isSelected && (
-                            <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
+                            <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-rose-500 px-1 text-xs font-bold text-white">
                               {channel.unreadCount > 99 ? '99+' : channel.unreadCount}
                             </span>
                           )}
@@ -1517,17 +1517,17 @@ export const DoubtChatSystem: React.FC = () => {
                       {(showChild || channel.isDoubtChannel) && (
                         <div className="mt-1 flex items-center gap-1.5">
                           {showChild && (
-                            <span className="truncate rounded-md border border-blue-800/40 bg-blue-950/70 px-1.5 py-0.5 text-[10px] font-semibold text-blue-300">
+                            <span className="truncate rounded-md border border-blue-800/40 bg-blue-950/70 px-1.5 py-0.5 text-xs font-semibold text-blue-300">
                               Child: <strong className="font-bold text-blue-300">{channel.studentName}</strong>
                             </span>
                           )}
                           {channel.isDoubtChannel &&
                             (channel.isResolved ? (
-                              <span className="flex shrink-0 items-center gap-0.5 rounded-md border border-emerald-500/30 bg-emerald-950/40 px-1.5 py-0.5 text-[10px] font-bold text-emerald-400">
+                              <span className="flex shrink-0 items-center gap-0.5 rounded-md border border-emerald-500/30 bg-emerald-950/40 px-1.5 py-0.5 text-xs font-bold text-emerald-400">
                                 <CheckCircle2 className="h-2.5 w-2.5" /> Resolved
                               </span>
                             ) : (
-                              <span className="flex shrink-0 items-center gap-0.5 rounded-md border border-amber-500/30 bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-bold text-amber-400">
+                              <span className="flex shrink-0 items-center gap-0.5 rounded-md border border-amber-500/30 bg-amber-950/40 px-1.5 py-0.5 text-xs font-bold text-amber-400">
                                 <HelpCircle className="h-2.5 w-2.5" /> Open doubt
                               </span>
                             ))}
@@ -1588,7 +1588,7 @@ export const DoubtChatSystem: React.FC = () => {
                       </span>
                     </div>
                     {/* Audit #6: this meta line (delivery status, "Classmate •
-                        SC-…") was text-[11px]; it is body copy, so it takes the
+                        SC-…") was text-xs; it is body copy, so it takes the
                         12px step. `min-w-0` + `truncate` on the parts keep the
                         row from pushing the header actions off a narrow phone. */}
                     <p className="text-xs text-slate-400 flex items-center gap-1.5 min-w-0">
@@ -1600,7 +1600,7 @@ export const DoubtChatSystem: React.FC = () => {
                           mode can never reach the other person's account. */}
                       {chatRealtimeStatus === 'local' ? (
                         <span
-                          className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 border border-rose-500/30 px-1.5 py-[1px] text-[10px] font-bold text-rose-300 shrink-0"
+                          className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 border border-rose-500/30 px-1.5 py-[1px] text-xs font-bold text-rose-300 shrink-0"
                           title={
                             isDevPanelEnabled()
                               ? 'No Supabase backend is configured for this build, so nothing you send is uploaded anywhere. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (docs/DEPLOY_CHECKLIST.md) for messages to reach other accounts.'
@@ -1740,7 +1740,7 @@ export const DoubtChatSystem: React.FC = () => {
                 
                 {/* Channel privacy banner (transport-secured + access-controlled; NOT end-to-end encrypted) */}
                 <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center max-w-sm mx-auto">
-                  <span className="text-[10px] text-slate-400 flex items-center justify-center gap-1.5 font-medium">
+                  <span className="text-xs text-slate-400 flex items-center justify-center gap-1.5 font-medium">
                     <Lock className="w-3 h-3 text-amber-400" />
                     <span>
                       {activeChannel.type === 'parent_teacher'
@@ -1793,7 +1793,7 @@ export const DoubtChatSystem: React.FC = () => {
                   if (item.kind === 'day') {
                     return (
                       <div key={item.key} className="sticky top-0 z-10 flex justify-center py-1.5">
-                        <span className="rounded-full border border-slate-700/70 bg-slate-900/90 px-3 py-1 text-[11px] font-bold text-slate-300 shadow-sm backdrop-blur-sm">
+                        <span className="rounded-full border border-slate-700/70 bg-slate-900/90 px-3 py-1 text-xs font-bold text-slate-300 shadow-sm backdrop-blur-sm">
                           {item.label}
                         </span>
                       </div>
@@ -1831,7 +1831,7 @@ export const DoubtChatSystem: React.FC = () => {
                         {!isMine && groupStart && (
                           <div className="flex items-center gap-1.5 px-1 text-xs">
                             <span className="font-bold text-slate-200">{msg.senderName}</span>
-                            <span className="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-semibold capitalize text-slate-400">
+                            <span className="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-xs font-semibold capitalize text-slate-400">
                               {msg.senderRole}
                             </span>
                           </div>
@@ -1857,7 +1857,7 @@ export const DoubtChatSystem: React.FC = () => {
                           {/* Quoted message when this one is a reply */}
                           {msg.replyTo && (
                             <div
-                              className={`mb-1.5 rounded-lg border-l-2 px-2 py-1 text-[11px] leading-snug ${
+                              className={`mb-1.5 rounded-lg border-l-2 px-2 py-1 text-xs leading-snug ${
                                 isMine
                                   ? 'border-white/45 bg-white/10 text-white/90'
                                   : 'border-indigo-400 bg-slate-900/70 text-slate-300'
@@ -1888,7 +1888,7 @@ export const DoubtChatSystem: React.FC = () => {
                                 }}
                                 className="w-full text-sm px-2 py-1.5 rounded-lg bg-slate-950 border border-indigo-500/50 text-white focus:outline-none"
                               />
-                              <div className="flex items-center justify-end gap-1.5 text-[10px]">
+                              <div className="flex items-center justify-end gap-1.5 text-xs">
                                 <Button variant="ghost" onClick={() => setEditingMessage(null)}>
                                   Cancel
                                 </Button>
@@ -1955,7 +1955,7 @@ export const DoubtChatSystem: React.FC = () => {
                                         <span>Click to Zoom</span>
                                       </div>
                                       {att.title && (
-                                        <div className="p-1.5 bg-slate-950/80 text-[10px] text-slate-300 font-semibold truncate">
+                                        <div className="p-1.5 bg-slate-950/80 text-xs text-slate-300 font-semibold truncate">
                                           📷 {att.title}
                                         </div>
                                       )}
@@ -1982,7 +1982,7 @@ export const DoubtChatSystem: React.FC = () => {
                                           <Play className="w-5 h-5 fill-current ml-0.5" />
                                         </div>
                                       </div>
-                                      <div className="absolute bottom-0 inset-x-0 p-1.5 bg-slate-950/80 flex items-center justify-between text-[10px] text-white">
+                                      <div className="absolute bottom-0 inset-x-0 p-1.5 bg-slate-950/80 flex items-center justify-between text-xs text-white">
                                         <span className="font-semibold truncate">{att.title}</span>
                                         {/* Only show a duration we actually know — never a fake "02:40". */}
                                         {att.duration && <span className="font-mono text-indigo-300">{att.duration}</span>}
@@ -2004,7 +2004,7 @@ export const DoubtChatSystem: React.FC = () => {
                                         </div>
                                         <div className="min-w-0">
                                           <p className="text-xs font-bold text-white truncate">{att.title}</p>
-                                          <span className="text-[10px] text-slate-400 font-mono">
+                                          <span className="text-xs text-slate-400 font-mono">
                                             {att.fileSize || 'PDF Document'}
                                           </span>
                                         </div>
@@ -2034,7 +2034,7 @@ export const DoubtChatSystem: React.FC = () => {
                                       key={att.id}
                                       className="p-3 rounded-xl bg-slate-950/90 border border-indigo-500/40 text-slate-200 space-y-1.5"
                                     >
-                                      <div className="flex items-center gap-1.5 text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
+                                      <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-400 uppercase tracking-wider">
                                         <Code2 className="w-3.5 h-3.5" />
                                         <span>{att.title}</span>
                                       </div>
@@ -2052,11 +2052,11 @@ export const DoubtChatSystem: React.FC = () => {
                                       key={att.id}
                                       className="p-3 rounded-xl bg-slate-950/90 border border-blue-500/40 text-slate-300 space-y-1.5"
                                     >
-                                      <div className="flex items-center gap-1.5 text-[10px] font-bold text-blue-400 uppercase tracking-wider">
+                                      <div className="flex items-center gap-1.5 text-xs font-bold text-blue-400 uppercase tracking-wider">
                                         <HelpCircle className="w-3.5 h-3.5" />
                                         <span>{att.title}</span>
                                       </div>
-                                      <p className="text-[11px] text-slate-300 bg-slate-900 p-2 rounded-lg border border-slate-800 font-sans">
+                                      <p className="text-xs text-slate-300 bg-slate-900 p-2 rounded-lg border border-slate-800 font-sans">
                                         &ldquo;{att.content}&rdquo;
                                       </p>
                                     </div>
@@ -2070,7 +2070,7 @@ export const DoubtChatSystem: React.FC = () => {
 
                           {/* Message time, ticks and the actions trigger */}
                           <div
-                            className={`mt-1 flex items-center gap-1.5 text-[11px] ${
+                            className={`mt-1 flex items-center gap-1.5 text-xs ${
                               isMine ? 'justify-end text-slate-300' : 'justify-start text-slate-400'
                             }`}
                           >
@@ -2087,7 +2087,7 @@ export const DoubtChatSystem: React.FC = () => {
                                   aria-label="Not delivered"
                                 >
                                   <AlertTriangle className="h-3.5 w-3.5 text-rose-300" />
-                                  <span className="text-[10px] font-bold uppercase tracking-wide">Not sent</span>
+                                  <span className="text-xs font-bold uppercase tracking-wide">Not sent</span>
                                   <Button variant="ghost" onClick={retryChatSync} className="px-1 py-0 min-h-0">
                                     <span className="underline decoration-dotted">Retry</span>
                                   </Button>
@@ -2228,7 +2228,7 @@ export const DoubtChatSystem: React.FC = () => {
                                 }`}
                               >
                                 <span aria-hidden="true">{r.emoji}</span>
-                                {r.count > 1 && <span className="text-[10px]" aria-hidden="true">{r.count}</span>}
+                                {r.count > 1 && <span className="text-xs" aria-hidden="true">{r.count}</span>}
                               </button>
                             ))}
                           </div>
@@ -2259,7 +2259,7 @@ export const DoubtChatSystem: React.FC = () => {
                 )}
                 {/* Mic unavailable notice — never pretend a recording happened */}
                 {micError && (
-                  <div className="mb-2 p-2 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-[11px] flex items-start gap-2">
+                  <div className="mb-2 p-2 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-xs flex items-start gap-2">
                     <Mic className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                     <span className="flex-1">{micError}</span>
                     <Button
@@ -2314,10 +2314,10 @@ export const DoubtChatSystem: React.FC = () => {
                       <div className="mb-2 flex items-start gap-2 rounded-xl border-l-2 border-indigo-500 bg-slate-900 px-3 py-2">
                         <Reply className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[11px] font-bold text-indigo-300">
+                          <p className="truncate text-xs font-bold text-indigo-300">
                             Replying to {replyTo.senderName}
                           </p>
-                          <p className="truncate text-[11px] text-slate-400">{replyTo.text}</p>
+                          <p className="truncate text-xs text-slate-400">{replyTo.text}</p>
                         </div>
                         <Button
                           variant="ghost"
@@ -2416,7 +2416,7 @@ export const DoubtChatSystem: React.FC = () => {
                           className="custom-scrollbar max-h-32 min-h-[2.5rem] w-full resize-none rounded-2xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm leading-relaxed text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
                         />
                         {inputText.length > 1800 && (
-                          <span className="absolute -top-2 right-3 rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                          <span className="absolute -top-2 right-3 rounded-full bg-slate-800 px-1.5 py-0.5 text-xs font-bold text-amber-300">
                             {2000 - inputText.length} left
                           </span>
                         )}
@@ -2629,7 +2629,7 @@ export const DoubtChatSystem: React.FC = () => {
 
             {/* Optional message input */}
             <div className="space-y-1">
-              <label className="text-[11px] font-bold text-slate-400">Add a caption / note:</label>
+              <label className="text-xs font-bold text-slate-400">Add a caption / note:</label>
               <input
                 type="text"
                 maxLength={2000}

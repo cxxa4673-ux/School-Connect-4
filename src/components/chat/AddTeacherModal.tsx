@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Search, UserCheck, BookOpen, GraduationCap, Sparkles, MessageSquare, CircleCheck as CheckCircle2, ShieldCheck, Star, Clock, Send } from 'lucide-react';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { TEACHERS_DIRECTORY, TeacherDirectoryItem } from '../../data/mockData';
 import { SubjectName } from '../../types';
 import { useApp } from '../../context/AppContext';
@@ -184,20 +186,25 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
               <h2 className="text-lg font-bold text-white leading-snug">
                 {isStudentMode ? 'Find a Teacher' : <>Child&apos;s Subject Teachers</>}
               </h2>
-              <p className="text-xs text-emerald-100">
+              {/* Audit #1: `emerald-100` existed nowhere else. On the emerald
+                  header the ramp's body colour reads better and does not add a
+                  tenth palette entry. */}
+              <p className="text-xs text-slate-300">
                 {isStudentMode
                   ? 'Search faculty and start a direct doubt conversation'
                   : `Direct faculty messaging & doubt discussions for ${childName}`}
               </p>
             </div>
           </div>
-          <button
+          <Button
             id="close-add-teacher-modal-btn"
+            variant="ghost"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+            aria-label="Close"
+            title="Close"
           >
-            <X className="w-4 h-4" />
-          </button>
+            <X className="w-4 h-4" aria-hidden="true" />
+          </Button>
         </div>
 
         {/* Quick Add By ID / Search Controls */}
@@ -217,14 +224,10 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                 className="w-full pl-9 pr-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-mono"
               />
             </div>
-            <button
-              id="add-teacher-by-id-btn"
-              type="submit"
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-colors shadow-xs shrink-0"
-            >
-              <Send className="w-3.5 h-3.5" />
+            <Button id="add-teacher-by-id-btn" type="submit" variant="success" className="shrink-0">
+              <Send className="w-3.5 h-3.5" aria-hidden="true" />
               Connect
-            </button>
+            </Button>
           </form>
 
           {feedback && (
@@ -259,18 +262,9 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
             </div>
             <div className="flex gap-1 overflow-x-auto pb-1 sm:pb-0">
               {subjects.map((sub) => (
-                <button
-                  key={sub}
-                  type="button"
-                  onClick={() => setSelectedSubject(sub)}
-                  className={`px-2.5 py-1 text-xs rounded-lg font-medium whitespace-nowrap transition-colors ${
-                    selectedSubject === sub
-                      ? 'bg-emerald-600 text-white font-semibold shadow-xs'
-                      : 'bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-800'
-                  }`}
-                >
+                <Chip key={sub} selected={selectedSubject === sub} onClick={() => setSelectedSubject(sub)}>
                   {sub}
-                </button>
+                </Chip>
               ))}
             </div>
           </div>
@@ -284,7 +278,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
             </span>
             {/* Real institution from the profile — never a hardcoded academy. */}
             {currentUser.institutionName && (
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 {currentUser.institutionName}
               </span>
             )}
@@ -328,7 +322,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                         {teacher.name}
                       </h4>
                       <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getSubjectBadgeColor(
+                        className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${getSubjectBadgeColor(
                           teacher.subject
                         )}`}
                         title={teacher.subject === 'General' ? 'Subject not shared by this teacher' : teacher.subject}
@@ -344,12 +338,12 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                       <span>{teacher.experience && teacher.experience !== 'Not shared' ? `${teacher.experience} Exp` : 'Experience not shared'}</span>
                     </p>
 
-                    <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
+                    <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
                       {teacher.bio}
                     </p>
 
-                    <div className="flex items-center gap-3 mt-1.5 text-[11px] text-slate-400 font-mono">
-                      <span className="bg-slate-800 px-1.5 py-0.5 rounded text-slate-300 font-semibold text-[10px]">
+                    <div className="flex items-center gap-3 mt-1.5 text-xs text-slate-400 font-mono">
+                      <span className="bg-slate-800 px-1.5 py-0.5 rounded text-slate-300 font-semibold text-xs">
                         {teacher.schoolConnectId}
                       </span>
                       <span className="flex items-center gap-1 text-amber-400 font-sans font-medium">
@@ -364,8 +358,13 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                   </div>
                 </div>
 
-                <button
+                {/* Audit #3: `success` for "Message" (start something new) and
+                    `secondary` for "Open Chat" (a conversation already exists) —
+                    the same colour split the hand-rolled pair used, now from the
+                    shared vocabulary. */}
+                <Button
                   id={`select-teacher-btn-${teacher.id}`}
+                  variant={hasChat ? 'secondary' : 'success'}
                   disabled={connecting}
                   onClick={async () => {
                     setConnecting(true);
@@ -380,29 +379,32 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                       setConnecting(false);
                     }
                   }}
-                  className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs ${
-                    hasChat
-                      ? 'bg-emerald-950/60 text-emerald-300 hover:bg-emerald-900/60 border border-emerald-500/30'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                  }`}
+                  className="shrink-0"
                 >
                   {hasChat ? (
                     <>
-                      <UserCheck className="w-3.5 h-3.5" />
+                      <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
                       Open Chat
                     </>
                   ) : (
                     <>
-                      <MessageSquare className="w-3.5 h-3.5" />
+                      <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                       Message
                     </>
                   )}
-                </button>
+                </Button>
               </div>
             );
           })}
 
-          {dirError && <p role="alert" className="text-sm text-rose-300">{dirError} <button onClick={() => setRetry((n) => n + 1)}>Retry</button></p>}
+          {dirError && (
+            <p role="alert" className="text-sm text-rose-300">
+              {dirError}{' '}
+              <Button variant="ghost" onClick={() => setRetry((n) => n + 1)}>
+                Retry
+              </Button>
+            </p>
+          )}
           {dirLoading && (
             <div className="py-12 text-center text-slate-400 text-xs">
               Loading faculty directory…
@@ -426,12 +428,9 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
         {/* Modal Footer */}
         <div className="px-6 py-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
           <span>{isStudentMode ? 'Student–Faculty Doubt Chat' : 'Parent Communication Portal'}</span>
-          <button
-            onClick={onClose}
-            className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium rounded-lg transition-colors"
-          >
+          <Button variant="secondary" onClick={onClose}>
             Close
-          </button>
+          </Button>
         </div>
       </div>
     </div>

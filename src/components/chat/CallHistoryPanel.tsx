@@ -9,6 +9,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { Phone, PhoneIncoming, PhoneOutgoing, PhoneMissed, Video, X, Loader2 } from 'lucide-react';
+import { Button } from '../ui/Button';
 import { fetchCallHistory } from '../../services/callService';
 import { areCallsAvailable } from '../../services/callService';
 import { CallRecord } from '../../types';
@@ -74,16 +75,11 @@ export const CallHistoryPanel: React.FC<{
         <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3">
           <div>
             <h3 className="text-sm font-black text-white">Call history</h3>
-            <p className="text-[11px] text-slate-400">{channelTitle}</p>
+            <p className="text-xs text-slate-400">{channelTitle}</p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
-            aria-label="Close call history"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <Button variant="ghost" onClick={onClose} aria-label="Close call history" title="Close">
+            <X className="h-4 w-4" aria-hidden="true" />
+          </Button>
         </div>
 
         <div className="max-h-80 overflow-y-auto px-2 py-2">
@@ -132,17 +128,17 @@ export const CallHistoryPanel: React.FC<{
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-white">
                         {call.callerName || 'Call'}
-                        <span className="ml-1.5 text-[11px] font-normal text-slate-400">
+                        <span className="ml-1.5 text-xs font-normal text-slate-400">
                           {call.kind === 'video' ? 'video' : 'audio'}
                         </span>
                       </p>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-xs text-slate-400">
                         {when(call.createdAt)}
                         {missed ? ' · Missed' : declined ? ' · Declined' : ''}
                       </p>
                     </div>
                     {!missed && !declined ? (
-                      <span className="shrink-0 text-[11px] text-slate-400">
+                      <span className="shrink-0 text-xs text-slate-400">
                         {duration(call.durationSeconds) || '—'}
                       </span>
                     ) : null}

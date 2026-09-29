@@ -71,6 +71,15 @@ const SCOPES = {
   'doubt-chat': [
     ...SHELL_FILES,
     'src/components/chat/DoubtChatSystem.tsx',
+    // The messenger's dialogs. They mount on demand rather than on first paint,
+    // but they are what the audited page's own buttons open, so a hand-rolled
+    // button inside one is still a style the user meets on this page.
+    'src/components/chat/AddClassmateModal.tsx',
+    'src/components/chat/AddTeacherModal.tsx',
+    'src/components/chat/AddParentModal.tsx',
+    'src/components/chat/CallHistoryPanel.tsx',
+    'src/components/chat/CallOverlay.tsx',
+    'src/components/chat/MediaLightboxModal.tsx',
   ],
 };
 
