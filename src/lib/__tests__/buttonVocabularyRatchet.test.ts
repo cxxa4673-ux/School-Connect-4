@@ -93,6 +93,8 @@ const AUDITED_FILES = [
   'src/components/bookmarks/BookmarksView.tsx',
   // ?view=forum scope: the community page.
   'src/components/forum/ForumView.tsx',
+  // ?view=mistakes scope: the mistake notebook.
+  'src/components/study/MistakeNotebook.tsx',
 ];
 
 const EXEMPT = /data-glyph-cell|data-structural|data-stateful|data-surface|role="switch"/;

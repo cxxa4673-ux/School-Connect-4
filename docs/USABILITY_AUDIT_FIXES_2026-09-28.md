@@ -790,3 +790,37 @@ Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=forum`
 names — *New discussion*, *Post thread* — and the `disabled` assertion on an
 empty title still hold).
 
+---
+
+## 14. Round 10 — the mistake notebook (`--view=mistakes`)
+
+The notebook is where a student's wrong answers come back to be drilled, and its
+two halves (the per-chapter error log and the weakest-chapter drill) had grown
+apart: an amber CTA next to a cyan CTA, two chip rows with two different selected
+colours, and eleven inline links each spelling `text-cyan-300 hover:underline`
+by hand.
+
+```bash
+node scripts/audit-design-tokens.mjs --view=mistakes
+```
+
+| Metric | Before | After | Aim |
+|---|---|---|---|
+| text colours | 9 | **9** | ≤ 12 |
+| border radii | 5 | **5** | ≤ 6 |
+| button styles | **10** | **5** | ≤ 5 |
+
+**All 19 controls joined the vocabulary.** *Retry all* (amber) and *Browse PYQ*
+(cyan) were two primaries for the same "go practise" idea → both `primary`;
+*Take a mock* and the mock-analysis row → `secondary`; the eleven inline links
+(show/hide solution, *Open in PYQ*, *Flashcards*, *Formulas*, *Save to deck*,
+*Why?*, the drill's four actions) → `ghost`; the chapter filter, the trap-subject
+filter and the chapter tag → `Chip`.
+
+Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=mistakes`
+**9 / 5 / 5** ✅ (the other nine scopes unchanged) · `check:buttons` ✅ — budget
+**378 → 359** raw `<button>`s in 60 files · `designSystemGuard` +
+`buttonVocabularyRatchet` ✅ 83 tests · `studyViews` + `preparationFlow` +
+`teacherAudit7Structural` + `autoLogoutLoop` ✅ 54 tests · `viewCoverageSweep`
+(student, which mounts `mistakes`) ✅.
+

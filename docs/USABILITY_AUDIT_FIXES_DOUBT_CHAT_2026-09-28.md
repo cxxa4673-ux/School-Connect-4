@@ -496,7 +496,7 @@ left running so the rendered page can be inspected by eye.
 ## 5. Follow-ups (not part of this change)
 
 * The other pages (PYQ, test engine, study, admin, auth, store…) still hand-roll
-  buttons — **378 across 61 files**, counted by
+  buttons — **359 across 60 files**, counted by
   `node scripts/button-inventory.mjs` (674 before §6 took the first instalment
   off the queue and the dashboard's parent role the second; see also the
   dashboard log's §6). They are not part of either audit, and fixing them
@@ -511,12 +511,13 @@ left running so the rendered page can be inspected by eye.
   exemptions — a second, independent scanner next to the regex-based
   `designSystemGuard.test.ts`.
 * Biggest remaining files, as the queue for the next instalments:
-  `study/MistakeNotebook.tsx` (19). Already off this queue:
+  `auth/OnboardingPage.tsx` (5) — the post-signup flow. Already off this queue:
   `ai/ConnectAIAssistant.tsx` (28), the four dashboard files (73 controls), the
   institution dashboard's two tabs (7), the whole sign-in surface (47), the PYQ
   flow (54), the flashcards studio (23), the CBT exam engine (20), the bookmarks
-  shelf (20) and the forum (19) — see §6 here and §6–13 of the dashboard log.
-  Budget: **378 raw `<button>`s in 61 files**, counted by `npm run check:buttons`.
+  shelf (20), the forum (19) and the mistake notebook (19) — see §6 here and
+  §6–14 of the dashboard log. Budget: **359 raw `<button>`s in 60 files**,
+  counted by `npm run check:buttons`.
 * `text-[9px]`–`text-[11px]` occurrences in *other* views still render at the
   12px floor via the CSS rule from the dashboard change. The ten audited files
   (seven chat + profile modal + mobile bar + the shell) no longer contain any

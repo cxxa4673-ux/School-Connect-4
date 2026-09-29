@@ -101,6 +101,15 @@ const SCOPES = {
     'src/components/auth/GoogleLoginDoctor.tsx',
     'src/components/modals/AuthModal.tsx',
   ],
+  // The mistake notebook (?view=mistakes) — the student's own error log and the
+  // weakest-chapter drill, inside the app shell.
+  mistakes: [
+    'src/components/study/MistakeNotebook.tsx',
+    'src/components/layout/Navbar.tsx',
+    'src/components/layout/Sidebar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
+    'src/components/modals/ProfileModal.tsx',
+  ],
   // The community forum (?view=forum), inside the app shell.
   forum: [
     'src/components/forum/ForumView.tsx',
@@ -491,6 +500,7 @@ const VIEW_LABEL = {
   'test-engine': '(the CBT exam engine)',
   bookmarks: '(the saved-questions shelf)',
   forum: '(the community forum)',
+  mistakes: '(the mistake notebook + weakest-chapter drill)',
 };
 console.log(`Design audit — ?view=${VIEW} ${VIEW_LABEL[VIEW] || ''}`.trimEnd() + '\n');
 let failed = false;
