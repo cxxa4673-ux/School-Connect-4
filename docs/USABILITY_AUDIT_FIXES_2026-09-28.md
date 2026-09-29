@@ -750,3 +750,43 @@ Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=bookmarks
 `buttonVocabularyRatchet` ✅ 81 tests with `studyViews` (the shelf's accessible
 names — *To flashcard*, *Practise these 1*, *Edit*, *Save note* — still resolve).
 
+---
+
+## 13. Round 9 — the community forum (`--view=forum`)
+
+The forum is the only page where students write to each other, and its controls
+were a small museum of the drift: a `btnPrimary` (blue, `rounded-xl`), a purple
+"explain with AI" action, an emerald "accept answer" link, and **three different
+upvote buttons** — each encoding "voted" with a different blue tint on a
+different shape.
+
+```bash
+node scripts/audit-design-tokens.mjs --view=forum
+```
+
+| Metric | Before | After | Aim |
+|---|---|---|---|
+| text colours | 11 | **10** | ≤ 12 |
+| border radii | 5 | **5** | ≤ 6 |
+| button styles | **12** | **5** | ≤ 5 |
+
+**All 19 controls joined the vocabulary.** *New discussion*, *Ask the first
+question*, *Post thread* and *Publish* → `primary`; the compose *Cancel*, the
+AI chip and *Ask in chat* → `secondary`; the modal/focus-view closes and the
+inline links → `ghost`; *Delete thread* → `danger`; *Accept answer* → `success`;
+the sort and category rows → `Chip`.
+
+**The three upvote buttons are one control now.** Thread vote, thread-view vote
+and reply vote were `w-10 h-10 rounded-xl`, `px-3 py-1.5 rounded-lg border` and
+`px-2 py-1 rounded border`, each with its own "voted" tint. They are all a
+`Chip` with `selected={…includes(currentUser.id)}` — the state is announced
+(`aria-pressed`) instead of being a colour the user has to guess, and the three
+shapes became the vocabulary's single chip geometry.
+
+Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=forum`
+**10 / 5 / 5** ✅ (the other eight scopes unchanged) · `check:buttons` ✅ — budget
+**397 → 378** raw `<button>`s in 61 files · `designSystemGuard` +
+`buttonVocabularyRatchet` ✅ 82 tests with `studyViews` (the forum's accessible
+names — *New discussion*, *Post thread* — and the `disabled` assertion on an
+empty title still hold).
+

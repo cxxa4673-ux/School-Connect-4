@@ -91,6 +91,8 @@ const AUDITED_FILES = [
   'src/components/test-engine/CBTTestEngine.tsx',
   // ?view=bookmarks scope: the saved-questions shelf.
   'src/components/bookmarks/BookmarksView.tsx',
+  // ?view=forum scope: the community page.
+  'src/components/forum/ForumView.tsx',
 ];
 
 const EXEMPT = /data-glyph-cell|data-structural|data-stateful|data-surface|role="switch"/;

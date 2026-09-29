@@ -101,6 +101,14 @@ const SCOPES = {
     'src/components/auth/GoogleLoginDoctor.tsx',
     'src/components/modals/AuthModal.tsx',
   ],
+  // The community forum (?view=forum), inside the app shell.
+  forum: [
+    'src/components/forum/ForumView.tsx',
+    'src/components/layout/Navbar.tsx',
+    'src/components/layout/Sidebar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
+    'src/components/modals/ProfileModal.tsx',
+  ],
   // The bookmarks shelf (?view=bookmarks), inside the app shell.
   bookmarks: [
     'src/components/bookmarks/BookmarksView.tsx',
@@ -482,6 +490,7 @@ const VIEW_LABEL = {
   flashcards: '(the flashcards studio: mind map + cards)',
   'test-engine': '(the CBT exam engine)',
   bookmarks: '(the saved-questions shelf)',
+  forum: '(the community forum)',
 };
 console.log(`Design audit — ?view=${VIEW} ${VIEW_LABEL[VIEW] || ''}`.trimEnd() + '\n');
 let failed = false;

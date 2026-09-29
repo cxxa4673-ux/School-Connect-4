@@ -85,6 +85,9 @@ const TEST_ENGINE_FILES = ['src/components/test-engine/CBTTestEngine.tsx'];
 /** The ?view=bookmarks shelf (the shell files it renders are already listed). */
 const BOOKMARKS_FILES = ['src/components/bookmarks/BookmarksView.tsx'];
 
+/** The ?view=forum community page (the shell files it renders are already listed). */
+const FORUM_FILES = ['src/components/forum/ForumView.tsx'];
+
 /** Everything the ?view=doubt-chat (messenger) scope renders. */
 const CHAT_FILES = [
   'src/components/layout/Navbar.tsx',
@@ -172,7 +175,7 @@ describe('design system — button vocabulary', () => {
 });
 
 describe('design system — the audited pages have no hand-rolled buttons', () => {
-  it.each([...PAGE_FILES, ...CHAT_FILES, ...AUTH_FILES, ...PYQ_FILES, ...FLASHCARDS_FILES, ...TEST_ENGINE_FILES, ...BOOKMARKS_FILES])('%s only renders <Button>/<Chip>', (file) => {
+  it.each([...PAGE_FILES, ...CHAT_FILES, ...AUTH_FILES, ...PYQ_FILES, ...FLASHCARDS_FILES, ...TEST_ENGINE_FILES, ...BOOKMARKS_FILES, ...FORUM_FILES])('%s only renders <Button>/<Chip>', (file) => {
     const offenders = rawButtons(file).filter((tag) => !EXEMPT_BUTTONS.test(tag));
     expect(offenders).toEqual([]);
     expect(stripComments(read(file))).not.toMatch(/<AnimatedButton/);
