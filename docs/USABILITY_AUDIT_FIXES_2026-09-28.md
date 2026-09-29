@@ -359,3 +359,54 @@ left running so the rendered page can be inspected by eye.
   variant still winning over the new `.text-white` ramp rule — true today
   (variant classes do not match the bare `.text-white` selector), worth a visual
   check whenever that view is touched.
+
+---
+
+## 6. Round 2 — the same page, one role further (the parent's dashboard)
+
+`?view=dashboard` is role-dependent: a parent session renders
+`ParentDashboard.tsx`, not `StudentDashboard.tsx`. So the scope now holds both
+files, and the page metric is measured on the union:
+
+```bash
+npm run check:design            # ?view=dashboard — student + parent
+```
+
+| Metric | Student only | + parent (before) | + parent (after) | Aim |
+|---|---|---|---|---|
+| text colours | 9 | 12 | **9** | ≤ 12 |
+| border radii | 5 | 5 | **5** | ≤ 6 |
+| button styles | 5 | 13 | **5** | ≤ 5 |
+
+The parent's half was not a redesign, it was three mechanical moves:
+
+* **Every control on the vocabulary** — the ten hand-rolled `<button>`s (child
+  switcher, two "Refresh status", Cancel, Send again, Unlink, Retry,
+  Regenerate, PDF, Share) became `Button`/`Chip`; the child switcher and the
+  four tabs use `Chip selected={…}`, so the active choice is announced with
+  `aria-pressed` instead of being colour-only. The five spring CTAs that used
+  the local `AnimatedButton` wrapper (same hover/tap springs `Button` already
+  carries) are `Button`s too — which is also what the guard test requires of an
+  audited file.
+* **Stray colour steps folded onto the ramp** — `text-rose-200`,
+  `text-violet-200` and `text-purple-200` were the only three values the
+  semantic ramp did not already cover; they join their family's step (the rest
+  of the file's accent steps collapsed to one name per hue, same resolved
+  value).
+* **Copy and labels preserved** — the button labels the role-guard tests look
+  for ("Child Live Overview", "AI Guard Report", …) are unchanged; the icon-only
+  and ambiguous controls gained `aria-label`s ("Unlink Kartik Singh",
+  "Cancel the request to SC-STU-4821", "Refresh the linked children").
+
+Verification: `tsc` ✅ · `npm run build` ✅ · `check:design` on all three scopes
+✅ (dashboard **9 / 5 / 5** with the parent role in scope, doubt-chat 9 / 5 / 5,
+ai-assistant 11 / 5 / 5) · `check:buttons` **662 → 652** raw `<button>`s in 75
+files (the file is at zero) · `designSystemGuard`, `buttonVocabularyRatchet`,
+`studentRoleGuardApp` and the 46-view × 4-role `viewCoverageSweep` all pass.
+
+Still open on this page: the teacher's and the institution's dashboards
+(`TeacherDashboard.tsx` 20, `InstitutionDashboard.tsx` 23) render under the same
+URL for those roles and are the next instalment, along with
+`ParentDashboard`'s own sub-panels if they grow buttons again — the ratchet keeps
+their counts from rising in the meantime.
+

@@ -43,6 +43,8 @@ const AUDITED_FILES = [
   'src/components/study/StudyTimer.tsx',
   'src/components/ui/ExportButton.tsx',
   'src/components/ui/HeatmapCalendar.tsx',
+  // …and the parent's dashboard, which the same ?view=dashboard URL renders.
+  'src/components/dashboard/ParentDashboard.tsx',
   // ?view=doubt-chat scope: the messenger + every dialog it opens
   'src/components/chat/DoubtChatSystem.tsx',
   'src/components/chat/AddClassmateModal.tsx',

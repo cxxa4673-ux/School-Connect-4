@@ -72,6 +72,11 @@ const SCOPES = {
     'src/components/study/StudyTimer.tsx',
     'src/components/ui/ExportButton.tsx',
     'src/components/ui/HeatmapCalendar.tsx',
+    // `?view=dashboard` is role-dependent: a parent session renders this
+    // instead of StudentDashboard, so the page is only measured honestly when
+    // both role dashboards are in scope (they share the palette, so the union
+    // is still the same 9 / 5 / 5).
+    'src/components/dashboard/ParentDashboard.tsx',
   ],
   // The dashboard's floating assistant overlay (navbar AI button / mobile orb).
   // Measured as its OWN scope on purpose: the panel is a light+dark surface with
@@ -420,7 +425,7 @@ const extras = [
 ];
 
 const VIEW_LABEL = {
-  dashboard: '(student, desktop shell)',
+  dashboard: '(student + parent, desktop shell)',
   'doubt-chat': '(messenger, student)',
   'ai-assistant': '(AI mentor overlay, dashboard)',
 };

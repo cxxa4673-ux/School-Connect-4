@@ -27,7 +27,6 @@
   "src/components/chat/MediaLightboxModal.tsx": 1,
   "src/components/dashboard/InstitutionDashboard.tsx": 23,
   "src/components/dashboard/JoinRequestsPanel.tsx": 3,
-  "src/components/dashboard/ParentDashboard.tsx": 10,
   "src/components/dashboard/PublicProfilePanel.tsx": 4,
   "src/components/dashboard/TeacherDashboard.tsx": 20,
   "src/components/discovery/PublicInstituteProfileView.tsx": 10,
