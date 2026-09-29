@@ -568,7 +568,7 @@ node scripts/audit-design-tokens.mjs --view=pyq
 |---|---|---|---|
 | text colours | 10 | **10** | ≤ 12 |
 | border radii | 5 | **5** | ≤ 6 |
-| button styles | **20** | **5** | ≤ 5 |
+| button styles | **20** | **5** (4 once round 11 taught the audit `data-stateful`) | ≤ 5 |
 | structural-only controls | 8 | **2** | (not counted) |
 
 **61 raw `<button>`s → 7 marked controls; 54 migrated.** The map is the same one
@@ -615,7 +615,7 @@ insert quietly did nothing. Both lists now carry the auth and pyq scopes, and th
 guard count went 43 → 57 tests. Verified by name, not by anchor.
 
 Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=pyq` **10 / 5 /
-5** ✅ (dashboard 9 / 5 / 5, doubt-chat 9 / 5 / 5, ai-assistant 11 / 5 / 5, auth
+4** ✅ (dashboard 9 / 5 / 5, doubt-chat 9 / 5 / 5, ai-assistant 11 / 5 / 5, auth
 11 / 5 / 4 — all unchanged) · `check:buttons` ✅ — budget **514 → 460** raw
 `<button>`s in 63 files · `designSystemGuard` + `buttonVocabularyRatchet` ✅ 57
 tests · `pyqWiring` + `chapterContent` ✅ 18 tests · `preparationFlow` +
@@ -866,7 +866,8 @@ tests · the nine auth suites (`standaloneAuthForm`, `loginFlow`, `phoneOtpForm`
 `phoneOtpPending`, `emailOtpReload`, `smsDeadEnd`, `googleLoginDoctor`,
 `authPersistence`, `oauthCallbackCleanup`) ✅ 65 tests.
 
-**The migration queue is empty.** Every file the audits named — the four
+**The migration queue is empty** — and the guard names 50 files across its nine
+lists (the ratchet 48). Every file the audits named — the four
 `?view=dashboard` roles, the messenger and its dialogs, the AI overlay, the
 sign-in surface, the PYQ flow, the flashcard studio, the exam engine, the
 bookmarks shelf, the forum and the mistake notebook — is on the shared
