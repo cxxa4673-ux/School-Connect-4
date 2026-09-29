@@ -496,10 +496,11 @@ left running so the rendered page can be inspected by eye.
 ## 5. Follow-ups (not part of this change)
 
 * The other pages (PYQ, test engine, study, admin, auth, store…) still hand-roll
-  buttons — **674 across 76 files**, counted by
-  `node scripts/button-inventory.mjs`. They are not part of either audit, and
-  fixing them is a per-page job: `SCOPES` in `scripts/audit-design-tokens.mjs`
-  takes a new scope per page just like `dashboard` / `doubt-chat` did.
+  buttons — **662 across 76 files**, counted by
+  `node scripts/button-inventory.mjs` (674 until §6 below took the first
+  instalment off the queue). They are not part of either audit, and fixing them
+  is a per-page job: `SCOPES` in `scripts/audit-design-tokens.mjs` takes a new
+  scope per page just like `dashboard` / `doubt-chat` did.
 * What *is* now machine-checked is that the number never grows while that work
   happens: `scripts/button-budget.json` freezes the per-file count, and
   `npm run check:buttons` (plus
@@ -510,10 +511,10 @@ left running so the rendered page can be inspected by eye.
   `designSystemGuard.test.ts`.
 * Biggest remaining files, as the queue for the next instalments:
   `auth/AuthForm.tsx` (41), `pyq/ChapterPage.tsx` (36),
-  `ai/ConnectAIAssistant.tsx` (28) — this one is the dashboard's on-demand
-  overlay (the navbar's AI button opens it), so it is the natural next scope —
   `study/MapsWithCards.tsx` (24), `dashboard/InstitutionDashboard.tsx` (23),
-  `test-engine/CBTTestEngine.tsx` (22).
+  `test-engine/CBTTestEngine.tsx` (22) — and then the twenty-odd files sitting
+  at 19–20 each. `ai/ConnectAIAssistant.tsx` (28) was the first off this queue:
+  see §6.
 * `text-[9px]`–`text-[11px]` occurrences in *other* views still render at the
   12px floor via the CSS rule from the dashboard change. The ten audited files
   (seven chat + profile modal + mobile bar + the shell) no longer contain any
@@ -523,3 +524,81 @@ left running so the rendered page can be inspected by eye.
   `canSwitchRoles() && isDemoUser(currentUser)`, and the scanner's `GATE_TOKEN`
   now knows those two predicates as gates. `npx vitest run` is green apart from
   nothing — see §4.
+
+---
+
+## 6. Round 2 — the dashboard's AI overlay (`ConnectAIAssistant.tsx`)
+
+§5 promised the count would never grow while the rest of the app is migrated a
+page at a time. This is the first page after the two audited ones, chosen
+because it *renders on an audited page*: the AI mentor overlay the dashboard
+navbar button opens (`src/components/ai/ConnectAIAssistant.tsx`), with 28
+hand-rolled `<button>`s.
+
+It needed a scope of its own — the overlay draws its own surfaces (a cyan hero
+band, a white composer, glass toolbar icons) with their own light+dark palette,
+so folding it into the `dashboard` scope would have charged that page's 9 text
+colours with the panel's ~24:
+
+```bash
+node scripts/audit-design-tokens.mjs --view=ai-assistant
+```
+
+| Metric | Before | After | Aim |
+|---|---|---|---|
+| text colours | 24 | **11** | ≤ 12 |
+| border radii | 5 | **5** | ≤ 6 |
+| button styles | 18 | **5** | ≤ 5 |
+| glyph cells (marked, never counted) | 1 | **8** | — |
+
+`--view=dashboard` and `--view=doubt-chat` are unmoved at 9 / 5 / 5, which is
+the point of the separate scope: the shell is measured once per view.
+
+The same three moves as the audited pages:
+
+* **12 controls on the shared vocabulary** — the exam-dropdown trigger
+  (`Button variant="secondary"`), the "Ask AI" and analyze CTAs (`primary`, one
+  `fullWidth`), the Hub / View-All / speak / copy actions (`ghost`), the deck
+  re-open (`success`), and the exam tabs, suggested-action and quick-prompt rows
+  (`Chip`). The exam tabs now use `Chip`'s `selected` prop, so the current target
+  is announced with `aria-pressed` rather than being colour-only.
+* **16 circular icon controls stay hand-rolled on purpose** — a round glass
+  glyph is not one of the five button styles, so they are marked
+  `data-glyph-cell` and share seven named recipes at the top of the file
+  (`AI_GLASS_ICON`, `AI_GLASS_ICON_STATE`, `AI_COMPOSER_ICON`, `AI_VOICE_ICON`,
+  `AI_SEND_ICON`, `AI_LAUNCHER`, `AI_IMAGE_CLOSE`): one look, with the state
+  (clear-history red, listening pulse, disabled send, launcher hover) supplied
+  by the caller. Two `size="sm"` were dropped so the panel stays inside the
+  five-style budget.
+* **One text ramp** — the file authored light-first copy next to `dark:` twins,
+  so every string of body text contributed *two* palette entries and the steps
+  drifted (`slate-600` next to `700`/`800`/`900` for the same job). The pairs
+  collapse onto the theme-aware ramp (`text-slate-100/300/400`, `text-cyan-300`,
+  `text-emerald-300`, `text-amber-300` …), and the accents collapse to one step
+  per hue family — `.text-cyan-200/-300/-400` already resolve to the same token.
+  Two spots the ramp cannot express keep an explicit pair: the composer's hover
+  (`hover:text-cyan-600 dark:hover:text-cyan-400` — variant utilities are not
+  remapped) and the search input's ink on its permanently white `bg-white/90`
+  fill (`text-slate-800`).
+* **Brand hexes → tokens** — `#168a9f` and `#20a3ba` (the hero bands, the user
+  chat bubble, the accent bars) are now `cyan-700` / `cyan-600`. The hero band
+  is a permanently deep gradient in both themes, so `from-cyan-700` /
+  `to-cyan-700` joined the light-mode "white text stays white" exception list in
+  `src/index.css` — previously that band's white copy was inverted to dark ink
+  in the light theme.
+
+Machine checks:
+
+* `npm run check:buttons` — budget re-recorded, **674 → 662** raw `<button>`s
+  across 76 files. The 16 glyph cells are still raw tags by design; they are
+  exempted (and audited for the marking attribute) by
+  `buttonVocabularyRatchet.test.ts`, which now lists this file in
+  `AUDITED_FILES`.
+* `designSystemGuard.test.ts` — the file is in `PAGE_FILES`: every control it
+  renders is a `Button`/`Chip` or carries a marking attribute, and no button is
+  left without an accessible name (the last two `title`-only circles were
+  upgraded to real `aria-label`s here).
+* `npm run lint`, `npm run build` and the pinned suites
+  (`aiAnswerPipeline`, `aiSuggestedActions`, `rawErrorRender`,
+  `passwordPolicyParity`, `teacherFixVerification`) pass unchanged — the panel's
+  behaviour is not part of this change.

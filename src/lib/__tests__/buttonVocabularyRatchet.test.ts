@@ -58,6 +58,10 @@ const AUDITED_FILES = [
   'src/components/layout/OfflineIndicator.tsx',
   'src/components/modals/ProfileModal.tsx',
   'src/components/layout/MobileBottomNavigation.tsx',
+  // ?view=ai-assistant scope: the leaderboard/study overlay the student
+  // dashboard opens (measured separately by scripts/audit-design-tokens.mjs
+  // --view=ai-assistant, because it carries its own light+dark palette).
+  'src/components/ai/ConnectAIAssistant.tsx',
 ];
 
 const EXEMPT = /data-glyph-cell|data-structural|role="switch"/;

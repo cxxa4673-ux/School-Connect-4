@@ -73,6 +73,12 @@ const SCOPES = {
     'src/components/ui/ExportButton.tsx',
     'src/components/ui/HeatmapCalendar.tsx',
   ],
+  // The dashboard's floating assistant overlay (navbar AI button / mobile orb).
+  // Measured as its OWN scope on purpose: the panel is a light+dark surface with
+  // its own accent palette, so mixing it into the dashboard numbers would hide
+  // both. Its buttons are already on the shared vocabulary; folding its palette
+  // is the next instalment (see the fix log's follow-ups).
+  'ai-assistant': [...SHELL_FILES, 'src/components/ai/ConnectAIAssistant.tsx'],
   'doubt-chat': [
     ...SHELL_FILES,
     'src/components/chat/DoubtChatSystem.tsx',
@@ -413,8 +419,12 @@ const extras = [
   ['structural only', structuralStyles.size],
 ];
 
-const VIEW_LABEL = { dashboard: 'dashboard (student, desktop shell)', 'doubt-chat': 'doubt-chat (messenger, student)' };
-console.log(`Design audit — ?view=${VIEW_LABEL[VIEW] || VIEW}\n`);
+const VIEW_LABEL = {
+  dashboard: '(student, desktop shell)',
+  'doubt-chat': '(messenger, student)',
+  'ai-assistant': '(AI mentor overlay, dashboard)',
+};
+console.log(`Design audit — ?view=${VIEW} ${VIEW_LABEL[VIEW] || ''}`.trimEnd() + '\n');
 let failed = false;
 for (const [label, value, limit] of report) {
   const ok = value <= limit;
