@@ -462,7 +462,7 @@ that make this a fix rather than a trick:
 | `npm run build` | pass (Vite) |
 | `npm run check:design -- --view=doubt-chat` | pass — 9 / 5 / 5 (aims ≤ 12 / ≤ 6 / ≤ 5) **with the six dialogs in scope** |
 | `npm run check:design` (dashboard scope, unchanged) | pass — 9 / 5 / 5 |
-| `npx vitest run` | 190 files / 2078 tests — **189 files / 2077 tests pass**; the only failure is the **pre-existing** `devTextHidden.test.tsx` offender at `ProfileModal.tsx:821`, which reproduces on the base commit and is in a file this change does not touch |
+| `npx vitest run` | 190 files / 2084 tests — **189 files / 2083 tests pass**; the only failure is the **pre-existing** `devTextHidden.test.tsx` offender at `ProfileModal.tsx:821`, which reproduces on the base commit and is in a file this change does not touch |
 | `npx vitest run src/lib/__tests__/viewCoverageSweep.test.tsx` | pass — all 46 views × 4 roles still render with no dead ends (guards the #12 removals) |
 
 Regressions caught by the suite during the migration and fixed:
