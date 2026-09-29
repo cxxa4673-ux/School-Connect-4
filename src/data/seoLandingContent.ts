@@ -319,6 +319,192 @@ const REVISE: PublicLandingContent = {
     'School-Connect Revise — chapter formula sheets, short notes, mistake notebook and 5-minute PYQ drills for JEE, NEET and CBSE.',
 };
 
+/* ---------------------------------------------------------------- dashboard */
+
+const DASHBOARD: PublicLandingContent = {
+  url: `${SITE}/?view=dashboard`,
+  title: 'Student Prep Dashboard for JEE & NEET | School-Connect',
+  description:
+    'See syllabus coverage, mock accuracy, pace and your weakest chapters in one view — with one clear next action. For JEE, NEET, CUET and CBSE preparation.',
+  keywords: [
+    'student dashboard',
+    'JEE preparation tracker',
+    'NEET progress dashboard',
+    'syllabus tracker',
+    'mock test analysis',
+    'exam readiness',
+    'weak chapter analysis',
+  ],
+  eyebrow: 'Dashboard',
+  h1: 'Student Dashboard: Syllabus Coverage, Mock Accuracy and Weak Chapters in One View',
+  summary:
+    'Bottom line: the dashboard answers “what should I study today?” from your own attempts, not from a rank predictor. It shows how much of your exam’s question bank you have covered, your accuracy on the latest answer to each question, your pace in seconds per question, and the chapters sitting below 60% — then hands you one next action.',
+  definition:
+    'A preparation dashboard is the screen that turns practice data into a decision. School-Connect computes it only from attempts you have actually made: coverage is measured against the question bank available for your exam, accuracy is the latest verdict per question, and no predicted percentile, rank or “readiness score” is ever manufactured.',
+  audience:
+    'Who it is for: Class 10–12 students and dropper-batch aspirants preparing for JEE Main, JEE Advanced, NEET UG, CUET UG and CBSE Boards; parents who read the same numbers in a read-only Parent Mirror; and teachers tracking a whole batch from the teacher portal.',
+  useCases: [
+    'The two-minute morning check: today’s goals, the streak, and what is due for revision.',
+    'The weekly review: coverage and accuracy over the last 7, 30 or 90 days.',
+    'Right after a mock: which chapters dropped, and what to attempt next.',
+    'Deciding between more PYQs and another timed paper.',
+    'A parent check-in that shows progress without hovering over the student.',
+  ],
+  sections: [
+    {
+      heading: 'What does the student dashboard show?',
+      paragraphs: [
+        'One screen, five things: how much of your exam’s question bank you have attempted (coverage), how many of those you got right on the latest attempt (accuracy), how long you take per question (pace), how far your syllabus tracker has progressed, and which chapters are currently weakest.',
+      ],
+      bullets: [
+        'Coverage and accuracy for the last 7, 30 or 90 days — the window is yours to change.',
+        'Your weakest chapters, ordered by accuracy, with the five worst surfaced first.',
+        'Pace in seconds per question, measured inside timed tests only.',
+        'Syllabus progress chapter by chapter, and today’s preparation goals.',
+        'A single next action, derived from the weakest chapter rather than from a generic plan.',
+      ],
+    },
+    {
+      heading: 'How do I know what to study today?',
+      paragraphs: [
+        'Start from the weakest chapter, not from page one. The dashboard ranks your chapters by accuracy and names the one below 60% first; the next action it suggests points at that chapter’s practice set or a timed paper, whichever the data supports.',
+        'If you have not attempted anything yet, the honest answer is a baseline: take one timed test so coverage, accuracy and pace have something to measure. Every number on the screen comes from an attempt you made — an empty dashboard is empty on purpose rather than filled with guesses.',
+      ],
+    },
+    {
+      heading: 'What is exam readiness, and how is it measured?',
+      paragraphs: [
+        'Readiness here is a description of your own practice, not a prediction. Coverage is the share of questions in your exam’s available bank that you have attempted; accuracy counts your latest answer to each question, so a question you later solved again counts as solved.',
+        'Both are computed over a window you choose — 7, 30 or 90 days — because a number that mixes this week with last year tells you nothing about what to do this evening.',
+      ],
+    },
+    {
+      heading: 'Why is there no predicted rank or percentile?',
+      paragraphs: [
+        'Because a rank you cannot verify is worse than no rank at all. Coaching portals and exam calculators will happily project a JEE percentile or a NEET score from a handful of mock scores; those projections are not measured, they are modelled, and a student who trusts one will plan around a number that was never real.',
+        'School-Connect deliberately reports only what your attempts can prove — coverage, accuracy, pace and weak chapters — and shows a dash where a number does not exist yet. That is why the dashboard never invents a “readiness score”.',
+      ],
+    },
+    {
+      heading: 'How is this different from a marksheet or a coaching report?',
+      paragraphs: [
+        'A marksheet tells you what happened once. A coaching report tells you where you stood in a batch last month. The dashboard tells you what to do tonight, and it updates itself every time you attempt something.',
+      ],
+    },
+    {
+      heading: 'Who else can see this data?',
+      paragraphs: [
+        'Parents and teachers get their own portals rather than your screen. A parent sees a read-only Parent Mirror with reports, weak topics and goals; a teacher sees batch-level performance and the doubt queue. Neither can post to your dashboard or edit your attempts.',
+      ],
+    },
+  ],
+  stepsHeading: 'How to run a 10-minute weekly review',
+  steps: [
+    {
+      name: 'Set the window to the last 7 days',
+      text: 'Weekly beats cumulative: you are looking for what moved this week, not an all-time average that hides it.',
+    },
+    {
+      name: 'Read coverage first, accuracy second',
+      text: 'Low coverage means you have not seen enough questions yet — attempt more before you worry about accuracy.',
+    },
+    {
+      name: 'Open the weakest chapter on the list',
+      text: 'Chapters below 60% accuracy come first. That is the chapter to revise, and it is the one the next action points at.',
+    },
+    {
+      name: 'Check pace against the real exam',
+      text: 'Seconds per question decides whether you finish the paper. If pace is slow, the fix is timed practice, not more reading.',
+    },
+    {
+      name: 'Write tomorrow’s goal before you close the tab',
+      text: 'One chapter and one drill. The dashboard tracks the streak, so a small daily target beats a plan you revisit next Sunday.',
+    },
+  ],
+  comparison: {
+    heading: 'Progress tracking compared',
+    intro:
+      'Four ways students track preparation. Only one of them updates itself and tells you what to do next.',
+    columns: ['', 'School-Connect dashboard', 'Marksheet / score report', 'Coaching portal report', 'Your own spreadsheet'],
+    rows: [
+      {
+        label: 'What it measures',
+        cells: [
+          'Coverage, accuracy, pace, weak chapters',
+          'One exam, one score',
+          'Batch rank on their test series',
+          'Whatever you remembered to log',
+        ],
+      },
+      {
+        label: 'How current',
+        cells: ['Updates on every attempt', 'Weeks to months later', 'Per test cycle', 'Manual — decays fast'],
+      },
+      {
+        label: 'Next action',
+        cells: ['Names the chapter and the drill', 'None', 'Usually a generic study plan', 'None'],
+      },
+      {
+        label: 'Predicted rank',
+        cells: ['Never — not measured, so not shown', 'Final rank only', 'Often projected', 'Whatever formula you typed'],
+      },
+      {
+        label: 'Who can see it',
+        cells: ['You, plus parent and teacher portals', 'You', 'The institute', 'You'],
+      },
+    ],
+    note:
+      'The useful question is not “how am I doing?” but “what do I attempt tonight?” — only the first column answers it.',
+  },
+  faqs: [
+    {
+      q: 'What should I check on the dashboard every day?',
+      a: 'Three things: today’s preparation goals, the chapters due for spaced revision, and your current streak. The deeper review — coverage, accuracy and pace — is worth ten minutes once a week, not every morning.',
+    },
+    {
+      q: 'How accurate is the readiness number?',
+      a: 'It is as accurate as your attempts. Coverage is the share of your exam’s available question bank you have attempted, and accuracy counts your latest answer to each question. Neither is a prediction — nothing is estimated on your behalf.',
+    },
+    {
+      q: 'Why did my accuracy change when I did not attempt anything new?',
+      a: 'Two reasons: accuracy counts the latest answer to each question, so re-attempting an old question replaces its old verdict; and the 7/30/90-day window moves daily, so attempts fall out of range over time.',
+    },
+    {
+      q: 'Can my parents see my dashboard?',
+      a: 'They see their own read-only Parent Mirror — reports, weak topics and goals — not your screen, and they cannot edit your attempts or post to your dashboard.',
+    },
+    {
+      q: 'Does it show a predicted JEE rank or NEET score?',
+      a: 'No, deliberately. A projected rank is modelled rather than measured, so School-Connect reports only what your attempts prove: coverage, accuracy, pace and weak chapters.',
+    },
+    {
+      q: 'Which exams does the dashboard cover?',
+      a: 'JEE Main, JEE Advanced, NEET UG, CUET UG, NDA/CDS and CBSE Boards from Class 1 to Class 12, including dropper batches. Coverage is always measured against the question bank for your selected exam.',
+    },
+  ],
+  internalLinks: [
+    { href: '/?view=revise', label: 'Revision Hub', note: 'Turn the weak chapters the dashboard names into a 15-minute revision loop.' },
+    { href: '/?view=pyq', label: 'PYQ Explorer', note: 'Raise coverage chapter-wise with previous-year questions.' },
+    { href: '/?view=test-series', label: 'CBT mock tests', note: 'Timed papers — the only way pace gets measured.' },
+    { href: '/?view=analytics', label: 'Study analytics', note: 'Heatmaps and trends behind the same numbers.' },
+    { href: '/?view=syllabus', label: 'Syllabus tracker', note: 'Mark chapters done and see what is left.' },
+  ],
+  externalLinks: [
+    { href: 'https://www.nta.ac.in/', label: 'National Testing Agency', note: 'Official JEE Main, NEET UG and CUET UG pattern and marking scheme.' },
+    { href: 'https://ncert.nic.in/', label: 'NCERT', note: 'The textbooks the syllabus tracker is aligned to.' },
+    { href: 'https://www.cbse.gov.in/', label: 'CBSE', note: 'Board syllabus and sample papers for Classes 10 and 12.' },
+    {
+      href: 'https://doi.org/10.1111/j.1467-9280.2006.01693.x',
+      label: 'Roediger & Karpicke (2006) — test-enhanced learning',
+      note: 'Why accuracy measured by attempting beats self-assessed confidence.',
+    },
+  ],
+  dateModified: CONTENT_REVIEWED_ON,
+  ogImage: `${SITE}/og/og-dashboard.png`,
+  ogImageAlt:
+    'School-Connect student dashboard — syllabus coverage, mock accuracy, pace and weak chapters for JEE, NEET and CBSE.',
+};
+
 /* --------------------------------------------------------------------- pyq */
 
 const PYQ: PublicLandingContent = {
@@ -572,6 +758,7 @@ const DEFAULT: PublicLandingContent = {
 /* ------------------------------------------------------------------- lookup */
 
 const BY_VIEW: Record<string, PublicLandingContent> = {
+  dashboard: DASHBOARD,
   revise: REVISE,
   pyq: PYQ,
   'test-series': TEST_SERIES,
@@ -589,4 +776,4 @@ export function landingForView(view: string | undefined | null): PublicLandingCo
   return BY_VIEW[view] || DEFAULT;
 }
 
-export const PUBLIC_LANDINGS = { REVISE, PYQ, TEST_SERIES, DEFAULT };
+export const PUBLIC_LANDINGS = { DASHBOARD, REVISE, PYQ, TEST_SERIES, DEFAULT };

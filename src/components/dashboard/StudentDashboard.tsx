@@ -3,7 +3,17 @@ import { RevisionSchedule } from './RevisionSchedule';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { todaysGoals, currentStreakDays as computeStreak } from '../../lib/dailyGoals';
-import { useSEOMeta } from '../../lib/seo';
+import {
+  SITE_URL,
+  organizationNode,
+  softwareApplicationNode,
+  useJsonLd,
+  useSEOMeta,
+  useSuppressSiteSchema,
+  webPageNode,
+  websiteNode,
+} from '../../lib/seo';
+import { CONTENT_REVIEWED_ON } from '../../data/seoLandingContent';
 import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check } from 'lucide-react';
 import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
@@ -95,35 +105,78 @@ export const StudentDashboard: React.FC = () => {
     }
   };
 
-  // Inject standard SEO Meta & Open Graph Tags for Student Dashboard discoverability
+  /**
+   * Metadata for the dashboard.
+   *
+   * This is a SIGNED-IN screen, so a crawler normally lands on the public
+   * landing for `?view=dashboard` instead (see `components/seo/
+   * PublicSeoLanding.tsx`). If this screen is ever rendered to one anyway, it
+   * must still carry honest tags: the old title ran to ~72 characters, carried
+   * no `og:image`, and its schema said nothing about who publishes the page.
+   *
+   * Deliberately absent: FAQPage / HowTo. An answer schema has to describe
+   * content that is actually on the page, and a private app screen has no FAQ
+   * to point at — the public landing supplies those.
+   */
+  const dashboardUrl = `${SITE_URL}/?view=dashboard`;
+  const dashboardTitle = `Prep Dashboard · ${currentExam || 'JEE / NEET'} Coverage & Accuracy`;
+  const dashboardDescription = `Track ${currentExam || 'JEE / NEET'} syllabus coverage, mock accuracy, pace and weak chapters in one view, with one clear next action. Measured from your own attempts.`;
+
   useSEOMeta({
-    title: `Student Academic Dashboard · ${currentExam || 'JEE / NEET'} CBT & AI Mentor | School-Connect`,
-    description: `Access your real-time academic progress for ${currentExam || 'JEE / NEET'}. Launch NTA-standard CBT mock tests, track syllabus completion, review AI error diagnostics, and achieve daily study goals on School-Connect.`,
-    keywords: `student dashboard, ${currentExam || 'JEE NEET'} CBT mock test, AI tutor weakness analysis, online test series, NCERT highlights, daily study planner, School-Connect`,
-    ogTitle: `Student Academic Dashboard · ${currentExam || 'JEE / NEET'} CBT & AI Mentor`,
-    ogDescription: `Track syllabus progress, take timed CBT mock tests, and optimize your study routine with AI-guided weak chapter drills on School-Connect.`,
+    title: dashboardTitle,
+    description: dashboardDescription,
+    keywords: `student dashboard, ${currentExam || 'JEE NEET'} preparation tracker, syllabus coverage, mock test accuracy, weak chapter analysis, School-Connect`,
+    canonicalUrl: dashboardUrl,
+    ogTitle: dashboardTitle,
+    ogDescription: dashboardDescription,
     ogType: 'website',
-    ogUrl: typeof window !== 'undefined' ? window.location.href : 'https://school-connect-4.vercel.app/dashboard',
+    ogUrl: dashboardUrl,
+    ogImage: `${SITE_URL}/og/og-dashboard.png`,
+    ogImageAlt:
+      'School-Connect student dashboard — syllabus coverage, mock accuracy, pace and weak chapters.',
     twitterCard: 'summary_large_image',
-    twitterTitle: `Student Academic Dashboard · ${currentExam || 'JEE / NEET'} CBT & AI Mentor`,
-    twitterDescription: `Track syllabus progress, take timed CBT mock tests, and fix weaknesses with AI-guided practice on School-Connect.`,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@type': 'EducationalApplication',
-      'name': 'School-Connect Student Academic Dashboard',
-      'applicationCategory': 'EducationalApplication',
-      'operatingSystem': 'All',
-      'audience': {
-        '@type': 'EducationalAudience',
-        'educationalRole': 'student',
-      },
-      'about': [
-        { '@type': 'Thing', 'name': currentExam || 'Competitive Exam Preparation' },
-        { '@type': 'Thing', 'name': 'CBT Computer Based Testing' },
-        { '@type': 'Thing', 'name': 'AI Academic Weakness Tracker' },
-      ],
-    },
+    twitterTitle: dashboardTitle,
+    twitterDescription: dashboardDescription,
+    twitterImage: `${SITE_URL}/og/og-dashboard.png`,
+    twitterImageAlt:
+      'School-Connect student dashboard — syllabus coverage, mock accuracy, pace and weak chapters.',
   });
+
+  // Same rule as the public landing: this page owns the page-shaped nodes, so
+  // the static site-wide graph stands down and the entity nodes come with it.
+  useSuppressSiteSchema(true);
+  useJsonLd(
+    'ld-view',
+    useMemo(
+      () => ({
+        '@context': 'https://schema.org',
+        '@graph': [
+          organizationNode(),
+          websiteNode(),
+          softwareApplicationNode(),
+          webPageNode({
+            url: dashboardUrl,
+            name: 'Student Dashboard: Syllabus Coverage, Mock Accuracy and Weak Chapters in One View',
+            description: dashboardDescription,
+            about: `Preparation tracking for ${currentExam || 'JEE / NEET'}`,
+            audience: 'Class 10-12 students and dropper-batch aspirants',
+            keywords: ['syllabus coverage', 'mock test accuracy', 'weak chapter analysis', 'exam readiness'],
+            dateModified: CONTENT_REVIEWED_ON,
+            breadcrumbId: `${dashboardUrl}#breadcrumb`,
+          }),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${dashboardUrl}#breadcrumb`,
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Dashboard', item: dashboardUrl },
+            ],
+          },
+        ],
+      }),
+      [dashboardUrl, dashboardDescription, currentExam]
+    )
+  );
 
   const [activeSubjectTab, setActiveSubjectTab] = useState<'All' | 'Physics' | 'Chemistry' | 'Mathematics'>('All');
 
@@ -379,10 +432,15 @@ export const StudentDashboard: React.FC = () => {
             </span>
             <span className="text-xs text-slate-400 font-mono">ID: {currentUser.schoolConnectId}</span>
           </div>
+          {/* The H1 names the PAGE, not the visitor. "Welcome back, Aarav" is a
+              greeting, and a greeting tells neither a reader nor a search
+              engine what this screen is — the name is still right here in the
+              line under it. */}
           <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-            Welcome back, {currentUser.name}! 🚀
+            {currentExam ? `${currentExam} Prep Dashboard` : 'Your Prep Dashboard'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-300">
+            Welcome back, {currentUser.name}!{' '}
             {currentUser.institutionName
               ? `Enrolled at ${currentUser.institutionName}${currentUser.targetExam ? ` • Targeting ${currentUser.targetExam}` : ''}`
               : 'Independent Aspirant • Pro-Active AI Mentorship Active'}

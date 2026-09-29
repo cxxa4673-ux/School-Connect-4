@@ -20,6 +20,8 @@ of a bare auth wall.
 
 ```
 src/data/seoLandingContent.ts          editorial copy, one record per public view
+                                       (dashboard, revise, pyq, test-series,
+                                       plus the platform default)
 src/components/seo/PublicSeoLanding.tsx renders it + writes tags and JSON-LD
 src/lib/seo.ts                          site constants, tag writer, JSON-LD builders
 index.html                              no-JS fallback tags + site-wide #ld-site graph
@@ -80,6 +82,10 @@ direction.
   bank" that nothing in the repository supports. Every figure now in metadata
   or landing copy is countable: 39 chapter records (`data/study-content/*.json`),
   304 curated formulas, the bundled question banks.
+- **No invented outcomes.** `src/lib/readiness.ts` already refused to predict a
+  percentile, rank or "readiness score"; the dashboard landing says so out loud
+  and turns it into a differentiator ("Why is there no predicted rank or
+  percentile?"). Never add a projected score to copy or schema.
 - **No cloaking.** The landing is the same DOM a signed-out human sees. Nothing
   is served to bots only.
 - **Sitemap lists only what a crawler can actually read.** Session-only screens
@@ -91,6 +97,8 @@ direction.
 1. Add a `PublicLandingContent` record in `src/data/seoLandingContent.ts` and
    register it in `BY_VIEW`.
 2. Add its URL to `public/sitemap.xml`.
+3. Render a matching `public/og/og-<view>.png` (1200×630) and point
+   `ogImage` at it.
 3. Add an `<h1>`-and-graph case to `src/lib/__tests__/seoLanding.test.tsx`.
 4. Title ≤ 60 chars, description 110–165 chars — both asserted by the test.
 

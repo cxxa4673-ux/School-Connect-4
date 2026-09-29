@@ -4,7 +4,7 @@
 import React from 'react';
 import { ThemeProvider } from '../../context/ThemeContext';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, cleanup, waitFor } from '@testing-library/react';
+import { render, cleanup, waitFor, act } from '@testing-library/react';
 
 /**
  * SEO / AEO / GEO contract for the public `?view=` landing pages.
@@ -194,6 +194,67 @@ describe('public SEO landing (?view=revise, signed out)', () => {
     expect(breadcrumb.itemListElement[0].name).toBe('Home');
     expect(breadcrumb.itemListElement[1].item).toContain('view=revise');
   });
+
+  it('gives the dashboard its own landing with its own social card', async () => {
+    go('dashboard');
+    await boot();
+    await waitFor(() => expect(document.title).toMatch(/Prep Dashboard/i));
+
+    // 30-65 characters, main topic first (the dashboard's own title tag used to
+    // run to ~72 characters).
+    expect(document.title.length).toBeGreaterThanOrEqual(30);
+    expect(document.title.length).toBeLessThanOrEqual(65);
+    expect(meta('property', 'og:image')).toMatch(/og-dashboard\.png$/);
+
+    const h1s = Array.from(document.querySelectorAll('h1'));
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0].textContent).toMatch(/Student Dashboard/i);
+
+    const h2s = Array.from(document.querySelectorAll('h2')).map((h) => h.textContent || '');
+    expect(h2s.some((h) => /^What does the student dashboard show/i.test(h))).toBe(true);
+    expect(h2s.some((h) => /^Why is there no predicted rank/i.test(h))).toBe(true);
+    // Honesty rule: no invented rank or percentile anywhere in the copy.
+    expect(document.body.textContent).toMatch(/no predicted percentile, rank/i);
+  });
+
+  it('keeps the SIGNED-IN dashboard honest if it is ever crawled', async () => {
+    // A crawler normally gets the public landing. This asserts the fallback:
+    // if the dashboard renders anyway, its tags and heading must still be
+    // right, and its schema must not claim FAQ content that is not on screen.
+    go('dashboard');
+    // Same recipe as appBoot.test.tsx: a genuinely signed-in account with a
+    // unique id, so no state left over from the earlier tests is reused.
+    const { createLocalDevSession } = await import('../../services/authService');
+    const { INITIAL_PROFILES } = await import('../../data/mockData');
+    const { markOnboardingComplete } = await import('../../context/AppContext');
+    const user = { ...INITIAL_PROFILES.student, id: 'user_seo_dashboard_1', name: 'Riya Nair' };
+    createLocalDevSession(user);
+    markOnboardingComplete(user.id);
+    await act(async () => {
+      await boot();
+    });
+
+    // The public landing paints first (its title also matches /Prep Dashboard/),
+    // so wait for a string only the signed-in screen renders.
+    await waitFor(() => expect(document.body.textContent).toMatch(/Welcome back/), { timeout: 15000 });
+    expect(document.title.length).toBeLessThanOrEqual(65);
+    const description = meta('name', 'description');
+    expect(description.length).toBeGreaterThanOrEqual(110);
+    expect(description.length).toBeLessThanOrEqual(165);
+
+    // The H1 names the page, not the visitor.
+    const h1 = document.querySelector('h1');
+    expect(h1?.textContent).toMatch(/Prep Dashboard/i);
+    expect(h1?.textContent).not.toMatch(/^Welcome back/i);
+
+    const types = typesIn('ld-view');
+    expect(types).toContain('Organization');
+    expect(types).toContain('WebPage');
+    expect(types).toContain('BreadcrumbList');
+    // No FAQ on a private app screen => no FAQPage schema.
+    expect(types).not.toContain('FAQPage');
+    expect(document.getElementById('ld-site')).toBeNull();
+  }, 30000);
 
   it('gives every view its own landing and falls back to the platform page', async () => {
     go('pyq');
