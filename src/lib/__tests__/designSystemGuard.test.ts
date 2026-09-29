@@ -56,6 +56,25 @@ const PAGE_FILES = [
   'src/components/layout/MobileBottomNavigation.tsx',
 ];
 
+/** Everything the ?view=auth scope renders (the sign-in page + the account modal). */
+const AUTH_FILES = [
+  'src/components/auth/LoginPage.tsx',
+  'src/components/auth/AuthCard.tsx',
+  'src/components/auth/AuthForm.tsx',
+  'src/components/AuthForm.tsx',
+  'src/components/auth/PhoneOtpForm.tsx',
+  'src/components/auth/GoogleLoginDoctor.tsx',
+  'src/components/modals/AuthModal.tsx',
+];
+
+/** Everything the ?view=pyq scope renders (previous-year questions). */
+const PYQ_FILES = [
+  'src/components/pyq/PYQExplorer.tsx',
+  'src/components/pyq/SubjectPage.tsx',
+  'src/components/pyq/ChapterPage.tsx',
+  'src/components/pyq/QuestionCard.tsx',
+];
+
 /** Everything the ?view=doubt-chat (messenger) scope renders. */
 const CHAT_FILES = [
   'src/components/layout/Navbar.tsx',
@@ -87,7 +106,7 @@ const stripComments = (source: string) =>
 const scan = (source: string) => stripComments(source).replace(/=>/g, '=\u00bb');
 
 /** Raw <button> tags that are exempt from the shared vocabulary, with the reason. */
-const EXEMPT_BUTTONS = /role="switch"|data-glyph-cell|data-structural/;
+const EXEMPT_BUTTONS = /role="switch"|data-glyph-cell|data-structural|data-stateful/;
 
 function rawButtons(file: string): string[] {
   const tags: string[] = [];
@@ -143,7 +162,7 @@ describe('design system — button vocabulary', () => {
 });
 
 describe('design system — the audited pages have no hand-rolled buttons', () => {
-  it.each([...PAGE_FILES, ...CHAT_FILES])('%s only renders <Button>/<Chip>', (file) => {
+  it.each([...PAGE_FILES, ...CHAT_FILES, ...AUTH_FILES, ...PYQ_FILES])('%s only renders <Button>/<Chip>', (file) => {
     const offenders = rawButtons(file).filter((tag) => !EXEMPT_BUTTONS.test(tag));
     expect(offenders).toEqual([]);
     expect(stripComments(read(file))).not.toMatch(/<AnimatedButton/);

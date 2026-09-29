@@ -55,8 +55,10 @@ export const Chip: React.FC<ChipProps> = ({ selected = false, className = '', ch
 /**
  * ChipChoice — Chip's art with the ARIA of a *choice* family.
  *
- * The auth screens put chips in a `tablist` (Email / Phone OTP, Sign In / Create
- * Account) and in a `radiogroup` (the sign-up role picker). `Chip` renders a
+ * Chips that belong to a `tablist` (Email / Phone OTP, Sign In / Create
+ * Account, the chapter tabs), a `radiogroup` (role pickers) or a `menu` of
+ * checkable items (the PYQ filter menu) need the state attribute their family
+ * defines. `Chip` renders a
  * `role="button"` whose state is `aria-pressed`, which is not valid on a tab or
  * a radio, so this variant keeps Chip's geometry AND its two palettes — the page
  * still adds zero button styles — while exposing the state attribute its own
@@ -64,7 +66,11 @@ export const Chip: React.FC<ChipProps> = ({ selected = false, className = '', ch
  * these three screens are queried by `role="tab"` / `role="radio"` in the auth
  * suites, so their semantics are load-bearing.
  */
-export const ChipChoice: React.FC<ChipProps & { role: 'tab' | 'radio' }> = ({ role, selected = false, ...rest }) => (
+export const ChipChoice: React.FC<ChipProps & { role: 'tab' | 'radio' | 'menuitemcheckbox' }> = ({
+  role,
+  selected = false,
+  ...rest
+}) => (
   <Chip
     selected={selected}
     role={role}

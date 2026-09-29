@@ -552,3 +552,73 @@ tests · `designSystemGuard` (the seven files joined `AUTH_FILES`) and
 Still on the auth side: `OnboardingPage.tsx` (5) — the post-signup flow, a
 separate scope with its own surfaces.
 
+---
+
+## 9. Round 5 — previous-year questions (`--view=pyq`)
+
+A second scope on the same pattern, because the PYQ flow is a five-screen
+feature with one visual language: the explorer home, the subject page, the
+chapter page and the question card they all render.
+
+```bash
+node scripts/audit-design-tokens.mjs --view=pyq
+```
+
+| Metric | Before | After | Aim |
+|---|---|---|---|
+| text colours | 10 | **10** | ≤ 12 |
+| border radii | 5 | **5** | ≤ 6 |
+| button styles | **20** | **5** | ≤ 5 |
+| structural-only controls | 8 | **2** | (not counted) |
+
+**61 raw `<button>`s → 7 marked controls; 54 migrated.** The map is the same one
+the dashboard used:
+
+* `runTest` / `runPractice` / `Check answer` / `Create` / `Confirm` →
+  `primary` (the scoreboard's `rowPrimary` and `PrepUI.button` both were
+  `bg-blue-600 text-white` already);
+* everything that was a slate chip with a border → `secondary`
+  (`, the row/secondary/back buttons, the icon buttons); the two underline links
+  (retry, the topic jump) → `ghost`; the destructive `Reset analytics` row →
+  `danger`;
+* the two `role="tab"` rows (subject/chapter tabs), the range pills, the
+  series-mode pills, the bookmark toggle, `radioCard`'s option cards and the
+  `more` rows → `Chip`/`ChipChoice`.
+
+**Two new exemption names, with their reasons in the markup.**
+
+* `data-structural` — the six click-catchers (`absolute inset-0 … cursor-default`
+  under a dropdown, a filter sheet and the session dialog). They are not
+  controls with a surface; their "style" *is* their hit area, and their
+  accessible name is `aria-label="Close …"`.
+* `data-stateful` — the answer options on `QuestionCard`. Their **fill is their
+  answer state** (idle / your choice / correct / stale after an answer), a
+  semantic state the five colour variants deliberately cannot express: painting
+  them `success`/`danger` would make the option row claim a state the question's
+  own result may contradict. The card keeps the family marked, and the guard
+  requires the marker.
+
+Both markers are named in `EXEMPT_BUTTONS` (guard) and `EXEMPT` (ratchet) —
+a raw `<button>` in an audited file now has exactly four legal shapes:
+`role="switch"`, `data-glyph-cell`, `data-structural`, `data-stateful`.
+
+**A test grew a contract.** `pyqWiring.test.ts` asserts every control is wired
+("koi dead button nahi"). Its helper only knew raw `<button>`s, so a migrated
+`<Button type="submit">` looked like an orphan. It now scans the vocabulary too
+and treats `type="submit"` as wired — the same rule, applied to the markup that
+exists today.
+
+**A round-9 gap closed.** The auth files were added to the ratchet's
+`AUDITED_FILES` but not to the guard's `AUTH_FILES` — the guard's `PAGE_FILES`
+and `CHAT_FILES` end with the same two lines, so the anchor matched twice and the
+insert quietly did nothing. Both lists now carry the auth and pyq scopes, and the
+guard count went 43 → 57 tests. Verified by name, not by anchor.
+
+Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=pyq` **10 / 5 /
+5** ✅ (dashboard 9 / 5 / 5, doubt-chat 9 / 5 / 5, ai-assistant 11 / 5 / 5, auth
+11 / 5 / 4 — all unchanged) · `check:buttons` ✅ — budget **514 → 460** raw
+`<button>`s in 63 files · `designSystemGuard` + `buttonVocabularyRatchet` ✅ 57
+tests · `pyqWiring` + `chapterContent` ✅ 18 tests · `preparationFlow` +
+`studyViews` + `dailyTargetsPage` ✅ 49 tests · `viewCoverageSweep` (student,
+which mounts the PYQ views) ✅.
+

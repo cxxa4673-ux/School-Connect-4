@@ -101,6 +101,14 @@ const SCOPES = {
     'src/components/auth/GoogleLoginDoctor.tsx',
     'src/components/modals/AuthModal.tsx',
   ],
+  // The PYQ feature: the explorer home, the subject and chapter pages and the
+  // question card they all render.
+  pyq: [
+    'src/components/pyq/PYQExplorer.tsx',
+    'src/components/pyq/SubjectPage.tsx',
+    'src/components/pyq/ChapterPage.tsx',
+    'src/components/pyq/QuestionCard.tsx',
+  ],
   'doubt-chat': [
     ...SHELL_FILES,
     'src/components/chat/DoubtChatSystem.tsx',
@@ -446,6 +454,7 @@ const VIEW_LABEL = {
   'doubt-chat': '(messenger, student)',
   'ai-assistant': '(AI mentor overlay, dashboard)',
   auth: '(sign-in page + the account modal)',
+  pyq: '(previous-year questions: explorer → subject → chapter)',
 };
 console.log(`Design audit — ?view=${VIEW} ${VIEW_LABEL[VIEW] || ''}`.trimEnd() + '\n');
 let failed = false;

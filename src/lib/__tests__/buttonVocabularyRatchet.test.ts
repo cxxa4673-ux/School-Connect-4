@@ -80,7 +80,7 @@ const AUDITED_FILES = [
   'src/components/modals/AuthModal.tsx',
 ];
 
-const EXEMPT = /data-glyph-cell|data-structural|role="switch"/;
+const EXEMPT = /data-glyph-cell|data-structural|data-stateful|role="switch"/;
 
 describe('button vocabulary — the migration ratchet', () => {
   it('no file hand-rolls more buttons than its budget', () => {
