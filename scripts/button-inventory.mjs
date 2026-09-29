@@ -1,0 +1,125 @@
+/**
+ * Raw-`<button>` inventory + ratchet.
+ *
+ * Why this exists
+ * ---------------
+ * The two usability audits removed the hand-rolled button vocabulary from the
+ * pages they measured (dashboard, doubt chat) and from the chrome those pages
+ * mount. The rest of the app still contains hand-rolled buttons — 698 of them
+ * when this script was written — and migrating them all is a per-page job.
+ *
+ * What must not happen in the meantime is the number going UP: an audit that
+ * cleans 100 buttons while the next feature adds 30 has not fixed anything. So
+ * this script keeps a per-file budget (`scripts/button-budget.json`) and fails
+ * when any file grows. Shrinking is always allowed; re-record with:
+ *
+ *   node scripts/button-inventory.mjs --write
+ *
+ * The scan uses the TypeScript compiler's own JSX parser rather than a regex: a
+ * regex desyncs on an attribute containing `=>`, a template literal or a regex
+ * (a `<button>` in this repo has all three), and a desynced scan silently
+ * reports "0" for a file that is full of them.
+ */
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const ts = require('typescript');
+
+export const ROOT = path.resolve(import.meta.dirname, '..');
+export const BUDGET_FILE = path.join(ROOT, 'scripts', 'button-budget.json');
+
+/** Every non-test .tsx file under src/. */
+export function walk(dir, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === '__tests__' || entry.name === 'node_modules') continue;
+      walk(full, out);
+    } else if (entry.name.endsWith('.tsx')) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+/** Every raw lowercase <button> in one file: line number + opening-tag source. */
+export function rawButtons(absPath) {
+  const source = readFileSync(absPath, 'utf8');
+  const file = ts.createSourceFile(absPath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const out = [];
+  const visit = (node) => {
+    if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const opening = node.openingElement ?? node;
+      const name = opening.tagName;
+      if (ts.isIdentifier(name) && name.text === 'button') {
+        out.push({
+          line: file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1,
+          text: source.slice(opening.getStart(file), opening.getEnd()),
+        });
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return out;
+}
+
+/** Count raw lowercase <button> JSX elements in one file (comments excluded). */
+export function countRawButtons(absPath) {
+  return rawButtons(absPath).map((b) => b.line);
+}
+
+/** { 'src/components/x.tsx': count } for the whole tree. */
+export function inventory() {
+  const out = {};
+  for (const abs of walk(path.join(ROOT, 'src'))) {
+    const count = countRawButtons(abs).length;
+    if (count > 0) out[path.relative(ROOT, abs).split(path.sep).join('/')] = count;
+  }
+  return out;
+}
+
+export function readBudget() {
+  return existsSync(BUDGET_FILE) ? JSON.parse(readFileSync(BUDGET_FILE, 'utf8')) : {};
+}
+
+/** Files whose raw-button count grew (or that are newly hand-rolled). */
+export function regressions(current = inventory(), budget = readBudget()) {
+  return Object.entries(current)
+    .filter(([file, count]) => count > (budget[file] ?? 0))
+    .map(([file, count]) => ({ file, was: budget[file] ?? 0, now: count }));
+}
+
+if (process.argv[1] && process.argv[1].endsWith('button-inventory.mjs')) {
+  const current = inventory();
+  const total = Object.values(current).reduce((a, b) => a + b, 0);
+  const args = process.argv.slice(2);
+  if (args.includes('--write')) {
+    writeFileSync(BUDGET_FILE, JSON.stringify(current, null, 2) + '\n');
+    console.log(`budget written: ${Object.keys(current).length} files, ${total} raw <button> tags`);
+    process.exit(0);
+  }
+  if (args.includes('--check')) {
+    const grew = regressions(current);
+    if (grew.length) {
+      console.error('Raw <button> count grew — use the shared Button/Chip vocabulary instead:');
+      for (const r of grew) console.error(`  ${r.file}: ${r.was} -> ${r.now}`);
+      process.exit(1);
+    }
+    const budget = readBudget();
+    const improved = Object.entries(budget)
+      .filter(([file, was]) => (current[file] ?? 0) < was)
+      .map(([file, was]) => `${file}: ${was} -> ${current[file] ?? 0}`);
+    console.log(`raw <button> inventory: ${Object.keys(current).length} files, ${total} tags — no file grew`);
+    if (improved.length) {
+      console.log(`under budget in ${improved.length} file(s) (run --write to lock the progress in):`);
+      for (const line of improved.slice(0, 8)) console.log(`  ${line}`);
+    }
+    process.exit(0);
+  }
+  const rows = Object.entries(current).sort((a, b) => b[1] - a[1]);
+  console.log(`raw <button> by file (top 25 of ${rows.length}; total ${total})`);
+  for (const [file, count] of rows.slice(0, 25)) console.log(`  ${String(count).padStart(4)}  ${file}`);
+}

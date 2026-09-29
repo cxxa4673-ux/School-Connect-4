@@ -495,9 +495,25 @@ left running so the rendered page can be inspected by eye.
 
 ## 5. Follow-ups (not part of this change)
 
-* The other views (PYQ, test engine, study, admin, settings) still hand-roll
-  buttons; `Button`/`Chip` and the audit script are ready to be pointed at them
-  by extending `SCOPES` in `scripts/audit-design-tokens.mjs`.
+* The other pages (PYQ, test engine, study, admin, auth, store…) still hand-roll
+  buttons — **674 across 76 files**, counted by
+  `node scripts/button-inventory.mjs`. They are not part of either audit, and
+  fixing them is a per-page job: `SCOPES` in `scripts/audit-design-tokens.mjs`
+  takes a new scope per page just like `dashboard` / `doubt-chat` did.
+* What *is* now machine-checked is that the number never grows while that work
+  happens: `scripts/button-budget.json` freezes the per-file count, and
+  `npm run check:buttons` (plus
+  `src/lib/__tests__/buttonVocabularyRatchet.test.ts`) fails if any file gains a
+  hand-rolled button. The same test re-checks, with the TypeScript JSX parser,
+  that every raw `<button>` left in an audited file is one of the marked
+  exemptions — a second, independent scanner next to the regex-based
+  `designSystemGuard.test.ts`.
+* Biggest remaining files, as the queue for the next instalments:
+  `auth/AuthForm.tsx` (41), `pyq/ChapterPage.tsx` (36),
+  `ai/ConnectAIAssistant.tsx` (28) — this one is the dashboard's on-demand
+  overlay (the navbar's AI button opens it), so it is the natural next scope —
+  `study/MapsWithCards.tsx` (24), `dashboard/InstitutionDashboard.tsx` (23),
+  `test-engine/CBTTestEngine.tsx` (22).
 * `text-[9px]`–`text-[11px]` occurrences in *other* views still render at the
   12px floor via the CSS rule from the dashboard change. The ten audited files
   (seven chat + profile modal + mobile bar + the shell) no longer contain any

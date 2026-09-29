@@ -1,0 +1,105 @@
+/**
+ * @vitest-environment node
+ *
+ * Two machine-checked promises about the button vocabulary migration.
+ *
+ * 1. THE RATCHET — the audited pages (and the chrome they mount) are on
+ *    `Button` / `Chip`; the rest of the app still hand-rolls buttons and that is
+ *    a per-page job. What must never happen is the number going UP while it is
+ *    being done, so the per-file raw-`<button>` count is frozen in
+ *    `scripts/button-budget.json` and any file that grows fails this test.
+ *    Re-record after a migration with `node scripts/button-inventory.mjs --write`
+ *    (`npm run check:buttons` prints the same report for humans).
+ *
+ * 2. THE EXEMPTIONS — every raw `<button>` left inside an audited file must be
+ *    one of the marked families the shared vocabulary cannot express (a glyph
+ *    cell, a full-screen click-catcher, a role="switch" track). This is checked
+ *    here with the TypeScript compiler's JSX parser, i.e. with a *different*
+ *    scanner from `designSystemGuard.test.ts` — that one reads the source with a
+ *    regex, and the two disagreeing is exactly how a silent regression gets
+ *    caught.
+ *
+ * A regex scanner is not used for the counting: it desyncs on the first
+ * attribute containing `=>` or a template literal and then reports "0" for a
+ * file that is full of buttons (which is how the first version of the audit
+ * script mis-measured the chat page by 22 buttons).
+ */
+import { describe, it, expect } from 'vitest';
+// Plain .mjs helper (no types emitted for it, so the shapes are asserted here).
+import { inventory, readBudget, regressions, rawButtons } from '../../../scripts/button-inventory.mjs';
+
+/** Every file either audit cleaned, plus the chrome both pages mount. */
+const AUDITED_FILES = [
+  // ?view=dashboard scope
+  'src/components/layout/Navbar.tsx',
+  'src/components/layout/Sidebar.tsx',
+  'src/components/dashboard/StudentDashboard.tsx',
+  'src/components/dashboard/LibraryQuickCard.tsx',
+  'src/components/dashboard/DailyChallenges.tsx',
+  'src/components/dashboard/PerformanceTrendsAnalytics.tsx',
+  'src/components/dashboard/RevisionSchedule.tsx',
+  'src/components/institution/AffiliationPanel.tsx',
+  'src/components/settings/NotificationSettings.tsx',
+  'src/components/study/StudyTimer.tsx',
+  'src/components/ui/ExportButton.tsx',
+  'src/components/ui/HeatmapCalendar.tsx',
+  // ?view=doubt-chat scope: the messenger + every dialog it opens
+  'src/components/chat/DoubtChatSystem.tsx',
+  'src/components/chat/AddClassmateModal.tsx',
+  'src/components/chat/AddTeacherModal.tsx',
+  'src/components/chat/AddParentModal.tsx',
+  'src/components/chat/CallHistoryPanel.tsx',
+  'src/components/chat/CallOverlay.tsx',
+  'src/components/chat/MediaLightboxModal.tsx',
+  // chrome both pages mount
+  'src/components/layout/SyncErrorBanner.tsx',
+  'src/components/layout/SessionNoticeBanner.tsx',
+  'src/components/layout/BlockedViewNotice.tsx',
+  'src/components/layout/OfflineIndicator.tsx',
+  'src/components/modals/ProfileModal.tsx',
+  'src/components/layout/MobileBottomNavigation.tsx',
+];
+
+const EXEMPT = /data-glyph-cell|data-structural|role="switch"/;
+
+describe('button vocabulary — the migration ratchet', () => {
+  it('no file hand-rolls more buttons than its budget', () => {
+    const grew = regressions() as Array<{ file: string; was: number; now: number }>;
+    expect(
+      grew,
+      grew.length
+        ? 'Raw <button> count grew — use <Button>/<Chip> instead:\n' +
+          grew.map((r) => `  ${r.file}: ${r.was} -> ${r.now}`).join('\n')
+        : ''
+    ).toEqual([]);
+  });
+
+  it('the ratchet is not vacuous (a one-button regression trips it)', () => {
+    const budget = readBudget() as Record<string, number>;
+    const current = inventory() as Record<string, number>;
+    const [file, count] = Object.entries(budget).sort((a, b) => b[1] - a[1])[0];
+    const sneaked = { ...current, [file]: current[file] + 1 };
+    expect((regressions(sneaked, { ...budget, [file]: count + 1 }) as unknown[]).length).toBe(0);
+    expect(
+      (regressions(sneaked, budget) as Array<{ file: string }>).map((r) => r.file)
+    ).toContain(file);
+    expect(count).toBeGreaterThan(0);
+  });
+
+  it('every raw <button> left in an audited file is a marked exemption', () => {
+    const offenders: string[] = [];
+    let exemptCount = 0;
+    for (const rel of AUDITED_FILES) {
+      for (const btn of rawButtons(new URL(`../../../${rel}`, import.meta.url).pathname) as Array<{
+        line: number;
+        text: string;
+      }>) {
+        if (EXEMPT.test(btn.text)) exemptCount += 1;
+        else offenders.push(`${rel}:${btn.line}`);
+      }
+    }
+    expect(offenders, `unmarked hand-rolled buttons: ${offenders.join(', ')}`).toEqual([]);
+    // …and the exemptions are real, not a list that quietly went empty.
+    expect(exemptCount).toBeGreaterThanOrEqual(12);
+  });
+});
