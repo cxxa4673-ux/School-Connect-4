@@ -496,7 +496,7 @@ left running so the rendered page can be inspected by eye.
 ## 5. Follow-ups (not part of this change)
 
 * The other pages (PYQ, test engine, study, admin, auth, store…) still hand-roll
-  buttons — **359 across 60 files**, counted by
+  buttons — **354 across 59 files**, counted by
   `node scripts/button-inventory.mjs` (674 before §6 took the first instalment
   off the queue and the dashboard's parent role the second; see also the
   dashboard log's §6). They are not part of either audit, and fixing them
@@ -510,14 +510,15 @@ left running so the rendered page can be inspected by eye.
   that every raw `<button>` left in an audited file is one of the marked
   exemptions — a second, independent scanner next to the regex-based
   `designSystemGuard.test.ts`.
-* Biggest remaining files, as the queue for the next instalments:
-  `auth/OnboardingPage.tsx` (5) — the post-signup flow. Already off this queue:
+* The migration queue is empty: every file the two audits named is on the shared
+  vocabulary, and `npm run check:buttons` keeps the remaining hand-rolled
+  `<button>`s (359 in 60 files after §14, 354 in 59 once the post-signup flow
+  joined §15) from growing. Off the queue, with the round that did it:
   `ai/ConnectAIAssistant.tsx` (28), the four dashboard files (73 controls), the
-  institution dashboard's two tabs (7), the whole sign-in surface (47), the PYQ
-  flow (54), the flashcards studio (23), the CBT exam engine (20), the bookmarks
-  shelf (20), the forum (19) and the mistake notebook (19) — see §6 here and
-  §6–14 of the dashboard log. Budget: **359 raw `<button>`s in 60 files**,
-  counted by `npm run check:buttons`.
+  institution dashboard's two tabs (7), the whole sign-in surface (47 + the 5
+  post-signup controls), the PYQ flow (54), the flashcards studio (23), the CBT
+  exam engine (20), the bookmarks shelf (20), the forum (19) and the mistake
+  notebook (19) — see §6 here and §6–15 of the dashboard log.
 * `text-[9px]`–`text-[11px]` occurrences in *other* views still render at the
   12px floor via the CSS rule from the dashboard change. The ten audited files
   (seven chat + profile modal + mobile bar + the shell) no longer contain any
