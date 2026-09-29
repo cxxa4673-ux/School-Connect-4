@@ -101,6 +101,14 @@ const SCOPES = {
     'src/components/auth/GoogleLoginDoctor.tsx',
     'src/components/modals/AuthModal.tsx',
   ],
+  // The bookmarks shelf (?view=bookmarks), inside the app shell.
+  bookmarks: [
+    'src/components/bookmarks/BookmarksView.tsx',
+    'src/components/layout/Navbar.tsx',
+    'src/components/layout/Sidebar.tsx',
+    'src/components/layout/MobileBottomNavigation.tsx',
+    'src/components/modals/ProfileModal.tsx',
+  ],
   // The CBT test engine (?view=cbt-engine): the exam screen, full-bleed.
   'test-engine': ['src/components/test-engine/CBTTestEngine.tsx'],
   // The flashcards studio (mind maps + cards), behind ?view=mind-maps.
@@ -473,6 +481,7 @@ const VIEW_LABEL = {
   pyq: '(previous-year questions: explorer → subject → chapter)',
   flashcards: '(the flashcards studio: mind map + cards)',
   'test-engine': '(the CBT exam engine)',
+  bookmarks: '(the saved-questions shelf)',
 };
 console.log(`Design audit — ?view=${VIEW} ${VIEW_LABEL[VIEW] || ''}`.trimEnd() + '\n');
 let failed = false;

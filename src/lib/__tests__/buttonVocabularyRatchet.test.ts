@@ -89,6 +89,8 @@ const AUDITED_FILES = [
   'src/components/study/MapsWithCards.tsx',
   // ?view=test-engine scope: the exam screen.
   'src/components/test-engine/CBTTestEngine.tsx',
+  // ?view=bookmarks scope: the saved-questions shelf.
+  'src/components/bookmarks/BookmarksView.tsx',
 ];
 
 const EXEMPT = /data-glyph-cell|data-structural|data-stateful|data-surface|role="switch"/;

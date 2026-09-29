@@ -716,3 +716,37 @@ Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=test-engi
 the exam: submit → confirm → analytics) + `examAvailability` + `examCatalog` ✅ 15
 tests · `viewCoverageSweep` (student, which mounts `cbt-engine`) ✅.
 
+---
+
+## 12. Round 8 — the saved-questions shelf (`--view=bookmarks`)
+
+The shelf is the student's own list of questions they decided not to lose: search,
+subject and tag filters, a multi-select bar, notes, and per-row actions. It was
+the last page still painting its accents from three families at once — amber for
+the CTAs, purple for the AI action, cyan for the flashcard action.
+
+```bash
+node scripts/audit-design-tokens.mjs --view=bookmarks
+```
+
+| Metric | Before | After | Aim |
+|---|---|---|---|
+| text colours | 12 | **11** | ≤ 12 |
+| border radii | 5 | **5** | ≤ 6 |
+| button styles | **13** | **5** | ≤ 5 |
+
+**All 20 controls joined the vocabulary.** *Practise these N* (amber) and
+*Practise selected* (blue) were two different primaries for the same job → both
+`primary`; the row's *Practise* link and the empty state's *Go to PYQ* → `primary`
+/ `ghost`; *Export CSV* and the purple *AI summary* chip → `secondary`; *Remove
+selected* → `danger`; *Save note* → `success`; *Select all*, *Edit*, *Cancel*,
+the row's *To flashcard* / *Practise* / *Explain with AI* links, the note-edit
+link and *Show solution* → `ghost`; the subject and tag filter rows (five
+different selected colours between them: amber, slate-700) → `Chip`.
+
+Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=bookmarks`
+**11 / 5 / 5** ✅ (the other seven scopes unchanged) · `check:buttons` ✅ — budget
+**417 → 397** raw `<button>`s in 62 files · `designSystemGuard` +
+`buttonVocabularyRatchet` ✅ 81 tests with `studyViews` (the shelf's accessible
+names — *To flashcard*, *Practise these 1*, *Edit*, *Save note* — still resolve).
+
