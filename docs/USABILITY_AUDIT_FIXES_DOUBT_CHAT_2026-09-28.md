@@ -511,14 +511,12 @@ left running so the rendered page can be inspected by eye.
   exemptions — a second, independent scanner next to the regex-based
   `designSystemGuard.test.ts`.
 * Biggest remaining files, as the queue for the next instalments:
-  `auth/AuthForm.tsx` (41), `pyq/ChapterPage.tsx` (36),
-  `study/MapsWithCards.tsx` (24), `dashboard/InstitutionDashboard.tsx` (23),
-  `test-engine/CBTTestEngine.tsx` (22), `bookmarks/BookmarksView.tsx` (20) — and
-  then the twenty-odd files sitting at 19 each. Already off this queue:
-  `ai/ConnectAIAssistant.tsx` (28), `dashboard/ParentDashboard.tsx` (10),
-  `dashboard/TeacherDashboard.tsx` (20 + 20), `dashboard/InstitutionDashboard.tsx`
-  (23 + 20) and the institution dashboard's two tabs — see §6 here and §6–7 of
-  the dashboard log.
+  `pyq/ChapterPage.tsx` (36), `study/MapsWithCards.tsx` (24),
+  `test-engine/CBTTestEngine.tsx` (22), `bookmarks/BookmarksView.tsx` (20),
+  `forum/ForumView.tsx` (19), `study/MistakeNotebook.tsx` (19). Already off this
+  queue: `ai/ConnectAIAssistant.tsx` (28), the four dashboard files (73 controls),
+  the institution dashboard's two tabs (7) and the whole sign-in surface
+  (47) — see §6 here and §6–8 of the dashboard log.
 * `text-[9px]`–`text-[11px]` occurrences in *other* views still render at the
   12px floor via the CSS rule from the dashboard change. The ten audited files
   (seven chat + profile modal + mobile bar + the shell) no longer contain any
