@@ -289,7 +289,9 @@ export const PublicSeoLanding: React.FC<{ content: PublicLandingContent; childre
               <h2 id="seo-steps" className="text-lg font-bold text-slate-50">
                 {content.stepsHeading}
               </h2>
-              <ol className="mt-3 space-y-3">
+              {/* `list-none`: the numbered badge below already shows the step
+                  number, so the <ol> marker would print it twice ("1. 1"). */}
+              <ol className="mt-3 space-y-3 list-none">
                 {content.steps.map((s, i) => (
                   <li key={s.name} className="flex gap-3">
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 text-[11px] font-bold text-cyan-300">
