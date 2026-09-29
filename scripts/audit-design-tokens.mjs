@@ -101,6 +101,8 @@ const SCOPES = {
     'src/components/auth/GoogleLoginDoctor.tsx',
     'src/components/modals/AuthModal.tsx',
   ],
+  // The CBT test engine (?view=cbt-engine): the exam screen, full-bleed.
+  'test-engine': ['src/components/test-engine/CBTTestEngine.tsx'],
   // The flashcards studio (mind maps + cards), behind ?view=mind-maps.
   flashcards: [
     'src/components/study/MapsWithCards.tsx',
@@ -298,6 +300,8 @@ const rawButtonStyles = new Set();
  * `data-structural` — full-screen click-catchers: no chrome of their own.
  * `data-surface` — a content surface that is clickable as a whole (the
  * flashcard's flip target): its fill belongs to the content, not to a control.
+ * `data-stateful` — a control whose FILL IS ITS STATE (answer options, the
+ * exam's question palette): a state the five colour variants cannot express.
  */
 const structuralStyles = new Set();
 /** `data-glyph-cell` — emoji/reaction cells in dense pickers, deliberately not
@@ -412,7 +416,7 @@ for (const file of PAGE_FILES) {
     const rawSig = signatureOf(classes);
     if (/role="switch"/.test(tag)) switchStyles.add(rawSig);
     else if (/data-glyph-cell/.test(tag)) glyphStyles.add(rawSig);
-    else if (/data-structural|data-surface/.test(tag) || !isVisualButton(classes)) structuralStyles.add(rawSig);
+    else if (/data-structural|data-surface|data-stateful/.test(tag) || !isVisualButton(classes)) structuralStyles.add(rawSig);
     else { rawButtonStyles.add(rawSig); buttonStyles.add(rawSig); }
   }
 
@@ -468,6 +472,7 @@ const VIEW_LABEL = {
   auth: '(sign-in page + the account modal)',
   pyq: '(previous-year questions: explorer → subject → chapter)',
   flashcards: '(the flashcards studio: mind map + cards)',
+  'test-engine': '(the CBT exam engine)',
 };
 console.log(`Design audit — ?view=${VIEW} ${VIEW_LABEL[VIEW] || ''}`.trimEnd() + '\n');
 let failed = false;

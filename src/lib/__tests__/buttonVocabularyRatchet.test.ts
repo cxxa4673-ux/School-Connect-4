@@ -87,6 +87,8 @@ const AUDITED_FILES = [
   // ?view=flashcards scope: the flashcard studio (the app shell it renders is
   // already audited above).
   'src/components/study/MapsWithCards.tsx',
+  // ?view=test-engine scope: the exam screen.
+  'src/components/test-engine/CBTTestEngine.tsx',
 ];
 
 const EXEMPT = /data-glyph-cell|data-structural|data-stateful|data-surface|role="switch"/;

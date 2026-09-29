@@ -79,6 +79,9 @@ const PYQ_FILES = [
  *  are already in PAGE_FILES, so only the studio itself is new here. */
 const FLASHCARDS_FILES = ['src/components/study/MapsWithCards.tsx'];
 
+/** The ?view=test-engine exam screen (rendered full-bleed, without the shell). */
+const TEST_ENGINE_FILES = ['src/components/test-engine/CBTTestEngine.tsx'];
+
 /** Everything the ?view=doubt-chat (messenger) scope renders. */
 const CHAT_FILES = [
   'src/components/layout/Navbar.tsx',
@@ -166,7 +169,7 @@ describe('design system — button vocabulary', () => {
 });
 
 describe('design system — the audited pages have no hand-rolled buttons', () => {
-  it.each([...PAGE_FILES, ...CHAT_FILES, ...AUTH_FILES, ...PYQ_FILES, ...FLASHCARDS_FILES])('%s only renders <Button>/<Chip>', (file) => {
+  it.each([...PAGE_FILES, ...CHAT_FILES, ...AUTH_FILES, ...PYQ_FILES, ...FLASHCARDS_FILES, ...TEST_ENGINE_FILES])('%s only renders <Button>/<Chip>', (file) => {
     const offenders = rawButtons(file).filter((tag) => !EXEMPT_BUTTONS.test(tag));
     expect(offenders).toEqual([]);
     expect(stripComments(read(file))).not.toMatch(/<AnimatedButton/);

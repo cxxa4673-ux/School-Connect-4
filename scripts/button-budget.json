@@ -59,7 +59,7 @@
   "src/components/study/StudyHub.tsx": 13,
   "src/components/study/WeakTopicPack.tsx": 19,
   "src/components/syllabus/SyllabusTracker.tsx": 12,
-  "src/components/test-engine/CBTTestEngine.tsx": 22,
+  "src/components/test-engine/CBTTestEngine.tsx": 2,
   "src/components/test-engine/TestResultView.tsx": 15,
   "src/components/test-engine/TestSeriesList.tsx": 4
 }

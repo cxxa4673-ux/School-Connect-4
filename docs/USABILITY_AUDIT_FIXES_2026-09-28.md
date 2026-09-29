@@ -671,3 +671,48 @@ Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=flashcard
 found by `studyViews`) · `studyViews` + `preparationFlow` ✅ 41 tests ·
 `viewCoverageSweep` (student, which mounts `mind-maps`) ✅.
 
+---
+
+## 11. Round 7 — the CBT exam engine (`--view=test-engine`)
+
+The exam screen is the one page a student sees under a clock. It had **14 button
+styles** — three near-identical blues (the start/limit/submit CTAs), two emeralds
+(the two submits), its own slate tool buttons and a purple "mark for review".
+It has its own scope because nothing else renders with it: no navbar, no
+sidebar, and the title bar's actions are the exam's own.
+
+```bash
+node scripts/audit-design-tokens.mjs --view=test-engine
+```
+
+| Metric | Before | After | Aim |
+|---|---|---|---|
+| text colours | 9 | **9** | ≤ 12 |
+| border radii | 4 | **4** | ≤ 6 |
+| button styles | **14** | **4** | ≤ 5 |
+| structural-only controls | 2 | **2** | (not counted) |
+
+**20 of the 22 controls joined the vocabulary.** The blues collapse onto
+`primary` (start test, submit from the dead-ends, *Save & Next*), the two
+emeralds onto `success` (*Submit Test* in the title bar — the accessible name a
+regression test asserts — and *Yes, Submit Test Now* in the confirm dialog,
+which also takes `fullWidth`); *Clear response*, *Previous*, the palette toggle,
+*Question Paper* and the two cancels are `secondary`; the two closes are `ghost`.
+The section switch (`Section Physics`, …) is a `Chip`.
+
+**Two stateful families stay raw, marked `data-stateful`.** The answer options
+and the question-palette cells *are* colour-coded state: chosen / correct /
+wrong, and answered / not answered / marked / not visited. That is precisely
+what the five variants must not express — a palette that painted "marked for
+review" as `success` would lie about the attempt. Both were already legal in the
+guard and the ratchet; this round taught the *audit* the same name, so the three
+tools exempt exactly the same four shapes (`data-structural`, `data-surface`,
+`data-stateful`, `role="switch"`).
+
+Verification: `tsc` ✅ · `npm run build` ✅ · `check:design --view=test-engine`
+**9 / 4 / 4** ✅ (the other six scopes unchanged) · `check:buttons` ✅ — budget
+**437 → 417** raw `<button>`s in 63 files · `designSystemGuard` +
+`buttonVocabularyRatchet` ✅ 59 tests · `studentWorkflowRegression` (which walks
+the exam: submit → confirm → analytics) + `examAvailability` + `examCatalog` ✅ 15
+tests · `viewCoverageSweep` (student, which mounts `cbt-engine`) ✅.
+
