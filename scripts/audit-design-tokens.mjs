@@ -81,6 +81,8 @@ const SCOPES = {
     // The dashboard itself is the next instalment; its tabs are already clean.
     'src/components/dashboard/PublicProfilePanel.tsx',
     'src/components/dashboard/JoinRequestsPanel.tsx',
+    'src/components/dashboard/TeacherDashboard.tsx',
+    'src/components/dashboard/InstitutionDashboard.tsx',
   ],
   // The dashboard's floating assistant overlay (navbar AI button / mobile orb).
   // Measured as its OWN scope on purpose: the panel is a light+dark surface with
@@ -429,7 +431,7 @@ const extras = [
 ];
 
 const VIEW_LABEL = {
-  dashboard: '(student, parent + the admin panels)',
+  dashboard: '(every signed-in role)',
   'doubt-chat': '(messenger, student)',
   'ai-assistant': '(AI mentor overlay, dashboard)',
 };

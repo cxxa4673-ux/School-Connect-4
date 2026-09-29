@@ -420,3 +420,64 @@ Still open on this page: the teacher's and the institution's dashboards
 and are the next instalment; they are the two biggest files left in the queue.
 The ratchet keeps their counts from rising in the meantime.
 
+---
+
+## 7. Round 3 — the teacher's and the institution's dashboards
+
+These are the two biggest files in the app (`TeacherDashboard.tsx` 2,914 lines,
+`InstitutionDashboard.tsx` 1,961) and the last two roles that `?view=dashboard`
+renders, so the scope is now *every signed-in role* and the metric is measured
+across all four:
+
+```bash
+npm run check:design            # ?view=dashboard — student, parent, teacher, institution
+```
+
+| Metric | dashboard scope before | after | Aim |
+|---|---|---|---|
+| text colours | 12 | **9** | ≤ 12 |
+| border radii | 5 | **5** | ≤ 6 |
+| button styles (one file alone) | 32 | **5** | ≤ 5 |
+
+`TeacherDashboard` alone had rendered 32 visually distinct buttons: 20 raw
+`<button>`s plus 20 `AnimatedButton` CTAs (a local `motion.button` wrapper whose
+hover/tap springs `Button` already carries — so it was a second button vocabulary
+sitting next to the shared one). `InstitutionDashboard` had 23 raw plus 20
+`AnimatedButton`s. All 83 controls are now `Button`/`Chip`:
+
+* **Tab bars** (7 teacher, 9 institution) are `Chip`s with `selected={…}`, so the
+  active panel is announced (`aria-pressed`) instead of being conveyed by a
+  `bg-purple-600` / `bg-blue-600` fill. The hand-written `aria-current` that the
+  audit suite asserts is preserved on both bars.
+* **Row actions** map onto the four colour variants: Edit / Preview / Keep /
+  Discard / Refresh / paging → `secondary`; Save → `success`; Delete / Withdraw /
+  Unlist / Unenroll / Remove → `danger`; create & submit CTAs → `primary`.
+  Every label, `title` and `aria-label` is unchanged (`"Edit this test"`,
+  `"Assign CBT tests to batch ${batch.name}"`, …), and the icon+text controls
+  that had no accessible name now have one.
+* **The institution's amber CTA identity** was the one real judgement call: an
+  amber-600 fill with `text-slate-950` ink was a sixth style doing the same job
+  as the vocabulary's `primary`. It is now `primary` — the audit's whole point is
+  that the same *kind* of action looks the same everywhere.
+* **Two tonal/table controls** went to `ghost`: the roster's sortable column
+  headers and the two "clear search" links. They paint nothing, so they were
+  never part of the button-style count, but the guard still requires a
+  vocabulary component rather than a raw tag in an audited file.
+* **Colour**: `text-rose-200`, `text-purple-200` and `text-slate-600` were the
+  only three steps the semantic ramp did not already cover; they join their
+  family's step. The rest of both files' accent steps had no new value to add —
+  which is why folding 83 controls into the vocabulary moved the page metric by
+  zero.
+* **`AnimatedButton`** is now referenced by neither dashboard. The wrapper stays
+  in `ui/animations.tsx` for the views that have not been migrated yet (the
+  ratchet's queue), but nothing on an audited page mounts it any more.
+
+Verification: `tsc` ✅ · `npm run build` ✅ · `check:design` — dashboard **9 / 5 /
+5** with all four roles in scope, doubt-chat 9 / 5 / 5, ai-assistant 11 / 5 / 5 ·
+`check:buttons` **652 → 602** raw `<button>`s in 71 files · `designSystemGuard`,
+`buttonVocabularyRatchet`, `teacherFixVerification` (13 flows),
+`studentRoleGuardApp`, `teacherNewExam`, `bugSweep`, `checklistPatterns`,
+`demoDirectoryGate` all pass, and the on-demand teacher tab audit
+(`teacherAudit11Tabs`, which drives every tab and reads `aria-current`) is green
+against the migrated bar.
+

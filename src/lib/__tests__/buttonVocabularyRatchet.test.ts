@@ -45,6 +45,8 @@ const AUDITED_FILES = [
   'src/components/ui/HeatmapCalendar.tsx',
   // …the parent's dashboard, which the same ?view=dashboard URL renders…
   'src/components/dashboard/ParentDashboard.tsx',
+  'src/components/dashboard/TeacherDashboard.tsx',
+  'src/components/dashboard/InstitutionDashboard.tsx',
   // …and the institution dashboard's two tabs.
   'src/components/dashboard/PublicProfilePanel.tsx',
   'src/components/dashboard/JoinRequestsPanel.tsx',

@@ -496,7 +496,7 @@ left running so the rendered page can be inspected by eye.
 ## 5. Follow-ups (not part of this change)
 
 * The other pages (PYQ, test engine, study, admin, auth, store…) still hand-roll
-  buttons — **645 across 73 files**, counted by
+  buttons — **602 across 71 files**, counted by
   `node scripts/button-inventory.mjs` (674 before §6 took the first instalment
   off the queue and the dashboard's parent role the second; see also the
   dashboard log's §6). They are not part of either audit, and fixing them
@@ -513,10 +513,12 @@ left running so the rendered page can be inspected by eye.
 * Biggest remaining files, as the queue for the next instalments:
   `auth/AuthForm.tsx` (41), `pyq/ChapterPage.tsx` (36),
   `study/MapsWithCards.tsx` (24), `dashboard/InstitutionDashboard.tsx` (23),
-  `test-engine/CBTTestEngine.tsx` (22), `dashboard/TeacherDashboard.tsx` (20) —
-  and then the twenty-odd files sitting at 19 each. `ai/ConnectAIAssistant.tsx`
-  (28) and `dashboard/ParentDashboard.tsx` (10) are already off this queue: see
-  §6 here and §6 of the dashboard log.
+  `test-engine/CBTTestEngine.tsx` (22), `bookmarks/BookmarksView.tsx` (20) — and
+  then the twenty-odd files sitting at 19 each. Already off this queue:
+  `ai/ConnectAIAssistant.tsx` (28), `dashboard/ParentDashboard.tsx` (10),
+  `dashboard/TeacherDashboard.tsx` (20 + 20), `dashboard/InstitutionDashboard.tsx`
+  (23 + 20) and the institution dashboard's two tabs — see §6 here and §6–7 of
+  the dashboard log.
 * `text-[9px]`–`text-[11px]` occurrences in *other* views still render at the
   12px floor via the CSS rule from the dashboard change. The ten audited files
   (seven chat + profile modal + mobile bar + the shell) no longer contain any
