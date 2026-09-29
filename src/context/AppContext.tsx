@@ -7202,7 +7202,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const addAIMessage = (msg: Omit<AIChatMessage, 'id' | 'timestamp'>) => {
     const newMsg: AIChatMessage = {
       ...msg,
-      id: `msg_${Date.now()}`,
+id: uniqueLocalId('msg_ai'),
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
     setAiMessages((prev) => [...prev, newMsg]);
@@ -7218,7 +7218,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsAILoading(true);
     try {
       const answer = await sendAIChatMessage(
-        [...aiMessagesRef.current.filter((m) => m.sender === 'user' || m.sender === 'ai'), { ...userMsg, id: `msg_${Date.now()}`, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } as AIChatMessage],
+        [...aiMessagesRef.current.filter((m) => m.sender === 'user' || m.sender === 'ai'), { ...userMsg, id: uniqueLocalId('msg_ai_request'), timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } as AIChatMessage],
         currentUser.role,
         currentExam,
         currentUser.id
