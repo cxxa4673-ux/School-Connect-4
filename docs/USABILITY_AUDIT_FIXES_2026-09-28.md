@@ -867,7 +867,11 @@ tests · the nine auth suites (`standaloneAuthForm`, `loginFlow`, `phoneOtpForm`
 `authPersistence`, `oauthCallbackCleanup`) ✅ 65 tests.
 
 **The migration queue is empty** — and the guard names 50 files across its nine
-lists (the ratchet 48). Every file the audits named — the four
+lists (the ratchet 48).
+
+The whole suite confirms the migrations did not move behaviour: **191 files /
+2116 tests pass** (`./node_modules/.bin/vitest run`, 11 minutes) — the reference
+before this stretch of rounds was 190 / 2090. Every file the audits named — the four
 `?view=dashboard` roles, the messenger and its dialogs, the AI overlay, the
 sign-in surface, the PYQ flow, the flashcard studio, the exam engine, the
 bookmarks shelf, the forum and the mistake notebook — is on the shared
