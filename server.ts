@@ -2438,7 +2438,9 @@ app.get('/download/file', downloadLimiter, (req: Request, res: Response) => {
       return res.status(500).json({
         error: 'Archive Failed',
         message: 'Could not build the download archive. Is the `zip` binary installed on the host?',
-        detail: (stderr || err.message).slice(0, 400),
+        // Never send command stderr or filesystem details to clients. Even this
+        // development-only endpoint can be reachable on a shared preview host,
+        // and zip errors may contain absolute paths or filenames.
         correlationId: (req as AuthedRequest).correlationId,
       });
     }
@@ -2913,10 +2915,14 @@ async function sendEmail(to: string, subject: string, body: string): Promise<Ema
    *  Express's response type, not the fetch one. */
   const rejected = async (label: string, res: globalThis.Response): Promise<EmailSendResult> => {
     const text = await res.text().catch(() => '');
+    // Provider responses can contain request IDs, account metadata, or even
+    // echoed credentials. Keep that detail in server logs only; this result is
+    // also used to build responses shown to end users.
+    console.warn(`[email] ${label} rejected the message (HTTP ${res.status}): ${text.slice(0, 200)}`);
     return {
       ok: false,
       reason: 'failed',
-      detail: `${label} HTTP ${res.status}${text ? ` — ${text.slice(0, 200)}` : ''}`,
+      detail: `${label} rejected the message (HTTP ${res.status})`,
     };
   };
 
@@ -2964,7 +2970,7 @@ async function sendEmail(to: string, subject: string, body: string): Promise<Ema
     return res.ok ? { ok: true } : await rejected('resend', res);
   } catch (err) {
     console.warn('[email] sendEmail failed:', err);
-    return { ok: false, reason: 'failed', detail: (err as Error)?.message || 'network error' };
+    return { ok: false, reason: 'failed', detail: 'email provider request failed' };
   }
 }
 

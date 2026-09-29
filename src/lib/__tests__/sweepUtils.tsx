@@ -161,7 +161,10 @@ export async function clickEveryButton() {
     });
     if (!next) break;
     clicked.add(buttonKey(next));
-    fireEvent.click(next);
+    await act(async () => {
+      fireEvent.click(next);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
 
     // The golden assertions after EVERY click.
     assertCleanScreen();
@@ -174,7 +177,10 @@ export async function clickEveryButton() {
     );
     if (closeBtn) {
       clicked.add(buttonKey(closeBtn));
-      fireEvent.click(closeBtn);
+      await act(async () => {
+        fireEvent.click(closeBtn);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
     }
   }
   expect(guard).toBeLessThan(600); // loop terminated because buttons ran out
