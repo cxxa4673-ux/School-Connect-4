@@ -42,6 +42,10 @@ const PAGE_FILES = [
   'src/components/study/StudyTimer.tsx',
   'src/components/ui/ExportButton.tsx',
   'src/components/ui/HeatmapCalendar.tsx',
+  // Rendered on this page too: the profile modal (navbar avatar / sidebar
+  // profile card) and the phone's whole navigation bar.
+  'src/components/modals/ProfileModal.tsx',
+  'src/components/layout/MobileBottomNavigation.tsx',
 ];
 
 /** Everything the ?view=doubt-chat (messenger) scope renders. */
@@ -59,6 +63,8 @@ const CHAT_FILES = [
   'src/components/chat/CallHistoryPanel.tsx',
   'src/components/chat/CallOverlay.tsx',
   'src/components/chat/MediaLightboxModal.tsx',
+  'src/components/modals/ProfileModal.tsx',
+  'src/components/layout/MobileBottomNavigation.tsx',
 ];
 
 /** Comments explain markup; they are not markup. */

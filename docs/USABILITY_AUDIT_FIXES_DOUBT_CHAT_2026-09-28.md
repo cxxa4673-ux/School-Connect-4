@@ -83,11 +83,14 @@ After fix, in detail (`npm run check:design --view=doubt-chat --debug`):
   success · danger), all on one geometry, plus, counted separately: `2` glyph
   cells and `1` structural click-catcher
 
-The scope also includes the six dialogs the page's own buttons open
-(`AddClassmateModal`, `AddTeacherModal`, `AddParentModal`, `CallHistoryPanel`,
-`CallOverlay`, `MediaLightboxModal`): they mount on demand, but a hand-rolled
-button inside them is still a style the user meets on this page, so they were
-migrated in the same pass and the metric above is measured with them in scope.
+The scope also includes everything the page mounts that is not the page's own
+component: the six dialogs its buttons open (`AddClassmateModal`,
+`AddTeacherModal`, `AddParentModal`, `CallHistoryPanel`, `CallOverlay`,
+`MediaLightboxModal`), the **profile modal** (navbar avatar + sidebar profile
+card) and the **mobile tab bar** — on a phone, that bar *is* the navigation for
+this page. They mount on demand or only below `md`, but a hand-rolled button
+inside them is still a style the user meets here, so they were migrated in the
+same pass and the metrics above are measured with all of them in scope.
 
 Raw `<button>` tags across those seven files: **72 → 11**, and every one of the
 eleven is a control the shared vocabulary cannot express. Each carries an
@@ -100,6 +103,7 @@ explicit marker and is pinned by
 | 2 × emoji cell, 1 × reaction pill (`data-glyph-cell`) | The label *is* a single glyph inside a grid cell |
 | 5 × call control (`data-glyph-cell`) | Accept / decline / mute / camera / hang-up: a call's primary controls are 48–56px discs whose shape carries the meaning and whose hit area must stay thumb-sized |
 | 1 × video play button (`data-glyph-cell`) | A 64px circular control centred over the video frame |
+| 1 × mobile AI-Mentor orb (`data-glyph-cell`) | The raised circular centre action of the phone tab bar |
 
 ---
 
@@ -177,7 +181,11 @@ const MenuAction: React.FC<{ icon: …; label: string; danger?: boolean; onClick
 The same pass covered the six dialogs (24 more raw buttons: the modals' close
 buttons, the ID-connect submits, the class/subject filter chips — now `Chip`s —
 the directory rows' Message / Open Chat / Chat actions, the call panel's
-controls and the lightbox's zoom/play/close). Two things were deliberately *not*
+controls and the lightbox's zoom/play/close), then the two pieces of chrome this
+page mounts but does not own: **`ProfileModal`** (39 raw buttons — the body's
+Edit/Save/Cancel, the ID-copy, the contact-link + delete-account flows, the
+subject chips, the persona tiles and the footer actions) and
+**`MobileBottomNavigation`** (the phone tab bar). Two things were deliberately *not*
 forced into the rectangle: the call controls and the lightbox play button keep
 their disc geometry, marked `data-glyph-cell` and covered by the guard test, for
 the same reason the emoji cells do — their shape is the control.
@@ -438,7 +446,11 @@ that make this a fix rather than a trick:
 * Icon-only buttons all carry an accessible name (`aria-label`), added where the
   old markup relied on `title` alone (the lightbox zoom and play controls, the
   chat header's back/call/attach/emoji/send/record icons, the modal close
-  buttons).
+  buttons, the mobile AI-Mentor orb, the two dev-code "tap to fill" chips).
+* The phone tab bar's active tab was **colour-only** (`text-cyan-400`); it is now
+  the shared `primary` variant plus `aria-current="page"`, and the three new
+  tests in `MobileBottomNavigation.test.tsx` assert the announced state (the old
+  assertion checked the colour class).
 * Contrast bugs found while folding the palette were fixed, not filed: the linked
   student's name in AddParentModal was `text-indigo-950` on an `indigo-950/60`
   panel (~1.1:1, unreadable) and is now the ramp's strong step.
@@ -460,9 +472,9 @@ that make this a fix rather than a trick:
 |---|---|
 | `npm run lint` (`tsc --noEmit`) | pass |
 | `npm run build` | pass (Vite) |
-| `npm run check:design -- --view=doubt-chat` | pass — 9 / 5 / 5 (aims ≤ 12 / ≤ 6 / ≤ 5) **with the six dialogs in scope** |
-| `npm run check:design` (dashboard scope, unchanged) | pass — 9 / 5 / 5 |
-| `npx vitest run` | 190 files / 2084 tests — **189 files / 2083 tests pass**; the only failure is the **pre-existing** `devTextHidden.test.tsx` offender at `ProfileModal.tsx:821`, which reproduces on the base commit and is in a file this change does not touch |
+| `npm run check:design -- --view=doubt-chat` | pass — 9 / 5 / 5 (aims ≤ 12 / ≤ 6 / ≤ 5) **with the dialogs, the profile modal and the mobile tab bar in scope** |
+| `npm run check:design` (dashboard scope) | pass — 9 / 5 / 5 (the profile modal and mobile bar are in this scope too) |
+| `npx vitest run` | **190 files / 2090 tests — all pass** (the long-standing `devTextHidden.test.tsx` failure is fixed here, see §5) |
 | `npx vitest run src/lib/__tests__/viewCoverageSweep.test.tsx` | pass — all 46 views × 4 roles still render with no dead ends (guards the #12 removals) |
 
 Regressions caught by the suite during the migration and fixed:
@@ -483,15 +495,15 @@ left running so the rendered page can be inspected by eye.
 
 ## 5. Follow-ups (not part of this change)
 
-* `devTextHidden.test.tsx` flags `ProfileModal.tsx:821 [demo-talk] Demo Mode`.
-  The line is genuinely gated (`canSwitchRoles() && isDemoUser(currentUser)`) —
-  the test's `GATE_TOKEN` just does not know those two predicates. The fix is one
-  line in the test (`GATE_TOKEN = /…|isDemoUser|canSwitchRoles/`) plus a comment;
-  it was left alone here because it is unrelated to this audit and the guard test
-  should be changed by someone who owns its rules.
 * The other views (PYQ, test engine, study, admin, settings) still hand-roll
   buttons; `Button`/`Chip` and the audit script are ready to be pointed at them
   by extending `SCOPES` in `scripts/audit-design-tokens.mjs`.
 * `text-[9px]`–`text-[11px]` occurrences in *other* views still render at the
-  12px floor via the CSS rule from the dashboard change. The seven audited chat
-  files no longer contain any (see #6).
+  12px floor via the CSS rule from the dashboard change. The ten audited files
+  (seven chat + profile modal + mobile bar + the shell) no longer contain any
+  (see #6) — 126 occurrences rewritten in total.
+* The previously-recorded failure `devTextHidden.test.tsx` (`ProfileModal.tsx:821
+  [demo-talk] Demo Mode`) is **fixed**: the string is genuinely gated behind
+  `canSwitchRoles() && isDemoUser(currentUser)`, and the scanner's `GATE_TOKEN`
+  now knows those two predicates as gates. `npx vitest run` is green apart from
+  nothing — see §4.

@@ -323,7 +323,7 @@ wide card could not show it.
 | `npm run lint` (`tsc --noEmit`) | pass |
 | `npm run build` | pass (Vite, ~15 s) |
 | `npm run check:design` | pass — 9 / 5 / 5 (aims ≤ 12 / ≤ 6 / ≤ 5) |
-| `npx vitest run` | 190 files / 2067 tests — 189 files / 2066 tests pass; the only failure is the pre-existing `devTextHidden.test.tsx` offender at `ProfileModal.tsx:821` (a file this change does not touch; the failure reproduces on `main`) |
+| `npx vitest run` | 190 files / 2067 tests — 189 files / 2066 pass at the time of this round. The one failure (`devTextHidden.test.tsx` → `ProfileModal.tsx:821`) was **later fixed** in the doubt-chat round, which also migrated that file; see [USABILITY_AUDIT_FIXES_DOUBT_CHAT_2026-09-28.md](USABILITY_AUDIT_FIXES_DOUBT_CHAT_2026-09-28.md) §4 |
 
 Two regressions were caught by the suite during the migration and fixed:
 

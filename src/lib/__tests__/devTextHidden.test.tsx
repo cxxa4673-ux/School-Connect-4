@@ -283,7 +283,14 @@ function devOnlyRanges(lines: string[]): Array<[number, number]> {
   return ranges;
 }
 
-const GATE_TOKEN = /isDevPanelEnabled|\bdevPanel\b|<DevOnly|<NotDev|DevOnly>|NotDev>|displayError|userFacingMessage|forViewer/;
+/**
+ * Ek string "gated" maani jaati hai agar uske aas-paas (±14 lines) ye token ho.
+ * `isDemoUser` / `canSwitchRoles` bhi gate hain: ProfileModal ka demo role
+ * switcher `canSwitchRoles() && isDemoUser(currentUser)` ke andar hai — ek seeded
+ * demo account par hi render hota hai, real user ko kabhi nahi dikhta. Token
+ * na hone par scanner usko offender samajh leta tha (false positive).
+ */
+const GATE_TOKEN = /isDevPanelEnabled|\bdevPanel\b|<DevOnly|<NotDev|DevOnly>|NotDev>|displayError|userFacingMessage|forViewer|isDemoUser|canSwitchRoles/;
 
 /** Line dev gate ke andar hai? (DevOnly block, ya aas-paas gate ka token.) */
 function isGated(lines: string[], lineIdx: number, ranges: Array<[number, number]>): boolean {

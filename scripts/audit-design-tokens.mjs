@@ -51,6 +51,11 @@ const SHELL_FILES = [
   'src/components/layout/SessionNoticeBanner.tsx',
   'src/components/layout/BlockedViewNotice.tsx',
   'src/components/layout/OfflineIndicator.tsx',
+  // Render on every audited page, including the two measured here:
+  //  · profile modal — opened by the navbar avatar and the sidebar profile card
+  //  · mobile tab bar — the whole navigation on a phone
+  'src/components/modals/ProfileModal.tsx',
+  'src/components/layout/MobileBottomNavigation.tsx',
 ];
 
 /** The files that actually render for each audited view. */
