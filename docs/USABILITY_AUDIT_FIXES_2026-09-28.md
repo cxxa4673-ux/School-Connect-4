@@ -398,15 +398,25 @@ The parent's half was not a redesign, it was three mechanical moves:
   and ambiguous controls gained `aria-label`s ("Unlink Kartik Singh",
   "Cancel the request to SC-STU-4821", "Refresh the linked children").
 
+The institution dashboard's two tabs came along in the same pass —
+`PublicProfilePanel.tsx` (4) and `JoinRequestsPanel.tsx` (3): seven raw buttons
+onto the vocabulary (Approve `success`, Reject `danger`, Refresh / withdraw /
+listing-off `secondary`, review-submit and Save draft `primary`), the flash
+line's `text-indigo-200` onto the ramp's accent-blue, and the empty-state icon's
+`text-slate-600` — the one step the ramp deliberately leaves as authored ink —
+onto the muted step. Both files are now at zero raw buttons and are pinned by
+the same guard lists.
+
 Verification: `tsc` ✅ · `npm run build` ✅ · `check:design` on all three scopes
-✅ (dashboard **9 / 5 / 5** with the parent role in scope, doubt-chat 9 / 5 / 5,
-ai-assistant 11 / 5 / 5) · `check:buttons` **662 → 652** raw `<button>`s in 75
-files (the file is at zero) · `designSystemGuard`, `buttonVocabularyRatchet`,
-`studentRoleGuardApp` and the 46-view × 4-role `viewCoverageSweep` all pass.
+✅ (dashboard **9 / 5 / 5** with the parent role and the two admin panels in
+scope, doubt-chat 9 / 5 / 5, ai-assistant 11 / 5 / 5) · `check:buttons`
+**662 → 645** raw `<button>`s in 73 files (three more files at zero) ·
+`designSystemGuard`, `buttonVocabularyRatchet`, `studentRoleGuardApp` and the
+46-view × 4-role `viewCoverageSweep` all pass.
 
 Still open on this page: the teacher's and the institution's dashboards
-(`TeacherDashboard.tsx` 20, `InstitutionDashboard.tsx` 23) render under the same
-URL for those roles and are the next instalment, along with
-`ParentDashboard`'s own sub-panels if they grow buttons again — the ratchet keeps
-their counts from rising in the meantime.
+(`TeacherDashboard.tsx` — 20 raw buttons **and 20 `AnimatedButton` CTAs**,
+`InstitutionDashboard.tsx` — 23 + 20) render under the same URL for those roles
+and are the next instalment; they are the two biggest files left in the queue.
+The ratchet keeps their counts from rising in the meantime.
 

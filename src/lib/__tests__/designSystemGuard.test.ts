@@ -42,8 +42,11 @@ const PAGE_FILES = [
   'src/components/study/StudyTimer.tsx',
   'src/components/ui/ExportButton.tsx',
   'src/components/ui/HeatmapCalendar.tsx',
-  // The same ?view=dashboard URL renders this one for a parent session.
+  // The same ?view=dashboard URL renders this one for a parent session…
   'src/components/dashboard/ParentDashboard.tsx',
+  // …and these two tabs for an institution session.
+  'src/components/dashboard/PublicProfilePanel.tsx',
+  'src/components/dashboard/JoinRequestsPanel.tsx',
   'src/components/ai/ConnectAIAssistant.tsx',
   // Rendered on this page too: the profile modal (navbar avatar / sidebar
   // profile card) and the phone's whole navigation bar.

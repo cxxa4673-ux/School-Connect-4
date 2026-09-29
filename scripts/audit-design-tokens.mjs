@@ -77,6 +77,10 @@ const SCOPES = {
     // both role dashboards are in scope (they share the palette, so the union
     // is still the same 9 / 5 / 5).
     'src/components/dashboard/ParentDashboard.tsx',
+    // The institution dashboard's two tabs (public profile, join requests).
+    // The dashboard itself is the next instalment; its tabs are already clean.
+    'src/components/dashboard/PublicProfilePanel.tsx',
+    'src/components/dashboard/JoinRequestsPanel.tsx',
   ],
   // The dashboard's floating assistant overlay (navbar AI button / mobile orb).
   // Measured as its OWN scope on purpose: the panel is a light+dark surface with
@@ -425,7 +429,7 @@ const extras = [
 ];
 
 const VIEW_LABEL = {
-  dashboard: '(student + parent, desktop shell)',
+  dashboard: '(student, parent + the admin panels)',
   'doubt-chat': '(messenger, student)',
   'ai-assistant': '(AI mentor overlay, dashboard)',
 };

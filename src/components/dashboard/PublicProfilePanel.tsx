@@ -13,6 +13,8 @@ import React from 'react';
 import { Globe, Save, Send, ShieldCheck, Clock3, XCircle, ToggleLeft, ToggleRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { Batch } from '../../types';
+// Shared button vocabulary (usability audit issue 3).
+import { Button } from '../ui/Button';
 
 const commaList = (v?: string[]): string => (v || []).join(', ');
 const toArray = (v: string): string[] =>
@@ -158,29 +160,25 @@ export const PublicProfilePanel: React.FC = () => {
         )}
         <div className="flex gap-2 mt-3 flex-wrap">
           {status !== 'approved' && status !== 'pending' && (
-            <button
-              onClick={submitForReview}
-              disabled={busy}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-xs font-bold inline-flex items-center gap-1.5"
-            >
+            <Button variant="primary" onClick={submitForReview} disabled={busy}>
               <Send className="w-3.5 h-3.5" /> Review ke liye bhejein
-            </button>
+            </Button>
           )}
           {status === 'pending' && (
-            <button
+            <Button
+              variant="secondary"
               onClick={() => setStatus('off', 'Request wapas li gayi. Listing private hai.')}
-              className="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold"
             >
               Request wapas lo
-            </button>
+            </Button>
           )}
           {status === 'approved' && (
-            <button
+            <Button
+              variant="secondary"
               onClick={() => save({ listingStatus: 'off' }, 'Listing OFF kar di gayi — ab directory me nahi dikhegi.')}
-              className="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold inline-flex items-center gap-1.5"
             >
               <ToggleRight className="w-3.5 h-3.5 text-emerald-400" /> Listing OFF karein
-            </button>
+            </Button>
           )}
           {(status === 'approved' || status === 'rejected') && (
             <span className="text-[11px] text-slate-500 self-center">
@@ -282,12 +280,9 @@ export const PublicProfilePanel: React.FC = () => {
           </div>
         </div>
 
-        <button
-          onClick={() => save(undefined, 'Public-profile draft save ho gayi.')}
-          className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold inline-flex items-center gap-1.5"
-        >
+        <Button variant="primary" onClick={() => save(undefined, 'Public-profile draft save ho gayi.')}>
           <Save className="w-3.5 h-3.5" /> Save draft
-        </button>
+        </Button>
       </div>
     </div>
   );
