@@ -25,27 +25,9 @@ import {
   EnrolledStudent,
   EnrolledTeacher,
   ParentRelationship,
-} from '../types';
-import {
-  INITIAL_PROFILES,
-  INITIAL_INSTITUTION,
-  SAMPLE_QUESTIONS,
-  INITIAL_TESTS,
-  INITIAL_TEST_ATTEMPTS,
-  INITIAL_SYLLABUS,
-  INITIAL_DAILY_GOALS,
-  INITIAL_BOOKMARKS,
-  INITIAL_NCERT_RESOURCES,
-  INITIAL_MARKETPLACE_ITEMS,
-  INITIAL_CHANNELS,
-  INITIAL_CHAT_MESSAGES,
-  INITIAL_STUDENT_SYLLABUS_RECORDS,
-  CLASSMATE_DIRECTORY,
-  TEACHERS_DIRECTORY,
-  STUDENT_PARENT_DIRECTORY,
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
-} from '../data/mockData';
+} from '../types';
 import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, buildProfileHydrationFallback, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, purgeLinkCounterparts, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, listLocalProfilesByRole, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLink } from '../services/parentLinkService';
 import { fetchPlatformAdminStatus } from '../services/discoveryService';
@@ -67,9 +49,6 @@ import { trackViewAllowed } from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
 import {
-  isDemoUser,
-  isDemoRecord,
-  stripDemoRecords,
   resetSyllabusProgress,
   filterScopedTests,
   filterScopedAttempts,
@@ -88,7 +67,7 @@ import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
 import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
-import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';
+import { getStorageMode as getStorageModeFromConfig, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
 import { consumeOAuthCallbackParams } from '../lib/oauthErrors';
 import { requestAutomaticSignOut, clearAutomaticSignOutLog } from '../lib/autoSignoutGuard';
@@ -240,7 +219,6 @@ interface AppContextType {
   setCurrentUser: (user: UserProfile) => void;
   /** Name to show when a parent/teacher view refers to "the child" (B3). */
   childDisplayName: string;
-  switchRole: (role: UserRole) => void;
   updateUserProfile: (updates: Partial<UserProfile>) => void;
   deleteCurrentUserData: (verification: DeleteVerification) => Promise<{ ok: boolean; error?: string }>;
 
@@ -308,8 +286,6 @@ interface AppContextType {
   setIsAuthModalOpen: (open: boolean) => void;
   isProfileModalOpen: boolean;
   setIsProfileModalOpen: (open: boolean) => void;
-  isRoleSheetOpen: boolean;
-  setIsRoleSheetOpen: (open: boolean) => void;
 
   // Exam Target
   currentExam: ExamType;
@@ -605,37 +581,43 @@ interface AppContextType {
 export const AppContext = createContext<AppContextType | undefined>(undefined);
 
 /**
- * Decide whether the stored session at mount is the *seeded demo* profile
- * (Aarav). When true the caller clears it so the app opens on the clean login
- * page instead of a demo dashboard.
+ * The signed-out shell.
  *
- * Demo mode has been removed, so `wantsDemo` is always passed as false by the
- * app; the parameter is kept only so the rule itself stays testable.
- *
- * Real accounts are never cleared: `buildProfile()` assigns `user_<timestamp>`,
- * which never collides with the demo's fixed id (`user_stu_1`).
+ * `currentUser` is a non-nullable `UserProfile` all the way through the tree,
+ * so a logged-out visitor needs a profile-shaped blank rather than `null`.
+ * Every field is empty on purpose: nothing here may ever read as a real
+ * person's name, id or school. `isAuthenticated` is what decides whether the
+ * app renders the login page, never the contents of this object.
  */
-export function shouldClearStaleDemoOnMount(
-  restored: UserProfile | null,
-  wantsDemo: boolean
-): boolean {
-  return !!restored && restored.id === INITIAL_PROFILES.student.id && !wantsDemo;
-}
+export const EMPTY_PROFILE: UserProfile = {
+  id: '',
+  name: '',
+  email: '',
+  role: 'student',
+  accountType: 'independent',
+  schoolConnectId: '',
+  avatar: '',
+  createdAt: '',
+};
 
 /**
- * Mint a fresh, zero-progress syllabus record for a real student (C1).
+ * Mint a fresh, zero-progress syllabus record for a student (C1).
  *
- * The demo seed is stripped for real accounts and nothing else ever created a
- * record — so `toggleTopicCompletion`'s `.map()` updated nothing, the row was
- * never written to Supabase, and the parent mirror (which reads these rows)
- * stayed empty forever. The record carries the student's own identity fields
- * so the parent's scoped filter can match it to the linked child.
+ * Nothing else ever creates one, so without this bootstrap
+ * `toggleTopicCompletion`'s `.map()` updates nothing, no row reaches Supabase,
+ * and the parent mirror (which reads these rows) stays empty forever. The
+ * record carries the student's own identity fields so the parent's scoped
+ * filter can match it to the linked child.
+ *
+ * `curriculum` is whatever syllabus the account actually has loaded (platform
+ * content or an admin upload). With none, the record is a valid empty shell
+ * that fills in as soon as a curriculum arrives.
  */
-export function buildEmptyStudentSyllabusRecord(user: UserProfile): StudentSyllabusProgress {
-  const chapters = resetSyllabusProgress(INITIAL_SYLLABUS).map((ch) => ({
-    ...ch,
-    topics: ch.topics.map((t) => ({ ...t, completed: false })),
-  }));
+export function buildEmptyStudentSyllabusRecord(
+  user: UserProfile,
+  curriculum: SyllabusChapter[] = []
+): StudentSyllabusProgress {
+  const chapters = resetSyllabusProgress(curriculum);
   const subjectProgress: StudentSyllabusProgress['subjectProgress'] = {};
   for (const ch of chapters) {
     const entry = subjectProgress[ch.subject] || {
@@ -803,16 +785,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  /**
-   * Is the session that is booting this page a demo session?
-   *
-   * Computed ONCE, before any state is initialised, from the profile persisted
-   * by the previous session. Every `useState` initializer below runs during the
-   * very first render — long before the DATA ISOLATION effect has a chance to
-   * scope anything — so this is the only point where the demo seed can be
-   * refused up front instead of being shown and then cleaned up.
-   */
-  /** Neutral placeholder so a real user never boots into Apex Academy's row. */
+  /** Neutral placeholder until the signed-in user's own institution loads. */
   const EMPTY_INSTITUTION: Institution = {
     id: 'none',
     name: '',
@@ -833,13 +806,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const bootProfile = loadLocal<UserProfile | null>('currentUser', null);
-  const bootIsDemo = !bootProfile || isDemoUser(bootProfile);
-  /** Demo seed for demo sessions; empty for real users. */
-  const seedIfDemo = <T,>(demoSeed: T, empty: T): T => (bootIsDemo ? demoSeed : empty);
+  /**
+   * No profile persisted on this device yet (signed out / first visit).
+   *
+   * Every `useState` initializer below runs during the very first render, long
+   * before the DATA ISOLATION effect can scope anything, so per-account storage
+   * keys can only be built when a profile id already exists. With none, the
+   * legacy unscoped keys are read and every collection starts empty.
+   */
+  const bootIsAnonymous = !bootProfile;
 
   // State initialization
   const [currentUser, setCurrentUser] = useState<UserProfile>(() =>
-    loadLocal('currentUser', INITIAL_PROFILES.student)
+    loadLocal('currentUser', EMPTY_PROFILE)
   );
 
   // Session validation loading state (true while checking real tokens / stored session)
@@ -939,7 +918,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setBlockedView(view);
       syncViewToUrl(home, { replace: true });
     },
-    [currentUser.role]
+    // `trackViewAllowed` reads targetExam and institutionId as well as role, so
+    // all three belong here. With only `role`, the callback kept a stale
+    // profile: a student who picked their exam during onboarding was still
+    // refused `pyq` because the captured copy had no targetExam yet. (The bug
+    // was invisible while the app booted from a seeded profile that already
+    // carried one.)
+    [currentUser.role, currentUser.targetExam, currentUser.institutionId]
   );
   // QA-STU-11 (2026-09-14 student sweep): the exam a student is working towards
   // used to live in the device-wide `sc_currentExam`, so whoever signed in next
@@ -948,7 +933,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // per-account rule as `institution` above: real users get their own bucket,
   // the demo profile keeps the shared key so the sandbox is unchanged.
   const [currentExam, setCurrentExamState] = useState<ExamType>(() =>
-    loadLocal(bootIsDemo || !bootProfile ? 'currentExam' : `currentExam_${bootProfile.id}`, 'JEE Main')
+    loadLocal(bootIsAnonymous ? 'currentExam' : `currentExam_${bootProfile.id}`, 'JEE Main')
   );
   /**
    * The exam a learner works in is the one on their profile (chosen at
@@ -966,22 +951,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [institution, setInstitution] = useState<Institution>(() =>
     loadLocal(
-      bootIsDemo || !bootProfile ? 'institution' : `institution_${bootProfile.id}`,
-      seedIfDemo(INITIAL_INSTITUTION, EMPTY_INSTITUTION)
+      bootIsAnonymous ? 'institution' : `institution_${bootProfile.id}`,
+      EMPTY_INSTITUTION
     )
   );
 
   const [tests, setTests] = useState<Test[]>(() =>
-    loadLocal(bootIsDemo ? 'tests' : `tests_${bootProfile?.id}`, seedIfDemo(INITIAL_TESTS, [] as Test[]))
+    loadLocal(bootIsAnonymous ? 'tests' : `tests_${bootProfile?.id}`, [] as Test[])
   );
 
   const [activeTest, setActiveTest] = useState<Test | null>(null);
-  const [currentAttempt, setCurrentAttempt] = useState<TestAttempt | null>(() =>
-    bootIsDemo ? loadLocal('currentAttempt', INITIAL_TEST_ATTEMPTS[0]) : null
-  );
+  const [currentAttempt, setCurrentAttempt] = useState<TestAttempt | null>(null);
 
   const [testAttempts, setTestAttempts] = useState<TestAttempt[]>(() =>
-    loadLocal(bootIsDemo ? 'testAttempts' : `testAttempts_${bootProfile?.id}`, seedIfDemo(INITIAL_TEST_ATTEMPTS, [] as TestAttempt[]))
+    loadLocal(bootIsAnonymous ? 'testAttempts' : `testAttempts_${bootProfile?.id}`, [] as TestAttempt[])
   );
 
   /**
@@ -1041,45 +1024,44 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
   const [questions, setQuestions] = useState<Question[]>(() =>
     loadLocal<Question[]>(
-      bootIsDemo ? 'questions' : `questions_${bootProfile?.id}`,
-      seedIfDemo<Question[]>(SAMPLE_QUESTIONS, [])
+      bootIsAnonymous ? 'questions' : `questions_${bootProfile?.id}`,
+      [] as Question[]
     )
   );
 
   const [syllabus, setSyllabus] = useState<SyllabusChapter[]>(() =>
-    // ZERO-FAKE POLICY: real users start with EMPTY syllabus — no demo chapters.
-    // Demo accounts keep INITIAL_SYLLABUS for sandbox. Real curriculum is
-    // expected to come from platform content or admin uploads; if none, tracker
-    // shows honest empty state instead of fake progress.
+    // ZERO-FAKE POLICY: every user starts with an EMPTY syllabus. Curriculum
+    // comes from platform content or admin uploads; with none, the tracker
+    // shows an honest empty state instead of somebody else's progress.
     loadLocal(
-      bootIsDemo ? 'syllabus' : `syllabus_${bootProfile?.id}`,
-      seedIfDemo(INITIAL_SYLLABUS, [] as SyllabusChapter[])
+      bootIsAnonymous ? 'syllabus' : `syllabus_${bootProfile?.id}`,
+      [] as SyllabusChapter[]
     )
   );
 
   const [studentSyllabusRecords, setStudentSyllabusRecords] = useState<StudentSyllabusProgress[]>(() =>
     loadLocal<StudentSyllabusProgress[]>(
-      bootIsDemo ? 'studentSyllabusRecords' : `studentSyllabusRecords_${bootProfile?.id}`,
-      seedIfDemo<StudentSyllabusProgress[]>(INITIAL_STUDENT_SYLLABUS_RECORDS, [])
+      bootIsAnonymous ? 'studentSyllabusRecords' : `studentSyllabusRecords_${bootProfile?.id}`,
+      []
     )
   );
 
   // Doubt Chat System state
   const [channels, setChannels] = useState<ChatChannel[]>(() =>
-    loadLocal(bootIsDemo ? 'channels' : `channels_${bootProfile?.id}`, seedIfDemo(INITIAL_CHANNELS, [] as ChatChannel[]))
+    loadLocal(bootIsAnonymous ? 'channels' : `channels_${bootProfile?.id}`, [] as ChatChannel[])
   );
 
   // QA-STU-11: the open chat channel likewise — a signed-out student's
   // conversation stayed open for the next person on the device.
   const [activeChannelId, setActiveChannelId] = useState<string>(() =>
     loadLocal(
-      bootIsDemo || !bootProfile ? 'activeChannelId' : `activeChannelId_${bootProfile.id}`,
-      'chan_stu_tch_phy'
+      bootIsAnonymous ? 'activeChannelId' : `activeChannelId_${bootProfile.id}`,
+      ''
     )
   );
 
   const [chatMessages, setChatMessages] = useState<Record<string, ChatMessage[]>>(() =>
-    loadLocal(bootIsDemo ? 'chatMessages' : `chatMessages_${bootProfile?.id}`, seedIfDemo(INITIAL_CHAT_MESSAGES, {} as Record<string, ChatMessage[]>))
+    loadLocal(bootIsAnonymous ? 'chatMessages' : `chatMessages_${bootProfile?.id}`, {} as Record<string, ChatMessage[]>)
   );
 
   // --- Chat delivery state -------------------------------------------------
@@ -1119,20 +1101,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>(() =>
-    loadLocal(bootIsDemo ? 'bookmarks' : `bookmarks_${bootProfile?.id}`, seedIfDemo(INITIAL_BOOKMARKS, [] as BookmarkItem[]))
+    loadLocal(bootIsAnonymous ? 'bookmarks' : `bookmarks_${bootProfile?.id}`, [] as BookmarkItem[])
   );
 
   const [dailyGoals, setDailyGoals] = useState<DailyGoal[]>(() =>
-    loadLocal(bootIsDemo ? 'dailyGoals' : `dailyGoals_${bootProfile?.id}`, seedIfDemo(INITIAL_DAILY_GOALS, [] as DailyGoal[]))
+    loadLocal(bootIsAnonymous ? 'dailyGoals' : `dailyGoals_${bootProfile?.id}`, [] as DailyGoal[])
   );
 
-  const [ncertResources] = useState<NCERTResource[]>(() => seedIfDemo(INITIAL_NCERT_RESOURCES, [] as NCERTResource[]));
+  const [ncertResources] = useState<NCERTResource[]>(() => [] as NCERTResource[]);
 
   // Teacher-authored marketplace items (real, persisted; NOT a hardcoded stub).
   const [marketplaceItems, setMarketplaceItems] = useState<ResourceItem[]>(() =>
     loadLocal<ResourceItem[]>(
-      bootIsDemo ? 'marketplaceItems' : `marketplaceItems_${bootProfile?.id}`,
-      seedIfDemo<ResourceItem[]>(INITIAL_MARKETPLACE_ITEMS, [])
+      bootIsAnonymous ? 'marketplaceItems' : `marketplaceItems_${bootProfile?.id}`,
+      []
     )
   );
 
@@ -1202,7 +1184,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
-  const [isRoleSheetOpen, setIsRoleSheetOpen] = useState(false);
   const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
   // Onboarding flag — true right after a fresh Google sign-in.
   const [needsOnboarding, setNeedsOnboarding] = useState(false);
@@ -1266,27 +1247,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [loadedDataScope, setLoadedDataScope] = useState(userDataScope);
   const accountDataReady = loadedDataScope === userDataScope;
 
-  // DATA ISOLATION: Distinguish between dev/demo accounts and real registered users.
-  // Real users must NEVER see Aarav Sharma's seeded attempts, bookmarks, or Apex Academy's internal data.
+  // DATA ISOLATION: every collection is read from this account's OWN bucket,
+  // so nothing another account left on the device can ever render here.
   useEffect(() => {
-    const isDemo = isDemoUser(currentUser);
-    if (isDemo) {
-      setTestAttempts(loadLocal('testAttempts', INITIAL_TEST_ATTEMPTS));
-      setBookmarks(loadLocal('bookmarks', INITIAL_BOOKMARKS));
-      setDailyGoals(loadLocal('dailyGoals', INITIAL_DAILY_GOALS));
-      setChannels(loadLocal('channels', INITIAL_CHANNELS));
-      setChatMessages(loadLocal('chatMessages', INITIAL_CHAT_MESSAGES));
-      setTests(loadLocal('tests', INITIAL_TESTS));
-      setInstitution(loadLocal('institution', INITIAL_INSTITUTION));
-      setCurrentExamState(loadLocal<ExamType>('currentExam', 'JEE Main'));
-      setActiveChannelId(loadLocal<string>('activeChannelId', 'chan_stu_tch_phy'));
-    } else {
-      // Real user: strictly isolate mock data!
-      setTestAttempts(filterScopedAttempts(stripDemoRecords(loadLocal<TestAttempt[]>(`testAttempts_${currentUser.id}`, []), currentUser), currentUser));
-      setBookmarks(stripDemoRecords(loadLocal<BookmarkItem[]>(`bookmarks_${currentUser.id}`, []), currentUser).filter(b => b.userId === currentUser.id));
-      setDailyGoals(stripDemoRecords(loadLocal<DailyGoal[]>(`dailyGoals_${currentUser.id}`, []), currentUser).filter(g => g.userId === currentUser.id));
-      // A fresh account has no conversations. Load only what this user owns and
-      // drop any demo channel that might have leaked into the shared key.
+    {
+      setTestAttempts(filterScopedAttempts(loadLocal<TestAttempt[]>(`testAttempts_${currentUser.id}`, []), currentUser));
+      setBookmarks(loadLocal<BookmarkItem[]>(`bookmarks_${currentUser.id}`, []).filter(b => b.userId === currentUser.id));
+      setDailyGoals(loadLocal<DailyGoal[]>(`dailyGoals_${currentUser.id}`, []).filter(g => g.userId === currentUser.id));
+      // A fresh account has no conversations — load only what this user owns.
       const ownChannels = filterScopedChannels(
         loadLocal<ChatChannel[]>(`channels_${currentUser.id}`, []),
         currentUser
@@ -1304,38 +1272,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         (currentUser.role === 'student' && (currentUser.targetExam as ExamType)) ||
           loadLocal<ExamType>(`currentExam_${currentUser.id}`, 'JEE Main')
       );
-      setActiveChannelId(loadLocal<string>(`activeChannelId_${currentUser.id}`, 'chan_stu_tch_phy'));
-      // Clear the preselected demo channel unless it is one this user actually
-      // owns, so a new account opens the chat on a clean empty state.
+      setActiveChannelId(loadLocal<string>(`activeChannelId_${currentUser.id}`, ''));
+      // Only keep a preselected channel this user actually owns, so a new
+      // account opens the chat on a clean empty state.
       setActiveChannelId((prev) => (prev && ownChannels.some((c) => c.id === prev) ? prev : ''));
 
       // Scoped tests:
       const allSavedTests = [
         ...loadLocal<Test[]>(`tests_${currentUser.id}`, []),
-        ...stripDemoRecords(loadLocal<Test[]>('tests', []), currentUser),
+        ...loadLocal<Test[]>('tests', []),
       ];
       const userTests = filterScopedTests(allSavedTests, currentUser);
       setTests(userTests);
 
-      // --- Collections that used to keep their demo seed for real users ---
-      // These four were never reset in this branch, so a freshly registered
-      // account still saw Aarav Sharma's in-progress paper, his syllabus
-      // progress and the seeded marketplace listings.
-      //
-      // `syllabus` is deliberately NOT cleared: those are curriculum chapters
-      // (ch_/top_), shared reference content every student needs.
-      setCurrentAttempt((prev) => (prev && (isDemoRecord(prev) || prev.userId !== currentUser.id) ? null : prev));
-      // NC2: reload every user-scoped collection from ITS OWN bucket (same key
-      // the persist effects write to), then strip demo rows. The old code
-      // stripped `prev` — whoever happened to be in memory (often the demo
-      // seed or a previous account) — and RESET syllabus outright, so a
-      // returning user lost saved syllabus progress on every login, and the
-      // persist effect wrote the 0% state back into their bucket, making the
-      // loss permanent. That also starved the parent's local-mode mirror,
-      // whose syllabus source IS the child's bucket.
-      setStudentSyllabusRecords(stripDemoRecords(loadLocal<StudentSyllabusProgress[]>(`studentSyllabusRecords_${currentUser.id}`, []), currentUser));
-      setMarketplaceItems(stripDemoRecords(loadLocal<ResourceItem[]>(`marketplaceItems_${currentUser.id}`, []), currentUser));
-      setQuestions(stripDemoRecords(loadLocal<Question[]>(`questions_${currentUser.id}`, []), currentUser));
+      // An in-flight attempt belongs to whoever started it.
+      setCurrentAttempt((prev) => (prev && prev.userId !== currentUser.id ? null : prev));
+      // NC2: reload every user-scoped collection from ITS OWN bucket (the same
+      // key the persist effects write to). The old code re-used `prev` —
+      // whoever happened to be in memory from the previous account — and RESET
+      // syllabus outright, so a returning user lost saved syllabus progress on
+      // every login and the persist effect wrote the 0% state back into their
+      // bucket, making the loss permanent. That also starved the parent's
+      // local-mode mirror, whose syllabus source IS the child's bucket.
+      setStudentSyllabusRecords(loadLocal<StudentSyllabusProgress[]>(`studentSyllabusRecords_${currentUser.id}`, []));
+      setMarketplaceItems(loadLocal<ResourceItem[]>(`marketplaceItems_${currentUser.id}`, []));
+      setQuestions(loadLocal<Question[]>(`questions_${currentUser.id}`, []));
 
       // Syllabus: the chapter/topic structure is shared curriculum and stays,
       // but any progress on it belongs to whoever earned it. A fresh account
@@ -1350,9 +1311,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // genuinely new institution starts from scratch. Without this, every
       // batch / enrolled student / faculty row an admin created vanished on
       // refresh because the scaffold below replaced the whole object.
-      const savedInstitution = isDemo
-        ? null
-        : loadLocal<Institution | null>(`institution_${currentUser.id}`, null);
+      const savedInstitution = loadLocal<Institution | null>(`institution_${currentUser.id}`, null);
       const instId = currentUser.institutionId || `inst_${currentUser.id}`;
 
       if (currentUser.accountType === 'institution') {
@@ -1441,14 +1400,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // built, because it tracks `currentUser` rather than a login callback.
   useEffect(() => {
     if (!accountDataReady) return;
-    setNotificationScope(
-      currentUser?.id && !isDemoUser(currentUser) ? currentUser.id : null
-    );
+    setNotificationScope(currentUser?.id || null);
   }, [currentUser.id, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) saveLocal('currentExam', currentExam);
-    else if (currentUser?.id) saveLocal(`currentExam_${currentUser.id}`, currentExam);
+    if (currentUser?.id) saveLocal(`currentExam_${currentUser.id}`, currentExam);
   }, [currentExam, currentUser.id, accountDataReady]);
 
   // Profile is the source of truth for the exam: a student's targetExam (or,
@@ -1482,98 +1438,56 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // demo guest template — and this effect would immediately write the old
     // (or the empty) record straight back to the shared key.
     if (suppressInstitutionSaveRef.current) return;
-    if (isDemoUser(currentUser)) saveLocal('institution', institution);
-    else if (currentUser?.id) saveLocal(`institution_${currentUser.id}`, institution);
+    if (currentUser?.id) saveLocal(`institution_${currentUser.id}`, institution);
   }, [institution, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) {
-      saveLocal('tests', tests);
-    } else {
-      // User-scoped. This used to merge a real user's tests back into the
-      // SHARED `sc_tests` key, which is the demo seed's key — so a real
-      // user's papers became visible to the demo account and vice versa.
-      saveLocal(`tests_${currentUser.id}`, tests);
-    }
+    // User-scoped. This used to merge a real user's tests back into the
+    // SHARED `sc_tests` key, which is the demo seed's key — so a real
+    // user's papers became visible to the demo account and vice versa.
+    saveLocal(`tests_${currentUser.id}`, tests);
   }, [tests, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) {
-      saveLocal('questions', questions);
-    } else {
-      saveLocal(`questions_${currentUser.id}`, questions);
-    }
+    saveLocal(`questions_${currentUser.id}`, questions);
   }, [questions, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) {
-      saveLocal('testAttempts', testAttempts);
-    } else {
-      saveLocal(`testAttempts_${currentUser.id}`, testAttempts);
-    }
+    saveLocal(`testAttempts_${currentUser.id}`, testAttempts);
   }, [testAttempts, currentUser.id, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) {
-      saveLocal('syllabus', syllabus);
-    } else {
-      // Progress lives on these rows now, so they are per-user. Writing them to
-      // the shared key would hand the next user this user's completions.
-      saveLocal(`syllabus_${currentUser.id}`, syllabus);
-    }
+    // Progress lives on these rows now, so they are per-user. Writing them to
+    // the shared key would hand the next user this user's completions.
+    saveLocal(`syllabus_${currentUser.id}`, syllabus);
   }, [syllabus, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) {
-      saveLocal('studentSyllabusRecords', studentSyllabusRecords);
-    } else {
-      saveLocal(`studentSyllabusRecords_${currentUser.id}`, studentSyllabusRecords);
-    }
+    saveLocal(`studentSyllabusRecords_${currentUser.id}`, studentSyllabusRecords);
   }, [studentSyllabusRecords, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) {
-      saveLocal('channels', channels);
-    } else {
-      saveLocal(`channels_${currentUser.id}`, channels);
-    }
+    saveLocal(`channels_${currentUser.id}`, channels);
   }, [channels, currentUser.id, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) saveLocal('activeChannelId', activeChannelId);
-    else if (currentUser?.id) saveLocal(`activeChannelId_${currentUser.id}`, activeChannelId);
+    if (currentUser?.id) saveLocal(`activeChannelId_${currentUser.id}`, activeChannelId);
   }, [activeChannelId, currentUser.id, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) {
-      saveLocal('chatMessages', chatMessages);
-    } else {
-      saveLocal(`chatMessages_${currentUser.id}`, chatMessages);
-    }
+    saveLocal(`chatMessages_${currentUser.id}`, chatMessages);
   }, [chatMessages, currentUser.id, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) {
-      saveLocal('bookmarks', bookmarks);
-    } else {
-      saveLocal(`bookmarks_${currentUser.id}`, bookmarks);
-    }
+    saveLocal(`bookmarks_${currentUser.id}`, bookmarks);
   }, [bookmarks, currentUser.id, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) {
-      saveLocal('dailyGoals', dailyGoals);
-    } else {
-      saveLocal(`dailyGoals_${currentUser.id}`, dailyGoals);
-    }
+    saveLocal(`dailyGoals_${currentUser.id}`, dailyGoals);
   }, [dailyGoals, currentUser.id, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) {
-      saveLocal('marketplaceItems', marketplaceItems);
-    } else {
-      saveLocal(`marketplaceItems_${currentUser.id}`, marketplaceItems);
-    }
+    saveLocal(`marketplaceItems_${currentUser.id}`, marketplaceItems);
   }, [marketplaceItems, currentUser, accountDataReady]);
   useEffect(() => saveLocal('exams', exams), [exams]);
 
@@ -1595,18 +1509,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // those rows become "real" data for every user (the 57 students / 8 questions bug).
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, a fresh boot with no signed-in user would attempt upserts
     // that RLS rejects (new row violates row-level security policy), flooding
     // the console with errors. The localStorage cache stays intact and syncs
     // once the user signs in.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
-    upsertCollection('tests', stripDemoRecords(tests.filter(t => !t.localOnly && !t.practiceQuestionIds && !t.id.startsWith('practice_')), currentUser) as unknown as Record<string, unknown>[]);
+    upsertCollection('tests', tests.filter(t => !t.localOnly && !t.practiceQuestionIds && !t.id.startsWith('practice_')) as unknown as Record<string, unknown>[]);
   }, [isAuthenticated, tests, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, a fresh boot with no signed-in user would attempt upserts
     // that RLS rejects (new row violates row-level security policy), flooding
@@ -1623,37 +1535,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'testAttempts',
-      stripDemoRecords(testAttempts, currentUser).filter((row) => row.userId === currentUser.id) as unknown as Record<string, unknown>[]
+      testAttempts.filter((row) => row.userId === currentUser.id) as unknown as Record<string, unknown>[]
     );
   }, [isAuthenticated, testAttempts, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'bookmarks',
-      stripDemoRecords(bookmarks, currentUser) as unknown as Record<string, unknown>[]
+      bookmarks as unknown as Record<string, unknown>[]
     );
   }, [isAuthenticated, bookmarks, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'dailyGoals',
-      stripDemoRecords(dailyGoals, currentUser) as unknown as Record<string, unknown>[]
+      dailyGoals as unknown as Record<string, unknown>[]
     );
   }, [isAuthenticated, dailyGoals, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
-    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, the initial demo profile would be upserted on every boot,
     // causing RLS rejects since the demo profile has no owning user.
@@ -1713,7 +1621,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     hashes: new Map(),
   });
   useEffect(() => {
-    if (isDemoUser(currentUser)) return;
     if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || currentUser.profileHydrationPending) return;
     const seq = ++chatWriteSeqRef.current;
     let cancelled = false;
@@ -1725,7 +1632,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     const seen = chatSeenRef.current.hashes;
 
-    const channelRows = stripDemoRecords(channels, currentUser)
+    const channelRows = channels
       // READ SCOPE ≠ WRITE SCOPE. A teacher may SEE every class group of their
       // school and a student may see a channel that lists them as `studentId`,
       // but `channel_member_insert/update` only accepts rows where this uid is
@@ -1802,7 +1709,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       remember(channelResult, newChannelRows, 'chan');
       if (cancelled || seq !== chatWriteSeqRef.current) return;
 
-      const cleanMessageRows = stripDemoRecords(newMessageRows, currentUser) as unknown as Record<
+      const cleanMessageRows = newMessageRows as unknown as Record<
         string,
         unknown
       >[];
@@ -1906,12 +1813,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // marketplaceItems: ensure each row carries the author id for RLS ownership.
   // FIX: Demo data must never reach Supabase
   useEffect(() => {
-    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'marketplaceItems',
-      stripDemoRecords(marketplaceItems, currentUser).map(
+      marketplaceItems.map(
         (it) => ({ ...it, authorId: it.authorId || currentUser.id }) as unknown as Record<string, unknown>
       )
     );
@@ -1928,23 +1834,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     // Signed-out visitors have no usable uid — writing would be an RLS reject.
     if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || currentUser.profileHydrationPending) return;
-    // The seeded institution is Apex Academy (inst_apex_1). Writing it under a
-    // real user's uid would hand them that organisation's row.
-    if (isDemoRecord(institution)) {
-      if (isDemoUser(currentUser)) {
-        upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
-      }
-      return;
-    }
     upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
   }, [institution, currentUser, isAuthenticated]);
   useEffect(() => {
-    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'studentSyllabusRecords',
-      stripDemoRecords(studentSyllabusRecords, currentUser) as unknown as Record<string, unknown>[]
+      studentSyllabusRecords as unknown as Record<string, unknown>[]
     );
   }, [isAuthenticated, studentSyllabusRecords, currentUser]);
 
@@ -2186,7 +2083,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     const uid = currentUser.id;
     if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
-    if (isDemoUser(currentUser)) return;
     if (hydratedChatForRef.current === uid) return;
     hydratedChatForRef.current = uid;
     let cancelled = false;
@@ -2281,15 +2177,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => { cancelled = true; controller.abort(); window.clearTimeout(timer); };
   }, [currentUser.id, currentUser.role, currentUser.institutionId, isAuthenticated, syncRetryCount]);
 
-  // One-time and user-scoped hydration from the real backend (when Supabase is configured).
-  // Automatically scopes requests based on currentUser role and institutionId,
-  // ensuring real users never query or receive mock records or other organizations' private data.
+  // One-time and user-scoped hydration from the real backend (when Supabase is
+  // configured). Requests are scoped by currentUser role and institutionId, so
+  // an account never queries or receives another organization's private data.
   useEffect(() => {
     let cancelled = false;
     (async () => {
       const mode = getStorageModeFromConfig();
       if (mode !== 'supabase' || !isAuthenticated) return;
-      const isDemo = isDemoUser(currentUser);
       try {
         const testFilter = getScopedQueryFilter('tests', currentUser);
         const ssrFilter = getScopedQueryFilter('studentSyllabusRecords', currentUser);
@@ -2304,42 +2199,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // business code lives in `schoolConnectId`. Filtering on
           // `currentUser.institutionId` could never match, so a reload fetched
           // an empty list and the admin's saved institution never came back.
-          fetchCollection('institution', !isDemo ? { id: currentUser.id } : undefined),
+          fetchCollection('institution', { id: currentUser.id }),
           fetchCollection('studentSyllabusRecords', ssrFilter),
         ]);
         if (cancelled) return;
 
-        if (isDemo) {
-          // Demo mode: load records if DB populated, otherwise preserve demo seed data
-          if (testsDb.length) setTests(testsDb as Test[]);
-          if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
-          if (marketplaceDb.length) setMarketplaceItems(marketplaceDb as unknown as ResourceItem[]);
-          if (examsDb.length) setExams(mergeCatalogWithDefaults(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[], DEFAULT_EXAMS));
-          if (classesDb.length) setClasses(mergeCatalogWithDefaults(classesDb.map((r: unknown) => (r as { label: string }).label), DEFAULT_CLASSES));
-          if (institutionDb.length) setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
-          if (ssrDb.length) setStudentSyllabusRecords(ssrDb as StudentSyllabusProgress[]);
-        } else {
-          // Real user mode: strictly enforce role- and organization-scoped boundaries.
-          // Real users NEVER see Aarav Sharma's mock scores or external school assessments.
-          const scopedTests = filterScopedTests(testsDb as Test[], currentUser);
-          setTests(prev => [...prev.filter(t => t.authorId === currentUser.id && (t.localOnly || t.id.startsWith('practice_'))), ...scopedTests]);
+        // Strictly enforce role- and organization-scoped boundaries: an
+        // account never receives another organization's private records.
+        const scopedTests = filterScopedTests(testsDb as Test[], currentUser);
+        setTests(prev => [...prev.filter(t => t.authorId === currentUser.id && (t.localOnly || t.id.startsWith('practice_'))), ...scopedTests]);
 
-          if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
+        if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
 
-          const scopedMarketplace = filterScopedMarketplace(marketplaceDb as unknown as ResourceItem[], currentUser);
-          setMarketplaceItems(scopedMarketplace);
+        const scopedMarketplace = filterScopedMarketplace(marketplaceDb as unknown as ResourceItem[], currentUser);
+        setMarketplaceItems(scopedMarketplace);
 
-          if (examsDb.length) setExams(mergeCatalogWithDefaults(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[], DEFAULT_EXAMS));
-          if (classesDb.length) setClasses(mergeCatalogWithDefaults(classesDb.map((r: unknown) => (r as { label: string }).label), DEFAULT_CLASSES));
+        if (examsDb.length) setExams(mergeCatalogWithDefaults(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[], DEFAULT_EXAMS));
+        if (classesDb.length) setClasses(mergeCatalogWithDefaults(classesDb.map((r: unknown) => (r as { label: string }).label), DEFAULT_CLASSES));
 
-          // Set real organization details if available from the backend
-          if (institutionDb.length && currentUser.institutionId) {
-            setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
-          }
-
-          const scopedSsr = filterScopedSyllabusRecords(ssrDb as StudentSyllabusProgress[], currentUser);
-          setStudentSyllabusRecords(scopedSsr);
+        // Set real organization details if available from the backend
+        if (institutionDb.length && currentUser.institutionId) {
+          setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
         }
+
+        const scopedSsr = filterScopedSyllabusRecords(ssrDb as StudentSyllabusProgress[], currentUser);
+        setStudentSyllabusRecords(scopedSsr);
+
         // M16: surface backend failures instead of showing fake-empty screens.
         if (!cancelled) setDataSyncErrors({ ...getCollectionErrors() });
       } catch {
@@ -2617,7 +2502,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       let kept = sessionBackingRef.current !== 'none';
       try {
         const fallback = restoreLocalSession();
-        if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
+        if (fallback) {
           setCurrentUser(fallback);
           setIsAuthenticated(true);
           setNeedsOnboarding(!isOnboardingComplete(fallback.id));
@@ -2655,7 +2540,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     sessionUpgradeAtRef.current = 0;
     setIsAuthenticated(false);
     setNeedsOnboarding(false);
-    setCurrentUser(INITIAL_PROFILES.student);
+    setCurrentUser(EMPTY_PROFILE);
     setCurrentView('dashboard');
     setIsAuthLoading(false);
   };
@@ -2798,7 +2683,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // work until the session is repaired.
           try {
             const fallback = restoreLocalSession();
-            if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
+            if (fallback) {
               console.info('[auth] subscribeAuth: no Supabase session, restoring local fallback');
               setCurrentUser(fallback);
               setIsAuthenticated(true);
@@ -2834,7 +2719,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               // Retry also found fallback?
               try {
                 const fb2 = restoreLocalSession();
-                if (fb2 && !shouldClearStaleDemoOnMount(fb2, false)) {
+                if (fb2) {
                   setCurrentUser(fb2);
                   setIsAuthenticated(true);
                   noteSessionBacking('local');
@@ -3150,16 +3035,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           r.status === 'accepted'
       )?.childName;
       if (fromLink) return fromLink;
-      // The showcase directory is a DEMO fixture. Real IDs are minted from the
-      // same `SC-STU-1000..9999` space it occupies, so an ungated lookup let a
-      // real parent whose child's ID collided with a seeded one see the FIXTURE's
-      // name as their own child. Gate it to demo sessions; a real user falls
-      // through to the code, which is the honest "name unknown yet" answer.
-      const fromDirectory = isDemoUser(currentUser)
-        ? STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === linkedId)?.studentName ||
-          CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === linkedId)?.name
-        : undefined;
-      if (fromDirectory) return fromDirectory;
       // Linked but name unknown (e.g. fresh link on another device): show the
       // code rather than a wrong name.
       return linkedId;
@@ -3262,7 +3137,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // in Supabase mode because boot and subscribeAuth both ignore sc_auth_session.
           try {
             const fallback = restoreLocalSession();
-            if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
+            if (fallback) {
               if (cancelled) return;
               setCurrentUser(fallback);
               setIsAuthenticated(true);
@@ -3318,21 +3193,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // 'local'` and repaired in the background, never treated as authenticated
     // by the watchdog.)
     const restored = restoreLocalSession();
-
-    // If the stored session is the seeded demo profile (Aarav), drop it: demo
-    // sessions no longer exist, and leaving it in place would open the app on
-    // the demo dashboard and make real logins fail with "No matching demo
-    // account" — the stale demo session occupies the session key. A real
-    // sign-up never uses this id (buildProfile uses `user_<timestamp>`), so
-    // genuine accounts are untouched.
-    if (shouldClearStaleDemoOnMount(restored, false)) {
-      clearSession();
-      noteSessionBacking('none');
-      setIsAuthenticated(false);
-      setCurrentUser(INITIAL_PROFILES.student);
-      setIsAuthLoading(false);
-      return;
-    }
 
     // A real session wins. In local mode (no Supabase project) nothing else
     // will ever hydrate it — `subscribeAuth` is a no-op without a client — so
@@ -3408,33 +3268,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, [isAuthenticated, currentUser.id, currentUser.profileHydrationPending]);
 
-  // Switch role helper
-  const switchRole = (role: UserRole) => {
-    // Role preview exists ONLY where there is no real Supabase backend (local
-    // mode): the account is on this device, so swapping in another role's
-    // local profile is safe and instantly reachable. In Supabase mode the role
-    // comes from the authenticated JWT and RLS enforces it — impersonation
-    // there would either break every write or fake access the account must not
-    // have, so the switcher is hidden there entirely (canSwitchRoles(), the
-    // exact rule the Navbar / ProfileModal / RoleSwitcherBottomSheet gates use,
-    // so the UI and the action never disagree — no button that silently does
-    // nothing).
-    if (!canSwitchRoles()) {
-      console.warn('[switchRole] Role switching is disabled in Supabase mode — sign in as that role instead.');
-      return;
-    }
-    if (INITIAL_PROFILES[role]) {
-      setCurrentUser(INITIAL_PROFILES[role]);
-      // Local preview profile = immediate access (no credentials needed —
-      // everything stays on this device).
-      setIsAuthenticated(true);
-      // Adjust view if needed
-      if (role === 'parent') setCurrentView('parent-mirror');
-      else if (role === 'institution_admin') setCurrentView('institution-portal');
-      else if (role === 'teacher') setCurrentView('teacher-portal');
-      else setCurrentView('dashboard');
-    }
-  };
 
   const updateUserProfile = (updates: Partial<UserProfile>) => {
     setCurrentUser((prev) => {
@@ -3740,7 +3573,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     sessionUpgradeAtRef.current = 0;
     setIsAuthenticated(false);
     // Reset to the default guest template so no private data lingers on screen.
-    setCurrentUser(INITIAL_PROFILES.student);
+    setCurrentUser(EMPTY_PROFILE);
     // Raw setter on purpose: the guarded one would read this render's STALE
     // role (state updates queue) and bounce 'dashboard' to the old role's
     // home. Cosmetic either way — logged-out always renders LoginPage — but
@@ -3789,7 +3622,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       deleteToken = check.deleteToken;
     }
 
-    const wasDemo = isDemoUser(currentUser);
     const uid = currentUser.id;
     const departingProfile = currentUser;
 
@@ -3871,19 +3703,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     ] as const;
 
     try {
-      if (wasDemo) {
-        // Demo sessions write to the shared keys, so that is what to clear.
-        for (const key of SCOPED_COLLECTIONS) localStorage.removeItem(`sc_${key}`);
-        localStorage.removeItem('sc_institution');
-      } else {
-        for (const key of SCOPED_COLLECTIONS) localStorage.removeItem(`sc_${key}_${uid}`);
+      for (const key of SCOPED_COLLECTIONS) {
+        localStorage.removeItem(`sc_${key}_${uid}`);
+        // Also drop the legacy unscoped copy an older build may have written.
+        localStorage.removeItem(`sc_${key}`);
       }
       localStorage.removeItem('sc_currentAttempt');
       localStorage.removeItem('sc_activeChannelId');
       // The institution record (name, contact details, batches, rosters) is
-      // per-account for real users and shared for demo sessions — leaving it
-      // behind meant a deleted admin's whole school stayed on the device and
-      // could be inherited by whoever signed in next.
+      // per-account — leaving it behind meant a deleted admin's whole school
+      // stayed on the device and could be inherited by whoever signed in next.
       localStorage.removeItem('sc_institution');
       localStorage.removeItem(`sc_institution_${uid}`);
       localStorage.removeItem('sc_exams');
@@ -3927,7 +3756,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     sessionUpgradeAtRef.current = 0;
     setIsAuthenticated(false);
     setNeedsOnboarding(false);
-    setCurrentUser(INITIAL_PROFILES.student);
+    setCurrentUser(EMPTY_PROFILE);
     setTestAttempts([]);
     setBookmarks([]);
     setDailyGoals([]);
@@ -4571,15 +4400,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (local.institutionId && local.institutionId !== 'indep') {
           return { ok: false, message: `${cleanId} is already part of your institution.` };
         }
-      } else if (isDemoUser(currentUser)) {
-        const dirHit =
-          CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === cleanId)?.name ||
-          STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === cleanId)?.studentName;
-        if (!dirHit) return { ok: false, message: `No account found with ID ${cleanId}.` };
-        return {
-          ok: false,
-          message: `${dirHit} is a showcase student — invites need a real registered account that can accept them.`,
-        };
       } else {
         return { ok: false, message: `No account found with ID ${cleanId}. The student must register on this device first.` };
       }
@@ -5019,10 +4839,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return { ok: false, message: `${cleanId} belongs to a ${local.role} account, not a teacher.` };
         }
         profile = local as unknown as FacultyHit;
-      } else if (isDemoUser(currentUser)) {
-        const dirHit = TEACHERS_DIRECTORY.find((t) => (t.schoolConnectId || '').toUpperCase() === cleanId);
-        if (!dirHit) return { ok: false, message: `No account found with ID ${cleanId}.` };
-        profile = dirHit as FacultyHit;
       } else {
         return {
           ok: false,
@@ -5269,8 +5085,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const submitTestAttempt = (attempt: TestAttempt) => {
-    if (attempt.userId !== currentUser.id || attempt.isSample) return;
-    const key = isDemoUser(currentUser) ? 'testAttempts' : `testAttempts_${currentUser.id}`;
+    if (attempt.userId !== currentUser.id) return;
+    const key = `testAttempts_${currentUser.id}`;
     const cached = loadLocal<TestAttempt[]>(key, []);
     saveLocal(key, [attempt, ...cached.filter((row) => row.id !== attempt.id)]);
     setTestAttempts((prev) => [attempt, ...prev.filter((row) => row.id !== attempt.id)]);
@@ -5564,7 +5380,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setStudentSyllabusRecords((prev) => {
       let rows = prev;
       if (currentUser.role === 'student' && !prev.some((r) => r.studentId === currentUser.id)) {
-        rows = [...prev, buildEmptyStudentSyllabusRecord(currentUser)];
+        rows = [...prev, buildEmptyStudentSyllabusRecord(currentUser, syllabus)];
       }
       return rows.map((record) => {
         if (record.studentId !== currentUser.id) return record;
@@ -5744,7 +5560,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    */
   const mirrorChatToLocalPeer = (peerUid: string, channel: ChatChannel, message?: ChatMessage) => {
     if (getStorageModeFromConfig() === 'supabase') return;
-    if (!peerUid || peerUid === currentUser.id || isDemoUser(currentUser)) return;
+    if (!peerUid || peerUid === currentUser.id) return;
     try {
       const chanKey = `sc_channels_${peerUid}`;
       const list: ChatChannel[] = JSON.parse(localStorage.getItem(chanKey) || '[]');
@@ -5781,7 +5597,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * save below would otherwise overwrite the peer's delivery with stale state.
    */
   const pullLocalPeerDeliveries = (channelId: string) => {
-    if (getStorageModeFromConfig() === 'supabase' || isDemoUser(currentUser)) return;
+    if (getStorageModeFromConfig() === 'supabase') return;
     try {
       const buckets = JSON.parse(
         localStorage.getItem(`sc_chatMessages_${currentUser.id}`) || '{}'
@@ -5880,13 +5696,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       )
     );
 
-    // Realistic Real-Time Auto-Response Simulator for Instant Feedback.
-    // DEMO/LOCAL-ONLY: never script a fake reply in Supabase (real) mode —
-    // there the other real user answers instead.
     // LOCAL-mode duplex: hand every message to each peer's own buckets, or the
     // conversation is one-sided (buckets are per-account — nothing else carries
     // the traffic in local mode). Group channels fan out to all member uids.
-    if (getStorageModeFromConfig() !== 'supabase' && !isDemoUser(currentUser) && targetChannel) {
+    if (getStorageModeFromConfig() !== 'supabase' && targetChannel) {
       const delivered = {
         ...targetChannel,
         lastMessage: previewSnippet,
@@ -5900,70 +5713,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       for (const pid of targetChannel.participantIds || []) {
         if (pid && pid !== currentUser.id) mirrorChatToLocalPeer(pid, delivered, newMsg);
       }
-    }
-    // Demo sessions only: a real student's faculty chat must stay silent until
-    // a real human answers — never a scripted 'Dr. Vandana Rao'.
-    if (targetChannel && currentUser.role === 'student' && isDemoUser(currentUser)) {
-      setTimeout(() => {
-        let replyText = '';
-        let replySender = 'Dr. Vandana Rao';
-        let replyRole: UserRole = 'teacher';
-        let replyAvatar = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80';
-
-        if (targetChannel.type === 'student_parent') {
-          replySender = 'Rajesh Sharma (Papa)';
-          replyRole = 'parent';
-          replyAvatar = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80';
-          replyText = 'Received, beta! Keep focusing on concepts and remember to take short breaks between study sessions.';
-        } else if (targetChannel.type === 'student_teacher') {
-          if (targetChannel.subject === 'Chemistry') {
-            replySender = 'Prof. Alok Mukherjee';
-            replyAvatar = 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=150&auto=format&fit=crop&q=80';
-            replyText = 'Got your doubt! Review the step-by-step reaction intermediate mechanism. I’ll also review this in tomorrow’s class.';
-          } else if (targetChannel.subject === 'Mathematics') {
-            replySender = 'Er. Tarun Bansal';
-            replyAvatar = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80';
-            replyText = 'Checked! Remember to apply symmetry properties when bounds are -a to a.';
-          } else {
-            replyText = 'Good question! Always pay close attention to optical medium refractive indices and sign conventions in Ray Optics.';
-          }
-        } else if (targetChannel.type === 'class_group') {
-          replySender = targetChannel.moderatorName || 'Dr. Vandana Rao';
-          replyRole = 'teacher';
-          replyText = 'Thanks for bringing this up in the class group. Everyone please review chapter NCERT exemplar problem 3 as well.';
-        }
-
-        if (replyText) {
-          const autoMsg: ChatMessage = {
-            id: uniqueLocalId('msg_auto'),
-            channelId,
-            senderId: targetChannel.type === 'student_parent' ? 'user_par_1' : 'user_tch_1',
-            senderName: replySender,
-            senderRole: replyRole,
-            senderAvatar: replyAvatar,
-            text: replyText,
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            sentAtIso: new Date().toISOString(),
-          };
-
-          setChatMessages((prev) => ({
-            ...prev,
-            [channelId]: [...(prev[channelId] || []), autoMsg],
-          }));
-
-          setChannels((prev) =>
-            prev.map((ch) =>
-              ch.id === channelId
-                ? {
-                    ...ch,
-                    lastMessage: replyText,
-                    lastMessageTime: 'Just now',
-                  }
-                : ch
-            )
-          );
-        }
-      }, 1400);
     }
   };
 
@@ -6207,7 +5956,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const rows = await findTeacherDirectory(50).catch(() => []);
         const hit = rows.find((t) => t.schoolConnectId);
         if (hit) return openDirectChat(hit.schoolConnectId, hit.name, seed);
-      } else if (!isDemoUser(currentUser)) {
+      } else {
         const faculty = listLocalProfilesByRole('teacher').filter(
           (t) => (t.schoolConnectId || '').toUpperCase() !== (currentUser.schoolConnectId || '').toUpperCase()
         );
@@ -6383,7 +6132,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let peerRole: UserRole | null = null;
     let peerName = (displayName || '').trim();
     let peerAvatar = 'https://api.dicebear.com/7.x/bottts/svg?seed=' + cleanId;
-    let demoDirectoryHit = false;
     if (getStorageModeFromConfig() === 'supabase') {
       const hit = await findProfileBySchoolConnectId(cleanId);
       if (!hit) return { ok: false, message: 'No account found with ID ' + cleanId + '.' };
@@ -6398,22 +6146,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         peerRole = local.role || null;
         peerName = local.name || peerName;
         if (local.avatar) peerAvatar = local.avatar;
-      } else if (isDemoUser(currentUser)) {
-        const dirName =
-          CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === cleanId)?.name ||
-          STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === cleanId)?.studentName;
-        const dirAvatar = CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === cleanId)?.avatar;
-        if (dirName) {
-          peerName = dirName;
-          demoDirectoryHit = true;
-        }
-        if (dirAvatar) peerAvatar = dirAvatar;
       } else if (!displayName) {
         return { ok: false, message: 'No account found with ID ' + cleanId + '. They must register on this device first.' };
       }
     }
-    // Scripted demo peers and legacy caller-hint peers carry no role; the ID
-    // prefix tells us which account type the code was issued for.
+    // Legacy caller-hint peers carry no role; the ID prefix tells us which
+    // account type the code was issued for.
     if (!peerRole && /^SC-STU-/i.test(cleanId)) peerRole = 'student';
     if (!peerRole && /^SC-PAR-/i.test(cleanId)) peerRole = 'parent';
     if (!peerRole && /^SC-TCH-/i.test(cleanId)) peerRole = 'teacher';
@@ -6459,8 +6197,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // Before this, the caller always passed a display name (`childName`), which
     // skipped the not-found guard and minted a channel with `participantIds:
     // [parent]` only — a chat with nobody on the other side and no error.
-    // Scripted demo peers bypass the check (they can never be "linked").
-    if (isFamilyPairing && !demoDirectoryHit) {
+    if (isFamilyPairing) {
       if (iAmParent) {
         const linked =
           (currentUser.linkedChildIds || []).some((c) => (c || '').trim().toUpperCase() === cleanId) ||
@@ -6701,25 +6438,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (local.standardClass) peerSubtitle = `Classmate • ${cleanId} (${local.standardClass})`;
         peerUid = local.id;
         peerRole = local.role || null;
-      } else if (isDemoUser(currentUser)) {
-        const foundClassmate = CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === cleanId);
-        const foundTeacher = TEACHERS_DIRECTORY.find((teacher) => teacher.schoolConnectId === cleanId);
-        if (!foundClassmate && !foundTeacher) {
-          return { success: false, message: `No account found with ID ${cleanId}.` };
-        }
-        if (foundTeacher) {
-          peerName = foundTeacher.name;
-          peerAvatar = foundTeacher.avatar;
-          peerSubtitle = `${foundTeacher.subject} Faculty • ${cleanId}`;
-          peerUid = foundTeacher.id;
-          peerRole = 'teacher';
-        } else if (foundClassmate) {
-          peerName = foundClassmate.name;
-          peerAvatar = foundClassmate.avatar;
-          peerSubtitle = `Classmate • ${cleanId} (${foundClassmate.standardClass})`;
-          peerUid = foundClassmate.id;
-          peerRole = 'student';
-        }
       } else {
         // Local mode has no shared directory: the only accounts that exist are
         // the ones created in THIS browser. Say that plainly — "they must
@@ -6983,20 +6701,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { success: false, message: 'You cannot chat with your own ID.' };
     }
 
-    // Demo sessions may use the showcase directory; everyone else resolves a
-    // REAL teacher account. Unknown IDs are rejected, never faked.
-    if (isDemoUser(currentUser)) {
-      const foundTeacher = TEACHERS_DIRECTORY.find((t) => t.schoolConnectId === cleanId);
-      if (foundTeacher) {
-        const channelId = openChatWithTeacherForParent(foundTeacher);
-        return {
-          success: true,
-          channelId,
-          message: `Connected with ${foundTeacher.name} (${foundTeacher.subject} Faculty)!`,
-        };
-      }
-    }
-
+    // Always resolves a REAL teacher account. Unknown IDs are rejected, never faked.
     let teacherUid: string | null = null;
     let teacherName: string | null = null;
     let teacherAvatar: string | null = null;
@@ -7062,21 +6767,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { success: false, message: 'You cannot chat with your own ID.' };
     }
 
-    // Demo sessions may use the showcase directory; everyone else resolves a
-    // REAL parent account. Unknown IDs are rejected, never faked.
-    if (isDemoUser(currentUser)) {
-      const foundItem = STUDENT_PARENT_DIRECTORY.find(
-        (sp) => sp.parentSchoolConnectId === cleanId || sp.studentSchoolConnectId === cleanId
-      );
-      if (foundItem) {
-        openChatWithParentForTeacher(foundItem);
-        return {
-          success: true,
-          message: `Connected with ${foundItem.parentName} (Parent of ${foundItem.studentName})!`,
-        };
-      }
-    }
-
+    // Always resolves a REAL parent account. Unknown IDs are rejected, never faked.
     let parentName: string | null = null;
     let parentAvatar: string | null = null;
     if (getStorageModeFromConfig() === 'supabase') {
@@ -7287,7 +6978,6 @@ id: uniqueLocalId('msg_ai'),
         currentUser,
         setCurrentUser,
         childDisplayName,
-        switchRole,
         updateUserProfile,
         deleteCurrentUserData,
         isAuthLoading,
@@ -7307,8 +6997,6 @@ id: uniqueLocalId('msg_ai'),
         setIsAuthModalOpen,
         isProfileModalOpen,
         setIsProfileModalOpen,
-        isRoleSheetOpen,
-        setIsRoleSheetOpen,
         currentExam,
         setCurrentExam,
         institution,

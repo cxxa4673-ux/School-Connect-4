@@ -6,19 +6,19 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, waitFor, cleanup, act } from '@testing-library/react';
 
 /**
- * Demo mode is OFF — this file is the guard that keeps it off.
+ * Nobody gets signed in without signing in.
  *
  * The site used to ship a demo it could not leave: a dev/local build reported
  * `isDemoSessionActive() === true`, the login page offered "Preview the demo
  * dashboards", and `?demo=1` (or the per-tab `sc_dev_demo` flag it set) signed
- * the visitor in as the seeded student Aarav Sharma. That is what produced the
- * "demo mode" note under the Google button and a dashboard nobody had logged
- * into.
+ * the visitor in as a seeded student. That produced the "demo mode" note under
+ * the Google button and a dashboard nobody had logged into.
  *
- * Every case below is one of the doors that used to let the demo back in.
- * These run in LOCAL storage mode on purpose (no Supabase env): that was the
- * single strongest trigger of demo mode, so if the demo is gone here, it is
- * gone everywhere.
+ * The demo layer and the seed data are both deleted. What remains is this
+ * guard: every door that used to let an unauthenticated visitor into the shell
+ * must land on the login page instead. These run in LOCAL storage mode on
+ * purpose (no Supabase env) — that was the single strongest trigger of demo
+ * mode, so if it is gone here, it is gone everywhere.
  */
 
 vi.mock('../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalytics: vi.fn() }));
@@ -36,23 +36,12 @@ afterEach(() => {
   cleanup();
 });
 
-describe('isDemoSessionActive()', () => {
-  it('is false in local (no backend) mode — the old strongest trigger', async () => {
-    const { isDemoSessionActive, getStorageMode } = await import('../config');
-    expect(getStorageMode()).toBe('local');
-    expect(isDemoSessionActive()).toBe(false);
-  });
-
-  it('is false even with the legacy sc_dev_demo flag set', async () => {
-    sessionStorage.setItem('sc_dev_demo', '1');
-    const { isDemoSessionActive } = await import('../config');
-    expect(isDemoSessionActive()).toBe(false);
-  });
-
-  it('is false even on a ?demo=1 URL', async () => {
-    window.history.replaceState({}, '', '/?demo=1');
-    const { isDemoSessionActive } = await import('../config');
-    expect(isDemoSessionActive()).toBe(false);
+describe('the demo switch no longer exists', () => {
+  it('config exports no demo-session check to flip back on', async () => {
+    const config = await import('../config');
+    expect(config.getStorageMode()).toBe('local');
+    expect(config).not.toHaveProperty('isDemoSessionActive');
+    expect(config).not.toHaveProperty('canSwitchRoles');
   });
 });
 
@@ -82,37 +71,40 @@ describe('the app never auto-logs anyone in', () => {
     });
   };
 
-  it('shows the login page for ?demo=1 instead of the seeded demo dashboard', async () => {
-    window.history.replaceState({}, '', '/?demo=1');
-    await bootApp();
+  const expectLoginPage = async () => {
     await waitFor(() => expect(document.body.textContent).toMatch(/Sign in|Log in|Welcome/i), {
       timeout: 12000,
     });
-    const { INITIAL_PROFILES } = await import('../../data/mockData');
-    expect(document.body.textContent).not.toContain(INITIAL_PROFILES.student.name.split(' ')[0]);
+  };
+
+  it('shows the login page for ?demo=1 instead of a dashboard', async () => {
+    window.history.replaceState({}, '', '/?demo=1');
+    await bootApp();
+    await expectLoginPage();
     expect(localStorage.getItem('sc_auth_session')).toBeNull();
   }, 25000);
 
-  it('discards a stale demo session left in the browser by an older build', async () => {
-    const { createLocalDevSession } = await import('../../services/authService');
-    const { INITIAL_PROFILES } = await import('../../data/mockData');
-    createLocalDevSession(INITIAL_PROFILES.student);
+  it('shows the login page even with the legacy sc_dev_demo flag set', async () => {
     sessionStorage.setItem('sc_dev_demo', '1');
-
     await bootApp();
-    await waitFor(() => expect(document.body.textContent).toMatch(/Sign in|Log in|Welcome/i), {
-      timeout: 12000,
-    });
+    await expectLoginPage();
     expect(localStorage.getItem('sc_auth_session')).toBeNull();
+    // The flag left behind by an older build is scrubbed on mount.
     expect(sessionStorage.getItem('sc_dev_demo')).toBeNull();
+  }, 25000);
+
+  it('a deep link to a protected view still lands on the login page', async () => {
+    window.history.replaceState({}, '', '/?view=revise');
+    await bootApp();
+    await expectLoginPage();
+    expect(localStorage.getItem('sc_auth_session')).toBeNull();
   }, 25000);
 
   it('login page no longer advertises a demo entry point', async () => {
     await bootApp();
-    await waitFor(() => expect(document.body.textContent).toMatch(/Sign in|Log in|Welcome/i), {
-      timeout: 12000,
-    });
+    await expectLoginPage();
     expect(document.body.textContent).not.toMatch(/demo dashboards/i);
     expect(document.body.textContent).not.toMatch(/Demo mode/i);
+    expect(document.body.textContent).not.toMatch(/sample|showcase/i);
   }, 25000);
 });

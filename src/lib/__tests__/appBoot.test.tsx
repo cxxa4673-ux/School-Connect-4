@@ -16,8 +16,8 @@ import { render, screen, waitFor, cleanup, act } from '@testing-library/react';
  * boundary. The app shipped once with a broken App.tsx that type-checked fine —
  * that is exactly the class of bug this catches.
  *
- * It boots a REAL account (demo mode was removed: there is no `?demo=1`
- * auto-login and the seeded demo profile is discarded on mount).
+ * It boots a REAL account — the only kind that exists: the app bundles no
+ * seeded profiles and has no auto-login.
  */
 
 vi.mock('../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalytics: vi.fn() }));
@@ -32,13 +32,16 @@ const go = (view: string) => {
   window.history.replaceState({}, '', `/?view=${view}`);
 };
 
-/** A genuine (non-seeded) account, the only kind that can hold a session now. */
+/** A genuine account — the only kind that can hold a session. */
 const TEST_USER = {
   id: 'user_boot_test_1',
   name: 'Riya Nair',
   email: 'riya.boot@example.com',
   role: 'student' as const,
   accountType: 'independent' as const,
+  schoolConnectId: 'SC-STU-7311',
+  avatar: '',
+  createdAt: '2026-01-01T00:00:00.000Z',
 };
 
 beforeEach(() => {
@@ -53,9 +56,8 @@ afterEach(() => {
 
 const boot = async () => {
   const { createLocalDevSession } = await import('../../services/authService');
-  const { INITIAL_PROFILES } = await import('../../data/mockData');
   const { markOnboardingComplete } = await import('../../context/AppContext');
-  createLocalDevSession({ ...INITIAL_PROFILES.student, ...TEST_USER });
+  createLocalDevSession(TEST_USER);
   markOnboardingComplete(TEST_USER.id);
 
   const App = (await import('../../App')).default;

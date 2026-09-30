@@ -15,7 +15,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { screen, fireEvent, waitFor, act, cleanup } from '@testing-library/react';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 vi.mock('../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalytics: vi.fn() }));
@@ -656,10 +656,13 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
         await new Promise((r) => setTimeout(r, 700));
       });
     }
-    const sheet = readFileSync(path.resolve(__dirname, '../../components/layout/RoleSwitcherBottomSheet.tsx'), 'utf8');
-    expect(sheet, 'M11: a real account is asked to confirm').toContain('const isRealAccount = !isDemoUser(currentUser)');
-    expect(sheet, 'M11: the copy no longer claims to switch YOUR role').toContain('Preview another persona');
-    expect(sheet, 'M11: the confirmation states the account is unchanged').toContain('not</span> changed');
+    // M11 used to be about warning before a role "preview" replaced a real
+    // session. The persona switcher is gone entirely — a role now belongs to
+    // the account — so the check is that it cannot come back.
+    expect(
+      existsSync(path.resolve(__dirname, '../../components/layout/RoleSwitcherBottomSheet.tsx')),
+      'M11: the role-preview sheet stays deleted'
+    ).toBe(false);
     delete (globalThis as { __SC_DEV_PANEL_FORCE__?: boolean }).__SC_DEV_PANEL_FORCE__;
   }, 400000);
 
@@ -671,17 +674,13 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
     expect(chat, 'a6: the voice-record button is named').toContain('aria-label="Record voice note"');
     expect(chat, 'a7: the attach button is named').toContain('aria-label="Attach image, video, file, formula or question"');
 
-    // M11 was only half-applied: the bottom sheet got the honest copy and the
-    // confirmation gate, but the NAVBAR has its own switcher which still called
-    // switchRole() on a single click and still said "Switch Role / Dual-Entry".
+    // M11b was the SECOND switcher: the navbar had its own dropdown that called
+    // switchRole() on a single click and claimed a "Dual-Entry" role. Both that
+    // dropdown and the profile modal's entry point into it are removed.
     const nav = readFileSync(path.resolve(__dirname, '../../components/layout/Navbar.tsx'), 'utf8');
-    expect(nav, 'M11b: the navbar switcher is labelled as a preview').toContain('Preview another persona');
-    expect(nav, 'M11b: no "Dual-Entry" role claim left').not.toContain('>Dual-Entry<');
-    expect(nav, 'M11b: a real account must confirm').toContain('if (!isDemoUser(currentUser)) {\n                          setPendingRole(role);');
-    expect(nav, 'M11b: the confirmation says the account is unchanged').toContain('not</span> changed');
-    // The profile modal's button opens that sheet, so its label must match.
+    expect(nav, 'M11b: no navbar role switcher').not.toMatch(/switchRole|Dual-Entry|Preview another persona/);
     const modal = readFileSync(path.resolve(__dirname, '../../components/modals/ProfileModal.tsx'), 'utf8');
-    expect(modal, 'M11b: the profile-modal entry point is honest too').toContain('Preview another persona');
+    expect(modal, 'M11b: no profile-modal entry point either').not.toMatch(/Preview another persona|setIsRoleSheetOpen/);
 
     // T-014 — a title is prose; raw markup is stripped at the publish boundary.
     const { stripMarkup, hasMarkup } = await import('../../lib/plainText');

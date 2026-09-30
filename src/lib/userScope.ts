@@ -11,115 +11,13 @@ import {
 } from '../types';
 
 /**
- * Known seed/demo user IDs and emails used solely for local sandbox testing.
- * Any user registering or logging in with real credentials (via Supabase, Email/Password,
- * or OTP) will NOT have one of these IDs, and is treated as a real user.
- */
-export const DEMO_USER_IDS = new Set<string>([
-  'user_stu_1',
-  'user_par_1',
-  'user_tch_1',
-  'user_inst_1',
-  'user_google_demo',
-]);
-
-export const DEMO_EMAILS = new Set<string>([
-  'aarav.sharma@gmail.com',
-  'rajesh.sharma@corp.in',
-  'dr.vandana.rao@schoolconnect.edu',
-  'director@apexacademy.edu',
-  'student.google@schoolconnect.in',
-]);
-
-/**
- * Returns true if the given user is a seeded demo profile for dev testing.
- * Real users signed up via Supabase, custom email, or OTP return false.
- */
-export function isDemoUser(user?: Partial<UserProfile> | null): boolean {
-  if (!user || !user.id) return false;
-  if (DEMO_USER_IDS.has(user.id)) return true;
-  if (user.email && DEMO_EMAILS.has(user.email.toLowerCase().trim())) return true;
-  return false;
-}
-
-import {
-  INITIAL_TESTS,
-  INITIAL_TEST_ATTEMPTS,
-  INITIAL_BOOKMARKS,
-  INITIAL_DAILY_GOALS,
-  INITIAL_CHANNELS,
-  INITIAL_CHAT_MESSAGES,
-  INITIAL_STUDENT_SYLLABUS_RECORDS,
-  INITIAL_MARKETPLACE_ITEMS,
-  INITIAL_INSTITUTION,
-} from '../data/mockData';
-
-/**
- * The exact ids of every seeded row that has no ownership field to match on.
- *
- * Built from the seed arrays themselves rather than a hand-written list, so
- * adding a demo record to `mockData.ts` automatically registers it here.
- *
- * Syllabus chapters/topics and NCERT resources are deliberately NOT collected:
- * those are shared curriculum reference content that every real user needs.
- */
-export const DEMO_RECORD_IDS: Set<string> = new Set<string>(
-  [
-    ...INITIAL_TESTS,
-    ...INITIAL_TEST_ATTEMPTS,
-    ...INITIAL_BOOKMARKS,
-    ...INITIAL_DAILY_GOALS,
-    ...INITIAL_CHANNELS,
-    ...Object.values(INITIAL_CHAT_MESSAGES).flat(),
-    ...INITIAL_STUDENT_SYLLABUS_RECORDS,
-    ...INITIAL_MARKETPLACE_ITEMS,
-    INITIAL_INSTITUTION,
-  ]
-    .map((row) => (row as { id?: unknown })?.id)
-    .filter((id): id is string => typeof id === 'string')
-);
-
-/**
- * Identifies whether an entity or record belongs to the hardcoded demo seed dataset
- * (such as Apex Academy mock data or sample student Aarav Sharma's records).
- */
-export function isDemoRecord(record: any): boolean {
-  if (!record) return false;
-  // Check common user ID fields
-  if (record.userId && DEMO_USER_IDS.has(record.userId)) return true;
-  if (record.studentId && DEMO_USER_IDS.has(record.studentId)) return true;
-  if (record.authorId && DEMO_USER_IDS.has(record.authorId)) return true;
-  if (record.createdBy && DEMO_USER_IDS.has(record.createdBy)) return true;
-  if (record.actorId && DEMO_USER_IDS.has(record.actorId)) return true;
-  // Seed rows that carry NO ownership field at all — the demo tests
-  // (`test_jee_full_mock_1`), marketplace listings (`prod_1`), seeded channels.
-  // There is no userId/authorId on them to match against DEMO_USER_IDS, so they
-  // are matched by their exact id instead.
-  //
-  // Exact ids, NOT prefixes: the app mints real records with the very same
-  // prefixes (`att_${Date.now()}`, `bm_${Date.now()}`, `msg_${Date.now()}`,
-  // `dg_${Date.now()}`, `test_fac_${Date.now()}`). A prefix rule would silently
-  // delete a real user's own bookmarks and attempts.
-  if (typeof record.id === 'string' && DEMO_RECORD_IDS.has(record.id)) return true;
-
-  return false;
-}
-
-/**
  * Zero out the PROGRESS on a syllabus while keeping the curriculum itself.
  *
- * `INITIAL_SYLLABUS` is two things glued together: the JEE/NEET chapter/topic
- * structure (reference data every student needs) and Aarav Sharma's progress on
- * it — `status: 'Completed'`, 21 topics flagged `completed: true`, revision
- * dates and confidence levels.
+ * Used when a syllabus definition is imported from an institution/admin source
+ * and has to be handed to a student as a fresh, untouched tracker: keep the
+ * chapter/topic structure, reset every completion flag and revision date.
  *
- * Showing that progress to a newly registered user is worse than showing
- * nothing: the syllabus tracker, study-plan suggestions and weak-topic
- * analytics all read it, so the app would plan their preparation around
- * somebody else's finished chapters. Deleting the chapters entirely is also
- * wrong — it empties the tracker. So: keep the structure, reset the state.
- *
- * Pure and side-effect free; returns new objects, never mutates the seed.
+ * Pure and side-effect free; returns new objects, never mutates the input.
  */
 export function resetSyllabusProgress(chapters: SyllabusChapter[] | undefined | null): SyllabusChapter[] {
   if (!Array.isArray(chapters)) return [];
@@ -136,38 +34,13 @@ export function resetSyllabusProgress(chapters: SyllabusChapter[] | undefined | 
 }
 
 /**
- * Drop every demo/seed record from a list before it is persisted or rendered
- * for a REAL user.
- *
- * Why this exists: the demo dataset (Aarav Sharma's attempts, Apex Academy's
- * institution, the seeded chat channels) lives in the same React state as real
- * user data, and that state is seeded synchronously at provider mount — before
- * the isolation effect has had a chance to scope it. The write-through effects
- * fire in that same commit, so without this guard a real user's very first
- * login uploads the demo rows to Supabase under their own session.
- *
- * For a demo user this is a no-op: they are supposed to see the seed data.
- */
-export function stripDemoRecords<T>(rows: T[] | undefined | null, user?: Partial<UserProfile> | null): T[] {
-  if (!Array.isArray(rows) || rows.length === 0) return [];
-  if (isDemoUser(user)) return rows;
-  return rows.filter((row) => !isDemoRecord(row));
-}
-
-/**
  * Scope and filter Tests based on the active user's role and organization.
- * Ensures users NEVER query or receive mock records that aren't assigned to their organization.
+ * Ensures users NEVER receive records that aren't assigned to their organization.
  */
 export function filterScopedTests(tests: Test[], user: UserProfile): Test[] {
   if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
 
   return tests.filter((t) => {
-    // If the active user is not a demo user, never expose tests authored by demo seed users
-    if (!isDemo && t.authorId && DEMO_USER_IDS.has(t.authorId)) {
-      return false;
-    }
-
     // Role: Institution Admin
     if (user.role === 'institution_admin') {
       const userInstId = user.institutionId || `inst_${user.id}`;
@@ -224,14 +97,8 @@ export function filterScopedTests(tests: Test[], user: UserProfile): Test[] {
  */
 export function filterScopedAttempts(attempts: TestAttempt[], user: UserProfile): TestAttempt[] {
   if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
 
   return attempts.filter((a) => {
-    // Non-demo users must never receive demo student attempts (e.g. Aarav Sharma's seed scores)
-    if (!isDemo && DEMO_USER_IDS.has(a.userId)) {
-      return false;
-    }
-
     if (user.role === 'student') {
       return a.userId === user.id;
     }
@@ -254,18 +121,13 @@ export function filterScopedAttempts(attempts: TestAttempt[], user: UserProfile)
     }
 
     if (user.role === 'teacher' || user.role === 'institution_admin') {
-      // In demo mode, teacher/admin can inspect mock attempts
-      if (isDemo) return true;
-
-      // Real staff: match the DATABASE rule, not a weaker guess.
+      // Staff match the DATABASE rule, not a weaker guess.
       //
       // `attempt_select_staff` (migration 016) lets a staff member read an
-      // attempt only when the AUTHOR's school equals their own. This filter used
-      // to answer `!DEMO_USER_IDS.has(a.userId)` — i.e. "any real student, from
-      // any school" — which is strictly LOOSER than the database. RLS hid the
-      // gap in Supabase mode, but any row arriving down a path RLS does not cover
-      // (local/demo storage, a relaxed policy, Realtime, a cached offline bundle)
-      // was rendered to the wrong school.
+      // attempt only when the AUTHOR's school equals their own. Anything looser
+      // renders a row to the wrong school the moment it arrives down a path RLS
+      // does not cover (local storage, a relaxed policy, Realtime, a cached
+      // offline bundle).
       //
       // Migration 021 denormalised the author's school onto the row so the client
       // can run the same comparison the database runs.
@@ -298,14 +160,8 @@ export function canReadChannel(channel: Pick<ChatChannel, 'participantIds' | 'mo
  */
 export function filterScopedChannels(channels: ChatChannel[], user: UserProfile): ChatChannel[] {
   if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
 
   return channels.filter((ch) => {
-    // Non-demo users should never see demo channels
-    if (!isDemo && (isDemoRecord(ch) || ch.participantIds?.some((p) => DEMO_USER_IDS.has(p)))) {
-      return false;
-    }
-
     // Match the database's `channel_member_select` policy exactly. Role, channel
     // type, teacherId/studentId aliases and even a shared institution are NOT
     // membership: they may help label or discover a conversation, but cannot
@@ -321,11 +177,7 @@ export function filterScopedChannels(channels: ChatChannel[], user: UserProfile)
  */
 export function filterScopedBookmarks(bookmarks: BookmarkItem[], user: UserProfile): BookmarkItem[] {
   if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
-  return bookmarks.filter((b) => {
-    if (!isDemo && DEMO_USER_IDS.has(b.userId)) return false;
-    return b.userId === user.id;
-  });
+  return bookmarks.filter((b) => b.userId === user.id);
 }
 
 /**
@@ -333,11 +185,7 @@ export function filterScopedBookmarks(bookmarks: BookmarkItem[], user: UserProfi
  */
 export function filterScopedDailyGoals(goals: DailyGoal[], user: UserProfile): DailyGoal[] {
   if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
-  return goals.filter((g) => {
-    if (!isDemo && DEMO_USER_IDS.has(g.userId)) return false;
-    return g.userId === user.id;
-  });
+  return goals.filter((g) => g.userId === user.id);
 }
 
 /**
@@ -348,11 +196,8 @@ export function filterScopedSyllabusRecords(
   user: UserProfile
 ): StudentSyllabusProgress[] {
   if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
 
   return records.filter((r) => {
-    if (!isDemo && DEMO_USER_IDS.has(r.studentId)) return false;
-
     if (user.role === 'student') {
       return r.studentId === user.id;
     }
@@ -360,16 +205,11 @@ export function filterScopedSyllabusRecords(
       return user.linkedChildIds?.includes(r.schoolConnectId) || user.linkedChildIds?.includes(r.studentId);
     }
     if (user.role === 'teacher' || user.role === 'institution_admin') {
-      // In demo mode, show all demo student progress
-      if (isDemo) return true;
-
-      // Real staff: match the author's school, not "any real student".
+      // Staff match the author's school, not "any real student".
       //
-      // This used to answer `!DEMO_USER_IDS.has(r.studentId)` — i.e. every real
-      // student from every school — which is strictly looser than any database
-      // rule. `student_syllabus_records` RLS is owner-only (`ssr_select_own`),
-      // so Supabase mode hid the gap; local/demo storage, a relaxed policy and
-      // cached offline bundles did not.
+      // `student_syllabus_records` RLS is owner-only (`ssr_select_own`), so
+      // Supabase mode hides a looser client rule; local storage, a relaxed
+      // policy and cached offline bundles do not.
       //
       // Migration 021 denormalised the student's school onto the row so the
       // client can run the same comparison.
@@ -392,14 +232,7 @@ export function filterScopedSyllabusRecords(
  */
 export function filterScopedMarketplace(items: ResourceItem[], user: UserProfile): ResourceItem[] {
   if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
-  return items.filter((it) => {
-    if (!isDemo && it.authorId && DEMO_USER_IDS.has(it.authorId)) {
-      // Filter out demo teacher items for real production users
-      return false;
-    }
-    return true;
-  });
+  return items;
 }
 
 /**
@@ -407,7 +240,6 @@ export function filterScopedMarketplace(items: ResourceItem[], user: UserProfile
  */
 export function getScopedQueryFilter(collection: string, user: UserProfile): Record<string, any> | undefined {
   if (!user || !user.id) return undefined;
-  if (isDemoUser(user)) return undefined; // Demo users bypass to inspect demo records
 
   const instId = user.institutionId;
 

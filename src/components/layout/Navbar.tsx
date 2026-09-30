@@ -1,10 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
-import { canSwitchRoles } from '../../lib/config';
-import { isDemoUser } from '../../lib/userScope';
 import { nextExamDate } from '../../lib/examSchedule';
 import { copyText } from '../../lib/clipboard';
-import { UserRole } from '../../types';
 import {
   GraduationCap,
   Sparkles,
@@ -15,7 +12,6 @@ import {
   ChevronDown,
   Building2,
   Users,
-  ShieldCheck,
   Flame,
   Menu,
   LogOut,
@@ -39,7 +35,6 @@ export const Navbar: React.FC = () => {
   const {
     currentUser,
     currentView,
-    switchRole,
     currentExam,
     setCurrentExam,
     availableExams,
@@ -51,7 +46,6 @@ export const Navbar: React.FC = () => {
     setIsAIAssistantOpen,
     setIsProfileModalOpen,
     setIsAuthModalOpen,
-    setIsRoleSheetOpen,
     isAuthenticated,
     logoutAccount,
     childDisplayName,
@@ -60,42 +54,21 @@ export const Navbar: React.FC = () => {
   } = useApp();
 
   const [copiedId, setCopiedId] = useState(false);
-  const [isRoleDropdownOpen, setIsRoleDropdownOpen] = useState(false);
-  // FIX(M11, second surface): the bottom-sheet switcher got the honest copy and
-  // the confirmation gate, but THIS navbar dropdown is a separate control and it
-  // still called switchRole() on a single click. Same problem, same fix: a real
-  // account has to confirm, a seeded demo account switches straight away.
-  const [pendingRole, setPendingRole] = useState<UserRole | null>(null);
   const [isExamDropdownOpen, setIsExamDropdownOpen] = useState(false);
 
   // Close dropdowns on outside click / Escape — `onMouseLeave` alone never
   // fires on touch devices, so an opened menu used to stay stuck on screen.
   const examDropdownRef = useRef<HTMLDivElement>(null);
-  const roleDropdownRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!isExamDropdownOpen && !isRoleDropdownOpen) return;
+    if (!isExamDropdownOpen) return;
     const onPointerDown = (e: MouseEvent | TouchEvent) => {
       const t = e.target as Node;
-      if (
-        isExamDropdownOpen &&
-        examDropdownRef.current &&
-        !examDropdownRef.current.contains(t)
-      ) {
+      if (examDropdownRef.current && !examDropdownRef.current.contains(t)) {
         setIsExamDropdownOpen(false);
-      }
-      if (
-        isRoleDropdownOpen &&
-        roleDropdownRef.current &&
-        !roleDropdownRef.current.contains(t)
-      ) {
-        setIsRoleDropdownOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsExamDropdownOpen(false);
-        setIsRoleDropdownOpen(false);
-      }
+      if (e.key === 'Escape') setIsExamDropdownOpen(false);
     };
     document.addEventListener('mousedown', onPointerDown);
     document.addEventListener('touchstart', onPointerDown);
@@ -105,7 +78,7 @@ export const Navbar: React.FC = () => {
       document.removeEventListener('touchstart', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [isExamDropdownOpen, isRoleDropdownOpen]);
+  }, [isExamDropdownOpen]);
 
   // Live streak (consecutive days with a completed goal) — never hardcoded.
   const streakDays = (() => {
@@ -184,14 +157,6 @@ export const Navbar: React.FC = () => {
     }
   };
 
-  const handleRoleButtonClick = () => {
-    if (window.innerWidth < 768) {
-      setIsRoleSheetOpen(true);
-    } else {
-      setIsRoleDropdownOpen(!isRoleDropdownOpen);
-    }
-  };
-
   const copyConnectId = async () => {
     // Only show "Copied" when the copy actually landed — the old
     // fire-and-forget call reported success even when the clipboard API
@@ -201,32 +166,6 @@ export const Navbar: React.FC = () => {
       setCopiedId(true);
       setTimeout(() => setCopiedId(false), 2000);
     }
-  };
-
-  const roleLabels: Record<
-    UserRole,
-    { label: string; icon: any; color: string }
-  > = {
-    student: {
-      label: 'Student',
-      icon: GraduationCap,
-      color: 'bg-blue-600 text-white',
-    },
-    parent: {
-      label: 'Parent (Mirror)',
-      icon: Users,
-      color: 'bg-emerald-600 text-white',
-    },
-    teacher: {
-      label: 'Faculty / Teacher',
-      icon: BookOpen,
-      color: 'bg-purple-600 text-white',
-    },
-    institution_admin: {
-      label: 'Institution Admin',
-      icon: Building2,
-      color: 'bg-amber-600 text-white',
-    },
   };
 
   return (
@@ -529,131 +468,6 @@ export const Navbar: React.FC = () => {
               )}
             </AnimatePresence>
           </button>
-
-          {/* Role Switcher — visible ONLY where switching actually works
-              (local mode, no Supabase backend). In Supabase mode the role is
-              bound to the authenticated account, so hiding the control here
-              means there is never a button that silently does nothing —
-              it matches switchRole() enforcement exactly. */}
-          {canSwitchRoles() && (
-            <div className="relative" ref={roleDropdownRef}>
-              <button
-                onClick={handleRoleButtonClick}
-                className="flex items-center gap-1.5 h-9 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-xs font-medium text-slate-200 transition"
-                title="Preview another persona (Student, Parent, Teacher, Institution)"
-                aria-haspopup="menu"
-                aria-expanded={isRoleDropdownOpen}
-              >
-                <div
-                  className={`w-2.5 h-2.5 rounded-full ${
-                    currentUser.role === 'student'
-                      ? 'bg-cyan-400 shadow-sm shadow-cyan-400'
-                      : currentUser.role === 'parent'
-                        ? 'bg-emerald-400 shadow-sm shadow-emerald-400'
-                        : currentUser.role === 'teacher'
-                          ? 'bg-purple-400 shadow-sm shadow-purple-400'
-                          : 'bg-amber-400 shadow-sm shadow-amber-400'
-                  }`}
-                />
-                <span className="capitalize font-bold text-xs">
-                  {currentUser.role.replace('_', ' ')}
-                </span>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-              </button>
-
-              {isRoleDropdownOpen && (
-                <div
-                  className="absolute right-0 mt-1 w-52 bg-slate-800 border border-slate-700 rounded-lg shadow-2xl py-1 z-50 text-xs"
-                  onMouseLeave={() => setIsRoleDropdownOpen(false)}
-                >
-                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-700 flex items-center justify-between">
-                    {/* FIX(M11): "Switch Role / Dual-Entry" told a teacher with a real
-                      account that this changes their role. It does not — switchRole()
-                      swaps the live session's lens only, and the account record keeps
-                      its role. Say what it actually does. */}
-                    <span>Preview another persona</span>
-                    <span className="text-[9px] text-blue-400 font-normal">
-                      {isDemoUser(currentUser) ? 'Demo' : 'Session only'}
-                    </span>
-                  </div>
-                  {(Object.keys(roleLabels) as UserRole[]).map((role) => {
-                    const item = roleLabels[role];
-                    const Icon = item.icon;
-                    const isCurrent = currentUser.role === role;
-                    return (
-                      <button
-                        key={role}
-                        onClick={() => {
-                        // FIX(M11): a confirmed real account gets one chance to
-                        // read what this does before the session changes.
-                        if (!isDemoUser(currentUser)) {
-                          setPendingRole(role);
-                          return;
-                        }
-                        switchRole(role);
-                        setIsRoleDropdownOpen(false);
-                        }}
-                        className={`w-full text-left px-3 py-2 flex items-center gap-2 hover:bg-slate-700 transition ${
-                          isCurrent
-                            ? 'bg-slate-700/60 font-bold text-white'
-                            : 'text-slate-300'
-                        }`}
-                      >
-                        <Icon className="w-3.5 h-3.5 text-slate-400" />
-                        <span className="flex-1">{item.label}</span>
-                        {isCurrent && (
-                          <Check className="w-3.5 h-3.5 text-blue-400" />
-                        )}
-                      </button>
-                    );
-                  })}
-                  {pendingRole && (
-                    <div className="mx-2 my-2 p-2.5 rounded-lg bg-slate-900 border border-amber-500/40 space-y-2">
-                      <p className="text-[10px] leading-snug text-slate-300">
-                        Previewing the{' '}
-                        <span className="font-bold text-white capitalize">
-                          {pendingRole.replace('_', ' ')}
-                        </span>{' '}
-                        lens. Your account is
-                        <span className="font-bold"> not</span> changed — sign
-                        back in with your email to return to it.
-                      </p>
-                      <div className="flex gap-1.5">
-                        <button
-                          onClick={() => {
-                            switchRole(pendingRole);
-                            setPendingRole(null);
-                            setIsRoleDropdownOpen(false);
-                          }}
-                          className="flex-1 px-2 py-1.5 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold transition"
-                        >
-                          Preview anyway
-                        </button>
-                        <button
-                          onClick={() => setPendingRole(null)}
-                          className="flex-1 px-2 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] font-bold transition"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                  <div className="border-t border-slate-700 pt-1 mt-1">
-                    <button
-                      onClick={() => {
-                        setIsAuthModalOpen(true);
-                        setIsRoleDropdownOpen(false);
-                      }}
-                      className="w-full text-left px-3 py-2 text-blue-400 hover:bg-slate-700 flex items-center gap-2"
-                    >
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>Create Custom Account</span>
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
 
           {/* User Profile Avatar / Modal Trigger */}
           {/* ✨ Animation: spring avatar button (hover 1.05 / tap 0.95) */}

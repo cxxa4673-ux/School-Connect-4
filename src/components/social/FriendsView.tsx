@@ -1,8 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
-import { CLASSMATE_DIRECTORY } from '../../data/mockData';
-import { isDemoUser } from '../../lib/userScope';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { computeStreak, formatMinutes, timeAgo } from '../../lib/studyKit';
 import { copyText } from '../../lib/clipboard';
@@ -100,25 +98,6 @@ export const FriendsView: React.FC = () => {
     );
   }, [friends, query]);
 
-  const suggestions = useMemo(() => {
-    // Gated at the computation, not only at the render site: a real account never
-    // even filters the seeded directory, so the fixtures cannot leak through a
-    // second render path added later. Real users search profiles by ID instead.
-    if (!isDemoUser(currentUser)) return [];
-    const q = query.trim().toLowerCase();
-    const known = new Set(friendRows.map((r) => r.friendSchoolConnectId));
-    return CLASSMATE_DIRECTORY.filter(
-      (cm) =>
-        !known.has(cm.schoolConnectId) &&
-        (!q || cm.name.toLowerCase().includes(q) || cm.schoolConnectId.toLowerCase().includes(q) || cm.batchName.toLowerCase().includes(q))
-    );
-  }, [friendRows, query, currentUser]);
-
-  // Directory status is seeded demo flavour; only show it for demo accounts so a
-  // real user is never told a stranger is "Online".
-  const isDemoAccount = isDemoUser(currentUser);
-  const directoryFor = (scId: string) =>
-    isDemoAccount ? CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === scId) : undefined;
 
   const submitRequest = async () => {
     if (busy) return; // one lookup at a time, or two clicks make two rows
@@ -290,7 +269,6 @@ export const FriendsView: React.FC = () => {
           ) : (
             <div className="grid md:grid-cols-2 gap-3">
               {filteredFriends.map((f) => {
-                const directory = directoryFor(f.friendSchoolConnectId);
                 const channel = f.channelId ? channels.find((c) => c.id === f.channelId) : undefined;
                 return (
                   <div key={f.id} className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition space-y-3">
@@ -305,15 +283,9 @@ export const FriendsView: React.FC = () => {
                         </div>
                         <p className="text-[10px] text-slate-500 font-mono mt-0.5">{f.friendSchoolConnectId}</p>
                         <p className="text-[10px] text-slate-400 mt-1 line-clamp-2">
-                          {isDemoAccount && directory ? `${directory.standardClass} • ${directory.bio}` : f.since ? `Friends since ${new Date(f.since).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Friend'}
+                          {f.since ? `Friends since ${new Date(f.since).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Friend'}
                         </p>
                       </div>
-                      {isDemoAccount && directory?.status && (
-                        <span className="flex items-center gap-1 text-[10px] text-emerald-300 shrink-0">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          {directory.status}
-                        </span>
-                      )}
                     </div>
 
                     <div className="flex items-center gap-2 pt-1">
@@ -456,81 +428,6 @@ export const FriendsView: React.FC = () => {
             </div>
           </div>
 
-          {isDemoAccount ? (
-          <div className={card}>
-            <h2 className="text-sm font-bold text-white mb-1">
-              {isDevPanelEnabled() ? 'Class directory suggestions (demo)' : 'Class directory suggestions'}
-            </h2>
-            <p className="text-[11px] text-slate-400 mb-3">
-              {isDevPanelEnabled()
-                ? 'Seeded for the demo batch so the flow is testable without a second account. Real accounts search the profiles table by ID instead.'
-                : 'A few classmates from your batch, so you can start a conversation right away.'}
-            </p>
-            <input
-              className={`${inputCls} w-full mb-3`}
-              placeholder="Search name, ID or batch…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <div className="space-y-2 max-h-[320px] overflow-y-auto custom-scrollbar pr-1">
-              {suggestions.length === 0 && (
-                <p className="text-[11px] text-slate-400">
-                  {isDevPanelEnabled()
-                    ? 'Everyone in the demo directory is already added.'
-                    : 'You have already added everyone from your batch.'}
-                </p>
-              )}
-              {suggestions.map((cm) => (
-                <div key={cm.id} className="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <Avatar src={cm.avatar} name={cm.name} size={36} />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-white truncate">{cm.name}</p>
-                    <p className="text-[10px] text-slate-500 truncate">
-                      {cm.schoolConnectId} • {cm.batchName}
-                    </p>
-                  </div>
-                  <button
-                    className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition"
-                    onClick={async () => {
-                      try {
-                        const res = await sendFriendRequest(cm.schoolConnectId, cm.name);
-                        setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
-                      } catch {
-                        setFeedback({ kind: 'err', text: 'The directory lookup failed. Try again in a moment.' });
-                      }
-                    }}
-                  >
-                    Add
-                  </button>
-                  <button
-                    className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition disabled:opacity-50"
-                    disabled={busy}
-                    onClick={async () => {
-                      // This used to blank the active channel (`setActiveChannelId('')`)
-                      // and jump to an empty chat list — a button that looked like
-                      // "message this person" and did the opposite. openDirectChat
-                      // reuses an existing conversation or opens a real one with
-                      // this person's School-Connect ID, and says so if the ID
-                      // cannot be resolved.
-                      setBusy(true);
-                      try {
-                        const res = await openDirectChat(cm.schoolConnectId, cm.name);
-                        setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
-                      } catch {
-                        setFeedback({ kind: 'err', text: 'Could not open that chat. Try again in a moment.' });
-                      } finally {
-                        setBusy(false);
-                      }
-                    }}
-                    title={`Open a chat with ${cm.name}`}
-                  >
-                    Chat
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-          ) : (
           <div className={card}>
             <h2 className="text-sm font-bold text-white mb-1">Find classmates</h2>
             <p className="text-[11px] text-slate-400">
@@ -538,7 +435,6 @@ export const FriendsView: React.FC = () => {
               their profile and add them with the form.
             </p>
           </div>
-          )}
         </div>
       )}
     </div>

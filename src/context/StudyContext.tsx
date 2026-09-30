@@ -15,9 +15,7 @@ import type {
 } from '../types';
 import { useApp } from './AppContext';
 import { joinStudyGroup, deleteRow, fetchCollection, upsertCollection, findProfileBySchoolConnectId } from '../services/dataService';
-import { CLASSMATE_DIRECTORY } from '../data/mockData';
 import { getStorageMode } from '../lib/config';
-import { isDemoUser, stripDemoRecords } from '../lib/userScope';
 import { generateStudyContent } from '../services/aiService';
 import {
   dayKey,
@@ -42,13 +40,9 @@ import { findChapterKnowledge, knowledgeOutlineText, knowledgeToOutline, type Ou
  * It deliberately keeps AppContext.tsx (tests / auth / chat core) untouched and
  * mirrors its persistence contract exactly:
  *
- *   • demo session   → shared `sc_<key>` localStorage bucket
- *   • real account   → per-user `sc_<key>_<uid>` bucket (never a shared key)
+ *   • every account  → per-user `sc_<key>_<uid>` bucket (never a shared key)
  *   • Supabase mode  → the same rows are written through to a table and read
  *                      back on hydration, so a phone and a laptop agree.
- *
- * Anything a real account owns is pushed through `stripDemoRecords()` before it
- * can be uploaded, so nobody's data is seeded into somebody else's.
  */
 
 export const MAX_CARDS_TOTAL = 1500;
@@ -186,45 +180,6 @@ export const useStudy = () => {
  * are also rendered on their own in tests / embeds.
  */
 export const useStudyOptional = (): StudyContextType | null => useContext(StudyContext) ?? null;
-
-/** Curated, subject-agnostic starter cards — reference content, not anyone's progress. */
-const STARTER_CARDS: Omit<Flashcard, 'id' | 'userId' | 'dueAt' | 'intervalDays' | 'repetitions' | 'ease' | 'lapses' | 'mastered' | 'createdAt'>[] = [
-  { deck: 'Starter Deck', subject: 'Physics', front: 'Lens Maker’s Formula — and what happens to a convex lens when μ_med > μ_lens?', back: '1/f = (μ_lens/μ_med − 1)(1/R₁ − 1/R₂). When the medium is denser than the lens the bracket goes negative, so a convex lens behaves as a diverging lens.', formula: '1/f = (μ₂/μ₁ − 1)(1/R₁ − 1/R₂)', difficulty: 'High Yield', isPublic: true },
-  { deck: 'Starter Deck', subject: 'Physics', front: 'Critical angle condition and formula', back: 'Light must travel from a denser to a rarer medium; at the critical angle the refracted ray grazes the interface.', formula: 'sin C = 1/μ', difficulty: 'Frequently Asked', isPublic: true },
-  { deck: 'Starter Deck', subject: 'Chemistry', front: 'Which aldehydes reduce Fehling’s solution but not benzaldehyde?', back: 'Only aliphatic aldehydes. Fehling is a milder oxidiser than Tollens, so aromatic aldehydes (resonance-stabilised −CHO) give no red Cu₂O precipitate.', difficulty: 'Tricky Concept', isPublic: true },
-  { deck: 'Starter Deck', subject: 'Mathematics', front: 'State King’s Property of definite integrals', back: '∫ₐᵇ f(x)dx = ∫ₐᵇ f(a+b−x)dx. Reach for it whenever the denominator mixes sin x and cos x, or the bounds are symmetric.', formula: '∫ₐᵇ f(x)dx = ∫ₐᵇ f(a+b−x)dx', difficulty: 'High Yield', isPublic: true },
-  { deck: 'Starter Deck', subject: 'Biology', front: 'Mendel’s Law of Independent Assortment — the ratio and the exception', back: 'Alleles of different genes segregate independently → 9:3:3:1 in F₂. Exception: genes linked on the same chromosome (Morgan’s Drosophila work).', formula: 'Dihybrid F₂ = 9:3:3:1', difficulty: 'Frequently Asked', isPublic: true },
-  { deck: 'Starter Deck', subject: 'Chemistry', front: 'CFSE for an octahedral complex', back: 'CFSE = (−0.4·n(t₂g) + 0.6·n(eg))Δ₀ + mP. Strong-field ligands (CN⁻, CO) enlarge Δ₀ and push the complex low-spin.', formula: 'CFSE = (−0.4p + 0.6q)Δₒ + mP', difficulty: 'High Yield', isPublic: true },
-];
-
-/** Seed maps so the Mind Map screen is never an empty box on first visit. */
-const STARTER_MAPS: { title: string; subject: MindMap['subject']; chapter: string; root: string; branches: { label: string; children: string[] }[] }[] = [
-  {
-    title: 'Ray Optics — Full Chapter Map',
-    subject: 'Physics',
-    chapter: 'Ray Optics & Optical Instruments',
-    root: 'Ray Optics',
-    branches: [
-      { label: 'Reflection', children: ['Plane mirror: m = +1', 'Spherical: 1/f = 2/R', 'Sign convention (Cartesian)'] },
-      { label: 'Refraction', children: ['Snell: μ₁sin i = μ₂sin r', 'Critical angle: sin C = 1/μ', 'Total internal reflection'] },
-      { label: 'Prisms', children: ['δ = i + e − A', 'μ = sin((A+δm)/2)/sin(A/2)', 'Minimum deviation'] },
-      { label: 'Lenses', children: ['Lens Maker formula', '1/v − 1/u = 1/f', 'Power P = 1/f(m)', 'Combination: P = P₁ + P₂'] },
-      { label: 'Instruments', children: ['Microscope: M = −v₀/u₀(1 + D/fₑ)', 'Telescope: M = −f₀/fₑ', 'Tube length = f₀ + fₑ'] },
-    ],
-  },
-  {
-    title: 'Definite Integrals — Property Map',
-    subject: 'Mathematics',
-    chapter: 'Definite Integrals',
-    root: 'Definite Integrals',
-    branches: [
-      { label: 'Basic Properties', children: ['∫ₐᵇ = −∫ᵇₐ', '∫ₐᵇ = ∫ₐᶜ + ∫ᶜᵇ', '∫ₐᵃ = 0'] },
-      { label: 'Symmetry', children: ['f(2a − x) even/odd rule', 'King property', 'Even × odd → 0 on [−a, a]'] },
-      { label: 'Reduction Tricks', children: ['∫₀^{π/2} sinⁿdx', 'Wallis formula', 'f(a+b−x) substitution'] },
-      { label: 'Applications', children: ['Area between curves', 'Leibniz rule (differentiation under ∫)', 'Estimation bounds'] },
-    ],
-  },
-];
 
 const MAP_COLORS = ['blue', 'emerald', 'amber', 'rose', 'purple', 'cyan'] as const;
 
@@ -387,8 +342,23 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const uid = currentUser.id;
 
+  /**
+   * Which account the in-memory buckets below currently belong to.
+   *
+   * `useState` initializers run once, so when the signed-in id changes mid-life
+   * (a restored session landing after first paint, or sign-out → sign-in in the
+   * same tab) every bucket still holds the PREVIOUS account's rows for one
+   * render. The re-hydration effect further down swaps them, but the
+   * write-through effects would fire first and persist the stale (usually
+   * empty) buckets under the NEW account's key — silently destroying whatever
+   * that account had saved on this device. While the two disagree, nothing is
+   * written anywhere.
+   */
+  const lastUid = useRef<string>(uid);
+  const bucketsStale = lastUid.current !== uid;
+
   // --- persistence helpers (same contract as AppContext) ---
-  const storageKey = useCallback((key: string) => (isDemoUser(currentUser) ? key : `${key}_${currentUser.id}`), [currentUser]);
+  const storageKey = useCallback((key: string) => `${key}_${currentUser.id}`, [currentUser.id]);
   const loadLocal = useCallback(<T,>(key: string, fallback: T): T => {
     try {
       const raw = localStorage.getItem(`sc_${key}`);
@@ -406,24 +376,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   // ---------------------------------------------------------------- Flashcards
-  const seedCards = useCallback((): Flashcard[] => {
-    const stamp = nowIso();
-    return STARTER_CARDS.map((c, i) => ({
-      ...c,
-      id: `fc_starter_${uid}_${i}`,
-      userId: uid,
-      dueAt: null,
-      intervalDays: 0,
-      repetitions: 0,
-      ease: 2.5,
-      lapses: 0,
-      mastered: false,
-      createdAt: stamp,
-    }));
-  }, [uid]);
-
+  // A new account owns no cards: the deck fills up from what the learner saves
+  // (PYQ Explorer, Study pages, AI tools) or imports, never from bundled ones.
   const [flashcards, setFlashcards] = useState<Flashcard[]>(() =>
-    scopeStarterCardIds(loadLocal<Flashcard[]>(storageKey('flashcards'), seedCards()), uid)
+    scopeStarterCardIds(loadLocal<Flashcard[]>(storageKey('flashcards'), []), uid)
   );
   // Undo snapshots live in a ref, and `canUndo` is the only piece React renders
   // from them. A review has to be undoable from the very next keystroke, i.e.
@@ -432,40 +388,14 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [canUndo, setCanUndo] = useState(false);
 
   // ------------------------------------------------------------------ Mind maps
-  const seedMaps = useCallback((): MindMap[] => {
-    const stamp = nowIso();
-    return STARTER_MAPS.map((m, mi) => {
-      const rootId = 'root';
-      const nodes: MindMapNode[] = [{ id: rootId, label: m.root, parentId: null }];
-      m.branches.forEach((b, bi) => {
-        const bid = `n_${mi}_${bi}`;
-        nodes.push({ id: bid, label: b.label, parentId: rootId, color: (['blue', 'emerald', 'amber', 'rose', 'purple', 'cyan'] as const)[bi % 6] });
-        b.children.forEach((child, ci) => {
-          nodes.push({ id: `${bid}_${ci}`, label: child, parentId: bid });
-        });
-      });
-      return {
-        id: `mm_starter_${uid}_${mi}`,
-        userId: uid,
-        title: m.title,
-        subject: m.subject,
-        chapter: m.chapter,
-        nodes,
-        isPublic: true,
-        createdAt: stamp,
-        updatedAt: stamp,
-      };
-    });
-  }, [uid]);
-
   const [mindMaps, setMindMaps] = useState<MindMap[]>(() =>
-    scopeStarterMapIds(loadLocal<MindMap[]>(storageKey('mindMaps'), seedMaps()), uid)
+    scopeStarterMapIds(loadLocal<MindMap[]>(storageKey('mindMaps'), []), uid)
   );
 
   // ------------------------------------------------------------ Time tracking
   const [studySessions, setStudySessions] = useState<StudySession[]>(() => loadLocal<StudySession[]>(storageKey('studySessions'), []));
   const [focus, setFocus] = useState<FocusState>(() => {
-    const stored = loadLocal<FocusState | null>(isDemoUser(currentUser) ? 'focusTimer' : `focusTimer_${currentUser.id}`, null);
+    const stored = loadLocal<FocusState | null>(`focusTimer_${currentUser.id}`, null);
     // A timer that was running when the tab closed is resumed, not silently lost.
     return stored && stored.status !== 'idle' ? stored : IDLE_FOCUS;
   });
@@ -524,31 +454,31 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   // --------------------------------------------------- write-through to local
-  useEffect(() => saveLocal(storageKey('flashcards'), stripDemoRecords(flashcards, currentUser)), [flashcards, storageKey, currentUser, saveLocal]);
-  useEffect(() => saveLocal(storageKey('mindMaps'), stripDemoRecords(mindMaps, currentUser)), [mindMaps, storageKey, currentUser, saveLocal]);
-  useEffect(() => saveLocal(storageKey('studySessions'), stripDemoRecords(studySessions, currentUser)), [studySessions, storageKey, currentUser, saveLocal]);
-  useEffect(() => saveLocal(storageKey('friends'), friendRows), [friendRows, storageKey, saveLocal]);
-  useEffect(() => saveLocal(storageKey('studyGroups'), stripDemoRecords(studyGroups, currentUser)), [studyGroups, storageKey, currentUser, saveLocal]);
-  useEffect(() => saveLocal(storageKey('forumThreads'), stripDemoRecords(forumThreads, currentUser)), [forumThreads, storageKey, currentUser, saveLocal]);
-  useEffect(() => saveLocal(storageKey('focusTimer'), focus), [focus, storageKey, saveLocal]);
+  useEffect(() => { if (!bucketsStale) saveLocal(storageKey('flashcards'), flashcards); }, [flashcards, storageKey, currentUser, saveLocal, bucketsStale]);
+  useEffect(() => { if (!bucketsStale) saveLocal(storageKey('mindMaps'), mindMaps); }, [mindMaps, storageKey, currentUser, saveLocal, bucketsStale]);
+  useEffect(() => { if (!bucketsStale) saveLocal(storageKey('studySessions'), studySessions); }, [studySessions, storageKey, currentUser, saveLocal, bucketsStale]);
+  useEffect(() => { if (!bucketsStale) saveLocal(storageKey('friends'), friendRows); }, [friendRows, storageKey, saveLocal, bucketsStale]);
+  useEffect(() => { if (!bucketsStale) saveLocal(storageKey('studyGroups'), studyGroups); }, [studyGroups, storageKey, currentUser, saveLocal, bucketsStale]);
+  useEffect(() => { if (!bucketsStale) saveLocal(storageKey('forumThreads'), forumThreads); }, [forumThreads, storageKey, currentUser, saveLocal, bucketsStale]);
+  useEffect(() => { if (!bucketsStale) saveLocal(storageKey('focusTimer'), focus); }, [focus, storageKey, saveLocal, bucketsStale]);
 
   // ------------------------------------------------ write-through to Supabase
   useEffect(() => {
-    if (currentUser.profileHydrationPending) return;
-    upsertCollection('flashcards', stripDemoRecords(flashcards, currentUser) as unknown as Record<string, unknown>[]);
-  }, [flashcards, currentUser]);
+    if (currentUser.profileHydrationPending || bucketsStale) return;
+    upsertCollection('flashcards', flashcards as unknown as Record<string, unknown>[]);
+  }, [flashcards, currentUser, bucketsStale]);
   useEffect(() => {
-    if (currentUser.profileHydrationPending) return;
-    upsertCollection('mindMaps', stripDemoRecords(mindMaps, currentUser) as unknown as Record<string, unknown>[]);
-  }, [mindMaps, currentUser]);
+    if (currentUser.profileHydrationPending || bucketsStale) return;
+    upsertCollection('mindMaps', mindMaps as unknown as Record<string, unknown>[]);
+  }, [mindMaps, currentUser, bucketsStale]);
   useEffect(() => {
-    if (currentUser.profileHydrationPending) return;
-    upsertCollection('studySessions', stripDemoRecords(studySessions, currentUser) as unknown as Record<string, unknown>[]);
-  }, [studySessions, currentUser]);
+    if (currentUser.profileHydrationPending || bucketsStale) return;
+    upsertCollection('studySessions', studySessions as unknown as Record<string, unknown>[]);
+  }, [studySessions, currentUser, bucketsStale]);
   useEffect(() => {
-    if (currentUser.profileHydrationPending) return;
+    if (currentUser.profileHydrationPending || bucketsStale) return;
     upsertCollection('friends', friendRows as unknown as Record<string, unknown>[]);
-  }, [friendRows, currentUser]);
+  }, [friendRows, currentUser, bucketsStale]);
   // Both of these collections hold rows owned by OTHER accounts (a class group I
   // joined, a thread I only replied to). Writing the whole list back re-upserted
   // every one of those with whatever copy this device happened to have cached,
@@ -556,19 +486,19 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // account may legitimately speak for are sent. Group membership is changed
   // by RPC; a non-owner must never upsert another owner’s roster.
   useEffect(() => {
-    if (currentUser.profileHydrationPending) return;
-    const writable = stripDemoRecords(studyGroups, currentUser).filter(
+    if (currentUser.profileHydrationPending || bucketsStale) return;
+    const writable = studyGroups.filter(
       (g) => g.userId === uid
     );
     upsertCollection('studyGroups', writable as unknown as Record<string, unknown>[]);
-  }, [studyGroups, currentUser, uid]);
+  }, [studyGroups, currentUser, uid, bucketsStale]);
   useEffect(() => {
-    if (currentUser.profileHydrationPending) return;
-    const writable = stripDemoRecords(forumThreads, currentUser).filter(
+    if (currentUser.profileHydrationPending || bucketsStale) return;
+    const writable = forumThreads.filter(
       (t) => t.userId === uid || (t.replies || []).some((r) => r.authorId === uid) || (t.upvotes || []).includes(uid)
     );
     upsertCollection('forumThreads', writable as unknown as Record<string, unknown>[]);
-  }, [forumThreads, currentUser, uid]);
+  }, [forumThreads, currentUser, uid, bucketsStale]);
 
   // ------------------------------------------------------------- hydration
   const hydratedFor = useRef<string>('');
@@ -592,7 +522,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           fetchCollection<ForumThread>('forumThreads'),
         ]);
         if (cancelled) return;
-        const scoped = (rows: any[]) => stripDemoRecords(Array.isArray(rows) ? rows : [], currentUser);
+        const scoped = <T,>(rows: T[]): T[] => (Array.isArray(rows) ? rows : []);
         if (cardsDb.length) setFlashcards(scopeStarterCardIds(scoped(cardsDb), uid));
         if (mapsDb.length) {
           const scopedRemote = scopeStarterMapIds(scoped(mapsDb), uid);
@@ -628,15 +558,13 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
    * cards, maps, sessions and friends from memory. Same class of bug the core
    * AppContext isolates for tests and bookmarks.
    */
-  const lastUid = useRef<string>(uid);
   useEffect(() => {
     if (lastUid.current === uid) return;
     lastUid.current = uid;
     if (getStorageMode() === 'supabase') hydratedFor.current = '';
-    const demo = isDemoUser(currentUser);
-    const k = (name: string) => (demo ? name : `${name}_${uid}`);
-    setFlashcards(scopeStarterCardIds(loadLocal<Flashcard[]>(k('flashcards'), seedCards()), uid));
-    setMindMaps(scopeStarterMapIds(loadLocal<MindMap[]>(k('mindMaps'), seedMaps()), uid));
+    const k = (name: string) => `${name}_${uid}`;
+    setFlashcards(scopeStarterCardIds(loadLocal<Flashcard[]>(k('flashcards'), []), uid));
+    setMindMaps(scopeStarterMapIds(loadLocal<MindMap[]>(k('mindMaps'), []), uid));
     setStudySessions(loadLocal<StudySession[]>(k('studySessions'), []));
     setFriendRows(loadLocal<FriendEntry[]>(k('friends'), []));
     setStudyGroups(loadLocal<StudyGroup[]>(k('studyGroups'), []));
@@ -929,7 +857,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       };
       setMindMaps((prev) => {
         const next = [map, ...prev].slice(0, MAX_MAPS);
-        const scopedNext = stripDemoRecords(next, currentUser);
+        const scopedNext = next;
         saveLocal(storageKey('mindMaps'), scopedNext);
         if (!currentUser.profileHydrationPending) {
           upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
@@ -944,7 +872,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const deleteMindMap = useCallback((id: string) => {
     setMindMaps((prev) => {
       const next = prev.filter((m) => m.id !== id);
-      const scopedNext = stripDemoRecords(next, currentUser);
+      const scopedNext = next;
       saveLocal(storageKey('mindMaps'), scopedNext);
       return next;
     });
@@ -956,7 +884,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (!t) return;
     setMindMaps((prev) => {
       const next = prev.map((m) => (m.id === id ? touchMap({ ...m, title: t }) : m));
-      const scopedNext = stripDemoRecords(next, currentUser);
+      const scopedNext = next;
       saveLocal(storageKey('mindMaps'), scopedNext);
       if (!currentUser.profileHydrationPending) {
         upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
@@ -980,7 +908,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           parentId === 'root' ? MAP_COLORS[branches.length % MAP_COLORS.length] : parent?.color;
         return touchMap({ ...m, nodes: [...m.nodes, { id: rid('n'), label: text, name: text, parentId, color }] });
       });
-      const scopedNext = stripDemoRecords(next, currentUser);
+      const scopedNext = next;
       saveLocal(storageKey('mindMaps'), scopedNext);
       if (!currentUser.profileHydrationPending) {
         upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
@@ -1006,7 +934,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             })
           : m
       );
-      const scopedNext = stripDemoRecords(next, currentUser);
+      const scopedNext = next;
       saveLocal(storageKey('mindMaps'), scopedNext);
       if (!currentUser.profileHydrationPending) {
         upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
@@ -1034,7 +962,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         }
         return touchMap({ ...m, nodes: m.nodes.filter((n) => !doomed.has(n.id)) });
       });
-      const scopedNext = stripDemoRecords(next, currentUser);
+      const scopedNext = next;
       saveLocal(storageKey('mindMaps'), scopedNext);
       if (!currentUser.profileHydrationPending) {
         upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
@@ -1044,13 +972,12 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [currentUser, saveLocal, storageKey]);
 
   const invalidateMindMapCache = useCallback(() => {
-    const scoped = stripDemoRecords(mindMaps, currentUser);
+    const scoped = mindMaps;
     saveLocal(storageKey('mindMaps'), scoped);
   }, [mindMaps, currentUser, saveLocal, storageKey]);
 
   const refetchMindMaps = useCallback(async () => {
-    const demo = isDemoUser(currentUser);
-    const k = (name: string) => (demo ? name : `${name}_${uid}`);
+    const k = (name: string) => `${name}_${uid}`;
     const localCached = loadLocal<MindMap[]>(k('mindMaps'), []);
     if (localCached.length) {
       setMindMaps((current) => mergeMindMaps(current, scopeStarterMapIds(localCached, uid)));
@@ -1059,7 +986,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       try {
         const mapsDb = await fetchCollection<MindMap>('mindMaps', { user_id: uid });
         if (mapsDb.length) {
-          const scoped = stripDemoRecords(Array.isArray(mapsDb) ? mapsDb : [], currentUser);
+          const scoped = Array.isArray(mapsDb) ? mapsDb : [];
           setMindMaps((current) => mergeMindMaps(current, scopeStarterMapIds(scoped, uid)));
         }
       } catch {
@@ -1112,7 +1039,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       };
       setMindMaps((prev) => {
         const next = [map, ...prev].slice(0, MAX_MAPS);
-        const scopedNext = stripDemoRecords(next, currentUser);
+        const scopedNext = next;
         saveLocal(storageKey('mindMaps'), scopedNext);
         if (!currentUser.profileHydrationPending) {
           upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
@@ -1362,10 +1289,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
    * keyed by their id (`<them>--<me>`, status `incoming`) goes into the same
    * table, so the request shows up on their device the next time they load.
    *
-   * Local/demo mode: there is no second account to write to. Ids that exist in the
-   * seeded class directory resolve to a real profile and are added straight away
-   * (a demo classmate is a fixture, not a person who can accept); anything else is
-   * recorded as `outgoing` and stays pending, which is the honest state.
+   * Local mode: there is no second account to write to, so the request is
+   * recorded as `outgoing` and stays pending — the honest state.
    */
   const sendFriendRequest = useCallback<StudyContextType['sendFriendRequest']>(
     async (schoolConnectId, displayName) => {
@@ -1380,38 +1305,29 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
 
       const stamp = nowIso();
-      // The seeded class directory only answers inside a DEMO session. Left
-      // ungated it short-circuited the backend lookup for real accounts too:
-      // `directory ? null : findProfileBySchoolConnectId(...)` meant a real user
-      // whose typed ID collided with a fixture never queried Supabase at all, and
-      // the request was filed against the fixture's id/name/avatar — so the actual
-      // person never received it. Real IDs are minted from the same
-      // `SC-STU-1000..9999` space, so collisions are a matter of when, not if.
-      const directory = isDemoUser(currentUser)
-        ? CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === code)
-        : undefined;
-      const remote = directory ? null : await findProfileBySchoolConnectId(code);
+      // Always ask the backend who this School-Connect ID belongs to. There is
+      // no bundled directory to short-circuit the lookup, so a request is only
+      // ever filed against a real account.
+      const remote = await findProfileBySchoolConnectId(code);
 
-      if (!directory && !remote && getStorageMode() === 'supabase') {
+      if (!remote && getStorageMode() === 'supabase') {
         return { ok: false, message: `No account found with ID ${code}. Ask your classmate for the ID on their profile.` };
       }
 
-      const name = (directory?.name || remote?.name || displayName || code).trim().slice(0, 60);
-      const avatar = directory?.avatar || remote?.avatar || '';
+      const name = (remote?.name || displayName || code).trim().slice(0, 60);
+      const avatar = remote?.avatar || '';
       const role = (remote?.role as UserRole) || 'student';
-      const isMutualNow = Boolean(directory) && getStorageMode() !== 'supabase';
 
       const mine: FriendEntry = {
         id: makeFriendRowId(uid, code),
         userId: uid,
-        friendId: remote?.id || directory?.id || code,
+        friendId: remote?.id || code,
         friendName: name,
         friendSchoolConnectId: code,
         friendRole: role,
         friendAvatar: avatar,
-        status: isMutualNow ? 'friends' : 'outgoing',
+        status: 'outgoing',
         requestedAt: stamp,
-        since: isMutualNow ? stamp : undefined,
       };
       setFriendRows((prev) => [mine, ...prev]);
 
@@ -1434,9 +1350,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       return {
         ok: true,
-        message: isMutualNow
-          ? `${name} added — you can message them now.`
-          : `Request for ${code} queued. They see it once they sign in with the same backend.`,
+        message: `Request for ${code} queued. They see it once they sign in with the same backend.`,
       };
     },
     [currentUser, friendRows, uid]

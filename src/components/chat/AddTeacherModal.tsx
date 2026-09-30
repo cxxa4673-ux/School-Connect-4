@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Search, UserCheck, BookOpen, GraduationCap, Sparkles, MessageSquare, CircleCheck as CheckCircle2, ShieldCheck, Star, Clock, Send } from 'lucide-react';
-import { TEACHERS_DIRECTORY, TeacherDirectoryItem } from '../../data/mockData';
-import { SubjectName } from '../../types';
+import { SubjectName, TeacherDirectoryItem } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode } from '../../lib/config';
 import { listLocalProfilesByRole } from '../../services/authService';
 import { findTeacherDirectory } from '../../services/dataService';
@@ -47,12 +45,12 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
     return () => document.removeEventListener('keydown', onKey);
   }, [isOpen, onClose]);
 
-  // Real faculty directory (H7): demo sessions browse the showcase; real
-  // users get REAL teacher accounts — on-device registrations in local mode,
-  // the cross-row-readable directory columns in Supabase mode. Unknowns stay
-  // unknown ('General' subject, 'Not shared' strings) instead of invented.
+  // Real faculty directory (H7): REAL teacher accounts only — on-device
+  // registrations in local mode, the cross-row-readable directory columns in
+  // Supabase mode. Unknowns stay unknown ('General' subject, 'Not shared'
+  // strings) instead of invented.
   useEffect(() => {
-    if (!isOpen || isDemoUser(currentUser)) return;
+    if (!isOpen) return;
     let cancelled = false;
     setDirError(null);
     const timer = window.setTimeout(async () => {
@@ -112,10 +110,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
 
   const subjects: Array<SubjectName | 'All'> = ['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'];
 
-  // TEACHERS_DIRECTORY is seeded demo content. A real user must not browse or
-  // message those teachers — they get the real directory loaded above.
-  const isRealDirectory = !isDemoUser(currentUser);
-  const directory = isRealDirectory ? realTeachers : TEACHERS_DIRECTORY;
+  const directory = realTeachers;
 
   const filteredTeachers = directory.filter((tch) => {
     const matchesSubject = selectedSubject === 'All' || tch.subject === selectedSubject;
@@ -293,7 +288,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
           {filteredTeachers.map((teacher) => {
             const hasChat = existingTeacherIds.includes(teacher.id) || existingTeacherIds.includes(teacher.schoolConnectId);
             // Real rows use live presence (Supabase); demo rows keep scripted status.
-            const liveStatus = isRealDirectory
+            const liveStatus = true
               ? ((onlineUserIds || []).includes(teacher.id) ? 'Online' : 'Offline')
               : teacher.status;
             return (
