@@ -3,7 +3,17 @@ import { RevisionSchedule } from './RevisionSchedule';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { todaysGoals, currentStreakDays as computeStreak } from '../../lib/dailyGoals';
-import { useSEOMeta } from '../../lib/seo';
+import {
+  SITE_URL,
+  organizationNode,
+  softwareApplicationNode,
+  useJsonLd,
+  useSEOMeta,
+  useSuppressSiteSchema,
+  webPageNode,
+  websiteNode,
+} from '../../lib/seo';
+import { CONTENT_REVIEWED_ON } from '../../data/seoLandingContent';
 import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check } from 'lucide-react';
 import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
@@ -18,7 +28,6 @@ import type { SubjectName } from '../../types';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
   PageLoadFade,
-  AnimatedButton,
   AnimatedCard,
   StaggerList,
   StaggerItem,
@@ -26,6 +35,8 @@ import {
   fireGoalConfetti,
 } from '../ui/animations';
 import { LibraryQuickCard } from './LibraryQuickCard';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 
 const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
   Physics: { text: 'text-blue-300', badge: 'bg-blue-500/20 text-blue-300', hover: 'group-hover:text-blue-400' },
@@ -95,35 +106,78 @@ export const StudentDashboard: React.FC = () => {
     }
   };
 
-  // Inject standard SEO Meta & Open Graph Tags for Student Dashboard discoverability
+  /**
+   * Metadata for the dashboard.
+   *
+   * This is a SIGNED-IN screen, so a crawler normally lands on the public
+   * landing for `?view=dashboard` instead (see `components/seo/
+   * PublicSeoLanding.tsx`). If this screen is ever rendered to one anyway, it
+   * must still carry honest tags: the old title ran to ~72 characters, carried
+   * no `og:image`, and its schema said nothing about who publishes the page.
+   *
+   * Deliberately absent: FAQPage / HowTo. An answer schema has to describe
+   * content that is actually on the page, and a private app screen has no FAQ
+   * to point at — the public landing supplies those.
+   */
+  const dashboardUrl = `${SITE_URL}/?view=dashboard`;
+  const dashboardTitle = `Prep Dashboard · ${currentExam || 'JEE / NEET'} Coverage & Accuracy`;
+  const dashboardDescription = `Track ${currentExam || 'JEE / NEET'} syllabus coverage, mock accuracy, pace and weak chapters in one view, with one clear next action. Measured from your own attempts.`;
+
   useSEOMeta({
-    title: `Student Academic Dashboard · ${currentExam || 'JEE / NEET'} CBT & AI Mentor | School-Connect`,
-    description: `Access your real-time academic progress for ${currentExam || 'JEE / NEET'}. Launch NTA-standard CBT mock tests, track syllabus completion, review AI error diagnostics, and achieve daily study goals on School-Connect.`,
-    keywords: `student dashboard, ${currentExam || 'JEE NEET'} CBT mock test, AI tutor weakness analysis, online test series, NCERT highlights, daily study planner, School-Connect`,
-    ogTitle: `Student Academic Dashboard · ${currentExam || 'JEE / NEET'} CBT & AI Mentor`,
-    ogDescription: `Track syllabus progress, take timed CBT mock tests, and optimize your study routine with AI-guided weak chapter drills on School-Connect.`,
+    title: dashboardTitle,
+    description: dashboardDescription,
+    keywords: `student dashboard, ${currentExam || 'JEE NEET'} preparation tracker, syllabus coverage, mock test accuracy, weak chapter analysis, School-Connect`,
+    canonicalUrl: dashboardUrl,
+    ogTitle: dashboardTitle,
+    ogDescription: dashboardDescription,
     ogType: 'website',
-    ogUrl: typeof window !== 'undefined' ? window.location.href : 'https://school-connect-4.vercel.app/dashboard',
+    ogUrl: dashboardUrl,
+    ogImage: `${SITE_URL}/og/og-dashboard.png`,
+    ogImageAlt:
+      'School-Connect student dashboard — syllabus coverage, mock accuracy, pace and weak chapters.',
     twitterCard: 'summary_large_image',
-    twitterTitle: `Student Academic Dashboard · ${currentExam || 'JEE / NEET'} CBT & AI Mentor`,
-    twitterDescription: `Track syllabus progress, take timed CBT mock tests, and fix weaknesses with AI-guided practice on School-Connect.`,
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@type': 'EducationalApplication',
-      'name': 'School-Connect Student Academic Dashboard',
-      'applicationCategory': 'EducationalApplication',
-      'operatingSystem': 'All',
-      'audience': {
-        '@type': 'EducationalAudience',
-        'educationalRole': 'student',
-      },
-      'about': [
-        { '@type': 'Thing', 'name': currentExam || 'Competitive Exam Preparation' },
-        { '@type': 'Thing', 'name': 'CBT Computer Based Testing' },
-        { '@type': 'Thing', 'name': 'AI Academic Weakness Tracker' },
-      ],
-    },
+    twitterTitle: dashboardTitle,
+    twitterDescription: dashboardDescription,
+    twitterImage: `${SITE_URL}/og/og-dashboard.png`,
+    twitterImageAlt:
+      'School-Connect student dashboard — syllabus coverage, mock accuracy, pace and weak chapters.',
   });
+
+  // Same rule as the public landing: this page owns the page-shaped nodes, so
+  // the static site-wide graph stands down and the entity nodes come with it.
+  useSuppressSiteSchema(true);
+  useJsonLd(
+    'ld-view',
+    useMemo(
+      () => ({
+        '@context': 'https://schema.org',
+        '@graph': [
+          organizationNode(),
+          websiteNode(),
+          softwareApplicationNode(),
+          webPageNode({
+            url: dashboardUrl,
+            name: 'Student Dashboard: Syllabus Coverage, Mock Accuracy and Weak Chapters in One View',
+            description: dashboardDescription,
+            about: `Preparation tracking for ${currentExam || 'JEE / NEET'}`,
+            audience: 'Class 10-12 students and dropper-batch aspirants',
+            keywords: ['syllabus coverage', 'mock test accuracy', 'weak chapter analysis', 'exam readiness'],
+            dateModified: CONTENT_REVIEWED_ON,
+            breadcrumbId: `${dashboardUrl}#breadcrumb`,
+          }),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${dashboardUrl}#breadcrumb`,
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Dashboard', item: dashboardUrl },
+            ],
+          },
+        ],
+      }),
+      [dashboardUrl, dashboardDescription, currentExam]
+    )
+  );
 
   const [activeSubjectTab, setActiveSubjectTab] = useState<'All' | 'Physics' | 'Chemistry' | 'Mathematics'>('All');
 
@@ -299,21 +353,26 @@ export const StudentDashboard: React.FC = () => {
         const pick = today || next;
         if (!pick) return null;
         return (
-          <button
+          <Button
+            variant="secondary"
+            fullWidth
+            align="left"
             onClick={() => setCurrentView('test-series')}
-            className="w-full text-left p-3 rounded-xl border border-blue-500/40 bg-blue-950/40 hover:bg-blue-950/60 transition flex flex-wrap items-center gap-x-3 gap-y-1"
+            className="gap-x-3 gap-y-1"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-300">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-blue-500/20 border border-blue-500/30 text-blue-300">
               <Calendar className="w-4 h-4" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-blue-300">
+              {/* Audit issue 6's rule applied here too: a 12-character label is
+                  not a place for all-caps — and it was 11px. */}
+              <span className="block text-xs font-bold text-blue-300">
                 {today ? 'Aaj ka test' : 'Agla test'}
               </span>
-              <span className="block text-sm font-bold text-white truncate">
+              <span className="block text-sm font-bold text-white">
                 {pick.title}
               </span>
-              <span className="block text-[11px] text-slate-400">
+              <span className="block text-xs text-slate-400">
                 {pick.scheduledAt
                   ? new Date(pick.scheduledAt).toLocaleString([], {
                       day: 'numeric',
@@ -328,7 +387,7 @@ export const StudentDashboard: React.FC = () => {
             <span className="flex items-center gap-1 text-xs font-semibold text-blue-300">
               Open <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </span>
-          </button>
+          </Button>
         );
       })()}
       {/* Main ki institution discovery se aaya panel — dono dikhte hain. */}
@@ -344,25 +403,25 @@ export const StudentDashboard: React.FC = () => {
             <div key={req.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-900 border border-amber-500/20">
               <div className="min-w-0">
                 <p className="text-sm font-bold text-white">{req.parentName}</p>
-                <p className="text-[11px] text-slate-400">wants to link as your parent</p>
+                <p className="text-xs text-slate-400">wants to link as your parent</p>
               </div>
               <div className="flex gap-2 shrink-0">
                 {/* ✨ Animation: spring button (hover 1.05 / tap 0.95, stiffness 400) */}
-                <AnimatedButton
+                <Button
+                  variant="success"
                   onClick={() => void decideLinkRequest(req.id, true)}
-                  disabled={linkReqBusy === req.id}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-50"
+                  loading={linkReqBusy === req.id}
                 >
                   {linkReqBusy === req.id ? 'Working…' : 'Accept'}
-                </AnimatedButton>
+                </Button>
                 {/* ✨ Animation: spring button (hover 1.05 / tap 0.95, stiffness 400) */}
-                <AnimatedButton
+                <Button
+                  variant="danger"
                   onClick={() => void decideLinkRequest(req.id, false)}
-                  disabled={linkReqBusy === req.id}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs font-bold disabled:opacity-50"
+                  loading={linkReqBusy === req.id}
                 >
                   Decline
-                </AnimatedButton>
+                </Button>
               </div>
             </div>
           ))}
@@ -374,15 +433,20 @@ export const StudentDashboard: React.FC = () => {
       <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700/80 shadow-lg text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
+            <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
               {currentExam} Target
             </span>
             <span className="text-xs text-slate-400 font-mono">ID: {currentUser.schoolConnectId}</span>
           </div>
+          {/* The H1 names the PAGE, not the visitor. "Welcome back, Aarav" is a
+              greeting, and a greeting tells neither a reader nor a search
+              engine what this screen is — the name is still right here in the
+              line under it. */}
           <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-            Welcome back, {currentUser.name}! 🚀
+            {currentExam ? `${currentExam} Prep Dashboard` : 'Your Prep Dashboard'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-300">
+            Welcome back, {currentUser.name}!{' '}
             {currentUser.institutionName
               ? `Enrolled at ${currentUser.institutionName}${currentUser.targetExam ? ` • Targeting ${currentUser.targetExam}` : ''}`
               : 'Independent Aspirant • Pro-Active AI Mentorship Active'}
@@ -391,23 +455,22 @@ export const StudentDashboard: React.FC = () => {
 
         <div className="flex items-center gap-3 w-full md:w-auto">
           {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
-          <AnimatedButton
+          <Button
+            variant="primary"
             onClick={handleLaunchMock}
-            className="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-600/30 transition"
+            className="flex-1 md:flex-none"
           >
-            <Play className="w-4 h-4 fill-white" />
+            <Play className="w-4 h-4 fill-white" aria-hidden="true" />
             <span>{mockTest ? 'Launch Live CBT Mock Test' : 'Browse Test Series'}</span>
-          </AnimatedButton>
+          </Button>
           {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
-          <AnimatedButton
-            onClick={() => setCurrentView('pyq')}
-            className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-xs transition"
-          >
+          <Button variant="secondary" onClick={() => setCurrentView('pyq')}>
             <span>Solve PYQs</span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          </AnimatedButton>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+          </Button>
           {/* WhatsApp share progress */}
-          <AnimatedButton
+          <Button
+            variant="success"
             onClick={() =>
               shareToWhatsApp({
                 type: 'progress',
@@ -420,12 +483,12 @@ export const StudentDashboard: React.FC = () => {
                 },
               })
             }
-            className="flex items-center justify-center p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition"
+            className="px-3"
             title="Share my progress on WhatsApp"
             aria-label="Share progress on WhatsApp"
           >
-            <MessageCircle className="w-4 h-4" />
-          </AnimatedButton>
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+          </Button>
           {/* PDF export dropdown */}
           <ExportButton />
         </div>
@@ -441,7 +504,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-amber-400 uppercase tracking-wide">
+                <span className="text-xs font-bold text-amber-400">
                   Pro-Active AI Weakness Alert
                 </span>
                 <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-300 font-medium">
@@ -459,32 +522,33 @@ export const StudentDashboard: React.FC = () => {
 
           <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
             {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
-            <AnimatedButton
+            <Button
+              variant="primary"
               onClick={handleLaunchBooster}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition"
+              className="flex-1 sm:flex-none"
             >
-              <Play className="w-3.5 h-3.5 fill-slate-950" />
+              <Play className="w-3.5 h-3.5 fill-white" aria-hidden="true" />
               <span>{aiBoosterTest ? 'Start 10-Min AI Booster' : 'Browse Test Series'}</span>
-            </AnimatedButton>
+            </Button>
             {/* Weak-topic AI pack: flashcards + mind map + notes + plan + booster, saved in Revise */}
-            <AnimatedButton
+            <Button
+              variant="secondary"
               onClick={() => {
                 requestRevisionOpen({ tab: 'weak' });
                 setCurrentView('revise');
               }}
-              className="px-3.5 py-2 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition"
               title="Flashcards, mind map, revision notes, 7-day plan and a booster test for your weak chapters"
               data-testid="dashboard-weak-pack"
             >
-              Weak-Topic AI Pack
-            </AnimatedButton>
+              <span className="text-violet-300">Weak-Topic AI Pack</span>
+            </Button>
             {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
-            <AnimatedButton
+            <Button
+              variant="ghost"
               onClick={() => triggerAIQuickPrompt('Analyze my mistakes in ' + (weakSubject || 'my weakest topics') + ' and suggest 5 high-yield shortcut formulas.')}
-              className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
             >
               Ask Tutor
-            </AnimatedButton>
+            </Button>
           </div>
         </div>
       </div>
@@ -499,18 +563,20 @@ export const StudentDashboard: React.FC = () => {
             <MessageCircle className="w-4 h-4 text-cyan-400" />
             <span>My people</span>
           </div>
-          <button
-            onClick={() => setCurrentView('doubt-chat')}
-            className="text-[11px] font-bold text-cyan-300 hover:text-cyan-200 inline-flex items-center gap-1 transition"
-          >
-            All chats <ChevronRight className="w-3 h-3" />
-          </button>
+          <Button variant="ghost" onClick={() => setCurrentView('doubt-chat')}>
+            <span className="text-cyan-300">All chats</span>
+            <ChevronRight className="w-3 h-3" aria-hidden="true" />
+          </Button>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <AnimatedButton
+          <Button
+            variant="secondary"
+            fullWidth
+            align="left"
+            wrap
             onClick={() => (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
-            disabled={peopleBusy === 'parent'}
-            className="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-left transition disabled:opacity-60"
+            loading={peopleBusy === 'parent'}
+            className="flex-col items-start"
             title={
               parentLinked
                 ? 'Open the chat with your linked parent'
@@ -527,7 +593,7 @@ export const StudentDashboard: React.FC = () => {
               )}
               {parentChannel ? parentChannel.title : linkedParent ? linkedParent.parentName : 'No parent linked yet'}
             </span>
-            <span className="block text-[10px] text-slate-400 mt-0.5">
+            <span className="block text-xs text-slate-400">
               {peopleBusy === 'parent'
                 ? 'Opening…'
                 : parentLinked
@@ -536,9 +602,14 @@ export const StudentDashboard: React.FC = () => {
                 ? 'ID copied — send it to your parent'
                 : 'Tap to copy your ID ' + currentUser.schoolConnectId}
             </span>
-          </AnimatedButton>
+          </Button>
 
-          <AnimatedButton
+          <Button
+            variant="secondary"
+            fullWidth
+            align="left"
+            wrap
+            className="flex-col items-start"
             onClick={() => {
               if (classGroupChannel) {
                 openClassGroupChat(classGroupChannel.subject);
@@ -547,19 +618,23 @@ export const StudentDashboard: React.FC = () => {
                 setPeopleMsg('No class group chat exists for your batch yet — ask your institution to add one.');
               }
             }}
-            className="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-left transition"
             title="Open your batch's class group chat"
           >
             <span className="flex items-center gap-2 text-xs font-bold text-blue-300">
               <UsersRoundIcon className="w-3.5 h-3.5" />
               {classGroupChannel ? classGroupChannel.title : 'Class group'}
             </span>
-            <span className="block text-[10px] text-slate-400 mt-0.5">
+            <span className="block text-xs text-slate-400">
               {classGroupChannel ? 'Batch announcements & group doubts' : 'No batch group yet'}
             </span>
-          </AnimatedButton>
+          </Button>
 
-          <AnimatedButton
+          <Button
+            variant="secondary"
+            fullWidth
+            align="left"
+            wrap
+            className="flex-col items-start"
             onClick={async () => {
               // FIX(C5): openChatWithTeacher is async now — it resolves a real
               // teacher and CREATES the channel when none exists, instead of
@@ -572,19 +647,18 @@ export const StudentDashboard: React.FC = () => {
                 setPeopleMsg(res.message === 'opened' ? 'Opened your faculty doubt chat.' : res.message);
               }
             }}
-            className="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-left transition"
             title="Open your 1-on-1 teacher doubt chat"
           >
             <span className="flex items-center gap-2 text-xs font-bold text-purple-300">
               <Sparkles className="w-3.5 h-3.5" />
               {facultyChannel ? facultyChannel.title : 'My teacher'}
             </span>
-            <span className="block text-[10px] text-slate-400 mt-0.5">
+            <span className="block text-xs text-slate-400">
               {facultyChannel ? 'Ask a subject doubt 1-on-1' : 'No faculty chat yet'}
             </span>
-          </AnimatedButton>
+          </Button>
         </div>
-        {peopleMsg && <p className="text-[11px] text-slate-300 mt-2.5">{peopleMsg}</p>}
+        {peopleMsg && <p className="text-xs text-slate-300 mt-2.5">{peopleMsg}</p>}
       </div>
 
       {/* 4 Core Metric Cards - Stacks vertically on mobile */}
@@ -603,7 +677,7 @@ export const StudentDashboard: React.FC = () => {
           <div className="mt-3">
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-black text-white">{syllabusPercent}%</span>
-              <span className="text-[10px] text-slate-400 font-mono font-medium">{completedTopics}/{totalTopics} topics</span>
+              <span className="text-xs text-slate-400 font-mono font-medium">{completedTopics}/{totalTopics} topics</span>
             </div>
             <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
               <div
@@ -630,7 +704,7 @@ export const StudentDashboard: React.FC = () => {
               <span className="text-2xl font-black text-emerald-400">
                 {latestAttempt ? `${latestAttempt.accuracy}%` : '--'}
               </span>
-              <span className="text-[10px] text-emerald-300 font-mono font-semibold">
+              <span className="text-xs text-emerald-300 font-mono font-semibold">
                 {latestAttempt
                   ? latestAttempt.percentile != null
                     ? `Percentile: ${latestAttempt.percentile}`
@@ -667,11 +741,13 @@ export const StudentDashboard: React.FC = () => {
               <StreakCounter value={currentStreakDays} className="text-2xl font-black text-amber-300">
                 {currentStreakDays} Day{currentStreakDays === 1 ? '' : 's'}
               </StreakCounter>
-              <span className="text-[10px] text-emerald-400 font-semibold">
+              <span className="text-xs text-emerald-400 font-semibold">
                 {activeGoalsToday > 0 ? `${activeGoalsToday} goal${activeGoalsToday === 1 ? '' : 's'} done` : 'No goals logged today'}
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">
+            {/* Audit issue 9: this helper line was text-[10px]. It is body
+                copy (it explains what to do next), so it obeys the 12px floor. */}
+            <p className="text-xs text-slate-400 mt-1">
               {currentStreakDays > 0
                 ? 'Keep the streak alive — finish a daily goal today.'
                 : 'Complete a daily goal to start your streak.'}
@@ -693,11 +769,11 @@ export const StudentDashboard: React.FC = () => {
           <div className="mt-3">
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-black text-purple-300">{solvedPyqCount}</span>
-              <span className="text-[10px] text-purple-300 font-medium font-mono">
+              <span className="text-xs text-purple-300 font-medium font-mono">
                 {testAttempts.length} attempt{testAttempts.length === 1 ? '' : 's'}
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               {firstTryAccuracy === null
                 ? 'No questions attempted yet'
                 : `${firstTryAccuracy}% first-try accuracy`}
@@ -719,35 +795,25 @@ export const StudentDashboard: React.FC = () => {
         {(['All', 'Physics', 'Chemistry', 'Mathematics'] as const).map((subj) => (
           <StaggerItem key={subj}>
           {/* ✨ Animation: spring chip button (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
+          <Chip
+            selected={activeSubjectTab === subj}
             onClick={() => setActiveSubjectTab(subj)}
-            className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors shrink-0 flex items-center gap-1.5 min-h-[38px] ${
-              activeSubjectTab === subj
-                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/30 border border-blue-400/40 ring-1 ring-blue-400/30'
-                : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800'
-            }`}
           >
             <span>{subj === 'All' ? '🌟 All Subjects' : subj === 'Physics' ? '⚡ Physics' : subj === 'Chemistry' ? '🧪 Chemistry' : '📐 Mathematics'}</span>
-          </AnimatedButton>
+          </Chip>
           </StaggerItem>
         ))}
         <StaggerItem>
         {/* ✨ Animation: spring chip button (hover 1.05 / tap 0.95) */}
-        <AnimatedButton
-          onClick={() => setCurrentView('pyq')}
-          className="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5 min-h-[38px]"
-        >
-          <span>🎯 Solved Papers</span>
-        </AnimatedButton>
+        <Chip onClick={() => setCurrentView('pyq')}>
+          <span className="text-cyan-300">🎯 Solved Papers</span>
+        </Chip>
         </StaggerItem>
         <StaggerItem>
         {/* ✨ Animation: spring chip button (hover 1.05 / tap 0.95) */}
-        <AnimatedButton
-          onClick={() => setCurrentView('revise')}
-          className="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 min-h-[38px]"
-        >
-          <span>⚡ Formula Flashcards</span>
-        </AnimatedButton>
+        <Chip onClick={() => setCurrentView('mind-maps')}>
+          <span className="text-amber-300">⚡ Mind Map &amp; Flashcards</span>
+        </Chip>
         </StaggerItem>
       </StaggerList>
 
@@ -763,18 +829,15 @@ export const StudentDashboard: React.FC = () => {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-blue-400" />
-                <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+                <h2 className="text-sm font-bold text-white">
                   High-Yield PYQs Explorer {pyqYearRange}
                 </h2>
               </div>
               {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
-              <AnimatedButton
-                onClick={() => setCurrentView('pyq')}
-                className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1 font-medium"
-              >
-                <span>View All Papers</span>
-                <ArrowRight className="w-3 h-3" />
-              </AnimatedButton>
+              <Button variant="ghost" onClick={() => setCurrentView('pyq')}>
+                <span className="text-blue-400">View All Papers</span>
+                <ArrowRight className="w-3 h-3" aria-hidden="true" />
+              </Button>
             </div>
 
             {/* ✨ Animation: PYQ exam cards stagger in + lift on hover (y:-8, spring 300) */}
@@ -795,7 +858,7 @@ export const StudentDashboard: React.FC = () => {
                       <p className={`text-xs text-slate-300 font-bold mt-1.5 transition ${tone.hover}`}>
                         {card.topChapter || 'No questions yet'}
                       </p>
-                      <span className="text-[10px] text-slate-400 mt-1 block">{card.count} Questions</span>
+                      <span className="text-xs text-slate-400 mt-1 block">{card.count} Questions</span>
                     </AnimatedCard>
                   </StaggerItem>
                 );
@@ -808,17 +871,14 @@ export const StudentDashboard: React.FC = () => {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+                <h2 className="text-sm font-bold text-white">
                   Today's Preparation Goals
                 </h2>
               </div>
               {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
-              <AnimatedButton
-                onClick={() => setCurrentView('daily-goals')}
-                className="text-xs text-blue-400 hover:text-blue-300 font-medium"
-              >
-                Manage Goals
-              </AnimatedButton>
+              <Button variant="ghost" onClick={() => setCurrentView('daily-goals')}>
+                <span className="text-blue-400">Manage Goals</span>
+              </Button>
             </div>
 
             {/* ✨ Animation: goals list staggers in one-by-one (0.1s, slide from left) */}
@@ -826,16 +886,20 @@ export const StudentDashboard: React.FC = () => {
               {/* Sirf AAJ ke goals (Daily Goals page bhi yahi helper use karta
                   hai) — warna kal ka adhoora goal bhi yahan dikh jata tha. */}
               {todaysGoals(dailyGoals).slice(0, 4).map((goal) => (
-                <StaggerItem
-                  key={goal.id}
-                  // ✨ Animation: completing a goal fires the confetti burst (spec #6)
-                  onClick={() => handleToggleGoal(goal.id)}
-                  className={`p-3 rounded-lg border flex items-center justify-between cursor-pointer transition ${
-                    goal.isDone
-                      ? 'bg-slate-900/60 border-slate-800 text-slate-500'
-                      : 'bg-slate-800/60 border-slate-700 hover:border-slate-600 text-slate-200'
-                  }`}
-                >
+                <StaggerItem key={goal.id}>
+                  {/* Was a <div onClick>: a mouse-only control (no focus, no
+                      keyboard activation, not announced as a checkbox-ish
+                      action). It is a real Button now — `aria-pressed` carries
+                      the done state, which used to be colour + line-through
+                      only. */}
+                  <Button
+                    variant={goal.isDone ? 'ghost' : 'secondary'}
+                    fullWidth
+                    align="left"
+                    aria-pressed={goal.isDone}
+                    onClick={() => handleToggleGoal(goal.id)}
+                    className="justify-between gap-3"
+                  >
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-5 h-5 rounded flex items-center justify-center border transition ${
@@ -844,13 +908,13 @@ export const StudentDashboard: React.FC = () => {
                           : 'border-slate-600 bg-slate-800'
                       }`}
                     >
-                      {goal.isDone && <CheckCircle2 className="w-3.5 h-3.5" />}
+                      {goal.isDone && <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />}
                     </div>
                     <div>
                       <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>
                         {goal.title}
                       </span>
-                      <span className="block text-[10px] text-slate-400 font-mono">
+                      <span className="block text-xs text-slate-400 font-mono">
                         {goal.completedCount}/{goal.targetCount} {goal.unit}
                       </span>
                     </div>
@@ -859,6 +923,7 @@ export const StudentDashboard: React.FC = () => {
                   <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400">
                     {goal.category}
                   </span>
+                  </Button>
                 </StaggerItem>
               ))}
             </StaggerList>
@@ -878,17 +943,14 @@ export const StudentDashboard: React.FC = () => {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-indigo-400" />
-                <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+                <h2 className="text-sm font-bold text-white">
                   Syllabus Tracker
                 </h2>
               </div>
               {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
-              <AnimatedButton
-                onClick={() => setCurrentView('syllabus')}
-                className="text-xs text-blue-400 hover:text-blue-300 font-medium"
-              >
-                Full Tracker
-              </AnimatedButton>
+              <Button variant="ghost" onClick={() => setCurrentView('syllabus')}>
+                <span className="text-blue-400">Full Tracker</span>
+              </Button>
             </div>
 
             <div className="space-y-3">
@@ -900,9 +962,14 @@ export const StudentDashboard: React.FC = () => {
                 const pct = total > 0 ? Math.round((comp / total) * 100) : 0;
                 return (
                   <div key={ch.id} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-200 truncate max-w-[180px]">{ch.name}</span>
-                      <span className="text-[10px] font-mono text-blue-400 font-semibold">{pct}%</span>
+                    {/* Audit issue 12: `truncate max-w-[180px]` clipped chapter
+                        names ("Aldehydes, Ketones & Carboxylic Acids" → "Aldehydes,
+                        Ketones & Carbo…") with no way to read the rest. The name
+                        now wraps to a second line and the percentage reserves its
+                        own space (`shrink-0`) instead of squeezing the text. */}
+                    <div className="flex items-start justify-between gap-2 text-xs">
+                      <span className="min-w-0 font-semibold text-slate-200">{ch.name}</span>
+                      <span className="shrink-0 font-mono text-xs font-semibold text-blue-400">{pct}%</span>
                     </div>
                     <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
                       <div
@@ -926,7 +993,7 @@ export const StudentDashboard: React.FC = () => {
           <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div className="flex items-center gap-2 mb-3">
               <Calendar className="w-4 h-4 text-purple-400" />
-              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+              <h2 className="text-sm font-bold text-white">
                 Smart Spaced Repetition
               </h2>
             </div>

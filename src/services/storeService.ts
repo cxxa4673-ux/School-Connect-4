@@ -36,8 +36,26 @@ const reviewKey = (uid: string) => `sc_store_reviews_v1_${uid}`;
 const ALL_REVIEWS_KEY = 'sc_store_reviews_v1_all';
 const payoutKey = (uid: string) => `sc_store_payouts_v1_${uid}`;
 
-const newId = (prefix: string): string =>
-  `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+/**
+ * Order/review/payout id — inme se ek ('req_...') seedha UPI payment ke
+ * 'note'/reference tak jaata hai (`src/services/payments/adapters/upi.ts`
+ * ka `noteFor`), jise seller ka phone-automation webhook wapas padh kar
+ * "yahi order paid hua" decide karta hai. Isliye ye id guessable NAHI honi
+ * chahiye — pehle sirf `Math.random()` (non-cryptographic, predictable)
+ * + public timestamp istemal hota tha, jisse kisi aur ka pending order ka
+ * note guess/brute-force karna easier tha. `crypto.randomUUID()` (har modern
+ * browser me hai) se cryptographically strong id milti hai.
+ */
+const newId = (prefix: string): string => {
+  const c = (globalThis as { crypto?: Crypto }).crypto;
+  if (c && typeof c.randomUUID === 'function') {
+    return `${prefix}_${c.randomUUID().replace(/-/g, '')}`;
+  }
+  // Bahut purana browser jahan Web Crypto na ho — kai random chunks jod kar
+  // entropy badhayi, akele ek `Math.random()` jitni predictable nahi.
+  const rand = () => Math.random().toString(36).slice(2, 10);
+  return `${prefix}_${Date.now().toString(36)}${rand()}${rand()}${rand()}`;
+};
 
 const readCache = <T>(key: string, uid: string): T[] => {
   try {
@@ -282,6 +300,62 @@ export const cancelOrder = (
       : now;
     return { ...o, status: 'cancelled' as OrderStatus, updatedAt: at };
   });
+
+/**
+ * Kitni der tak bina payment ke 'pending'/'created' order pada rehta hai
+ * uske baad buyer khud use expire kar sakta hai (server route:
+ * `/api/payments/store/orders/expire`, jo age dobara check karta hai —
+ * yahan sirf UI ke liye hai).
+ */
+export const PENDING_ORDER_EXPIRY_HOURS = 48;
+
+/** Kya ye pending order itna purana ho gaya ki buyer use khud expire kar sake? */
+export const isExpiredPending = (
+  order: Pick<StoreOrder, 'status' | 'createdAt'>,
+  now: string = new Date().toISOString(),
+): boolean => {
+  if (order.status !== 'pending' && order.status !== 'created') return false;
+  const createdAt = Date.parse(order.createdAt || '');
+  const stamp = Date.parse(now);
+  if (!Number.isFinite(createdAt) || !Number.isFinite(stamp)) return false;
+  return (stamp - createdAt) / 3_600_000 >= PENDING_ORDER_EXPIRY_HOURS;
+};
+
+/** Refund ke baad local state turant update (server call caller karta hai). */
+export const refundOrderLocal = (
+  orders: StoreOrder[],
+  orderId: string,
+  now: string = new Date().toISOString(),
+): StoreOrder[] =>
+  orders.map((o) =>
+    o.id === orderId ? { ...o, status: 'refunded' as OrderStatus, refundedAt: now, updatedAt: now } : o,
+  );
+
+/** Buyer ne "problem hai" report kiya — local state turant update. */
+export const raiseOrderIssueLocal = (
+  orders: StoreOrder[],
+  orderId: string,
+  note: string,
+  now: string = new Date().toISOString(),
+): StoreOrder[] =>
+  orders.map((o) =>
+    o.id === orderId
+      ? { ...o, supportStatus: 'open' as const, supportNote: note, supportResolution: undefined, updatedAt: now }
+      : o,
+  );
+
+/** Seller/admin ne resolve kar diya — local state turant update. */
+export const resolveOrderIssueLocal = (
+  orders: StoreOrder[],
+  orderId: string,
+  resolution: string,
+  now: string = new Date().toISOString(),
+): StoreOrder[] =>
+  orders.map((o) =>
+    o.id === orderId
+      ? { ...o, supportStatus: 'resolved' as const, supportResolution: resolution, updatedAt: now }
+      : o,
+  );
 
 /* ----------------------------------------------------- paid file (private) */
 

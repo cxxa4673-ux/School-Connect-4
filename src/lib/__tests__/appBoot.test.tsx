@@ -89,9 +89,9 @@ describe('App boot (real session, real providers)', () => {
   });
 
   const views: { view: string; expect: RegExp }[] = [
-    { view: 'revise', expect: /Interactive Flashcards/i },
+    { view: 'revise', expect: /Formula Sheets|Weak Topics/i },
     { view: 'bookmarks', expect: /Bookmark Queue/i },
-    { view: 'mind-maps', expect: /Mind Maps/i },
+    { view: 'mind-maps', expect: /Mind Map & Flashcards/i },
     { view: 'analytics', expect: /Study Analytics|Heatmap Calendar/i },
     { view: 'friends', expect: /Friends/i },
     { view: 'study-groups', expect: /Groups you can actually run/i },

@@ -35,6 +35,8 @@ import { LoginPage } from './components/auth/LoginPage';
 import { OnboardingPage } from './components/auth/OnboardingPage';
 import { LegalPage } from './components/layout/LegalPages';
 import { NotFoundView } from './components/layout/NotFoundView';
+import { PublicSeoLanding } from './components/seo/PublicSeoLanding';
+import { landingForView } from './data/seoLandingContent';
 import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
 import { canAccessView } from './lib/viewRoute';
 import { preferencesManager } from './lib/preferences';
@@ -86,7 +88,9 @@ const DailyGoalsTracker = lazy(() =>
   import('./components/goals/DailyGoalsTracker').then((m) => ({ default: m.DailyGoalsTracker }))
 );
 const AITools = lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
-const MindMapView = lazy(() => import('./components/mindmap/MindMapView').then((m) => ({ default: m.MindMapView })));
+const MapsWithCards = lazy(() =>
+  import('./components/study/MapsWithCards').then((m) => ({ default: m.MapsWithCards }))
+);
 const StudyAnalyticsView = lazy(() =>
   import('./components/analytics/StudyAnalyticsView').then((m) => ({ default: m.StudyAnalyticsView }))
 );
@@ -213,7 +217,7 @@ const useActiveViewElement = (): React.ReactNode => {
       return <AITools />;
     // ----- Study layer & community (added with the 12-feature build-out) -----
     case 'mind-maps':
-      return <MindMapView />;
+      return <MapsWithCards />;
     case 'analytics':
       return <StudyAnalyticsView />;
     case 'friends':
@@ -415,8 +419,23 @@ const AppShell: React.FC = () => {
     );
   }
 
+  /**
+   * Signed-out: the sign-in card sits inside the PUBLIC landing page for the
+   * requested view.
+   *
+   * SEO/AEO: a crawler landing on `/?view=revise` has no session, so it used to
+   * get the auth card and nothing else — one H1, no H2s, no links, no schema
+   * and no answer-shaped text. The landing supplies the real page around the
+   * card (takeaway, definition, question headings, comparison, FAQ, internal
+   * and external links, JSON-LD) and it is the same DOM a human sees, so
+   * nothing is served to bots only.
+   */
   if (!isAuthenticated) {
-    return <LoginPage />;
+    return (
+      <PublicSeoLanding content={landingForView(currentView)}>
+        <LoginPage brandHeadingLevel={2} compact />
+      </PublicSeoLanding>
+    );
   }
 
   if (needsOnboarding) {
@@ -454,8 +473,17 @@ const AppShell: React.FC = () => {
               ? // Flush to the edges on phones (a messenger is not a "card in a
                 // page"), inset on desktop. `pb-16` keeps the composer clear of
                 // the fixed mobile tab bar; md: resets the padding on all sides.
-                'flex flex-1 flex-col min-w-0 min-h-0 overflow-hidden p-0 pb-16 md:p-4 lg:p-6'
-              : 'flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10'
+                //
+                // Audit #10 (cramped gutter): the content column sat 16–24px away
+                // from the sidebar's vertical divider, which read as "attached"
+                // to the navigation. The full-height card now keeps a real gutter
+                // (32px at xl) so the divider and the card are clearly separate.
+                'flex flex-1 flex-col min-w-0 min-h-0 overflow-hidden p-0 pb-16 md:p-4 lg:p-6 xl:p-8'
+              : // Same gutter rule for the scrolling views: 24px on small
+                // screens, 32px from `sm`, 40px from `lg` — enough that a page
+                // title never crowds the sidebar divider. `max-w-7xl mx-auto`
+                // inside the views keeps the extra space from stretching text.
+                'flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-4 sm:px-6 lg:px-10 py-6 pb-24 lg:pb-10'
           }
         >
           {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area.

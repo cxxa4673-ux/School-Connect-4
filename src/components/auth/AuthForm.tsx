@@ -1,4 +1,7 @@
 import { ExamTrackPicker } from './ExamTrackPicker';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { PhoneOtpForm, SmsOwnerSetup } from './PhoneOtpForm';
@@ -661,17 +664,12 @@ export const AuthForm: React.FC<{
     return (
       <div className="space-y-4 animate-fadeIn">
         <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
-          <button
-            type="button"
-            onClick={() => { resetForm(); setMode('login'); }}
-            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
-            title="Back to Sign In"
-          >
+          <Button variant="secondary" onClick={() => { resetForm(); setMode('login'); }} title="Back to Sign In">
             <ArrowLeft className="w-4 h-4" />
-          </button>
+          </Button>
           <div>
             <h2 className="text-base font-bold text-white flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-emerald-300" />
               Verify Your Email
             </h2>
             <p className="text-xs text-slate-400 truncate max-w-[240px]">
@@ -680,7 +678,7 @@ export const AuthForm: React.FC<{
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/30 text-blue-200 text-xs space-y-2">
+        <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/30 text-blue-300 text-xs space-y-2">
           <div className="flex items-start gap-2">
             <Mail className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
@@ -706,14 +704,9 @@ export const AuthForm: React.FC<{
                 ? 'Demo inbox — no real email is sent here. Your code:'
                 : 'No email could be delivered in this session. Your code:'}
             </span>
-            <button
-              type="button"
-              onClick={() => setEmailVerifyCode(devOtp)}
-              title="Tap to fill the code"
-              className="font-mono tracking-[0.3em] text-sm font-bold text-amber-100 hover:text-white shrink-0"
-            >
+            <Button variant="ghost" onClick={() => setEmailVerifyCode(devOtp)} title="Tap to fill the code">
               {devOtp}
-            </button>
+            </Button>
           </div>
         )}
 
@@ -748,11 +741,7 @@ export const AuthForm: React.FC<{
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-md shadow-emerald-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
-          >
+          <Button variant="success" fullWidth type="submit" disabled={loading}>
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -764,11 +753,11 @@ export const AuthForm: React.FC<{
                 <span>Verify &amp; Unlock Dashboard</span>
               </>
             )}
-          </button>
+          </Button>
 
           {/* Live cross-device watcher status */}
           {crossDeviceStatus === 'watching' && (
-            <div className="flex items-center gap-2 rounded-lg bg-blue-950/30 border border-blue-800/40 px-3 py-2.5 text-[11px] text-blue-200">
+            <div className="flex items-center gap-2 rounded-lg bg-blue-950/30 border border-blue-800/40 px-3 py-2.5 text-xs text-blue-300">
               <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-blue-400" />
               <span>
                 Waiting for you to confirm on your other device…
@@ -782,14 +771,14 @@ export const AuthForm: React.FC<{
           )}
 
           {crossDeviceStatus === 'completing' && (
-            <div className="flex items-center gap-2 rounded-lg bg-emerald-950/30 border border-emerald-700/40 px-3 py-2.5 text-[11px] text-emerald-200">
-              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-emerald-400" />
+            <div className="flex items-center gap-2 rounded-lg bg-emerald-950/30 border border-emerald-700/40 px-3 py-2.5 text-xs text-emerald-200">
+              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-emerald-300" />
               <span>Email confirmed! Signing you in on this device…</span>
             </div>
           )}
 
           {crossDeviceStatus === 'timedout' && (
-            <div className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2.5 text-[11px] text-slate-300">
+            <div className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2.5 text-xs text-slate-300">
               <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
               <span>
                 Still waiting on the email link. Use the 6-digit code below, or press the
@@ -799,7 +788,7 @@ export const AuthForm: React.FC<{
           )}
 
           {crossDeviceStatus === 'unsupported' && (
-            <div className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2.5 text-[11px] text-slate-300">
+            <div className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2.5 text-xs text-slate-300">
               <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
               <span>
                 Automatic detection is unavailable right now — enter the 6-digit code from
@@ -809,12 +798,7 @@ export const AuthForm: React.FC<{
           )}
 
           {/* Alternate verification option: Clicked link in email */}
-          <button
-            type="button"
-            disabled={checkingEmailStatus}
-            onClick={handleCheckEmailLinkConfirmed}
-            className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center justify-center gap-1.5"
-          >
+          <Button variant="secondary" fullWidth disabled={checkingEmailStatus} onClick={handleCheckEmailLinkConfirmed}>
             {checkingEmailStatus ? (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
@@ -826,25 +810,16 @@ export const AuthForm: React.FC<{
                 <span>I've clicked the link in my email</span>
               </>
             )}
-          </button>
+          </Button>
 
           <div className="flex items-center justify-between text-xs pt-2">
-            <button
-              type="button"
-              disabled={resendCooldown > 0 || loading}
-              onClick={handleResendVerification}
-              className="text-slate-400 hover:text-cyan-400 transition flex items-center gap-1 disabled:opacity-50"
-            >
+            <Button variant="ghost" disabled={resendCooldown> 0 || loading} onClick={handleResendVerification}>
               <RotateCcw className="w-3.5 h-3.5" />
               {resendCooldown > 0 ? `Resend email in ${resendCooldown}s` : 'Resend Verification Email'}
-            </button>
-            <button
-              type="button"
-              onClick={() => { resetForm(); setMode('login'); }}
-              className="text-blue-400 hover:underline"
-            >
+            </Button>
+            <Button variant="ghost" onClick={() => { resetForm(); setMode('login'); }}>
               Sign in with another account
-            </button>
+            </Button>
           </div>
         </form>
       </div>
@@ -862,14 +837,9 @@ export const AuthForm: React.FC<{
       return (
         <div className="space-y-4 animate-fadeIn">
           <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
-            <button
-              type="button"
-              onClick={() => { resetForm(); setMode('login'); }}
-              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
-              title="Back to Password Sign In"
-            >
+            <Button variant="secondary" onClick={() => { resetForm(); setMode('login'); }} title="Back to Password Sign In">
               <ArrowLeft className="w-4 h-4" />
-            </button>
+            </Button>
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-1.5">
                 <Smartphone className="w-4 h-4 text-cyan-400" />
@@ -884,23 +854,14 @@ export const AuthForm: React.FC<{
           </div>
 
           <div className="grid grid-cols-2 gap-2 bg-slate-800 p-1 rounded-xl text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => { setOtpChannel('email'); setOtpIdentifier(''); setOtpSmsDeadEnd(false); }}
-              className="py-2 rounded-lg flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 transition"
-            >
+            <Chip selected={false} className="justify-center" onClick={() => { setOtpChannel('email'); setOtpIdentifier(''); setOtpSmsDeadEnd(false); }}>
               <Mail className="w-3.5 h-3.5" />
               <span>Email OTP</span>
-            </button>
-            <button
-              type="button"
-              aria-current="true"
-              disabled
-              className="py-2 rounded-lg flex items-center justify-center gap-1.5 bg-blue-600 text-white font-bold cursor-default"
-            >
+            </Chip>
+            <Chip selected disabled className="justify-center" aria-current="true">
               <Smartphone className="w-3.5 h-3.5" />
               <span>Mobile / SMS OTP</span>
-            </button>
+            </Chip>
           </div>
 
           <PhoneOtpForm compact initialPhone={otpIdentifier} onSuccess={() => done()} />
@@ -911,14 +872,9 @@ export const AuthForm: React.FC<{
     return (
       <div className="space-y-4 animate-fadeIn">
         <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
-          <button
-            type="button"
-            onClick={() => { resetForm(); setMode('login'); }}
-            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
-            title="Back to Password Sign In"
-          >
+          <Button variant="secondary" onClick={() => { resetForm(); setMode('login'); }} title="Back to Password Sign In">
             <ArrowLeft className="w-4 h-4" />
-          </button>
+          </Button>
           <div>
             <h2 className="text-base font-bold text-white flex items-center gap-1.5">
               <Smartphone className="w-4 h-4 text-cyan-400" />
@@ -931,26 +887,14 @@ export const AuthForm: React.FC<{
         {/* Channel selector (Email vs SMS) */}
         {!otpSent && (
           <div className="grid grid-cols-2 gap-2 bg-slate-800 p-1 rounded-xl text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => { setOtpChannel('email'); setOtpIdentifier(''); setOtpSmsDeadEnd(false); }}
-              className={`py-2 rounded-lg flex items-center justify-center gap-1.5 transition ${
-                otpChannel === 'email' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+            <Chip selected={otpChannel === 'email'} className="justify-center" onClick={() => { setOtpChannel('email'); setOtpIdentifier(''); setOtpSmsDeadEnd(false); }}>
               <Mail className="w-3.5 h-3.5" />
               <span>Email OTP</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => { setOtpChannel('phone'); setOtpIdentifier(''); }}
-              className={`py-2 rounded-lg flex items-center justify-center gap-1.5 transition ${
-                otpChannel === 'phone' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+            </Chip>
+            <Chip selected={otpChannel === 'phone'} className="justify-center" onClick={() => { setOtpChannel('phone'); setOtpIdentifier(''); }}>
               <Smartphone className="w-3.5 h-3.5" />
               <span>Mobile / SMS OTP</span>
-            </button>
+            </Chip>
           </div>
         )}
 
@@ -963,13 +907,9 @@ export const AuthForm: React.FC<{
                 Dev OTP: <strong className="font-mono text-sm tracking-widest text-white">{devLoginOtp}</strong>
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setOtpLoginCode(devLoginOtp)}
-              className="px-2 py-1 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[10px] transition"
-            >
+            <Button variant="ghost" onClick={() => setOtpLoginCode(devLoginOtp)}>
               Auto-fill
-            </button>
+            </Button>
           </div>
         )}
 
@@ -1008,11 +948,7 @@ export const AuthForm: React.FC<{
                 owner setup guide; a retry alone would never succeed. */}
             {otpChannel === 'phone' && otpSmsDeadEnd && <SmsOwnerSetup />}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
-            >
+            <Button variant="primary" fullWidth type="submit" disabled={loading}>
               {loading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -1024,36 +960,28 @@ export const AuthForm: React.FC<{
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
-            </button>
+            </Button>
 
             <div className="text-center pt-1">
-              <button
-                type="button"
-                onClick={() => { resetForm(); setMode('login'); }}
-                className="text-xs text-slate-400 hover:text-slate-200 transition"
-              >
+              <Button variant="ghost" onClick={() => { resetForm(); setMode('login'); }}>
                 Prefer password? <span className="text-blue-400 font-semibold">Sign in with password</span>
-              </button>
+              </Button>
             </div>
           </form>
         ) : (
           <form onSubmit={handleVerifyLoginOtp} className={wrapCls}>
             <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs flex items-center justify-between">
               <span className="truncate max-w-[220px]">Code sent to <strong>{otpIdentifier}</strong></span>
-              <button
-                type="button"
-                onClick={() => { setOtpSent(false); setOtpLoginCode(''); }}
-                className="text-cyan-400 hover:underline text-[11px]"
-              >
+              <Button variant="ghost" onClick={() => { setOtpSent(false); setOtpLoginCode(''); }}>
                 Change
-              </button>
+              </Button>
             </div>
 
             {otpChannel === 'email' && (
               // Deliverability, said plainly: the code may be sitting in Spam
               // (Supabase's shared sender and a fresh domain both land there),
               // and nobody should be stuck on an inbox that already holds it.
-              <p className="text-[11px] text-slate-500 leading-relaxed">
+              <p className="text-xs text-slate-500 leading-relaxed">
                 Not in your inbox within a minute? Check the <strong>Spam / Junk</strong> folder.
                 Google sign-in and your password work as well — no code needed.
               </p>
@@ -1089,11 +1017,7 @@ export const AuthForm: React.FC<{
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
-            >
+            <Button variant="primary" fullWidth type="submit" disabled={loading}>
               {loading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -1105,25 +1029,16 @@ export const AuthForm: React.FC<{
                   <span>Verify Code &amp; Sign In</span>
                 </>
               )}
-            </button>
+            </Button>
 
             <div className="flex items-center justify-between text-xs pt-1">
-              <button
-                type="button"
-                disabled={resendCooldown > 0 || loading}
-                onClick={handleSendLoginOtp}
-                className="text-slate-400 hover:text-cyan-400 transition flex items-center gap-1 disabled:opacity-50"
-              >
+              <Button variant="ghost" disabled={resendCooldown> 0 || loading} onClick={handleSendLoginOtp}>
                 <RotateCcw className="w-3.5 h-3.5" />
                 {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend Code'}
-              </button>
-              <button
-                type="button"
-                onClick={() => { resetForm(); setMode('login'); }}
-                className="text-blue-400 hover:underline"
-              >
+              </Button>
+              <Button variant="ghost" onClick={() => { resetForm(); setMode('login'); }}>
                 Back to Sign In
-              </button>
+              </Button>
             </div>
           </form>
         )}
@@ -1138,14 +1053,9 @@ export const AuthForm: React.FC<{
     return (
       <div className="space-y-4 animate-fadeIn">
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => { resetForm(); setMode('login'); }}
-            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
-            title="Back to Sign In"
-          >
+          <Button variant="secondary" onClick={() => { resetForm(); setMode('login'); }} title="Back to Sign In">
             <ArrowLeft className="w-4 h-4" />
-          </button>
+          </Button>
           <div>
             <h2 className="text-base font-bold text-white flex items-center gap-1.5">
               <KeyRound className="w-4 h-4 text-cyan-400" />
@@ -1182,11 +1092,7 @@ export const AuthForm: React.FC<{
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
-          >
+          <Button variant="primary" fullWidth type="submit" disabled={loading}>
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -1198,16 +1104,15 @@ export const AuthForm: React.FC<{
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
-          </button>
+          </Button>
 
           <div className="text-center pt-1">
-            <button
-              type="button"
+            <Button
+              variant="ghost"
               onClick={() => { resetForm(); setMode('login'); }}
-              className="text-xs text-slate-400 hover:text-slate-200 transition"
             >
-              Remember your password? <span className="text-blue-400 font-semibold">Sign In</span>
-            </button>
+              Remember your password? <span className="text-blue-300 font-semibold">Sign In</span>
+            </Button>
           </div>
         </form>
       </div>
@@ -1222,29 +1127,20 @@ export const AuthForm: React.FC<{
       <div className="space-y-4 animate-fadeIn">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setMode('forgot')}
-              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
-              title="Change email"
-            >
+            <Button variant="secondary" onClick={() => setMode('forgot')} title="Change email">
               <ArrowLeft className="w-4 h-4" />
-            </button>
+            </Button>
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-emerald-300" />
                 Set New Password
               </h2>
-              <p className="text-[11px] text-slate-400 truncate max-w-[220px]">For {email}</p>
+              <p className="text-xs text-slate-400 truncate max-w-[220px]">For {email}</p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => setMode('forgot')}
-            className="text-[11px] text-cyan-400 hover:underline"
-          >
+          <Button variant="ghost" onClick={() => setMode('forgot')}>
             Change Email
-          </button>
+          </Button>
         </div>
 
         {/* Sandbox Dev OTP Helper — only ever populated when the server has no
@@ -1259,13 +1155,9 @@ export const AuthForm: React.FC<{
                 <strong className="font-mono text-sm tracking-widest text-white">{devOtp}</strong>
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setOtp(devOtp)}
-              className="px-2 py-1 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[10px] transition"
-            >
+            <Button variant="ghost" onClick={() => setOtp(devOtp)}>
               Auto-fill
-            </button>
+            </Button>
           </div>
         )}
 
@@ -1299,14 +1191,9 @@ export const AuthForm: React.FC<{
                 className={inputCls + ' pl-9 pr-10'}
                 required
               />
-              <button
-                type="button"
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
-              >
+              <Button variant="ghost" className="absolute right-3 top-1/2 -translate-y-1/2" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -1335,11 +1222,7 @@ export const AuthForm: React.FC<{
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-md shadow-emerald-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
-          >
+          <Button variant="success" fullWidth type="submit" disabled={loading}>
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -1351,25 +1234,16 @@ export const AuthForm: React.FC<{
                 <span>Save New Password &amp; Sign In</span>
               </>
             )}
-          </button>
+          </Button>
 
           <div className="flex items-center justify-between text-xs pt-1">
-            <button
-              type="button"
-              disabled={resendCooldown > 0 || loading}
-              onClick={handleRequestReset}
-              className="text-slate-400 hover:text-cyan-400 transition flex items-center gap-1 disabled:opacity-50"
-            >
+            <Button variant="ghost" disabled={resendCooldown> 0 || loading} onClick={handleRequestReset}>
               <RotateCcw className="w-3.5 h-3.5" />
               {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend Code'}
-            </button>
-            <button
-              type="button"
-              onClick={() => { resetForm(); setMode('login'); }}
-              className="text-blue-400 hover:underline"
-            >
+            </Button>
+            <Button variant="ghost" onClick={() => { resetForm(); setMode('login'); }}>
               Back to Sign In
-            </button>
+            </Button>
           </div>
         </form>
       </div>
@@ -1382,12 +1256,7 @@ export const AuthForm: React.FC<{
   return (
     <>
       {/* Continue with Google */}
-      <button
-        type="button"
-        onClick={handleGoogleSignIn}
-        disabled={googleLoading}
-        className="w-full py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-sm font-bold flex items-center justify-center gap-2 border border-slate-200 transition disabled:opacity-60 shadow-sm"
-      >
+      <Button variant="secondary" fullWidth onClick={handleGoogleSignIn} disabled={googleLoading}>
         {googleLoading ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -1404,10 +1273,10 @@ export const AuthForm: React.FC<{
             Continue with Google
           </>
         )}
-      </button>
+      </Button>
 
       {/* Divider */}
-      <div className="flex items-center gap-3 text-[11px] text-slate-500">
+      <div className="flex items-center gap-3 text-xs text-slate-500">
         <span className="flex-1 h-px bg-slate-800" />
         or
         <span className="flex-1 h-px bg-slate-800" />
@@ -1415,20 +1284,12 @@ export const AuthForm: React.FC<{
 
       {/* Login / Sign up toggle */}
       <div className="grid grid-cols-2 gap-2 bg-slate-800 p-1 rounded-xl text-xs font-bold">
-        <button
-          type="button"
-          onClick={() => { setError(''); setSuccessMsg(''); setMode('signup'); }}
-          className={`py-2 rounded-lg transition ${mode === 'signup' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        <Chip selected={mode === 'signup'} className="justify-center" onClick={() => { setError(''); setSuccessMsg(''); setMode('signup'); }}>
           Create Account
-        </button>
-        <button
-          type="button"
-          onClick={() => { setError(''); setSuccessMsg(''); setMode('login'); }}
-          className={`py-2 rounded-lg transition ${mode === 'login' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        </Chip>
+        <Chip selected={mode === 'login'} className="justify-center" onClick={() => { setError(''); setSuccessMsg(''); setMode('login'); }}>
           Sign In
-        </button>
+        </Chip>
       </div>
 
       {/* Form */}
@@ -1437,26 +1298,14 @@ export const AuthForm: React.FC<{
           <>
             {/* Entry type */}
             <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => setEntryType('independent')}
-                className={`py-2 rounded-xl border text-xs transition ${
-                  entryType === 'independent' ? 'bg-blue-600/20 border-blue-500 text-white font-bold' : 'bg-slate-800 border-slate-700 text-slate-400'
-                }`}
-              >
+              <Chip selected={entryType === 'independent'} className="flex-col w-full gap-1" onClick={() => setEntryType('independent')}>
                 <Users className="w-4 h-4 mx-auto mb-1 text-blue-400" />
                 <span className="block font-bold">Independent</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setEntryType('institution')}
-                className={`py-2 rounded-xl border text-xs transition ${
-                  entryType === 'institution' ? 'bg-amber-600/20 border-amber-500 text-white font-bold' : 'bg-slate-800 border-slate-700 text-slate-400'
-                }`}
-              >
-                <Building2 className="w-4 h-4 mx-auto mb-1 text-amber-400" />
+              </Chip>
+              <Chip selected={entryType === 'institution'} className="flex-col w-full gap-1" onClick={() => setEntryType('institution')}>
+                <Building2 className="w-4 h-4 mx-auto mb-1 text-amber-300" />
                 <span className="block font-bold">Institution</span>
-              </button>
+              </Chip>
             </div>
 
             {entryType === 'independent' ? (
@@ -1464,16 +1313,9 @@ export const AuthForm: React.FC<{
                 <label className="block text-slate-400 mb-1 text-xs">Your Role</label>
                 <div className="grid grid-cols-3 gap-2">
                   {(['student', 'parent', 'teacher'] as const).map((r) => (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => setSelectedRole(r)}
-                      className={`py-2 rounded-lg border capitalize font-semibold text-xs transition ${
-                        selectedRole === r ? 'bg-blue-600 border-blue-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-400'
-                      }`}
-                    >
+                    <Chip selected={selectedRole === r} className="w-full" key={r} onClick={() => setSelectedRole(r)}>
                       {r}
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               </div>
@@ -1531,7 +1373,7 @@ export const AuthForm: React.FC<{
             {selectedRole === 'parent' && (
               <div className="space-y-1.5">
                 <div className="relative">
-                  <Hash className="w-4 h-4 text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Hash className="w-4 h-4 text-emerald-300 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input aria-label="Add child by ID (e.g. SC-STU-4821)"
                     type="text"
                     placeholder="Add child by ID (e.g. SC-STU-4821)"
@@ -1540,18 +1382,14 @@ export const AuthForm: React.FC<{
                     className={inputCls + ' pl-9'}
                   />
                 </div>
-                <p className="text-[10px] text-slate-500">Saved for now — the request is sent from your dashboard after signup. Your child appears once they accept.</p>
+                <p className="text-xs text-slate-500">Saved for now — the request is sent from your dashboard after signup. Your child appears once they accept.</p>
                 {!parentChildId.trim() && (
                   childIdSkipped ? (
-                    <p className="text-[11px] text-slate-400">Skipped — you can link your child any time from the Parent Mirror dashboard.</p>
+                    <p className="text-xs text-slate-400">Skipped — you can link your child any time from the Parent Mirror dashboard.</p>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => { setChildIdSkipped(true); setError(''); }}
-                      className="text-[11px] text-blue-400 hover:text-blue-300 font-semibold"
-                    >
+                    <Button variant="ghost" onClick={() => { setChildIdSkipped(true); setError(''); }}>
                       Skip for now — I’ll link my child later
-                    </button>
+                    </Button>
                   )
                 )}
               </div>
@@ -1584,14 +1422,9 @@ export const AuthForm: React.FC<{
             autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
             required
           />
-          <button
-            type="button"
-            aria-label={showPassword ? 'Hide password' : 'Show password'}
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
-          >
+          <Button variant="ghost" className="absolute right-3 top-1/2 -translate-y-1/2" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>
             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          </button>
+          </Button>
         </div>
 
         {/* Action options for Sign-In mode */}
@@ -1609,22 +1442,14 @@ export const AuthForm: React.FC<{
 
         {mode === 'login' && (
           <div className="flex items-center justify-between text-xs">
-            <button
-              type="button"
-              onClick={() => { resetForm(); setMode('otp_login'); }}
-              className="text-cyan-400 hover:text-cyan-300 transition font-semibold flex items-center gap-1"
-            >
+            <Button variant="ghost" onClick={() => { resetForm(); setMode('otp_login'); }}>
               <Smartphone className="w-3.5 h-3.5" />
               <span>Login with OTP</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => { setError(''); setSuccessMsg(''); setMode('forgot'); }}
-              className="text-slate-400 hover:text-slate-200 transition font-medium flex items-center gap-1"
-            >
+            </Button>
+            <Button variant="ghost" onClick={() => { setError(''); setSuccessMsg(''); setMode('forgot'); }}>
               <KeyRound className="w-3.5 h-3.5" />
               <span>Forgot password?</span>
-            </button>
+            </Button>
           </div>
         )}
 
@@ -1655,11 +1480,7 @@ export const AuthForm: React.FC<{
           </div>
         )}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
-        >
+        <Button variant="primary" fullWidth type="submit" disabled={loading}>
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -1671,18 +1492,14 @@ export const AuthForm: React.FC<{
               <ArrowRight className="w-4 h-4" />
             </>
           )}
-        </button>
+        </Button>
 
         {mode === 'login' && (
           <div className="pt-1 text-center">
-            <button
-              type="button"
-              onClick={() => { resetForm(); setMode('otp_login'); }}
-              className="text-xs text-slate-400 hover:text-slate-200 transition inline-flex items-center gap-1.5"
-            >
+            <Button variant="ghost" onClick={() => { resetForm(); setMode('otp_login'); }}>
               <Smartphone className="w-3.5 h-3.5 text-cyan-400" />
               <span>Don't want to type your password? <strong>Use SMS or Email OTP</strong></span>
-            </button>
+            </Button>
           </div>
         )}
       </form>

@@ -1,4 +1,7 @@
 import React, { useMemo, useState } from 'react';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { ForumThread } from '../../types';
@@ -34,9 +37,6 @@ const CATEGORIES: ForumThread['category'][] = ['Doubts', 'Physics', 'Chemistry',
 const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 const inputCls =
   'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
-const btnPrimary =
-  'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/30 active:scale-95 transition';
-
 export const ForumView: React.FC = () => {
   const { forumThreads, createThread, replyToThread, upvoteThread, upvoteReply, acceptReply, deleteThread, registerThreadView } = useStudy();
   const { currentUser, triggerAIQuickPrompt, sendMessage, channels, setActiveChannelId, setCurrentView } = useApp();
@@ -133,9 +133,9 @@ export const ForumView: React.FC = () => {
             Read-only for parents — students &amp; faculty post here
           </span>
         ) : (
-          <button className={btnPrimary} onClick={() => setIsComposing(true)}>
+          <Button variant="primary" onClick={() => setIsComposing(true)}>
             <Plus className="w-4 h-4" /> New discussion
-          </button>
+          </Button>
         )}
       </div>
 
@@ -148,38 +148,21 @@ export const ForumView: React.FC = () => {
           </div>
           <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
             {(['recent', 'top', 'active', 'unanswered'] as const).map((s) => (
-              <button
-                key={s}
-                onClick={() => setSort(s)}
-                className={`px-3 py-1.5 rounded-md text-[11px] font-bold capitalize transition ${
-                  sort === s ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
+              <Chip selected={sort === s} key={s} onClick={() => setSort(s)}>
                 {s}
-              </button>
+              </Chip>
             ))}
           </div>
         </div>
 
         <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5">
-          <button
-            onClick={() => setCategory('All')}
-            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition ${
-              category === 'All' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
+          <Chip selected={category === 'All'} onClick={() => setCategory('All')}>
             All ({forumThreads.length})
-          </button>
+          </Chip>
           {CATEGORIES.map((c) => (
-            <button
-              key={c}
-              onClick={() => setCategory(c)}
-              className={`px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition ${
-                category === c ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+            <Chip selected={category === c} key={c} onClick={() => setCategory(c)}>
               {c} {counts[c] ? `(${counts[c]})` : ''}
-            </button>
+            </Chip>
           ))}
         </div>
       </div>
@@ -196,9 +179,9 @@ export const ForumView: React.FC = () => {
                 : 'Clear the search or pick another category.'}
             </p>
             {forumThreads.length === 0 && !isParent && (
-              <button className={`${btnPrimary} mt-4`} onClick={() => setIsComposing(true)}>
+              <Button variant="primary" className="mt-4" onClick={() => setIsComposing(true)}>
                 <Plus className="w-4 h-4" /> Start the first thread
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -213,20 +196,13 @@ export const ForumView: React.FC = () => {
                 onClick={() => setOpenId(t.id)}
               >
                 <div className="flex flex-col items-center gap-1 shrink-0 w-14">
-                  <button
-                    className={`w-10 h-10 rounded-xl border flex flex-col items-center justify-center transition ${
-                      voted ? 'bg-blue-600/25 border-blue-500/60 text-blue-200' : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-blue-500/50'
-                    }`}
-                    onClick={(e) => {
+                  <Chip selected={voted} className="w-10 h-10 flex-col" onClick={(e) => {
                       e.stopPropagation();
                       if (!isParent) upvoteThread(t.id);
-                    }}
-                    disabled={isParent}
-                    title={isParent ? 'Parents read along — voting is for students & faculty' : voted ? 'Remove your upvote' : 'Upvote'}
-                  >
+                    }} disabled={isParent} title={isParent ? 'Parents read along — voting is for students & faculty' : voted ? 'Remove your upvote' : 'Upvote'}>
                     <ArrowBigUp className="w-4 h-4" />
                     <span className="text-[11px] font-black leading-none">{t.upvotes.length}</span>
-                  </button>
+                  </Chip>
                   <span className="text-[9px] uppercase text-slate-500 font-bold">{t.isResolved ? 'solved' : 'open'}</span>
                 </div>
 
@@ -275,9 +251,9 @@ export const ForumView: React.FC = () => {
           <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h2 className="text-base font-bold text-white">Start a discussion</h2>
-              <button className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" onClick={() => setIsComposing(false)}>
+              <Button variant="ghost" onClick={() => setIsComposing(false)}>
                 <X className="w-5 h-5" />
-              </button>
+              </Button>
             </div>
 
             <label className="block">
@@ -317,22 +293,19 @@ export const ForumView: React.FC = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-800">
-              <button
-                className="text-[11px] text-purple-300 hover:text-purple-200 font-bold inline-flex items-center gap-1.5"
-                onClick={() => {
+              <Button variant="ghost" onClick={() => {
                   triggerAIQuickPrompt(draft.title ? `Explain this to me before I post it on the forum: ${draft.title}. ${draft.body}` : 'Help me phrase a doubt for the discussion forum.');
                   setIsComposing(false);
-                }}
-              >
+                }}>
                 <Sparkles className="w-3.5 h-3.5" /> Ask the AI tutor first
-              </button>
+              </Button>
               <div className="flex gap-2">
-                <button className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold" onClick={() => setIsComposing(false)}>
+                <Button variant="secondary" onClick={() => setIsComposing(false)}>
                   Cancel
-                </button>
-                <button className={btnPrimary} onClick={publish} disabled={draft.title.trim().length < 8}>
+                </Button>
+                <Button variant="primary" onClick={publish} disabled={draft.title.trim().length < 8}>
                   Post thread
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -360,20 +333,16 @@ export const ForumView: React.FC = () => {
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 {openThread.userId === currentUser.id && (
-                  <button
-                    className="p-2 rounded-lg text-slate-500 hover:text-rose-300 hover:bg-rose-500/10"
-                    title="Delete thread"
-                    onClick={() => {
+                  <Button variant="danger" title="Delete thread" onClick={() => {
                       deleteThread(openThread.id);
                       setOpenId(null);
-                    }}
-                  >
+                    }}>
                     <Trash2 className="w-4 h-4" />
-                  </button>
+                  </Button>
                 )}
-                <button className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" onClick={() => setOpenId(null)}>
+                <Button variant="ghost" onClick={() => setOpenId(null)}>
                   <X className="w-5 h-5" />
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -381,36 +350,21 @@ export const ForumView: React.FC = () => {
               <p className="text-sm text-slate-200 whitespace-pre-line leading-relaxed">{openThread.body || '—'}</p>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <button
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold border transition ${
-                    openThread.upvotes.includes(currentUser.id)
-                      ? 'bg-blue-600/25 border-blue-500/50 text-blue-200'
-                      : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-blue-500/50'
-                  }`}
-                  onClick={() => {
+                <Chip selected={openThread.upvotes.includes(currentUser.id)} onClick={() => {
                     if (!isParent) upvoteThread(openThread.id);
-                  }}
-                  disabled={isParent}
-                  title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}
-                >
+                  }} disabled={isParent} title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}>
                   <ArrowBigUp className="w-3.5 h-3.5" /> {openThread.upvotes.length} found this useful
-                </button>
-                <button
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/30 text-purple-200 text-[11px] font-bold transition"
-                  onClick={() => {
+                </Chip>
+                <Button variant="secondary" onClick={() => {
                     triggerAIQuickPrompt(`Forum doubt: ${openThread.title}\n${openThread.body}\nExplain it step by step, then give me one similar practice question.`);
                     setOpenId(null);
-                  }}
-                >
+                  }}>
                   <Sparkles className="w-3.5 h-3.5" /> Explain to me
-                </button>
+                </Button>
                 {!isParent && (
-                  <button
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold transition"
-                    onClick={() => askInChat(openThread)}
-                  >
+                  <Button variant="secondary" onClick={() => askInChat(openThread)}>
                     <CornerDownLeft className="w-3.5 h-3.5" /> Push to chat
-                  </button>
+                  </Button>
                 )}
               </div>
 
@@ -444,25 +398,15 @@ export const ForumView: React.FC = () => {
                       </div>
                       <p className="text-[13px] text-slate-200 mt-2 whitespace-pre-line leading-relaxed">{r.text}</p>
                       <div className="flex items-center gap-2 mt-2">
-                        <button
-                          className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded border transition ${
-                            r.upvotes.includes(currentUser.id) ? 'bg-blue-600/25 border-blue-500/50 text-blue-200' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-slate-200'
-                          }`}
-                          onClick={() => {
+                        <Chip selected={r.upvotes.includes(currentUser.id)} onClick={() => {
                             if (!isParent) upvoteReply(openThread.id, r.id);
-                          }}
-                          disabled={isParent}
-                          title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}
-                        >
+                          }} disabled={isParent} title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}>
                           <ArrowBigUp className="w-3 h-3" /> {r.upvotes.length}
-                        </button>
+                        </Chip>
                         {openThread.userId === currentUser.id && (
-                          <button
-                            className="text-[10px] font-bold text-emerald-300 hover:text-emerald-200 inline-flex items-center gap-1"
-                            onClick={() => acceptReply(openThread.id, r.id)}
-                          >
+                          <Button variant="success" onClick={() => acceptReply(openThread.id, r.id)}>
                             <CheckCircle2 className="w-3 h-3" /> {r.isAcceptedAnswer ? 'Unmark' : 'Mark as answer'}
-                          </button>
+                          </Button>
                         )}
                       </div>
                     </div>
@@ -472,12 +416,9 @@ export const ForumView: React.FC = () => {
                   <p className="text-xs text-slate-400 bg-slate-800/60 border border-slate-700 rounded-xl px-4 py-3 leading-relaxed">
                     You’re reading along as a parent — only students and faculty can post answers here. To discuss
                     this thread, open{' '}
-                    <button
-                      onClick={() => setCurrentView('doubt-chat')}
-                      className="font-bold text-emerald-300 hover:text-emerald-200 underline underline-offset-2"
-                    >
+                    <Button variant="ghost" onClick={() => setCurrentView('doubt-chat')}>
                       Chat → Add Teacher
-                    </button>{' '}
+                    </Button>{' '}
                     and message your child’s teacher.
                   </p>
                 ) : (
@@ -489,16 +430,13 @@ export const ForumView: React.FC = () => {
                       maxLength={2000} value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                     />
-                    <button
-                      className={`${btnPrimary} self-end`}
-                      onClick={() => {
+                    <Button variant="primary" className="self-end" onClick={() => {
                         if (!replyText.trim()) return;
                         replyToThread(openThread.id, replyText);
                         setReplyText('');
-                      }}
-                    >
+                      }}>
                       Post answer
-                    </button>
+                    </Button>
                   </div>
                 )}
               </div>

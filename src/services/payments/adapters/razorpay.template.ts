@@ -24,14 +24,15 @@ import type {
   PaymentIntentResult,
   PaymentVerifyRequest,
   VerifyResult,
-  RefundResult,
 } from '../types';
 
 const KEY_ID = String(import.meta.env?.VITE_RAZORPAY_KEY_ID || '').trim();
 /** Order banane ke liye secret server par hi rahega — browser me kabhi nahi. */
 const ORDER_ENDPOINT = '/api/payments/razorpay/order';
 const VERIFY_ENDPOINT = '/api/payments/razorpay/verify';
-const REFUND_ENDPOINT = '/api/payments/razorpay/refund';
+// Refund ab gateway-agnostic hai: seller panel `/api/payments/store/orders/refund`
+// call karta hai (order ownership check + manual/UPI/Razorpay teeno sambhalta
+// hai) — is adapter ko alag `refund()` implement karne ki zaroorat nahi.
 
 export const razorpayGateway: PaymentGateway = {
   id: 'razorpay',
@@ -80,7 +81,12 @@ export const razorpayGateway: PaymentGateway = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         orderId: req.orderId,
-        razorpayOrderId: req.gatewayOrderId,
+        // Server route (src/server/paymentRoutes.ts) reads snake_case
+        // `razorpay_order_id` — NOT `razorpayOrderId`. A camelCase field name
+        // here is silently ignored by the server (it falls back to
+        // `req.body.orderId` for the order lookup), so keep this matching
+        // whatever the live `/razorpay/verify` route actually reads.
+        razorpay_order_id: req.gatewayOrderId,
         ...(req.payload || {}), // razorpay_payment_id / razorpay_signature
       }),
     });
@@ -96,19 +102,6 @@ export const razorpayGateway: PaymentGateway = {
     };
   },
 
-  refund: async (orderId: string, amountPaise: number): Promise<RefundResult> => {
-    const res = await fetch(REFUND_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ orderId, amountPaise }),
-    });
-    const data = (await res.json().catch(() => ({}))) as {
-      ok?: boolean;
-      refundId?: string;
-      error?: string;
-    };
-    return { ok: Boolean(data.ok), refundId: data.refundId, error: data.error };
-  },
 };
 
 /**

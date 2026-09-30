@@ -3,6 +3,8 @@ import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { X } from 'lucide-react';
 import { AuthForm } from '../auth/AuthForm';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
 
 /**
  * Authentication modal (opened from the Navbar "Create Custom Account" button).
@@ -26,16 +28,12 @@ export const AuthModal: React.FC = () => {
             </div>
             <div>
               <h2 className="text-sm font-bold text-white">School-Connect Account</h2>
-              <span className="text-[10px] text-slate-400">Create account or sign in</span>
+              <span className="text-xs text-slate-400">Create account or sign in</span>
             </div>
           </div>
-          <button
-            onClick={() => setIsAuthModalOpen(false)}
-            className="p-1 rounded-lg text-slate-400 hover:text-white"
-            aria-label="Close"
-          >
+          <Button variant="ghost" onClick={() => setIsAuthModalOpen(false)} aria-label="Close">
             <X className="w-5 h-5" />
-          </button>
+          </Button>
         </div>
 
         {/* Shared form (identical to LoginPage) */}

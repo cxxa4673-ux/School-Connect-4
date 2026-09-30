@@ -753,11 +753,24 @@ const testStartLimiter = makeLimiter(
   20,
   'Too many test starts from this address. Please wait a minute and try again.'
 );
+// Payment routes require a signed-in user (requireAuth runs BEFORE this
+// limiter on every route except the one unauthenticated webhook below), so
+// key by user id — not just IP. IP-only keying would let a shared school
+// NAT/proxy collapse many different students into one 20-req/min bucket
+// shared by all of them, an easy self-inflicted DoS with no attacker
+// required. The one unauthenticated route (/store/orders/upi-webhook, called
+// by the seller's own phone-automation, never by a browser) falls back to IP.
+function storePayKey(req: Request): string {
+  const uid = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+  if (uid) return `u:${uid}`;
+  return ipKeyGenerator((req.ip || req.socket.remoteAddress) as string);
+}
 const storePayLimiter = makeLimiter(
   'rl:store-pay',
   60 * 1000,
   20,
   'Too many payment requests. Please wait a minute and retry.',
+  storePayKey
 );
 const downloadLimiter = makeLimiter(
   'rl:download',

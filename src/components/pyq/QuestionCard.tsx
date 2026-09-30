@@ -3,6 +3,9 @@ import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { questionHasKey } from '../../lib/preparation';
 import { field, button } from '../preparation/PrepUI';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { Question } from '../../types';
 import {
   explainQuestionAI,
@@ -225,19 +228,11 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
             {q.difficulty}
           </span>
 
-          <button
-            onClick={() => toggleBookmark(q)}
-            className={`p-1.5 rounded-lg border transition ${
-              bookmarked
-                ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
-                : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'
-            }`}
-            title={bookmarked ? 'Remove Bookmark' : 'Bookmark Question'}
-          >
+          <Chip selected={bookmarked} onClick={() => toggleBookmark(q)} title={bookmarked ? 'Remove Bookmark' : 'Bookmark Question'}>
             <Bookmark
               className={`w-3.5 h-3.5 ${bookmarked ? 'fill-amber-400' : ''}`}
             />
-          </button>
+          </Chip>
         </div>
       </div>
 
@@ -266,12 +261,9 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               onChange={(e) => setNumericDraft(e.target.value)}
             />
           </label>
-          <button
-            className={button}
-            disabled={checking || (hasAnswered && !check?.error)}
-          >
+          <Button type="submit" variant="primary" disabled={checking || (hasAnswered && !check?.error)}>
             Check answer
-          </button>
+          </Button>
         </form>
       )}
       {/* Options Grid */}
@@ -298,7 +290,11 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
             }
 
             return (
+              // The option's fill is its answer state (idle / chosen / correct /
+              // wrong) — a semantic state the five colour variants cannot
+              // express, so it stays a marked stateful control.
               <button
+                data-stateful=""
                 key={optIdx}
                 disabled={checking || (hasAnswered && !check?.error)}
                 onClick={() => handleSelectOption(optIdx)}
@@ -336,12 +332,9 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               ) : check?.error ? (
                 <span className="text-amber-300 flex items-center gap-1">
                   <XCircle className="w-4 h-4" /> {check.error}{' '}
-                  <button
-                    onClick={() => void runServerCheck(q, userChoice)}
-                    className="underline"
-                  >
+                  <Button variant="ghost" onClick={() => void runServerCheck(q, userChoice)}>
                     Retry answer check
-                  </button>
+                  </Button>
                 </span>
               ) : isCorrect === null ? (
                 <span className="text-slate-400 flex items-center gap-1">
@@ -366,11 +359,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => void handleFetchAIExplanation()}
-            disabled={loadingAi}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-semibold transition"
-          >
+          <Button variant="secondary" onClick={() => void handleFetchAIExplanation()} disabled={loadingAi}>
             <Sparkles className="w-3.5 h-3.5 text-blue-400" />
             <span>
               {loadingAi
@@ -379,14 +368,11 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                   ? 'Retry AI Breakdown'
                   : 'AI Step-by-Step Breakdown'}
             </span>
-          </button>
+          </Button>
 
-          <button
-            onClick={handleToggleExplanation}
-            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
-          >
+          <Button variant="secondary" onClick={handleToggleExplanation}>
             {showExp ? 'Hide Solution' : 'View Solution'}
-          </button>
+          </Button>
         </div>
 
         {aiError && (

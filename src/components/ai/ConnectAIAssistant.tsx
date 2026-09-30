@@ -37,6 +37,8 @@ import {
   Zap,
   Layers,
 } from 'lucide-react';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
@@ -49,6 +51,39 @@ import {
   looksLikeFlashcardDeck,
   parseFlashcardDeck,
 } from '../../lib/parseFlashcardDeck';
+
+/**
+ * The assistant's CIRCULAR controls.
+ *
+ * Measured by the usability audit (2026-09-28): this file had 28 hand-rolled
+ * buttons, and 16 of them are circles whose SHAPE is the control — a round glass
+ * icon in the panel header, a round composer action, the gradient launcher orb.
+ * A rectangle from the shared `Button` vocabulary cannot express that, so they
+ * stay one marked family (`data-glyph-cell`), reviewed by
+ * `src/lib/__tests__/designSystemGuard.test.ts` and counted separately by
+ * `npm run check:design`.
+ *
+ * Before this, each of the sixteen wrote its own radius, padding, hover and
+ * focus classes; now each picks one of these recipes, so the *variety* is gone
+ * even though the shape stays.
+ */
+const AI_GLASS_ICON =
+  'grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/30 focus-visible:bg-white/30';
+/** Same, but the caller appends its own state classes (e.g. the confirm-clear red). */
+const AI_GLASS_ICON_STATE =
+  'grid h-9 w-9 shrink-0 place-items-center rounded-full text-white backdrop-blur-md transition focus-visible:bg-white/20';
+const AI_COMPOSER_ICON =
+  'grid h-9 w-9 shrink-0 place-items-center rounded-full border border-slate-200 bg-slate-100 text-slate-300 transition hover:bg-cyan-50 hover:text-cyan-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/80 dark:hover:text-cyan-400';
+const AI_VOICE_ICON =
+  'grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-400 transition hover:text-cyan-600 dark:hover:text-cyan-400';
+const AI_SEND_ICON =
+  'grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cyan-600 text-white shadow-md ' +
+  'shadow-cyan-500/30 transition hover:bg-cyan-700 disabled:bg-slate-200 disabled:text-slate-400 ' +
+  'disabled:shadow-none dark:disabled:bg-slate-800';
+const AI_LAUNCHER =
+  'group relative grid place-items-center rounded-full border-2 border-white/40 bg-gradient-to-r from-teal-500 via-cyan-600 to-blue-600 p-3 text-white shadow-2xl shadow-cyan-600/50 transition-all duration-200 hover:scale-110 hover:from-teal-400 hover:via-cyan-500 hover:to-blue-500 active:scale-95 sm:p-3.5 lg:px-4 lg:py-3';
+const AI_IMAGE_CLOSE =
+  'absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80';
 
 export const ConnectAIAssistant: React.FC = () => {
   const {
@@ -558,10 +593,10 @@ export const ConnectAIAssistant: React.FC = () => {
               } catch {
                 /* ignore */
               }
-              if (!actions.some((a) => a.action === 'VIEW_REVISION')) {
+              if (!actions.some((a) => a.action === 'OPEN_FLASHCARDS')) {
                 actions.push({
-                  label: `Study “${deck.title}” in Revision Hub`,
-                  action: 'VIEW_REVISION',
+                  label: `Study “${deck.title}” in Mind Map & Flashcards`,
+                  action: 'OPEN_FLASHCARDS',
                 });
               }
             }
@@ -830,11 +865,10 @@ export const ConnectAIAssistant: React.FC = () => {
           onClick={() => setSelectedPreviewImage(null)}
         >
           <div className="relative max-w-4xl max-h-[90vh] bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
-            <button
-              onClick={() => setSelectedPreviewImage(null)}
-              className="absolute top-3 right-3 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white z-10 transition cursor-pointer"
-              title="Close image"
-            >
+            <button type="button" data-glyph-cell="" onClick={() => setSelectedPreviewImage(null)} title="Close image"
+                          aria-label="Close image"
+                          className={AI_IMAGE_CLOSE}
+                        >
               <X className="w-5 h-5" />
             </button>
             <img
@@ -852,13 +886,7 @@ export const ConnectAIAssistant: React.FC = () => {
       {/* 1. PERSISTENT FLOATING TRIGGER BUTTON (VISIBLE IN ALL NON-CHAT MODES) */}
       {showFloatingButton && (
         <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-3 select-none pointer-events-auto">
-          <button
-            id="floating-gemini-ai-button"
-            onClick={() => setIsAIAssistantOpen(true)}
-            className="group relative flex items-center justify-center p-3 sm:p-3.5 lg:px-4 lg:py-3 rounded-full bg-gradient-to-r from-teal-500 via-cyan-600 to-blue-600 hover:from-teal-400 hover:via-cyan-500 hover:to-blue-500 text-white font-medium shadow-2xl shadow-cyan-600/50 hover:scale-110 active:scale-95 transition-all duration-200 border-2 border-white/40 cursor-pointer"
-            title="Open AI Mentor"
-            aria-label="Open AI Mentor"
-          >
+          <button type="button" data-glyph-cell="" id="floating-gemini-ai-button" onClick={() => setIsAIAssistantOpen(true)} title="Open AI Mentor" aria-label="Open AI Mentor" className={AI_LAUNCHER}>
             {/* Glowing Pulse Ring */}
             <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-teal-400 via-cyan-500 to-blue-500 opacity-60 blur-md group-hover:opacity-100 animate-pulse" />
 
@@ -869,7 +897,7 @@ export const ConnectAIAssistant: React.FC = () => {
               <span className="hidden sm:inline font-bold tracking-tight text-xs text-white drop-shadow-sm">
                 AI Mentor
               </span>
-              <span className="hidden md:inline text-[10px] px-1.5 py-0.5 rounded-full bg-black/30 border border-white/20 text-cyan-200 font-mono">
+              <span className="hidden md:inline text-[10px] px-1.5 py-0.5 rounded-full bg-black/30 border border-white/20 text-cyan-300 font-mono">
                 {currentExam}
               </span>
             </div>
@@ -905,14 +933,10 @@ export const ConnectAIAssistant: React.FC = () => {
               <div
                 role="status"
                 aria-live="polite"
-                className="absolute top-3 left-1/2 -translate-x-1/2 z-[70] max-w-[90%] px-3.5 py-2 rounded-xl bg-slate-900/95 border border-amber-500/40 text-amber-200 text-xs font-medium shadow-2xl flex items-center gap-2 animate-fadeIn"
+                className="absolute top-3 left-1/2 -translate-x-1/2 z-[70] max-w-[90%] px-3.5 py-2 rounded-xl bg-slate-900/95 border border-amber-500/40 text-amber-300 text-xs font-medium shadow-2xl flex items-center gap-2 animate-fadeIn"
               >
                 <span>{notice}</span>
-                <button
-                  onClick={() => setNotice(null)}
-                  className="text-slate-400 hover:text-white shrink-0"
-                  aria-label="Dismiss notice"
-                >
+                <button type="button" data-glyph-cell="" onClick={() => setNotice(null)} aria-label="Dismiss notice" className={AI_GLASS_ICON}>
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -920,15 +944,12 @@ export const ConnectAIAssistant: React.FC = () => {
             {/* 1. TOP HEADER REGION */}
             {!isFullChatView ? (
               /* HOME / HUB HEADER WITH GRADIENT, GREETING, START CHAT & MASCOT */
-              <div className="relative bg-gradient-to-b from-[#168a9f] via-[#20a3ba] to-[#168a9f] text-white p-4 sm:p-5 pt-4 pb-6 rounded-b-[2rem] shadow-lg shrink-0">
+              <div className="relative bg-gradient-to-b from-cyan-700 via-cyan-600 to-cyan-700 text-white p-4 sm:p-5 pt-4 pb-6 rounded-b-[2rem] shadow-lg shrink-0">
                 {/* Top Row: Role Pill Dropdown + Search + Calendar + Close */}
                 <div className="flex items-center justify-between gap-2 relative z-20">
                   {/* Left: Role-aware Pill */}
                   <div className="relative">
-                    <button
-                      onClick={() => setIsExamDropdownOpen(!isExamDropdownOpen)}
-                      className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs font-semibold shadow-sm border border-white/25 transition active:scale-95 cursor-pointer"
-                    >
+                    <Button variant="secondary" onClick={() => setIsExamDropdownOpen(!isExamDropdownOpen)}>
                       <span>
                         {currentUser?.role === 'parent'
                           ? 'My Child'
@@ -941,14 +962,14 @@ export const ConnectAIAssistant: React.FC = () => {
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${isExamDropdownOpen ? 'rotate-180' : ''}`}
                       />
-                    </button>
+                    </Button>
 
                     {/* Role Dropdown Menu & Test History */}
                     {isExamDropdownOpen && (
-                      <div className="absolute left-0 top-full mt-2 w-72 sm:w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 p-3 z-50 animate-fadeIn space-y-3">
+                      <div className="absolute left-0 top-full mt-2 w-72 sm:w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 text-slate-100 p-3 z-50 animate-fadeIn space-y-3">
                         <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
-                            <Award className="w-4 h-4 text-cyan-600" />
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-100 dark:text-white">
+                            <Award className="w-4 h-4 text-cyan-300" />
                             <span>
                               {currentUser?.role === 'parent'
                                 ? "Child's Test Performance & Growth"
@@ -959,7 +980,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                     : 'Attempted Tests & Mistake Help'}
                             </span>
                           </div>
-                          <span className="text-[10px] bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 px-2 py-0.5 rounded-full font-mono font-semibold">
+                          <span className="text-[10px] bg-cyan-100 dark:bg-cyan-950/60 text-cyan-300 px-2 py-0.5 rounded-full font-mono font-semibold">
                             {attemptsForDisplay.length} Tests
                           </span>
                         </div>
@@ -984,27 +1005,27 @@ export const ConnectAIAssistant: React.FC = () => {
                                   className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-cyan-50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 cursor-pointer transition group"
                                 >
                                   <div className="flex items-center justify-between text-xs">
-                                    <span className="font-semibold text-slate-900 dark:text-white truncate max-w-[170px]">
+                                    <span className="font-semibold text-slate-100 dark:text-white truncate max-w-[170px]">
                                       {att.testTitle || 'Full Mock Test'}
                                     </span>
-                                    <span className="font-bold text-cyan-600 dark:text-cyan-400">
+                                    <span className="font-bold text-cyan-300">
                                       {att.score} pts
                                     </span>
                                   </div>
 
-                                  <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                                  <div className="flex items-center justify-between text-[11px] text-slate-400 mt-1.5">
                                     <div className="flex items-center gap-2">
-                                      <span className="flex items-center gap-0.5 text-emerald-600 dark:text-emerald-400">
+                                      <span className="flex items-center gap-0.5 text-emerald-300">
                                         <CheckCircle2 className="w-3 h-3" />{' '}
                                         {correct}
                                       </span>
-                                      <span className="flex items-center gap-0.5 text-rose-500">
+                                      <span className="flex items-center gap-0.5 text-rose-300">
                                         <XCircle className="w-3 h-3" />{' '}
                                         {incorrect}
                                       </span>
                                       <span>• {accuracy}%</span>
                                     </div>
-                                    <span className="text-cyan-600 dark:text-cyan-400 font-medium group-hover:underline flex items-center gap-0.5 text-[10px]">
+                                    <span className="text-cyan-300 font-medium group-hover:underline flex items-center gap-0.5 text-[10px]">
                                       Analyze{' '}
                                       <ChevronRight className="w-2.5 h-2.5" />
                                     </span>
@@ -1013,9 +1034,9 @@ export const ConnectAIAssistant: React.FC = () => {
                               );
                             })
                           ) : (
-                            <div className="p-4 text-center text-xs text-slate-500 dark:text-slate-400">
+                            <div className="p-4 text-center text-xs text-slate-400">
                               <p>No tests attempted yet.</p>
-                              <p className="text-[10px] mt-1 text-cyan-600 dark:text-cyan-400">
+                              <p className="text-[10px] mt-1 text-cyan-300">
                                 {currentUser?.role === 'parent'
                                   ? 'Your child has not taken any tests recently.'
                                   : 'Take a mock test in CBT Engine to get automated mistake analysis!'}
@@ -1033,9 +1054,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           </span>
                           <div className="grid grid-cols-2 gap-1.5">
                             {availableExams.slice(0, 6).map((exam) => (
-                              <button
-                                key={exam}
-                                onClick={() => {
+                              <Chip key={exam} onClick={() => {
                                   setCurrentExam(exam);
                                   // H15: the old "Child's Target Exam" label promised the child's
                                   // profile changes; it only re-labelled the parent's own screen.
@@ -1066,14 +1085,10 @@ export const ConnectAIAssistant: React.FC = () => {
                                   }
                                   setIsExamDropdownOpen(false);
                                 }}
-                                className={`text-[11px] px-2 py-1 rounded-lg text-left truncate transition ${
-                                  currentExam === exam
-                                    ? 'bg-cyan-600 text-white font-bold'
-                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
-                                }`}
-                              >
+                                selected={currentExam === exam}
+                                className="text-left">
                                 {exam}
-                              </button>
+                              </Chip>
                             ))}
                           </div>
                           {currentUser?.role === 'parent' && (
@@ -1101,17 +1116,12 @@ export const ConnectAIAssistant: React.FC = () => {
 
                   {/* Right: Search + Calendar with Red Dot + Close */}
                   <div className="flex items-center gap-1.5">
-                    <button
-                      onClick={() => setIsSearchOpen(!isSearchOpen)}
-                      className="p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
-                      title="Search doubts"
-                    >
+                    <button type="button" data-glyph-cell="" onClick={() => setIsSearchOpen(!isSearchOpen)} title="Search doubts" aria-label="Search doubts" className={AI_GLASS_ICON}>
                       <Search className="w-4 h-4" />
                     </button>
 
                     <div className="relative">
-                      <button
-                        onClick={() => {
+                      <button type="button" data-glyph-cell="" onClick={() => {
                           if (currentUser?.role === 'parent') {
                             // M1: there is no calendar/schedule data source, so the old prompt
                             // ("what is the calendar") could only invite invention — ask for
@@ -1129,8 +1139,9 @@ export const ConnectAIAssistant: React.FC = () => {
                             );
                           }
                         }}
-                        className="p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
                         title="Daily Study Calendar"
+                        aria-label="Daily Study Calendar"
+                        className={AI_GLASS_ICON}
                       >
                         <Calendar className="w-4 h-4" />
                       </button>
@@ -1139,13 +1150,9 @@ export const ConnectAIAssistant: React.FC = () => {
                     </div>
 
                     {/* Expand / Minimize Width Toggle (desktop) */}
-                    <button
-                      onClick={() => setIsExpandedWidth(!isExpandedWidth)}
-                      className="hidden sm:flex p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
-                      title={
+                    <button type="button" data-glyph-cell="" onClick={() => setIsExpandedWidth(!isExpandedWidth)} title={
                         isExpandedWidth ? 'Standard width' : 'Expand width'
-                      }
-                    >
+                      } aria-label={isExpandedWidth ? 'Standard width' : 'Expand width'} className={AI_GLASS_ICON}>
                       {isExpandedWidth ? (
                         <Minimize2 className="w-4 h-4" />
                       ) : (
@@ -1153,11 +1160,7 @@ export const ConnectAIAssistant: React.FC = () => {
                       )}
                     </button>
 
-                    <button
-                      onClick={() => setIsAIAssistantOpen(false)}
-                      className="p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95 ml-0.5"
-                      title="Close"
-                    >
+                    <button type="button" data-glyph-cell="" onClick={() => setIsAIAssistantOpen(false)} title="Close" aria-label="Close" className={AI_GLASS_ICON}>
                       <X className="w-4 h-4" />
                     </button>
                   </div>
@@ -1184,12 +1187,12 @@ export const ConnectAIAssistant: React.FC = () => {
                 )}
 
                 {/* HERO WHITE CARD: Role-aware Greeting + "+ Start Chat" + Mascot */}
-                <div className="mt-4 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-xl text-slate-800 dark:text-white flex items-center justify-between relative overflow-hidden border border-slate-100/50 dark:border-slate-800">
+                <div className="mt-4 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-xl text-slate-100 dark:text-white flex items-center justify-between relative overflow-hidden border border-slate-100/50 dark:border-slate-800">
                   <div className="space-y-3 z-10">
                     <div>
-                      <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
+                      <h2 className="text-base sm:text-lg font-bold text-slate-100 dark:text-white">
                         {getGreeting()},{' '}
-                        <span className="text-cyan-500 font-extrabold">
+                        <span className="text-cyan-300 font-extrabold">
                           {currentUser?.name
                             ? currentUser.name.split(' ')[0]
                             : currentUser?.role === 'parent'
@@ -1199,7 +1202,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 : 'Aspirant'}
                         </span>
                       </h2>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-[11px] text-slate-400 mt-0.5">
                         {currentUser?.role === 'parent'
                           ? `Tracking ${childDisplayName}'s preparation for ${currentExam}`
                           : currentUser?.role === 'teacher'
@@ -1212,8 +1215,7 @@ export const ConnectAIAssistant: React.FC = () => {
                       </p>
                     </div>
 
-                    <button
-                      onClick={() => {
+                    <Button variant="primary" onClick={() => {
                         setIsFullChatView(true);
                         if (visibleMessages.length === 0) {
                           if (currentUser?.role === 'parent') {
@@ -1234,9 +1236,7 @@ export const ConnectAIAssistant: React.FC = () => {
                             );
                           }
                         }
-                      }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#35b8cf] hover:bg-[#2aa3b9] text-white text-xs font-bold shadow-md shadow-cyan-500/30 transition active:scale-95 cursor-pointer"
-                    >
+                      }}>
                       <Plus className="w-4 h-4 stroke-[3]" />
                       <span>
                         {currentUser?.role === 'parent'
@@ -1247,7 +1247,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               ? 'Open Admin AI'
                               : 'Start Chat'}
                       </span>
-                    </button>
+                    </Button>
                   </div>
 
                   {/* Illustrated Mascot */}
@@ -1425,23 +1425,19 @@ export const ConnectAIAssistant: React.FC = () => {
               </div>
             ) : (
               /* CLEAN DEDICATED TOP BAR DURING ACTIVE CHAT SESSION (MAX SPACE FOR CHAT) */
-              <div className="bg-gradient-to-r from-[#168a9f] via-[#20a3ba] to-[#168a9f] text-white p-3.5 px-4 flex items-center justify-between shadow-md shrink-0">
+              <div className="bg-gradient-to-r from-cyan-700 via-cyan-600 to-cyan-700 text-white p-3.5 px-4 flex items-center justify-between shadow-md shrink-0">
                 <div className="flex items-center gap-3">
-                  <button
-                    onClick={() => setIsFullChatView(false)}
-                    className="p-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95 flex items-center gap-1 text-xs font-semibold"
-                    title="Back to Hub"
-                  >
+                  <Button variant="ghost" onClick={() => setIsFullChatView(false)} title="Back to Hub">
                     <ArrowLeft className="w-4 h-4" />
                     <span className="hidden sm:inline">Hub</span>
-                  </button>
+                  </Button>
 
                   <div className="flex items-center gap-2">
                     <div className="relative">
                       <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
                         <Bot className="w-4 h-4 text-amber-300" />
                       </div>
-                      <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#168a9f]" />
+                      <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-cyan-700" />
                     </div>
 
                     <div>
@@ -1455,7 +1451,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 ? 'Institutional AI'
                                 : 'AI Mentor'}
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.2 bg-black/25 rounded-full font-mono text-cyan-200">
+                        <span className="text-[10px] px-1.5 py-0.2 bg-black/25 rounded-full font-mono text-cyan-300">
                           {currentUser?.role === 'parent'
                             ? `Child: ${childDisplayName}`
                             : currentUser?.role === 'teacher'
@@ -1478,11 +1474,7 @@ export const ConnectAIAssistant: React.FC = () => {
 
                 <div className="flex items-center gap-1.5">
                   {/* Expand / Minimize Width Toggle (desktop) */}
-                  <button
-                    onClick={() => setIsExpandedWidth(!isExpandedWidth)}
-                    className="hidden sm:flex p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
-                    title={isExpandedWidth ? 'Standard width' : 'Expand width'}
-                  >
+                  <button type="button" data-glyph-cell="" onClick={() => setIsExpandedWidth(!isExpandedWidth)} title={isExpandedWidth ? 'Standard width' : 'Expand width'} aria-label={isExpandedWidth ? 'Standard width' : 'Expand width'} className={AI_GLASS_ICON}>
                     {isExpandedWidth ? (
                       <Minimize2 className="w-3.5 h-3.5" />
                     ) : (
@@ -1490,42 +1482,28 @@ export const ConnectAIAssistant: React.FC = () => {
                     )}
                   </button>
 
-                  <button
-                    onClick={startNewTopic}
-                    className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition active:scale-95"
-                    title="New topic (hide earlier turns, keep them in memory)"
-                  >
+                  <button type="button" data-glyph-cell="" onClick={startNewTopic} title="New topic (hide earlier turns, keep them in memory)" aria-label="New topic" className={AI_GLASS_ICON}>
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
 
                   {/* Real "clear history": deletes the stored AI conversation. */}
-                  <button
-                    onClick={handleClearHistory}
-                    disabled={aiMessages.length <= 1}
-                    className={`p-2 rounded-full transition active:scale-95 disabled:opacity-40 ${
-                      confirmClear
-                        ? 'bg-rose-500 text-white'
-                        : 'bg-white/20 hover:bg-rose-500/60 text-white'
-                    }`}
-                    title={
+                  <button type="button" data-glyph-cell="" onClick={handleClearHistory} disabled={aiMessages.length <= 1} title={
                       confirmClear
                         ? 'Click again to permanently erase the stored AI history'
                         : 'Clear stored AI history'
-                    }
-                    aria-label={
+                    } aria-label={
                       confirmClear
                         ? 'Confirm clearing AI history'
                         : 'Clear AI history'
                     }
+                    className={`${AI_GLASS_ICON_STATE} ${
+                      confirmClear ? 'bg-rose-500' : 'bg-white/20 hover:bg-rose-500/60'
+                    }`}
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
 
-                  <button
-                    onClick={() => setIsAIAssistantOpen(false)}
-                    className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition active:scale-95"
-                    title="Close"
-                  >
+                  <button type="button" data-glyph-cell="" onClick={() => setIsAIAssistantOpen(false)} title="Close" aria-label="Close" className={AI_GLASS_ICON}>
                     <X className="w-4 h-4" />
                   </button>
                 </div>
@@ -1571,8 +1549,8 @@ export const ConnectAIAssistant: React.FC = () => {
                             isUser ? 'max-w-[85%]' : 'max-w-[93%] w-full'
                           } ${
                             isUser
-                              ? 'bg-[#20a3ba] text-white rounded-tr-none shadow-cyan-600/20'
-                              : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-none'
+                              ? 'bg-cyan-600 text-white rounded-tr-none shadow-cyan-600/20'
+                              : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-100 rounded-tl-none'
                           }`}
                         >
                           {/* Image Attachment inside Bubble if present */}
@@ -1602,7 +1580,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                   📸 {msg.image.fileName || 'Question image'}
                                 </span>
                                 <span
-                                  className="text-[9px] text-cyan-200 underline cursor-pointer hover:text-white"
+                                  className="text-[9px] text-cyan-300 underline cursor-pointer hover:text-white"
                                   onClick={() =>
                                     setSelectedPreviewImage(
                                       msg.image?.previewUrl ||
@@ -1640,8 +1618,8 @@ export const ConnectAIAssistant: React.FC = () => {
                                   'mb-1.5 rounded-md border px-2 py-1 text-[10px] font-semibold ' +
                                   (msg.source === 'fallback' ||
                                   msg.check === 'mismatch'
-                                    ? 'border-rose-400/50 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-                                    : 'border-amber-400/40 bg-amber-400/10 text-amber-700 dark:text-amber-300')
+                                    ? 'border-rose-400/50 bg-rose-500/10 text-rose-300'
+                                    : 'border-amber-400/40 bg-amber-400/10 text-amber-300')
                                 }
                               >
                                 {msg.source === 'fallback'
@@ -1660,7 +1638,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           {!isUser && msg.check === 'agree' && (
                             <div
                               data-ai-note="verified"
-                              className="mb-1.5 flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
+                              className="mb-1.5 flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-[10px] font-semibold text-emerald-300"
                             >
                               ✓ Answer verified: the app re-solved the equation
                               you typed and got the same value
@@ -1675,7 +1653,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           {!isUser && (msg.weakness?.length ?? 0) > 0 && (
                             <div
                               data-ai-weakness
-                              className="mb-1.5 rounded-md border border-violet-400/40 bg-violet-500/10 px-2 py-1 text-[10px] font-semibold text-violet-700 dark:text-violet-300"
+                              className="mb-1.5 rounded-md border border-violet-400/40 bg-violet-500/10 px-2 py-1 text-[10px] font-semibold text-violet-300"
                             >
                               <span className="mr-1">
                                 {msg.weaknessKind === 'pattern'
@@ -1712,17 +1690,14 @@ export const ConnectAIAssistant: React.FC = () => {
                               visibleMessages[visibleMessages.length - 1] && (
                               <div
                                 data-ai-deck-saved
-                                className="mt-1 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300"
+                                className="mt-1 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300"
                               >
                                 <Layers className="w-3.5 h-3.5 shrink-0" />
                                 <span>
                                   {lastImportedDeck.added} cards saved to “
-                                  {lastImportedDeck.title}” in Revision Hub
+                                  {lastImportedDeck.title}” in Mind Map &amp; Flashcards
                                 </span>
-                                <button
-                                  type="button"
-                                  className="ml-auto inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-600/20 px-2 py-0.5 text-[10px] font-bold hover:bg-emerald-600/30"
-                                  onClick={() => {
+                                <Button variant="success" onClick={() => {
                                     try {
                                       sessionStorage.setItem(
                                         'sc_last_ai_deck',
@@ -1731,12 +1706,11 @@ export const ConnectAIAssistant: React.FC = () => {
                                     } catch {
                                       /* ignore */
                                     }
-                                    setCurrentView('revise');
+                                    setCurrentView('mind-maps');
                                     setIsAIAssistantOpen(false);
-                                  }}
-                                >
+                                  }}>
                                   Open deck
-                                </button>
+                                </Button>
                               </div>
                             )}
 
@@ -1752,18 +1726,12 @@ export const ConnectAIAssistant: React.FC = () => {
                                     const resolved = resolveAiAction(act.action, currentUser?.role);
                                     if (!resolved) return null;
                                     return (
-                                      <button
-                                        key={`${msg.id}-${act.action}`}
-                                        type="button"
-                                        data-ai-action={act.action}
-                                        onClick={() =>
+                                      <Chip key={`${msg.id}-${act.action}`} data-ai-action={act.action} onClick={() =>
                                           handleSuggestedAction(resolved)
-                                        }
-                                        className="inline-flex items-center gap-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-bold text-cyan-700 transition hover:bg-cyan-500/25 dark:text-cyan-300"
-                                      >
+                                        }>
                                         <Zap className="w-3 h-3" />
                                         {act.label}
-                                      </button>
+                                      </Chip>
                                     );
                                   })}
                               </div>
@@ -1773,32 +1741,24 @@ export const ConnectAIAssistant: React.FC = () => {
                             <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400">
                               <span className="font-mono">{msg.timestamp}</span>
                               <div className="flex items-center gap-2">
-                                <button
-                                  onClick={() =>
+                                <Button variant="ghost" onClick={() =>
                                     handleSpeakMessage(msg.id, msg.text)
-                                  }
-                                  className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-cyan-600 transition"
-                                  title="Listen with voice"
-                                >
+                                  } title="Listen with voice">
                                   {isSpeaking ? (
-                                    <VolumeX className="w-3.5 h-3.5 text-cyan-600" />
+                                    <VolumeX className="w-3.5 h-3.5 text-cyan-300" />
                                   ) : (
                                     <Volume2 className="w-3.5 h-3.5" />
                                   )}
-                                </button>
-                                <button
-                                  onClick={() =>
+                                </Button>
+                                <Button variant="ghost" onClick={() =>
                                     handleCopyMessage(msg.id, msg.text)
-                                  }
-                                  className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-cyan-600 transition"
-                                  title="Copy text"
-                                >
+                                  } title="Copy text">
                                   {isCopied ? (
-                                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                    <Check className="w-3.5 h-3.5 text-emerald-300" />
                                   ) : (
                                     <Copy className="w-3.5 h-3.5" />
                                   )}
-                                </button>
+                                </Button>
                               </div>
                             </div>
                           )}
@@ -1812,18 +1772,18 @@ export const ConnectAIAssistant: React.FC = () => {
                       <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-cyan-600/30">
                         <Sparkles className="w-4 h-4 animate-spin text-amber-300" />
                       </div>
-                      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-cyan-500/30 dark:border-cyan-500/30 text-slate-700 dark:text-slate-200 space-y-2 shadow-md max-w-[85%]">
+                      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-cyan-500/30 dark:border-cyan-500/30 text-slate-100 space-y-2 shadow-md max-w-[85%]">
                         <div className="flex items-center gap-2">
                           <div className="flex items-center gap-1">
                             <span className="w-2 h-2 rounded-full bg-cyan-500 animate-bounce" />
                             <span className="w-2 h-2 rounded-full bg-indigo-500 animate-bounce delay-150" />
                             <span className="w-2 h-2 rounded-full bg-purple-500 animate-bounce delay-300" />
                           </div>
-                          <span className="font-bold text-xs text-cyan-600 dark:text-cyan-400">
+                          <span className="font-bold text-xs text-cyan-300">
                             Connect AI Mentor Working...
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                        <p className="text-[11px] text-slate-400 leading-relaxed">
                           Scanning your test attempts, diagnosing question
                           traps, and formulating your personalized teacher-level
                           practice plan.
@@ -1839,8 +1799,8 @@ export const ConnectAIAssistant: React.FC = () => {
                 <>
                   {/* RECENT EXAM MISTAKE HELPER CARD (If tests exist) */}
                   {attemptsForDisplay.length > 0 && (
-                    <div className="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-transparent border border-cyan-500/20 text-slate-800 dark:text-slate-100">
-                      <div className="flex items-center justify-between text-xs font-bold text-cyan-700 dark:text-cyan-300 mb-1.5">
+                    <div className="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-transparent border border-cyan-500/20 text-slate-100">
+                      <div className="flex items-center justify-between text-xs font-bold text-cyan-300 mb-1.5">
                         <div className="flex items-center gap-1.5">
                           <TrendingUp className="w-4 h-4" />
                           <span>
@@ -1851,15 +1811,15 @@ export const ConnectAIAssistant: React.FC = () => {
                                 : 'Last Attempted Test Analysis'}
                           </span>
                         </div>
-                        <span className="text-[10px] bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full">
                           Auto-Diagnose
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                      <p className="text-[11px] text-slate-400 leading-snug">
                         {currentUser?.role === 'parent' ? (
                           <>
                             {childDisplayName} recently completed{' '}
-                            <strong className="text-slate-800 dark:text-slate-200">
+                            <strong className="text-slate-100">
                               {attemptsForDisplay[attemptsForDisplay.length - 1]
                                 .testTitle || 'Full Mock Test'}
                             </strong>
@@ -1869,7 +1829,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         ) : currentUser?.role === 'teacher' ? (
                           <>
                             Batch recently attempted{' '}
-                            <strong className="text-slate-800 dark:text-slate-200">
+                            <strong className="text-slate-100">
                               {attemptsForDisplay[attemptsForDisplay.length - 1]
                                 .testTitle || 'Full Mock Test'}
                             </strong>
@@ -1879,7 +1839,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         ) : (
                           <>
                             You recently completed{' '}
-                            <strong className="text-slate-800 dark:text-slate-200">
+                            <strong className="text-slate-100">
                               {attemptsForDisplay[attemptsForDisplay.length - 1]
                                 .testTitle || 'Full Mock Test'}
                             </strong>
@@ -1888,14 +1848,11 @@ export const ConnectAIAssistant: React.FC = () => {
                           </>
                         )}
                       </p>
-                      <button
-                        onClick={() =>
+                      <Button variant="primary" fullWidth onClick={() =>
                           handleAnalyzeAttempt(
                             attemptsForDisplay[attemptsForDisplay.length - 1],
                           )
-                        }
-                        className="mt-2.5 w-full py-1.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95 shadow-sm cursor-pointer"
-                      >
+                        }>
                         <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                         <span>
                           {currentUser?.role === 'parent'
@@ -1904,7 +1861,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               ? 'Diagnose Batch Weaknesses'
                               : 'Diagnose My Mistakes & Improve'}
                         </span>
-                      </button>
+                      </Button>
                     </div>
                   )}
 
@@ -1912,21 +1869,17 @@ export const ConnectAIAssistant: React.FC = () => {
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-2">
                       {/* Cyan bar | */}
-                      <div className="w-1 h-4 bg-[#20a3ba] rounded-full" />
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
+                      <div className="w-1 h-4 bg-cyan-600 rounded-full" />
+                      <h3 className="text-sm font-bold text-slate-100 dark:text-white tracking-tight">
                         Prompt Assist
                       </h3>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
                       {getPromptAssistList().map((prompt, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => handleSendMessage(prompt)}
-                          className="text-[11px] sm:text-xs text-left px-3.5 py-2 rounded-full bg-[#f0f9fb] dark:bg-slate-900 text-[#168a9f] dark:text-cyan-300 hover:bg-[#e0f3f7] dark:hover:bg-slate-800 border border-[#d2eff5] dark:border-slate-800 font-medium transition active:scale-95 cursor-pointer flex items-center gap-1.5 group"
-                        >
+                        <Chip key={idx} onClick={() => handleSendMessage(prompt)}>
                           <span>{prompt}</span>
-                        </button>
+                        </Chip>
                       ))}
                     </div>
                   </div>
@@ -1936,20 +1889,17 @@ export const ConnectAIAssistant: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         {/* Cyan bar | */}
-                        <div className="w-1 h-4 bg-[#20a3ba] rounded-full" />
+                        <div className="w-1 h-4 bg-cyan-600 rounded-full" />
                         <h3 className="text-sm font-bold text-slate-100 tracking-tight">
                           History
                         </h3>
                       </div>
 
                       {visibleMessages.length > 0 && (
-                        <button
-                          onClick={() => setIsFullChatView(true)}
-                          className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-0.5"
-                        >
+                        <Button variant="ghost" onClick={() => setIsFullChatView(true)}>
                           <span>View All</span>
                           <span className="text-sm">→</span>
-                        </button>
+                        </Button>
                       )}
                     </div>
 
@@ -1964,8 +1914,8 @@ export const ConnectAIAssistant: React.FC = () => {
                               className="p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 last:border-none"
                             >
                               <div className="flex items-center gap-2 overflow-hidden">
-                                <MessageSquare className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
-                                <span className="text-xs text-slate-700 dark:text-slate-300 truncate font-medium max-w-[260px]">
+                                <MessageSquare className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+                                <span className="text-xs text-slate-300 truncate font-medium max-w-[260px]">
                                   {plainMath(msg.text)}
                                 </span>
                               </div>
@@ -1976,13 +1926,13 @@ export const ConnectAIAssistant: React.FC = () => {
                           ))}
                         </div>
                       ) : (
-                        <div className="py-4 flex flex-col items-center justify-center space-y-2 text-slate-400 dark:text-slate-500">
+                        <div className="py-4 flex flex-col items-center justify-center space-y-2 text-slate-400">
                           {/* Two speech bubbles icon matching screenshot */}
                           <div className="relative">
-                            <MessageSquare className="w-8 h-8 text-slate-300 dark:text-slate-700" />
-                            <MessageSquare className="w-5 h-5 text-cyan-400 absolute -bottom-1 -right-1" />
+                            <MessageSquare className="w-8 h-8 text-slate-300" />
+                            <MessageSquare className="w-5 h-5 text-cyan-300 absolute -bottom-1 -right-1" />
                           </div>
-                          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                          <p className="text-xs font-medium text-slate-400">
                             No recent chats yet
                           </p>
                         </div>
@@ -1999,14 +1949,9 @@ export const ConnectAIAssistant: React.FC = () => {
               {!isFullChatView && (
                 <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1">
                   {getQuickActions().map((a) => (
-                    <button
-                      key={a.label}
-                      type="button"
-                      onClick={() => handleSendMessage(a.prompt)}
-                      className="shrink-0 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-slate-700 hover:bg-cyan-50 dark:hover:bg-slate-800 transition active:scale-95 cursor-pointer whitespace-nowrap"
-                    >
+                    <Chip key={a.label} onClick={() => handleSendMessage(a.prompt)}>
                       {a.label}
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               )}
@@ -2032,19 +1977,17 @@ export const ConnectAIAssistant: React.FC = () => {
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">
+                    <p className="text-xs font-semibold text-slate-100 truncate">
                       {attachedImage.fileName || 'Question Photo'}
                     </p>
-                    <p className="text-[10px] text-cyan-600 dark:text-cyan-400 font-medium flex items-center gap-1">
-                      <Sparkles className="w-3 h-3 text-cyan-500 animate-pulse" />
+                    <p className="text-[10px] text-cyan-300 font-medium flex items-center gap-1">
+                      <Sparkles className="w-3 h-3 text-cyan-300 animate-pulse" />
                       Multimodal Vision analysis ready
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setAttachedImage(null)}
-                    className="p-1.5 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-400 hover:text-rose-500 transition cursor-pointer"
-                    title="Remove image"
+                  <button type="button" data-glyph-cell="" onClick={() => setAttachedImage(null)} title="Remove image"
+                    aria-label="Remove image"
+                    className={AI_COMPOSER_ICON}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -2053,23 +1996,13 @@ export const ConnectAIAssistant: React.FC = () => {
 
               <div className="bg-white dark:bg-slate-900 rounded-3xl p-1.5 sm:p-2 px-2.5 sm:px-3 shadow-xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-1.5 sm:gap-2">
                 {/* Photo Upload from Gallery / Files */}
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-cyan-50 hover:text-cyan-600 dark:hover:bg-slate-700/80 dark:hover:text-cyan-400 flex items-center justify-center shrink-0 transition active:scale-95 border border-slate-200 dark:border-slate-700 cursor-pointer"
-                  title="Upload Question Photo (Gallery/Files)"
-                >
-                  <ImageIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-cyan-600 dark:text-cyan-400" />
+                <button type="button" data-glyph-cell="" onClick={() => fileInputRef.current?.click()} title="Upload Question Photo (Gallery/Files)" aria-label="Upload a question photo" className={AI_COMPOSER_ICON}>
+                  <ImageIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-cyan-300" />
                 </button>
 
                 {/* Camera Snap directly on mobile / tablet */}
-                <button
-                  type="button"
-                  onClick={() => cameraInputRef.current?.click()}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-cyan-50 hover:text-cyan-600 dark:hover:bg-slate-700/80 dark:hover:text-cyan-400 flex items-center justify-center shrink-0 transition active:scale-95 border border-slate-200 dark:border-slate-700 cursor-pointer"
-                  title="Snap Question with Camera"
-                >
-                  <Camera className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-teal-600 dark:text-teal-400" />
+                <button type="button" data-glyph-cell="" onClick={() => cameraInputRef.current?.click()} title="Snap Question with Camera" aria-label="Snap a question photo" className={AI_COMPOSER_ICON}>
+                  <Camera className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-300" />
                 </button>
 
                 {/* Text Input Field */}
@@ -2097,20 +2030,19 @@ export const ConnectAIAssistant: React.FC = () => {
                     }
                   }}
                   disabled={isLoading}
-                  className="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none px-1 min-w-0"
+                  className="flex-1 bg-transparent text-xs sm:text-sm text-slate-100 placeholder-slate-400 focus:outline-none px-1 min-w-0"
                 />
 
                 {/* Voice Mic Button */}
                 <button
                   type="button"
+                  data-glyph-cell=""
                   onClick={toggleVoiceInput}
-                  className={`p-1.5 sm:p-2 rounded-full transition cursor-pointer ${
-                    isListening
-                      ? 'bg-rose-500 text-white animate-pulse'
-                      : 'text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400'
-                  }`}
                   title={isListening ? 'Listening... Speak now' : 'Voice Input'}
                   aria-label={isListening ? 'Stop listening' : 'Start voice input'}
+                  className={`${AI_VOICE_ICON} ${
+                    isListening ? 'bg-rose-500 text-white animate-pulse motion-reduce:animate-none' : ''
+                  }`}
                 >
                   {isListening ? (
                     <MicOff className="w-4 h-4" />
@@ -2120,23 +2052,16 @@ export const ConnectAIAssistant: React.FC = () => {
                 </button>
 
                 {/* Circular Up Arrow Send Button (↑) */}
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage()}
-                  disabled={
+                <button type="button" data-glyph-cell="" onClick={() => handleSendMessage()} disabled={
                     (!inputMessage.trim() && !attachedImage) || isLoading
-                  }
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#35b8cf] hover:bg-[#2aa3b9] disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 text-white flex items-center justify-center shrink-0 shadow-md shadow-cyan-500/30 transition active:scale-95 disabled:shadow-none cursor-pointer"
-                  title="Send"
-                  aria-label="Send message"
-                >
+                  } title="Send" aria-label="Send message" className={AI_SEND_ICON}>
                   <ArrowUp className="w-4 h-4 stroke-[2.5]" />
                 </button>
               </div>
 
               {/* Fast Response Indicator */}
-              <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500">
-                <Zap className="w-3 h-3 text-amber-400 fill-amber-400" />
+              <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400">
+                <Zap className="w-3 h-3 text-amber-300 fill-amber-400" />
                 <span>
                   Ultra-Fast AI · Multi-modal Image &amp; Voice Enabled
                 </span>

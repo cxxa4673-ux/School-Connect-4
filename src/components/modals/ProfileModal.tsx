@@ -1,5 +1,7 @@
 import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { AccessibleDialog } from '../ui/AccessibleDialog';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import {
   getWriteStatus,
@@ -22,12 +24,15 @@ import { getStorageMode } from '../../lib/config';
 import { todaysGoals } from '../../lib/dailyGoals';
 import { validatePassword } from '../../lib/validate';
 import { normalizePhoneE164 } from '../../lib/phoneE164';
+import { isDemoUser } from '../../lib/userScope';
+import { INITIAL_PROFILES, INITIAL_INSTITUTION } from '../../data/mockData';
 import type {
   ExamType,
   Institution,
   ParentRelationship,
   SubjectName,
   UserProfile,
+  UserRole,
 } from '../../types';
 import {
   User,
@@ -53,6 +58,7 @@ import {
   Star,
   LogOut,
   Sparkles,
+  ChevronRight,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { uploadImageFile } from '../../services/uploadService';
@@ -95,7 +101,7 @@ const INSTITUTION_TYPES: Institution['type'][] = [
 /** `SC-INS-1234` — the shape every institution ID is issued in. */
 
 const labelCls =
-  'block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1';
+  'block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1';
 const inputCls =
   'w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';
 
@@ -104,6 +110,7 @@ export const ProfileModal: React.FC = () => {
     isProfileModalOpen,
     setIsProfileModalOpen,
     currentUser,
+    switchRole,
     updateUserProfile,
     institution,
     updateInstitution,
@@ -428,6 +435,19 @@ export const ProfileModal: React.FC = () => {
     }
   };
 
+  const handleRoleSwitch = (targetRole: UserRole) => {
+    if (targetRole === currentUser.role) return;
+    switchRole(targetRole);
+    if (INITIAL_PROFILES[targetRole]) {
+      setDraft(INITIAL_PROFILES[targetRole]);
+      if (targetRole === 'institution_admin') {
+        setInstDraft(INITIAL_INSTITUTION);
+      }
+    }
+    setIsEditing(false);
+    setEditError(null);
+  };
+
   const toggleSubject = (subject: SubjectName) => {
     const current = draft.subjects || (draft.subject ? [draft.subject] : []);
     const next = current.includes(subject)
@@ -743,13 +763,12 @@ export const ProfileModal: React.FC = () => {
               My School-Connect Profile
             </h2>
           </div>
-          <button
+          <Button variant="ghost"
             onClick={() => setIsProfileModalOpen(false)}
-            className="p-1 rounded-lg text-slate-400 hover:text-white"
             aria-label="Close profile"
           >
             <X className="w-5 h-5" />
-          </button>
+          </Button>
         </div>
 
         {/* User Card */}
@@ -769,32 +788,138 @@ export const ProfileModal: React.FC = () => {
             {currentUser.email ? (
               <a
                 href={`mailto:${currentUser.email}`}
-                className="text-[11px] text-slate-400 font-mono truncate block hover:text-cyan-300 transition"
+                className="text-xs text-slate-400 font-mono truncate block hover:text-cyan-300 transition"
                 title={`Email ${currentUser.email}`}
               >
                 {currentUser.email}
               </a>
             ) : (
-              <span className="text-[11px] text-slate-500 font-mono truncate block">
+              <span className="text-xs text-slate-500 font-mono truncate block">
                 No email added
               </span>
             )}
           </div>
           {!isEditing && (
-            <button
+            <Button variant="primary"
               type="button"
               onClick={() => setIsEditing(true)}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold transition shrink-0"
+              className="shrink-0"
             >
               <Pencil className="w-3 h-3" />
               Edit
-            </button>
+            </Button>
           )}
         </div>
 
+        {/* Demo Mode Role Switcher Bar (Gated exclusively to demo sessions so real users never see it) */}
+        {canSwitchRoles() && isDemoUser(currentUser) && (
+          <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Switch Role / Preview Persona</span>
+              </span>
+              <span className="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-semibold border border-blue-500/30">
+                Demo Mode
+              </span>
+            </div>
+            <p className="text-xs text-slate-400 leading-snug">
+              Tap any role to immediately switch your active profile and inspect its portal:
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
+              {[
+                {
+                  id: 'student' as UserRole,
+                  label: 'Student',
+                  name: 'Aarav',
+                  icon: GraduationCap,
+                  color: 'text-cyan-400',
+                  activeClass: 'border-cyan-500 bg-cyan-950/40 text-cyan-200 ring-1 ring-cyan-500/50 shadow-sm shadow-cyan-500/20',
+                  badgeBg: 'bg-cyan-500/20 text-cyan-300',
+                },
+                {
+                  id: 'parent' as UserRole,
+                  label: 'Parent',
+                  name: 'Rajesh',
+                  icon: Users,
+                  color: 'text-emerald-400',
+                  activeClass: 'border-emerald-500 bg-emerald-950/40 text-emerald-200 ring-1 ring-emerald-500/50 shadow-sm shadow-emerald-500/20',
+                  badgeBg: 'bg-emerald-500/20 text-emerald-300',
+                },
+                {
+                  id: 'teacher' as UserRole,
+                  label: 'Teacher',
+                  name: 'Dr. Rao',
+                  icon: BookOpen,
+                  color: 'text-purple-400',
+                  // Audit #1: `text-purple-200` existed only here; the ramp's purple step is
+                  // `purple-300` (still ~9:1 on the purple-950 tint).
+                  activeClass: 'border-purple-500 bg-purple-950/40 text-purple-300 ring-1 ring-purple-500/50 shadow-sm shadow-purple-500/20',
+                  badgeBg: 'bg-purple-500/20 text-purple-300',
+                },
+                {
+                  id: 'institution_admin' as UserRole,
+                  label: 'Admin',
+                  name: 'Dir. Verma',
+                  icon: Building2,
+                  color: 'text-amber-400',
+                  activeClass: 'border-amber-500 bg-amber-950/40 text-amber-200 ring-1 ring-amber-500/50 shadow-sm shadow-amber-500/20',
+                  badgeBg: 'bg-amber-500/20 text-amber-300',
+                },
+              ].map((r) => {
+                const Icon = r.icon;
+                const isSelected = currentUser.role === r.id;
+                return (
+                  <Button
+                    key={r.id}
+                    variant={isSelected ? 'primary' : 'ghost'}
+                    fullWidth
+                    onClick={() => handleRoleSwitch(r.id)}
+                    className="flex-col items-start justify-between gap-1 text-left"
+                    aria-pressed={isSelected}
+                    title={`Switch to ${r.label} Persona (${r.name})`}
+                    aria-label={`Switch to ${r.label} persona`}
+                  >
+                    <div className="flex items-center justify-between w-full">
+                      <Icon className={`w-4 h-4 ${isSelected ? r.color : 'text-slate-400'}`} />
+                      {isSelected ? (
+                        <span className={`text-xs font-bold px-1.5 py-0.2 rounded ${r.badgeBg}`}>
+                          Active
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-xs font-bold block truncate text-white">{r.label}</span>
+                      <span className="text-xs text-slate-400 truncate block">{r.name}</span>
+                    </div>
+                  </Button>
+                );
+              })}
+            </div>
+
+            {/* Platform Admin Console Quick Link */}
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs text-slate-300">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span className="font-semibold text-emerald-300">Platform Admin Panel</span>
+              </div>
+              <Button variant="ghost"
+                type="button"
+                onClick={() => {
+                  setIsProfileModalOpen(false);
+                  setCurrentView('admin-console');
+                }}
+              >
+                <span className="text-emerald-300">Open Admin Console</span>
+                <ChevronRight className="w-3 h-3" />
+              </Button>
+            </div>
+          </div>
+        )}
+
         {/* Unique School-Connect ID Display & Copy */}
         <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/40 space-y-1.5">
-          <span className="text-[10px] font-bold text-blue-300 uppercase tracking-wider block">
+          <span className="text-xs font-bold text-blue-300 uppercase tracking-wider block">
             Your Unique School-Connect ID
             {role === 'parent'
               ? ' (linking uses your CHILD’s Student ID, not this one)'
@@ -807,9 +932,8 @@ export const ProfileModal: React.FC = () => {
             <span className="font-mono font-bold text-sm text-emerald-400 tracking-wider">
               {currentUser.schoolConnectId}
             </span>
-            <button
+            <Button variant="primary"
               onClick={handleCopyId}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold transition"
             >
               {copied ? (
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -817,7 +941,7 @@ export const ProfileModal: React.FC = () => {
                 <Copy className="w-3.5 h-3.5" />
               )}
               <span>{copied ? 'Copied!' : 'Copy ID'}</span>
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -860,7 +984,7 @@ export const ProfileModal: React.FC = () => {
               say why, which reads as an oversight rather than a decision. State
               the reason, and point at what this section does allow. */}
           {currentUser.email && !linkKind && (
-            <p className="text-[10px] text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed">
               Your email is your sign-in identifier, so it cannot be edited
               here. A mobile number or an email you have not added yet can be
               linked below and verified with a 6-digit code.
@@ -868,7 +992,7 @@ export const ProfileModal: React.FC = () => {
           )}
 
           {linkOk && (
-            <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-[11px] flex items-center gap-2">
+            <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
               {linkOk}
             </div>
@@ -877,24 +1001,22 @@ export const ProfileModal: React.FC = () => {
           {!linkKind && (
             <div className="flex flex-wrap gap-2">
               {!currentUser.email && (
-                <button
+                <Button variant="secondary"
                   type="button"
                   onClick={() => startLink('email')}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold transition"
                 >
                   <Mail className="w-3.5 h-3.5 text-blue-400" />
                   Add email address
-                </button>
+                </Button>
               )}
               {!currentUser.phone && (
-                <button
+                <Button variant="secondary"
                   type="button"
                   onClick={() => startLink('phone')}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold transition"
                 >
                   <Smartphone className="w-3.5 h-3.5 text-cyan-400" />
                   Add mobile number
-                </button>
+                </Button>
               )}
             </div>
           )}
@@ -902,20 +1024,21 @@ export const ProfileModal: React.FC = () => {
           {linkKind && (
             <div className="space-y-2">
               {linkDev && linkStage === 'code' && (
-                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-[11px] flex items-center justify-between gap-2">
+                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
                   <span>
                     {isDevPanelEnabled()
                       ? `Demo inbox — no real ${linkKind === 'email' ? 'email' : 'SMS'} is sent. Your code:`
                       : 'Your verification code:'}
                   </span>
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     title="Tap to fill the code"
+                    aria-label="Fill the verification code"
                     onClick={() => setLinkCode(linkDev)}
-                    className="font-mono tracking-[0.3em] text-sm font-bold text-amber-100 hover:text-white shrink-0"
+                    className="tracking-[0.3em] shrink-0"
                   >
                     {linkDev}
-                  </button>
+                  </Button>
                 </div>
               )}
 
@@ -937,14 +1060,14 @@ export const ProfileModal: React.FC = () => {
                     onChange={(e) => setLinkValue(e.target.value)}
                     className={inputCls}
                   />
-                  <button
+                  <Button variant="primary"
                     type="button"
                     onClick={sendLink}
                     disabled={linkBusy || !linkValue.trim()}
-                    className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold transition disabled:opacity-60 shrink-0"
+                    className="shrink-0"
                   >
                     Send code
-                  </button>
+                  </Button>
                 </div>
               ) : (
                 <div className="flex gap-2">
@@ -960,28 +1083,27 @@ export const ProfileModal: React.FC = () => {
                     }
                     className={`${inputCls} font-mono tracking-[0.3em] text-center`}
                   />
-                  <button
+                  <Button variant="primary"
                     type="button"
                     onClick={confirmLink}
                     disabled={linkBusy || linkCode.length !== 6}
-                    className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold transition disabled:opacity-60 shrink-0"
+                    className="shrink-0"
                   >
                     Confirm
-                  </button>
+                  </Button>
                 </div>
               )}
 
               {linkErr && (
-                <p className="text-[11px] text-rose-300">{linkErr}</p>
+                <p className="text-xs text-rose-300">{linkErr}</p>
               )}
 
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setLinkKind('')}
-                className="text-[11px] text-slate-500 hover:text-slate-300 transition"
               >
                 Cancel
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -1006,16 +1128,15 @@ export const ProfileModal: React.FC = () => {
               <p>{saveMessage}</p>
               {getStorageMode() === 'supabase' &&
                 statuses.includes('error') && (
-                  <button
+                  <Button variant="secondary"
                     type="button"
                     onClick={() => {
                       updateUserProfile({});
                       if (savedInstitution) updateInstitution({});
                     }}
-                    className="px-3 py-1.5 rounded bg-slate-800 text-blue-300"
                   >
                     Retry cloud sync
-                  </button>
+                  </Button>
                 )}
             </div>
           )}
@@ -1136,7 +1257,7 @@ export const ProfileModal: React.FC = () => {
               <div className="mt-3 space-y-3">
                 {role === 'student' && (
                   <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
                       Academic Snapshot
                     </h4>
                     <div className="grid grid-cols-3 gap-2 text-center">
@@ -1146,7 +1267,7 @@ export const ProfileModal: React.FC = () => {
                             ? '—'
                             : `${academics.accuracy}%`}
                         </div>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-xs text-slate-500">
                           Accuracy
                         </div>
                       </div>
@@ -1154,7 +1275,7 @@ export const ProfileModal: React.FC = () => {
                         <div className="text-lg font-bold text-white">
                           {academics.testsTaken}
                         </div>
-                        <div className="text-[10px] text-slate-500">Tests</div>
+                        <div className="text-xs text-slate-500">Tests</div>
                       </div>
                       <div className="rounded-lg bg-slate-950/60 py-2">
                         <div className="text-lg font-bold text-white">
@@ -1162,12 +1283,12 @@ export const ProfileModal: React.FC = () => {
                             ? '—'
                             : academics.bestPercentile}
                         </div>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-xs text-slate-500">
                           Best %ile
                         </div>
                       </div>
                     </div>
-                    <p className="mt-2 text-[10px] text-slate-500">
+                    <p className="mt-2 text-xs text-slate-500">
                       Computed from your own attempts — nothing here is seeded
                       or shared.
                     </p>
@@ -1176,7 +1297,7 @@ export const ProfileModal: React.FC = () => {
 
                 {role === 'student' && (
                   <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
                       Today&apos;s Goals
                     </h4>
                     {goalsToday.length === 0 ? (
@@ -1206,7 +1327,7 @@ export const ProfileModal: React.FC = () => {
                             </span>
                           </div>
                         ))}
-                        <p className="pt-1 text-[10px] text-slate-500">
+                        <p className="pt-1 text-xs text-slate-500">
                           {goalsToday.filter((g) => g.isDone).length}/
                           {goalsToday.length} done today
                         </p>
@@ -1217,7 +1338,7 @@ export const ProfileModal: React.FC = () => {
 
                 {isParent && (
                   <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
                       Linked Children
                     </h4>
                     {!currentUser.linkedChildIds?.length ? (
@@ -1226,16 +1347,16 @@ export const ProfileModal: React.FC = () => {
                           No linked children yet. Send a request with the
                           child&apos;s School-Connect ID.
                         </p>
-                        <button
+                        <Button variant="success"
                           type="button"
                           onClick={() => {
                             setIsProfileModalOpen(false);
                             setCurrentView('parent-link');
                           }}
-                          className="shrink-0 rounded-md border border-emerald-500/40 px-2 py-1 text-[10px] font-semibold text-emerald-300 hover:bg-emerald-500/10"
+                          className="shrink-0"
                         >
                           Link a child
-                        </button>
+                        </Button>
                       </div>
                     ) : (
                       <div className="space-y-2">
@@ -1248,20 +1369,20 @@ export const ProfileModal: React.FC = () => {
                               <div className="truncate text-xs font-semibold text-white">
                                 {childNameFor(childId)}
                               </div>
-                              <div className="truncate text-[10px] text-slate-500 font-mono">
+                              <div className="truncate text-xs text-slate-500 font-mono">
                                 {childId}
                               </div>
                             </div>
-                            <button
+                            <Button variant="primary"
                               type="button"
                               onClick={() => {
                                 setIsProfileModalOpen(false);
                                 setCurrentView('parent-reports');
                               }}
-                              className="shrink-0 rounded-md border border-blue-500/40 px-2 py-1 text-[10px] font-semibold text-blue-300 hover:bg-blue-500/10"
+                              className="shrink-0"
                             >
                               View Full Report
-                            </button>
+                            </Button>
                           </div>
                         ))}
                       </div>
@@ -1271,7 +1392,7 @@ export const ProfileModal: React.FC = () => {
 
                 {isTeacher && (
                   <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
                       Affiliation &amp; Marketplace
                     </h4>
                     <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
@@ -1310,7 +1431,7 @@ export const ProfileModal: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-2 mt-1">
                     <label
                       htmlFor="profile-avatar-file"
-                      className={`px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold transition cursor-pointer ${uploadBusy === 'avatar' ? 'opacity-50 pointer-events-none' : ''}`}
+                      className={`px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer ${uploadBusy === 'avatar' ? 'opacity-50 pointer-events-none' : ''}`}
                     >
                       {uploadBusy === 'avatar'
                         ? 'Uploading…'
@@ -1330,26 +1451,25 @@ export const ProfileModal: React.FC = () => {
                       />
                     </label>
                     {draft.avatar ? (
-                      <button
+                      <Button variant="ghost"
                         type="button"
                         onClick={() => {
                           set('avatar', '');
                           setAvatarMsg(null);
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-rose-300 text-[11px] font-semibold transition"
                       >
                         Remove
-                      </button>
+                      </Button>
                     ) : null}
                   </div>
                   {avatarMsg && (
                     <p
-                      className={`text-[11px] mt-1 ${avatarMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}
+                      className={`text-xs mt-1 ${avatarMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}
                     >
                       {avatarMsg.text}
                     </p>
                   )}
-                  <p className="text-[10px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     PNG, JPG or WEBP up to 2 MB. Stored on your account, visible
                     to the people you share it with.
                   </p>
@@ -1390,7 +1510,7 @@ export const ProfileModal: React.FC = () => {
                     }}
                   />
                   {phoneError && (
-                    <p className="text-rose-400 text-[11px] mt-1" role="alert">
+                    <p className="text-rose-400 text-xs mt-1" role="alert">
                       {phoneError}
                     </p>
                   )}
@@ -1585,7 +1705,7 @@ export const ProfileModal: React.FC = () => {
                           >
                             <span className="text-slate-400">
                               {text}{' '}
-                              <span className="text-[10px]">(coming soon)</span>
+                              <span className="text-xs">(coming soon)</span>
                             </span>
                             <input
                               type="checkbox"
@@ -1645,7 +1765,7 @@ export const ProfileModal: React.FC = () => {
                       >
                         <span className="text-slate-400">
                           Low attendance alert{' '}
-                          <span className="text-[10px]">(coming soon)</span>
+                          <span className="text-xs">(coming soon)</span>
                         </span>
                         <input
                           type="checkbox"
@@ -1671,18 +1791,9 @@ export const ProfileModal: React.FC = () => {
                           (draft.subject ? [draft.subject] : [])
                         ).includes(s);
                         return (
-                          <button
-                            key={s}
-                            type="button"
-                            onClick={() => toggleSubject(s)}
-                            className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition ${
-                              active
-                                ? 'bg-violet-600 border-violet-500 text-white'
-                                : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500'
-                            }`}
-                          >
+                          <Chip key={s} selected={active} onClick={() => toggleSubject(s)}>
                             {s}
-                          </button>
+                          </Chip>
                         );
                       })}
                     </div>
@@ -1757,7 +1868,7 @@ export const ProfileModal: React.FC = () => {
                       onChange={(e) => set('availability', e.target.value)}
                       placeholder="e.g. Mon–Fri, 5:00–7:00 PM"
                     />
-                    <p className="mt-1 text-[10px] text-slate-500">
+                    <p className="mt-1 text-xs text-slate-500">
                       Shown to students so they know when to raise a doubt.
                     </p>
                   </div>
@@ -1786,7 +1897,7 @@ export const ProfileModal: React.FC = () => {
                   </div>
 
                   <div className="pt-1 border-t border-slate-800">
-                    <span className="text-[10px] font-bold text-amber-300 uppercase tracking-wider block mb-2">
+                    <span className="text-xs font-bold text-amber-300 uppercase tracking-wider block mb-2">
                       Institution Record
                     </span>
                     <div className="grid grid-cols-2 gap-3">
@@ -1847,7 +1958,7 @@ export const ProfileModal: React.FC = () => {
                           aria-readonly="true"
                           title="Issued by School-Connect — share this code with your students and parents."
                         />
-                        <p className="text-[10px] text-slate-500 mt-1">
+                        <p className="text-xs text-slate-500 mt-1">
                           Issued automatically. Share this code with students so
                           they can link their account.
                         </p>
@@ -1885,7 +1996,7 @@ export const ProfileModal: React.FC = () => {
                               admin with a logo on disk could never use it. */}
                           <label
                             htmlFor="profile-logo-file"
-                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
                           >
                             {uploadBusy === 'logo'
                               ? 'Uploading…'
@@ -1926,7 +2037,7 @@ export const ProfileModal: React.FC = () => {
                         <div className="mt-1.5 flex items-center gap-2">
                           <label
                             htmlFor="profile-banner-file"
-                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
                           >
                             {uploadBusy === 'banner'
                               ? 'Uploading…'
@@ -1950,7 +2061,7 @@ export const ProfileModal: React.FC = () => {
                       </div>
                       {uploadMsg && (
                         <p
-                          className={`col-span-2 text-[11px] ${uploadMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}
+                          className={`col-span-2 text-xs ${uploadMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}
                         >
                           {uploadMsg.text}
                         </p>
@@ -2031,31 +2142,29 @@ export const ProfileModal: React.FC = () => {
               )}
 
               {editError && (
-                <p role="alert" className="pt-1 text-[11px] text-rose-300">
+                <p role="alert" className="pt-1 text-xs text-rose-300">
                   {editError}
                 </p>
               )}
               <div className="flex items-center gap-2 pt-1">
-                <button
+                <Button variant="primary"
                   type="button"
                   onClick={handleSave}
                   disabled={!dirty}
-                  className="disabled:opacity-50 disabled:cursor-not-allowed px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] transition flex items-center gap-1"
                 >
                   <Save className="w-3 h-3" />
                   Save Changes
-                </button>
-                <button
+                </Button>
+                <Button variant="secondary"
                   type="button"
                   onClick={() => {
                     setDraft(currentUser);
                     setInstDraft(institution);
                     setIsEditing(false);
                   }}
-                  className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
                 >
                   Cancel
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -2064,7 +2173,7 @@ export const ProfileModal: React.FC = () => {
         {/* Teacher rating — read-only, awarded by others */}
         {isTeacher && (
           <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
               <Star className="w-3.5 h-3.5 text-amber-400" />
               <span>Rating from students &amp; parents</span>
             </div>
@@ -2085,7 +2194,7 @@ export const ProfileModal: React.FC = () => {
         {/* Parent: linked children + pending requests */}
         {isParent && (
           <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
               <Users className="w-3.5 h-3.5 text-emerald-400" />
               <span>Linked Children</span>
             </div>
@@ -2094,21 +2203,21 @@ export const ProfileModal: React.FC = () => {
                 {currentUser.linkedChildIds.map((id) => (
                   <li
                     key={id}
-                    className="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 font-mono text-[11px] text-emerald-300"
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 font-mono text-xs text-emerald-300"
                   >
                     {id}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 No child linked yet. Use your child&apos;s School-Connect ID to
                 connect.
               </p>
             )}
             {currentUser.sentChildRequests?.length ||
             currentUser.incomingChildRequests?.length ? (
-              <p className="text-[11px] text-amber-300">
+              <p className="text-xs text-amber-300">
                 {currentUser.sentChildRequests?.length || 0} request(s) sent ·{' '}
                 {currentUser.incomingChildRequests?.length || 0} pending for you
               </p>
@@ -2121,18 +2230,17 @@ export const ProfileModal: React.FC = () => {
         {/* Account Security / Change Password Section */}
         <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
               <KeyRound className="w-3.5 h-3.5 text-cyan-400" />
               <span>Account Security &amp; Password</span>
             </div>
             {!isChangingPassword && (
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setIsChangingPassword(true)}
-                className="text-[11px] text-cyan-400 hover:text-cyan-300 flex items-center gap-1 font-medium transition"
               >
                 Change Password
-              </button>
+              </Button>
             )}
           </div>
 
@@ -2157,18 +2265,18 @@ export const ProfileModal: React.FC = () => {
                   className="w-full py-2 px-3 pr-9 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
                   required
                 />
-                <button
+                <Button variant="ghost"
                   type="button"
                   aria-label={showPw ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPw(!showPw)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2"
                 >
                   {showPw ? (
                     <EyeOff className="w-3.5 h-3.5" />
                   ) : (
                     <Eye className="w-3.5 h-3.5" />
                   )}
-                </button>
+                </Button>
               </div>
 
               <input
@@ -2182,17 +2290,16 @@ export const ProfileModal: React.FC = () => {
               />
 
               {pwError && (
-                <p className="text-rose-400 text-[11px]">{pwError}</p>
+                <p className="text-rose-400 text-xs">{pwError}</p>
               )}
               {pwSuccess && (
-                <p className="text-emerald-400 text-[11px]">{pwSuccess}</p>
+                <p className="text-emerald-400 text-xs">{pwSuccess}</p>
               )}
 
               <div className="flex items-center gap-2 pt-1">
-                <button
+                <Button variant="primary"
                   type="submit"
                   disabled={pwLoading}
-                  className="px-3 py-1.5 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] transition flex items-center gap-1 disabled:opacity-60"
                 >
                   {pwLoading ? (
                     <Loader2 className="w-3 h-3 animate-spin" />
@@ -2200,8 +2307,8 @@ export const ProfileModal: React.FC = () => {
                     <CheckCircle2 className="w-3 h-3" />
                   )}
                   Save Password
-                </button>
-                <button
+                </Button>
+                <Button variant="secondary"
                   type="button"
                   onClick={() => {
                     setIsChangingPassword(false);
@@ -2210,10 +2317,9 @@ export const ProfileModal: React.FC = () => {
                     setConfirmNewPassword('');
                     setPwError('');
                   }}
-                  className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
                 >
                   Cancel
-                </button>
+                </Button>
               </div>
             </form>
           )}
@@ -2222,25 +2328,24 @@ export const ProfileModal: React.FC = () => {
         {/* Privacy, GDPR & Account Data Erasure Section */}
         <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>Privacy &amp; Right to Erasure (GDPR)</span>
             </div>
             {!isConfirmingDelete && (
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setIsConfirmingDelete(true)}
-                className="text-[11px] text-red-400 hover:text-red-300 flex items-center gap-1 font-medium transition"
               >
                 <Trash2 className="w-3 h-3" />
-                <span>Delete My Account</span>
-              </button>
+                <span className="text-rose-300">Delete My Account</span>
+              </Button>
             )}
           </div>
 
           {isConfirmingDelete && (
             <div className="p-3 rounded-lg bg-red-950/40 border border-red-500/40 space-y-2.5 animate-fadeIn">
-              <div className="flex items-start gap-2 text-red-200 text-[11px]">
+              <div className="flex items-start gap-2 text-rose-300 text-xs">
                 <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                 <p>
                   This <strong>permanently deletes your account</strong> —
@@ -2252,7 +2357,7 @@ export const ProfileModal: React.FC = () => {
               </div>
 
               {!hasAnyDeleteMethod && (
-                <p className="text-[11px] text-amber-300">
+                <p className="text-xs text-amber-300">
                   Your account has no email, phone number or password to verify
                   with. Add an email or mobile number in Contact details above,
                   then come back here.
@@ -2263,54 +2368,50 @@ export const ProfileModal: React.FC = () => {
               {hasAnyDeleteMethod && !deleteMethod && (
                 <div className="space-y-1.5">
                   {canEmailOtp && (
-                    <button
+                    <Button variant="secondary" fullWidth align="left"
                       type="button"
                       onClick={() => pickDeleteMethod('email')}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/50 text-left transition"
                     >
                       <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-                      <span className="text-[11px] text-slate-200">
+                      <span className="text-xs text-slate-200">
                         Email OTP code{' '}
                         <span className="text-slate-500 font-mono">
                           → {maskEmail(currentUser.email || '')}
                         </span>
                       </span>
-                    </button>
+                    </Button>
                   )}
                   {canPhoneOtp && (
-                    <button
+                    <Button variant="secondary" fullWidth align="left"
                       type="button"
                       onClick={() => pickDeleteMethod('phone')}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-left transition"
                     >
                       <Smartphone className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                      <span className="text-[11px] text-slate-200">
+                      <span className="text-xs text-slate-200">
                         SMS OTP code{' '}
                         <span className="text-slate-500 font-mono">
                           → {maskPhone(currentUser.phone || '')}
                         </span>
                       </span>
-                    </button>
+                    </Button>
                   )}
                   {canPassword && (
-                    <button
+                    <Button variant="secondary" fullWidth align="left"
                       type="button"
                       onClick={() => pickDeleteMethod('password')}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-left transition"
                     >
                       <KeyRound className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span className="text-[11px] text-slate-200">
+                      <span className="text-xs text-slate-200">
                         My current password
                       </span>
-                    </button>
+                    </Button>
                   )}
-                  <button
+                  <Button variant="secondary" fullWidth
                     type="button"
                     onClick={resetDeleteFlow}
-                    className="w-full px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-semibold transition"
                   >
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               )}
 
@@ -2318,7 +2419,7 @@ export const ProfileModal: React.FC = () => {
               {(deleteMethod === 'email' || deleteMethod === 'phone') && (
                 <div className="space-y-2">
                   {!deleteCodeSent ? (
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-xs text-slate-400">
                       We will send a 6-digit deletion code to{' '}
                       <strong className="text-slate-200 font-mono">
                         {deleteMethod === 'email'
@@ -2330,20 +2431,21 @@ export const ProfileModal: React.FC = () => {
                   ) : (
                     <>
                       {deleteDevOtp && (
-                        <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-[11px] flex items-center justify-between gap-2">
+                        <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
                           <span>
                             {isDevPanelEnabled()
                               ? 'Demo inbox — tap to fill:'
                               : 'Your code — tap to fill:'}
                           </span>
-                          <button
+                          <Button variant="ghost"
                             type="button"
                             title="Tap to fill the code"
+                            aria-label="Fill the verification code"
                             onClick={() => setDeleteCode(deleteDevOtp)}
-                            className="font-mono tracking-[0.3em] text-sm font-bold text-amber-100 hover:text-white shrink-0"
+                            className="tracking-[0.3em] shrink-0"
                           >
                             {deleteDevOtp}
-                          </button>
+                          </Button>
                         </div>
                       )}
                       <input
@@ -2358,53 +2460,50 @@ export const ProfileModal: React.FC = () => {
                             e.target.value.replace(/\D/g, '').slice(0, 6),
                           )
                         }
-                        className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-[11px] font-mono tracking-[0.3em] text-center focus:outline-none focus:border-red-500 placeholder-slate-500 placeholder:tracking-normal"
+                        className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-xs font-mono tracking-[0.3em] text-center focus:outline-none focus:border-red-500 placeholder-slate-500 placeholder:tracking-normal"
                       />
                     </>
                   )}
 
                   {deleteError && (
-                    <p className="text-red-300 text-[11px]">{deleteError}</p>
+                    <p className="text-red-300 text-xs">{deleteError}</p>
                   )}
 
                   <div className="flex items-center gap-2 pt-1 flex-wrap">
                     {!deleteCodeSent ? (
-                      <button
+                      <Button variant="primary"
                         type="button"
                         onClick={handleSendDeleteCode}
                         disabled={deleteSending}
-                        className="px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] transition disabled:opacity-50 flex items-center gap-1"
                       >
                         {deleteSending ? (
                           <Loader2 className="w-3 h-3 animate-spin" />
                         ) : null}
                         {deleteSending ? 'Sending…' : 'Send the code'}
-                      </button>
+                      </Button>
                     ) : (
                       <>
-                        <button
+                        <Button variant="danger"
                           type="button"
                           onClick={handleDeleteData}
                           disabled={
                             deleteLoading || deleteCode.trim().length !== 6
                           }
-                          className="px-3 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] transition disabled:opacity-50"
                         >
                           {deleteLoading
                             ? 'Deleting…'
                             : 'Verify & Delete My Account'}
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="secondary"
                           type="button"
                           onClick={handleSendDeleteCode}
                           disabled={deleteSending}
-                          className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition disabled:opacity-50"
                         >
                           {deleteSending ? 'Sending…' : 'Resend code'}
-                        </button>
+                        </Button>
                       </>
                     )}
-                    <button
+                    <Button variant="secondary"
                       type="button"
                       onClick={() => {
                         setDeleteMethod('');
@@ -2413,17 +2512,15 @@ export const ProfileModal: React.FC = () => {
                         setDeleteDevOtp('');
                         setDeleteError('');
                       }}
-                      className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
                     >
                       Back
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost"
                       type="button"
                       onClick={resetDeleteFlow}
-                      className="px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-300 text-[11px] transition"
                     >
                       Cancel
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -2437,40 +2534,37 @@ export const ProfileModal: React.FC = () => {
                     value={deletePassword}
                     onChange={(e) => setDeletePassword(e.target.value)}
                     placeholder="Enter your current password"
-                    className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-[11px] focus:outline-none focus:border-red-500 placeholder-slate-500"
+                    className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-xs focus:outline-none focus:border-red-500 placeholder-slate-500"
                   />
                   {deleteError && (
-                    <p className="text-red-300 text-[11px]">{deleteError}</p>
+                    <p className="text-red-300 text-xs">{deleteError}</p>
                   )}
                   <div className="flex items-center gap-2 pt-1 flex-wrap">
-                    <button
+                    <Button variant="danger"
                       type="button"
                       onClick={handleDeleteData}
                       disabled={deleteLoading || !deletePassword}
-                      className="px-3 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] transition disabled:opacity-50"
                     >
                       {deleteLoading
                         ? 'Deleting…'
                         : 'Verify & Delete My Account'}
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="secondary"
                       type="button"
                       onClick={() => {
                         setDeleteMethod('');
                         setDeletePassword('');
                         setDeleteError('');
                       }}
-                      className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
                     >
                       Back
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost"
                       type="button"
                       onClick={resetDeleteFlow}
-                      className="px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-300 text-[11px] transition"
                     >
                       Cancel
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -2486,35 +2580,32 @@ export const ProfileModal: React.FC = () => {
             exists that silently does nothing. */}
         <div className="space-y-2 pt-1 border-t border-slate-800">
           {canSwitchRoles() && (
-            <button
+            <Button variant="ghost" fullWidth
               type="button"
               onClick={() => {
                 setIsProfileModalOpen(false);
                 setIsRoleSheetOpen(true);
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
             >
               <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
               {/* FIX(M11): "Switch Role" implied the account's role changes. It
                   opens the preview sheet, which only swaps the session lens and
                   now asks for confirmation on a real account. */}
               Preview another persona
-            </button>
+            </Button>
           )}
-          <button
+          <Button variant="ghost" fullWidth
             type="button"
             onClick={() => void logoutAccount()}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 border border-rose-500/40 text-rose-300 text-xs font-semibold transition"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sign Out
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost" fullWidth
             onClick={() => setIsProfileModalOpen(false)}
-            className="w-full py-2.5 rounded-xl text-slate-500 hover:text-slate-300 text-xs font-medium transition"
           >
             Close Profile
-          </button>
+          </Button>
         </div>
       </AccessibleDialog>
     </div>
@@ -2531,7 +2622,7 @@ const ReadOnlyField: React.FC<{ label: string; value?: string | number }> = ({
       className="text-slate-200 truncate"
       title={value !== undefined ? String(value) : undefined}
     >
-      {value || <span className="text-slate-600">Not set</span>}
+      {value || <span className="text-slate-400">Not set</span>}
     </p>
   </div>
 );

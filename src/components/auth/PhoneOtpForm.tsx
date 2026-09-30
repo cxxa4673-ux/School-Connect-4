@@ -16,6 +16,8 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { displayError, SMS_UNAVAILABLE } from '../../lib/userFacingError';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
 
 /**
  * Mobile number sign-in / sign-up with a one-time SMS code.
@@ -52,11 +54,10 @@ function classesFor(variant: PhoneOtpVariant) {
       : 'w-full bg-slate-800 border border-slate-700 rounded-lg py-2.5 px-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition',
     label: light ? 'block text-slate-500 mb-1 text-xs font-medium' : 'block text-slate-400 mb-1 text-xs',
     chip: light
-      ? 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-1 rounded bg-slate-100 border border-slate-200 text-slate-600'
-      : 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300',
-    back: light ? 'text-[11px] text-slate-500 hover:text-slate-700 flex items-center gap-1' : 'text-[11px] text-slate-400 hover:text-slate-200 flex items-center gap-1',
+      ? 'inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded bg-slate-100 border border-slate-200 text-slate-800'
+      : 'inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300',
     strip: light
-      ? 'p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 text-xs flex items-center justify-between gap-2'
+      ? 'p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs flex items-center justify-between gap-2'
       : 'p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs flex items-center justify-between gap-2',
     error: light
       ? 'py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-600 text-xs'
@@ -64,16 +65,12 @@ function classesFor(variant: PhoneOtpVariant) {
     status: light
       ? 'py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-700 text-xs flex items-center gap-2'
       : 'py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2',
-    hint: light ? 'text-[11px] text-slate-500 mt-1' : 'text-[11px] text-slate-500 mt-1',
-    link: light ? 'text-indigo-600 hover:underline text-[11px] shrink-0' : 'text-cyan-400 hover:underline text-[11px] shrink-0',
+    hint: light ? 'text-xs text-slate-500 mt-1' : 'text-xs text-slate-500 mt-1',
     select: light
-      ? 'bg-slate-50 border border-slate-200 rounded-lg px-2 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40'
+      ? 'bg-slate-50 border border-slate-200 rounded-lg px-2 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40'
       : 'bg-slate-800 border border-slate-700 rounded-lg px-2 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/40',
     icon: light ? 'text-slate-400' : 'text-slate-500',
-    foot: light ? 'flex items-center justify-between text-[11px] text-slate-500' : 'flex items-center justify-between text-[11px] text-slate-400',
-    resend: light
-      ? 'flex items-center gap-1 text-indigo-600 hover:underline disabled:text-slate-400 disabled:no-underline'
-      : 'flex items-center gap-1 text-cyan-400 hover:underline disabled:text-slate-500 disabled:no-underline',
+    foot: light ? 'flex items-center justify-between text-xs text-slate-500' : 'flex items-center justify-between text-xs text-slate-400',
   };
 }
 
@@ -165,18 +162,14 @@ export const PhoneOtpForm: React.FC<{
 
       <div className="flex items-center justify-between gap-2">
         <span className={c.chip}>
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
           {providerLabel}
         </span>
         {onBack && (
-          <button
-            type="button"
-            onClick={onBack}
-            className={c.back}
-          >
+          <Button variant="ghost" onClick={onBack}>
             <ArrowLeft className="w-3.5 h-3.5" />
             Other ways to sign in
-          </button>
+          </Button>
         )}
       </div>
 
@@ -184,7 +177,7 @@ export const PhoneOtpForm: React.FC<{
         <div
           className={
             variant === 'light'
-              ? 'p-3 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs flex items-center justify-between gap-2'
+              ? 'p-3 rounded-lg bg-indigo-50 border border-indigo-200 text-slate-800 text-xs flex items-center justify-between gap-2'
               : 'p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2'
           }
         >
@@ -193,15 +186,9 @@ export const PhoneOtpForm: React.FC<{
               ? 'Demo inbox — no real SMS is sent here. Your code:'
               : 'No SMS could be delivered in this session. Your code:'}
           </span>
-          <button
-            type="button"
-            onClick={() => otp.setCode(otp.devOtp)}
-            title="Tap to fill the code"
-            aria-label={`Fill in the code ${otp.devOtp}`}
-            className={`font-mono tracking-[0.3em] text-sm font-bold shrink-0 ${variant === 'light' ? 'hover:text-indigo-900' : 'text-amber-100 hover:text-white'}`}
-          >
+          <Button variant="ghost" onClick={() => otp.setCode(otp.devOtp)} title="Tap to fill the code" aria-label={`Fill in the code ${otp.devOtp}`}>
             {otp.devOtp}
-          </button>
+          </Button>
         </div>
       )}
 
@@ -271,11 +258,7 @@ export const PhoneOtpForm: React.FC<{
               (smsDeadEnd.test.tsx pins both). */}
           {otp.sendUnavailable && <SmsOwnerSetup />}
 
-          <button
-            type="submit"
-            disabled={otp.isBusy}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
-          >
+          <Button variant="primary" fullWidth type="submit" disabled={otp.isBusy}>
             {otp.isBusy ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -287,7 +270,7 @@ export const PhoneOtpForm: React.FC<{
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
-          </button>
+          </Button>
         </form>
       ) : (
         <form onSubmit={handleVerify} className="space-y-3">
@@ -295,13 +278,9 @@ export const PhoneOtpForm: React.FC<{
             <span className="truncate">
               Code sent to <strong>{otp.sentTo || (otp.phone.startsWith('+') ? otp.phone : `${country}${otp.phone.replace(/\D/g, '')}`)}</strong>
             </span>
-            <button
-              type="button"
-              onClick={otp.reset}
-              className={c.link}
-            >
+            <Button variant="ghost" onClick={otp.reset}>
               Use a different number
-            </button>
+            </Button>
           </div>
 
           <div>
@@ -347,11 +326,7 @@ export const PhoneOtpForm: React.FC<{
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={!otp.canSubmitCode}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
-          >
+          <Button variant="primary" fullWidth type="submit" disabled={!otp.canSubmitCode}>
             {otp.status === 'verifying' ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -360,18 +335,13 @@ export const PhoneOtpForm: React.FC<{
             ) : (
               <span>Verify &amp; sign in</span>
             )}
-          </button>
+          </Button>
 
           <div className={c.foot}>
-            <button
-              type="button"
-              onClick={() => void otp.send()}
-              disabled={otp.isBusy || otp.cooldownSec > 0}
-              className={c.resend}
-            >
+            <Button variant="ghost" onClick={() => void otp.send()} disabled={otp.isBusy || otp.cooldownSec> 0}>
               <RotateCcw className="w-3.5 h-3.5" />
               {otp.cooldownSec > 0 ? `Resend code in ${otp.cooldownSec}s` : 'Resend code'}
-            </button>
+            </Button>
             <span>Codes expire in 10 minutes</span>
           </div>
 
@@ -379,12 +349,7 @@ export const PhoneOtpForm: React.FC<{
               SMS sender, offer it as the second channel (verify follows the
               channel that sent the pending code, so this stays consistent). */}
           {canResendViaServer && (
-            <button
-              type="button"
-              onClick={() => void handleResendViaServer()}
-              disabled={otp.isBusy}
-              className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-2 disabled:opacity-60"
-            >
+            <Button variant="secondary" fullWidth onClick={() => void handleResendViaServer()} disabled={otp.isBusy}>
               {otp.isBusy ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -393,7 +358,7 @@ export const PhoneOtpForm: React.FC<{
               ) : (
                 <>SMS nahi aaya? Server SMS se code bhejo</>
               )}
-            </button>
+            </Button>
           )}
 
           {/* The rescue above is one attempt. Who is stuck on Google's channel
@@ -401,7 +366,7 @@ export const PhoneOtpForm: React.FC<{
               a deployment setting, so the permanent switch is shown to the
               person who can set it — behind the dev gate, never to a student. */}
           {devPanel && canResendViaServer && (
-            <p className="text-[11px] leading-relaxed text-slate-400">
+            <p className="text-xs leading-relaxed text-slate-400">
               Ye rescue ek baar ke liye hai. Hamesha SMS chahiye to hosting dashboard ke environment
               variable me{' '}
               <code className="rounded bg-slate-800 px-1 text-amber-200">PHONE_OTP_PROVIDER</code> ={' '}
@@ -432,10 +397,10 @@ export const PhoneOtpForm: React.FC<{
  */
 const SmsOwnerSetup: React.FC = () => (
   <details className="rounded-xl border border-amber-500/30 bg-amber-500/5 text-left">
-    <summary className="cursor-pointer select-none px-3 py-2.5 text-[11px] font-semibold text-amber-200">
+    <summary className="cursor-pointer select-none px-3 py-2.5 text-xs font-semibold text-amber-200">
       Website ke owner hain? Mobile OTP chalu karne ke 4 steps (~2 minute)
     </summary>
-    <ol className="list-decimal space-y-1.5 px-6 pb-3 text-[11px] leading-relaxed text-amber-100/90">
+    <ol className="list-decimal space-y-1.5 px-6 pb-3 text-xs leading-relaxed text-amber-100/90">
       <li>
         <a
           href="https://2factor.in"
@@ -474,14 +439,14 @@ const AuthErrorNote: React.FC<{ error: string }> = ({ error }) => {
   if (!error || !/VITE_FIREBASE|FIREBASE_PROJECT_ID|Providers/i.test(error)) return null;
   if (!isDevPanelEnabled()) {
     return (
-      <p className="text-[11px] text-amber-300/90 leading-relaxed">
+      <p className="text-xs text-amber-300/90 leading-relaxed">
         Mobile OTP is not available on this device right now. Please sign in with your email and
         password instead — that works immediately.
       </p>
     );
   }
   return (
-    <p className="text-[11px] text-amber-300/90 leading-relaxed">
+    <p className="text-xs text-amber-300/90 leading-relaxed">
       This is a configuration gap on this deployment, not a problem with the number. Fix it in
       <code className="px-1 rounded bg-slate-800 text-amber-200">.env</code> (see
       <code className="px-1 ml-1 mr-1 rounded bg-slate-800 text-amber-200">.env.example</code>),

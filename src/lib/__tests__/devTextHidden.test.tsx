@@ -283,7 +283,11 @@ function devOnlyRanges(lines: string[]): Array<[number, number]> {
   return ranges;
 }
 
-const GATE_TOKEN = /isDevPanelEnabled|\bdevPanel\b|<DevOnly|<NotDev|DevOnly>|NotDev>|displayError|userFacingMessage|forViewer/;
+// `isDemoUser(` is a real gate, not a suggestion: ProfileModal's role-switcher
+// bar renders the "Demo Mode" badge only when `canSwitchRoles() && isDemoUser(
+// currentUser)`, so an account created in the app never sees it. Counting it
+// here keeps the sweep honest instead of allowlisting the string.
+const GATE_TOKEN = /isDevPanelEnabled|\bdevPanel\b|<DevOnly|<NotDev|DevOnly>|NotDev>|displayError|userFacingMessage|forViewer|isDemoUser\(/;
 
 /** Line dev gate ke andar hai? (DevOnly block, ya aas-paas gate ka token.) */
 function isGated(lines: string[], lineIdx: number, ranges: Array<[number, number]>): boolean {

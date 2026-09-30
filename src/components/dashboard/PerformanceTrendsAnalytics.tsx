@@ -18,6 +18,8 @@ import {
   PolarRadiusAxis,
   Radar,
 } from 'recharts';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import {
   TrendingUp,
   Award,
@@ -318,49 +320,37 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
 
         {/* Action buttons & data sync */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
+          <Button
+            variant="secondary"
             onClick={handleRefreshData}
-            disabled={isRefreshing}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1.5 transition disabled:opacity-50"
+            loading={isRefreshing}
             title={isDevPanelEnabled() ? 'Pull latest attempt logs from Supabase' : 'Refresh with your latest test attempts'}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-blue-400' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-blue-400' : ''}`} aria-hidden="true" />
             <span className="hidden xs:inline">{isRefreshing ? 'Syncing...' : 'Sync Data'}</span>
-          </button>
+          </Button>
           {refreshError && <p role="alert" className="text-xs text-rose-300">{refreshError}</p>}
 
           {/* Time range selector */}
           <div className="flex items-center bg-slate-950/80 p-0.5 rounded-lg border border-slate-800 text-xs font-medium">
-            <button
+            <Chip
+              selected={timeRange === 'recent5'}
               onClick={() => setTimeRange('recent5')}
-              className={`px-2.5 py-1 rounded-md transition ${
-                timeRange === 'recent5'
-                  ? 'bg-blue-600 text-white font-bold shadow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
             >
               Last 5
-            </button>
-            <button
+            </Chip>
+            <Chip
+              selected={timeRange === 'recent10'}
               onClick={() => setTimeRange('recent10')}
-              className={`px-2.5 py-1 rounded-md transition ${
-                timeRange === 'recent10'
-                  ? 'bg-blue-600 text-white font-bold shadow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
             >
               Last 10
-            </button>
-            <button
+            </Chip>
+            <Chip
+              selected={timeRange === 'all'}
               onClick={() => setTimeRange('all')}
-              className={`px-2.5 py-1 rounded-md transition ${
-                timeRange === 'all'
-                  ? 'bg-blue-600 text-white font-bold shadow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
             >
               All
-            </button>
+            </Chip>
           </div>
         </div>
       </div>
@@ -418,53 +408,25 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
 
       {/* Mode switcher tabs */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-slate-800">
-        <button
-          onClick={() => setMetricMode('score')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
-            metricMode === 'score'
-              ? 'bg-blue-600/20 text-blue-300 border border-blue-500/40'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
-          }`}
-        >
-          <Award className="w-3.5 h-3.5 text-blue-400" />
+        <Chip selected={metricMode === 'score'} onClick={() => setMetricMode('score')}>
+          <Award className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
           <span>Total Score Trajectory</span>
-        </button>
+        </Chip>
 
-        <button
-          onClick={() => setMetricMode('accuracy')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
-            metricMode === 'accuracy'
-              ? 'bg-emerald-600/20 text-emerald-300 border border-emerald-500/40'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
-          }`}
-        >
-          <Target className="w-3.5 h-3.5 text-emerald-400" />
+        <Chip selected={metricMode === 'accuracy'} onClick={() => setMetricMode('accuracy')}>
+          <Target className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
           <span>Accuracy Trend (%)</span>
-        </button>
+        </Chip>
 
-        <button
-          onClick={() => setMetricMode('percentile')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
-            metricMode === 'percentile'
-              ? 'bg-purple-600/20 text-purple-300 border border-purple-500/40'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
-          }`}
-        >
-          <Zap className="w-3.5 h-3.5 text-purple-400" />
+        <Chip selected={metricMode === 'percentile'} onClick={() => setMetricMode('percentile')}>
+          <Zap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />
           <span>Percentile Climb</span>
-        </button>
+        </Chip>
 
-        <button
-          onClick={() => setMetricMode('subject')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
-            metricMode === 'subject'
-              ? 'bg-amber-600/20 text-amber-300 border border-amber-500/40'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
-          }`}
-        >
-          <BarChart2 className="w-3.5 h-3.5 text-amber-400" />
+        <Chip selected={metricMode === 'subject'} onClick={() => setMetricMode('subject')}>
+          <BarChart2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
           <span>Subject Breakdown</span>
-        </button>
+        </Chip>
       </div>
 
       {/* Main Recharts Container */}
@@ -480,12 +442,9 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                 Take your first CBT mock test to activate real-time performance curves, accuracy analytics, and percentile growth tracking.
               </p>
             </div>
-            <button
-              onClick={() => setCurrentView('test-series')}
-              className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
-            >
+            <Button variant="primary" onClick={() => setCurrentView('test-series')}>
               Explore CBT Test Series
-            </button>
+            </Button>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
@@ -679,7 +638,10 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                     contentStyle={{
                       background: '#0f172a',
                       border: '1px solid #334155',
-                      borderRadius: 10,
+                      // 12px = the design system's tile radius (see --radius-xl
+                      // in src/index.css). The chart tooltip used to hardcode a
+                      // one-off 10px, which the radius audit counted.
+                      borderRadius: 12,
                       fontSize: 12,
                     }}
                     formatter={(v: any) => [`${v}%`, 'Accuracy']}
@@ -757,13 +719,10 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
             </span>
           </div>
 
-          <button
-            onClick={() => setCurrentView('history')}
-            className="text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1 transition"
-          >
+          <Button variant="ghost" onClick={() => setCurrentView('history')}>
             <span>View Complete Test History</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Button>
         </div>
       )}
     </div>

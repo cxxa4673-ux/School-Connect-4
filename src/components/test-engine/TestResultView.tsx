@@ -408,7 +408,7 @@ export const TestResultView: React.FC = () => {
                 }}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-lg shadow-violet-600/20 transition"
                 data-testid="scorecard-weak-pack"
-                title="Flashcards, mind map, revision notes, 7-day plan and a booster test for the chapters you lost marks in — saved in Revise & Flashcards"
+                title="Weak-topic cards, mind map, revision notes, 7-day plan and a booster test for the chapters you lost marks in — saved in Revise"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Build Weak-Topic AI Pack</span>

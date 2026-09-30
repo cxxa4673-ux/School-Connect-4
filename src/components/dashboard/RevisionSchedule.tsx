@@ -2,6 +2,7 @@ import React from 'react';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { isDue } from '../../lib/studyKit';
+import { Button } from '../ui/Button';
 import type { Flashcard } from '../../types';
 
 export function revisionSchedule(cards: Flashcard[], now = new Date()) {
@@ -29,7 +30,7 @@ export function RevisionSchedule() {
         </div>
       )) : <p className="text-slate-300">No reviews scheduled yet. Review a flashcard to start your schedule.</p>}
       {fresh > 0 && <p className="text-slate-400">{fresh} new card{fresh === 1 ? '' : 's'} ready to study.</p>}
-      <button onClick={() => setCurrentView('revise')} className="px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold">Open Revision Studio</button>
+      <Button variant="primary" fullWidth onClick={() => setCurrentView('revise')}>Open Revision Studio</Button>
     </div>
   );
 }

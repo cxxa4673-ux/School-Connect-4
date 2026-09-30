@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>School-Connect | CBT & AI Academic Ecosystem</title>
+    <!-- Title tag: brand + the two things the page is actually about, kept
+         under 60 characters. Deliberately NOT a duplicate of the H1 — the H1
+         names the workspace ("One CBT, PYQ and AI Revision Workspace for JEE,
+         NEET and CBSE"), the title tags it for a result list. -->
+    <title>School-Connect | CBT Mocks & PYQ Bank for JEE, NEET</title>
 
     <!-- No-flash theme: set light/dark class BEFORE first paint to avoid a flash
          of the wrong palette. Kept in sync with src/context/ThemeContext.tsx. -->
@@ -24,11 +28,18 @@
       })();
     </script>
 
-    <!-- Primary meta -->
-    <meta name="description" content="School-Connect is an all-in-one exam prep ecosystem: NTA-standard CBT mock test engine, 15,000+ PYQ bank, Connect AI weakness tracker, spaced revision planner, syllabus tracker, and separate Student, Parent, Teacher & Institution portals." />
-    <meta name="keywords" content="JEE, NEET, CBT mock test, previous year questions, PYQ bank, exam prep, AI tutor, syllabus tracker, school connect, education platform" />
+    <!-- Primary meta.
+
+         Description: benefit-driven and 110–165 characters (this one is 161),
+         so it survives the SERP truncation. The old copy led with "all-in-one
+         exam prep ecosystem" (a category, not a benefit) and quoted a
+         "15,000+ PYQ bank" that nothing in the repository supports — every
+         number in the metadata is now countable from `data/`. -->
+    <meta name="description" content="One workspace for JEE, NEET, CUET and CBSE prep: NTA-standard CBT mocks, a chapter-wise PYQ bank, AI revision decks and separate student, parent and teacher portals." />
+    <meta name="keywords" content="JEE, NEET, CBSE, CBT mock test, previous year questions, PYQ bank, spaced revision, AI tutor, syllabus tracker, education platform" />
     <meta name="author" content="School-Connect" />
-    <meta name="robots" content="index, follow" />
+    <meta name="publisher" content="School-Connect" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="theme-color" content="#020617" />
@@ -46,15 +57,141 @@
     <meta name="apple-mobile-web-app-title" content="School-Connect" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
-    <!-- Social -->
+    <!-- Social.
+
+         `og:image` was simply missing before, so every shared link rendered as
+         a bare text card. It is an absolute URL (crawlers fetch it themselves
+         and drop relative paths), 1200×630 PNG, and every tag a platform
+         actually reads is now present: type, url, site_name, locale, image
+         dimensions and alt text, plus the matching twitter:* set. -->
     <meta property="og:site_name" content="School-Connect" />
-    <meta property="og:title" content="School-Connect | CBT & AI Academic Ecosystem" />
-    <meta property="og:description" content="NTA-standard CBT mock engine, 15,000+ PYQ bank, Connect AI weakness tracker, spaced revision planner, and Institution Portal." />
+    <meta property="og:title" content="School-Connect | CBT Mocks & PYQ Bank for JEE, NEET" />
+    <meta property="og:description" content="One workspace for JEE, NEET, CUET and CBSE prep: NTA-standard CBT mocks, a chapter-wise PYQ bank, AI revision decks and separate student, parent and teacher portals." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://school-connect-4-bvtv.vercel.app/" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png" />
+    <meta property="og:image:secure_url" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="School-Connect — CBT mock tests, PYQ bank and AI revision workspace on a dark blue background." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="School-Connect | CBT & AI Academic Ecosystem" />
-    <meta name="twitter:description" content="All-in-one exam prep ecosystem with AI-powered weakness tracking and CBT mock tests." />
+    <meta name="twitter:title" content="School-Connect | CBT Mocks & PYQ Bank for JEE, NEET" />
+    <meta name="twitter:description" content="NTA-standard CBT mocks, a chapter-wise PYQ bank and AI revision decks for JEE, NEET, CUET and CBSE — in one workspace." />
+    <meta name="twitter:image" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png" />
+    <meta name="twitter:image:alt" content="School-Connect — CBT mock tests, PYQ bank and AI revision workspace on a dark blue background." />
+
+    <!-- Structured data (JSON-LD).
+
+         One site-wide graph so a crawler that never executes JavaScript still
+         gets the entity facts (who publishes this, what the product is, where
+         the URL sits in the hierarchy). The page-shaped nodes for a specific
+         `?view=` landing are injected by `components/seo/PublicSeoLanding.tsx`,
+         which removes this block while it is mounted so two graphs can never
+         disagree about which page the URL is.
+
+         `Organization` carries `sameAs` (the public repository) so the brand
+         resolves to one entity instead of colliding with every other
+         "School Connect". Only URLs that verifiably exist are listed. -->
+    <script type="application/ld+json" id="ld-site">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Organization", "EducationalOrganization"],
+            "@id": "https://school-connect-4-bvtv.vercel.app/#organization",
+            "name": "School-Connect",
+            "alternateName": "School Connect",
+            "url": "https://school-connect-4-bvtv.vercel.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://school-connect-4-bvtv.vercel.app/icons/icon-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "image": "https://school-connect-4-bvtv.vercel.app/og/og-default.png",
+            "description": "Exam-preparation platform for JEE, NEET, CUET and CBSE: NTA-standard CBT mock tests, a chapter-wise previous-year question bank, AI revision decks and separate student, parent, teacher and institute portals.",
+            "areaServed": { "@type": "Country", "name": "India" },
+            "sameAs": ["https://github.com/cxxa4673-ux/School-Connect-4"],
+            "knowsAbout": [
+              "JEE Main preparation",
+              "JEE Advanced preparation",
+              "NEET UG preparation",
+              "CUET UG preparation",
+              "CBSE board preparation",
+              "Computer-based testing",
+              "Previous-year exam questions",
+              "Spaced repetition"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://school-connect-4-bvtv.vercel.app/#website",
+            "url": "https://school-connect-4-bvtv.vercel.app/",
+            "name": "School-Connect",
+            "description": "CBT mock tests, PYQ bank and AI revision workspace for JEE, NEET, CUET and CBSE.",
+            "publisher": { "@id": "https://school-connect-4-bvtv.vercel.app/#organization" },
+            "inLanguage": "en-IN"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://school-connect-4-bvtv.vercel.app/#webpage",
+            "url": "https://school-connect-4-bvtv.vercel.app/",
+            "name": "School-Connect: One CBT, PYQ and AI Revision Workspace for JEE, NEET and CBSE",
+            "description": "One workspace for JEE, NEET, CUET and CBSE prep: NTA-standard CBT mocks, a chapter-wise PYQ bank, AI revision decks and separate student, parent and teacher portals.",
+            "isPartOf": { "@id": "https://school-connect-4-bvtv.vercel.app/#website" },
+            "about": { "@id": "https://school-connect-4-bvtv.vercel.app/#organization" },
+            "publisher": { "@id": "https://school-connect-4-bvtv.vercel.app/#organization" },
+            "author": { "@id": "https://school-connect-4-bvtv.vercel.app/#organization" },
+            "primaryImageOfPage": { "@type": "ImageObject", "url": "https://school-connect-4-bvtv.vercel.app/og/og-default.png" },
+            "breadcrumb": { "@id": "https://school-connect-4-bvtv.vercel.app/#breadcrumb" },
+            "inLanguage": "en-IN",
+            "dateModified": "2026-09-29"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://school-connect-4-bvtv.vercel.app/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://school-connect-4-bvtv.vercel.app/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://school-connect-4-bvtv.vercel.app/#app",
+            "name": "School-Connect",
+            "applicationCategory": "EducationalApplication",
+            "applicationSubCategory": "Exam preparation",
+            "operatingSystem": "Any (modern web browser)",
+            "url": "https://school-connect-4-bvtv.vercel.app/",
+            "image": "https://school-connect-4-bvtv.vercel.app/og/og-default.png",
+            "description": "NTA-standard CBT mock papers, a chapter-wise previous-year question bank, a mistake-driven revision engine, spaced-repetition flashcards, syllabus tracking and a server-side AI tutor for JEE, NEET, CUET and CBSE.",
+            "provider": { "@id": "https://school-connect-4-bvtv.vercel.app/#organization" },
+            "publisher": { "@id": "https://school-connect-4-bvtv.vercel.app/#organization" },
+            "audience": {
+              "@type": "EducationalAudience",
+              "educationalRole": "student",
+              "audienceType": "Class 1-12 students, dropper-batch aspirants, parents, teachers and coaching institutes"
+            },
+            "featureList": [
+              "NTA-standard CBT mock tests",
+              "Chapter-wise previous-year question bank",
+              "Spaced-repetition flashcards and mind maps",
+              "Mistake notebook and rapid revision drills",
+              "Chapter formula sheets and short notes",
+              "Syllabus and readiness tracking",
+              "Separate student, parent, teacher and institute portals",
+              "Server-side AI tutor (Connect AI)"
+            ]
+          }
+        ]
+      }
+    </script>
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><path d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm-8.2 8.7L12 14.3l8.2-3.6-2.2 6.7c-.3.9-1.2 1.6-2.2 1.6H8.2c-1 0-1.9-.7-2.2-1.6L3.8 10.7z'/></svg>" />

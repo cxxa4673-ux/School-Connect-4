@@ -14,6 +14,7 @@
  */
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { Button } from '../ui/Button';
 
 export function SessionNoticeBanner(): React.ReactElement | null {
   const { isSessionDegraded, retrySessionUpgrade } = useApp();
@@ -35,32 +36,32 @@ export function SessionNoticeBanner(): React.ReactElement | null {
   };
 
   return (
+    /* Same density treatment as the sync banner: one line, tighter padding,
+       shared buttons (audit #9 + #3). */
     <div
       role="status"
-      className="mx-4 sm:mx-6 lg:mx-8 mt-3 rounded-lg border border-sky-500/40 bg-sky-950/40 px-4 py-2.5 text-sm text-sky-200 flex items-center gap-3"
+      className="mx-4 sm:mx-6 lg:mx-8 mt-2 flex items-center gap-2.5 rounded-lg border border-sky-500/40 bg-sky-950/40 px-3 py-1.5 text-xs text-sky-200"
     >
-      <span aria-hidden>🔌</span>
-      <p className="flex-1 min-w-0">
+      <span aria-hidden="true">🔌</span>
+      <p className="min-w-0 flex-1 truncate">
         <strong>Device session:</strong> you are signed in on this device, but the
         server session could not be established — so progress, chat and tests may
         not sync. Nothing is logged out; the app keeps retrying on its own.
       </p>
-      <button
-        type="button"
-        onClick={handleRetry}
-        disabled={busy}
-        className="shrink-0 rounded-md border border-sky-500/50 px-2.5 py-1 text-xs font-semibold hover:bg-sky-500/10 disabled:opacity-50"
-      >
-        {busy ? 'Connecting…' : 'Connect now'}
-      </button>
-      <button
-        type="button"
+      <Button variant="ghost" onClick={handleRetry} loading={busy}>
+        {/* Audit #1: the label was a one-off `sky-100` that existed nowhere else
+            in the product; it inherits the banner's own sky-200 instead, so the
+            notice still reads as "sky" without adding a palette entry. */}
+        <span className="text-sky-200">{busy ? 'Connecting…' : 'Connect now'}</span>
+      </Button>
+      <Button
+        variant="ghost"
         onClick={() => setDismissed(true)}
-        aria-label="Dismiss"
-        className="shrink-0 rounded-md px-1.5 py-1 text-xs hover:bg-sky-500/10"
+        aria-label="Dismiss the device-session notice"
+        title="Dismiss"
       >
-        ✕
-      </button>
+        <span aria-hidden="true">✕</span>
+      </Button>
     </div>
   );
 }

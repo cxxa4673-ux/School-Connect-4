@@ -37,6 +37,7 @@ const RUNNERS: Record<string, 'formula-sheet'> = {
 /** Action → the view that genuinely hosts that promise. */
 const VIEWS: Record<string, AppView | ((role: UserRole) => AppView)> = {
   OPEN_PYQS: 'pyq',
+  OPEN_FLASHCARDS: 'mind-maps',
   OPEN_TESTS: 'test-series',
   START_AI_DRILL: 'test-series',
   START_CHAT: 'ai-tools',

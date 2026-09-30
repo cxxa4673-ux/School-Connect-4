@@ -50,14 +50,32 @@ describe('store RLS — paisa browser se nahi ban sakta', () => {
     expect(review).toMatch(/o\.status = 'paid'/);
   });
 
-  it('payout claim kamai se zyada nahi — pending claims bhi gini jati hain', () => {
-    const payout = setup.slice(setup.indexOf('sp_insert_own'));
+  it('payout claim kamai se zyada nahi — har purana payout (pending ya paid dono) gina jaata hai', () => {
+    // `CREATE POLICY "sp_insert_own"` do baar milta hai: 035_book_store.sql
+    // ka original (jisme bug tha) aur 20260930100000's fix, jo DROP POLICY +
+    // CREATE POLICY se usko replace karta hai. DB par jo AAKHRI CREATE POLICY
+    // chalti hai wahi asli/effective policy hai — isliye LAST occurrence of
+    // the actual `CREATE POLICY` statement check karo (sirf "sp_insert_own"
+    // dhoondna kaafi nahi — baad ki migrations ise prose/comments me bhi
+    // mention kar sakti hain, jo policy body nahi hota).
+    const payout = setup.slice(setup.lastIndexOf('CREATE POLICY "sp_insert_own"'));
     expect(payout).toMatch(/amount_paise > 0/);
     expect(payout).toMatch(/SUM\(o\.seller_earning_paise\)/);
     expect(payout).toMatch(/o\.status = 'paid'/);
     expect(payout).toMatch(/SUM\(p\.amount_paise\)/);
-    expect(payout).toMatch(/p\.status = 'pending'/);
     expect(payout).toMatch(/GREATEST\(/);
+    // REGRESSION (20260930100000) — pehle yahan sirf status='pending' wale
+    // payouts subtract hote the, isliye ek baar payout 'paid'/settle hone ke
+    // baad seller wahi kamai DOBARA claim kar sakta tha (double-payout). Ab
+    // seller ke SAARE payout rows (kisi bhi status ke) subtract hote hain,
+    // isliye WHERE clause me sirf `p.seller_id = ...` hona chahiye —
+    // `AND p.status = 'pending'` wapas kabhi nahi aana chahiye.
+    const subtractClause = payout.slice(
+      payout.indexOf('SUM(p.amount_paise)'),
+      payout.indexOf('SUM(p.amount_paise)') + 200,
+    );
+    expect(subtractClause).toMatch(/WHERE p\.seller_id = auth\.uid\(\)::text\)/);
+    expect(subtractClause).not.toMatch(/p\.status\s*=\s*'pending'/);
   });
 
   it('item rating/kitni ratings server trigger se banta hai (client se nahi)', () => {

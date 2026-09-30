@@ -5,6 +5,7 @@ import { visibleLibraryItems, itemsForClass, libraryClassesFor } from '../../lib
 import { listedStoreItems } from '../../lib/storeScope';
 import { loadOrders, entitledItemIds } from '../../services/storeService';
 import { ArrowRight, BookOpen, Library, Store, Sparkles } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 /**
  * Dashboard ka chhota "Library & Store" card.
@@ -44,6 +45,10 @@ export const LibraryQuickCard: React.FC = () => {
     return new Set([...(currentUser?.purchasedItems || []), ...entitledItemIds(orders)]).size;
   }, [currentUser?.id, currentUser?.purchasedItems]);
 
+  // Audit issue 3: the tiles used to carry three different accent fills +
+  // borders (emerald / amber / blue), i.e. three more one-off button styles.
+  // The accent now lives on the icon only, so all three tiles share the single
+  // `secondary` treatment while still being distinguishable at a glance.
   const tiles = [
     {
       id: 'ncert' as const,
@@ -51,7 +56,6 @@ export const LibraryQuickCard: React.FC = () => {
       value: `${libraryCount} material`,
       hint: 'NCERT books + apni class ka material',
       icon: <Library className="w-4 h-4 text-emerald-300" aria-hidden="true" />,
-      accent: 'border-emerald-500/30 bg-emerald-500/5',
     },
     {
       id: 'book-store' as const,
@@ -59,7 +63,6 @@ export const LibraryQuickCard: React.FC = () => {
       value: `${storeCount} books`,
       hint: 'Free ya paid — kharido aur padho',
       icon: <Store className="w-4 h-4 text-amber-300" aria-hidden="true" />,
-      accent: 'border-amber-500/30 bg-amber-500/5',
     },
     {
       id: 'study' as const,
@@ -67,7 +70,6 @@ export const LibraryQuickCard: React.FC = () => {
       value: `${myStudyCount} apke paas`,
       hint: 'Guides, notes + AI practice',
       icon: <BookOpen className="w-4 h-4 text-blue-300" aria-hidden="true" />,
-      accent: 'border-blue-500/30 bg-blue-500/5',
     },
   ];
 
@@ -76,33 +78,37 @@ export const LibraryQuickCard: React.FC = () => {
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-          <h2 className="text-sm font-bold text-white uppercase tracking-wide">Padhai ka saara saamaan</h2>
+          {/* Audit issue 10: this 23-character Hinglish headline was rendered
+              in ALL CAPS ("PADHAI KA SAARA SAAMAAN"). All-caps is reserved for
+              short labels, so the heading now reads in its natural sentence
+              case. (The library test asserts the text, which is unchanged.) */}
+          <h2 className="text-sm font-bold text-white">Padhai ka saara saamaan</h2>
         </div>
-        <button
-          type="button"
-          onClick={() => setCurrentView('ncert')}
-          className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium"
-        >
-          <span>Library kholo</span>
+        <Button variant="ghost" onClick={() => setCurrentView('ncert')}>
+          <span className="text-emerald-400">Library kholo</span>
           <ArrowRight className="w-3 h-3" aria-hidden="true" />
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {tiles.map((tile) => (
-          <button
+          <Button
             key={tile.id}
-            type="button"
+            variant="secondary"
+            fullWidth
+            align="left"
+            wrap
             onClick={() => setCurrentView(tile.id)}
-            className={`text-left p-3 rounded-lg border ${tile.accent} hover:brightness-125 transition`}
+            className="flex-col items-start gap-1"
           >
             <span className="flex items-center gap-2 text-xs font-semibold text-slate-200">
               {tile.icon}
               {tile.label}
             </span>
-            <span className="mt-1 block text-sm font-bold text-white">{tile.value}</span>
-            <span className="mt-0.5 block text-[11px] text-slate-400">{tile.hint}</span>
-          </button>
+            <span className="block text-sm font-bold text-white">{tile.value}</span>
+            {/* Audit issue 11: this hint was text-[11px] — below the 12px floor. */}
+            <span className="block text-xs text-slate-400">{tile.hint}</span>
+          </Button>
         ))}
       </div>
     </div>

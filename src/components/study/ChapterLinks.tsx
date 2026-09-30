@@ -3,7 +3,7 @@ import { BookOpen, Brain, Network, Sigma, Sparkles, Target } from 'lucide-react'
 import { useApp } from '../../context/AppContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge } from '../../lib/chapterContent';
-import { requestPyqOpen, requestRevisionOpen, requestStudyOpen } from '../../lib/studyHandoff';
+import { requestDeckOpen, requestPyqOpen, requestRevisionOpen, requestStudyOpen } from '../../lib/studyHandoff';
 
 interface ChapterLinksProps {
   subject?: string;
@@ -54,7 +54,7 @@ export const ChapterLinks: React.FC<ChapterLinksProps> = ({ subject, chapter, co
           <button type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'shortnotes', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Short notes"><Sparkles className="w-3.5 h-3.5 text-amber-300" />{!compact && 'Notes'}</button>
           <button type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'formulas', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Formula sheet"><Sigma className="w-3.5 h-3.5 text-cyan-300" />{!compact && 'Formulas'}</button>
           <button type="button" className={btn} onClick={() => go('map')} title="Mind map"><Network className="w-3.5 h-3.5 text-purple-300" />{!compact && 'Mind map'}</button>
-          <button type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'flashcards', knowledgeId: knowledge.id, deck: knowledge.chapter }); setCurrentView('revise'); }} title="Flashcard deck"><Brain className="w-3.5 h-3.5 text-rose-300" />{!compact && 'Flashcards'}</button>
+          <button type="button" className={btn} onClick={() => { requestDeckOpen(knowledge.chapter); setCurrentView('mind-maps'); }} title="Flashcard deck"><Brain className="w-3.5 h-3.5 text-rose-300" />{!compact && 'Flashcards'}</button>
         </>
       )}
       {pyq.count > 0 && (

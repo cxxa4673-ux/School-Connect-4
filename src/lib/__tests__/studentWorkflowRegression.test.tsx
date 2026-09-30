@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { AppProvider, useApp } from '../../context/AppContext';
 import { StudyProvider } from '../../context/StudyContext';
-import { MindMapView } from '../../components/mindmap/MindMapView';
 import { CBTTestEngine } from '../../components/test-engine/CBTTestEngine';
 import { TestHistoryView } from '../../components/history/TestHistoryView';
 import { TestResultView } from '../../components/test-engine/TestResultView';
@@ -24,11 +23,6 @@ beforeEach(() => {
   localStorage.clear(); sessionStorage.clear();
   sessionStorage.setItem('sc_dev_demo', '1');
   localStorage.setItem('sc_testAttempts', '[]');
-  localStorage.setItem('sc_mindMaps', JSON.stringify([{
-    id: 'rename-map', userId: 'user_stu_1', title: 'Test map', subject: 'Physics',
-    createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
-    nodes: [{ id: 'root', label: 'Root', parentId: null }, { id: 'branch', label: 'RenameTarget', parentId: 'root' }],
-  }]));
 });
 afterEach(cleanup);
 
@@ -47,28 +41,6 @@ function Flow() {
 }
 
 describe('student workflow regressions', () => {
-  it.each(['button', 'double-click'])('renames via %s, types spaces, saves notes, and survives remount', async (entry) => {
-    await mount(<MindMapView />);
-    fireEvent.click(screen.getByTestId('mm-chip-branch'));
-    if (entry === 'button') fireEvent.click(screen.getByTestId('mm-rename-btn'));
-    else fireEvent.doubleClick(screen.getByTestId('mm-node-branch'));
-    const input = screen.getByTestId('mm-rename-branch');
-    const space = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
-    fireEvent(input, space);
-    expect(space.defaultPrevented).toBe(false);
-    fireEvent.change(input, { target: { value: 'Updated branch' } });
-    fireEvent.keyDown(input, { key: 'Enter' });
-    expect(screen.queryByTestId('mm-rename-branch')).toBeNull();
-    expect(screen.getByTestId('mm-selected-label').textContent).toBe('Updated branch');
-    fireEvent.change(screen.getByTestId('mm-branch-details'), { target: { value: 'Saved detail' } });
-    fireEvent.click(screen.getByTestId('mm-save-branch-details'));
-    cleanup();
-    await mount(<MindMapView />);
-    fireEvent.click(screen.getByTestId('mm-chip-branch'));
-    expect(screen.getByTestId('mm-node-branch').getAttribute('data-mm-label')).toBe('Updated branch');
-    expect((screen.getByTestId('mm-branch-details') as HTMLTextAreaElement).value).toBe('Saved detail');
-  });
-
   it('completes CBT before AI, reloads history and opens solutions without the original test', async () => {
     await mount(<Flow />);
     fireEvent.click(screen.getByText('Begin practice'));

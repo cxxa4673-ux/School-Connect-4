@@ -176,7 +176,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({
                       // ✨ Animation: heatmap cells pop in with a fast spring
                       onMouseEnter={() => !day.isFuture && setHovered(day)}
                       onMouseLeave={() => setHovered(null)}
-                      className={`relative h-[11px] w-[11px] sm:h-[13px] sm:w-[13px] rounded-[3px] transition-colors ${
+                      className={`relative h-[11px] w-[11px] sm:h-[13px] sm:w-[13px] rounded-xs transition-colors ${
                         day.isFuture
                           ? 'bg-transparent'
                           : LEVEL_BG[day.level]
@@ -193,7 +193,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({
           <div className="flex items-center justify-end gap-1.5 mt-3 text-[9px] text-slate-500">
             <span>Less</span>
             {[0, 1, 2, 3, 4].map((lvl) => (
-              <span key={lvl} className={`h-[10px] w-[10px] rounded-[2px] ${LEVEL_BG[lvl]}`} />
+              <span key={lvl} className={`h-[10px] w-[10px] rounded-xs ${LEVEL_BG[lvl]}`} />
             ))}
             <span>More</span>
           </div>

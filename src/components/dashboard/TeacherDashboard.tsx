@@ -38,10 +38,12 @@ import {
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
-  AnimatedButton,
   AnimatedCard,
   StaggerList,
   StaggerItem,
@@ -881,105 +883,42 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 {myReviewCount === 1 ? '' : 's'}
               </span>
             </div>
-            {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
-            <AnimatedButton
-              onClick={() => setActiveTab('create-question')}
-              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md"
-            >
+            <Button variant="primary" onClick={() => setActiveTab('create-question')}>
               <Plus className="w-4 h-4" />
               <span>Create Question / Test</span>
-            </AnimatedButton>
+            </Button>
           </div>
         </div>
 
         {/* Tabs */}
         <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto">
-          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
-            onClick={() => setActiveTab('overview')}
-            /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-            aria-current={activeTab === 'overview' ? 'true' : undefined}
-            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'overview' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-          >
+          {/* FIX(a11y): the selected tab used to be colour-only (bg-purple-600 vs
+              text-slate-400). Chip's `selected` prop adds aria-pressed, and
+              aria-current keeps the tab-bar semantics the audit suite asserts. */}
+          <Chip selected={activeTab === 'overview'} onClick={() => setActiveTab('overview')} aria-current={activeTab === 'overview' ? 'true' : undefined}>
             Faculty Overview
-          </AnimatedButton>
-          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
-            onClick={() => setActiveTab('batches')}
-            /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-            aria-current={activeTab === 'batches' ? 'true' : undefined}
-            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'batches' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-          >
+          </Chip>
+          <Chip selected={activeTab === 'batches'} onClick={() => setActiveTab('batches')} aria-current={activeTab === 'batches' ? 'true' : undefined}>
             My Batches & Students
-          </AnimatedButton>
-          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
-            onClick={() => setActiveTab('create-question')}
-            /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-            aria-current={activeTab === 'create-question' ? 'true' : undefined}
-            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'create-question' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-          >
+          </Chip>
+          <Chip selected={activeTab === 'create-question'} onClick={() => setActiveTab('create-question')} aria-current={activeTab === 'create-question' ? 'true' : undefined}>
             + Add Question / PYQ
-          </AnimatedButton>
+          </Chip>
           {/* FIX(T-005/T-006): entry point to manage questions already published.
             "+ Add Question / PYQ" could only ever create — there was no way back
             in to correct or withdraw one. */}
-          <AnimatedButton
-            onClick={() => setActiveTab('my-questions')}
-            /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-            aria-current={activeTab === 'my-questions' ? 'true' : undefined}
-            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'my-questions' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-          >
+          <Chip selected={activeTab === 'my-questions'} onClick={() => setActiveTab('my-questions')} aria-current={activeTab === 'my-questions' ? 'true' : undefined}>
             My Question Bank ({myQuestions})
-          </AnimatedButton>
-          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
-            onClick={() => setActiveTab('create-test')}
-            /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-            aria-current={activeTab === 'create-test' ? 'true' : undefined}
-            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'create-test' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-          >
+          </Chip>
+          <Chip selected={activeTab === 'create-test'} onClick={() => setActiveTab('create-test')} aria-current={activeTab === 'create-test' ? 'true' : undefined}>
             + Create Test
-          </AnimatedButton>
-          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
-            onClick={() => setActiveTab('doubts')}
-            /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-            aria-current={activeTab === 'doubts' ? 'true' : undefined}
-            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'doubts' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-          >
+          </Chip>
+          <Chip selected={activeTab === 'doubts'} onClick={() => setActiveTab('doubts')} aria-current={activeTab === 'doubts' ? 'true' : undefined}>
             Student Doubts Queue ({openDoubts.length})
-          </AnimatedButton>
-          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
-            onClick={() => setActiveTab('marketplace')}
-            /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-            aria-current={activeTab === 'marketplace' ? 'true' : undefined}
-            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'marketplace' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-          >
+          </Chip>
+          <Chip selected={activeTab === 'marketplace'} onClick={() => setActiveTab('marketplace')} aria-current={activeTab === 'marketplace' ? 'true' : undefined}>
             Content Marketplace (Freemium)
-          </AnimatedButton>
+          </Chip>
         </div>
 
         {/* Tab: Batches */}
@@ -1027,13 +966,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   Batches cannot be self-created (that portal is role-gated to
                   institution admins), so point at what works without a batch:
                   reaching a student or parent directly by School-Connect ID. */}
-                <AnimatedButton
-                  onClick={() => setCurrentView('doubt-chat')}
-                  className="mt-1 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold"
-                  title="Add a student or a parent by their School-Connect ID"
-                >
+                <Button variant="secondary" onClick={() => setCurrentView('doubt-chat')} title="Add a student or a parent by their School-Connect ID">
                   Message a student or parent by ID
-                </AnimatedButton>
+                </Button>
               </div>
             ) : (
               // ✨ Animation: batch cards stagger in 0.1s apart + lift on hover (spring 300)
@@ -1081,22 +1016,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
                         <div className="flex items-center gap-2 pt-2">
                           {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
-                          <AnimatedButton
-                            onClick={() => {
-                              setTestTitle(batch.name + ' — Practice Drill');
-                              setActiveTab('create-test');
-                            }}
-                            title="Compose a drill for this batch — the test appears in Test Series on creation."
-                            className="flex-1 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white"
-                          >
+                          <Button variant="primary" className="flex-1" onClick={() => { setTestTitle(batch.name + ' — Practice Drill'); setActiveTab('create-test'); }} title="Compose a drill for this batch — the test appears in Test Series on creation.">
                             Assign Practice Drill
-                          </AnimatedButton>
-                          <AnimatedButton
-                            onClick={() => setCurrentView('teacher-batches')}
-                            className="py-1.5 px-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs"
-                          >
+                          </Button>
+                          <Button variant="secondary" onClick={() => setCurrentView('teacher-batches')}>
                             Student Roster
-                          </AnimatedButton>
+                          </Button>
                         </div>
                       </AnimatedCard>
                     </StaggerItem>
@@ -1123,7 +1048,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
               {openDoubts.length === 0 ? (
                 <div className="py-10 text-center space-y-2">
-                  <HelpCircle className="w-8 h-8 text-slate-600 mx-auto" />
+                  <HelpCircle className="w-8 h-8 text-slate-500 mx-auto" />
                   <p className="text-sm font-bold text-white">No open doubts</p>
                   <p className="text-xs text-slate-400">
                     When a student sends you a doubt, it lands here with their
@@ -1135,14 +1060,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     M15 added "Add Student" on the Chat screen (where a
                     student_teacher channel actually gets created); this links to
                     it so the empty state offers the one action that can fill it. */}
-                  <button
-                    type="button"
-                    onClick={() => setCurrentView('doubt-chat')}
-                    className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition"
-                  >
+                  <Button variant="primary" type="button" onClick={() => setCurrentView('doubt-chat')}>
                     <Plus className="w-3.5 h-3.5" />
                     Add a Student to start receiving doubts
-                  </button>
+                  </Button>
                   <p className="text-[10px] text-slate-500 pt-1">
                     Opens Chat, where you can add a student by their
                     School-Connect ID.
@@ -1177,15 +1098,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <div className="pt-2 border-t border-slate-700 flex items-center justify-end">
                       <div className="flex items-center gap-2">
                         {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
-                        <AnimatedButton
-                          onClick={() => {
-                            setActiveChannelId(ch.id);
-                            setCurrentView('doubt-chat');
-                          }}
-                          className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow"
-                        >
+                        <Button variant="primary" onClick={() => { setActiveChannelId(ch.id); setCurrentView('doubt-chat'); }}>
                           Reply in Doubt Chat
-                        </AnimatedButton>
+                        </Button>
                       </div>
                     </div>
                   </div>
@@ -1276,25 +1191,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                           </p>
                         </div>
                         {/* ✨ Animation: spring reply button (hover 1.05 / tap 0.95) */}
-                        <AnimatedButton
-                          onClick={() => {
-                            setActiveChannelId(ch.id);
-                            setCurrentView('doubt-chat');
-                          }}
-                          className="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold shrink-0"
-                        >
+                        <Button variant="primary" className="shrink-0" onClick={() => { setActiveChannelId(ch.id); setCurrentView('doubt-chat'); }}>
                           Reply
-                        </AnimatedButton>
+                        </Button>
                       </div>
                     ))
                   )}
                   {openDoubts.length > 3 && (
-                    <button
-                      onClick={() => setActiveTab('doubts')}
-                      className="text-[11px] text-purple-300 hover:text-purple-200 font-semibold"
-                    >
+                    <Button variant="ghost" onClick={() => setActiveTab('doubts')}>
                       View all {openDoubts.length} open doubts →
-                    </button>
+                    </Button>
                   )}
                 </div>
               </AnimatedCard>
@@ -1707,12 +1613,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </div>
 
               {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-              <AnimatedButton
-                type="submit"
-                className="px-5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md"
-              >
+              <Button variant="primary" type="submit">
                 Publish to Question Bank
-              </AnimatedButton>
+              </Button>
             </form>
           </div>
         )}
@@ -1748,12 +1651,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <p className="text-xs text-slate-400">
                   You have not published any questions yet.
                 </p>
-                <AnimatedButton
-                  onClick={() => setActiveTab('create-question')}
-                  className="mt-3 px-3.5 py-1.5 rounded-lg bg-purple-600 text-white text-[11px] font-bold"
-                >
+                <Button variant="primary" className="mt-3" onClick={() => setActiveTab('create-question')}>
                   + Add your first question
-                </AnimatedButton>
+                </Button>
               </div>
             ) : (
               <div className="divide-y divide-slate-800 rounded-lg border border-slate-800 overflow-hidden">
@@ -1786,54 +1686,30 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                         <div className="flex items-center gap-2 shrink-0">
                           {isEditing ? (
                             <>
-                              <button
-                                onClick={saveQuestionEdit}
-                                className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition"
-                                title="Save the changes to this question"
-                              >
+                              <Button variant="success" onClick={saveQuestionEdit} title="Save the changes to this question">
                                 Save
-                              </button>
-                              <button
-                                onClick={() => setEditingQuestionId(null)}
-                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
-                                title="Discard the changes"
-                              >
+                              </Button>
+                              <Button variant="secondary" onClick={() => setEditingQuestionId(null)} title="Discard the changes">
                                 Cancel
-                              </button>
+                              </Button>
                             </>
                           ) : pendingDeleteQuestionId === q.id ? (
                             <>
-                              <button
-                                onClick={() => confirmDeleteQuestion(q.id)}
-                                className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition"
-                                title="Withdraw this question for good"
-                              >
+                              <Button variant="danger" onClick={() => confirmDeleteQuestion(q.id)} title="Withdraw this question for good">
                                 Confirm
-                              </button>
-                              <button
-                                onClick={() => setPendingDeleteQuestionId(null)}
-                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
-                                title="Keep this question"
-                              >
+                              </Button>
+                              <Button variant="secondary" onClick={() => setPendingDeleteQuestionId(null)} title="Keep this question">
                                 Cancel
-                              </button>
+                              </Button>
                             </>
                           ) : (
                             <>
-                              <button
-                                onClick={() => startEditQuestion(q)}
-                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
-                                title="Edit this question"
-                              >
+                              <Button variant="secondary" onClick={() => startEditQuestion(q)} title="Edit this question">
                                 Edit
-                              </button>
-                              <button
-                                onClick={() => setPendingDeleteQuestionId(q.id)}
-                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
-                                title="Withdraw this question from the bank"
-                              >
+                              </Button>
+                              <Button variant="danger" onClick={() => setPendingDeleteQuestionId(q.id)} title="Withdraw this question from the bank">
                                 Delete
-                              </button>
+                              </Button>
                             </>
                           )}
                         </div>
@@ -2283,13 +2159,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </div>
 
               {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-              <AnimatedButton
-                type="submit"
-                disabled={isPublishing}
-                className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs disabled:opacity-60 disabled:cursor-not-allowed"
-              >
+              <Button variant="primary" type="submit" disabled={isPublishing}>
                 {isPublishing ? 'Publishing…' : 'Publish Test to Test Series'}
-              </AnimatedButton>
+              </Button>
             </form>
 
             {/* My published tests — the author can withdraw one for real.
@@ -2338,44 +2210,26 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             {/* FIX(T-003): edit in place — previously the only way to
                             change a published test was Delete and rebuild it. */}
                             {editingTestId !== t.id && (
-                              <button
-                                onClick={() => startEditTest(t)}
-                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
-                                title="Edit this test"
-                              >
+                              <Button variant="secondary" onClick={() => startEditTest(t)} title="Edit this test">
                                 Edit
-                              </button>
+                              </Button>
                             )}
-                            <button
-                              onClick={() => startCBTTest(t)}
-                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
-                              title="Preview this test in the CBT engine"
-                            >
+                            <Button variant="secondary" onClick={() => startCBTTest(t)} title="Preview this test in the CBT engine">
                               Preview
-                            </button>
+                            </Button>
                             {pendingDeleteTestId === t.id ? (
                               <>
-                                <button
-                                  onClick={() => confirmDeleteTest(t.id)}
-                                  className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition"
-                                >
+                                <Button variant="danger" onClick={() => confirmDeleteTest(t.id)}>
                                   Confirm
-                                </button>
-                                <button
-                                  onClick={() => setPendingDeleteTestId(null)}
-                                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
-                                >
+                                </Button>
+                                <Button variant="secondary" onClick={() => setPendingDeleteTestId(null)}>
                                   Cancel
-                                </button>
+                                </Button>
                               </>
                             ) : (
-                              <button
-                                onClick={() => setPendingDeleteTestId(t.id)}
-                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
-                                title="Withdraw this test from the series"
-                              >
+                              <Button variant="danger" onClick={() => setPendingDeleteTestId(t.id)} title="Withdraw this test from the series">
                                 Delete
-                              </button>
+                              </Button>
                             )}
                           </div>
                         </div>
@@ -2478,20 +2332,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               recorded attempts stay as they are.
                             </p>
                             <div className="flex items-center gap-2">
-                              <button
-                                onClick={saveTestEdit}
-                                className="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
-                                title="Save the changes to this test"
-                              >
+                              <Button variant="success" className="flex-1" onClick={saveTestEdit} title="Save the changes to this test">
                                 Save changes
-                              </button>
-                              <button
-                                onClick={() => setEditingTestId(null)}
-                                className="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition"
-                                title="Discard the changes"
-                              >
+                              </Button>
+                              <Button variant="secondary" className="flex-1" onClick={() => setEditingTestId(null)} title="Discard the changes">
                                 Cancel
-                              </button>
+                              </Button>
                             </div>
                           </div>
                         )}
@@ -2516,13 +2362,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 chapter ke saath publish karo — wahi listing Study, PYQ aur Store sab
                 jagah dikhegi, aur bikri/earning "Meri Books / Bikri" me.
               </span>
-              <button
-                type="button"
-                onClick={() => setCurrentView('ncert' as never)}
-                className="ml-auto px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold"
-              >
+              <Button variant="primary" className="ml-auto" type="button" onClick={() => setCurrentView('ncert' as never)}>
                 Library kholo
-              </button>
+              </Button>
             </div>
 
             <div className="flex items-center justify-between">
@@ -2545,12 +2387,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </span>
               )}
               {/* ✨ Animation: spring toggle button (hover 1.05 / tap 0.95) */}
-              <AnimatedButton
-                onClick={() => setShowAddResource((v) => !v)}
-                className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold"
-              >
+              <Button variant="primary" onClick={() => setShowAddResource((v) => !v)}>
                 {showAddResource ? 'Cancel' : '+ Add New Resource'}
-              </AnimatedButton>
+              </Button>
             </div>
 
             {/* FIX(T-010): search the listings, matching the student marketplace. */}
@@ -2569,14 +2408,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   className="bg-transparent text-sm text-slate-200 placeholder:text-slate-500 outline-none flex-1 min-w-0"
                 />
                 {listingSearch && (
-                  <button
-                    onClick={() => setListingSearch('')}
-                    className="text-slate-500 hover:text-slate-300"
-                    aria-label="Clear listing search"
-                    title="Clear listing search"
-                  >
+                  <Button variant="ghost" onClick={() => setListingSearch('')} aria-label="Clear listing search" title="Clear listing search">
                     <X className="w-4 h-4" />
-                  </button>
+                  </Button>
                 )}
                 <span className="text-[10px] text-slate-500 shrink-0">
                   {visibleListings.length}/{marketplaceItems.length}
@@ -2703,12 +2537,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   </div>
                 </div>
                 {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-                <AnimatedButton
-                  type="submit"
-                  className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold"
-                >
+                <Button variant="primary" type="submit">
                   Publish Resource
-                </AnimatedButton>
+                </Button>
                 {/* FIX(C4): publishing gave no confirmation either way. */}
                 <p className="text-[10px] text-slate-500">
                   Leave Price empty to list it as free. A number like{' '}
@@ -2846,38 +2677,22 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             </select>
                           </label>
                           <div className="flex items-center gap-2">
-                            <button
-                              onClick={saveItemEdit}
-                              className="flex-1 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
-                              title="Save the changes to this listing"
-                            >
+                            <Button variant="success" className="flex-1" onClick={saveItemEdit} title="Save the changes to this listing">
                               Save
-                            </button>
-                            <button
-                              onClick={() => setEditingItemId(null)}
-                              className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition"
-                              title="Discard the changes"
-                            >
+                            </Button>
+                            <Button variant="secondary" className="flex-1" onClick={() => setEditingItemId(null)} title="Discard the changes">
                               Cancel
-                            </button>
+                            </Button>
                           </div>
                         </div>
                       ) : (
                         <div className="flex items-center gap-2">
-                          <AnimatedButton
-                            onClick={() => startEditItem(item)}
-                            className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-semibold"
-                            title="Edit this listing"
-                          >
+                          <Button variant="secondary" className="flex-1" onClick={() => startEditItem(item)} title="Edit this listing">
                             Edit
-                          </AnimatedButton>
-                          <AnimatedButton
-                            onClick={() => removeMarketplaceItem(item.id)}
-                            className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-rose-300 text-[11px] font-semibold"
-                            title="Unlist this resource"
-                          >
+                          </Button>
+                          <Button variant="danger" className="flex-1" onClick={() => removeMarketplaceItem(item.id)} title="Unlist this resource">
                             Remove
-                          </AnimatedButton>
+                          </Button>
                         </div>
                       )
                     ) : (
@@ -2897,12 +2712,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               {marketplaceItems.length > 0 && visibleListings.length === 0 && (
                 <p className="col-span-3 text-slate-500 text-xs">
                   No listing matches “{listingSearch}”.{' '}
-                  <button
-                    onClick={() => setListingSearch('')}
-                    className="text-purple-400 hover:text-purple-300 font-semibold underline"
-                  >
+                  <Button variant="ghost" onClick={() => setListingSearch('')}>
                     Clear the search
-                  </button>
+                  </Button>
                 </p>
               )}
             </StaggerList>

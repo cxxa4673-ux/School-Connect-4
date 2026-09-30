@@ -1,3 +1,6 @@
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { PrepSyncNotice } from '../preparation/PrepUI';
 import { SolutionPanel } from '../study/SolutionPanel';
 import { BookmarkCollections } from '../preparation/BookmarkCollections';
@@ -166,25 +169,17 @@ export const BookmarksView: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => practiseSet(filtered)}
-            disabled={filtered.length === 0}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white text-xs font-bold transition"
-            /* FIX(INFO): explain the disabled state instead of only the action. */
+          <Button variant="primary" onClick={() => practiseSet(filtered)} disabled={filtered.length === 0} /* FIX(INFO): explain the disabled state instead of only the action. */
             title={
               filtered.length === 0
                 ? 'Disabled — no bookmarked questions to practise yet. Use “Find more PYQs” below to bookmark some first.'
                 : 'Build a CBT test from every question listed here'
-            }
-          >
+            }>
             <Timer className="w-4 h-4" /> Practise these {filtered.length}
-          </button>
-          <button
-            onClick={() => setCurrentView('pyq')}
-            className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold"
-          >
+          </Button>
+          <Button variant="secondary" onClick={() => setCurrentView('pyq')}>
             Find more PYQs
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -195,9 +190,9 @@ export const BookmarksView: React.FC = () => {
           }`}
         >
           <span>{toast.text}</span>
-          <button onClick={() => setToast(null)}>
+          <Button variant="ghost" onClick={() => setToast(null)}>
             <X className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
       )}
 
@@ -230,23 +225,17 @@ export const BookmarksView: React.FC = () => {
           {/* FIX(INFO): this read "CSV" with no title and no aria-label, so when
               it was disabled there was nothing to tell the user why or what would
               enable it. A disabled control owes an explanation. */}
-          <button
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 disabled:opacity-40"
-            onClick={exportCsv}
-            disabled={filtered.length === 0}
-            aria-label={
+          <Button variant="secondary" onClick={exportCsv} disabled={filtered.length === 0} aria-label={
               filtered.length === 0
                 ? 'Export bookmarks as CSV — disabled, no bookmarks to export yet'
                 : `Export ${filtered.length} bookmarked questions as CSV`
-            }
-            title={
+            } title={
               filtered.length === 0
                 ? 'Disabled — there are no bookmarks to export yet. Bookmark a question from the PYQ bank first.'
                 : 'Download the listed bookmarks as a CSV file'
-            }
-          >
+            }>
             <Download className="w-3.5 h-3.5" /> CSV
-          </button>
+          </Button>
         </div>
 
         <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5">
@@ -254,37 +243,22 @@ export const BookmarksView: React.FC = () => {
             <Filter className="w-3 h-3" /> Subject
           </span>
           {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
-            <button
-              key={sub}
-              onClick={() => setSelectedSubject(sub)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
-                selectedSubject === sub ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+            <Chip selected={selectedSubject === sub} key={sub} onClick={() => setSelectedSubject(sub)}>
               {sub}
-            </button>
+            </Chip>
           ))}
           {tags.length > 0 && (
             <>
               <span className="text-[10px] uppercase tracking-wide text-slate-500 font-bold shrink-0 pl-2 flex items-center gap-1">
                 <Tag className="w-3 h-3" /> Tag
               </span>
-              <button
-                onClick={() => setTagFilter('All')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${tagFilter === 'All' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-              >
+              <Chip selected={tagFilter === 'All'} onClick={() => setTagFilter('All')}>
                 All
-              </button>
+              </Chip>
               {tags.map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setTagFilter(t)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
-                    tagFilter === t ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
+                <Chip selected={tagFilter === t} key={t} onClick={() => setTagFilter(t)}>
                   {t}
-                </button>
+                </Chip>
               ))}
             </>
           )}
@@ -292,49 +266,37 @@ export const BookmarksView: React.FC = () => {
 
         {filtered.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
-            <button
-              className="text-[11px] font-bold text-slate-400 hover:text-white"
-              onClick={() => {
+            <Button variant="ghost" onClick={() => {
                 const all = filtered.every((b) => checked[b.id]);
                 setChecked(all ? {} : Object.fromEntries(filtered.map((b) => [b.id, true])));
-              }}
-            >
+              }}>
               {filtered.every((b) => checked[b.id]) ? 'Clear selection' : 'Select all'}
-            </button>
+            </Button>
             {checkedIds.length > 0 && (
               <>
                 <span className="text-[11px] text-slate-500">{checkedIds.length} selected</span>
-                <button
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-600/25 hover:bg-purple-600/40 border border-purple-500/40 text-purple-100 text-[11px] font-bold"
-                  onClick={() => {
+                <Button variant="secondary" onClick={() => {
                     let n = 0;
                     for (const b of filtered) if (checked[b.id] && importQuestionAsCard(b.question, 'From Bookmarks')) n += 1;
                     say(n ? 'ok' : 'err', n ? `${n} card${n === 1 ? '' : 's'} created from the selection.` : 'Those bookmarks are already flashcards.');
                     setChecked({});
-                  }}
-                >
+                  }}>
                   <Layers className="w-3 h-3" /> Make flashcards
-                </button>
-                <button
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold"
-                  onClick={() => {
+                </Button>
+                <Button variant="primary" onClick={() => {
                     practiseSet(filtered.filter((b) => checked[b.id]));
                     setChecked({});
-                  }}
-                >
+                  }}>
                   <Timer className="w-3 h-3" /> Practise selection
-                </button>
-                <button
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-[11px] font-bold"
-                  onClick={() => {
+                </Button>
+                <Button variant="danger" onClick={() => {
                     if (!window.confirm(`Remove ${checkedIds.length} bookmark(s)?`)) return;
                     checkedIds.forEach((id) => removeById(id));
                     setChecked({});
                     say('ok', 'Bookmarks removed.');
-                  }}
-                >
+                  }}>
                   <Trash2 className="w-3 h-3" /> Remove
-                </button>
+                </Button>
               </>
             )}
           </div>
@@ -353,9 +315,9 @@ export const BookmarksView: React.FC = () => {
               : 'Clear the search, subject or tag filter to see the rest.'}
           </p>
           {bookmarks.length === 0 && (
-            <button onClick={() => setCurrentView('pyq')} className="mt-2 px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">
+            <Button variant="primary" onClick={() => setCurrentView('pyq')}>
               Browse PYQs to bookmark
-            </button>
+            </Button>
           )}
         </div>
       ) : (
@@ -400,14 +362,10 @@ export const BookmarksView: React.FC = () => {
                     </time>
                   </div>
 
-                  <button
-                    onClick={() => removeBookmark(bookmarkId)}
-                    className="text-slate-400 hover:text-rose-400 flex items-center gap-1 text-xs transition shrink-0"
-                    title="Remove from bookmarks"
-                  >
+                  <Button variant="ghost" onClick={() => removeBookmark(bookmarkId)} title="Remove from bookmarks">
                     <Trash2 className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Remove</span>
-                  </button>
+                  </Button>
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed whitespace-pre-line"><RichText text={q.questionText} /></p>
@@ -443,21 +401,18 @@ export const BookmarksView: React.FC = () => {
                         placeholder="Why did you save this? Which step broke you?"
                       />
                       <div className="flex items-center justify-end gap-2">
-                        <button className="text-[11px] text-slate-400 hover:text-white" onClick={() => setNoteDraft(null)}>
+                        <Button variant="ghost" onClick={() => setNoteDraft(null)}>
                           Cancel
-                        </button>
-                        <button
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
-                          onClick={() => {
+                        </Button>
+                        <Button variant="success" onClick={() => {
                             // Notes are part of the bookmark record: re-saving with the
                             // same question + tag updates the row in place.
                             saveNote(bookmarkId, noteDraft.text, tag);
                             setNoteDraft(null);
                             say('ok', 'Note saved.');
-                          }}
-                        >
+                          }}>
                           <Check className="w-3 h-3" /> Save note
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   ) : (
@@ -466,41 +421,28 @@ export const BookmarksView: React.FC = () => {
                         <StickyNote className="w-3 h-3 inline mr-1 text-amber-400" />
                         {note ? note : <span className="text-slate-600">No note yet — one line here is what makes this useful in March.</span>}
                       </p>
-                      <button className="text-[10px] font-bold text-slate-400 hover:text-white shrink-0" onClick={() => setNoteDraft({ id: bookmarkId, text: note || '' })}>
+                      <Button variant="ghost" onClick={() => setNoteDraft({ id: bookmarkId, text: note || '' })}>
                         {note ? 'Edit' : 'Add note'}
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs">
-                  <button
-                    onClick={() => setShowSolution((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}
-                    className="text-blue-400 hover:text-blue-300 font-semibold"
-                  >
+                  <Button variant="ghost" onClick={() => setShowSolution((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}>
                     {isExp ? 'Hide solution' : 'View full solution'}
-                  </button>
+                  </Button>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      onClick={() => toFlashcard(q)}
-                      className="text-cyan-300 hover:text-cyan-200 font-semibold flex items-center gap-1 text-[11px]"
-                      title="Add to your flashcard decks"
-                    >
+                    <Button variant="ghost" onClick={() => toFlashcard(q)} title="Add to your flashcard decks">
                       <Layers className="w-3.5 h-3.5" /> To flashcard
-                    </button>
-                    <button
-                      onClick={() => practiseSet([{ id: bookmarkId, question: q, note, tag, savedAt, userId: currentUser.id, questionId: q.id }])}
-                      className="text-amber-300 hover:text-amber-200 font-semibold flex items-center gap-1 text-[11px]"
-                    >
+                    </Button>
+                    <Button variant="ghost" onClick={() => practiseSet([{ id: bookmarkId, question: q, note, tag, savedAt, userId: currentUser.id, questionId: q.id }])}>
                       <Timer className="w-3.5 h-3.5" /> Practise
-                    </button>
-                    <button
-                      onClick={() => triggerAIQuickPrompt(`Explain this bookmarked question in detail, step by step: "${q.questionText}"`)}
-                      className="text-purple-300 hover:text-purple-200 font-semibold flex items-center gap-1 text-[11px]"
-                    >
+                    </Button>
+                    <Button variant="ghost" onClick={() => triggerAIQuickPrompt(`Explain this bookmarked question in detail, step by step: "${q.questionText}"`)}>
                       <Sparkles className="w-3.5 h-3.5" /> Ask AI tutor
-                    </button>
+                    </Button>
                   </div>
                 </div>
 

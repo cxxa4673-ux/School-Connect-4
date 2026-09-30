@@ -19,11 +19,13 @@ import {
   cancelledOrderFor,
   contentUrlFor,
   entitledItemIds,
+  isExpiredPending,
   loadAllOrders,
   loadOrders,
   loadReviews,
   reviewsForItem,
   pendingOrderFor,
+  raiseOrderIssueLocal,
   ratingForItem,
   fetchOrders,
   saveOrders,
@@ -38,6 +40,7 @@ import {
   type StoreOrder,
   type StoreReview,
 } from '../../types.store';
+import { buildUpiCheckoutFromNote } from '../../services/payments/adapters/upi';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import {
   BookOpen,
@@ -169,6 +172,10 @@ export const BookStore: React.FC = () => {
         } else {
           commitOrders([...orders, order]);
         }
+      } else if (checkout && String(checkout.provider) === 'upi') {
+        // Direct UPI (0% fee) — QR/link neeche modal me dikhega (activeOrderFor).
+        commitOrders([...orders, order]);
+        setNotice(`QR scan karke pay karo "${item.title}" ke liye — neeche checkout box me.`);
       } else {
         const next = [...orders, order];
         commitOrders(next);
@@ -268,6 +275,24 @@ export const BookStore: React.FC = () => {
     ownedIds.includes(item.id) ? null : pendingOrderFor(orders, item.id);
 
   /**
+   * Pending UPI order ka QR/link dobara bana do (secret kuch bhi nahi —
+   * VPA public hi hota hai, isliye reload ke baad bhi state khone ka dar
+   * nahi). `order.gatewayOrderId` hamesha wahi note hai jo checkout ke waqt
+   * bana tha, to link bilkul same rehta hai.
+   */
+  const upiVpa = String(import.meta.env.VITE_UPI_VPA || '').trim();
+  const upiPayeeName = String(import.meta.env.VITE_UPI_PAYEE_NAME || 'School Connect').trim();
+  const upiCheckoutFor = (order: StoreOrder | null | undefined) => {
+    if (!order || order.gateway !== 'upi' || !order.gatewayOrderId || !upiVpa) return null;
+    return buildUpiCheckoutFromNote({
+      vpa: upiVpa,
+      payeeName: upiPayeeName,
+      amountPaise: order.amountPaise,
+      note: order.gatewayOrderId,
+    });
+  };
+
+  /**
    * Aakhri order cancel hua tha? (seller ne payment na aane par cancel kiya)
    * Tab student ko saaf dikhta hai ki wo dobara kharid sakta hai — warna cancel
    * ka pata hi na chalne se wo sochta rehta ki order abhi pending hai.
@@ -284,6 +309,57 @@ export const BookStore: React.FC = () => {
     [orders, currentUser?.id],
   );
   const [showOrders, setShowOrders] = useState(false);
+  const [issueOpenFor, setIssueOpenFor] = useState<string | null>(null);
+  const [issueDraft, setIssueDraft] = useState<Record<string, string>>({});
+  const [issueBusyId, setIssueBusyId] = useState<string | null>(null);
+
+  /** "Paisa diya, access nahi mila" jaisi problem — seller ko order ke saath dikhti hai. */
+  const raiseIssue = async (order: StoreOrder) => {
+    const note = (issueDraft[order.id] || '').trim();
+    if (!note) return;
+    setIssueBusyId(order.id);
+    try {
+      const res = await fetch('/api/payments/store/orders/support', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id, note }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
+      if (!data.ok) {
+        setNotice(`Complaint bhej nahi payi: ${data.message || data.error || 'try again'}`);
+        return;
+      }
+      const next = raiseOrderIssueLocal(orders, order.id, note);
+      setOrders(next);
+      saveOrders(currentUser?.id || 'guest', next, { cloud: false });
+      setIssueOpenFor(null);
+      setIssueDraft((d) => ({ ...d, [order.id]: '' }));
+      setNotice('Complaint seller tak pahunch gayi — jawab yahin dikhega.');
+    } catch {
+      setNotice('Complaint bhejne me dikkat aayi — dobara try karo.');
+    } finally {
+      setIssueBusyId(null);
+    }
+  };
+
+  /** Bahut der se pending order — buyer khud cancel karke dobara try kar sakta hai. */
+  const expireStuckOrder = async (order: StoreOrder) => {
+    try {
+      const res = await fetch('/api/payments/store/orders/expire', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
+      if (data.ok) {
+        const next = updateOrderStatus(orders, order.id, 'cancelled', new Date().toISOString());
+        commitOrders(next);
+        setNotice(`"${order.itemTitle}" ka pending order cancel ho gaya — dobara try kar sakte ho.`);
+      }
+    } catch {
+      /* best effort — order server par pending hi reh jayega, seller se bhi cancel ho sakta hai */
+    }
+  };
 
   const pendingCount = myOrders.filter(
     (o) => o.status === 'pending' || o.status === 'created',
@@ -425,35 +501,85 @@ export const BookStore: React.FC = () => {
             <ul className="px-4 pb-3 space-y-1.5">
               {myOrders.map((o) => {
                 const meta = orderStatusMeta(o.status);
+                const stuck = isExpiredPending(o);
                 return (
                   <li
                     key={o.id}
-                    className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
+                    className="rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
                   >
-                    <span className="text-xs text-slate-200">{o.itemTitle}</span>
-                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${meta.className}`}>
-                      {meta.label}
-                    </span>
-                    <span className="text-[11px] text-slate-500">
-                      {formatPaise(o.amountPaise)} · {String(o.createdAt || '').slice(0, 10)}
-                    </span>
-                    {o.status === 'cancelled' && (
-                      <span className="text-[11px] text-slate-400">
-                        Item store me hai — dobara kharid sakte ho.
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs text-slate-200">{o.itemTitle}</span>
+                      <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${meta.className}`}>
+                        {meta.label}
                       </span>
+                      <span className="text-[11px] text-slate-500">
+                        {formatPaise(o.amountPaise)} · {String(o.createdAt || '').slice(0, 10)}
+                      </span>
+                      {o.status === 'cancelled' && (
+                        <span className="text-[11px] text-slate-400">
+                          Item store me hai — dobara kharid sakte ho.
+                        </span>
+                      )}
+                      {stuck && (
+                        <button
+                          type="button"
+                          onClick={() => void expireStuckOrder(o)}
+                          className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500/50 hover:text-red-300 text-[11px] font-semibold"
+                        >
+                          Cancel karo, dobara try karo
+                        </button>
+                      )}
+                      {o.status === 'paid' && (!o.supportStatus || o.supportStatus === 'none') && (
+                        <button
+                          type="button"
+                          onClick={() => setIssueOpenFor(issueOpenFor === o.id ? null : o.id)}
+                          className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
+                        >
+                          Problem hai?
+                        </button>
+                      )}
+                      {listed.some((i) => i.id === o.itemId) && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const found = listed.find((i) => i.id === o.itemId);
+                            if (found) openDetail(found);
+                          }}
+                          aria-label={`Kholo ${o.itemTitle}`}
+                          className="ml-auto px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
+                        >
+                          Kholo
+                        </button>
+                      )}
+                    </div>
+                    {o.supportStatus === 'open' && (
+                      <p className="mt-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[11px] text-amber-200">
+                        Aapki complaint: “{o.supportNote}” — seller ka jawab abhi baaki hai.
+                      </p>
                     )}
-                    {listed.some((i) => i.id === o.itemId) && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const found = listed.find((i) => i.id === o.itemId);
-                          if (found) openDetail(found);
-                        }}
-                        aria-label={`Kholo ${o.itemTitle}`}
-                        className="ml-auto px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
-                      >
-                        Kholo
-                      </button>
+                    {o.supportStatus === 'resolved' && (
+                      <p className="mt-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[11px] text-emerald-200">
+                        Seller ka jawab: “{o.supportResolution}”
+                      </p>
+                    )}
+                    {issueOpenFor === o.id && (
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={issueDraft[o.id] || ''}
+                          onChange={(e) => setIssueDraft((d) => ({ ...d, [o.id]: e.target.value }))}
+                          placeholder="Kya problem hai? (jaise: access nahi mila)"
+                          className="min-w-[200px] flex-1 rounded-lg border border-slate-700 bg-slate-950/60 px-2 py-1 text-[11px] text-slate-100 placeholder:text-slate-500"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => void raiseIssue(o)}
+                          disabled={issueBusyId === o.id}
+                          className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold disabled:opacity-60"
+                        >
+                          Bhejo
+                        </button>
+                      </div>
                     )}
                   </li>
                 );
@@ -740,10 +866,50 @@ export const BookStore: React.FC = () => {
                   </>
                 ) : activeOrderFor(openItem) ? (
                   // Dobara order na ho — pehle wala pending hi rehne do.
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-200 text-[11px] font-bold">
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                    Payment pending — seller confirm karega
-                  </span>
+                  (() => {
+                    const pending = activeOrderFor(openItem);
+                    const upi = upiCheckoutFor(pending);
+                    if (upi) {
+                      return (
+                        <div className="w-full rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
+                          <p className="flex items-center gap-1.5 text-[11px] font-bold text-amber-200">
+                            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                            UPI se ₹{upi.amount} pay karo — QR scan karo ya UPI app kholo
+                          </p>
+                          <div className="mt-2 flex items-center gap-3">
+                            <img
+                              src={upi.qrImage}
+                              alt="UPI QR code"
+                              className="h-28 w-28 rounded-lg border border-slate-700 bg-white p-1"
+                            />
+                            <div className="flex flex-col gap-1.5">
+                              <a
+                                href={upi.link}
+                                className="inline-flex items-center justify-center rounded-lg bg-amber-600 hover:bg-amber-500 px-3 py-1.5 text-[11px] font-bold text-white"
+                              >
+                                UPI app me kholo
+                              </a>
+                              <p className="text-[10px] text-slate-400">
+                                UPI ID: <span className="text-slate-200">{upi.vpa}</span>
+                              </p>
+                              <p className="text-[10px] text-slate-400">
+                                Note likho: <span className="text-slate-200">{upi.note}</span>
+                              </p>
+                              <p className="text-[10px] text-slate-500">
+                                Pay karne ke baad automatically ya seller ke confirm karne par access mil jayega.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    }
+                    return (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-200 text-[11px] font-bold">
+                        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                        Payment pending — seller confirm karega
+                      </span>
+                    );
+                  })()
                 ) : (
                   <>
                     {cancelledOrderForItem(openItem) && (

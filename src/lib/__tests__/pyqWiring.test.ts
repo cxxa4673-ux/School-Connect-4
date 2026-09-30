@@ -5,8 +5,9 @@ import { join } from 'node:path';
 /**
  * PYQ wiring contract — "sara kuch functional, koi dead button nahi".
  *
- * Every <button> in the PYQ flow must carry an onClick handler (the single
- * exception is the numerical-answer submit button, which lives inside a
+ * Every control in the PYQ flow — the shared <Button>/<Chip> vocabulary and
+ * the few marked raw <button>s — must carry an onClick handler (the single
+ * exception is the numerical-answer submit, which is a type="submit" inside a
  * <form onSubmit>), and every persistence path must go through a real
  * store: PreparationContext rows (Supabase preparation_records), AppContext
  * bookmarks/attempts, or the authorized /api/pyq/check scoring route.
@@ -16,9 +17,10 @@ const read = (p: string) =>
 
 const buttonsWithoutOnClick = (src: string): number[] => {
   const lines: number[] = [];
-  const re = /<button\b[^>]*>/g;
+  const re = /<(?:button|Button|Chip|ChipChoice)\b[^>]*>/g;
   for (const m of src.matchAll(re)) {
-    if (!m[0].includes('onClick')) lines.push(src.slice(0, m.index).split('\n').length);
+    const wired = m[0].includes('onClick') || m[0].includes('type="submit"');
+    if (!wired) lines.push(src.slice(0, m.index).split('\n').length);
   }
   return lines;
 };
@@ -36,12 +38,10 @@ describe('PYQ buttons are all wired', () => {
       const src = read(f);
       const orphan = buttonsWithoutOnClick(src);
       if (f === 'QuestionCard.tsx') {
-        // the numerical "Check answer" submit button is form-driven
+        // the numerical "Check answer" submit is form-driven (type="submit")
         expect(src).toContain('onSubmit=');
-        expect(orphan.length).toBe(1);
-      } else {
-        expect(orphan).toEqual([]);
       }
+      expect(orphan).toEqual([]);
     });
   }
 

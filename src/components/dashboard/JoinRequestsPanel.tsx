@@ -12,6 +12,8 @@ import React from 'react';
 import { RefreshCw, Check, X, Clock3, UserRound, Inbox } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchIncomingJoinRequests, respondJoinRequest } from '../../services/discoveryService';
+// Shared button vocabulary (usability audit issue 3).
+import { Button } from '../ui/Button';
 import type { InstitutionJoinRequest } from '../../types';
 
 export const JoinRequestsPanel: React.FC = () => {
@@ -76,20 +78,22 @@ export const JoinRequestsPanel: React.FC = () => {
         </div>
         {pendingRow ? (
           <div className="flex gap-2">
-            <button
+            <Button
+              variant="success"
               onClick={() => respond(r, true)}
               disabled={busyId === r.id}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1"
+              aria-label={`Approve the join request from ${r.studentName || r.studentId}`}
             >
               <Check className="w-3.5 h-3.5" /> Approve
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="danger"
               onClick={() => respond(r, false)}
               disabled={busyId === r.id}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-rose-300 hover:bg-rose-500/10 disabled:opacity-50 text-xs font-bold inline-flex items-center gap-1"
+              aria-label={`Reject the join request from ${r.studentName || r.studentId}`}
             >
               <X className="w-3.5 h-3.5" /> Reject
-            </button>
+            </Button>
           </div>
         ) : (
           <span
@@ -115,15 +119,12 @@ export const JoinRequestsPanel: React.FC = () => {
             Public profile par "Join Request" dabane wale students/parents yahan dikhte hain. ID wala purana enrol flow isi ke saath chalta hai.
           </p>
         </div>
-        <button
-          onClick={load}
-          className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5"
-        >
+        <Button variant="secondary" onClick={load} aria-label="Refresh the join requests">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
-        </button>
+        </Button>
       </div>
 
-      {flash && <p className="text-xs text-indigo-200 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-3 py-2">{flash}</p>}
+      {flash && <p className="text-xs text-indigo-300 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-3 py-2">{flash}</p>}
       {error && <p className="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/40 rounded-xl px-3 py-2">{error}</p>}
 
       {loading ? (
@@ -134,7 +135,7 @@ export const JoinRequestsPanel: React.FC = () => {
         </div>
       ) : requests.length === 0 ? (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
-          <Inbox className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+          <Inbox className="w-8 h-8 text-slate-500 mx-auto mb-2" />
           <p className="text-slate-200 font-semibold text-sm">Abhi koi join request nahi</p>
           <p className="text-xs text-slate-500 mt-1">
             Public profile live hone ke baad students yahan request bhej payenge.
