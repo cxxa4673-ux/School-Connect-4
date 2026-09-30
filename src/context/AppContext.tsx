@@ -1039,12 +1039,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setDataSyncErrors({});
     setSyncRetryCount((c) => c + 1);
   };
-  const [questions, setQuestions] = useState<Question[]>(() =>
-    loadLocal<Question[]>(
+  const [questions, setQuestions] = useState<Question[]>(() => {
+    const cached = loadLocal<Question[]>(
       bootIsDemo ? 'questions' : `questions_${bootProfile?.id}`,
       seedIfDemo<Question[]>(SAMPLE_QUESTIONS, [])
-    )
-  );
+    );
+    // Older builds cached q_bio_1 ("NEET 2024 Main Paper") under real users.
+    // Remove seed IDs before the first render, not only after account hydration.
+    return bootIsDemo ? cached : stripDemoRecords(cached, bootProfile);
+  });
 
   const [syllabus, setSyllabus] = useState<SyllabusChapter[]>(() =>
     // ZERO-FAKE POLICY: real users start with EMPTY syllabus — no demo chapters.
@@ -2328,7 +2331,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const scopedTests = filterScopedTests(testsDb as Test[], currentUser);
           setTests(prev => [...prev.filter(t => t.authorId === currentUser.id && (t.localOnly || t.id.startsWith('practice_'))), ...scopedTests]);
 
-          if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
+          // For read-only students/parents a successful *empty* safe-bank read
+          // is authoritative. The old length guard kept a stale local demo
+          // question visible forever when public.questions was actually empty.
+          // Keep staff offline drafts only when the server has no rows yet.
+          if (!getCollectionErrors().questions) {
+            const safeBank = stripDemoRecords(questionsDb as Question[], currentUser);
+            if (safeBank.length || currentUser.role === 'student' || currentUser.role === 'parent') {
+              setQuestions(safeBank);
+            }
+          }
 
           const scopedMarketplace = filterScopedMarketplace(marketplaceDb as unknown as ResourceItem[], currentUser);
           setMarketplaceItems(scopedMarketplace);

@@ -47,6 +47,19 @@ describe('admin question answer and solution editor', () => {
     }), expect.objectContaining({ id: 'owner' })));
   });
 
+  it('does not disguise a failed bank read as a genuine 0-question bank', async () => {
+    vi.mocked(listPlatformQuestions).mockResolvedValueOnce({ ok: false, code: 'DB_ERROR', message: 'Bank load nahi hua: permission denied' });
+    render(<AdminQuestionBankPanel />);
+    expect(await screen.findByRole('alert')).toHaveProperty('textContent', expect.stringContaining('Actual question count unknown'));
+    expect(screen.getByText(/unknown \(read failed\)/)).toBeTruthy();
+    expect(screen.queryByText('Is filter mein abhi questions nahi hain.')).toBeNull();
+    expect(screen.queryByText(/Abhi bank khali hai/)).toBeNull();
+    vi.mocked(listPlatformQuestions).mockResolvedValue({ ok: true, data: { questions: [], total: 0 } });
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh question bank' }));
+    await waitFor(() => expect(screen.getByText('Is filter mein abhi questions nahi hain.')).toBeTruthy());
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('locates older questions using server pagination and the exact NEET sitting label', async () => {
     vi.mocked(listPlatformQuestions).mockResolvedValue({ ok: true, data: { questions: [row], total: 201 } });
     render(<AdminQuestionBankPanel />);

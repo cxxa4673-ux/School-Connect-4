@@ -5,16 +5,12 @@
  */
 import React from 'react';
 import { Download, ExternalLink } from 'lucide-react';
-import { parseCsv } from '../../lib/bulkUpload';
-import catalogCsv from '../../../data/neet-pyq/paper-catalog-2013-2026.csv?raw';
+import { Button } from '../ui/Button';
+import { neetPaperReferences, neetPaperCatalogCsv } from '../../lib/neetPaperCatalog';
 import questionTemplateCsv from '../../../data/neet-pyq/question-import-template.csv?raw';
 import { fetchNeetPaperReferences, type NeetPaperReference } from '../../services/neetPyqCatalogService';
 
-const [header, ...data] = parseCsv(catalogCsv);
-export const neetPaperReferences: NeetPaperReference[] = data.map((row) => {
-  const record = Object.fromEntries(header.map((field, i) => [field, row[i] || '']));
-  return { ...record, year: Number(record.year), printedQuestionSlots: Number(record.printedQuestionSlots) } as unknown as NeetPaperReference;
-});
+export { neetPaperReferences } from '../../lib/neetPaperCatalog';
 
 function downloadCsv(name: string, text: string) {
   const url = URL.createObjectURL(new Blob(['\uFEFF', text], { type: 'text/csv;charset=utf-8' }));
@@ -44,22 +40,22 @@ export const AdminNeetPaperCatalog: React.FC<{
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h4 className="font-bold text-sky-200">NEET-UG / AIPMT 2013–2026 · {papers.length} date-wise papers (metadata)</h4>
-          {databasePapers && <p className="text-[11px] text-emerald-300">Supabase metadata synced · actual verified questions alag se import karne honge.</p>}
+          {databasePapers && <p className="text-[11px] text-emerald-300">Database paper list synced · actual verified questions alag se import karne honge.</p>}
           <p className="text-slate-400 mt-1">
             Reference list only — is CSV mein actual PYQ questions nahi hain. Cancelled originals alag hain; booklet codes alag paper nahi hain.
           </p>
         </div>
-        <button type="button" onClick={() => setOpen(!open)} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-sky-200 font-semibold">
+        <Button size="sm" onClick={() => setOpen(!open)}>
           {open ? 'List band karein' : 'Paper list dekhein'}
-        </button>
+        </Button>
       </div>
       <div className="flex gap-2 flex-wrap">
-        <button type="button" onClick={() => downloadCsv('neet-ug-paper-catalog-2013-2026.csv', catalogCsv)} className="px-2.5 py-1.5 rounded-lg border border-slate-700 text-slate-200 inline-flex items-center gap-1.5">
+        <Button size="sm" onClick={() => downloadCsv('neet-ug-paper-catalog-2013-2026.csv', neetPaperCatalogCsv)}>
           <Download className="w-3.5 h-3.5" /> 23 paper metadata CSV
-        </button>
-        <button type="button" onClick={() => downloadCsv('neet-ug-question-import-template.csv', questionTemplateCsv)} className="px-2.5 py-1.5 rounded-lg border border-slate-700 text-slate-200 inline-flex items-center gap-1.5">
+        </Button>
+        <Button size="sm" onClick={() => downloadCsv('neet-ug-question-import-template.csv', questionTemplateCsv)}>
           <Download className="w-3.5 h-3.5" /> Blank question CSV header
-        </button>
+        </Button>
       </div>
       {open && (
         <div className="max-h-80 overflow-y-auto space-y-1.5 pr-1">
@@ -78,9 +74,9 @@ export const AdminNeetPaperCatalog: React.FC<{
                 </a>
                 {paper.officialNoticeUrl && <>{' · '}<a href={paper.officialNoticeUrl} target="_blank" rel="noopener noreferrer" className="text-indigo-300 hover:underline">Official notice</a></>}
               </div>
-              <button type="button" onClick={() => onSelectPaper(paper)} className="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold shrink-0">
+              <Button size="sm" variant="primary" onClick={() => onSelectPaper(paper)} className="shrink-0">
                 Q form mein chunein
-              </button>
+              </Button>
             </div>
           ))}
         </div>

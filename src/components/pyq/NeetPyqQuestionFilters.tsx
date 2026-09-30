@@ -8,6 +8,7 @@ import React from 'react';
 import { Search, RotateCcw } from 'lucide-react';
 import type { Question } from '../../types';
 import { QuestionCard } from './QuestionCard';
+import { Button } from '../ui/Button';
 
 const PAGE_SIZE = 20;
 const selectClass = 'w-full min-w-0 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-blue-500';
@@ -68,9 +69,9 @@ export const NeetPyqQuestionFilters: React.FC<{
           <h2 className="text-sm font-bold text-slate-100">NEET-UG · Question & solution filters</h2>
           <p className="text-[11px] text-slate-400 mt-0.5">Year → sitting → subject → chapter → topic se sawal dhoondein. Correct answer aur detailed solution har question par “View Solution” se milenge.</p>
         </div>
-        <button type="button" onClick={clear} className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs text-slate-200 inline-flex items-center gap-1.5">
+        <Button size="sm" onClick={clear}>
           <RotateCcw className="w-3.5 h-3.5" /> Clear filters
-        </button>
+        </Button>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         <label className="text-[11px] text-slate-400">Year
@@ -119,7 +120,7 @@ export const NeetPyqQuestionFilters: React.FC<{
           {results.length} of {questions.length} questions match
         </p>
         {onBuildTest && results.length > 0 && (
-          <button type="button" onClick={() => onBuildTest({
+          <Button variant="primary" onClick={() => onBuildTest({
             year: year ? Number(year) : undefined,
             paper: paper || undefined,
             subject: subject || undefined,
@@ -127,9 +128,9 @@ export const NeetPyqQuestionFilters: React.FC<{
             topic: topic || undefined,
             difficulty: difficulty || undefined,
             searchText: search || undefined,
-          }, results.length)} className="rounded-lg border border-blue-500/40 bg-blue-500/10 px-3 py-2 text-xs font-semibold text-blue-200">
+          }, results.length)}>
             Build custom test from these filters
-          </button>
+          </Button>
         )}
       </div>
       {results.length === 0 ? (
@@ -140,9 +141,9 @@ export const NeetPyqQuestionFilters: React.FC<{
         <div className="space-y-3">
           {results.slice(0, visibleCount).map((q, index) => <QuestionCard key={q.id} q={q} index={index + 1} />)}
           {results.length > visibleCount && (
-            <button type="button" onClick={() => setVisibleCount((n) => n + PAGE_SIZE)} className="rounded-lg border border-blue-500/40 bg-blue-500/10 px-3 py-2 text-xs font-semibold text-blue-200">
+            <Button onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}>
               Load more ({results.length - visibleCount} remaining)
-            </button>
+            </Button>
           )}
         </div>
       )}

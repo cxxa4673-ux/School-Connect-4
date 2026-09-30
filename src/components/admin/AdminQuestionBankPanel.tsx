@@ -17,6 +17,7 @@ import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, Search, CheckCircle2, 
 import { useApp } from '../../context/AppContext';
 import { AdminNeetPaperCatalog, neetPaperReferences } from './AdminNeetPaperCatalog';
 import { datedNeetPyqError } from '../../lib/neetPyqQuestionFormat';
+import { Button } from '../ui/Button';
 import {
   listPlatformQuestions,
   uploadPlatformQuestions,
@@ -41,6 +42,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const [questions, setQuestions] = React.useState<PlatformQuestion[]>([]);
   const [total, setTotal] = React.useState(0);
   const [loading, setLoading] = React.useState(false);
+  const [loadError, setLoadError] = React.useState<string | null>(null);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
   const [filterExam, setFilterExam] = React.useState('');
   const [filterPaper, setFilterPaper] = React.useState('');
@@ -85,20 +87,18 @@ export const AdminQuestionBankPanel: React.FC = () => {
     const res = await listPlatformQuestions({ exam: filterExam || undefined, paper: filterPaper || undefined, limit: 100, offset: pageOffset }, me);
     if (version !== loadVersion.current) return; // paper/page changed while an older request was in flight
     if (res.ok && res.data) {
+      setLoadError(null);
       if (pageOffset > 0 && !res.data.questions.length && res.data.total > 0) {
         setPageOffset(Math.floor((res.data.total - 1) / 100) * 100);
       }
       setQuestions(res.data.questions);
       setTotal(res.data.total);
     } else {
-      // Resilient: if backend returns 0 rows or column missing fallback already handled server side,
-      // but if it still fails, show 0 instead of blocking UI
-      const isEmptyError = (res.message || '').toLowerCase().includes('bank load');
-      if (!isEmptyError) flash(false, res.message || 'Bank load nahi hua.');
-      else {
-        setQuestions([]);
-        setTotal(0);
-      }
+      // A failed read is NOT an empty bank. Don't hide server/auth/DB errors
+      // behind "0 questions": the actual count is unknown until retry succeeds.
+      setLoadError(res.message || 'Bank load nahi hua.');
+      setQuestions([]);
+      setTotal(0);
     }
     setLoading(false);
   }, [filterExam, filterPaper, pageOffset, me]);
@@ -216,14 +216,14 @@ export const AdminQuestionBankPanel: React.FC = () => {
         <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
         <div className="text-[11px] text-slate-400 leading-relaxed">
           <b className="text-slate-200">Zero fake data policy:</b> Naye deploy pe bank 0 se start hota hai. Demo seed kabhi Supabase me nahi jata.
-          {total > 0 ? (
-            <>
-              {' '}Is filter mein <b className="text-slate-200">{total}</b> questions hain. Is page par aapke uploads: <b className="text-emerald-300">{myQuestions.length}</b>.
-              {myQuestions.length === 0 && total > 0 && <span className="text-amber-300"> Bank platform-wide hai; doosre admins ya pichhle pages par bhi questions ho sakte hain.</span>}
-            </>
-          ) : (
-            <span className="text-emerald-300"> {filterExam || filterPaper ? 'Is filter mein abhi koi question nahi.' : 'Abhi bank khali hai — sahi hai, koi fake data nahi.'}</span>
-          )}
+          {loading ? <span> Bank load ho raha hai...</span>
+            : loadError ? <span className="text-rose-300"> Bank ka count verify nahi hua — read fail hua. Error neeche dekhein.</span>
+              : total > 0 ? (
+                <>
+                  {' '}Is filter mein <b className="text-slate-200">{total}</b> questions hain. Is page par aapke uploads: <b className="text-emerald-300">{myQuestions.length}</b>.
+                  {myQuestions.length === 0 && <span className="text-amber-300"> Bank platform-wide hai; doosre admins ya pichhle pages par bhi questions ho sakte hain.</span>}
+                </>
+              ) : <span className="text-emerald-300"> {filterExam || filterPaper ? 'Is filter mein abhi koi question nahi.' : 'Abhi bank khali hai — sahi hai, koi fake data nahi.'}</span>}
         </div>
       </div>
 
@@ -232,19 +232,19 @@ export const AdminQuestionBankPanel: React.FC = () => {
         <div>
           <h3 className="font-bold text-slate-100 text-sm">📚 Question Bank (PYQ + Practice)</h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            Is filter mein <b className="text-indigo-300">{total}</b> questions · Is page par aapke uploads: <b className="text-emerald-300">{myQuestions.length}</b> · fresh deploy = 0.
+            Is filter mein <b className="text-indigo-300">{loading ? '...' : loadError ? 'unknown (read failed)' : total}</b> questions · Is page par aapke uploads: <b className="text-emerald-300">{loadError ? 'unknown' : myQuestions.length}</b> · fresh deploy = 0.
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <button onClick={() => { setShowBulk(true); setParsed(null); }} className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-bold inline-flex items-center gap-1.5">
+          <Button size="sm" variant="primary" onClick={() => { setShowBulk(true); setParsed(null); }}>
             <FileUp className="w-3.5 h-3.5" /> Bulk Import
-          </button>
-          <button onClick={() => setShowAdd(!showAdd)} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold inline-flex items-center gap-1.5">
+          </Button>
+          <Button size="sm" onClick={() => setShowAdd(!showAdd)}>
             <Plus className="w-3.5 h-3.5" /> Single Add
-          </button>
-          <button onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
+          </Button>
+          <Button size="sm" onClick={load} aria-label="Refresh question bank">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-          </button>
+          </Button>
           {total > 0 && (
             <button onClick={handlePurgeAll} disabled={purging} className="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-200 text-xs font-bold inline-flex items-center gap-1.5">
               <Trash className="w-3.5 h-3.5" /> {purging ? '...' : 'Purge All'}
@@ -256,6 +256,12 @@ export const AdminQuestionBankPanel: React.FC = () => {
       {msg && (
         <p className={`text-xs rounded-xl px-3 py-2 border inline-flex items-center gap-1.5 ${msg.ok ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30' : 'text-rose-300 bg-rose-500/10 border-rose-500/30'}`}>
           {msg.ok ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />} {msg.text}
+        </p>
+      )}
+      {loadError && !loading && (
+        <p role="alert" className="text-xs rounded-xl px-3 py-2 border text-rose-200 bg-rose-500/10 border-rose-500/30">
+          Question Bank read failed: {loadError} Actual question count unknown. Refresh karke retry karein;
+          zarurat ho to admin session aur database connection check karein.
         </p>
       )}
 
@@ -375,7 +381,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
             showOnlyMine ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
           }`}
         >
-          <User className="w-3.5 h-3.5" /> {showOnlyMine ? `My Uploads (this page: ${myQuestions.length})` : `All (${total})`}
+          <User className="w-3.5 h-3.5" /> {showOnlyMine ? `My Uploads (this page: ${loadError ? '?' : myQuestions.length})` : `All (${loadError ? '?' : total})`}
         </button>
       </div>
 
@@ -392,7 +398,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
       {/* List */}
       {loading ? (
         <div className="space-y-2">{[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-xl bg-slate-900 border border-slate-800 animate-pulse" />)}</div>
-      ) : questions.length === 0 && total === 0 ? (
+      ) : loadError ? null : questions.length === 0 && total === 0 ? (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
           <p className="text-slate-200 font-semibold text-sm">Is filter mein abhi questions nahi hain.</p>
           <p className="text-xs text-slate-500 mt-1">Bulk Import se shuruaat karein — ek baar me 50-100 questions aa sakte hain.</p>

@@ -4,7 +4,18 @@ import { describe, expect, it } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 
 const source = readFileSync(join(process.cwd(), 'supabase/NEET_PYQ_ONE_SHOT.sql'), 'utf8');
-const sql = source.replaceAll('YOUR_PLATFORM_ADMIN_EMAIL@example.com', 'owner@example.com');
+// The SQL Editor copy may already have the owner's email filled in. Never
+// depend on that value or print it in test errors; use an isolated fixture.
+const withAdminEmail = (email: string) => {
+  const changed = source.replace(
+    /(v_admin_email\s+text\s*:=\s*')[^']*(';)/,
+    (_whole, before: string, after: string) => `${before}${email}${after}`,
+  );
+  if (changed === source) throw new Error('Cannot find the admin-email declaration in test SQL');
+  return changed;
+};
+const sql = withAdminEmail('fixture-admin@example.invalid');
+const unconfiguredSql = withAdminEmail('YOUR_PLATFORM_ADMIN_EMAIL@example.com');
 
 async function database() {
   const db = new PGlite();
@@ -12,7 +23,7 @@ async function database() {
     CREATE ROLE anon NOLOGIN;
     CREATE ROLE authenticated NOLOGIN;
     CREATE TABLE public.profiles (id text PRIMARY KEY, email text);
-    INSERT INTO public.profiles VALUES ('real-admin-id', 'owner@example.com');
+    INSERT INTO public.profiles VALUES ('real-admin-id', 'fixture-admin@example.invalid');
     CREATE TABLE public.questions (
       id text PRIMARY KEY, exam_type text, subject text, chapter text, topic text,
       year integer, shift_or_set text, question_text text, question_type text,
@@ -30,7 +41,7 @@ describe('single Supabase NEET SQL paste', () => {
   it('fails safely if the real admin email has not been supplied', async () => {
     const db = await database();
     try {
-      await expect(db.exec(source)).rejects.toThrow(/Set YOUR_PLATFORM_ADMIN_EMAIL/);
+      await expect(db.exec(unconfiguredSql)).rejects.toThrow(/Set YOUR_PLATFORM_ADMIN_EMAIL/);
       await db.exec('ROLLBACK'); // the preflight deliberately aborted its explicit transaction
       const { rows } = await db.query<{ catalog: string | null }>(`SELECT to_regclass('public.neet_pyq_papers') AS catalog`);
       expect(rows[0].catalog).toBeNull();

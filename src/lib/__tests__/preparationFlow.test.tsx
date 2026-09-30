@@ -22,6 +22,7 @@ import { TestHistoryView } from "../../components/history/TestHistoryView";
 import { StructuredSeries } from "../../components/preparation/StructuredSeries";
 import { PYQExplorer } from "../../components/pyq/PYQExplorer";
 import type { Question } from "../../types";
+import { SAMPLE_QUESTIONS } from "../../data/mockData";
 import { chapterKey } from "../preparation";
 const state = vi.hoisted(() => ({
   currentUser: { id: "student-a", name: "A", role: "student" },
@@ -472,6 +473,29 @@ describe("connected preparation workflows", () => {
     expect(state.startCBTTest).toHaveBeenCalledWith(expect.objectContaining({
       targetExam: 'NEET UG', practiceQuestionIds: ['neet-filter-1'], localOnly: true,
     }));
+  });
+
+  it("does not treat a cached demo 2024 Biology question as a real NEET PYQ", () => {
+    state.currentExam = 'NEET UG';
+    state.questions = [SAMPLE_QUESTIONS.find((q) => q.id === 'q_bio_1')!];
+    mount(<PYQExplorer />);
+    expect(screen.getByText('No questions available yet')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /23 dated paper references/ })).toBeTruthy();
+    expect(screen.getByText(/2024 · 2 sittings · 0 tagged bank questions/)).toBeTruthy();
+    expect(screen.queryByText('NEET 2024 Main Paper')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Practice' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Build custom test from these filters' })).toBeNull();
+  });
+
+  it("keeps sample NEET 2024 out of the PYQ explorer even for a demo login", () => {
+    state.currentExam = 'NEET UG';
+    state.currentUser = { id: 'user_stu_1', name: 'Demo Student', role: 'student' };
+    state.questions = [SAMPLE_QUESTIONS.find((q) => q.id === 'q_bio_1')!];
+    mount(<PYQExplorer />);
+    expect(screen.getByText('No questions available yet')).toBeTruthy();
+    expect(screen.getByText(/2024 · 2 sittings · 0 tagged bank questions/)).toBeTruthy();
+    expect(screen.queryByText('NEET 2024 Main Paper')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Practice' })).toBeNull();
   });
 
   it("paginates history and filters custom attempts", () => {

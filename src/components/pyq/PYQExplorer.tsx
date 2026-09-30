@@ -9,9 +9,11 @@ import { TestSeriesList } from '../test-engine/TestSeriesList';
 import { SubjectPage } from './SubjectPage';
 import { ChapterPage } from './ChapterPage';
 import { NeetPyqQuestionFilters, type NeetQuestionSelection } from './NeetPyqQuestionFilters';
-import { fetchQuestionsSafe } from '../../services/dataService';
+import { NeetPaperReferences } from './NeetPaperReferences';
+import { fetchQuestionsSafe, getCollectionError } from '../../services/dataService';
 import { getStorageMode } from '../../lib/config';
 import { mergeDemoQuestions } from '../../lib/pyqEnrich';
+import { isDemoRecord, isDemoUser, stripDemoRecords } from '../../lib/userScope';
 import {
   scopeKey,
   resetAtFor,
@@ -152,9 +154,12 @@ export const PYQExplorer: React.FC = () => {
   } = useApp();
   const { events, rows, put, startPractice } = usePreparation();
 
-  /** Live bank + the labelled demo subject (never merged into an empty bank
-   *  so the honest first-use empty state survives). */
-  const bank = useMemo(() => mergeDemoQuestions(questions), [questions]);
+  /** Demo questions are strictly for demo accounts. Older versions cached
+   *  q_bio_1 under real accounts and mislabelled it as a NEET 2024 PYQ. */
+  const bank = useMemo(
+    () => isDemoUser(currentUser) ? mergeDemoQuestions(questions) : stripDemoRecords(questions, currentUser),
+    [questions, currentUser.id, currentUser.email],
+  );
 
   const [tab, setTab] = useState<'subjects' | 'mocks'>('subjects');
   /**
@@ -193,22 +198,26 @@ export const PYQExplorer: React.FC = () => {
     }
     let active = true;
     fetchQuestionsSafe('NEET UG').then((rows) => {
-      if (active) setCompleteNeetBank(rows.length ? rows : null);
+      if (active && !getCollectionError('questions')) {
+        setCompleteNeetBank(isDemoUser(currentUser) ? rows : stripDemoRecords(rows, currentUser));
+      }
     });
     return () => { active = false; };
-  }, [selectedExam, questions.length, currentUser.id]);
+  }, [selectedExam, questions.length, currentUser.id, currentUser.email]);
 
   const attempts = useMemo(
     () => ownAttempts(testAttempts, currentUser.id),
     [testAttempts, currentUser.id],
   );
 
-  const directoryQuestions = useMemo(
-    () => selectedExam === 'NEET UG' && completeNeetBank
+  const directoryQuestions = useMemo(() => {
+    const rows = selectedExam === 'NEET UG' && completeNeetBank !== null
       ? completeNeetBank
-      : bank.filter((q) => q.examType === selectedExam),
-    [bank, selectedExam, completeNeetBank],
-  );
+      : bank.filter((q) => q.examType === selectedExam);
+    // Even a demo account must not mistake the hardcoded q_bio_1 for a
+    // verified 2024 NEET PYQ. Keep demo examples out of NEET paper/test views.
+    return selectedExam === 'NEET UG' ? rows.filter((q) => !isDemoRecord(q)) : rows;
+  }, [bank, selectedExam, completeNeetBank]);
 
   const buildFromNeetFilters = (filters: NeetQuestionSelection, matchingCount: number) => {
     const chapters = filters.chapter
@@ -296,11 +305,7 @@ export const PYQExplorer: React.FC = () => {
   /** ExamGoal statistics popover payload (subject scope, reset-aware). */
   const statsData = useMemo(() => {
     if (!statsTarget) return null;
-    const qs = bank.filter(
-      (q) =>
-        q.subject === statsTarget &&
-        (q.examType === selectedExam),
-    );
+    const qs = directoryQuestions.filter((q) => q.subject === statsTarget);
     const resetAt = resetAtFor(rows, scopeKey(['subject', statsTarget]));
     const verdicts = latestVerdicts(qs, events, attempts, resetAt);
     const correct = [...verdicts.values()].filter((v) => v.correct).length;
@@ -317,18 +322,14 @@ export const PYQExplorer: React.FC = () => {
       spent: timeSpentSeconds(qs, attempts, resetAt),
       progress: qs.length ? Math.round((verdicts.size / qs.length) * 100) : 0,
     };
-  }, [statsTarget, bank, selectedExam, rows, events, attempts]);
+  }, [statsTarget, directoryQuestions, rows, events, attempts]);
 
-  const scope = bank.filter((q) => q.examType === selectedExam);
+  const scope = directoryQuestions;
   const stats = questionStats(scope, events, attempts);
 
   /* ---------------------------------------------------- deeper levels */
   if (level.t === 'subject') {
-    const subjectQs = bank.filter(
-      (q) =>
-        q.subject === level.subject &&
-        (q.examType === selectedExam),
-    );
+    const subjectQs = directoryQuestions.filter((q) => q.subject === level.subject);
     return (
       <div className="max-w-7xl mx-auto pb-10">
         <PrepSyncNotice />
@@ -344,11 +345,8 @@ export const PYQExplorer: React.FC = () => {
     );
   }
   if (level.t === 'chapter') {
-    const chapterQs = bank.filter(
-      (q) =>
-        q.subject === level.subject &&
-        q.chapter === level.chapter &&
-        (q.examType === selectedExam),
+    const chapterQs = directoryQuestions.filter(
+      (q) => q.subject === level.subject && q.chapter === level.chapter,
     );
     return (
       <div className="max-w-7xl mx-auto pb-10">
@@ -368,22 +366,18 @@ export const PYQExplorer: React.FC = () => {
     <div className="space-y-4 max-w-7xl mx-auto pb-8">
       <PrepSyncNotice />
 
-      {/* Honest first-use notice: the live bank is empty, so everything below
-          is the labelled demo subject (Computer Science). */}
-      {questions.length === 0 && (
+      {directoryQuestions.length === 0 && (
         <div
           role="status"
           className="p-3 rounded-xl border border-blue-500/40 bg-blue-950/40 text-sm text-blue-200 space-y-1"
         >
           <p className="font-bold text-white">No questions available yet</p>
           <p className="text-xs text-slate-300">
-            Aapka PYQ bank abhi khaali hai, isliye demo subject{' '}
-            <span className="font-semibold text-cyan-300">
-              Computer Science
-            </span>{' '}
-            dikhaya ja raha hai — iske chapters, topics, must-do sets aur
-            progress tabs poora flow explore karne ke liye. Real questions
-            sync hote hi wo yahan shaamil ho jayenge.
+            {selectedExam === 'NEET UG'
+              ? 'NEET ke dated paper references neeche alag se dikhte hain; woh questions ya ready tests nahi hain. Verified questions, keys aur solutions admin upload karega tabhi practice aur filters mein milenge.'
+              : isDemoUser(currentUser)
+                ? 'Bank khaali hai; sirf labelled Computer Science demo flow dikhaya ja raha hai.'
+                : 'Is exam ke liye bank mein abhi koi question nahi hai. Admin upload ke baad practice aur tests milenge.'}
           </p>
         </div>
       )}
@@ -458,7 +452,12 @@ export const PYQExplorer: React.FC = () => {
             transition={{ duration: 0.22 }}
             className="space-y-3"
           >
-            {selectedExam === 'NEET UG' && <NeetPyqQuestionFilters questions={directoryQuestions} onBuildTest={currentUser.role === 'student' ? buildFromNeetFilters : undefined} />}
+            {selectedExam === 'NEET UG' && (
+              <>
+                <NeetPyqQuestionFilters questions={directoryQuestions} onBuildTest={currentUser.role === 'student' ? buildFromNeetFilters : undefined} />
+                <NeetPaperReferences questions={directoryQuestions} />
+              </>
+            )}
 
             {/* subject cards */}
             <section aria-label="Subjects" className="space-y-3">
@@ -674,8 +673,9 @@ export const PYQExplorer: React.FC = () => {
               ))}
               {yearSections.length === 0 && (
                 <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
-                  No papers available yet — year-wise papers appear here as
-                  questions sync.
+                  {selectedExam === 'NEET UG'
+                    ? 'No question-backed practice papers yet. The dated references above are metadata, not uploaded PYQs. An admin must import verified questions.'
+                    : 'No papers available yet — year-wise papers appear here as questions sync.'}
                 </div>
               )}
             </section>

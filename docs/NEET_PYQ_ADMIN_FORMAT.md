@@ -14,6 +14,21 @@
 3. Verification result `catalog_reference_papers = 23` hona chahiye. `date_labelled_bank_rows_not_a_verified_count = 0` **normal** hai: metadata question bank nahin hota. SQL ke baad **code merge aur website deploy** bhi karna hoga—SQL se React/Express UI ya custom-test builder deploy nahin hota. Repo mein fresh-project/automated deployment ke liye same catalog table ki idempotent schema migration bhi hai; isko aapko alag se SQL Editor mein run nahi karna (one-shot table bana deti hai; migration dono orders mein safe hai).
 4. Paper PDFs + official answer keys se question, options, answer aur explanation verify karne ke baad hi Question Bank ke Single Add/Bulk Import se asli rows bharna. Backend `questions.author_id` ko signed-in platform-admin ID se khud set karta hai; SQL editor ki metadata attribution uska replacement nahin hai. Kisi bhi raw SQL import mein bhi `author_id` real profile ID hona chahiye; aise rows bina verified content ke create **na** karein.
 
+### “Catalog 23, Question Bank 0, student ko 2024 mein 1 Q” kaise check karein
+
+SQL Editor mein ye **read-only diagnostic** run karein (koi row add/delete nahin hoti):
+
+```sql
+SELECT
+  (SELECT count(*) FROM public.neet_pyq_papers WHERE exam_type = 'NEET UG') AS catalog_reference_papers,
+  (SELECT count(*) FROM public.questions WHERE deleted_at IS NULL) AS all_active_bank_questions,
+  (SELECT count(*) FROM public.questions WHERE deleted_at IS NULL AND exam_type = 'NEET UG') AS active_neet_questions,
+  (SELECT count(*) FROM public.questions WHERE deleted_at IS NULL AND exam_type = 'NEET UG' AND shift_or_set IS NOT NULL) AS neet_paper_tagged_questions,
+  (SELECT count(*) FROM public.questions WHERE deleted_at IS NULL AND id = 'q_bio_1') AS legacy_demo_id_present;
+```
+
+`catalog_reference_papers = 23` se sirf dated references confirm hote hain. `active_neet_questions = 0` par verified NEET question, answer aur custom practice **nahin** aayegi. Purane student screenshot ka “NEET 2024 Main Paper · 1 Q” sample ID `q_bio_1` (`src/data/mockData.ts`) se match karta hai; ye authentic NEET PYQ ka pramaan nahin. Real accounts mein demo-ID aur stale cache ki filtering hone ke baad aise samples practice mein nahi dikhne chahiye. Agar `legacy_demo_id_present > 0` ho to record ko admin se audit karein; bina check kiye real questions delete na karein. Agar SQL count > 0 par admin panel 0 kahe, app ka Supabase project, admin session, filters aur `/api/platform-content/questions` response jachein. App ab read fail hone par 0 ki jagah **count unknown + error** dikhati hai. `questions_safe` par student RLS aur sync errors bhi jachein. PR ko merge **aur deploy** karein: SQL Editor code deploy nahin karta.
+
 ## Catalog ka contract
 
 | Column | Matlab |
