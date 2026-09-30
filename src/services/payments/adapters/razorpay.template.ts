@@ -81,7 +81,12 @@ export const razorpayGateway: PaymentGateway = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         orderId: req.orderId,
-        razorpayOrderId: req.gatewayOrderId,
+        // Server route (src/server/paymentRoutes.ts) reads snake_case
+        // `razorpay_order_id` — NOT `razorpayOrderId`. A camelCase field name
+        // here is silently ignored by the server (it falls back to
+        // `req.body.orderId` for the order lookup), so keep this matching
+        // whatever the live `/razorpay/verify` route actually reads.
+        razorpay_order_id: req.gatewayOrderId,
         ...(req.payload || {}), // razorpay_payment_id / razorpay_signature
       }),
     });

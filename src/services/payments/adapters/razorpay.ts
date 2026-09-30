@@ -72,13 +72,21 @@ export const razorpayGateway: PaymentGateway = {
   },
 
   verifyPayment: async (req: PaymentVerifyRequest): Promise<VerifyResult> => {
+    // NOTE: server (`src/server/paymentRoutes.ts` POST /razorpay/verify)
+    // reads `razorpay_order_id` (snake_case, Razorpay checkout's own field
+    // name) or `gatewayOrderId` — NOT `razorpayOrderId`. This used to send
+    // `razorpayOrderId`, a key the server never looks at, so it silently did
+    // nothing; the real value only got through because Razorpay's own
+    // checkout callback (`req.payload`) already includes `razorpay_order_id`
+    // and gets spread in below. Named correctly now so this also works
+    // stand-alone (e.g. a retry path with no fresh checkout payload).
     const res = await fetch(VERIFY_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         orderId: req.orderId,
-        razorpayOrderId: req.gatewayOrderId,
-        ...(req.payload || {}), // razorpay_payment_id / razorpay_signature
+        razorpay_order_id: req.gatewayOrderId,
+        ...(req.payload || {}), // razorpay_payment_id / razorpay_signature (overrides the line above if present)
       }),
     });
     const data = (await res.json().catch(() => ({}))) as {

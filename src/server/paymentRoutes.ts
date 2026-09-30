@@ -325,7 +325,16 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         // cloud par nahi. Client ko batao taaki wo local cache se access de.
         return res.json({ ok: true, paymentId, gatewayOrderId: orderId, cloudUpdated: false });
       }
-      if (callerId && String(order.buyer_id || '') !== callerId) {
+      // SECURITY — pehle ye check sirf `callerId &&` (truthy) hone par chalta
+      // tha: agar `callerId` kisi wajah se khaali reh jaata (auth middleware
+      // ka koi edge-case/misconfiguration jahan requireAuth pass ho jaye par
+      // req.user set na ho), to ye poora ownership check CHUP-CHAAP SKIP ho
+      // jaata — matlab bina kisi check ke kisi bhi order par verify chal
+      // jaata. Baaki sab routes (mark-paid/cancel/refund/expire/support)
+      // missing callerId ko turant 400/403 error maante hain, "check hi mat
+      // karo" nahi. Ab yahan bhi wahi fail-closed rawaiya: callerId khaali ho
+      // ya buyer match na kare, dono me 403 hi milta hai.
+      if (!callerId || String(order.buyer_id || '') !== callerId) {
         // Kisi aur ke order par verify nahi chala sakte.
         return res.status(403).json({ ok: false, error: 'not_your_order' });
       }

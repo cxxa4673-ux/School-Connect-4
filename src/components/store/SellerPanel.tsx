@@ -126,6 +126,8 @@ export const SellerPanel: React.FC = () => {
   /** Paid orders jinka refund process ho sakta hai (refunded ho chuke exclude). */
   const refundable = myOrders.filter((o) => o.status === 'paid');
   const [refundBusyId, setRefundBusyId] = useState<string | null>(null);
+  const [markPaidBusyId, setMarkPaidBusyId] = useState<string | null>(null);
+  const [cancelBusyId, setCancelBusyId] = useState<string | null>(null);
   const [resolveDraft, setResolveDraft] = useState<Record<string, string>>({});
   const stats = useMemo(
     () => computeSellerStats(orders, reviews, sellerId),
@@ -167,22 +169,42 @@ export const SellerPanel: React.FC = () => {
     );
   };
 
-  /** Offline/UPI payment aane par seller khud confirm karta hai. */
-  const markPaid = (order: StoreOrder) => {
-    const next = updateOrderStatus(orders, order.id, 'paid', now, { gateway: 'manual' });
-    setOrders(next);
-    // Device log + server endpoint. Cloud write server par hota hai, kyunki
-    // seller apne buyer ke order ko RLS ke through update nahi kar sakta; device
-    // log update hone se usi device par student ki list bhi turant badal jati hai.
-    saveDeviceOrders(next);
-    // Server route: /api/payments/store/orders/mark-paid (router '/api/payments'
-    // ke andar '/store/orders/mark-paid' hai) — yahi buyer-ko-access deta hai.
-    void fetch('/api/payments/store/orders/mark-paid', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ orderId: order.id, gateway: 'manual' }),
-    }).catch(() => undefined);
-    setNotice(`"${order.itemTitle}" ka payment mark ho gaya — student ko access mil gaya.`);
+  /**
+   * Offline/UPI payment aane par seller khud confirm karta hai.
+   *
+   * SECURITY/CORRECTNESS — pehle ye local list turant "paid" dikha deta tha
+   * aur server call ka jawab kabhi check hi nahi hota tha ("fire and forget",
+   * `.catch(() => undefined)` se error bhi chup-chaap nigal liya jaata tha).
+   * Matlab agar server ne reject kar diya (jaise order already
+   * refund/cancel ho chuka ho, ya koi race/network error) — seller ki screen
+   * "student ko access mil gaya" dikhati rehti, jabki asli DB row kabhi
+   * badla hi nahi aur student ko access mila hi nahi (RLS/status wahi purana
+   * hai). Ab pehle SERVER confirm karta hai, tabhi local list update hoti
+   * hai — jaisa refund/resolve pehle se karte hain.
+   */
+  const markPaid = async (order: StoreOrder) => {
+    setMarkPaidBusyId(order.id);
+    try {
+      const res = await fetch('/api/payments/store/orders/mark-paid', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id, gateway: 'manual' }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
+      if (!data.ok) {
+        setNotice(`Payment mark nahi ho paya: ${data.message || data.error || 'dobara try karo'}.`);
+        return;
+      }
+      const next = updateOrderStatus(orders, order.id, 'paid', now, { gateway: 'manual' });
+      setOrders(next);
+      // Device log — isi device par student ki list bhi turant badal jati hai.
+      saveDeviceOrders(next);
+      setNotice(`"${order.itemTitle}" ka payment mark ho gaya — student ko access mil gaya.`);
+    } catch {
+      setNotice('Payment mark karne ki request bhejne me dikkat aayi — dobara try karo.');
+    } finally {
+      setMarkPaidBusyId(null);
+    }
   };
 
   /**
@@ -247,21 +269,37 @@ export const SellerPanel: React.FC = () => {
    * Paisa aaya hi nahi to order cancel — pending list saaf, aur student item
    * dobara kharid sakta hai (cancel ke baad "payment pending" ka pehra nahi
    * rehta). Paid order par ye button kabhi dikhta hi nahi.
+   *
+   * Yahan bhi wahi fix jo markPaid me — pehle server ka jawab kabhi check
+   * nahi hota tha, ab seedha "cancelled" tabhi dikhta hai jab server ne
+   * genuinely cancel kiya ho (e.g. koi race me order isi beech 'paid' ho
+   * chuka ho to server 409 dega, aur seller ko galat "cancel ho gaya" nahi
+   * dikhega).
    */
-  const cancelPending = (order: StoreOrder) => {
-    const next = cancelOrder(orders, order.id, now);
-    setOrders(next);
-    saveDeviceOrders(next);
-    // Cloud me bhi cancel — route: /api/payments/store/orders/cancel (router
-    // '/api/payments' ke andar). Device log pehle hi update ho chuka hai.
-    void fetch('/api/payments/store/orders/cancel', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ orderId: order.id }),
-    }).catch(() => undefined);
-    setNotice(
-      `"${order.itemTitle}" ka order cancel kar diya — student dobara kharid sakta hai.`,
-    );
+  const cancelPending = async (order: StoreOrder) => {
+    setCancelBusyId(order.id);
+    try {
+      const res = await fetch('/api/payments/store/orders/cancel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
+      if (!data.ok) {
+        setNotice(`Order cancel nahi ho paya: ${data.message || data.error || 'dobara try karo'}.`);
+        return;
+      }
+      const next = cancelOrder(orders, order.id, now);
+      setOrders(next);
+      saveDeviceOrders(next);
+      setNotice(
+        `"${order.itemTitle}" ka order cancel kar diya — student dobara kharid sakta hai.`,
+      );
+    } catch {
+      setNotice('Cancel request bhejne me dikkat aayi — dobara try karo.');
+    } finally {
+      setCancelBusyId(null);
+    }
   };
 
   return (
@@ -423,18 +461,20 @@ export const SellerPanel: React.FC = () => {
                 <span className="ml-auto flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => markPaid(o)}
-                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                    onClick={() => void markPaid(o)}
+                    disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
+                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Payment received
+                    {markPaidBusyId === o.id ? 'Mark ho raha…' : 'Payment received'}
                   </button>
                   <button
                     type="button"
-                    onClick={() => cancelPending(o)}
+                    onClick={() => void cancelPending(o)}
+                    disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
                     aria-label={`Cancel ${o.itemTitle}`}
-                    className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500/50 hover:text-red-300 text-[11px] font-semibold"
+                    className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500/50 hover:text-red-300 text-[11px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Cancel
+                    {cancelBusyId === o.id ? 'Cancel ho raha…' : 'Cancel'}
                   </button>
                 </span>
               </li>

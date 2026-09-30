@@ -109,6 +109,10 @@ await db.exec(`GRANT ALL ON public.store_orders, public.store_reviews, public.st
 for (let pass = 0; pass < 2; pass++) await db.exec(sqlFile('038_store_order_money_columns_locked.sql'));
 for (let pass = 0; pass < 2; pass++) await db.exec(sqlFile('040_item_rating_aggregate_locked.sql'));
 for (let pass = 0; pass < 2; pass++) await db.exec(sqlFile('041_store_order_amount_integrity.sql'));
+for (let pass = 0; pass < 2; pass++)
+  await db.exec(sqlFile('20260930100000_store_payout_double_claim_guard.sql'));
+for (let pass = 0; pass < 2; pass++)
+  await db.exec(sqlFile('20260930110000_store_order_status_transition_locked.sql'));
 console.log('PASS: store migrations apply twice (idempotent), real PostgreSQL engine');
 
 // Every column the app writes (WRITABLE_COLUMNS in src/services/dataService.ts).
@@ -297,6 +301,25 @@ assert.ok(
 console.log('PASS: payout claim capped at (paid earnings − pending claims)');
 
 // ---------------------------------------------------------------------------
+// 3a-bis. …and a SETTLED (paid) payout can never be claimed a second time
+// (20260930100000). The original policy only subtracted 'pending' payouts
+// from the cap, so once the platform marked p_ok 'paid' (settlement done,
+// money genuinely sent), the exact same earning became claimable again —
+// forever, on repeat.
+// ---------------------------------------------------------------------------
+await asOwner();
+await db.query(`UPDATE store_payouts SET status='paid' WHERE id='p_ok'`);
+await asUser(TEACHER);
+assert.ok(
+  await denied(
+    `INSERT INTO store_payouts (id, seller_id, amount_paise, status)
+     VALUES ('p_reclaim', '${TEACHER}', 26910, 'pending')`
+  ),
+  'seller re-claimed an already-settled (paid) payout — double payout possible'
+);
+console.log('PASS: a settled (paid) payout can never be claimed again');
+
+// ---------------------------------------------------------------------------
 // 3b. …and he cannot rewrite the earning the cap is computed from (038)
 //
 // `so_update_seller` lets the seller update his own order row, and RLS picks
@@ -318,6 +341,48 @@ assert.ok(
 // Offline settlement must still work — that is the whole point of the policy.
 await db.query(`UPDATE store_orders SET status='paid', updated_at=now() WHERE id='o_pending'`);
 console.log('PASS: seller may settle status, but amount/earning/buyer are not writable from a browser');
+
+// ---------------------------------------------------------------------------
+// 3b-bis. …and even within the one column he IS granted, only the well-known,
+// side-effect-free transitions go through (20260930110000). 'paid' ->
+// 'refunded'/'cancelled' must always go through the server's guarded route
+// (real Razorpay refund call, race-safe CAS, idempotency) — a seller flipping
+// the column himself would revoke the buyer's access without ever actually
+// sending the money back, or resurrect a refunded/cancelled order back to
+// 'paid' to fake a sale (and double-dip on payout, on top of 20260930100000).
+// ---------------------------------------------------------------------------
+await asOwner();
+await db.query(
+  `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, platform_fee_paise, seller_earning_paise, status)
+   VALUES ('o_lock_paid', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 4485, 25415, 'paid'),
+          ('o_lock_pend', 'itm_paid', '${STUDENT}', '${TEACHER}', 29900, 4485, 25415, 'pending')`
+);
+
+await asUser(TEACHER);
+assert.ok(
+  await denied(`UPDATE store_orders SET status='refunded' WHERE id='o_lock_paid'`),
+  'seller flipped a paid order straight to refunded — bypassing the real refund route'
+);
+assert.ok(
+  await denied(`UPDATE store_orders SET status='cancelled' WHERE id='o_lock_paid'`),
+  'seller cancelled an already-paid order directly (not_cancellable guard bypassed)'
+);
+// The allowed pending -> {paid, cancelled} transitions still work.
+await db.query(`UPDATE store_orders SET status='cancelled' WHERE id='o_lock_pend'`);
+console.log('PASS: pending->cancelled still works directly, but a paid order cannot be refunded/cancelled from the browser');
+
+await asOwner();
+await db.query(`UPDATE store_orders SET status='refunded' WHERE id='o_lock_paid'`);
+await asUser(TEACHER);
+assert.ok(
+  await denied(`UPDATE store_orders SET status='paid' WHERE id='o_lock_paid'`),
+  'seller revived a refunded order back to paid — the refunded earning becomes claimable again'
+);
+assert.ok(
+  await denied(`UPDATE store_orders SET status='paid' WHERE id='o_lock_pend'`), // now 'cancelled'
+  'seller revived a cancelled order back to paid to fake a sale'
+);
+console.log('PASS: refunded/cancelled orders can never be flipped back to paid directly');
 
 // ---------------------------------------------------------------------------
 // 3c. The buyer re-saving his order list must not need an UPDATE right
@@ -399,6 +464,6 @@ assert.equal((await db.query(`SELECT 1 FROM exam_options WHERE id='JEE Main'`)).
 console.log('PASS: only institution_admin may write exam_options/class_options');
 
 console.log(
-  '\nPASS: supabase/migrations/034,035,036,038,040,041 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
+  '\nPASS: supabase/migrations/034,035,036,038,040,041,20260930100000,20260930110000 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
 );
 await db.close();

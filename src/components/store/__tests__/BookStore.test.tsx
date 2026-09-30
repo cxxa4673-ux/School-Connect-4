@@ -240,11 +240,80 @@ describe('Seller panel', () => {
         },
       ]),
     );
-    render(<SellerPanel />);
-    fireEvent.click(screen.getByRole('button', { name: 'Payment received' }));
-    await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
-    const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
-    expect(saved[0].status).toBe('paid');
+    // Server ka jawab ab genuinely await/check hota hai (fire-and-forget nahi
+    // raha) — isliye local list tabhi "paid" hoti hai jab server 'ok: true'
+    // kahe.
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: true, orderId: 'o2', status: 'paid' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<SellerPanel />);
+      fireEvent.click(screen.getByRole('button', { name: 'Payment received' }));
+      await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      expect(saved[0].status).toBe('paid');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  // REGRESSION — pehle "Payment received" bilkul fire-and-forget tha: local
+  // list turant "paid" dikha deta tha bhale hi server ne reject kar diya ho
+  // (race/already-refunded/network error), aur seller ko "student ko access
+  // mil gaya" wala jhoota success message dikhta rehta. Ab server 'ok:false'
+  // kahe to list 'pending' hi rehni chahiye aur ek saaf error dikhna chahiye.
+  it('server "Payment received" reject kare (race/already-refunded) to local list "pending" hi rehti hai', async () => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'tea-1',
+      name: 'Ravi Sir',
+      role: 'teacher',
+    } as never;
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        {
+          id: 'o2',
+          itemId: 'mine',
+          itemTitle: 'Paid guide',
+          buyerId: 'stu-1',
+          buyerName: 'Aarav',
+          sellerId: 'tea-1',
+          amountPaise: 10000,
+          currency: 'INR',
+          status: 'pending',
+          gateway: 'manual',
+          platformFeePaise: 1500,
+          sellerEarningPaise: 8500,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T00:00:00.000Z',
+        },
+      ]),
+    );
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: false, error: 'not_payable', status: 'refunded' }), {
+          status: 409,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<SellerPanel />);
+      fireEvent.click(screen.getByRole('button', { name: 'Payment received' }));
+      await waitFor(() => expect(screen.getByText(/Payment mark nahi ho paya/)).toBeTruthy());
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      // Local list badla hi nahi — server ne mana kiya to student ko galti se
+      // "access mil gaya" wala jhoota bharosa nahi dena.
+      expect(saved[0].status).toBe('pending');
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 });
 
@@ -485,13 +554,80 @@ describe('Order cancel — seller cancel kare, student dobara kharide', () => {
         },
       ]),
     );
-    render(<SellerPanel />);
-    fireEvent.click(screen.getByRole('button', { name: 'Cancel Paid guide' }));
-    await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
-    expect(screen.getByText(/order cancel kar diya/)).toBeTruthy();
-    expect(screen.getByText('Sab clear hai — koi payment pending nahi.')).toBeTruthy();
-    const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
-    expect(saved[0].status).toBe('cancelled');
+    // Server ka jawab ab genuinely await/check hota hai (fire-and-forget
+    // nahi raha) — isliye local list tabhi "cancelled" hoti hai jab server
+    // 'ok: true' kahe.
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: true, orderId: 'o9', status: 'cancelled' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<SellerPanel />);
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel Paid guide' }));
+      await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
+      expect(screen.getByText(/order cancel kar diya/)).toBeTruthy();
+      expect(screen.getByText('Sab clear hai — koi payment pending nahi.')).toBeTruthy();
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      expect(saved[0].status).toBe('cancelled');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  // REGRESSION — pehle Cancel bhi fire-and-forget tha: local list turant
+  // "cancelled" dikha deta tha bhale hi server ne reject kar diya ho (jaise
+  // ek race me order isi beech 'paid' ho chuka ho). Seller ko galat bharosa
+  // mil jaata ki "student dobara kharid sakta hai" jabki asli order abhi bhi
+  // paid/active hi hai.
+  it('server cancel reject kare (race — order isi beech paid ho chuka) to local list "pending" hi rehti hai', async () => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'tea-1',
+      name: 'Ravi Sir',
+      role: 'teacher',
+    } as never;
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        {
+          id: 'o9',
+          itemId: 'mine',
+          itemTitle: 'Paid guide',
+          buyerId: 'stu-1',
+          buyerName: 'Aarav',
+          sellerId: 'tea-1',
+          amountPaise: 10000,
+          currency: 'INR',
+          status: 'pending',
+          gateway: 'manual',
+          platformFeePaise: 1500,
+          sellerEarningPaise: 8500,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T00:00:00.000Z',
+        },
+      ]),
+    );
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: false, error: 'not_cancellable', status: 'paid' }), {
+          status: 409,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<SellerPanel />);
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel Paid guide' }));
+      await waitFor(() => expect(screen.getByText(/Order cancel nahi ho paya/)).toBeTruthy());
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      expect(saved[0].status).toBe('pending');
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 
   it('cancel ke baad student ko note dikhta hai aur dobara kharid sakta hai', async () => {

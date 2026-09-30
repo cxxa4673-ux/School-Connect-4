@@ -627,6 +627,42 @@ describe('POST /razorpay/verify — order server par paid karta hai', () => {
     }
   });
 
+  // SECURITY (fail-closed) — agar auth middleware kisi wajah se `req.user`
+  // set kiye bina hi pass ho jaye (misconfiguration edge-case), to ownership
+  // check CHUP-CHAAP skip nahi honi chahiye. Pehle ye check sirf `callerId &&`
+  // (truthy) hone par chalta tha — khaali callerId par poora check hi gayab
+  // ho jaata, aur bina kisi ownership verify ke order paid ho jata.
+  it('callerId khaali ho (auth edge-case) to bhi 403 — ownership check chup-chaap skip nahi hoti', async () => {
+    razorpay.mockResolvedValue(paymentLookup({ id: 'pay_9', order_id: 'order_rzp_9', amount: 29900 }));
+    stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) };
+      if (url.includes('store_orders')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{ id: 'ord-9', status: 'pending', buyer_id: 'stu-9' }],
+        };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    // '' (khaali string) as callerId simulate karta hai "requireAuth pass ho
+    // gaya par req.user.id nahi mila" waala edge-case.
+    const { server, base } = await startWithServiceKey('');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_9',
+        razorpay_payment_id: 'pay_9',
+        razorpay_signature: signatureFor('order_rzp_9', 'pay_9'),
+        orderId: 'ord-9',
+      });
+      expect(res.status).toBe(403);
+      expect(res.body.error).toBe('not_your_order');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('galat signature par kuch nahi likha jata', async () => {
     const calls = stubCloud(() => ({ ok: true, status: 200, json: async () => [] }));
     const { server, base } = await startWithServiceKey('stu-1');

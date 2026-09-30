@@ -342,8 +342,12 @@ CREATE POLICY "sp_insert_own" ON store_payouts FOR INSERT
         0
       )
       - COALESCE(
+        -- FIX (20260930100000): pehle sirf 'pending' payouts subtract hote
+        -- the, isliye ek baar payout 'paid'/settle ho jaane ke baad seller
+        -- wahi kamai dobara claim kar sakta tha (double-payout). Ab har
+        -- status ka apna payout row count hota hai.
         (SELECT SUM(p.amount_paise) FROM store_payouts p
-          WHERE p.seller_id = auth.uid()::text AND p.status = 'pending'),
+          WHERE p.seller_id = auth.uid()::text),
         0
       ),
       0
