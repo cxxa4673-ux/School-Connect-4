@@ -530,8 +530,6 @@ export interface TestAttempt {
    * analysis section simply missing with no explanation.
    */
   aiAnalysisError?: string;
-  /** Explicit preview data; never counted as this user's progress or analytics. */
-  isSample?: boolean;
 }
 
 export interface SyllabusTopic {
@@ -972,7 +970,7 @@ export interface StudentSyllabusProgress {
  *
  * Every collection below is persisted per user (`sc_<key>_<uid>` in local mode
  * and a Supabase table in real mode) and carries `userId`, so userScope's
- * `isDemoRecord()` can keep demo data away from real accounts.
+ * filters can keep one account's rows away from another's.
  * ========================================================================== */
 
 /** Self-rating given when grading a flashcard — drives the spaced repetition. */
@@ -1108,4 +1106,73 @@ export interface ForumThread {
   isPinned?: boolean;
   isResolved?: boolean;
   replies: ForumReply[];
+}
+
+/* ---------------------------------------------------------------------------
+ * Directory shapes
+ *
+ * These describe rows the app looks up from the backend (real classmates,
+ * faculty, parent/student rosters and teacher batches). They are pure shapes —
+ * no records are bundled with the app.
+ * ------------------------------------------------------------------------- */
+
+export interface ClassmateInfo {
+  id: string;
+  schoolConnectId: string;
+  name: string;
+  avatar: string;
+  standardClass: string;
+  batchName: string;
+  status: 'Online' | 'Active 5m ago' | 'In Mock Test' | 'Offline';
+  bio: string;
+}
+
+export interface TeacherDirectoryItem {
+  id: string;
+  schoolConnectId: string;
+  name: string;
+  // 'General' = a real teacher whose subject is unknown (typed-ID lookup).
+  // The chat opener renders it as plain faculty, never a fake subject.
+  subject: SubjectName | 'General';
+  qualifications: string;
+  rating: number;
+  totalReviews: number;
+  avatar: string;
+  status: 'Online' | 'In Lecture' | 'Offline';
+  bio: string;
+  assignedChildName: string;
+  experience: string;
+}
+
+export interface TeacherClassItem {
+  id: string;
+  name: string;
+  shortName: string;
+  standardClass: string;
+  section: string;
+  targetExam: string;
+  studentCount: number;
+  subject: SubjectName;
+  schedule: string;
+}
+
+export interface StudentParentDirectoryItem {
+  id: string;
+  classId: string;
+  standardClass: string;
+  batchName: string;
+  studentId: string;
+  studentName: string;
+  studentSchoolConnectId: string;
+  studentAvatar: string;
+  rollNo: string;
+  parentId: string;
+  parentName: string;
+  parentRelation: 'Father' | 'Mother' | 'Guardian';
+  parentSchoolConnectId: string;
+  parentAvatar: string;
+  parentPhone: string;
+  status: 'Online' | 'Active today' | 'Offline';
+  lastTestScore?: string;
+  attendanceRate?: string;
 }

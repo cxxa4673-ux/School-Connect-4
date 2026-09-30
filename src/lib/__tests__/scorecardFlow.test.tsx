@@ -2,7 +2,7 @@
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
+import { makeCompletedAttempt, makeCompletedTest } from './helpers/completedAttempt';
 import type { TestAttempt } from '../../types';
 
 const state = vi.hoisted(() => ({
@@ -48,29 +48,40 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('history and scorecard fallback flow', () => {
-  it('offers an honest sample from empty history without inserting a fake attempt', () => {
+  it('shows a true empty history — no sample, no preview, no invented attempt', () => {
     render(<TestHistoryView />);
     expect(screen.getByText('No completed tests yet')).toBeTruthy();
-    expect(screen.getByText(/Labelled sample — not your result/i)).toBeTruthy();
-
-    fireEvent.click(screen.getByRole('button', { name: /Open Sample Scorecard/i }));
-    expect(state.viewAttemptResult).toHaveBeenCalledWith(
-      expect.objectContaining({ id: 'sample_scorecard_attempt', isSample: true })
-    );
+    // The app used to offer a bundled "labelled sample" scorecard here. Nothing
+    // may stand in for a result the student has not produced.
+    expect(screen.queryByTestId('sample-scorecard-card')).toBeNull();
+    expect(screen.queryByText(/sample|showcase|demo/i)).toBeNull();
+    expect(state.viewAttemptResult).not.toHaveBeenCalled();
     expect(state.testAttempts).toHaveLength(0);
   });
 
+  it('lists a real completed attempt and opens its scorecard', () => {
+    const attempt = makeCompletedAttempt();
+    state.testAttempts = [attempt];
+    state.tests = [makeCompletedTest()];
+    render(<TestHistoryView />);
+
+    expect(screen.queryByText('No completed tests yet')).toBeNull();
+    expect(screen.getByText(attempt.testTitle)).toBeTruthy();
+  });
+
   it('shows summary insights, detailed solutions, and launches real targeted practice', () => {
-    state.currentAttempt = SAMPLE_SCORECARD_ATTEMPT;
+    const attempt = makeCompletedAttempt();
+    state.currentAttempt = attempt;
+    state.tests = [makeCompletedTest()];
     render(<TestResultView />);
 
-    expect(screen.getByText(/Sample scorecard walkthrough — not your result/i)).toBeTruthy();
+    expect(screen.queryByText(/not your result/i)).toBeNull();
     expect(screen.getByRole('heading', { name: 'Completed-Test Analytics Summary' })).toBeTruthy();
     expect(screen.getByText(/Physics is the first review priority at 50% accuracy/i)).toBeTruthy();
 
     fireEvent.click(screen.getAllByRole('button', { name: /Start Targeted Practice/i })[0]);
     expect(state.startCBTTest).toHaveBeenCalledWith(
-      expect.objectContaining({ localOnly: true, sourceAttemptId: SAMPLE_SCORECARD_ATTEMPT.id })
+      expect.objectContaining({ localOnly: true, sourceAttemptId: attempt.id })
     );
 
     fireEvent.click(screen.getAllByRole('button', { name: /View Step-by-Step Solution/i })[0]);

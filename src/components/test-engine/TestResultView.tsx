@@ -3,7 +3,6 @@ import { SolutionPanel } from '../study/SolutionPanel';
 import { useApp } from '../../context/AppContext';
 import { TestAttempt } from '../../types';
 import { CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, RotateCcw, BookOpen, ArrowRight, MessageSquare, Circle as HelpCircle, MessageCircle, Play } from 'lucide-react';
-import { SAMPLE_SCORECARD_TEST } from '../../data/sampleScorecard';
 import { fetchOptionStats, type OptionStats } from '../../services/platformContentService';
 import { buildTargetedPracticeTest, deriveScorecardInsights } from '../../lib/scorecardInsights';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
@@ -96,12 +95,8 @@ export const TestResultView: React.FC = () => {
   }
 
   // Never fall back to an unrelated paper: showing another test's questions
-  // as "solutions" for this attempt is worse than showing none. The one
-  // exception is the explicitly labelled walkthrough, whose paper is bundled
-  // alongside it and is never inserted into the user's history.
-  const testConfig =
-    tests.find((t) => t.id === latestAttempt.testId) ||
-    (latestAttempt.isSample && latestAttempt.testId === SAMPLE_SCORECARD_TEST.id ? SAMPLE_SCORECARD_TEST : undefined);
+  // as "solutions" for this attempt is worse than showing none.
+  const testConfig = tests.find((t) => t.id === latestAttempt.testId);
   // History must survive deleted/unloaded papers and ephemeral practice sets.
   const snapshots = Object.values(latestAttempt.questionResponses || {})
     .map((response) => response.questionSnapshot).filter((q): q is NonNullable<typeof q> => Boolean(q));
@@ -157,12 +152,6 @@ export const TestResultView: React.FC = () => {
         <div className="mb-3 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs flex items-start justify-between gap-3">
           <span>{doubtErr}</span>
           <button onClick={() => setDoubtErr(null)} className="text-rose-300 hover:text-white font-bold shrink-0">Dismiss</button>
-        </div>
-      )}
-      {latestAttempt.isSample && (
-        <div role="status" className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/35 text-xs text-purple-100">
-          <strong>Sample scorecard walkthrough — not your result.</strong>{' '}
-          It is not included in your test history, percentile, streak or analytics. Use it to explore insights, solutions and targeted practice.
         </div>
       )}
       {/* Top Banner: Scorecard Summary */}
@@ -399,7 +388,7 @@ export const TestResultView: React.FC = () => {
                 <span>Start Targeted Practice on Mistakes</span>
               </button>
             )}
-            {!isParentViewer && !latestAttempt.isSample && (
+            {!isParentViewer && (
               <button
                 type="button"
                 onClick={() => {

@@ -47,13 +47,11 @@ const state = vi.hoisted(() => ({
   isAIAssistantOpen: false,
   currentExam: 'JEE Main' as const,
   childDisplayName: 'Riya Verma',
-  switchRole: vi.fn(),
   setCurrentExam: vi.fn(),
   setIsSidebarOpen: vi.fn(),
   toggleSidebar: vi.fn(),
   setIsAIAssistantOpen: vi.fn(),
   setIsAuthModalOpen: vi.fn(),
-  setIsRoleSheetOpen: vi.fn(),
   logoutAccount: vi.fn(async () => {}),
 }));
 
@@ -82,13 +80,11 @@ vi.mock('../../context/AppContext', () => ({
     isAIAssistantOpen: state.isAIAssistantOpen,
     currentExam: state.currentExam,
     childDisplayName: state.childDisplayName,
-    switchRole: state.switchRole,
     setCurrentExam: state.setCurrentExam,
     setIsSidebarOpen: state.setIsSidebarOpen,
     toggleSidebar: state.toggleSidebar,
     setIsAIAssistantOpen: state.setIsAIAssistantOpen,
     setIsAuthModalOpen: state.setIsAuthModalOpen,
-    setIsRoleSheetOpen: state.setIsRoleSheetOpen,
     logoutAccount: state.logoutAccount,
   }),
 }));
@@ -404,32 +400,27 @@ describe('ProfileModal', () => {
       expect(state.logoutAccount).toHaveBeenCalledTimes(1);
     });
 
-    it('shows the role-preview control to any signed-in user in local mode', () => {
-      state.storageMode = 'local';
-      openFor('student');
-      expect(screen.getByText('Preview another persona')).toBeTruthy();
-    });
+    // The modal used to offer "Preview another persona", which swapped the
+    // signed-in user's role and opened a demo role sheet. Roles are bound to
+    // the account now — there is no persona to preview and no seeded one to
+    // preview it as.
+    it.each(['local', 'supabase'] as const)(
+      'offers no role-preview control in %s mode',
+      (mode) => {
+        state.storageMode = mode;
+        openFor('student');
+        expect(screen.queryByText(/Preview another persona/i)).toBeNull();
+        expect(screen.queryByText(/switch role/i)).toBeNull();
+        // Sign Out stays available either way.
+        expect(screen.getByText('Sign Out')).toBeTruthy();
+      }
+    );
 
-    it('hides the role-preview control from every user in Supabase mode (role is bound to the account)', () => {
-      state.storageMode = 'supabase';
-      openFor('student');
-      expect(screen.queryByText('Preview another persona')).toBeNull();
-      // Sign Out stays available either way.
+    it('offers no role-preview control to an admin either', () => {
+      state.storageMode = 'local';
+      openFor('institution_admin');
+      expect(screen.queryByText(/Preview another persona/i)).toBeNull();
       expect(screen.getByText('Sign Out')).toBeTruthy();
-    });
-
-    it('shows the role-preview control to an admin in local mode', () => {
-      state.storageMode = 'local';
-      openFor('institution_admin');
-      expect(screen.getByText('Preview another persona')).toBeTruthy();
-    });
-
-    it('the role-preview control closes the profile and opens the role sheet', () => {
-      state.storageMode = 'local';
-      openFor('institution_admin');
-      fireEvent.click(screen.getByText('Preview another persona'));
-      expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(false);
-      expect(state.setIsRoleSheetOpen).toHaveBeenCalledWith(true);
     });
   });
 

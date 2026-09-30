@@ -373,46 +373,13 @@ export const getStorageMode = (): 'supabase' | 'local' =>
 export const serverDataPlaneAvailable = (): boolean => getStorageMode() === 'supabase';
 
 /**
- * Demo mode is OFF — permanently, in every build.
+ * Remove any demo-session artefacts an older build left in this browser.
  *
- * This used to return true for local/demo data mode, for any dev build, and for
- * a per-tab `sc_dev_demo` flag set by the "Preview the demo dashboards" button.
- * That is what put the site in demo mode: seeded demo dashboards, a role
- * switcher for anyone, and a "demo mode" note under the Google button.
- *
- * The demo entry points are gone (no ?demo=1 auto-login, no preview button), so
- * this reports false everywhere. It is kept as a function — rather than deleted
- * — because the role-switch UI and switchRole() both read it, and the honest
- * answer for every visitor now is "this is not a demo session".
- *
- * Role switching therefore remains only where it is a real feature: an
- * authenticated institution admin (see switchRole() in context/AppContext.tsx).
- *
- * NOTE: this says nothing about STORAGE. With no Supabase project configured
- * the data layer still falls back to localStorage (getStorageMode() === 'local')
- * — that is an unconfigured backend, not a demo session.
- */
-export const isDemoSessionActive = (): boolean => false;
-
-/**
- * Whether the signed-in user may preview the OTHER role portals (student /
- * parent / teacher / institution) via the role switcher.
- *
- * Rule: only when there is no real Supabase backend. In local mode every
- * account lives on this device, so previewing another role's portal swaps in a
- * local profile and costs nothing. In Supabase mode the role comes from the
- * authenticated JWT (and RLS enforces it), so impersonating another role would
- * either break every write or fake access the account must not have — there
- * the switcher is hidden entirely, so no button exists that does nothing.
- */
-export const canSwitchRoles = (): boolean => getStorageMode() !== 'supabase';
-
-/**
- * Remove any demo session artefacts a previous build left in this browser.
- *
- * Visitors who tapped the old "Preview the demo dashboards" button still carry
- * `sc_dev_demo` in sessionStorage; without this they would keep booting into
- * demo behaviour after the demo was removed. Called once on app mount.
+ * The bundled demo dataset and its entry points are gone, but a visitor who
+ * tapped the old "Preview the demo dashboards" button still carries
+ * `sc_dev_demo` in sessionStorage and may have a `?demo=1` bookmark. This
+ * scrubs both so nothing from that era can influence a real session. Called
+ * once on app mount.
  */
 export const clearDemoArtifacts = (): void => {
   try {

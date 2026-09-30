@@ -548,7 +548,7 @@ describe('institution_admin — honest empty states and input limits', () => {
     expect(institutionNamesInSelect()).not.toContain('A'.repeat(90));
 
     // Faculty tab: empty state + a real rejection for an unknown teacher ID.
-    fireEvent.click(buttonByText(/^Showcase Faculty \(\d+\)$/)!);
+    fireEvent.click(buttonByText(/^Faculty \(\d+\)$/)!);
     await waitFor(() => expect(document.body.textContent).toMatch(/No faculty on the roster yet/), { timeout: 10000 });
     log('faculty empty state shown');
     fireEvent.click(buttonByText(/\+ Add Faculty/)!);

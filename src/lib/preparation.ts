@@ -70,7 +70,7 @@ export function ownAttempts(
   exam?: string,
 ) {
   return attempts.filter(
-    (a) => a.userId === uid && !a.isSample && (!exam || a.targetExam === exam),
+    (a) => a.userId === uid && (!exam || a.targetExam === exam),
   );
 }
 /** One question counts once per day, including questions encountered in both practice and tests. */
@@ -86,10 +86,7 @@ export function dailyActivity(
       .map((e) => e.questionId),
   );
   const todayTests = attempts.filter(
-    (a) =>
-      a.targetExam === exam &&
-      activityDay(a.completedAt) === day &&
-      !a.isSample,
+    (a) => a.targetExam === exam && activityDay(a.completedAt) === day,
   );
   for (const a of todayTests)
     for (const [id, r] of Object.entries(a.questionResponses || {})) {

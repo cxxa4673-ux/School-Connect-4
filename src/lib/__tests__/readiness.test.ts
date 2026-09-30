@@ -112,7 +112,6 @@ describe('computeReadiness', () => {
         attempt({ id: 'mine' }),
         attempt({ id: 'other-user', userId: 'u2' }),
         attempt({ id: 'other-exam', targetExam: 'NEET' as never }),
-        attempt({ id: 'sample', isSample: true }),
       ],
       exam: 'JEE Main',
       userId: 'u1',

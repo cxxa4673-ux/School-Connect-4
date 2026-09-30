@@ -8,7 +8,6 @@ import {
 } from '../../lib/writeStatus';
 import { canSelectExam } from '../../lib/trackRules';
 import { useApp } from '../../context/AppContext';
-import { canSwitchRoles } from '../../lib/config';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import {
   confirmContactLink,
@@ -52,7 +51,6 @@ import {
   Smartphone,
   Star,
   LogOut,
-  Sparkles,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { uploadImageFile } from '../../services/uploadService';
@@ -114,7 +112,6 @@ export const ProfileModal: React.FC = () => {
     dailyGoals,
     marketplaceItems,
     setCurrentView,
-    setIsRoleSheetOpen,
     logoutAccount,
   } = useApp();
 
@@ -2478,29 +2475,8 @@ export const ProfileModal: React.FC = () => {
           )}
         </div>
 
-        {/* Account actions -------------------------------------------------
-            Sign Out: real sign-out, available to every signed-in user.
-            Switch Role: shown ONLY where it actually works — local mode with
-            no Supabase backend (canSwitchRoles(), the same rule switchRole()
-            enforces). In Supabase mode the control is hidden, so no button
-            exists that silently does nothing. */}
+        {/* Account actions ------------------------------------------------- */}
         <div className="space-y-2 pt-1 border-t border-slate-800">
-          {canSwitchRoles() && (
-            <button
-              type="button"
-              onClick={() => {
-                setIsProfileModalOpen(false);
-                setIsRoleSheetOpen(true);
-              }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-              {/* FIX(M11): "Switch Role" implied the account's role changes. It
-                  opens the preview sheet, which only swaps the session lens and
-                  now asks for confirmation on a real account. */}
-              Preview another persona
-            </button>
-          )}
           <button
             type="button"
             onClick={() => void logoutAccount()}

@@ -6,8 +6,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { isValidIdFormat, validatePassword, validateLinkedId, validateMarketplaceItem, isSafeExternalUrl, safeExternalUrl } from '../validate';
-import { CLASSMATE_DIRECTORY, STUDENT_PARENT_DIRECTORY } from '../../data/mockData';
-import { isDemoUser, filterScopedAttempts } from '../userScope';
+import { filterScopedAttempts } from '../userScope';
 import type { UserProfile, TestAttempt } from '../../types';
 
 describe('School-Connect ID generation matches the validator', () => {
@@ -63,47 +62,24 @@ describe('password policy is one policy everywhere', () => {
   });
 });
 
-describe('institution enrolment is not blocked by the demo allow-list', () => {
-  // The dashboard built its allow-list from the seeded demo directory for every
-  // session, and `validateLinkedId` treats a non-empty directory as an
-  // allow-list — so a real admin could never enrol a real student.
-  const buildDirectory = (currentUser: { id: string; email: string }) =>
-    isDemoUser(currentUser as never)
-      ? [
-          ...CLASSMATE_DIRECTORY.map((c) => c.schoolConnectId),
-          ...STUDENT_PARENT_DIRECTORY.map((s) => s.studentSchoolConnectId),
-        ]
-      : [];
+describe('institution enrolment is not blocked by an allow-list', () => {
+  // The dashboard used to build its allow-list from a bundled directory, and
+  // `validateLinkedId` treats a non-empty directory as an allow-list — so a
+  // real admin could never enrol a real student. Nothing is bundled any more,
+  // so the allow-list is always empty and the real check is the account lookup.
+  const directory: string[] = [];
 
-  const demoAdmin = { id: 'user_inst_1', email: 'director@apexacademy.edu' };
-  const realAdmin = { id: 'user_1717000000000', email: 'principal@realschool.in' };
-
-  it('gives a real admin an empty allow-list', () => {
-    expect(buildDirectory(realAdmin)).toEqual([]);
-  });
-
-  it('lets a real admin enrol a well-formed real student', () => {
-    const res = validateLinkedId('SC-STU-9999', {
-      expected: 'STU',
-      directory: buildDirectory(realAdmin),
-    });
+  it('lets an admin enrol a well-formed real student', () => {
+    const res = validateLinkedId('SC-STU-9999', { expected: 'STU', directory });
     expect(res.valid).toBe(true);
   });
 
-  it('still allow-lists demo sessions against the seeded directory', () => {
-    const dir = buildDirectory(demoAdmin);
-    expect(dir.length).toBeGreaterThan(0);
-    expect(
-      validateLinkedId('SC-STU-9999', { expected: 'STU', directory: dir }).valid
-    ).toBe(false);
+  it('still rejects a malformed ID', () => {
+    expect(validateLinkedId('not-an-id', { expected: 'STU', directory }).valid).toBe(false);
   });
 
-  it('still rejects a malformed ID for everyone', () => {
-    for (const admin of [demoAdmin, realAdmin]) {
-      expect(
-        validateLinkedId('not-an-id', { expected: 'STU', directory: buildDirectory(admin) }).valid
-      ).toBe(false);
-    }
+  it('still rejects the wrong account type', () => {
+    expect(validateLinkedId('SC-TCH-9999', { expected: 'STU', directory }).valid).toBe(false);
   });
 });
 

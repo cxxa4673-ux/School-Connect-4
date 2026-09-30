@@ -30,7 +30,6 @@ import { currentStreakDays, todaysGoals } from './lib/dailyGoals';
 import { OfflineIndicator } from './components/layout/OfflineIndicator';
 import { AuthModal } from './components/modals/AuthModal';
 import { ProfileModal } from './components/modals/ProfileModal';
-import { RoleSwitcherBottomSheet } from './components/layout/RoleSwitcherBottomSheet';
 import { LoginPage } from './components/auth/LoginPage';
 import { OnboardingPage } from './components/auth/OnboardingPage';
 import { LegalPage } from './components/layout/LegalPages';
@@ -494,7 +493,6 @@ const AppShell: React.FC = () => {
       {/* Global overlays */}
       <AuthModal />
       <ProfileModal />
-      <RoleSwitcherBottomSheet />
       {showAssistant && (
         <Suspense fallback={null}>
           <ConnectAIAssistant />

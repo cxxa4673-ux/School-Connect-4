@@ -156,7 +156,7 @@ export function useWeakTopicPack(): UseWeakTopicPack {
   }, []);
 
   const myAttempts = useMemo(
-    () => testAttempts.filter((a) => a && a.userId === currentUser.id && !a.isSample),
+    () => testAttempts.filter((a) => a && a.userId === currentUser.id),
     [testAttempts, currentUser.id]
   );
   const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);

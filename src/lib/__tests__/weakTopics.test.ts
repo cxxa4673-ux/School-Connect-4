@@ -100,11 +100,10 @@ describe('deriveWeakTopics — only from the student’s own results', () => {
     expect(weak.find((w) => w.knowledgeId === 'phy-gravitation')?.aiFlagged).toBe(false);
   });
 
-  it('ignores sample scorecards and other users, and respects the subject scope', () => {
+  it('ignores other users\' attempts and respects the subject scope', () => {
     const mine = attempt({ id: 'a1', incorrectDetails: [{ subject: 'Physics', chapter: 'Gravitation' }] });
-    const sample = attempt({ id: 's1', isSample: true, incorrectDetails: [{ subject: 'Physics', chapter: 'Ray Optics' }] } as never);
     const other = attempt({ id: 'o1', userId: 'u2', incorrectDetails: [{ subject: 'Physics', chapter: 'Thermodynamics' }] });
-    const weak = deriveWeakTopics({ attempts: [mine, sample, other], knowledge, userId: 'u1' });
+    const weak = deriveWeakTopics({ attempts: [mine, other], knowledge, userId: 'u1' });
     expect(weak.map((w) => w.knowledgeId)).toEqual(['phy-gravitation']);
     expect(deriveWeakTopics({ attempts: [mine], knowledge, subjects: ['Chemistry'] })).toEqual([]);
   });

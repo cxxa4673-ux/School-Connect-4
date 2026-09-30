@@ -1,12 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { X, Search, Users, MessageSquare, CircleCheck as CheckCircle2, ShieldCheck, Sparkles, Phone, Send, UserCheck, Award, CalendarCheck } from 'lucide-react';
-import {
-  STUDENT_PARENT_DIRECTORY,
-  StudentParentDirectoryItem,
-  TEACHER_CLASSES,
-} from '../../data/mockData';
-import { useApp } from '../../context/AppContext';
-import { isDemoUser } from '../../lib/userScope';
+import { StudentParentDirectoryItem } from '../../types';
 
 interface AddParentModalProps {
   isOpen: boolean;
@@ -14,7 +8,6 @@ interface AddParentModalProps {
   onSelectParent: (item: StudentParentDirectoryItem) => void;
   onAddByUniqueId: (parentId: string) => Promise<{ success: boolean; message: string }>;
   existingParentIds?: string[];
-  activeClassId?: string;
 }
 
 export const AddParentModal: React.FC<AddParentModalProps> = ({
@@ -23,11 +16,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
   onSelectParent,
   onAddByUniqueId,
   existingParentIds = [],
-  activeClassId = 'class_12_a',
 }) => {
-  const { currentUser } = useApp();
-  const [selectedClassId, setSelectedClassId] = useState<string>(activeClassId || 'all');
-  const [searchQuery, setSearchQuery] = useState('');
   const [uniqueIdInput, setUniqueIdInput] = useState('');
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
@@ -43,22 +32,9 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
 
   if (!isOpen) return null;
 
-  // STUDENT_PARENT_DIRECTORY is seeded demo content (Aarav Sharma's class).
-  // A real user must not browse or contact those people.
-  const isDemoAccount = isDemoUser(currentUser);
-  const directory = isDemoAccount ? STUDENT_PARENT_DIRECTORY : [];
-
-  const filteredItems = directory.filter((item) => {
-    const matchesClass = selectedClassId === 'all' || item.classId === selectedClassId;
-    const q = searchQuery.toLowerCase();
-    const matchesSearch =
-      item.parentName.toLowerCase().includes(q) ||
-      item.studentName.toLowerCase().includes(q) ||
-      item.rollNo.toLowerCase().includes(q) ||
-      item.parentSchoolConnectId.toLowerCase().includes(q) ||
-      item.studentSchoolConnectId.toLowerCase().includes(q);
-    return matchesClass && matchesSearch;
-  });
+  // There is no browsable parent directory: a teacher reaches a parent by the
+  // School-Connect ID the parent shares from their own profile.
+  const filteredItems: StudentParentDirectoryItem[] = [];
 
   const handleIdSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -158,55 +134,6 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
             </div>
           )}
 
-          {/* Search and Class Filter Tabs.
-              TEACHER_CLASSES is the same seeded showcase batch list the directory
-              comes from ("Class 12-A (JEE Alpha)", studentCount 45, …). The
-              directory above is already demo-gated, but these chips were not — so
-              a real user saw fake coaching batches filtering an empty list. Hide
-              the whole row outside a demo session. */}
-          {isDemoAccount && (
-          <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                id="search-parent-input"
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by student name, parent name, or roll no..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-800 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
-              />
-            </div>
-
-            <div className="flex gap-1 overflow-x-auto pb-1 sm:pb-0">
-              <button
-                type="button"
-                onClick={() => setSelectedClassId('all')}
-                className={`px-2.5 py-1 text-xs rounded-lg font-medium whitespace-nowrap transition-colors ${
-                  selectedClassId === 'all'
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                    : 'bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-800'
-                }`}
-              >
-                All Classes
-              </button>
-              {TEACHER_CLASSES.map((cls) => (
-                <button
-                  key={cls.id}
-                  type="button"
-                  onClick={() => setSelectedClassId(cls.id)}
-                  className={`px-2.5 py-1 text-xs rounded-lg font-medium whitespace-nowrap transition-colors ${
-                    selectedClassId === cls.id
-                      ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                      : 'bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-800'
-                  }`}
-                >
-                  {cls.shortName}
-                </button>
-              ))}
-            </div>
-          </div>
-          )}
         </div>
 
         {/* Directory List with Prominent Student-Parent Relationship */}
