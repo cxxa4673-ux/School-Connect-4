@@ -109,14 +109,55 @@ const jsonb = (v) => `${q(JSON.stringify(v))}::jsonb`;
 /* ------------------------------------------------------------------ */
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const bankFiles = ['jee-main-pyq.json', 'neet.json'].filter((f) => fs.existsSync(path.join(BANK_DIR, f)));
-if (!bankFiles.length) {
-  console.error(`No bank files under ${BANK_DIR}. Run scripts/build-question-banks.mjs first.`);
-  process.exit(2);
+
+/**
+ * Source of the questions.
+ *
+ *   (default)      the committed banks in data/question-banks/
+ *   --from <dir>   any directory of upload files — i.e. the output of
+ *                  `npm run import:pyq`, which is how a full 2002-2026
+ *                  archive gets here. Same camelCase shape either way.
+ */
+const FROM = arg('--from', '');
+let sourceLabel;
+let all;
+
+if (FROM) {
+  const dir = path.resolve(REPO_ROOT, FROM);
+  if (!fs.existsSync(dir)) {
+    console.error(`--from ${dir} does not exist.`);
+    process.exit(2);
+  }
+  const files = (fs.statSync(dir).isDirectory() ? fs.readdirSync(dir) : [path.basename(dir)])
+    .filter((f) => f.endsWith('.json'))
+    // The importer writes these next to the drafts; they are reports, not questions.
+    .filter((f) => !['coverage.json', 'rejected.json', 'manifest.json'].includes(f))
+    .sort();
+  const base = fs.statSync(dir).isDirectory() ? dir : path.dirname(dir);
+  all = files.flatMap((f) => {
+    const parsed = readJson(path.join(base, f));
+    if (!Array.isArray(parsed)) {
+      console.warn(`  skipped ${f}: not an array of questions`);
+      return [];
+    }
+    return parsed;
+  });
+  sourceLabel = `${files.length} file(s) under ${path.relative(REPO_ROOT, base) || '.'}`;
+} else {
+  const bankFiles = ['jee-main-pyq.json', 'neet.json'].filter((f) => fs.existsSync(path.join(BANK_DIR, f)));
+  if (!bankFiles.length) {
+    console.error(`No bank files under ${BANK_DIR}. Run scripts/build-question-banks.mjs first.`);
+    process.exit(2);
+  }
+  all = bankFiles.flatMap((f) => readJson(path.join(BANK_DIR, f)));
+  sourceLabel = bankFiles.join(', ');
 }
 
-const all = bankFiles.flatMap((f) => readJson(path.join(BANK_DIR, f)));
-console.log(`loaded ${all.length} questions from ${bankFiles.join(', ')}`);
+if (!all.length) {
+  console.error('No questions found — nothing to write.');
+  process.exit(2);
+}
+console.log(`loaded ${all.length} questions from ${sourceLabel}`);
 
 /**
  * Re-key every question exactly the way the import route would, then group
@@ -126,7 +167,8 @@ const papers = new Map();
 const seenIds = new Map();
 const rekeyed = [];
 
-for (const src of all) {
+const skipped = [];
+all.forEach((src) => {
   const examType = String(src.examType || '').trim();
   const shift = String(src.shiftOrSet || '').trim();
   const year = Number.isFinite(src.year) ? Math.trunc(src.year) : null;
@@ -134,12 +176,25 @@ for (const src of all) {
   const questionType = src.questionType === 'numerical' ? 'numerical'
     : src.questionType === 'assertion_reason' ? 'assertion_reason' : 'single_correct';
 
+  if (!examType || !String(src.subject || '').trim() || !String(src.questionText || '').trim()) {
+    skipped.push({ id: src.id, why: 'missing examType / subject / questionText' });
+    return;
+  }
+  if (questionType !== 'numerical' && options.length < 2) {
+    skipped.push({ id: src.id, why: 'fewer than 2 options' });
+    return;
+  }
+  if (questionType === 'numerical' && !Number.isFinite(src.numericalAnswer)) {
+    skipped.push({ id: src.id, why: 'numerical with no numericalAnswer' });
+    return;
+  }
+
   const id = stableQuestionId({ examType, year, shift, text: src.questionText, options });
   if (seenIds.has(id)) {
     // Two identical questions in two banks would collide on the stable hash —
     // the same thing the server reports as "duplicate in this batch".
-    console.warn(`  duplicate skipped: ${src.id} == ${seenIds.get(id)}`);
-    continue;
+    skipped.push({ id: src.id, why: `duplicate of ${seenIds.get(id)}` });
+    return;
   }
   seenIds.set(id, src.id);
 
@@ -196,6 +251,14 @@ for (const src of all) {
 
   if (!papers.has(pid)) papers.set(pid, { id: pid, examType, year, shift, questions: [] });
   papers.get(pid).questions.push(appShape);
+});
+
+if (skipped.length) {
+  // Loud, not silent: a 16 000-row archive with 40 unusable rows should say so.
+  console.warn(`\n  ${skipped.length} question(s) skipped as unusable:`);
+  const why = new Map();
+  skipped.forEach((r) => why.set(r.why, (why.get(r.why) || 0) + 1));
+  [...why.entries()].forEach(([w, n]) => console.warn(`    ${n} × ${w}`));
 }
 
 const paperList = [...papers.values()].sort(

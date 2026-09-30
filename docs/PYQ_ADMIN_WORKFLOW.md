@@ -301,3 +301,57 @@ isi ko 22 checks me se ek check karta hai.
 
 > Bank badle (naye papers add ho) to `npm run build:admin-seed` dobara chala kar
 > nayi files le lo — purane rows update ho jayenge, duplicate nahi banenge.
+
+---
+
+## 9. Poora 2002–2026 archive kaise chadhega
+
+Abhi bank me sirf **2025 aur 2026 ki 5 shifts (369 JEE questions)** hain, kyunki
+free + legally usable source se utna hi mila. Baaki saal ke liye data chahiye —
+banaya nahi ja sakta. Jo chahiye wo **ek 24 MB file** hai.
+
+### Ek command
+
+```bash
+# 1. wo file apne laptop par download karo (is sandbox se blocked hai)
+curl -L -o DataBaseChapters-v007.pkl \
+  https://github.com/HostServer001/jee_mains_pyqs_data_base/releases/download/v007/1762787474-DataBaseChapters-v007.pkl
+
+# 2. repo me ek command
+npm run pyq:all -- --pkl ./DataBaseChapters-v007.pkl
+```
+
+Ye teen step chalata hai aur kisi bhi step ke fail hone par **ruk jata hai**
+(aadha archive se SQL banane se accha hai ruk jana):
+
+| Step | Script | Nikalta kya hai |
+|---|---|---|
+| 1 | `convert_jee_pkl.py` | pickle → har dated shift ki alag JSON. `paperTitle` + `examDate` se year → date → shift milta hai. |
+| 2 | `import-pyq-archive.mjs` | admin-console wale shape me upload files + `coverage.md` + `rejected.json` |
+| 3 | `build-admin-seed-sql.mjs --from …` | `supabase/seed_pyq_admin/` ke numbered SQL parts |
+
+Phir hamesha ki tarah:
+
+```bash
+npm run check:admin-seed     # asli Postgres par chala kar verify
+```
+
+…aur parts ko order me paste kar do (section 8).
+
+### Kya guarantee hai, kya nahi
+
+* **Kuch banaya nahi jata.** Jis question ka answer key ya shift padha na ja
+  sake, wo `rejected.json` me reason ke saath jata hai — andaaza laga kar bank
+  me nahi ghusta.
+* Jis question ka sirf **year** pata ho, wo `<year> Shift unknown` paper me
+  park hota hai aur tag lagta hai. Wo asli sittings ki list ganda nahi karta,
+  par chapter/topic practice me kaam aata hai.
+* Pipeline **900 questions / 100 shifts / 2002–2026** par end-to-end test ki
+  gayi hai (synthetic archive), aur asli Postgres par chala kar dekha gaya:
+  0 answer-key leak, 0 missing answer.
+
+### Dusra rasta — official NTA PDFs
+
+`docs/JEE_PYQ_INVENTORY.md` section 6 me 57 official PDFs ke URL hain
+(question paper + official answer key). Unse OCR karke wahi
+`npm run import:pyq` pipeline chalti hai. Ye slow hai par licence saaf hai.

@@ -28,6 +28,7 @@
     "check:auth-schema": "node scripts/check-auth-schema-ddl.mjs",
     "import:pyq": "node scripts/import-pyq-archive.mjs",
     "build:admin-seed": "node scripts/build-admin-seed-sql.mjs",
+    "pyq:all": "node scripts/pyq-archive-to-sql.mjs",
     "check:admin-seed": "node scripts/check-admin-seed-sql.mjs",
     "sync:setup-sql": "node scripts/sync-setup-sql.mjs",
     "test:preparation-db": "node scripts/check-preparation-migrations.mjs",
