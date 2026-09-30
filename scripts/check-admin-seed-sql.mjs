@@ -95,7 +95,7 @@ function readFreshSeed(email) {
  */
 function patchEmail(sql, email) {
   return sql.replace(
-    /(CREATE TEMP TABLE _seed_cfg[^;]*?lower\(')[^']*('\)[^;]*;)/,
+    /(v_email text := lower\(')[^']*('\);)/,
     `$1${email}$2`
   );
 }
@@ -105,6 +105,111 @@ function partFiles() {
   return readdirSync(PARTS_DIR)
     .filter((f) => f.endsWith('.sql'))
     .sort();
+}
+
+/**
+ * Split a script into top-level statements, respecting dollar-quoted blocks
+ * ($$ … $$, $tag$ … $tag$) and single-quoted strings so a `;` inside a DO
+ * block or a question's text does not cut a statement in half.
+ */
+function splitStatements(sql) {
+  const out = [];
+  let buf = '';
+  let i = 0;
+  let inSingle = false;
+  let dollarTag = null;
+
+  const push = () => {
+    const stmt = buf.trim();
+    // Comment-only fragments are not statements.
+    if (stmt && !/^(--[^\n]*\n?)*$/.test(stmt)) out.push(stmt);
+    buf = '';
+  };
+
+  while (i < sql.length) {
+    const ch = sql[i];
+    const rest = sql.slice(i);
+
+    if (dollarTag) {
+      if (rest.startsWith(dollarTag)) {
+        buf += dollarTag;
+        i += dollarTag.length;
+        dollarTag = null;
+      } else {
+        buf += ch;
+        i += 1;
+      }
+      continue;
+    }
+
+    if (inSingle) {
+      // '' is an escaped quote, not the end of the string. Consuming both
+      // characters in one step matters: doing it in two appended a third
+      // quote and broke every statement containing an apostrophe.
+      if (ch === "'" && sql[i + 1] === "'") {
+        buf += "''";
+        i += 2;
+      } else if (ch === "'") {
+        inSingle = false;
+        buf += ch;
+        i += 1;
+      } else {
+        buf += ch;
+        i += 1;
+      }
+      continue;
+    }
+
+    if (rest.startsWith('--')) {
+      const nl = sql.indexOf('\n', i);
+      const end = nl === -1 ? sql.length : nl;
+      buf += sql.slice(i, end);
+      i = end;
+      continue;
+    }
+
+    const dollar = /^\$[A-Za-z_]*\$/.exec(rest);
+    if (dollar) {
+      dollarTag = dollar[0];
+      buf += dollarTag;
+      i += dollarTag.length;
+      continue;
+    }
+
+    if (ch === "'") {
+      inSingle = true;
+      buf += ch;
+      i += 1;
+      continue;
+    }
+
+    if (ch === ';') {
+      push();
+      i += 1;
+      continue;
+    }
+
+    buf += ch;
+    i += 1;
+  }
+  push();
+  return out;
+}
+
+/**
+ * Run a script the way the Supabase SQL editor does: statement by statement,
+ * each one committing on its own. BEGIN/COMMIT are dropped so nothing can
+ * hide behind one big transaction.
+ *
+ * This is the mode that matters — running the whole file in a single `exec()`
+ * hid a real bug (a TEMP TABLE that the editor had already dropped by the
+ * next statement, giving 'relation "_seed_cfg" does not exist').
+ */
+async function runAutocommit(db, sql) {
+  for (const stmt of splitStatements(sql)) {
+    if (/^(BEGIN|COMMIT|END)$/i.test(stmt.trim())) continue;
+    await db.query(stmt);
+  }
 }
 
 async function freshProject({ withAdmin = true } = {}) {
@@ -310,6 +415,37 @@ await dbO.exec('ROLLBACK;').catch(() => {});
 const strayO = await one(dbO, 'SELECT count(*) FROM public.questions');
 check(orderRefused, `running ${parts[2]} before part 1 is refused with a clear message`, 'a later part ran without part 1');
 check(strayO === 0, 'an out-of-order part writes nothing', `${strayO} rows leaked from an out-of-order part`);
+
+/* ── 8b. the parts the way the SQL EDITOR runs them (autocommit) ──────── */
+console.log('\n  Parts run statement-by-statement, like the Supabase SQL editor');
+
+const dbA = await freshProject();
+let autoOk = true;
+for (const f of parts) {
+  try {
+    await runAutocommit(dbA, patchEmail(readFileSync(path.join(PARTS_DIR, f), 'utf8'), ADMIN_EMAIL));
+  } catch (err) {
+    autoOk = false;
+    fail(`${f} failed in autocommit mode: ${String(err.message || err).slice(0, 200)}`);
+    await dbA.exec('ROLLBACK;').catch(() => {});
+    break;
+  }
+}
+if (autoOk) ok('every part survives per-statement commits (no cross-statement session state)');
+
+const aq = await one(dbA, 'SELECT count(*) FROM public.questions');
+check(
+  aq === qCount,
+  `autocommit run loads the same ${aq} questions`,
+  `autocommit run loaded ${aq} of ${qCount}`
+);
+
+// A temp table is exactly what broke this: it does not survive the editor's
+// commit between statements.
+const tempUsers = parts.filter((f) =>
+  /CREATE\s+(GLOBAL\s+|LOCAL\s+)?TEMP(ORARY)?\s+TABLE/i.test(readFileSync(path.join(PARTS_DIR, f), 'utf8'))
+);
+check(tempUsers.length === 0, 'no part depends on a TEMP table', `temp tables in: ${tempUsers.join(', ')}`);
 
 /* ── 9. the admin console still works on this data ────────────────────── */
 console.log('\n  Admin console operations on the seeded bank');

@@ -154,6 +154,33 @@ describe('admin seed SQL — split parts', () => {
     expect(existsSync(path.join(PARTS_DIR, 'README.md'))).toBe(true);
   });
 
+  /**
+   * The bug this pins, found in production by the operator: the admin email
+   * lived in a `CREATE TEMP TABLE`, and the Supabase SQL editor COMMITS
+   * between statements — so by the next statement the temp table was gone and
+   * part 1 died with `relation "_seed_cfg" does not exist`.
+   *
+   * Nothing generated here may depend on session state surviving a commit.
+   */
+  it('never depends on a TEMP table', () => {
+    for (const f of parts) {
+      const body = readFileSync(path.join(PARTS_DIR, f), 'utf8');
+      expect(body, f).not.toMatch(/CREATE\s+(GLOBAL\s+|LOCAL\s+)?TEMP(ORARY)?\s+TABLE/i);
+    }
+    expect(sql).not.toMatch(/CREATE\s+(GLOBAL\s+|LOCAL\s+)?TEMP(ORARY)?\s+TABLE/i);
+  });
+
+  it('resolves the admin inside one statement, so no state has to survive', () => {
+    const part1 = readFileSync(path.join(PARTS_DIR, parts[0]), 'utf8');
+    // The email, the lookup, the failure check and the write all live in the
+    // same DO block.
+    const block = part1.slice(part1.indexOf('DO $seed_admin$'), part1.indexOf('$seed_admin$;') + 13);
+    expect(block).toContain('v_email text := lower(');
+    expect(block).toContain('FROM auth.users');
+    expect(block).toMatch(/Admin user nahi mila/);
+    expect(block).toContain('INSERT INTO public._sc_seed_admin');
+  });
+
   it('asks for the admin email in part 1 only', () => {
     const withEmailLine = parts.filter((f) =>
       readFileSync(path.join(PARTS_DIR, f), 'utf8').includes('EDIT THIS ONE LINE')
