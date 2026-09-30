@@ -11,7 +11,7 @@
  */
 import React from 'react';
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, cleanup, within } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -28,6 +28,7 @@ const mocks = vi.hoisted(() => ({
   restorePlatformQuestions: vi.fn(),
   bulkDeleteQuestions: vi.fn(),
   buildPyqPapers: vi.fn(),
+  buildCustomPyqTest: vi.fn(),
   purgeQuestionBank: vi.fn(),
   publishPlatformTest: vi.fn(),
 }));
@@ -55,6 +56,7 @@ vi.mock('../../../services/platformContentService', async () => {
     restorePlatformQuestions: mocks.restorePlatformQuestions,
     bulkDeleteQuestions: mocks.bulkDeleteQuestions,
     buildPyqPapers: mocks.buildPyqPapers,
+    buildCustomPyqTest: mocks.buildCustomPyqTest,
     purgeQuestionBank: mocks.purgeQuestionBank,
     publishPlatformTest: mocks.publishPlatformTest,
   };
@@ -167,9 +169,60 @@ describe('AdminTestComposerPanel', () => {
     render(<AdminTestComposerPanel />);
     await waitFor(() => expect(mocks.fetchBankFacets).toHaveBeenCalled());
 
-    fireEvent.click(screen.getByRole('button', { name: /preview/i }));
+    // Two cards now offer a Preview (shift replay and custom set), so the
+    // click has to be scoped to the auto-build card or it is ambiguous.
+    const autoBuild = screen.getByText(/PYQ Paper auto-build/i).closest('div.rounded-2xl') as HTMLElement;
+    fireEvent.click(within(autoBuild).getByRole('button', { name: /preview/i }));
     await waitFor(() => expect(mocks.buildPyqPapers).toHaveBeenCalled());
     const [opts] = mocks.buildPyqPapers.mock.calls[0];
     expect(opts.dryRun).toBe(true);
+    expect(mocks.buildCustomPyqTest).not.toHaveBeenCalled();
+  });
+
+  /**
+   * The custom builder must refuse to fire with no filter — an admin pressing
+   * Preview on an empty form would otherwise ask the server for a random slice
+   * of the entire bank.
+   */
+  it('keeps the custom-test buttons disabled until a filter is chosen', async () => {
+    render(<AdminTestComposerPanel />);
+    await waitFor(() => expect(mocks.fetchBankFacets).toHaveBeenCalled());
+
+    const customCard = screen.getByText(/Custom PYQ test banao/i).closest('div.rounded-2xl') as HTMLElement;
+    const previewBtn = within(customCard).getByRole('button', { name: /preview/i });
+    expect(previewBtn).toBeDisabled();
+    fireEvent.click(previewBtn);
+    expect(mocks.buildCustomPyqTest).not.toHaveBeenCalled();
+  });
+
+  it('sends the chosen syllabus filters as a dry run', async () => {
+    mocks.fetchBankFacets.mockResolvedValue({
+      ok: true,
+      data: {
+        total: 3, withdrawn: 0, truncated: false,
+        exams: [{ name: 'JEE Main', count: 3 }],
+        subjects: [{ name: 'Physics', count: 3 }],
+        papers: [],
+        years: [{ year: 2024, count: 2 }, { year: 2023, count: 1 }],
+        chapters: [{ name: 'Kinematics', subject: 'Physics', count: 3 }],
+        topics: [],
+      },
+    });
+    mocks.buildCustomPyqTest.mockResolvedValue({
+      ok: true,
+      data: { title: 'T', pool: 3, selected: 3, duration: 20, totalMarks: 12, bySubject: [], byChapter: [], byYear: [], dryRun: true },
+      message: 'preview',
+    });
+    render(<AdminTestComposerPanel />);
+    await waitFor(() => expect(mocks.fetchBankFacets).toHaveBeenCalled());
+
+    const customCard = screen.getByText(/Custom PYQ test banao/i).closest('div.rounded-2xl') as HTMLElement;
+    const chapterSelect = within(customCard).getByRole('listbox', { name: /chapters/i });
+    fireEvent.change(chapterSelect, { target: { value: 'Kinematics' } });
+
+    fireEvent.click(within(customCard).getByRole('button', { name: /preview/i }));
+    await waitFor(() => expect(mocks.buildCustomPyqTest).toHaveBeenCalled());
+    const [spec] = mocks.buildCustomPyqTest.mock.calls[0];
+    expect(spec).toMatchObject({ examType: 'JEE Main', chapters: ['Kinematics'], dryRun: true });
   });
 });

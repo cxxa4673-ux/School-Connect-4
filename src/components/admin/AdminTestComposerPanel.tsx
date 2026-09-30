@@ -11,7 +11,13 @@
  *     refresh hai. Order bhi asli paper jaisa (Physics → Chemistry → Maths,
  *     numericals section B me) aur marking scheme us saal ki.
  *
- *  B. MANUAL COMPOSE — mixed mock ke liye bank se questions chuno. Ab picker
+ *  B. CUSTOM PYQ TEST (naya) — asli shift ki jagah SYLLABUS se test: years +
+ *     subjects + chapters/topics + difficulty chuno, kitne questions chahiye
+ *     wo batao, aur ek test ban jata hai. Questions chapters par round-robin
+ *     se chune jate hain (ek hi chapter ka dhera nahi), aur unka original
+ *     paper chhedcha nahi jata — `test_id` wahi rehta hai.
+ *
+ *  C. MANUAL COMPOSE — mixed mock ke liye bank se questions chuno. Ab picker
  *     server-side filter + pagination pe chalta hai (pehle sirf pehle 200 rows
  *     load hote the aur search unhi me chalta tha), aur "select all on page"
  *     bhi hai.
@@ -19,15 +25,17 @@
  * Pricing jaan-boojh kar door hai: koi tier nahi, koi paywall nahi.
  */
 import React from 'react';
-import { Play, RefreshCw, CheckCircle2, AlertCircle, Search, Info, User, Layers, ChevronLeft, ChevronRight, ListChecks } from 'lucide-react';
+import { Play, RefreshCw, CheckCircle2, AlertCircle, Search, Info, User, Layers, ChevronLeft, ChevronRight, ListChecks, Wand2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
   listPlatformQuestions,
   publishPlatformTest,
   buildPyqPapers,
+  buildCustomPyqTest,
   fetchBankFacets,
   type PlatformQuestion,
   type BankFacets,
+  type CustomTestResult,
 } from '../../services/platformContentService';
 
 const inputCls =
@@ -75,6 +83,19 @@ export const AdminTestComposerPanel: React.FC = () => {
   const [buildYear, setBuildYear] = React.useState('');
   const [buildShift, setBuildShift] = React.useState('');
   const [building, setBuilding] = React.useState(false);
+
+  // custom PYQ test (syllabus-wise)
+  const [cExam, setCExam] = React.useState('JEE Main');
+  const [cYears, setCYears] = React.useState<string[]>([]);
+  const [cSubjects, setCSubjects] = React.useState<string[]>([]);
+  const [cChapters, setCChapters] = React.useState<string[]>([]);
+  const [cTopics, setCTopics] = React.useState<string[]>([]);
+  const [cDifficulty, setCDifficulty] = React.useState('');
+  const [cType, setCType] = React.useState('');
+  const [cCount, setCCount] = React.useState('30');
+  const [cTitle, setCTitle] = React.useState('');
+  const [cBusy, setCBusy] = React.useState(false);
+  const [cPreview, setCPreview] = React.useState<CustomTestResult | null>(null);
   const [preview, setPreview] = React.useState<Array<{ year: number | null; shift: string; questions: number }> | null>(null);
 
   const flash = (ok: boolean, text: string) => {
@@ -193,6 +214,64 @@ export const AdminTestComposerPanel: React.FC = () => {
     }
   };
 
+  const runCustom = async (dryRun: boolean) => {
+    const spec = {
+      examType: cExam,
+      years: cYears.map(Number).filter(Number.isFinite),
+      subjects: cSubjects,
+      chapters: cChapters,
+      topics: cTopics,
+      difficulties: cDifficulty ? [cDifficulty] : [],
+      questionTypes: cType ? [cType] : [],
+      count: Number(cCount) || 30,
+      title: cTitle.trim() || undefined,
+      dryRun,
+    };
+    // Publishing makes the test visible to every student, so the same
+    // confirmation discipline as the paper auto-build applies.
+    if (!dryRun) {
+      const n = cPreview?.selected ?? spec.count;
+      if (!window.confirm(`${n} questions ka custom test sab students ke liye publish hoga. Aage badhein?`)) return;
+    }
+    setCBusy(true);
+    const res = await buildCustomPyqTest(spec, me);
+    setCBusy(false);
+    if (!res.ok) { setCPreview(null); flash(false, res.message || 'Custom test fail hua.'); return; }
+    if (dryRun) {
+      setCPreview(res.data ?? null);
+      flash(true, res.message || 'Preview ready.');
+    } else {
+      setCPreview(null);
+      flash(true, res.message || 'Custom test publish ho gaya.');
+      void loadFacets();
+    }
+  };
+
+  /** Facet years for the custom builder — from the `years` facet when the
+   *  server sends it, else derived from the paper list (older servers). */
+  const customYears = React.useMemo(() => {
+    if (facets?.years?.length) return facets.years.map((y) => y.year);
+    const set = new Set<number>();
+    (facets?.papers || []).forEach((p) => { if (p.year && p.examType === cExam) set.add(p.year); });
+    return [...set].sort((a, b) => b - a);
+  }, [facets, cExam]);
+
+  const customChapters = React.useMemo(
+    () => (facets?.chapters || []).filter((c) => !cSubjects.length || cSubjects.includes(c.subject)),
+    [facets, cSubjects]
+  );
+
+  const customTopics = React.useMemo(
+    () => (facets?.topics || []).filter(
+      (t) => (!cSubjects.length || cSubjects.includes(t.subject)) && (!cChapters.length || cChapters.includes(t.chapter))
+    ),
+    [facets, cSubjects, cChapters]
+  );
+
+  const customHasFilter = Boolean(
+    cYears.length || cSubjects.length || cChapters.length || cTopics.length || cDifficulty || cType
+  );
+
   const years = React.useMemo(() => {
     const set = new Set<number>();
     (facets?.papers || []).forEach((p) => { if (p.year && (!buildExam || p.examType === buildExam)) set.add(p.year); });
@@ -292,7 +371,145 @@ export const AdminTestComposerPanel: React.FC = () => {
         )}
       </div>
 
-      {/* B — MANUAL COMPOSE */}
+      {/* B — CUSTOM PYQ TEST (syllabus-wise) */}
+      <div className="rounded-2xl bg-slate-900 border border-amber-500/30 p-4 space-y-3">
+        <div>
+          <h4 className="font-bold text-slate-100 text-sm inline-flex items-center gap-1.5">
+            <Wand2 className="w-4 h-4 text-amber-400" /> Custom PYQ test banao
+          </h4>
+          <p className="text-[11px] text-slate-400 mt-0.5">
+            Asli shift ki jagah <b className="text-slate-200">syllabus se</b>: year, subject, chapter/topic,
+            difficulty chuno aur kitne questions chahiye batao. Questions chapters par baant kar chune jate hain,
+            aur unka original paper waise ka waisa rehta hai. Wahi filters dobara = wahi test refresh.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-3 gap-2">
+          <select value={cExam} onChange={(e) => { setCExam(e.target.value); setCPreview(null); }} className={inputCls}>
+            {(facets?.exams.length ? facets.exams.map((x) => x.name) : EXAMS).map((x) => <option key={x}>{x}</option>)}
+          </select>
+          <select value={cDifficulty} onChange={(e) => { setCDifficulty(e.target.value); setCPreview(null); }} className={inputCls}>
+            <option value="">Har difficulty</option>
+            {['Easy', 'Medium', 'Moderate', 'Hard', 'Tough'].map((d) => <option key={d}>{d}</option>)}
+          </select>
+          <select value={cType} onChange={(e) => { setCType(e.target.value); setCPreview(null); }} className={inputCls}>
+            <option value="">Har type</option>
+            <option value="single_correct">MCQ (single correct)</option>
+            <option value="numerical">Numerical / NAT</option>
+            <option value="assertion_reason">Assertion–Reason</option>
+          </select>
+        </div>
+
+        <div className="grid sm:grid-cols-3 gap-2">
+          <label className="text-[10px] text-slate-500 space-y-1">
+            Years (ek se zyada chun sakte ho)
+            <select
+              multiple
+              size={4}
+              value={cYears}
+              onChange={(e) => { setCYears([...e.target.selectedOptions].map((o) => o.value)); setCPreview(null); }}
+              className={`${inputCls} h-auto`}
+            >
+              {customYears.map((y) => <option key={y} value={String(y)}>{y}</option>)}
+            </select>
+          </label>
+          <label className="text-[10px] text-slate-500 space-y-1">
+            Subjects
+            <select
+              multiple
+              size={4}
+              value={cSubjects}
+              onChange={(e) => { setCSubjects([...e.target.selectedOptions].map((o) => o.value)); setCChapters([]); setCTopics([]); setCPreview(null); }}
+              className={`${inputCls} h-auto`}
+            >
+              {(facets?.subjects || []).map((x) => <option key={x.name} value={x.name}>{x.name} ({x.count})</option>)}
+            </select>
+          </label>
+          <label className="text-[10px] text-slate-500 space-y-1">
+            Chapters {facets?.chaptersTruncated && <span className="text-amber-400">(top 400)</span>}
+            <select
+              multiple
+              size={4}
+              value={cChapters}
+              onChange={(e) => { setCChapters([...e.target.selectedOptions].map((o) => o.value)); setCTopics([]); setCPreview(null); }}
+              className={`${inputCls} h-auto`}
+            >
+              {customChapters.map((c) => <option key={`${c.subject}|${c.name}`} value={c.name}>{c.name} ({c.count})</option>)}
+            </select>
+          </label>
+        </div>
+
+        {customTopics.length > 0 && (
+          <label className="text-[10px] text-slate-500 space-y-1 block">
+            Topics (optional — chapter ke andar aur baarik)
+            <select
+              multiple
+              size={3}
+              value={cTopics}
+              onChange={(e) => { setCTopics([...e.target.selectedOptions].map((o) => o.value)); setCPreview(null); }}
+              className={`${inputCls} h-auto`}
+            >
+              {customTopics.slice(0, 200).map((t) => <option key={`${t.chapter}|${t.name}`} value={t.name}>{t.name} ({t.count})</option>)}
+            </select>
+          </label>
+        )}
+
+        <div className="grid sm:grid-cols-3 gap-2">
+          <input
+            value={cTitle}
+            onChange={(e) => { setCTitle(e.target.value); setCPreview(null); }}
+            placeholder="Title (khali chhodo to apne aap banega)"
+            className={`${inputCls} sm:col-span-2`}
+          />
+          <input
+            value={cCount}
+            onChange={(e) => { setCCount(e.target.value.replace(/\D/g, '').slice(0, 3)); setCPreview(null); }}
+            placeholder="Kitne questions (max 200)"
+            inputMode="numeric"
+            className={inputCls}
+          />
+        </div>
+
+        {!customHasFilter && (
+          <p className="text-[11px] text-amber-300/90">
+            Kam se kam ek filter chuniye — warna ye poore bank ka random slice ban jayega.
+          </p>
+        )}
+
+        <div className="flex gap-2 flex-wrap">
+          <button onClick={() => runCustom(true)} disabled={cBusy || !customHasFilter} className={btnGhost}>
+            {cBusy ? '…' : 'Preview (kuch publish nahi hoga)'}
+          </button>
+          <button
+            onClick={() => runCustom(false)}
+            disabled={cBusy || !customHasFilter}
+            className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5"
+          >
+            <Play className="w-3.5 h-3.5" /> {cBusy ? 'Ban raha…' : 'Custom test banao'}
+          </button>
+        </div>
+
+        {cPreview && (
+          <div className="rounded-xl border border-slate-800 p-3 space-y-2">
+            <p className="text-xs text-slate-200 font-semibold">{cPreview.title}</p>
+            <p className="text-[11px] text-slate-400">
+              Pool me {cPreview.pool} · chune {cPreview.selected ?? cPreview.questions} · {cPreview.duration} min · {cPreview.totalMarks} marks
+            </p>
+            {[['Subject', cPreview.bySubject], ['Chapter', cPreview.byChapter], ['Year', cPreview.byYear]].map(([label, rows]) => (
+              <div key={String(label)} className="flex flex-wrap gap-1">
+                <span className="text-[10px] text-slate-500 mr-1">{String(label)}:</span>
+                {(rows as Array<{ name: string; count: number }>).slice(0, 10).map((r) => (
+                  <span key={r.name} className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                    {r.name} · {r.count}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* C — MANUAL COMPOSE */}
       <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
         <h4 className="text-xs font-bold text-slate-300">Manual compose (mixed mock / chapter test)</h4>
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Test title — jaise 'JEE Main 2026 Full Mock — 01'" className={inputCls} />

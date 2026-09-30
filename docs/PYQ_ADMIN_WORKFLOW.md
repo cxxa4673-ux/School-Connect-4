@@ -98,6 +98,38 @@ me aa jata hai.
 
 ---
 
+## 4b. Custom PYQ test (year / chapter / topic wise)
+
+Asli shift replay karna ek cheez hai; "2021–2024 ke Rotational Motion ke 30
+questions ka test" dusri. Test Composer → **Custom PYQ test banao**:
+
+1. Exam chuno, phir koi bhi filter — **years** (multi-select), **subjects**,
+   **chapters**, **topics**, difficulty, question type.
+2. Kitne questions chahiye batao (max 200).
+3. **Preview** — pool kitna bada hai, kitne chune gaye, aur subject/chapter/year
+   ka breakdown. Kuch publish nahi hota.
+4. **Custom test banao** — confirm ke baad publish.
+
+Teen baatein jo ise safe rakhti hain:
+
+* **Bina filter ke kaam nahi karega** (`SCOPE_REQUIRED`). Sirf exam dena poore
+  bank ka random slice hai, jo kabhi iraada nahi hota — aur 16,000 rows par
+  mehnga bhi hai.
+* **Original paper nahi tootega.** Shift replay wala route
+  `questions.test_id` set karta hai; ye route bilkul nahi — warna jis asli
+  shift se question uthaya, wo shift chupchap khaali ho jati. Custom test
+  apni alag (answer-key-hatayi hui) copy rakhta hai.
+* **Chapters par baant kar chunta hai.** Pool ke pehle N lena ek hi chapter ka
+  dhera de deta; round-robin se har chuna hua chapter cover hota hai
+  (`spread: false` bhejo to paper order me pehle N).
+
+Id filters + title ka hash hai, isliye Build dobara dabana **refresh** hai,
+duplicate nahi. Test `testType: 'Custom PYQ'` ke saath jata hai — Test Series
+me apna alag tab, aur PYQ Explorer ki year → date → shift list me ye ghusta
+nahi (wahan sirf asli sittings).
+
+---
+
 ## 5. Teacher / institution path
 
 Faculty Desk → Question Bank Manager → Bulk upload. Wahi CSV schema (shift,

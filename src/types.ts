@@ -392,7 +392,10 @@ export interface Test {
   durationMinutes: number;
   totalMarks: number;
   targetExam: ExamType;
-  testType: 'Full Mock' | 'Chapter Test' | 'Topic Test' | 'Part Test' | 'PYQ Paper' | 'AI Booster' | 'Institution Assessment';
+  /** `Custom PYQ` = a set built from syllabus filters across several real
+   *  papers (admin console → Test Composer). It is deliberately NOT
+   *  `PYQ Paper`, which means "one real sitting, replayed as it was held". */
+  testType: 'Full Mock' | 'Chapter Test' | 'Topic Test' | 'Part Test' | 'PYQ Paper' | 'Custom PYQ' | 'AI Booster' | 'Institution Assessment';
   seriesTitle?: string;
   /** Optional recommended practice date, not an access-control lock. */
   scheduledAt?: string;

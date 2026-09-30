@@ -55,6 +55,47 @@ export interface BankFacets {
   exams: Array<{ name: string; count: number }>;
   subjects: Array<{ name: string; count: number }>;
   papers: BankPaper[];
+  // Syllabus facets — what a custom PYQ test is built from. Older servers do
+  // not send these, so every consumer must treat them as optional.
+  years?: Array<{ year: number; count: number }>;
+  chapters?: Array<{ name: string; subject: string; count: number }>;
+  topics?: Array<{ name: string; chapter: string; subject: string; count: number }>;
+  chaptersTruncated?: boolean;
+  topicsTruncated?: boolean;
+}
+
+/** Filters that define a custom PYQ test. Empty = the server refuses. */
+export interface CustomTestSpec {
+  examType: string;
+  years?: number[];
+  shifts?: string[];
+  subjects?: string[];
+  chapters?: string[];
+  topics?: string[];
+  difficulties?: string[];
+  questionTypes?: string[];
+  count?: number;
+  spread?: boolean;
+  title?: string;
+  durationMinutes?: number;
+  marks?: number;
+  negative?: number;
+  dryRun?: boolean;
+}
+
+export interface CustomTestResult {
+  testId?: string;
+  title: string;
+  questions?: number;
+  selected?: number;
+  pool: number;
+  duration: number;
+  totalMarks: number;
+  bySubject: Array<{ name: string; count: number }>;
+  byChapter: Array<{ name: string; count: number }>;
+  byYear: Array<{ name: string; count: number }>;
+  dryRun?: boolean;
+  updated?: boolean;
 }
 
 export interface QuestionFilters {
@@ -353,6 +394,22 @@ export function buildPyqPapers(
   dryRun?: boolean;
 }>> {
   return send('POST', '/api/platform-content/papers', opts, profile);
+}
+
+/**
+ * Build ONE custom PYQ test from syllabus filters (years / subjects / chapters
+ * / topics / difficulty / type) rather than from a single sitting.
+ *
+ * Unlike `buildPyqPapers` this never re-points `questions.test_id`: the
+ * questions stay in their real paper and the custom test carries its own
+ * (answer-key-stripped) copy. Same filters + title → same test id, so Build
+ * twice refreshes instead of duplicating.
+ */
+export function buildCustomPyqTest(
+  spec: CustomTestSpec,
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<CustomTestResult>> {
+  return send('POST', '/api/platform-content/custom-test', spec, profile);
 }
 
 /* ── Official tests ─────────────────────────────────────────────────────── */

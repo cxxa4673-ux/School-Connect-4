@@ -500,3 +500,198 @@ describe('numerical tolerance', () => {
     expect(tables.questions[0].numerical_tolerance).toBe(0);
   });
 });
+
+/**
+ * CUSTOM PYQ TEST — build one paper from syllabus filters (years, subjects,
+ * chapters, topics, difficulty, type) instead of from a single sitting.
+ *
+ * The two dangers this route has to avoid:
+ *  1. stealing `questions.test_id` from the real paper the question belongs to
+ *     (the shift-replay route sets it; a custom mix must not), and
+ *  2. leaking the answer key through the world-readable `tests.questions` jsonb.
+ */
+const bankRow = (over: Record<string, unknown> = {}) => ({
+  id: 'q1',
+  test_id: 'test_pyq_real',
+  exam_type: 'JEE Main',
+  subject: 'Physics',
+  chapter: 'Kinematics',
+  topic: 'Projectile',
+  year: 2024,
+  shift_or_set: '2024 Jan 27 Shift 1',
+  difficulty: 'Medium',
+  question_text: 'A body is projected at 45 degrees. What is its maximum height?',
+  question_type: 'single_correct',
+  options: ['u²/2g', 'u²/4g', 'u²/8g', 'u²/g'],
+  correct_option_index: 1,
+  numerical_answer: null,
+  numerical_tolerance: null,
+  explanation: 'H = u²sin²θ/2g',
+  formula_used: 'H = u²sin²θ/2g',
+  key_concept: 'Projectile motion',
+  tags: [],
+  author_id: 'u1',
+  deleted_at: null,
+  ...over,
+});
+
+describe('custom PYQ test', () => {
+  const seedBank = () => [
+    bankRow({ id: 'q1', chapter: 'Kinematics', year: 2024 }),
+    bankRow({ id: 'q2', chapter: 'Kinematics', year: 2023, test_id: 'test_pyq_other' }),
+    bankRow({ id: 'q3', chapter: 'Kinematics', year: 2022, test_id: 'test_pyq_other' }),
+    bankRow({ id: 'q4', chapter: 'Optics', year: 2024, subject: 'Physics' }),
+    bankRow({ id: 'q5', chapter: 'Optics', year: 2023 }),
+    bankRow({ id: 'q6', chapter: 'Amines', subject: 'Chemistry', year: 2024 }),
+  ];
+
+  it('refuses to build from the whole bank with no filter at all', async () => {
+    const { call, tables } = setup(seedBank());
+    const out = await call('POST /api/platform-content/custom-test', { body: { examType: 'JEE Main', count: 5 } });
+
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('SCOPE_REQUIRED');
+    expect(tables.tests).toHaveLength(0);
+  });
+
+  it('builds a test from a chapter filter and publishes it', async () => {
+    const { call, tables } = setup(seedBank());
+    const out = await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', chapters: ['Kinematics'], count: 10 },
+    });
+
+    expect(out.body.ok).toBe(true);
+    expect(out.body.questions).toBe(3);
+    expect(tables.tests).toHaveLength(1);
+    expect(String(tables.tests[0].id)).toMatch(/^test_cpyq_/);
+    expect(tables.tests[0].test_type).toBe('Custom PYQ');
+    expect(tables.tests[0].is_public).toBe(true);
+  });
+
+  /**
+   * The bug this prevents: re-pointing `test_id` would silently empty the real
+   * 2024 Jan 27 Shift 1 paper of the questions borrowed into the custom test.
+   */
+  it('leaves every question attached to its original paper', async () => {
+    const { call, tables } = setup(seedBank());
+    await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', chapters: ['Kinematics'], count: 10 },
+    });
+
+    expect(tables.questions.map((r) => r.test_id)).toEqual([
+      'test_pyq_real', 'test_pyq_other', 'test_pyq_other', 'test_pyq_real', 'test_pyq_real', 'test_pyq_real',
+    ]);
+  });
+
+  it('never embeds the answer key in the world-readable test row', async () => {
+    const { call, tables } = setup(seedBank());
+    await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', chapters: ['Kinematics'], count: 10 },
+    });
+
+    const embedded = tables.tests[0].questions as Array<Record<string, unknown>>;
+    expect(embedded.length).toBe(3);
+    for (const q of embedded) {
+      expect(q.id).toBeTruthy();
+      for (const leak of [
+        'correctOptionIndex', 'correct_option_index', 'numericalAnswer', 'numerical_answer',
+        'numericalTolerance', 'numerical_tolerance', 'explanation', 'formulaUsed', 'formula_used',
+        'keyConcept', 'key_concept',
+      ]) {
+        expect(q[leak]).toBeUndefined();
+      }
+    }
+  });
+
+  /**
+   * Taking the first N of an id-ordered pool hands back one chapter's worth of
+   * questions. Round-robin across chapters is what makes a "revision test"
+   * actually cover the selected syllabus.
+   */
+  it('spreads a small count across the selected chapters', async () => {
+    const { call, tables } = setup(seedBank());
+    await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', subjects: ['Physics'], count: 2 },
+    });
+
+    const chapters = (tables.tests[0].questions as Array<Record<string, unknown>>).map((q) => q.chapter);
+    expect(new Set(chapters).size).toBe(2);
+  });
+
+  it('honours spread:false when the admin wants paper order', async () => {
+    const { call, tables } = setup(seedBank());
+    await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', subjects: ['Physics'], count: 2, spread: false },
+    });
+
+    const chapters = (tables.tests[0].questions as Array<Record<string, unknown>>).map((q) => q.chapter);
+    expect(chapters).toEqual(['Kinematics', 'Kinematics']);
+  });
+
+  it('the same filters rebuild the same test instead of duplicating it', async () => {
+    const { call, tables } = setup(seedBank());
+    const first = await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', chapters: ['Kinematics'], count: 10 },
+    });
+    const second = await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', chapters: ['Kinematics'], count: 10 },
+    });
+
+    expect(second.body.testId).toBe(first.body.testId);
+    expect(tables.tests).toHaveLength(1);
+    // Filter order must not change the id either — the spec is sorted first.
+    const third = await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', chapters: ['Kinematics'], years: [2024, 2023, 2022], count: 10 },
+    });
+    const fourth = await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', chapters: ['Kinematics'], years: [2022, 2023, 2024], count: 10 },
+    });
+    expect(fourth.body.testId).toBe(third.body.testId);
+  });
+
+  it('previews without writing anything', async () => {
+    const { call, tables } = setup(seedBank());
+    const out = await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', chapters: ['Kinematics'], count: 10, dryRun: true },
+    });
+
+    expect(out.body.ok).toBe(true);
+    expect(out.body.dryRun).toBe(true);
+    expect(out.body.selected).toBe(3);
+    expect(out.body.byChapter[0]).toMatchObject({ name: 'Kinematics', count: 3 });
+    expect(tables.tests).toHaveLength(0);
+  });
+
+  it('answers EMPTY_SCOPE rather than publishing an empty test', async () => {
+    const { call, tables } = setup(seedBank());
+    const out = await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', chapters: ['Thermodynamics'], count: 10 },
+    });
+
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('EMPTY_SCOPE');
+    expect(tables.tests).toHaveLength(0);
+  });
+
+  it('caps the question count so one test cannot swallow the bank', async () => {
+    const many = Array.from({ length: 260 }, (_, i) => bankRow({ id: `qq${i}`, chapter: `Ch${i % 13}` }));
+    const { call, tables } = setup(many);
+    await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', subjects: ['Physics'], count: 999 },
+    });
+
+    expect((tables.tests[0].questions as unknown[]).length).toBe(200);
+  });
+
+  it('skips withdrawn questions', async () => {
+    const { call, tables } = setup([
+      bankRow({ id: 'live1', chapter: 'Kinematics' }),
+      bankRow({ id: 'gone1', chapter: 'Kinematics', deleted_at: '2026-01-01T00:00:00.000Z' }),
+    ]);
+    await call('POST /api/platform-content/custom-test', {
+      body: { examType: 'JEE Main', chapters: ['Kinematics'], count: 10 },
+    });
+
+    expect((tables.tests[0].questions as Array<Record<string, unknown>>).map((q) => q.id)).toEqual(['live1']);
+  });
+});

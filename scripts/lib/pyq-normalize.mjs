@@ -337,6 +337,16 @@ export function resolveOptionIndex(raw, options) {
   return byText >= 0 ? byText : null;
 }
 
+/**
+ * A field that is documented as a 0-based index. No 1-based guessing, no text
+ * matching — if it does not point at a filled option it is broken input.
+ */
+export function zeroBasedIndex(raw, options) {
+  const n = typeof raw === 'number' ? raw : /^-?\d+$/.test(String(raw ?? '').trim()) ? Number(raw) : NaN;
+  if (!Number.isInteger(n) || n < 0 || n >= options.length) return null;
+  return String(options[n] ?? '').trim() ? n : null;
+}
+
 /* ------------------------------------------------------------------ */
 /* Stable ids                                                          */
 /* ------------------------------------------------------------------ */
@@ -480,6 +490,11 @@ export function toDraft(rawQuestion, ctx = {}) {
     });
   }
   if (!shiftOrSet) shiftOrSet = String(defaults.shiftOrSet ?? '').trim();
+  // Only a year and nothing else is NOT a paper. Parking these in a shift of
+  // their own keeps them usable for chapter/topic practice without inventing a
+  // sitting that never happened — and makes them easy to find and place later.
+  const yearOnly = Number.isFinite(year) && shiftOrSet === String(year);
+  if (yearOnly) shiftOrSet = `${year} Shift unknown`;
 
   // --- text -----------------------------------------------------------
   const rawText = firstDefined(q, ['questionText', 'question_text', 'statement', 'text', 'question']);
@@ -511,7 +526,11 @@ export function toDraft(rawQuestion, ctx = {}) {
   }
 
   // --- key ------------------------------------------------------------
-  const rawKey = firstDefined(q, ['correctOptionIndex', 'correct_option_index', 'correct_answer', 'correctAnswer', 'answer', 'key']);
+  // `correctOptionIndex` is OUR field and is unambiguously 0-based; a source's
+  // `answer` / `correct_answer` is ambiguous and usually 1-based ("Option 3").
+  // Reading one as the other shifts the key by a whole option on every row.
+  const zeroBasedKey = firstDefined(q, ['correctOptionIndex', 'correct_option_index']);
+  const rawKey = zeroBasedKey ?? firstDefined(q, ['correct_answer', 'correctAnswer', 'answer', 'key', 'correct']);
   const rawNumeric = firstDefined(q, ['numericalAnswer', 'numerical_answer', 'numeric']);
   const numericParsed = rawNumeric !== undefined ? parseNumericAnswer(rawNumeric) : null;
   const rawType = firstDefined(q, ['questionType', 'question_type', 'type']);
@@ -544,7 +563,9 @@ export function toDraft(rawQuestion, ctx = {}) {
   if (questionType === 'numerical') {
     // Archives store a Section-B numerical either as a bare value, or — the
     // common case — as a 4-option MCQ whose keyed option IS the answer.
-    const keyedIndex = resolveOptionIndex(rawKey, options);
+    const keyedIndex = zeroBasedKey !== undefined
+      ? zeroBasedIndex(zeroBasedKey, options)
+      : resolveOptionIndex(rawKey, options);
     const numeric = numericParsed
       ?? (rawKey !== undefined ? parseNumericAnswer(rawKey) : null)
       ?? (keyedIndex !== null ? parseNumericAnswer(options[keyedIndex]) : null);
@@ -557,7 +578,9 @@ export function toDraft(rawQuestion, ctx = {}) {
   } else {
     const filled = options.filter(Boolean);
     if (filled.length < 2) return { error: 'fewer than 2 options' };
-    const slot = resolveOptionIndex(rawKey, options);
+    const slot = zeroBasedKey !== undefined
+      ? zeroBasedIndex(zeroBasedKey, options)
+      : resolveOptionIndex(rawKey, options);
     if (slot === null) return { error: `answer key unreadable (${JSON.stringify(rawKey ?? null)})` };
     // Resolve against the original column positions first, THEN drop blanks —
     // a blank option B still means "answer C" = the third column.
@@ -581,6 +604,7 @@ export function toDraft(rawQuestion, ctx = {}) {
   if (Array.isArray(q.tags)) extraTags.push(...q.tags.map(String));
   if (typeof q.tags === 'string') extraTags.push(...q.tags.split(/\s*[|;,]\s*/));
   if (cleanedQ.figures.length) extraTags.push('Figure-based');
+  if (yearOnly) extraTags.push('Shift unknown');
   const cleanTags = [...new Set(extraTags.map((t) => t.trim()).filter(Boolean))].slice(0, 12);
   if (cleanTags.length) draft.tags = cleanTags;
 

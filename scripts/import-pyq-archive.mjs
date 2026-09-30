@@ -245,6 +245,7 @@ for (const paper of sorted) {
     numerical: paper.drafts.filter((d) => d.questionType === 'numerical').length,
     figureBased: paper.drafts.filter((d) => (d.tags || []).includes('Figure-based')).length,
     needsChapter: paper.drafts.filter((d) => d.chapter === 'Unclassified').length,
+    shiftUnknown: paper.drafts.filter((d) => (d.tags || []).includes('Shift unknown')).length,
     subjects: [...new Set(paper.drafts.map((d) => d.subject))].sort(),
     files: chunks.length,
   });
@@ -259,6 +260,7 @@ const totals = {
   uploadFiles: written,
   withSolution: coverage.reduce((n, c) => n + c.withSolution, 0),
   needsChapter: coverage.reduce((n, c) => n + c.needsChapter, 0),
+  shiftUnknown: coverage.reduce((n, c) => n + c.shiftUnknown, 0),
 };
 
 fs.writeFileSync(path.join(OUT_DIR, 'coverage.json'), JSON.stringify({ generatedAt: new Date().toISOString(), source: SOURCE, totals, papers: coverage }, null, 2) + '\n');
@@ -278,6 +280,7 @@ const md = [
   `- Accepted: **${totals.accepted}** (${totals.withSolution} with a solution)`,
   `- Rejected: **${rejected.length}**${rejected.length ? ' — see `rejected.json`' : ''}`,
   `- Loaded but still need a chapter: **${totals.needsChapter}**`,
+  `- Year known but date/shift unknown: **${totals.shiftUnknown}** (parked in a \`… Shift unknown\` paper, tagged so you can place them later)`,
   `- Duplicate questions skipped: **${duplicates}**`,
   `- Papers (exam + year + date + shift): **${sorted.length}**, in ${written} upload file(s)`,
   '',
@@ -301,6 +304,7 @@ log(`Accepted      : ${totals.accepted} / ${scanned} scanned`);
 log(`With solution : ${totals.withSolution}`);
 log(`Rejected      : ${rejected.length}`);
 log(`Need chapter  : ${totals.needsChapter}`);
+log(`Shift unknown : ${totals.shiftUnknown}`);
 log(`Duplicates    : ${duplicates}`);
 log(`Output        : ${path.relative(REPO_ROOT, OUT_DIR)}/ (${written} upload file(s) + coverage.md)`);
 if (rejected.length) {

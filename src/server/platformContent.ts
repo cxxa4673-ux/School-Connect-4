@@ -279,6 +279,12 @@ export function registerPlatformContent(
   let facetCache: { at: number; payload: unknown } | null = null;
   const FACET_TTL_MS = 60_000;
   const FACET_SCAN_CAP = 40_000;
+  /** Chapter / topic facet lists are capped: a full bank has thousands of
+   *  topics and the console only needs the ones worth offering as a filter. */
+  const FACET_LIST_CAP = 400;
+  /** One custom test stays attemptable in a sitting and well inside the
+   *  embedded-jsonb path the scorer reads (which caps at 1000 ids). */
+  const MAX_CUSTOM_TEST_QUESTIONS = 200;
 
   app.get('/api/platform-content/questions/facets', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);
@@ -293,6 +299,12 @@ export function registerPlatformContent(
     const papers = new Map<string, { examType: string; year: number | null; shiftOrSet: string; count: number; withdrawn: number; linked: number }>();
     const exams = new Map<string, number>();
     const subjects = new Map<string, number>();
+    // Chapter / topic / year facets exist so a custom PYQ test can be built by
+    // syllabus instead of by paper. Without them the console can only offer
+    // "whole shift", which is not how revision works.
+    const chapters = new Map<string, { name: string; subject: string; count: number }>();
+    const topics = new Map<string, { name: string; chapter: string; subject: string; count: number }>();
+    const years = new Map<number, number>();
     let scanned = 0;
     let withdrawn = 0;
     let truncated = false;
@@ -300,7 +312,7 @@ export function registerPlatformContent(
     for (let page = 0; page * 1000 < FACET_SCAN_CAP; page += 1) {
       const { data, error } = await db
         .from('questions')
-        .select('exam_type,year,shift_or_set,subject,deleted_at,test_id')
+        .select('exam_type,year,shift_or_set,subject,chapter,topic,deleted_at,test_id')
         .order('id', { ascending: true })
         .range(page * 1000, page * 1000 + 999);
       if (error) {
@@ -334,6 +346,25 @@ export function registerPlatformContent(
         const subject = String(row.subject || '—');
         subjects.set(subject, (subjects.get(subject) || 0) + 1);
         if (isOut) withdrawn += 1;
+        // Withdrawn questions must not inflate the "build a test from this
+        // chapter" counts — the builder will not pick them.
+        if (!isOut) {
+          if (year) years.set(year, (years.get(year) || 0) + 1);
+          const chapter = String(row.chapter || '').trim();
+          if (chapter) {
+            const ck = `${subject}|${chapter}`;
+            const cur2 = chapters.get(ck) || { name: chapter, subject, count: 0 };
+            cur2.count += 1;
+            chapters.set(ck, cur2);
+            const topic = String(row.topic || '').trim();
+            if (topic && topic !== chapter) {
+              const tk = `${subject}|${chapter}|${topic}`;
+              const cur3 = topics.get(tk) || { name: topic, chapter, subject, count: 0 };
+              cur3.count += 1;
+              topics.set(tk, cur3);
+            }
+          }
+        }
       });
       scanned += rows.length;
       if (rows.length < 1000) break;
@@ -347,6 +378,13 @@ export function registerPlatformContent(
       exams: [...exams.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
       subjects: [...subjects.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
       papers: [...papers.values()].sort((a, b) => (b.year || 0) - (a.year || 0) || a.shiftOrSet.localeCompare(b.shiftOrSet)),
+      years: [...years.entries()].map(([year, count]) => ({ year, count })).sort((a, b) => b.year - a.year),
+      // Capped so a 16 000-question bank cannot ship a megabyte of facets to
+      // the browser; the long tail is still reachable through search.
+      chapters: [...chapters.values()].sort((a, b) => b.count - a.count).slice(0, FACET_LIST_CAP),
+      topics: [...topics.values()].sort((a, b) => b.count - a.count).slice(0, FACET_LIST_CAP),
+      chaptersTruncated: chapters.size > FACET_LIST_CAP,
+      topicsTruncated: topics.size > FACET_LIST_CAP,
     };
     facetCache = { at: Date.now(), payload };
     res.json({ ok: true, cached: false, ...payload });
@@ -993,6 +1031,219 @@ export function registerPlatformContent(
       ok: true,
       papers: results,
       message: `${results.length} paper${results.length === 1 ? '' : 's'} publish ho gaye (${all.length} questions) — Test Series me year/shift wise dikhenge.`,
+    });
+  });
+
+  /**
+   * POST — build ONE custom PYQ test from syllabus filters (years, subjects,
+   * chapters, topics, difficulty, question type) instead of from a single
+   * sitting.
+   *
+   * Why this is separate from `/papers`:
+   *   - `/papers` replays a real shift and therefore SETS `questions.test_id`.
+   *     A custom test must never do that: its questions already belong to
+   *     their real paper, and stealing `test_id` would silently empty the
+   *     original shift.
+   *   - So a custom test lives entirely in the (answer-key-stripped) embedded
+   *     `tests.questions` jsonb, which is what `loadScorablePaper` reads first.
+   */
+  app.post('/api/platform-content/custom-test', auth, limiter, async (req: Request, res) => {
+    const uid = await requirePlatformAdmin(req);
+    if (!uid) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
+
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+    /** A filter list: trimmed, de-duplicated, capped, and sorted so the same
+     *  selection always hashes to the same test id. */
+    const list = (value: unknown, max: number, cap = 60): string[] => {
+      const arr = Array.isArray(value) ? value : typeof value === 'string' && value.trim() ? [value] : [];
+      return [...new Set(arr.map((v) => sanitizeString(v, max).trim()).filter(Boolean))].slice(0, cap).sort();
+    };
+    const numberList = (value: unknown, cap = 40): number[] => {
+      const arr = Array.isArray(value) ? value : value === undefined || value === null || value === '' ? [] : [value];
+      return [...new Set(arr.map((v) => finiteOrNull(v)).filter((n): n is number => n !== null).map(Math.trunc))]
+        .slice(0, cap)
+        .sort((a, b) => a - b);
+    };
+
+    const examType = sanitizeString(body.examType ?? body.exam, 60).trim();
+    if (!examType) return bad(res, 'BAD_REQUEST', 'examType zaroori hai (jaise "JEE Main").');
+    const years = numberList(body.years ?? body.year);
+    const shifts = list(body.shifts ?? body.shift, Q_LIMITS.shift);
+    const subjects = list(body.subjects ?? body.subject, 60);
+    const chapters = list(body.chapters ?? body.chapter, 120, 120);
+    const topics = list(body.topics ?? body.topic, 120, 120);
+    const difficulties = list(body.difficulties ?? body.difficulty, 20);
+    const types = list(body.questionTypes ?? body.questionType ?? body.type, 30)
+      .filter((t) => CANON_TYPES.has(t));
+    const count = Math.min(MAX_CUSTOM_TEST_QUESTIONS, Math.max(1, Number(body.count) || 30));
+    const spread = body.spread !== false;
+    const dryRun = body.dryRun === true;
+
+    /**
+     * A custom test built from "JEE Main" and nothing else is just a random
+     * slice of the whole bank, which is never what the admin meant — and on a
+     * 16 000-row bank it is an expensive accident. Demand one real filter.
+     */
+    if (!years.length && !shifts.length && !subjects.length && !chapters.length && !topics.length && !difficulties.length && !types.length) {
+      return bad(res, 'SCOPE_REQUIRED', 'Kam se kam ek filter chuniye — year, subject, chapter, topic, difficulty ya question type.');
+    }
+
+    const SCAN_PAGE = 1000;
+    const SCAN_CAP = 6000;
+    const scanRows: unknown[] = [];
+    let scanTruncated = false;
+    for (let page = 0; page * SCAN_PAGE < SCAN_CAP; page += 1) {
+      let query: any = db.from('questions').select(Q_SELECT).is('deleted_at', null).eq('exam_type', examType);
+      if (years.length) query = query.in('year', years);
+      if (shifts.length) query = query.in('shift_or_set', shifts);
+      if (subjects.length) query = query.in('subject', subjects);
+      if (chapters.length) query = query.in('chapter', chapters);
+      if (topics.length) query = query.in('topic', topics);
+      if (difficulties.length) query = query.in('difficulty', difficulties);
+      if (types.length) query = query.in('question_type', types);
+      const { data, error } = await query.order('id', { ascending: true }).range(page * SCAN_PAGE, page * SCAN_PAGE + SCAN_PAGE - 1);
+      if (error) return bad(res, 'DB_ERROR', `Questions load nahi hue: ${String(error.message || '').slice(0, 120)}`, 500);
+      const got = (data as unknown[]) || [];
+      scanRows.push(...got);
+      if (got.length < SCAN_PAGE) break;
+      if (scanRows.length >= SCAN_CAP) { scanTruncated = true; break; }
+    }
+    if (scanTruncated) {
+      return bad(res, 'SCOPE_TOO_BIG', `Is scope me ${SCAN_CAP}+ questions hain — thoda aur filter lagayein (year ya chapter).`);
+    }
+
+    const pool = scanRows.map(questionFromRow);
+    if (!pool.length) return bad(res, 'EMPTY_SCOPE', 'In filters par koi question nahi mila.');
+
+    /**
+     * Picking the first N would hand back one chapter's worth of questions
+     * whenever the pool is sorted by id. Round-robin across chapters instead,
+     * deterministically (pool is already id-ordered), so the same filters
+     * always produce the same paper — a re-run refreshes it, it does not
+     * reshuffle under a student who is mid-attempt.
+     */
+    let chosen = pool;
+    if (pool.length > count) {
+      if (!spread) {
+        chosen = pool.slice(0, count);
+      } else {
+        const buckets = new Map<string, ReturnType<typeof questionFromRow>[]>();
+        pool.forEach((q) => {
+          const key = `${q.subject}|${q.chapter}`;
+          const arr = buckets.get(key) || [];
+          arr.push(q);
+          buckets.set(key, arr);
+        });
+        const keys = [...buckets.keys()].sort();
+        const picked: ReturnType<typeof questionFromRow>[] = [];
+        for (let round = 0; picked.length < count; round += 1) {
+          let addedThisRound = false;
+          for (const key of keys) {
+            const bucket = buckets.get(key)!;
+            if (round >= bucket.length) continue;
+            picked.push(bucket[round]);
+            addedThisRound = true;
+            if (picked.length >= count) break;
+          }
+          if (!addedThisRound) break;
+        }
+        chosen = picked;
+      }
+    }
+    chosen = chosen.slice().sort(paperSort);
+
+    const breakdown = (key: 'subject' | 'chapter' | 'year') => {
+      const m = new Map<string, number>();
+      chosen.forEach((q) => {
+        const v = String((q as Record<string, unknown>)[key] ?? '—');
+        m.set(v, (m.get(v) || 0) + 1);
+      });
+      return [...m.entries()].map(([name, n]) => ({ name, count: n })).sort((a, b) => b.count - a.count).slice(0, 20);
+    };
+
+    const scheme = markingSchemeFor(examType, years.length === 1 ? years[0] : null);
+    const marks = Math.min(10, Math.max(0, Number(body.marks) || scheme.marks));
+    const negative = Math.min(10, Math.max(0, Number(body.negative) ?? scheme.negative));
+    // Duration defaults to real exam pacing (~2.4 min/question), clamped the
+    // same way the manual composer clamps it.
+    const duration = Math.min(360, Math.max(5, Number(body.durationMinutes) || Math.round(chosen.length * 2.4) || 60));
+
+    const describe = () => {
+      const bits: string[] = [];
+      if (years.length) bits.push(years.length === 1 ? String(years[0]) : `${years[0]}–${years[years.length - 1]}`);
+      if (subjects.length) bits.push(subjects.join('/'));
+      if (chapters.length) bits.push(chapters.length <= 2 ? chapters.join(' + ') : `${chapters.length} chapters`);
+      else if (topics.length) bits.push(topics.length <= 2 ? topics.join(' + ') : `${topics.length} topics`);
+      if (difficulties.length) bits.push(difficulties.join('/'));
+      return bits.join(' · ');
+    };
+    const title = sanitizeString(body.title, 200).trim()
+      || `${examType} Custom PYQ — ${describe() || 'Mixed'}`.replace(/\s+/g, ' ').trim();
+
+    if (dryRun) {
+      return res.json({
+        ok: true,
+        dryRun: true,
+        pool: pool.length,
+        selected: chosen.length,
+        title,
+        duration,
+        totalMarks: chosen.length * marks,
+        bySubject: breakdown('subject'),
+        byChapter: breakdown('chapter'),
+        byYear: breakdown('year'),
+        message: `${pool.length} questions mile, ${chosen.length} chune gaye — "${title}".`,
+      });
+    }
+
+    // Deterministic id from the filter spec + title: pressing Build twice
+    // refreshes the same test instead of littering the test series.
+    const spec = JSON.stringify({ examType, years, shifts, subjects, chapters, topics, difficulties, types, count, spread, title });
+    const testId = `test_cpyq_${createHash('sha1').update(spec.toLowerCase()).digest('hex').slice(0, 20)}`;
+
+    const { data: existing } = await db.from('tests').select('id,created_at').eq('id', testId).maybeSingle();
+
+    const row = buildTestRow({
+      id: testId,
+      title,
+      questions: chosen,
+      targetExam: examType,
+      testType: 'Custom PYQ',
+      subject: subjects.length === 1 ? subjects[0] : 'All',
+      duration,
+      difficulty: difficulties.length === 1 ? difficulties[0] : 'Moderate',
+      uid,
+      marks,
+      negative,
+      year: years.length === 1 ? years[0] : null,
+    });
+    // Custom tests mix sittings, so the "original paper" line would be a lie.
+    (row as Record<string, unknown>).instructions = [
+      `Total duration is ${duration} minutes.`,
+      `Marking Scheme: +${marks} for Correct, -${negative} for Incorrect, 0 for Unattempted.`,
+      `Custom PYQ set: ${describe() || examType}. Questions asli papers se liye gaye hain.`,
+    ];
+    const keptCreatedAt = (existing as Record<string, unknown> | null)?.created_at;
+    if (keptCreatedAt) (row as Record<string, unknown>).created_at = String(keptCreatedAt);
+
+    const { error: upErr } = await (db as any).from('tests').upsert(row, { onConflict: 'id' });
+    if (upErr) return bad(res, 'DB_ERROR', `Test save fail: ${String(upErr.message || '').slice(0, 120)}`, 500);
+
+    res.json({
+      ok: true,
+      testId,
+      title,
+      questions: chosen.length,
+      pool: pool.length,
+      duration,
+      totalMarks: chosen.length * marks,
+      bySubject: breakdown('subject'),
+      byChapter: breakdown('chapter'),
+      byYear: breakdown('year'),
+      updated: Boolean(keptCreatedAt),
+      message: `"${title}" ${keptCreatedAt ? 'update' : 'publish'} ho gaya — ${chosen.length} questions, ${duration} min.`,
     });
   });
 

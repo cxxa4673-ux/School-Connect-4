@@ -46,6 +46,7 @@ const lib = pyq as unknown as {
   normalizeDifficulty: (s: unknown) => string;
   parseNumericAnswer: (s: unknown) => { value: number; tolerance: number } | null;
   resolveOptionIndex: (raw: unknown, options: string[]) => number | null;
+  zeroBasedIndex: (raw: unknown, options: string[]) => number | null;
   stableQuestionId: (h: typeof createHash, p: Record<string, unknown>) => string;
   patternSubject: (p: string | null, n: number) => string | null;
   patternIsNumerical: (p: string | null, n: number) => boolean;
@@ -253,6 +254,65 @@ describe('markup cleaning', () => {
       subject: 'Physics',
     });
     expect(draft!.tags).toContain('Figure-based');
+  });
+});
+
+describe('0-based vs 1-based answer fields', () => {
+  const options = ['2 m', '4 m', '6 m', '8 m'];
+  const stem = {
+    question_text: 'A particle moves with constant velocity. How far does it travel in two seconds?',
+    options,
+    subject: 'Physics',
+  };
+
+  /**
+   * The bug this pins: a dataset that exports `correct_option_index: 2`
+   * (0-based, our own field name) was read through the 1-based "Option 3"
+   * rule, so every key moved one option to the left — silently.
+   */
+  it('reads correct_option_index strictly 0-based', () => {
+    const { draft } = lib.toDraft({ ...stem, correct_option_index: 2 });
+    expect(draft!.options[draft!.correctOptionIndex!]).toBe('6 m');
+  });
+
+  it('still reads an ambiguous answer column 1-based', () => {
+    const { draft } = lib.toDraft({ ...stem, correct_answer: '3' });
+    expect(draft!.options[draft!.correctOptionIndex!]).toBe('6 m');
+  });
+
+  it('refuses an out-of-range 0-based index instead of falling back', () => {
+    const { error } = lib.toDraft({ ...stem, correctOptionIndex: 9 });
+    expect(error).toMatch(/answer key unreadable/);
+    expect(lib.zeroBasedIndex(0, options)).toBe(0);
+    expect(lib.zeroBasedIndex(4, options)).toBeNull();
+    expect(lib.zeroBasedIndex('not a number', options)).toBeNull();
+  });
+});
+
+describe('questions with no date or shift', () => {
+  const q = {
+    question_text: 'Which of these has the dimensions of energy per unit volume?',
+    options: ['Pressure', 'Force', 'Momentum', 'Power'],
+    correct_answer: 'a',
+    subject: 'Physics',
+    year: 2019,
+  };
+
+  /**
+   * A bank of ~16 000 PYQs always has stragglers whose source only knows the
+   * year. Filing them as "2019" would create a paper that never happened and
+   * put it in the PYQ explorer next to the real sittings.
+   */
+  it('parks them in a clearly-labelled shift instead of inventing a paper', () => {
+    const { draft } = lib.toDraft(q, { defaults: { examType: 'JEE Main' } });
+    expect(draft!.shiftOrSet).toBe('2019 Shift unknown');
+    expect(draft!.tags).toContain('Shift unknown');
+  });
+
+  it('does not tag a paper that really has a date', () => {
+    const { draft } = lib.toDraft(q, { defaults: { examType: 'JEE Main', month: 'Apr', day: 9, shift: 1 } });
+    expect(draft!.shiftOrSet).toBe('2019 Apr 09 Shift 1');
+    expect(draft!.tags ?? []).not.toContain('Shift unknown');
   });
 });
 

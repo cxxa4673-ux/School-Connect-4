@@ -21,7 +21,7 @@ export const TestSeriesList: React.FC<{
   // sidebar — the old Start buttons silently bounced back to the dashboard.
   const isParent = currentUser.role === 'parent';
 
-  const [selectedType, setSelectedType] = useState<'All' | 'Full Mock' | 'Chapter Test' | 'Topic Test' | 'Part Test' | 'PYQ Paper' | 'AI Booster'>('All');
+  const [selectedType, setSelectedType] = useState<'All' | 'Full Mock' | 'Chapter Test' | 'Topic Test' | 'Part Test' | 'PYQ Paper' | 'Custom PYQ' | 'AI Booster'>('All');
   const [visibility, setVisibility] = useState('All');
   const affiliated = !!currentUser.institutionId && currentUser.institutionId !== 'indep';
   const [searchQuery, setSearchQuery] = useState('');
@@ -109,7 +109,7 @@ export const TestSeriesList: React.FC<{
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {/* ✨ Animation: spring filter chips (hover 1.05 / tap 0.95) */}
-          {(['All', 'Full Mock', 'Chapter Test', 'Topic Test', 'Part Test', 'PYQ Paper', 'AI Booster'] as const).map((type) => (
+          {(['All', 'Full Mock', 'Chapter Test', 'Topic Test', 'Part Test', 'PYQ Paper', 'Custom PYQ', 'AI Booster'] as const).map((type) => (
             <AnimatedButton
               key={type}
               onClick={() => setSelectedType(type)}

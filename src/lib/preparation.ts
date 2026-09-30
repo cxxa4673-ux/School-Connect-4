@@ -176,7 +176,7 @@ export function attemptKind(
   if (/^(practice_|test_bm_|test_targeted_|test_mistake_)/.test(a.testId))
     return "Custom";
   const type = tests.find((t) => t.id === a.testId)?.testType;
-  if (type === "PYQ Paper") return "PYQ";
+  if (type === "PYQ Paper" || type === "Custom PYQ") return "PYQ";
   if (type === "Full Mock" || type === "Institution Assessment") return "Mock";
   if (
     type === "Chapter Test" ||
