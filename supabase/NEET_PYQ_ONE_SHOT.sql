@@ -17,7 +17,7 @@ BEGIN;
 
 DO $preflight$
 DECLARE
-  v_admin_email text := 'YOUR_PLATFORM_ADMIN_EMAIL@example.com'; -- <- EDIT THIS ONE VALUE
+  v_admin_email text := 'cxxa4673@gmail.com'; -- <- EDIT THIS ONE VALUE
   v_admin_id text;
   v_column text;
 BEGIN
