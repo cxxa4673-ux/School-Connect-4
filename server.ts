@@ -753,11 +753,24 @@ const testStartLimiter = makeLimiter(
   20,
   'Too many test starts from this address. Please wait a minute and try again.'
 );
+// Payment routes require a signed-in user (requireAuth runs BEFORE this
+// limiter on every route except the one unauthenticated webhook below), so
+// key by user id — not just IP. IP-only keying would let a shared school
+// NAT/proxy collapse many different students into one 20-req/min bucket
+// shared by all of them, an easy self-inflicted DoS with no attacker
+// required. The one unauthenticated route (/store/orders/upi-webhook, called
+// by the seller's own phone-automation, never by a browser) falls back to IP.
+function storePayKey(req: Request): string {
+  const uid = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+  if (uid) return `u:${uid}`;
+  return ipKeyGenerator((req.ip || req.socket.remoteAddress) as string);
+}
 const storePayLimiter = makeLimiter(
   'rl:store-pay',
   60 * 1000,
   20,
   'Too many payment requests. Please wait a minute and retry.',
+  storePayKey
 );
 const downloadLimiter = makeLimiter(
   'rl:download',
@@ -2438,7 +2451,9 @@ app.get('/download/file', downloadLimiter, (req: Request, res: Response) => {
       return res.status(500).json({
         error: 'Archive Failed',
         message: 'Could not build the download archive. Is the `zip` binary installed on the host?',
-        detail: (stderr || err.message).slice(0, 400),
+        // Never send command stderr or filesystem details to clients. Even this
+        // development-only endpoint can be reachable on a shared preview host,
+        // and zip errors may contain absolute paths or filenames.
         correlationId: (req as AuthedRequest).correlationId,
       });
     }
@@ -2913,10 +2928,14 @@ async function sendEmail(to: string, subject: string, body: string): Promise<Ema
    *  Express's response type, not the fetch one. */
   const rejected = async (label: string, res: globalThis.Response): Promise<EmailSendResult> => {
     const text = await res.text().catch(() => '');
+    // Provider responses can contain request IDs, account metadata, or even
+    // echoed credentials. Keep that detail in server logs only; this result is
+    // also used to build responses shown to end users.
+    console.warn(`[email] ${label} rejected the message (HTTP ${res.status}): ${text.slice(0, 200)}`);
     return {
       ok: false,
       reason: 'failed',
-      detail: `${label} HTTP ${res.status}${text ? ` — ${text.slice(0, 200)}` : ''}`,
+      detail: `${label} rejected the message (HTTP ${res.status})`,
     };
   };
 
@@ -2964,7 +2983,7 @@ async function sendEmail(to: string, subject: string, body: string): Promise<Ema
     return res.ok ? { ok: true } : await rejected('resend', res);
   } catch (err) {
     console.warn('[email] sendEmail failed:', err);
-    return { ok: false, reason: 'failed', detail: (err as Error)?.message || 'network error' };
+    return { ok: false, reason: 'failed', detail: 'email provider request failed' };
   }
 }
 

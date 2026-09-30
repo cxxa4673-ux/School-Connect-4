@@ -7068,3 +7068,328 @@ REVOKE ALL ON FUNCTION public.test_paper(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.test_paper(text) TO anon, authenticated, service_role;
 
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20260930090000_store_order_support_refund.sql
+-- ============================================================================
+-- Book Store ka lifecycle ab tak sirf pending -> paid tak jaata tha. Agar
+-- buyer complain kare ("paisa diya, access nahi mila") ya seller paisa wapas
+-- kare, koi column hi nahi tha isko record karne ke liye — status 'refunded'
+-- type me tha, par kabhi kisi ne likha hi nahi.
+--
+-- Ye migration sirf naye (optional) columns add karti hai `store_orders` par
+-- — koi existing column, policy ya table nahi badalti.
+--
+-- LIKHTA KAUN HAI: sirf server (service role), naye routes
+-- (`/store/orders/refund`, `/store/orders/support`,
+-- `/store/orders/support/resolve`, `/store/orders/expire` — sab
+-- `src/server/paymentRoutes.ts` me). In columns ko jaan-boojh kar
+-- `WRITABLE_COLUMNS.storeOrders` (src/services/dataService.ts) me shamil
+-- nahi kiya — buyer/seller apna khud ka support/refund status client se
+-- seedha nahi likh sakta, sirf guarded server route se.
+--
+-- SAFE TO RUN ANYTIME: ADD COLUMN IF NOT EXISTS — fully idempotent.
+-- ============================================================================
+
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS support_status text NOT NULL DEFAULT 'none';
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS support_note text;
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS support_resolution text;
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS refunded_at timestamptz;
+
+ALTER TABLE store_orders DROP CONSTRAINT IF EXISTS store_orders_support_status_check;
+ALTER TABLE store_orders ADD CONSTRAINT store_orders_support_status_check
+  CHECK (support_status IN ('none', 'open', 'resolved'));
+
+CREATE INDEX IF NOT EXISTS store_orders_support_idx
+  ON store_orders (support_status) WHERE support_status <> 'none';
+
+NOTIFY pgrst, 'reload schema';
+
+-- FILE: 20260930100000_store_payout_double_claim_guard.sql
+-- ============================================================================
+-- 20260930100000 — STORE PAYOUT double-claim guard (security fix)
+--
+-- BUG: `sp_insert_own` (035_book_store.sql) let a seller claim payout only up
+-- to `net_paid_earnings - SUM(pending payouts)`. It forgot to also subtract
+-- payouts that are already `status = 'paid'` (settled).
+--
+-- Sequence that exploited this:
+--   1. Seller earns ₹1000 (one paid order). Requests a payout of ₹1000 —
+--      RLS allows it (1000 - 0 pending = 1000). Row A: amount=1000, pending.
+--   2. Platform settles row A -> status='paid'. Seller has now genuinely been
+--      paid ₹1000 in full.
+--   3. Seller (or anyone scripting a direct PostgREST insert with their own
+--      JWT — the Supabase URL + anon key are public, RLS is the only real
+--      gate here) inserts a SECOND payout row for ₹1000. The check re-runs:
+--      net_paid_earnings is still ₹1000 (unchanged — the order itself didn't
+--      change), and SUM(pending payouts) is now 0 because row A is 'paid',
+--      not 'pending'. So 1000 - 0 = 1000 is allowed again -> the seller can
+--      claim the *same* ₹1000 a second time, and repeat this forever.
+--
+-- The app's own client-side helper (`availableForPayout` in
+-- src/services/storeService.ts) already sums payouts of ANY status when
+-- computing what's left to claim — only the DB-side policy had the gap. This
+-- migration makes the two match: subtract ALL of the seller's existing
+-- payout rows (any status), not just the pending ones.
+--
+-- SAFE TO RUN ANYTIME: DROP POLICY IF EXISTS + CREATE POLICY, no data or
+-- table shape changes, fully idempotent.
+-- ============================================================================
+
+DROP POLICY IF EXISTS "sp_insert_own" ON store_payouts;
+CREATE POLICY "sp_insert_own" ON store_payouts FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    seller_id = auth.uid()::text
+    AND amount_paise > 0
+    AND amount_paise <= GREATEST(
+      COALESCE(
+        (SELECT SUM(o.seller_earning_paise) FROM store_orders o
+          WHERE o.seller_id = auth.uid()::text AND o.status = 'paid'),
+        0
+      )
+      - COALESCE(
+        -- FIX: was `WHERE ... AND p.status = 'pending'` — now counts every
+        -- existing payout row for this seller (pending AND already-paid),
+        -- so a settled payout can never be claimed again.
+        (SELECT SUM(p.amount_paise) FROM store_payouts p
+          WHERE p.seller_id = auth.uid()::text),
+        0
+      ),
+      0
+    )
+  );
+
+NOTIFY pgrst, 'reload schema';
+
+-- FILE: 20260930110000_store_order_status_transition_locked.sql
+-- ============================================================================
+-- 20260930110000 — store_orders.status: sirf jaani-pehchani transitions
+-- ============================================================================
+--
+-- BUG (security):
+--   038_store_order_money_columns_locked.sql ne seller ko sirf 4 columns ka
+--   UPDATE diya tha — status, gateway, gateway_payment_id, updated_at — taaki
+--   woh amount/buyer/seller_earning jaisi money columns na badal sake. Lekin
+--   `status` khud kisi bhi VALUE par jaa sakta tha, kyunki RLS
+--   (`so_update_seller`) sirf `seller_id = auth.uid()::text` check karti hai,
+--   status ki purani/nayi value ka koi hisaab nahi.
+--
+--   Matlab seller apne hi order par, seedha Supabase REST call se (server ki
+--   `src/server/paymentRoutes.ts` ko bilkul bypass karke — is app ka Supabase
+--   URL + anon key client bundle me hi hote hain, RLS hi asli pehra hai), koi
+--   bhi transition kar sakta tha:
+--
+--     * 'paid' -> 'refunded'  seedha, bina `/store/orders/refund` route ke.
+--       Razorpay order ke liye ye route asli Razorpay refund API call karta
+--       hai (buyer ko paisa wapas); seedha flip karne se sirf status badalta
+--       hai, buyer ka access chala jata hai (store_content RLS status='paid'
+--       maangti hai) par paisa kabhi wapas nahi jaata — buyer ke saath seedha
+--       dhokha, seller ke fayde me.
+--     * 'refunded' -> 'paid' wapas — `availableForPayout`/`sp_insert_own`
+--       sirf paid orders ki kamai ginte hain, to ye ek refund ho chuki
+--       kamai ko DOBARA payout ke liye "asli" bana deta (double-claim, isi
+--       tarah ka bug jo 20260930100000 me store_payouts par fix hua).
+--     * 'paid' -> 'cancelled' seedha — `/store/orders/cancel` route jaan-
+--       boojh kar sirf pending/created order cancel karne deta hai
+--       (`not_cancellable`); seedha flip se wahi pehra bypass ho jata.
+--     * 'cancelled'/'refunded' -> 'paid' wapas — bina kisi asli payment ke
+--       order dobara "successful sale" dikhne lagta (fake bikri, fake rating
+--       eligibility bhi — store_reviews insert `status='paid'` maangta hai).
+--
+-- FIX:
+--   BEFORE UPDATE trigger — sirf wahi transitions allow karta hai jo koi bhi
+--   `paymentRoutes.ts` route seedha DB me likhta hai (side-effect-free hone
+--   ki wajah se hi seller ko GRANT se direct likhne diya gaya tha):
+--
+--     pending/created -> paid        (offline/UPI "Payment received")
+--     pending/created -> cancelled   (seller apna hi unpaid order cancel kare)
+--     <same> -> <same>               (sirf gateway/gateway_payment_id/
+--                                      updated_at touch karna, status same)
+--
+--   Baaki har transition (khaaskar kisi bhi cheez ka 'refunded' ban'na, ya
+--   'paid'/'refunded'/'cancelled' se wapas kisi aur state me jaana) sirf
+--   service_role (server ke guarded, idempotent, race-safe routes) se ho
+--   sakta hai — waise hi jaise 039/040 pehle se is app me service_role ko
+--   trigger se exempt karte hain.
+--
+-- SAFE TO RUN ANYTIME: idempotent (CREATE OR REPLACE FUNCTION + DROP/CREATE
+-- TRIGGER), data ko haath nahi lagata.
+-- ============================================================================
+
+CREATE OR REPLACE FUNCTION public.lock_store_order_status_transition()
+RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$
+BEGIN
+  IF auth.role() = 'service_role' OR current_user IN ('postgres', 'supabase_admin') THEN
+    RETURN NEW;
+  END IF;
+
+  IF NEW.status = OLD.status THEN
+    RETURN NEW;
+  END IF;
+
+  IF OLD.status IN ('pending', 'created') AND NEW.status IN ('paid', 'cancelled') THEN
+    RETURN NEW;
+  END IF;
+
+  RAISE EXCEPTION 'store_orders.status: % -> % is not allowed directly — use the server payment route', OLD.status, NEW.status
+    USING ERRCODE = '42501'; -- insufficient_privilege, PostgREST turns this into 403
+END $$;
+
+DROP TRIGGER IF EXISTS lock_store_order_status_transition ON public.store_orders;
+CREATE TRIGGER lock_store_order_status_transition
+  BEFORE UPDATE ON public.store_orders
+  FOR EACH ROW EXECUTE FUNCTION public.lock_store_order_status_transition();
+
+NOTIFY pgrst, 'reload schema';
+
+-- FILE: 20260930120000_store_order_seller_identity_locked.sql
+-- ============================================================================
+-- 20260930120000 — store_orders.seller_id: item ke ASLI malik se pin (CRITICAL)
+-- ============================================================================
+--
+-- BUG (security, sabse severe is audit me):
+--   041_store_order_amount_integrity.sql ne `amount_paise`/`platform_fee_paise`/
+--   `seller_earning_paise` ko item ki listed keemat se pin kar diya tha — par
+--   `seller_id` (kiski kamai bani) par koi rok nahi thi! `so_insert_buyer`
+--   sirf `buyer_id = auth.uid()` check karti thi, `seller_id` column ka
+--   koi cross-check hi nahi.
+--
+--   Matlab koi bhi student, seedha Supabase REST call se (server bypass
+--   karke — is app ka URL + anon key client bundle me hi hote hain, RLS hi
+--   asli pehra hai), kisi bhi paid book ke liye khud ka order bana sakta tha
+--   jisme `seller_id = <apna hi id>` ho (na ki asli author/teacher ka):
+--
+--     INSERT INTO store_orders (item_id, buyer_id, seller_id, amount_paise,
+--       platform_fee_paise, seller_earning_paise, status)
+--     VALUES ('itm_teacher_ka_book', 'main', 'main', 29900, 4485, 25415, 'pending')
+--
+--   Amount/fee/split sab 041 ke hisaab se sahi hone se ye insert ho jaata
+--   (item ki asli keemat se match karta tha). Phir wahi student seedha
+--   `/api/payments/store/orders/mark-paid` (manual/offline settlement route)
+--   call karta — us route ka authorization check tha "caller == order.seller_id
+--   YA item.author_id" — aur `order.seller_id` khud attacker ne set kiya tha,
+--   isliye check paas ho jaata. Natija:
+--
+--     * order 'paid' ban jaata — BINA EK RUPAYA DIYE — aur buyer (khud
+--       attacker) ko store_content RLS se paid PDF/material turant mil jaata.
+--     * `seller_earning_paise` attacker ke apne seller_id par credit ho
+--       jaata, jise wo turant payout claim (`sp_insert_own`) me bhi bhuna
+--       sakta tha — matlab asli author/teacher ki jagah attacker paisa
+--       nikaal sakta tha, jo kabhi bana hi nahi (bina real payment).
+--
+--   Razorpay wale asli-paisa path ko bhi yahi hit karta: attacker apna
+--   khud ka order banata (seller_id=khud), REAL paisa bhi de deta (chhota sa
+--   real purchase), aur seller_earning_paise phir bhi asli author ki jagah
+--   khud ko milta — matlab asli author ko us bikri ka ek paisa nahi milta.
+--
+-- FIX
+--   `so_insert_buyer` me ek naya cross-check: order ka `seller_id` hamesha
+--   item ke LIVE `author_id` (ya, agar wo khaali ho, `seller_id`; dono khaali
+--   ho to platform-default `'school-connect'`) ke barabar hona chahiye —
+--   bilkul wahi resolution jo client khud karta hai
+--   (`item.authorId || item.sellerId || 'school-connect'`, BookStore.tsx).
+--
+--   src/server/paymentRoutes.ts ka `orderAndAuthorizeSeller` helper bhi isi
+--   commit me harden kiya gaya hai (ab order.seller_id ko blindly nahi
+--   maanta, item ka LIVE author_id/seller_id dobara nikaalta hai) — taaki
+--   is migration se PEHLE ki koi zeher-di-hui row bhi retroactively safe ho
+--   jaaye us application-layer check ke through.
+--
+-- NOTE — yeh migration sirf NAYE inserts ko rokti hai. Agar ye is fix se
+-- pehle already exploit ho chuka ho, to production `store_orders` me
+-- `seller_id <> COALESCE(NULLIF(author_id,''), NULLIF(seller_id,''),
+-- 'school-connect')` (marketplace_items se join) chala kar purani zeher-di
+-- hui rows dhoondhna aur unki kamai/payout manually audit karna chahiye.
+--
+-- SAFE TO RUN ANYTIME: DROP POLICY IF EXISTS + CREATE POLICY, idempotent.
+-- ============================================================================
+
+DROP POLICY IF EXISTS "so_insert_buyer" ON store_orders;
+CREATE POLICY "so_insert_buyer" ON store_orders FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    buyer_id = auth.uid()::text
+    -- Paise kabhi negative nahi, aur platform fee + seller ki kamai
+    -- hamesha poori rakam ke barabar (041).
+    AND amount_paise >= 0
+    AND platform_fee_paise >= 0
+    AND seller_earning_paise >= 0
+    AND platform_fee_paise + seller_earning_paise = amount_paise
+    AND platform_fee_paise = round(amount_paise * sc_platform_fee_pct() / 100.0)
+    -- Rakam wahi jo item par likhi hai (free item = 0). (041)
+    AND amount_paise = COALESCE(
+      (SELECT sc_price_paise(m.price) FROM marketplace_items m WHERE m.id = item_id),
+      0
+    )
+    -- NEW (20260930120000) — kamai jaaye to sirf item ke ASLI malik ke paas,
+    -- kisi bhi manmaana seller_id ke paas nahi.
+    AND seller_id = COALESCE(
+      NULLIF((SELECT m.author_id FROM marketplace_items m WHERE m.id = item_id), ''),
+      NULLIF((SELECT m.seller_id FROM marketplace_items m WHERE m.id = item_id), ''),
+      'school-connect'
+    )
+    AND (
+      status IN ('pending', 'created')
+      -- 'paid' sirf tab jab item waqai free hai (amount upar pin ho chuka).
+      OR (status = 'paid' AND amount_paise = 0)
+    )
+  );
+
+NOTIFY pgrst, 'reload schema';
+
+-- FILE: 20260930130000_store_payout_insert_status_locked.sql
+-- ============================================================================
+-- 20260930130000 — store_payouts: naya payout hamesha 'pending' se hi shuru
+-- ============================================================================
+--
+-- BUG: `sp_insert_own` (035, 20260930100000 se patch hui) kabhi bhi `status`
+-- column ki value check nahi karti thi. 038 ne `authenticated` se
+-- store_payouts par UPDATE poori tarah revoke kar diya hai — matlab ek baar
+-- row ban jaaye to seller use kabhi khud badal nahi sakta. Isliye INSERT hi
+-- WAHID mauka hai jab status set hota hai, aur seller seedha
+--
+--   INSERT INTO store_payouts (id, seller_id, amount_paise, status)
+--   VALUES ('p_x', '<khud>', <cap ke andar>, 'paid')
+--
+-- chala kar apna payout record HAMESHA KE LIYE 'paid' (settled) declare kar
+-- sakta tha — bina platform ne kabhi asli paisa bheje. `availableForPayout`
+-- ke hisaab se wo kamai turant "khatam ho chuki" maani jaati (claimed sum me
+-- gin jaati), matlab admin ka settlement-tracking record hamesha ke liye
+-- galat ho jaata (seller ko kabhi pata nahi chalta ki uska paisa asal me
+-- pending hi reh gaya — server-side koi asli bank transfer trigger nahi hai,
+-- isliye ye seller ke apne fayde me nahi par record-integrity ke liye galat
+-- hai, aur admin ka payout-tracking process ispar bharosa karta hai).
+--
+-- FIX: naya payout hamesha `status = 'pending'` se hi ban sakta hai. Sirf
+-- service_role (platform ka settlement process) use baad me 'paid' kar
+-- sakta hai.
+--
+-- SAFE TO RUN ANYTIME: DROP POLICY IF EXISTS + CREATE POLICY, idempotent.
+-- ============================================================================
+
+DROP POLICY IF EXISTS "sp_insert_own" ON store_payouts;
+CREATE POLICY "sp_insert_own" ON store_payouts FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    seller_id = auth.uid()::text
+    AND amount_paise > 0
+    -- NEW (20260930130000) — sirf platform (service_role) kisi payout ko
+    -- 'paid' bana sakta hai, seller khud INSERT ke waqt bhi nahi.
+    AND status = 'pending'
+    AND amount_paise <= GREATEST(
+      COALESCE(
+        (SELECT SUM(o.seller_earning_paise) FROM store_orders o
+          WHERE o.seller_id = auth.uid()::text AND o.status = 'paid'),
+        0
+      )
+      - COALESCE(
+        (SELECT SUM(p.amount_paise) FROM store_payouts p
+          WHERE p.seller_id = auth.uid()::text),
+        0
+      ),
+      0
+    )
+  );
+
+NOTIFY pgrst, 'reload schema';

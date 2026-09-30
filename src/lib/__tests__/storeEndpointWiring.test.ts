@@ -47,9 +47,31 @@ describe('store endpoints', () => {
     expect(routes).toMatch(/not_cancellable/);
   });
 
-  it('razorpay order aur refund routes bhi maujood hain', () => {
-    for (const path of ['/razorpay/order', '/razorpay/refund']) {
-      expect(routes).toContain(`'${path}'`);
-    }
+  it('razorpay order route maujood hai', () => {
+    expect(routes).toContain("'/razorpay/order'");
+  });
+
+  it('refund, support aur pending-expiry client paths server route se match karte hain', () => {
+    expect(routes).toMatch(/router\.post\(\s*'\/store\/orders\/refund'/);
+    expect(seller).toContain("'/api/payments/store/orders/refund'");
+
+    expect(routes).toMatch(/router\.post\(\s*'\/store\/orders\/support'/);
+    expect(store).toContain("'/api/payments/store/orders/support'");
+
+    expect(routes).toMatch(/router\.post\(\s*'\/store\/orders\/support\/resolve'/);
+    expect(seller).toContain("'/api/payments/store/orders/support/resolve'");
+
+    expect(routes).toMatch(/router\.post\(\s*'\/store\/orders\/expire'/);
+    expect(store).toContain("'/api/payments/store/orders/expire'");
+  });
+
+  it('refund sirf paid order par chalta hai aur seller/author ownership check karta hai', () => {
+    expect(routes).toMatch(/not_refundable/);
+    expect(routes).toMatch(/orderAndAuthorizeSeller/);
+  });
+
+  it('pending order expiry client-side age par bharosa nahi karti — server khud created_at se ganta hai', () => {
+    expect(routes).toMatch(/PENDING_ORDER_EXPIRY_HOURS/);
+    expect(routes).toMatch(/not_old_enough/);
   });
 });

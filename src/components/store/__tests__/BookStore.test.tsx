@@ -207,7 +207,8 @@ describe('Seller panel', () => {
     render(<SellerPanel />);
     expect(screen.getByText('Meri Books / Bikri')).toBeTruthy();
     expect(screen.getByText('₹254.15')).toBeTruthy(); // net earning (25415 paise)
-    expect(screen.getByText('Organic Chemistry Deep Dive')).toBeTruthy();
+    // paid order isliye "Meri Books" list ke alawa "Refund karo" section me bhi dikhega
+    expect(screen.getAllByText('Organic Chemistry Deep Dive').length).toBeGreaterThan(0);
     expect(screen.getByText(/1 bik gayi/)).toBeTruthy();
   });
 
@@ -239,11 +240,80 @@ describe('Seller panel', () => {
         },
       ]),
     );
-    render(<SellerPanel />);
-    fireEvent.click(screen.getByRole('button', { name: 'Payment received' }));
-    await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
-    const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
-    expect(saved[0].status).toBe('paid');
+    // Server ka jawab ab genuinely await/check hota hai (fire-and-forget nahi
+    // raha) — isliye local list tabhi "paid" hoti hai jab server 'ok: true'
+    // kahe.
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: true, orderId: 'o2', status: 'paid' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<SellerPanel />);
+      fireEvent.click(screen.getByRole('button', { name: 'Payment received' }));
+      await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      expect(saved[0].status).toBe('paid');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  // REGRESSION — pehle "Payment received" bilkul fire-and-forget tha: local
+  // list turant "paid" dikha deta tha bhale hi server ne reject kar diya ho
+  // (race/already-refunded/network error), aur seller ko "student ko access
+  // mil gaya" wala jhoota success message dikhta rehta. Ab server 'ok:false'
+  // kahe to list 'pending' hi rehni chahiye aur ek saaf error dikhna chahiye.
+  it('server "Payment received" reject kare (race/already-refunded) to local list "pending" hi rehti hai', async () => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'tea-1',
+      name: 'Ravi Sir',
+      role: 'teacher',
+    } as never;
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        {
+          id: 'o2',
+          itemId: 'mine',
+          itemTitle: 'Paid guide',
+          buyerId: 'stu-1',
+          buyerName: 'Aarav',
+          sellerId: 'tea-1',
+          amountPaise: 10000,
+          currency: 'INR',
+          status: 'pending',
+          gateway: 'manual',
+          platformFeePaise: 1500,
+          sellerEarningPaise: 8500,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T00:00:00.000Z',
+        },
+      ]),
+    );
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: false, error: 'not_payable', status: 'refunded' }), {
+          status: 409,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<SellerPanel />);
+      fireEvent.click(screen.getByRole('button', { name: 'Payment received' }));
+      await waitFor(() => expect(screen.getByText(/Payment mark nahi ho paya/)).toBeTruthy());
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      // Local list badla hi nahi — server ne mana kiya to student ko galti se
+      // "access mil gaya" wala jhoota bharosa nahi dena.
+      expect(saved[0].status).toBe('pending');
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 });
 
@@ -484,13 +554,80 @@ describe('Order cancel — seller cancel kare, student dobara kharide', () => {
         },
       ]),
     );
-    render(<SellerPanel />);
-    fireEvent.click(screen.getByRole('button', { name: 'Cancel Paid guide' }));
-    await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
-    expect(screen.getByText(/order cancel kar diya/)).toBeTruthy();
-    expect(screen.getByText('Sab clear hai — koi payment pending nahi.')).toBeTruthy();
-    const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
-    expect(saved[0].status).toBe('cancelled');
+    // Server ka jawab ab genuinely await/check hota hai (fire-and-forget
+    // nahi raha) — isliye local list tabhi "cancelled" hoti hai jab server
+    // 'ok: true' kahe.
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: true, orderId: 'o9', status: 'cancelled' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<SellerPanel />);
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel Paid guide' }));
+      await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
+      expect(screen.getByText(/order cancel kar diya/)).toBeTruthy();
+      expect(screen.getByText('Sab clear hai — koi payment pending nahi.')).toBeTruthy();
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      expect(saved[0].status).toBe('cancelled');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  // REGRESSION — pehle Cancel bhi fire-and-forget tha: local list turant
+  // "cancelled" dikha deta tha bhale hi server ne reject kar diya ho (jaise
+  // ek race me order isi beech 'paid' ho chuka ho). Seller ko galat bharosa
+  // mil jaata ki "student dobara kharid sakta hai" jabki asli order abhi bhi
+  // paid/active hi hai.
+  it('server cancel reject kare (race — order isi beech paid ho chuka) to local list "pending" hi rehti hai', async () => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'tea-1',
+      name: 'Ravi Sir',
+      role: 'teacher',
+    } as never;
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        {
+          id: 'o9',
+          itemId: 'mine',
+          itemTitle: 'Paid guide',
+          buyerId: 'stu-1',
+          buyerName: 'Aarav',
+          sellerId: 'tea-1',
+          amountPaise: 10000,
+          currency: 'INR',
+          status: 'pending',
+          gateway: 'manual',
+          platformFeePaise: 1500,
+          sellerEarningPaise: 8500,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T00:00:00.000Z',
+        },
+      ]),
+    );
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: false, error: 'not_cancellable', status: 'paid' }), {
+          status: 409,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<SellerPanel />);
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel Paid guide' }));
+      await waitFor(() => expect(screen.getByText(/Order cancel nahi ho paya/)).toBeTruthy());
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      expect(saved[0].status).toBe('pending');
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 
   it('cancel ke baad student ko note dikhta hai aur dobara kharid sakta hai', async () => {
@@ -648,5 +785,186 @@ describe('Ratings sabko dikhti hain (sirf likhne wala kharidne wala ho)', () => 
     expect(screen.getByText('Har chapter ka summary bahut kaam aaya')).toBeTruthy();
     // Likhne ka form ab bhi sirf kharidne wale ko milta hai.
     expect(screen.getByText(/Rating wahi de sakta hai jisne ye book li ho/)).toBeTruthy();
+  });
+});
+
+describe('Refund aur complaints — seller panel', () => {
+  const paidOrderFixture = {
+    id: 'o-refund-1',
+    itemId: 'mine',
+    itemTitle: 'Paid guide',
+    buyerId: 'stu-1',
+    buyerName: 'Aarav',
+    sellerId: 'tea-1',
+    amountPaise: 10000,
+    currency: 'INR',
+    status: 'paid',
+    gateway: 'manual',
+    platformFeePaise: 1500,
+    sellerEarningPaise: 8500,
+    createdAt: '2026-09-24T00:00:00.000Z',
+    updatedAt: '2026-09-24T00:00:00.000Z',
+  };
+
+  beforeEach(() => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'tea-1',
+      name: 'Ravi Sir',
+      role: 'teacher',
+    } as never;
+  });
+
+  it('seller paid order ko refund kar sakta hai', async () => {
+    localStorage.setItem('sc_store_orders_v1_all', JSON.stringify([paidOrderFixture]));
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: true, status: 'refunded' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<SellerPanel />);
+      const refundButtons = await screen.findAllByRole('button', { name: 'Refund' });
+      fireEvent.click(refundButtons[0]);
+      await waitFor(() => expect(screen.getByText(/refund ho gaya/)).toBeTruthy());
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      expect(saved[0].status).toBe('refunded');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it('open complaint dikhta hai aur seller resolve kar sakta hai', async () => {
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        { ...paidOrderFixture, supportStatus: 'open', supportNote: 'Access nahi mila' },
+      ]),
+    );
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: true, supportStatus: 'resolved' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<SellerPanel />);
+      expect(screen.getByText('Customer complaints (1)')).toBeTruthy();
+      expect(screen.getByText('“Access nahi mila”')).toBeTruthy();
+      fireEvent.change(screen.getByPlaceholderText('Apna jawab likho…'), {
+        target: { value: 'Access de diya' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Resolve' }));
+      await waitFor(() => expect(screen.getByText(/issue resolve kar diya/)).toBeTruthy());
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      expect(saved[0].supportStatus).toBe('resolved');
+      expect(saved[0].supportResolution).toBe('Access de diya');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+});
+
+describe('Report a problem aur auto-expire — buyer side', () => {
+  it('paid order par buyer complaint bhej sakta hai', async () => {
+    state.currentUser = { ...state.currentUser, id: 'stu-1', role: 'student' };
+    state.marketplaceItems = [book({ price: '₹299' })];
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        {
+          id: 'o-issue-1',
+          itemId: 'bk-1',
+          itemTitle: 'Organic Chemistry Deep Dive',
+          buyerId: 'stu-1',
+          buyerName: 'Aarav',
+          sellerId: 'tea-1',
+          amountPaise: 29900,
+          currency: 'INR',
+          status: 'paid',
+          gateway: 'manual',
+          platformFeePaise: 4485,
+          sellerEarningPaise: 25415,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T00:00:00.000Z',
+        },
+      ]),
+    );
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: true, supportStatus: 'open' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<BookStore />);
+      fireEvent.click(screen.getByRole('button', { name: /Mere orders \(1\)/ }));
+      fireEvent.click(screen.getByRole('button', { name: 'Problem hai?' }));
+      fireEvent.change(screen.getByPlaceholderText(/Kya problem hai/), {
+        target: { value: 'Access nahi mila' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Bhejo' }));
+      await waitFor(() =>
+        expect(screen.getByText(/Complaint seller tak pahunch gayi/)).toBeTruthy(),
+      );
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      expect(saved[0].supportStatus).toBe('open');
+      expect(saved[0].supportNote).toBe('Access nahi mila');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it('48 ghante se pura pending order buyer khud cancel kar sakta hai', async () => {
+    state.currentUser = { ...state.currentUser, id: 'stu-1', role: 'student' };
+    state.marketplaceItems = [book({ price: '₹299' })];
+    localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        {
+          id: 'o-stuck-1',
+          itemId: 'bk-1',
+          itemTitle: 'Organic Chemistry Deep Dive',
+          buyerId: 'stu-1',
+          buyerName: 'Aarav',
+          sellerId: 'tea-1',
+          amountPaise: 29900,
+          currency: 'INR',
+          status: 'pending',
+          gateway: 'manual',
+          platformFeePaise: 4485,
+          sellerEarningPaise: 25415,
+          createdAt: '2020-01-01T00:00:00.000Z',
+          updatedAt: '2020-01-01T00:00:00.000Z',
+        },
+      ]),
+    );
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () =>
+        new Response(JSON.stringify({ ok: true, status: 'cancelled' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      );
+    try {
+      render(<BookStore />);
+      fireEvent.click(screen.getByRole('button', { name: /Mere orders \(1\)/ }));
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel karo, dobara try karo' }));
+      await waitFor(() =>
+        expect(screen.getByText(/ka pending order cancel ho gaya/)).toBeTruthy(),
+      );
+      const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]');
+      expect(saved[0].status).toBe('cancelled');
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 });

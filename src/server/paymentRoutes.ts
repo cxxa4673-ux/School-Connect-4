@@ -78,7 +78,34 @@ const sanitizeAmount = (value: unknown): number | null => {
   return paise;
 };
 
+/**
+ * Secret/signature compare jo TIMING SE bhi kuch leak na kare.
+ *
+ * `a.length === b.length && crypto.timingSafeEqual(a, b)` likhna kaafi nahi
+ * hai: jab lambai alag ho to `&&` turant false ho jaata hai, bina
+ * `timingSafeEqual` chalaye — matlab attacker ko chhota sa (network-noise se
+ * dabi hui) sanket milta hai ki uski guess ki length sahi hai ya nahi. Dono
+ * string ko pehle fixed-length hash me badal kar compare karne se ye farak
+ * bhi mit jaata hai — chahe input kuch bhi ho, kaam hamesha same samay leta
+ * hai.
+ */
+const safeEquals = (a: string, b: string): boolean => {
+  const ha = crypto.createHash('sha256').update(a, 'utf8').digest();
+  const hb = crypto.createHash('sha256').update(b, 'utf8').digest();
+  return crypto.timingSafeEqual(ha, hb);
+};
+
+/**
+ * Kitni der tak koi 'pending'/'created' order bina payment ke pada rehta hai
+ * uske baad buyer khud usse expire (cancel) kar sakta hai — student customer
+ * care ka intezaar kiye bina dobara try kar sake. Seller kabhi bhi turant
+ * cancel kar sakta hai (upar wala `/store/orders/cancel`); ye sirf buyer ke
+ * apne stuck order ke liye hai.
+ */
+export const PENDING_ORDER_EXPIRY_HOURS = 48;
+
 export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
+
   const router = express.Router();
   const { requireAuth, limiter, env } = deps;
   const httpFetch: typeof fetch = deps.fetchImpl || fetch;
@@ -88,14 +115,20 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
   // ya "seller se contact" wala manual flow. Koi secret yahan se nahi jata.
   router.get('/status', (_req: Request, res: Response) => {
     const razorpay = razorpayCreds(env);
+    const upiVpa = (env('UPI_VPA') || env('VITE_UPI_VPA') || '').trim();
     res.json({
       ok: true,
-      active: razorpay ? 'razorpay' : 'manual',
+      active: upiVpa ? 'upi' : razorpay ? 'razorpay' : 'manual',
       gateways: [
         {
           id: 'manual',
           label: 'Offline / manual settlement',
           configured: true,
+        },
+        {
+          id: 'upi',
+          label: 'Direct UPI (0% fee)',
+          configured: Boolean(upiVpa),
         },
         {
           id: 'razorpay',
@@ -200,11 +233,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         .createHmac('sha256', creds.keySecret)
         .update(`${orderId}|${paymentId}`)
         .digest('hex');
-      const a = Buffer.from(expected);
-      const b = Buffer.from(signature);
-      const valid = a.length === b.length && crypto.timingSafeEqual(a, b);
-
-      if (!valid) {
+      if (!safeEquals(expected, signature)) {
         return res.status(400).json({ ok: false, error: 'signature_mismatch' });
       }
 
@@ -296,7 +325,16 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         // cloud par nahi. Client ko batao taaki wo local cache se access de.
         return res.json({ ok: true, paymentId, gatewayOrderId: orderId, cloudUpdated: false });
       }
-      if (callerId && String(order.buyer_id || '') !== callerId) {
+      // SECURITY — pehle ye check sirf `callerId &&` (truthy) hone par chalta
+      // tha: agar `callerId` kisi wajah se khaali reh jaata (auth middleware
+      // ka koi edge-case/misconfiguration jahan requireAuth pass ho jaye par
+      // req.user set na ho), to ye poora ownership check CHUP-CHAAP SKIP ho
+      // jaata — matlab bina kisi check ke kisi bhi order par verify chal
+      // jaata. Baaki sab routes (mark-paid/cancel/refund/expire/support)
+      // missing callerId ko turant 400/403 error maante hain, "check hi mat
+      // karo" nahi. Ab yahan bhi wahi fail-closed rawaiya: callerId khaali ho
+      // ya buyer match na kare, dono me 403 hi milta hai.
+      if (!callerId || String(order.buyer_id || '') !== callerId) {
         // Kisi aur ke order par verify nahi chala sakte.
         return res.status(403).json({ ok: false, error: 'not_your_order' });
       }
@@ -326,25 +364,36 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         });
       }
 
-      const patch = await fetch(
-        `${url}/rest/v1/store_orders?id=eq.${encodeURIComponent(String(order.id))}`,
-        {
-          method: 'PATCH',
-          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({
+      // Atomic: PATCH sirf tab chale jab order ABHI BHI pending/created ho —
+      // upar ka check aur ye write ke beech ek await-gap (Razorpay lookup)
+      // tha, isliye do parallel verify calls (jaise double-click ya retry)
+      // dono race karke do baar likh sakte the. Status khud filter ka hissa
+      // banane se sirf EK jeetta hai.
+      const orderRowId = sanitizeId(order.id);
+      const cas = await casUpdateOrder(url, headers, orderRowId, ['pending', 'created'], {
+        status: 'paid',
+        gateway: 'razorpay',
+        gateway_order_id: orderId,
+        gateway_payment_id: paymentId,
+        updated_at: new Date().toISOString(),
+      });
+      if (!cas.ok) {
+        // Race ho gaya — dekho ab order kis haal me hai.
+        const recheck = await select(`store_orders?id=eq.${orderRowId}&select=status`);
+        if (String(recheck?.[0]?.status || '') === 'paid') {
+          return res.json({
+            ok: true,
+            paymentId,
+            gatewayOrderId: orderId,
+            orderId: String(order.id),
+            cloudUpdated: true,
             status: 'paid',
-            gateway: 'razorpay',
-            gateway_order_id: orderId,
-            gateway_payment_id: paymentId,
-            updated_at: new Date().toISOString(),
-          }),
-        },
-      );
-      if (!patch.ok) {
+          });
+        }
         return res.status(502).json({
           ok: false,
           error: 'update_failed',
-          message: `Payment verify hua par order cloud par save nahi hua (HTTP ${patch.status}) — dobara koshish karo.`,
+          message: 'Payment verify hua par order cloud par save nahi hua — dobara koshish karo.',
         });
       }
 
@@ -359,51 +408,13 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
     },
   );
 
-  // ----------------------------------------------------------------- refund
-  router.post(
-    '/razorpay/refund',
-    requireAuth,
-    limiter,
-    async (req: Request, res: Response) => {
-      const creds = razorpayCreds(env);
-      if (!creds) {
-        return res.status(501).json({ ok: false, error: 'gateway_not_configured' });
-      }
-      const body = (req.body || {}) as Record<string, unknown>;
-      const paymentId = String(body.paymentId || '').trim();
-      const amount = sanitizeAmount(body.amountPaise);
-      if (!paymentId || amount === null || amount <= 0) {
-        return res.status(400).json({ ok: false, error: 'invalid_refund_request' });
-      }
-      try {
-        const auth = Buffer.from(`${creds.keyId}:${creds.keySecret}`).toString('base64');
-        const upstream = await httpFetch(
-          `https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}/refund`,
-          {
-            method: 'POST',
-            headers: { Authorization: `Basic ${auth}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ amount, speed: 'normal' }),
-            signal: AbortSignal.timeout(15000),
-          },
-        );
-        const data = (await upstream.json().catch(() => ({}))) as Record<string, unknown>;
-        if (!upstream.ok) {
-          return res.status(upstream.status).json({
-            ok: false,
-            error: 'refund_failed',
-            message: String((data.error as { description?: string })?.description || 'Refund failed'),
-          });
-        }
-        return res.json({ ok: true, refundId: data.id, status: data.status });
-      } catch (err) {
-        return res.status(502).json({
-          ok: false,
-          error: 'gateway_unreachable',
-          message: err instanceof Error ? err.message : 'Refund ke liye Razorpay tak nahi pahunch paye',
-        });
-      }
-    },
-  );
+  // NOTE: raw '/razorpay/refund' (paymentId + amountPaise, no order ownership
+  // check) used to live here. It was never wired to any button and its
+  // client caller sent the wrong body shape (`orderId` instead of
+  // `paymentId`), so it always failed with `invalid_refund_request` — dead,
+  // broken code. Removed in favour of the order-aware `/store/orders/refund`
+  // below (ownership check + idempotent + handles manual/UPI too, not just
+  // Razorpay).
 
   // ------------------------------------------------- seller marks payment paid
   // Manual/offline (UPI, cash) settlement: order ko 'paid' karna ek aisa kaam
@@ -433,6 +444,13 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       if (!orderId || !callerId) {
         return res.status(400).json({ ok: false, error: 'missing_order_or_user' });
       }
+      // Sirf 'manual'/'upi' — 'razorpay' yahan se kabhi self-report nahi ho
+      // sakta (uski apni cryptographic verify hai upar). Warna seller ek
+      // offline order ko "gateway: razorpay" bata kar baad me refund/audit
+      // logic ko confuse kar sakta tha (jaise gateway_payment_id na hote hue
+      // bhi Razorpay refund path try hona).
+      const requestedGateway = String((req.body || {}).gateway || 'manual').trim().toLowerCase();
+      const gateway = requestedGateway === 'upi' ? 'upi' : 'manual';
 
       const headers = { apikey: key, Authorization: `Bearer ${key}` };
       const select = async (path: string) => {
@@ -442,24 +460,12 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         return Array.isArray(rows) ? rows : null;
       };
 
-      const orders = await select(
-        `store_orders?id=eq.${orderId}&select=id,item_id,seller_id,status`,
-      );
-      const order = orders?.[0];
-      if (!order) {
-        return res.status(404).json({ ok: false, error: 'order_not_found' });
+      const found = await orderAndAuthorizeSeller(orderId, callerId, select);
+      if ('error' in found) {
+        const status = found.error === 'order_not_found' ? 404 : 403;
+        return res.status(status).json({ ok: false, error: found.error });
       }
-      // Seller sirf apni book ka order confirm kar sakta hai (ya jo already
-      // seller_id usi ka ho).
-      if (String(order.seller_id || '') !== callerId) {
-        const items = await select(
-          `marketplace_items?id=eq.${sanitizeId(order.item_id)}&select=id,author_id`,
-        );
-        const authorId = String(items?.[0]?.author_id || '');
-        if (authorId !== callerId) {
-          return res.status(403).json({ ok: false, error: 'not_your_book' });
-        }
-      }
+      const { order } = found;
       // Sirf wahi order paid ho sakta hai jo abhi payment ka intezaar kar raha
       // hai. Bina is guard ke seller ek REFUNDED order ko dobara 'paid' kar ke
       // buyer ko access wapas de sakta tha (paisa lautane ke baad bhi), aur
@@ -472,24 +478,146 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         return res.status(409).json({ ok: false, error: 'not_payable', status: order.status });
       }
 
-      const update = await fetch(
-        `${url}/rest/v1/store_orders?id=eq.${orderId}`,
-        {
-          method: 'PATCH',
-          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({
-            status: 'paid',
-            gateway: String((req.body || {}).gateway || 'manual'),
-            updated_at: new Date().toISOString(),
-          }),
-        },
-      );
-      if (!update.ok) {
-        return res.status(502).json({
+      // Atomic: sirf tab likho jab order ABHI BHI pending/created ho — upar
+      // ke check aur is write ke beech koi doosra request (parallel click,
+      // ya buyer khud isi waqt /expire maar de) status badal na sake bina
+      // hume pata chale.
+      const cas = await casUpdateOrder(url, headers, orderId, ['pending', 'created'], {
+        status: 'paid',
+        gateway,
+        updated_at: new Date().toISOString(),
+      });
+      if (!cas.ok) {
+        const recheck = await select(`store_orders?id=eq.${orderId}&select=status`);
+        if (String(recheck?.[0]?.status || '') === 'paid') {
+          return res.json({ ok: true, orderId, status: 'paid' }); // race — dusra request jeet gaya, dono ka natija same hai
+        }
+        return res.status(409).json({
           ok: false,
-          error: 'update_failed',
-          message: `Cloud save accept nahi hua (HTTP ${update.status}) — dobara try karo.`,
+          error: 'not_payable',
+          status: String(recheck?.[0]?.status || 'unknown'),
         });
+      }
+      return res.json({ ok: true, orderId, status: 'paid' });
+    },
+  );
+
+  // --------------------------------------------- direct UPI auto-confirm
+  // Free (0% fee) UPI settlement: paisa seedha seller/platform ke bank
+  // account me jaata hai (koi aggregator beech me nahi), isliye koi
+  // `verifyPayment` signature wapas nahi aata jaisa Razorpay deta hai.
+  //
+  // Ye endpoint isliye hai taaki aap chaaho to ek FREE phone automation app
+  // (MacroDroid / Automate / Tasker) se apne UPI payment-in notification ko
+  // pakad kar order khud-ba-khud 'paid' kar sako — seller ko har baar
+  // manually "Payment received" click nahi karna padta.
+  //
+  // Auth session ke bajaye ek shared secret (`UPI_WEBHOOK_SECRET`) se check
+  // hota hai kyunki automation app user session le kar login nahi kar sakta.
+  // Secret set na ho to ye route hamesha band rehta hai (404) — safe default.
+  router.post(
+    '/store/orders/upi-webhook',
+    limiter,
+    async (req: Request, res: Response) => {
+      const secret = env('UPI_WEBHOOK_SECRET');
+      if (!secret) {
+        return res.status(404).json({ ok: false, error: 'not_enabled' });
+      }
+      const given = String(req.header('x-upi-webhook-secret') || (req.body || {}).secret || '');
+      if (!safeEquals(given, secret)) {
+        return res.status(401).json({ ok: false, error: 'bad_secret' });
+      }
+
+      const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
+      const key = env('SUPABASE_SERVICE_ROLE_KEY');
+      if (!url || !key) {
+        return res.status(503).json({ ok: false, error: 'service_unavailable' });
+      }
+
+      const body = (req.body || {}) as Record<string, unknown>;
+      const amountPaise = sanitizeAmount(body.amountPaise);
+      const note = sanitizeId(body.note || body.orderId, 60); // e.g. "SC-req_..."
+      if (amountPaise === null || amountPaise <= 0) {
+        return res.status(400).json({ ok: false, error: 'invalid_amount' });
+      }
+
+      const headers = { apikey: key, Authorization: `Bearer ${key}` };
+      const select = async (path: string) => {
+        const r = await fetch(`${url}/rest/v1/${path}`, { headers });
+        if (!r.ok) return null;
+        const rows = (await r.json().catch(() => [])) as Record<string, unknown>[];
+        return Array.isArray(rows) ? rows : null;
+      };
+
+      // Sirf itne (48h) purane pending order hi eligible hain — bahut purana
+      // "bhula diya gaya" pending order (jo buyer ne kabhi pay hi nahi kiya)
+      // kisi bilkul alag, baad me aaye asli payment se galti se match na ho
+      // jaaye. (Genuinely purane order buyer/seller khud expire/cancel kar
+      // sakte hain — /store/orders/expire, seller ka Cancel button.)
+      const cutoff = new Date(Date.now() - PENDING_ORDER_EXPIRY_HOURS * 3_600_000).toISOString();
+
+      // 1) Note/ref se exact match try karo (jab automation app usse nikaal
+      //    paaye — kuch UPI apps SMS me custom note nahi bhejte, isliye best
+      //    effort hai).
+      let candidates: Record<string, unknown>[] | null = null;
+      if (note) {
+        candidates = await select(
+          `store_orders?gateway=eq.upi&status=in.(pending,created)&gateway_order_id=eq.${note}` +
+            `&created_at=gt.${encodeURIComponent(cutoff)}&select=id,amount_paise,created_at&order=created_at.asc&limit=2`,
+        );
+      }
+      // 2) Fallback: sirf amount se match — sabse purana pending UPI order
+      //    jiska amount bilkul same ho (isliye alag orders ke liye thode
+      //    alag paise ka amount rakhna helpful hai, jaisa chhoti dukaanein
+      //    real me karti hain).
+      if (!candidates || candidates.length === 0) {
+        candidates = await select(
+          `store_orders?gateway=eq.upi&status=in.(pending,created)&amount_paise=eq.${amountPaise}` +
+            `&created_at=gt.${encodeURIComponent(cutoff)}&select=id,amount_paise,created_at&order=created_at.asc&limit=2`,
+        );
+      }
+      if (!candidates || candidates.length === 0) {
+        return res.status(404).json({ ok: false, error: 'no_matching_order' });
+      }
+      // SAFETY (galat order ko paisa na chala jaaye): agar isi note/amount ke
+      // 2+ pending order mile, to guess karna khatarnak hai — do alag
+      // students ke orders mil kar ek-doosre ka payment "chura" sakte the
+      // (jiska bhi order purana tha, wo galti se 'paid' ho jata, jabki asli
+      // paisa kisi TEESRE item ke liye aaya tha). Aise me seller khud "Payment
+      // received" dabaye SAHI order par — automation guess nahi karega.
+      if (candidates.length > 1) {
+        return res.status(409).json({
+          ok: false,
+          error: 'ambiguous_match',
+          message:
+            'Isi amount ke 2+ pending order mile — kisko match karein pata nahi. Seller Panel se sahi order par khud "Payment received" dabao.',
+        });
+      }
+      const match = candidates[0];
+      // SAFETY (kam paise me poora order 'paid' na ho jaaye): note-match ho
+      // ya amount-match, dono me order ki ASLI keemat (amount_paise) wahi
+      // honi chahiye jo webhook ne report kiya. Bina is check ke koi apna
+      // note kisi mehenge order ka guess/copy kar ke, ₹1 pay karke, poora
+      // order 'paid' marwa sakta tha (note-match amount check hi nahi karta
+      // tha pehle).
+      if (Number(match.amount_paise) !== amountPaise) {
+        return res.status(409).json({ ok: false, error: 'amount_mismatch' });
+      }
+      const orderId = sanitizeId(match.id);
+
+      // Atomic — do webhook calls (jaise phone automation retry) ek hi order
+      // ko do baar na process karein.
+      const cas = await casUpdateOrder(url, headers, orderId, ['pending', 'created'], {
+        status: 'paid',
+        gateway_payment_id: `upi_webhook_${Date.now()}`,
+        updated_at: new Date().toISOString(),
+      });
+      if (!cas.ok) {
+        const recheck = await select(`store_orders?id=eq.${orderId}&select=status`);
+        if (String(recheck?.[0]?.status || '') === 'paid') {
+          return res.json({ ok: true, orderId, status: 'paid' });
+        }
+        return res.status(409).json({ ok: false, error: 'update_failed' });
       }
       return res.json({ ok: true, orderId, status: 'paid' });
     },
@@ -533,39 +661,410 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         return Array.isArray(rows) ? rows : null;
       };
 
-      const orders = await select(
-        `store_orders?id=eq.${orderId}&select=id,item_id,seller_id,status`,
-      );
-      const order = orders?.[0];
-      if (!order) {
-        return res.status(404).json({ ok: false, error: 'order_not_found' });
+      const found = await orderAndAuthorizeSeller(orderId, callerId, select);
+      if ('error' in found) {
+        const status = found.error === 'order_not_found' ? 404 : 403;
+        return res.status(status).json({ ok: false, error: found.error });
       }
-      if (String(order.seller_id || '') !== callerId) {
-        const items = await select(
-          `marketplace_items?id=eq.${sanitizeId(order.item_id)}&select=id,author_id`,
-        );
-        const authorId = String(items?.[0]?.author_id || '');
-        if (authorId !== callerId) {
-          return res.status(403).json({ ok: false, error: 'not_your_book' });
-        }
+      const { order } = found;
+      if (String(order.status || '') === 'cancelled') {
+        return res.json({ ok: true, orderId, status: 'cancelled' }); // idempotent retry
       }
       if (order.status !== 'pending' && order.status !== 'created') {
         return res.status(409).json({ ok: false, error: 'not_cancellable' });
       }
 
-      const update = await fetch(
-        `${url}/rest/v1/store_orders?id=eq.${orderId}`,
-        {
-          method: 'PATCH',
-          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({ status: 'cancelled', updated_at: new Date().toISOString() }),
-        },
-      );
-      if (!update.ok) {
-        return res.status(502).json({
+      // Atomic — buyer khud isi waqt /mark-paid ya /expire na maar de bina
+      // hume pata chale (dono waqt sirf ek hi jeetta hai).
+      const cas = await casUpdateOrder(url, headers, orderId, ['pending', 'created'], {
+        status: 'cancelled',
+        updated_at: new Date().toISOString(),
+      });
+      if (!cas.ok) {
+        const recheck = await select(`store_orders?id=eq.${orderId}&select=status`);
+        if (String(recheck?.[0]?.status || '') === 'cancelled') {
+          return res.json({ ok: true, orderId, status: 'cancelled' });
+        }
+        return res.status(409).json({
           ok: false,
-          error: 'update_failed',
-          message: `Cloud save accept nahi hua (HTTP ${update.status}) — dobara try karo.`,
+          error: 'not_cancellable',
+          status: String(recheck?.[0]?.status || 'unknown'),
+        });
+      }
+      return res.json({ ok: true, orderId, status: 'cancelled' });
+    },
+  );
+
+  // Har naye route ko yahi "seller is order ka malik hai?" check chahiye —
+  // ek jagah rakha taaki mark-paid/cancel wala hubahu logic dobara na likhna
+  // pade. Service-role read hai, RLS yahan lagu nahi hoti.
+  //
+  // SECURITY — pehle ye pehle `order.seller_id` par bharosa karta tha (order
+  // insert waqt buyer ke browser se aata hai), aur sirf jab wo match na kare
+  // tab item ka asli `author_id` check hota tha. Matlab agar order.seller_id
+  // kabhi galat set ho jaaye (20260930120000 dekho — pehle koi bhi apne order
+  // par khud ka id seller_id likh sakta tha), to ye function usi galat value
+  // par bharosa karke attacker ko "asli seller" maan leta.
+  //
+  // Ab ulta: agar item abhi bhi maujood hai, uska LIVE author_id/seller_id
+  // hi faisla karta hai (chahe order.seller_id kuch bhi ho) — isse purani
+  // (already-poisoned) rows bhi is check se aage safe rehti hain. `order.
+  // seller_id` sirf tab bachaata hai jab item hi delete ho chuka ho (tab kuch
+  // aur pata karne ka zariya nahi bacha).
+  const orderAndAuthorizeSeller = async (
+    orderId: string,
+    callerId: string,
+    select: (path: string) => Promise<Record<string, unknown>[] | null>,
+  ): Promise<{ order: Record<string, unknown> } | { error: 'order_not_found' | 'not_your_book' }> => {
+    const orders = await select(
+      `store_orders?id=eq.${orderId}&select=id,item_id,seller_id,buyer_id,status,gateway,gateway_payment_id,amount_paise,support_status,created_at`,
+    );
+    const order = orders?.[0];
+    if (!order) return { error: 'order_not_found' };
+    const items = await select(
+      `marketplace_items?id=eq.${sanitizeId(order.item_id)}&select=id,author_id,seller_id`,
+    );
+    const item = items?.[0];
+    if (item) {
+      const trueSeller =
+        String(item.author_id || '').trim() || String(item.seller_id || '').trim() || 'school-connect';
+      if (trueSeller !== callerId) return { error: 'not_your_book' };
+    } else if (String(order.seller_id || '') !== callerId) {
+      return { error: 'not_your_book' };
+    }
+    return { order };
+  };
+
+
+  /**
+   * Atomic compare-and-swap: PATCH sirf tab chalta hai jab order ABHI BHI
+   * expected status(es) me ho — status khud filter ka hissa hai, JS ke
+   * "pehle padho, phir likho" ke beech ka race window band ho jaata hai.
+   *
+   * Bina isk ke: seller do baar "Refund"/"Payment received" jaldi-jaldi
+   * dabaye (double-click), ya buyer + seller dono ek saath alag route hit
+   * karein, to dono requests same "abhi paid hai" waala JS check paas kar
+   * jaate the aur dono apna PATCH bhej dete the — matlab Razorpay refund do
+   * baar call ho sakta tha (asli paisa do baar wapas), ya ek order do baar
+   * alag-alag tareeke se badal sakta tha. `Prefer: return=representation` se
+   * hume pata chalta hai ki PATCH ne WAKAI koi row chhuyi ya nahi (PostgREST
+   * 0 match par bhi 200/204 hi deta hai — isliye khaali array ka matlab hai
+   * "race ho gaya, kisi aur ne pehle badal diya").
+   */
+  const casUpdateOrder = async (
+    url: string,
+    headers: Record<string, string>,
+    orderId: string,
+    fromStatuses: string[],
+    patch: Record<string, unknown>,
+  ): Promise<{ ok: true; rows: Record<string, unknown>[] } | { ok: false }> => {
+    const statusFilter = fromStatuses.join(',');
+    const update = await fetch(
+      `${url}/rest/v1/store_orders?id=eq.${orderId}&status=in.(${statusFilter})`,
+      {
+        method: 'PATCH',
+        headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+        body: JSON.stringify(patch),
+      },
+    );
+    if (!update.ok) return { ok: false };
+    const rows = (await update.json().catch(() => [])) as Record<string, unknown>[];
+    return Array.isArray(rows) && rows.length > 0 ? { ok: true, rows } : { ok: false };
+  };
+
+  // ------------------------------------------------------------- refund
+  // Paid order wapas — Razorpay ho to gateway se asli refund (paisa buyer ke
+  // card/UPI me wapas jaata hai); manual/UPI/kisi aur gateway ke liye online
+  // API hi nahi hoti, isliye seller ke "maine paisa wapas kar diya (offline)"
+  // confirmation par bharosa karke status 'refunded' kar dete hain — bilkul
+  // waise hi jaise manual gateway ka 'paid' bhi seller ke confirm par chalta
+  // hai. Dono cases me access turant chala jaata hai (status !== 'paid').
+  router.post(
+    '/store/orders/refund',
+    requireAuth,
+    limiter,
+    async (req: Request, res: Response) => {
+      const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
+      const key = env('SUPABASE_SERVICE_ROLE_KEY');
+      if (!url || !key) {
+        return res.status(503).json({ ok: false, error: 'service_unavailable' });
+      }
+      const orderId = sanitizeId((req.body || {}).orderId);
+      const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+      if (!orderId || !callerId) {
+        return res.status(400).json({ ok: false, error: 'missing_order_or_user' });
+      }
+
+      const headers = { apikey: key, Authorization: `Bearer ${key}` };
+      const select = async (path: string) => {
+        const r = await fetch(`${url}/rest/v1/${path}`, { headers });
+        if (!r.ok) return null;
+        const rows = (await r.json().catch(() => [])) as Record<string, unknown>[];
+        return Array.isArray(rows) ? rows : null;
+      };
+
+      const found = await orderAndAuthorizeSeller(orderId, callerId, select);
+      if ('error' in found) {
+        const status = found.error === 'order_not_found' ? 404 : 403;
+        return res.status(status).json({ ok: false, error: found.error });
+      }
+      const { order } = found;
+      if (String(order.status || '') === 'refunded') {
+        return res.json({ ok: true, orderId, status: 'refunded' }); // idempotent retry
+      }
+      if (String(order.status || '') !== 'paid') {
+        return res.status(409).json({ ok: false, error: 'not_refundable', status: order.status });
+      }
+
+      // STEP 1 — "claim" the refund atomically (paid -> refunded) BEFORE
+      // talking to any gateway. Do parallel refund clicks (double-tap, ya
+      // seller ne 2 tab khol rakhe) is CAS ke through ek hi baar chalte hain
+      // — jo jeeta wahi Razorpay ko call karega, dusra turant "already
+      // refunded" dekh lega. Bina isk pehle sirf status check karke phir
+      // gateway call karne se dono request Razorpay ko refund call bhej
+      // sakte the => buyer ko DOUBLE paisa wapas (double-charge to platform).
+      const claim = await casUpdateOrder(url, headers, orderId, ['paid'], {
+        status: 'refunded',
+        refunded_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      });
+      if (!claim.ok) {
+        const recheck = await select(`store_orders?id=eq.${orderId}&select=status`);
+        if (String(recheck?.[0]?.status || '') === 'refunded') {
+          return res.json({ ok: true, orderId, status: 'refunded' }); // race — dusra request already jeet chuka
+        }
+        return res.status(409).json({
+          ok: false,
+          error: 'not_refundable',
+          status: String(recheck?.[0]?.status || 'unknown'),
+        });
+      }
+
+      // STEP 2 — sirf jeetne wala ye far call karega. amount_paise ko number
+      // me coerce/validate karke bhejna (DB se aaya hai, phir bhi defence in
+      // depth) — aur 0/negative amount (free item edge-case) ke liye gateway
+      // ko call hi nahi karna, seedha refunded maan lo.
+      const gateway = String(order.gateway || 'manual');
+      const amountPaise = sanitizeAmount(order.amount_paise) ?? 0;
+      if (gateway === 'razorpay' && amountPaise > 0) {
+        const creds = razorpayCreds(env);
+        const paymentId = String(order.gateway_payment_id || '').trim();
+        if (!creds || !paymentId) {
+          // Claim wapas roll karo — bina gateway details ke refund complete
+          // nahi ho sakta, seller/admin ko dobara try karne dena hai.
+          await casUpdateOrder(url, headers, orderId, ['refunded'], {
+            status: 'paid',
+            refunded_at: null,
+            updated_at: new Date().toISOString(),
+          });
+          return res.status(409).json({ ok: false, error: 'refund_needs_gateway_payment_id' });
+        }
+        try {
+          const auth = Buffer.from(`${creds.keyId}:${creds.keySecret}`).toString('base64');
+          const upstream = await httpFetch(
+            `https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}/refund`,
+            {
+              method: 'POST',
+              headers: { Authorization: `Basic ${auth}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ amount: amountPaise, speed: 'normal' }),
+              signal: AbortSignal.timeout(15000),
+            },
+          );
+          const data = (await upstream.json().catch(() => ({}))) as Record<string, unknown>;
+          if (!upstream.ok) {
+            // Compensate: Razorpay ne mana kiya to claim wapas 'paid' kar do
+            // (best-effort) — order "refunded" dikha kar buyer ka access na
+            // chhinne jab paisa asal me wapas hi nahi gaya.
+            await casUpdateOrder(url, headers, orderId, ['refunded'], {
+              status: 'paid',
+              refunded_at: null,
+              updated_at: new Date().toISOString(),
+            });
+            return res.status(upstream.status).json({
+              ok: false,
+              error: 'refund_failed',
+              message: String((data.error as { description?: string })?.description || 'Refund failed'),
+            });
+          }
+        } catch (err) {
+          // Compensate yahan bhi — network fail/timeout ka matlab paisa gaya
+          // nahi, order ko 'paid' hi rehna chahiye taaki dobara try ho sake.
+          await casUpdateOrder(url, headers, orderId, ['refunded'], {
+            status: 'paid',
+            refunded_at: null,
+            updated_at: new Date().toISOString(),
+          });
+          return res.status(502).json({
+            ok: false,
+            error: 'gateway_unreachable',
+            message: err instanceof Error ? err.message : 'Refund ke liye gateway tak nahi pahunch paye',
+          });
+        }
+      }
+      // manual/upi/koi aur (ya amount 0): paisa seller ne khud offline wapas
+      // kiya (ya lena-dena hi nahi tha) — STEP 1 ka claim hi poora operation
+      // tha, yahan aur kuch nahi karna.
+      return res.json({ ok: true, orderId, status: 'refunded' });
+    },
+  );
+
+  // ------------------------------------------------- buyer raises a problem
+  // "Maine paisa diya, access nahi mila" jaisi complaint — order ke saath
+  // hi record hoti hai taaki seller/admin ko exact order pata ho jiski baat
+  // ho rahi hai (generic support chat me order khoj-na padhta).
+  router.post(
+    '/store/orders/support',
+    requireAuth,
+    limiter,
+    async (req: Request, res: Response) => {
+      const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
+      const key = env('SUPABASE_SERVICE_ROLE_KEY');
+      if (!url || !key) {
+        return res.status(503).json({ ok: false, error: 'service_unavailable' });
+      }
+      const orderId = sanitizeId((req.body || {}).orderId);
+      const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+      const note = String((req.body || {}).note || '').trim().slice(0, 500);
+      if (!orderId || !callerId || !note) {
+        return res.status(400).json({ ok: false, error: 'missing_fields' });
+      }
+
+      const headers = { apikey: key, Authorization: `Bearer ${key}` };
+      const select = async (path: string) => {
+        const r = await fetch(`${url}/rest/v1/${path}`, { headers });
+        if (!r.ok) return null;
+        const rows = (await r.json().catch(() => [])) as Record<string, unknown>[];
+        return Array.isArray(rows) ? rows : null;
+      };
+      const orders = await select(`store_orders?id=eq.${orderId}&select=id,buyer_id`);
+      const order = orders?.[0];
+      if (!order) return res.status(404).json({ ok: false, error: 'order_not_found' });
+      if (String(order.buyer_id || '') !== callerId) {
+        return res.status(403).json({ ok: false, error: 'not_your_order' });
+      }
+
+      const update = await fetch(`${url}/rest/v1/store_orders?id=eq.${orderId}`, {
+        method: 'PATCH',
+        headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({
+          support_status: 'open',
+          support_note: note,
+          support_resolution: null,
+          updated_at: new Date().toISOString(),
+        }),
+      });
+      if (!update.ok) return res.status(502).json({ ok: false, error: 'update_failed' });
+      return res.json({ ok: true, orderId, supportStatus: 'open' });
+    },
+  );
+
+  // --------------------------------------------- seller/admin resolves it
+  router.post(
+    '/store/orders/support/resolve',
+    requireAuth,
+    limiter,
+    async (req: Request, res: Response) => {
+      const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
+      const key = env('SUPABASE_SERVICE_ROLE_KEY');
+      if (!url || !key) {
+        return res.status(503).json({ ok: false, error: 'service_unavailable' });
+      }
+      const orderId = sanitizeId((req.body || {}).orderId);
+      const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+      const resolution = String((req.body || {}).resolution || '').trim().slice(0, 500);
+      if (!orderId || !callerId || !resolution) {
+        return res.status(400).json({ ok: false, error: 'missing_fields' });
+      }
+
+      const headers = { apikey: key, Authorization: `Bearer ${key}` };
+      const select = async (path: string) => {
+        const r = await fetch(`${url}/rest/v1/${path}`, { headers });
+        if (!r.ok) return null;
+        const rows = (await r.json().catch(() => [])) as Record<string, unknown>[];
+        return Array.isArray(rows) ? rows : null;
+      };
+      const found = await orderAndAuthorizeSeller(orderId, callerId, select);
+      if ('error' in found) {
+        const status = found.error === 'order_not_found' ? 404 : 403;
+        return res.status(status).json({ ok: false, error: found.error });
+      }
+
+      const update = await fetch(`${url}/rest/v1/store_orders?id=eq.${orderId}`, {
+        method: 'PATCH',
+        headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({
+          support_status: 'resolved',
+          support_resolution: resolution,
+          updated_at: new Date().toISOString(),
+        }),
+      });
+      if (!update.ok) return res.status(502).json({ ok: false, error: 'update_failed' });
+      return res.json({ ok: true, orderId, supportStatus: 'resolved' });
+    },
+  );
+
+  // ------------------------------------------- buyer expires a stuck order
+  // Student ne QR/link khola hi nahi, ya beech me chhod diya — order hamesha
+  // ke liye 'pending' na pada rahe. Buyer khud (seller ka intezaar kiye
+  // bina) isse cancel kar sakta hai, par SIRF jab genuinely purana ho ho
+  // gaya ho — server apni taraf se age dobara check karta hai, client ki
+  // baat par bharosa nahi karta.
+  router.post(
+    '/store/orders/expire',
+    requireAuth,
+    limiter,
+    async (req: Request, res: Response) => {
+      const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
+      const key = env('SUPABASE_SERVICE_ROLE_KEY');
+      if (!url || !key) {
+        return res.status(503).json({ ok: false, error: 'service_unavailable' });
+      }
+      const orderId = sanitizeId((req.body || {}).orderId);
+      const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+      if (!orderId || !callerId) {
+        return res.status(400).json({ ok: false, error: 'missing_order_or_user' });
+      }
+
+      const headers = { apikey: key, Authorization: `Bearer ${key}` };
+      const select = async (path: string) => {
+        const r = await fetch(`${url}/rest/v1/${path}`, { headers });
+        if (!r.ok) return null;
+        const rows = (await r.json().catch(() => [])) as Record<string, unknown>[];
+        return Array.isArray(rows) ? rows : null;
+      };
+      const orders = await select(
+        `store_orders?id=eq.${orderId}&select=id,buyer_id,status,created_at`,
+      );
+      const order = orders?.[0];
+      if (!order) return res.status(404).json({ ok: false, error: 'order_not_found' });
+      if (String(order.buyer_id || '') !== callerId) {
+        return res.status(403).json({ ok: false, error: 'not_your_order' });
+      }
+      if (order.status !== 'pending' && order.status !== 'created') {
+        return res.status(409).json({ ok: false, error: 'not_expirable', status: order.status });
+      }
+      const createdAt = Date.parse(String(order.created_at || ''));
+      const ageHours = Number.isFinite(createdAt) ? (Date.now() - createdAt) / 3_600_000 : Infinity;
+      if (ageHours < PENDING_ORDER_EXPIRY_HOURS) {
+        return res.status(409).json({ ok: false, error: 'not_old_enough', ageHours });
+      }
+
+      // Atomic — age check ke baad bhi (network delay ke beech) seller ka
+      // mark-paid ya webhook ka payment isi second aa sakta tha; ye guard
+      // banaata hai ki hum abhi-abhi paid hue order ko "cancel" na kar de.
+      const cas = await casUpdateOrder(url, headers, orderId, ['pending', 'created'], {
+        status: 'cancelled',
+        updated_at: new Date().toISOString(),
+      });
+      if (!cas.ok) {
+        const recheck = await select(`store_orders?id=eq.${orderId}&select=status`);
+        if (String(recheck?.[0]?.status || '') === 'cancelled') {
+          return res.json({ ok: true, orderId, status: 'cancelled' });
+        }
+        return res.status(409).json({
+          ok: false,
+          error: 'not_expirable',
+          status: String(recheck?.[0]?.status || 'unknown'),
         });
       }
       return res.json({ ok: true, orderId, status: 'cancelled' });

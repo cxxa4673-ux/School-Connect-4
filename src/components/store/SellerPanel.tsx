@@ -15,6 +15,8 @@ import {
   payoutSummary,
   ratingForItem,
   cancelOrder,
+  refundOrderLocal,
+  resolveOrderIssueLocal,
   saveDeviceOrders,
   savePayouts,
   sellerOrders,
@@ -119,6 +121,14 @@ export const SellerPanel: React.FC = () => {
   const myListed = useMemo(() => listedStoreItems(myBooks), [myBooks]);
   const myOrders = useMemo(() => sellerOrders(orders, sellerId), [orders, sellerId]);
   const pending = myOrders.filter((o) => o.status === 'pending' || o.status === 'created');
+  /** "Maine paisa diya, access nahi mila" jaisi complaints — resolve hone tak dikhti hain. */
+  const openIssues = myOrders.filter((o) => o.supportStatus === 'open');
+  /** Paid orders jinka refund process ho sakta hai (refunded ho chuke exclude). */
+  const refundable = myOrders.filter((o) => o.status === 'paid');
+  const [refundBusyId, setRefundBusyId] = useState<string | null>(null);
+  const [markPaidBusyId, setMarkPaidBusyId] = useState<string | null>(null);
+  const [cancelBusyId, setCancelBusyId] = useState<string | null>(null);
+  const [resolveDraft, setResolveDraft] = useState<Record<string, string>>({});
   const stats = useMemo(
     () => computeSellerStats(orders, reviews, sellerId),
     [orders, reviews, sellerId],
@@ -159,43 +169,137 @@ export const SellerPanel: React.FC = () => {
     );
   };
 
-  /** Offline/UPI payment aane par seller khud confirm karta hai. */
-  const markPaid = (order: StoreOrder) => {
-    const next = updateOrderStatus(orders, order.id, 'paid', now, { gateway: 'manual' });
-    setOrders(next);
-    // Device log + server endpoint. Cloud write server par hota hai, kyunki
-    // seller apne buyer ke order ko RLS ke through update nahi kar sakta; device
-    // log update hone se usi device par student ki list bhi turant badal jati hai.
-    saveDeviceOrders(next);
-    // Server route: /api/payments/store/orders/mark-paid (router '/api/payments'
-    // ke andar '/store/orders/mark-paid' hai) — yahi buyer-ko-access deta hai.
-    void fetch('/api/payments/store/orders/mark-paid', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ orderId: order.id, gateway: 'manual' }),
-    }).catch(() => undefined);
-    setNotice(`"${order.itemTitle}" ka payment mark ho gaya — student ko access mil gaya.`);
+  /**
+   * Offline/UPI payment aane par seller khud confirm karta hai.
+   *
+   * SECURITY/CORRECTNESS — pehle ye local list turant "paid" dikha deta tha
+   * aur server call ka jawab kabhi check hi nahi hota tha ("fire and forget",
+   * `.catch(() => undefined)` se error bhi chup-chaap nigal liya jaata tha).
+   * Matlab agar server ne reject kar diya (jaise order already
+   * refund/cancel ho chuka ho, ya koi race/network error) — seller ki screen
+   * "student ko access mil gaya" dikhati rehti, jabki asli DB row kabhi
+   * badla hi nahi aur student ko access mila hi nahi (RLS/status wahi purana
+   * hai). Ab pehle SERVER confirm karta hai, tabhi local list update hoti
+   * hai — jaisa refund/resolve pehle se karte hain.
+   */
+  const markPaid = async (order: StoreOrder) => {
+    setMarkPaidBusyId(order.id);
+    try {
+      const res = await fetch('/api/payments/store/orders/mark-paid', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id, gateway: 'manual' }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
+      if (!data.ok) {
+        setNotice(`Payment mark nahi ho paya: ${data.message || data.error || 'dobara try karo'}.`);
+        return;
+      }
+      const next = updateOrderStatus(orders, order.id, 'paid', now, { gateway: 'manual' });
+      setOrders(next);
+      // Device log — isi device par student ki list bhi turant badal jati hai.
+      saveDeviceOrders(next);
+      setNotice(`"${order.itemTitle}" ka payment mark ho gaya — student ko access mil gaya.`);
+    } catch {
+      setNotice('Payment mark karne ki request bhejne me dikkat aayi — dobara try karo.');
+    } finally {
+      setMarkPaidBusyId(null);
+    }
+  };
+
+  /**
+   * Refund: Razorpay ho to server gateway se asli paisa wapas karta hai;
+   * manual/UPI ke liye online API hi nahi hoti, isliye ye seller ka "maine
+   * paisa (UPI/cash) wapas kar diya" confirmation hai. Dono cases me access
+   * turant chala jaata hai (order.status !== 'paid').
+   */
+  const refundOrder = async (order: StoreOrder) => {
+    setRefundBusyId(order.id);
+    try {
+      const res = await fetch('/api/payments/store/orders/refund', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
+      if (!data.ok) {
+        setNotice(`Refund nahi ho paya: ${data.message || data.error || 'try again'}`);
+        return;
+      }
+      const next = refundOrderLocal(orders, order.id);
+      setOrders(next);
+      saveDeviceOrders(next);
+      setNotice(`"${order.itemTitle}" refund ho gaya — student ka access hat gaya.`);
+    } catch {
+      setNotice('Refund request bhejne me dikkat aayi — dobara try karo.');
+    } finally {
+      setRefundBusyId(null);
+    }
+  };
+
+  /** Buyer ki complaint resolve — seller apna jawab likhta hai. */
+  const resolveIssue = async (order: StoreOrder) => {
+    const resolution = (resolveDraft[order.id] || '').trim();
+    if (!resolution) {
+      setNotice('Pehle jawab likho, phir resolve karo.');
+      return;
+    }
+    try {
+      const res = await fetch('/api/payments/store/orders/support/resolve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id, resolution }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
+      if (!data.ok) {
+        setNotice(`Resolve nahi ho paya: ${data.message || data.error || 'try again'}`);
+        return;
+      }
+      const next = resolveOrderIssueLocal(orders, order.id, resolution);
+      setOrders(next);
+      saveDeviceOrders(next);
+      setResolveDraft((d) => ({ ...d, [order.id]: '' }));
+      setNotice(`"${order.itemTitle}" ka issue resolve kar diya — student ko dikh jayega.`);
+    } catch {
+      setNotice('Resolve bhejne me dikkat aayi — dobara try karo.');
+    }
   };
 
   /**
    * Paisa aaya hi nahi to order cancel — pending list saaf, aur student item
    * dobara kharid sakta hai (cancel ke baad "payment pending" ka pehra nahi
    * rehta). Paid order par ye button kabhi dikhta hi nahi.
+   *
+   * Yahan bhi wahi fix jo markPaid me — pehle server ka jawab kabhi check
+   * nahi hota tha, ab seedha "cancelled" tabhi dikhta hai jab server ne
+   * genuinely cancel kiya ho (e.g. koi race me order isi beech 'paid' ho
+   * chuka ho to server 409 dega, aur seller ko galat "cancel ho gaya" nahi
+   * dikhega).
    */
-  const cancelPending = (order: StoreOrder) => {
-    const next = cancelOrder(orders, order.id, now);
-    setOrders(next);
-    saveDeviceOrders(next);
-    // Cloud me bhi cancel — route: /api/payments/store/orders/cancel (router
-    // '/api/payments' ke andar). Device log pehle hi update ho chuka hai.
-    void fetch('/api/payments/store/orders/cancel', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ orderId: order.id }),
-    }).catch(() => undefined);
-    setNotice(
-      `"${order.itemTitle}" ka order cancel kar diya — student dobara kharid sakta hai.`,
-    );
+  const cancelPending = async (order: StoreOrder) => {
+    setCancelBusyId(order.id);
+    try {
+      const res = await fetch('/api/payments/store/orders/cancel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
+      if (!data.ok) {
+        setNotice(`Order cancel nahi ho paya: ${data.message || data.error || 'dobara try karo'}.`);
+        return;
+      }
+      const next = cancelOrder(orders, order.id, now);
+      setOrders(next);
+      saveDeviceOrders(next);
+      setNotice(
+        `"${order.itemTitle}" ka order cancel kar diya — student dobara kharid sakta hai.`,
+      );
+    } catch {
+      setNotice('Cancel request bhejne me dikkat aayi — dobara try karo.');
+    } finally {
+      setCancelBusyId(null);
+    }
   };
 
   return (
@@ -357,20 +461,103 @@ export const SellerPanel: React.FC = () => {
                 <span className="ml-auto flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => markPaid(o)}
-                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                    onClick={() => void markPaid(o)}
+                    disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
+                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Payment received
+                    {markPaidBusyId === o.id ? 'Mark ho raha…' : 'Payment received'}
                   </button>
                   <button
                     type="button"
-                    onClick={() => cancelPending(o)}
+                    onClick={() => void cancelPending(o)}
+                    disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
                     aria-label={`Cancel ${o.itemTitle}`}
-                    className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500/50 hover:text-red-300 text-[11px] font-semibold"
+                    className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500/50 hover:text-red-300 text-[11px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Cancel
+                    {cancelBusyId === o.id ? 'Cancel ho raha…' : 'Cancel'}
                   </button>
                 </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* Customer complaints — "paisa diya, access nahi mila" jaisi problems */}
+      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-red-300">
+          <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+          Customer complaints ({openIssues.length})
+        </h2>
+        {openIssues.length === 0 ? (
+          <p className="mt-2 text-[11px] text-slate-500">Koi open complaint nahi hai.</p>
+        ) : (
+          <ul className="mt-2 space-y-2">
+            {openIssues.map((o) => (
+              <li key={o.id} className="rounded-xl border border-red-500/30 bg-red-500/5 px-3 py-2">
+                <p className="text-xs text-slate-200">
+                  <span className="font-semibold">{o.buyerName || 'Student'}</span> — {o.itemTitle}
+                </p>
+                <p className="mt-1 text-[11px] text-slate-300">“{o.supportNote}”</p>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <input
+                    type="text"
+                    value={resolveDraft[o.id] || ''}
+                    onChange={(e) => setResolveDraft((d) => ({ ...d, [o.id]: e.target.value }))}
+                    placeholder="Apna jawab likho…"
+                    className="min-w-[180px] flex-1 rounded-lg border border-slate-700 bg-slate-950/60 px-2 py-1 text-[11px] text-slate-100 placeholder:text-slate-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => void resolveIssue(o)}
+                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                  >
+                    Resolve
+                  </button>
+                  {o.status === 'paid' && (
+                    <button
+                      type="button"
+                      onClick={() => void refundOrder(o)}
+                      disabled={refundBusyId === o.id}
+                      className="px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-[11px] font-semibold disabled:opacity-60"
+                    >
+                      Refund
+                    </button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* Refunds — paid order me kuch galat ho to seller yahan se refund kar sakta hai */}
+      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+          <BadgeIndianRupee className="w-3.5 h-3.5" aria-hidden="true" />
+          Refund karo ({refundable.length} paid order)
+        </h2>
+        {refundable.length === 0 ? (
+          <p className="mt-2 text-[11px] text-slate-500">Koi paid order nahi hai refund karne ke liye.</p>
+        ) : (
+          <ul className="mt-2 space-y-1.5">
+            {refundable.slice(0, 8).map((o) => (
+              <li
+                key={o.id}
+                className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
+              >
+                <span className="text-xs text-slate-200">{o.itemTitle}</span>
+                <span className="text-[11px] text-slate-400">
+                  {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} · {o.gateway}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void refundOrder(o)}
+                  disabled={refundBusyId === o.id}
+                  className="ml-auto px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-[11px] font-semibold disabled:opacity-60"
+                >
+                  {refundBusyId === o.id ? 'Refund ho raha…' : 'Refund'}
+                </button>
               </li>
             ))}
           </ul>
