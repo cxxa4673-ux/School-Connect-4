@@ -619,3 +619,179 @@ describe('POST /razorpay/verify — order server par paid karta hai', () => {
     }
   });
 });
+
+describe('POST /store/orders/upi-webhook — free direct-UPI auto-confirm', () => {
+  const realFetch = globalThis.fetch;
+  const WEBHOOK_SECRET = 'super-secret-token';
+
+  const startForWebhook = (secret: string) =>
+    new Promise<{ server: http.Server; base: string }>((resolve) => {
+      const app = express();
+      app.use(express.json());
+      app.use(
+        '/api/payments',
+        createPaymentRouter({
+          requireAuth: noopAuth,
+          limiter: noopLimiter,
+          env: (n) =>
+            n === 'UPI_WEBHOOK_SECRET'
+              ? secret
+              : n === 'SUPABASE_URL'
+                ? 'https://db.example'
+                : n === 'SUPABASE_SERVICE_ROLE_KEY'
+                  ? 'svc_key'
+                  : '',
+        }),
+      );
+      const server = app.listen(0, '127.0.0.1', () => {
+        const addr = server.address() as { port: number };
+        resolve({ server, base: `http://127.0.0.1:${addr.port}/api/payments` });
+      });
+    });
+
+  const stubCloud = (respond: (url: string, init?: { method?: string; body?: string }) => unknown) => {
+    const calls: { url: string; method?: string; body?: string }[] = [];
+    vi.stubGlobal('fetch', (input: unknown, init?: { method?: string; body?: string }) => {
+      const url = String(input);
+      if (!url.includes('db.example')) {
+        return (realFetch as unknown as typeof fetch)(input as never, init as never);
+      }
+      calls.push({ url, method: init?.method, body: init?.body });
+      return Promise.resolve(respond(url, init) as never);
+    });
+    return calls;
+  };
+
+  const postWithSecret = async (url: string, body: unknown, secret?: string) => {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(secret ? { 'x-upi-webhook-secret': secret } : {}),
+      },
+      body: JSON.stringify(body),
+    });
+    return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+  };
+
+  it('secret configure na hone par route hamesha 404 deta hai (safe default)', async () => {
+    const { server, base } = await startForWebhook('');
+    try {
+      const res = await postWithSecret(`${base}/store/orders/upi-webhook`, { amountPaise: 10000 }, 'anything');
+      expect(res.status).toBe(404);
+      expect(res.body.error).toBe('not_enabled');
+    } finally {
+      server.close();
+    }
+  });
+
+  it('galat secret 401 deta hai, koi order chhua nahi jata', async () => {
+    const calls = stubCloud(() => ({ ok: true, status: 200, json: async () => [] }));
+    const { server, base } = await startForWebhook(WEBHOOK_SECRET);
+    try {
+      const res = await postWithSecret(
+        `${base}/store/orders/upi-webhook`,
+        { amountPaise: 10000 },
+        'wrong-secret',
+      );
+      expect(res.status).toBe(401);
+      expect(calls.length).toBe(0);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('sahi secret + note match: order paid ho jata hai', async () => {
+    const calls = stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (url.includes('gateway_order_id=eq.SC-req_1')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{ id: 'ord-upi-1', amount_paise: 49900, created_at: '2026-01-01T00:00:00Z' }],
+        };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startForWebhook(WEBHOOK_SECRET);
+    try {
+      const res = await postWithSecret(
+        `${base}/store/orders/upi-webhook`,
+        { amountPaise: 49900, note: 'SC-req_1' },
+        WEBHOOK_SECRET,
+      );
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe('paid');
+      expect(res.body.orderId).toBe('ord-upi-1');
+      const patch = calls.find((c) => c.method === 'PATCH');
+      expect(patch).toBeTruthy();
+      expect(JSON.parse(String(patch!.body)).status).toBe('paid');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('note na mile to amount se fallback match hota hai', async () => {
+    const calls = stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (url.includes('gateway_order_id=eq.')) return { ok: true, status: 200, json: async () => [] };
+      if (url.includes('amount_paise=eq.29900')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{ id: 'ord-upi-2', amount_paise: 29900, created_at: '2026-01-01T00:00:00Z' }],
+        };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startForWebhook(WEBHOOK_SECRET);
+    try {
+      const res = await postWithSecret(
+        `${base}/store/orders/upi-webhook`,
+        { amountPaise: 29900 },
+        WEBHOOK_SECRET,
+      );
+      expect(res.status).toBe(200);
+      expect(res.body.orderId).toBe('ord-upi-2');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(true);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('koi matching pending order na ho to 404, kuch bhi PATCH nahi hota', async () => {
+    const calls = stubCloud(() => ({ ok: true, status: 200, json: async () => [] }));
+    const { server, base } = await startForWebhook(WEBHOOK_SECRET);
+    try {
+      const res = await postWithSecret(
+        `${base}/store/orders/upi-webhook`,
+        { amountPaise: 12300 },
+        WEBHOOK_SECRET,
+      );
+      expect(res.status).toBe(404);
+      expect(res.body.error).toBe('no_matching_order');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('invalid amount 400 deta hai', async () => {
+    const { server, base } = await startForWebhook(WEBHOOK_SECRET);
+    try {
+      const res = await postWithSecret(
+        `${base}/store/orders/upi-webhook`,
+        { amountPaise: 0 },
+        WEBHOOK_SECRET,
+      );
+      expect(res.status).toBe(400);
+      expect(res.body.error).toBe('invalid_amount');
+    } finally {
+      server.close();
+    }
+  });
+});

@@ -88,14 +88,20 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
   // ya "seller se contact" wala manual flow. Koi secret yahan se nahi jata.
   router.get('/status', (_req: Request, res: Response) => {
     const razorpay = razorpayCreds(env);
+    const upiVpa = (env('UPI_VPA') || env('VITE_UPI_VPA') || '').trim();
     res.json({
       ok: true,
-      active: razorpay ? 'razorpay' : 'manual',
+      active: upiVpa ? 'upi' : razorpay ? 'razorpay' : 'manual',
       gateways: [
         {
           id: 'manual',
           label: 'Offline / manual settlement',
           configured: true,
+        },
+        {
+          id: 'upi',
+          label: 'Direct UPI (0% fee)',
+          configured: Boolean(upiVpa),
         },
         {
           id: 'razorpay',
@@ -490,6 +496,101 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
           error: 'update_failed',
           message: `Cloud save accept nahi hua (HTTP ${update.status}) — dobara try karo.`,
         });
+      }
+      return res.json({ ok: true, orderId, status: 'paid' });
+    },
+  );
+
+  // --------------------------------------------- direct UPI auto-confirm
+  // Free (0% fee) UPI settlement: paisa seedha seller/platform ke bank
+  // account me jaata hai (koi aggregator beech me nahi), isliye koi
+  // `verifyPayment` signature wapas nahi aata jaisa Razorpay deta hai.
+  //
+  // Ye endpoint isliye hai taaki aap chaaho to ek FREE phone automation app
+  // (MacroDroid / Automate / Tasker) se apne UPI payment-in notification ko
+  // pakad kar order khud-ba-khud 'paid' kar sako — seller ko har baar
+  // manually "Payment received" click nahi karna padta.
+  //
+  // Auth session ke bajaye ek shared secret (`UPI_WEBHOOK_SECRET`) se check
+  // hota hai kyunki automation app user session le kar login nahi kar sakta.
+  // Secret set na ho to ye route hamesha band rehta hai (404) — safe default.
+  router.post(
+    '/store/orders/upi-webhook',
+    limiter,
+    async (req: Request, res: Response) => {
+      const secret = env('UPI_WEBHOOK_SECRET');
+      if (!secret) {
+        return res.status(404).json({ ok: false, error: 'not_enabled' });
+      }
+      const given = String(req.header('x-upi-webhook-secret') || (req.body || {}).secret || '');
+      // Timing-safe compare — random secret hone ke bawajood string `===`
+      // se chhota timing leak ho sakta hai.
+      const a = Buffer.from(given);
+      const b = Buffer.from(secret);
+      const authorized = a.length === b.length && crypto.timingSafeEqual(a, b);
+      if (!authorized) {
+        return res.status(401).json({ ok: false, error: 'bad_secret' });
+      }
+
+      const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
+      const key = env('SUPABASE_SERVICE_ROLE_KEY');
+      if (!url || !key) {
+        return res.status(503).json({ ok: false, error: 'service_unavailable' });
+      }
+
+      const body = (req.body || {}) as Record<string, unknown>;
+      const amountPaise = sanitizeAmount(body.amountPaise);
+      const note = sanitizeId(body.note || body.orderId, 60); // e.g. "SC-req_..."
+      if (amountPaise === null || amountPaise <= 0) {
+        return res.status(400).json({ ok: false, error: 'invalid_amount' });
+      }
+
+      const headers = { apikey: key, Authorization: `Bearer ${key}` };
+      const select = async (path: string) => {
+        const r = await fetch(`${url}/rest/v1/${path}`, { headers });
+        if (!r.ok) return null;
+        const rows = (await r.json().catch(() => [])) as Record<string, unknown>[];
+        return Array.isArray(rows) ? rows : null;
+      };
+
+      // 1) Note/ref se exact match try karo (jab automation app usse nikaal
+      //    paaye — kuch UPI apps SMS me custom note nahi bhejte, isliye best
+      //    effort hai).
+      let candidates: Record<string, unknown>[] | null = null;
+      if (note) {
+        candidates = await select(
+          `store_orders?gateway=eq.upi&status=in.(pending,created)&gateway_order_id=eq.${note}&select=id,amount_paise,created_at&order=created_at.asc&limit=1`,
+        );
+      }
+      // 2) Fallback: sirf amount se match — sabse purana pending UPI order
+      //    jiska amount bilkul same ho (isliye alag orders ke liye thode
+      //    alag paise ka amount rakhna helpful hai, jaisa chhoti dukaanein
+      //    real me karti hain).
+      if (!candidates || candidates.length === 0) {
+        candidates = await select(
+          `store_orders?gateway=eq.upi&status=in.(pending,created)&amount_paise=eq.${amountPaise}&select=id,amount_paise,created_at&order=created_at.asc&limit=1`,
+        );
+      }
+      const match = candidates?.[0];
+      if (!match) {
+        return res.status(404).json({ ok: false, error: 'no_matching_order' });
+      }
+      const orderId = sanitizeId(match.id);
+
+      const update = await fetch(
+        `${url}/rest/v1/store_orders?id=eq.${orderId}`,
+        {
+          method: 'PATCH',
+          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            status: 'paid',
+            gateway_payment_id: `upi_webhook_${Date.now()}`,
+            updated_at: new Date().toISOString(),
+          }),
+        },
+      );
+      if (!update.ok) {
+        return res.status(502).json({ ok: false, error: 'update_failed' });
       }
       return res.json({ ok: true, orderId, status: 'paid' });
     },

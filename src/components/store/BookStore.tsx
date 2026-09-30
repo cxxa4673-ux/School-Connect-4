@@ -38,6 +38,7 @@ import {
   type StoreOrder,
   type StoreReview,
 } from '../../types.store';
+import { buildUpiCheckoutFromNote } from '../../services/payments/adapters/upi';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import {
   BookOpen,
@@ -169,6 +170,10 @@ export const BookStore: React.FC = () => {
         } else {
           commitOrders([...orders, order]);
         }
+      } else if (checkout && String(checkout.provider) === 'upi') {
+        // Direct UPI (0% fee) — QR/link neeche modal me dikhega (activeOrderFor).
+        commitOrders([...orders, order]);
+        setNotice(`QR scan karke pay karo "${item.title}" ke liye — neeche checkout box me.`);
       } else {
         const next = [...orders, order];
         commitOrders(next);
@@ -266,6 +271,24 @@ export const BookStore: React.FC = () => {
 
   const activeOrderFor = (item: StoreItem) =>
     ownedIds.includes(item.id) ? null : pendingOrderFor(orders, item.id);
+
+  /**
+   * Pending UPI order ka QR/link dobara bana do (secret kuch bhi nahi —
+   * VPA public hi hota hai, isliye reload ke baad bhi state khone ka dar
+   * nahi). `order.gatewayOrderId` hamesha wahi note hai jo checkout ke waqt
+   * bana tha, to link bilkul same rehta hai.
+   */
+  const upiVpa = String(import.meta.env.VITE_UPI_VPA || '').trim();
+  const upiPayeeName = String(import.meta.env.VITE_UPI_PAYEE_NAME || 'School Connect').trim();
+  const upiCheckoutFor = (order: StoreOrder | null | undefined) => {
+    if (!order || order.gateway !== 'upi' || !order.gatewayOrderId || !upiVpa) return null;
+    return buildUpiCheckoutFromNote({
+      vpa: upiVpa,
+      payeeName: upiPayeeName,
+      amountPaise: order.amountPaise,
+      note: order.gatewayOrderId,
+    });
+  };
 
   /**
    * Aakhri order cancel hua tha? (seller ne payment na aane par cancel kiya)
@@ -740,10 +763,50 @@ export const BookStore: React.FC = () => {
                   </>
                 ) : activeOrderFor(openItem) ? (
                   // Dobara order na ho — pehle wala pending hi rehne do.
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-200 text-[11px] font-bold">
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                    Payment pending — seller confirm karega
-                  </span>
+                  (() => {
+                    const pending = activeOrderFor(openItem);
+                    const upi = upiCheckoutFor(pending);
+                    if (upi) {
+                      return (
+                        <div className="w-full rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
+                          <p className="flex items-center gap-1.5 text-[11px] font-bold text-amber-200">
+                            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                            UPI se ₹{upi.amount} pay karo — QR scan karo ya UPI app kholo
+                          </p>
+                          <div className="mt-2 flex items-center gap-3">
+                            <img
+                              src={upi.qrImage}
+                              alt="UPI QR code"
+                              className="h-28 w-28 rounded-lg border border-slate-700 bg-white p-1"
+                            />
+                            <div className="flex flex-col gap-1.5">
+                              <a
+                                href={upi.link}
+                                className="inline-flex items-center justify-center rounded-lg bg-amber-600 hover:bg-amber-500 px-3 py-1.5 text-[11px] font-bold text-white"
+                              >
+                                UPI app me kholo
+                              </a>
+                              <p className="text-[10px] text-slate-400">
+                                UPI ID: <span className="text-slate-200">{upi.vpa}</span>
+                              </p>
+                              <p className="text-[10px] text-slate-400">
+                                Note likho: <span className="text-slate-200">{upi.note}</span>
+                              </p>
+                              <p className="text-[10px] text-slate-500">
+                                Pay karne ke baad automatically ya seller ke confirm karne par access mil jayega.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    }
+                    return (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-200 text-[11px] font-bold">
+                        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                        Payment pending — seller confirm karega
+                      </span>
+                    );
+                  })()
                 ) : (
                   <>
                     {cancelledOrderForItem(openItem) && (
