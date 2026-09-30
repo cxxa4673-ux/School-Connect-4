@@ -698,6 +698,19 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
   // Har naye route ko yahi "seller is order ka malik hai?" check chahiye —
   // ek jagah rakha taaki mark-paid/cancel wala hubahu logic dobara na likhna
   // pade. Service-role read hai, RLS yahan lagu nahi hoti.
+  //
+  // SECURITY — pehle ye pehle `order.seller_id` par bharosa karta tha (order
+  // insert waqt buyer ke browser se aata hai), aur sirf jab wo match na kare
+  // tab item ka asli `author_id` check hota tha. Matlab agar order.seller_id
+  // kabhi galat set ho jaaye (20260930120000 dekho — pehle koi bhi apne order
+  // par khud ka id seller_id likh sakta tha), to ye function usi galat value
+  // par bharosa karke attacker ko "asli seller" maan leta.
+  //
+  // Ab ulta: agar item abhi bhi maujood hai, uska LIVE author_id/seller_id
+  // hi faisla karta hai (chahe order.seller_id kuch bhi ho) — isse purani
+  // (already-poisoned) rows bhi is check se aage safe rehti hain. `order.
+  // seller_id` sirf tab bachaata hai jab item hi delete ho chuka ho (tab kuch
+  // aur pata karne ka zariya nahi bacha).
   const orderAndAuthorizeSeller = async (
     orderId: string,
     callerId: string,
@@ -708,15 +721,20 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
     );
     const order = orders?.[0];
     if (!order) return { error: 'order_not_found' };
-    if (String(order.seller_id || '') !== callerId) {
-      const items = await select(
-        `marketplace_items?id=eq.${sanitizeId(order.item_id)}&select=id,author_id`,
-      );
-      const authorId = String(items?.[0]?.author_id || '');
-      if (authorId !== callerId) return { error: 'not_your_book' };
+    const items = await select(
+      `marketplace_items?id=eq.${sanitizeId(order.item_id)}&select=id,author_id,seller_id`,
+    );
+    const item = items?.[0];
+    if (item) {
+      const trueSeller =
+        String(item.author_id || '').trim() || String(item.seller_id || '').trim() || 'school-connect';
+      if (trueSeller !== callerId) return { error: 'not_your_book' };
+    } else if (String(order.seller_id || '') !== callerId) {
+      return { error: 'not_your_book' };
     }
     return { order };
   };
+
 
   /**
    * Atomic compare-and-swap: PATCH sirf tab chalta hai jab order ABHI BHI

@@ -93,16 +93,40 @@ describe('Book Store loop: le lo → bika → padho', () => {
     cleanup();
 
     // 2) Teacher apne panel me wahi order dekhta hai aur payment confirm karta hai.
-    state.currentUser = { ...state.currentUser, id: 'tea-1', name: 'Ravi Sir', role: 'teacher' };
-    render(<SellerPanel />);
-    // Order pending list me + apni books me — dono jagah wahi title.
-    expect(screen.getAllByText('Organic Chemistry Deep Dive').length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole('button', { name: 'Payment received' }));
-    await waitFor(() =>
-      expect(JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]')[0].status).toBe(
-        'paid',
-      ),
-    );
+    //
+    // "Payment received" ab local list ko turant paid nahi maan leta — server
+    // (asli source-of-truth) se PEHLE confirm leta hai, tabhi local badalta
+    // hai. Isliye yahan wahi shape ka fake "ok" jawab dena zaroori hai, warna
+    // panel real network par fetch chhod deta aur test hang/timeout ho jata.
+    const orderId = JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]')[0].id;
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.includes('/store/orders/mark-paid')) {
+        return new Response(
+          JSON.stringify({ ok: true, orderId, status: 'paid' }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      // /api/payments/status, fetchOrders/Reviews/Payouts (cloud sync) — panel
+      // already RUNS OFFLINE gracefully on a rejected/failed fetch (local
+      // storage stays the source of truth), so a simple reject is realistic
+      // and keeps this test focused on the mark-paid contract above.
+      throw new Error('offline (test)');
+    });
+    try {
+      state.currentUser = { ...state.currentUser, id: 'tea-1', name: 'Ravi Sir', role: 'teacher' };
+      render(<SellerPanel />);
+      // Order pending list me + apni books me — dono jagah wahi title.
+      expect(screen.getAllByText('Organic Chemistry Deep Dive').length).toBeGreaterThan(0);
+      fireEvent.click(screen.getByRole('button', { name: 'Payment received' }));
+      await waitFor(() =>
+        expect(JSON.parse(localStorage.getItem('sc_store_orders_v1_all') || '[]')[0].status).toBe(
+          'paid',
+        ),
+      );
+    } finally {
+      fetchSpy.mockRestore();
+    }
     cleanup();
 
     // 3) Student ki taraf: order paid ho gaya → Store usko apna batata hai...

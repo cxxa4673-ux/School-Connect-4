@@ -113,6 +113,10 @@ for (let pass = 0; pass < 2; pass++)
   await db.exec(sqlFile('20260930100000_store_payout_double_claim_guard.sql'));
 for (let pass = 0; pass < 2; pass++)
   await db.exec(sqlFile('20260930110000_store_order_status_transition_locked.sql'));
+for (let pass = 0; pass < 2; pass++)
+  await db.exec(sqlFile('20260930120000_store_order_seller_identity_locked.sql'));
+for (let pass = 0; pass < 2; pass++)
+  await db.exec(sqlFile('20260930130000_store_payout_insert_status_locked.sql'));
 console.log('PASS: store migrations apply twice (idempotent), real PostgreSQL engine');
 
 // Every column the app writes (WRITABLE_COLUMNS in src/services/dataService.ts).
@@ -205,6 +209,45 @@ await asOwner();
 await db.query(`DELETE FROM store_orders WHERE id='o_honest'`);
 console.log('PASS: order amount = listed price, and fee + earning = amount (041)');
 
+// ---------------------------------------------------------------------------
+// 2a-tris. …and the EARNING must go to the item's real owner, not to whoever
+// the buyer decides to type into `seller_id` (20260930120000).
+//
+// 041 pinned amount/fee/split to the item's listed price, but nothing pinned
+// WHO the earning belongs to. Before this fix, a student could insert his own
+// pending order for the TEACHER's paid book with `seller_id = himself`
+// (everything else honest and 041-compliant), then either (a) call
+// `/store/orders/mark-paid` himself — the old `orderAndAuthorizeSeller`
+// trusted `order.seller_id`, which he'd set to his own id, so it happily
+// treated him as "the seller" and paid HIMSELF for a book he never bought —
+// free access AND a fake payout-eligible earning that was never TEACHER's to
+// begin with — or (b) actually pay via Razorpay and still walk away with the
+// real seller's cut, since `/razorpay/verify` never re-derives seller_id at
+// all. This is why the check belongs in the INSERT policy itself, not just
+// in the settlement routes.
+// ---------------------------------------------------------------------------
+await asUser(STUDENT); // previous section ended as asOwner() (service_role bypasses RLS)
+assert.ok(
+  await denied(
+    `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, platform_fee_paise, seller_earning_paise, status)
+     VALUES ('o_steal', 'itm_paid', '${STUDENT}', '${STUDENT}', 29900, 4485, 25415, 'pending')`
+  ),
+  'buyer redirected a paid book\'s earning to himself via a spoofed seller_id'
+);
+assert.ok(
+  await denied(
+    `INSERT INTO store_orders (id, item_id, buyer_id, seller_id, amount_paise, platform_fee_paise, seller_earning_paise, status)
+     VALUES ('o_steal2', 'itm_paid', '${STUDENT}', '${OUTSIDER}', 29900, 4485, 25415, 'pending')`
+  ),
+  'buyer redirected a paid book\'s earning to an accomplice via a spoofed seller_id'
+);
+// The honest seller_id (the item's real author_id) still works.
+await db.query(orderSql('o_honest_seller', 'itm_paid', 29900, 4485, 25415));
+await asOwner();
+await db.query(`DELETE FROM store_orders WHERE id='o_honest_seller'`);
+await asUser(STUDENT);
+console.log("PASS: an order's earning can only go to the item's real author/seller (20260930120000)");
+
 // 2a-bis. The commission percentage lives in TWO places — TS and SQL. If they
 //         drift, every real purchase starts failing the insert policy.
 const feePctSql = Number(
@@ -287,6 +330,24 @@ assert.ok(
   ),
   'seller claimed a payout larger than his earnings'
 );
+// ---------------------------------------------------------------------------
+// 3a-quad. …and a payout can never be born 'paid' (20260930130000). UPDATE on
+// store_payouts is fully revoked for `authenticated` (038), so INSERT is the
+// only moment the client ever controls `status` — without this check a
+// seller could self-declare a payout already 'paid' the instant he creates
+// it, permanently skipping the platform's real settlement step. (Checked
+// here, before the cap below gets consumed by p_ok, so this fails on the
+// status check itself — not just because the cap ran out.)
+// ---------------------------------------------------------------------------
+assert.ok(
+  await denied(
+    `INSERT INTO store_payouts (id, seller_id, amount_paise, status)
+     VALUES ('p_fakepaid', '${TEACHER}', 1, 'paid')`
+  ),
+  'seller inserted a payout that was already "paid" from birth'
+);
+console.log('PASS: a new payout can only ever start out pending (20260930130000)');
+
 await db.query(
   `INSERT INTO store_payouts (id, seller_id, amount_paise, status)
    VALUES ('p_ok', '${TEACHER}', 26910, 'pending')`
@@ -464,6 +525,6 @@ assert.equal((await db.query(`SELECT 1 FROM exam_options WHERE id='JEE Main'`)).
 console.log('PASS: only institution_admin may write exam_options/class_options');
 
 console.log(
-  '\nPASS: supabase/migrations/034,035,036,038,040,041,20260930100000,20260930110000 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
+  '\nPASS: supabase/migrations/034,035,036,038,040,041,20260930100000,20260930110000,20260930120000,20260930130000 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
 );
 await db.close();

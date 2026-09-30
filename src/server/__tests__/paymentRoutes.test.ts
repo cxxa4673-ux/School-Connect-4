@@ -340,6 +340,38 @@ describe('POST /store/orders/cancel', () => {
     }
   });
 
+  // SECURITY REGRESSION — order.seller_id ek self-declared field hai (buyer
+  // ke insert se aata hai; 20260930120000 se pehle iska item ke asli owner se
+  // koi cross-check bhi nahi tha). Yahan order row khud kehti hai
+  // seller_id='tea-1' (attacker ne apne order me yahi likh diya), par item ka
+  // ASLI author 'tea-9' hai. Purana code sirf `order.seller_id === callerId`
+  // dekh kar "tea-1 hi seller hai" maan leta — matlab attacker apni hi
+  // book-chori ko khud "mark paid" karke bina paise ke access + fake earning
+  // le sakta tha. Naya code hamesha item ka LIVE author_id/seller_id dekhta
+  // hai (order.seller_id par bharosa nahi karta jab tak item hi delete na ho
+  // chuka ho), isliye ye ab bhi 403 dega — order.seller_id kuch bhi bole.
+  it('order.seller_id khud attacker ne apna id likha ho tab bhi — item ka ASLI author hi seller mana jata hai', async () => {
+    const calls = stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 200, json: async () => ([{ id: 'o1', status: 'ok' }]) };
+      if (url.includes('marketplace_items')) {
+        return { ok: true, status: 200, json: async () => [{ id: 'bk-1', author_id: 'tea-9', seller_id: 'tea-9' }] };
+      }
+      // Order row khud "seller_id: tea-1" bolti hai — bilkul waisa jaisa
+      // attacker apne pending order insert me khud likh sakta tha.
+      return orderRow({ seller_id: 'tea-1' });
+    });
+    const { server, base } = await startAsSeller('tea-1', (() => undefined) as never);
+    try {
+      const res = await post(`${base}/store/orders/mark-paid`, { orderId: 'o1' });
+      expect(res.status).toBe(403);
+      expect(res.body.error).toBe('not_your_book');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
   // RACE — CAS filter (status=in.(pending,created)) 0 rows deta hai (buyer ne
   // isi second /mark-paid maar diya, order ab 'paid' hai). Recheck 'paid'
   // dikhata hai, to cancel 409 deta hai (order cancel NAHI hua — paid order
