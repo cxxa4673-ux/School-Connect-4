@@ -135,6 +135,19 @@ describe('parseBulkImport — CSV mode', () => {
     expect(items[0].options[items[0].correctOptionIndex]).toBe('gamma');
   });
 
+  /**
+   * The JSON path already carried `formulaUsed` / `keyConcept`; the CSV path
+   * never read them, so a spreadsheet import silently dropped two fields the
+   * edit UI then showed blank — with no error to explain why.
+   */
+  it('reads formula and key-concept columns from a CSV', () => {
+    const header = 'questionText,optionA,optionB,answer,examType,subject,chapter,formula,keyConcept';
+    const row = '"Find v","10","20",A,JEE Main,Physics,Kinematics,"v = u + at","Uniform acceleration"';
+    const { items, errors } = parseBulkImport([header, row].join('\n'));
+    expect(errors).toEqual([]);
+    expect(items[0]).toMatchObject({ formulaUsed: 'v = u + at', keyConcept: 'Uniform acceleration' });
+  });
+
   it('rejects a header without the required columns and a header-only paste', () => {
     expect(parseBulkImport('foo,bar\n1,2').errors[0]).toContain('Header me');
     expect(parseBulkImport(HEADER).errors[0]).toContain('header + kam se kam 1 question');

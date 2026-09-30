@@ -653,6 +653,11 @@ export function parseBulkImport(raw: string): ParsedImport {
   const iDiff = idxOf('difficulty', 'level');
   const iExp = idxOf('explanation', 'solution');
   const iTags = idxOf('tags');
+  // A detailed PYQ solution routinely names the formula and the concept; the
+  // JSON path already carried both, so the CSV path has to as well or a
+  // spreadsheet import silently drops two columns the edit UI then shows blank.
+  const iFormula = idxOf('formula', 'formulaused');
+  const iConcept = idxOf('keyconcept', 'concept');
   const iFig = idxOf('figure', 'figureurl', 'image', 'imageurl', 'diagram', 'img');
   const iId = idxOf('id');
   const optionCols = ['a', 'b', 'c', 'd', 'e'].map((letter, k) =>
@@ -689,6 +694,8 @@ export function parseBulkImport(raw: string): ParsedImport {
         difficulty: grab(iDiff),
         explanation: grab(iExp),
         tags: grab(iTags),
+        formulaUsed: grab(iFormula),
+        keyConcept: grab(iConcept),
         figureUrl: grab(iFig),
       },
       `Row ${l + 1}`,

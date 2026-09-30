@@ -137,3 +137,49 @@ upar) — aur wahan pahunchne ke liye email allow-list chahiye.
 * Destructive routes: scope + confirm zaroori, default reversible.
 * Rate limit `institutionLimiter` (60s / 30 req) sab platform-content routes par.
 * Figure URL sirf http(s).
+
+---
+
+## 7. Pura archive ek baar me (15k questions wala rasta)
+
+Ek-ek shift ki CSV haath se banane ki zaroorat nahi. Jo bhi PYQ archive aapke
+paas licensed hai, use importer se guzaar dijiye:
+
+```bash
+npm run import:pyq -- --source /path/to/archive --paper-pattern jee-main-75 --csv
+```
+
+Output `build/pyq-import/` me jata hai (git-ignored):
+
+* `jee-main_2025-jan-22-shift-1.json` — **ek file per shift**, seedha Admin →
+  Question Bank → Bulk import me paste/upload karne layak.
+* wahi file `.csv` me bhi, agar `--csv` diya ho.
+* `coverage.md` — year → shift table: kitne questions, kitno me solution, kitne
+  numerical, kitne figure-based, kitno ka chapter abhi baaki hai.
+* `rejected.json` — har chhoda hua question, wajah ke saath.
+
+Zaroori options:
+
+| Option | Kab chahiye |
+|---|---|
+| `--paper-pattern jee-main-75` | Archive me subject/type column nahi hai, par file ek poora 75-Q NTA paper hai (2021+). `jee-main-90` = 2020–21 style. |
+| `--asset-base URL` | Source me image paths relative hain (`assets/q12.png`). Iske bina figure `not exported` mark ho jata hai — kabhi toota hua path student tak nahi jata. |
+| `--strip-option-letters` | Options me `"(a) Bulk modulus"` jaisa letter prefix ghusa hua hai. Default OFF hai kyunki `"(A) and (B) only"` asli option text hai. |
+| `--chunk 150` | Bahut bada paper — upload ko chhote hisso me tod dega. |
+| `--require-solution` | Bina solution wale questions bank me nahi chahiye. |
+
+Do baatein jo isse safe banati hain:
+
+1. **Id wahi stable hash hai jo server banata hai** (`stableQuestionId` in
+   `src/server/platformContent.ts`). Sudhri hui archive dobara import karoge to
+   rows **update** hongi — paper duplicate nahi hoga.
+2. **Jis question ki key nahi padhi gayi, wo reject hota hai** — kabhi chupchap
+   "option A" nahi banta. 15,000 rows par yahi farq ek bharosemand bank aur
+   galat keys se bhare bank ke beech hai.
+
+Load karne ke baad: Test Composer → **PYQ paper auto-build** (section 4) se har
+shift ka attemptable paper ban jayega.
+
+> Licence: kaunsa archive istemal kiya ja sakta hai aur kaunsa nahi, uska
+> audit `docs/JEE_PYQ_INVENTORY.md` section 5 me hai. Bina licence wala
+> dataset import mat karo.

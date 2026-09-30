@@ -34,6 +34,10 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
+// Shared with scripts/import-pyq-archive.mjs so the two ingest paths can never
+// drift into cleaning source markup differently.
+import { HTML_TAG_RE, stripTags, collapseWs } from './lib/pyq-normalize.mjs';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 
@@ -202,17 +206,8 @@ const PATCH_TAGS = {
 
 // --------------------------------------------------------------------------- helpers
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-// Only strip things that really look like HTML tags (known tag name + optional
-// attributes). A bare `<` in maths such as `$x<1 \\ a^2$` must survive.
-const HTML_TAG_RE =
-  /<\/?(?:p|div|span|b|i|u|s|strong|em|br|hr|sub|sup|img|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|a|font|center|small|big|code|pre|h[1-6]|svg|g|path|line|circle|ellipse|rect|polygon|polyline|text|tspan|defs|marker|style)(?:\s+[a-zA-Z_:-]+(?:=(?:"[^"]*"|'[^']*'|[^\s"'<>]+))?)*\s*\/?>/gi;
-const stripTags = (s) => s.replace(HTML_TAG_RE, '');
-const collapseWs = (s) =>
-  s
-    .replace(/\r\n?/g, '\n')
-    .replace(/[ \t]+\n/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+// HTML_TAG_RE / stripTags / collapseWs now live in scripts/lib/pyq-normalize.mjs.
+void HTML_TAG_RE;
 
 /**
  * Convert source Markdown/HTML into text the School-Connect RichText renderer
