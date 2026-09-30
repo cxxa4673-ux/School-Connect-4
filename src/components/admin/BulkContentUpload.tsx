@@ -14,7 +14,10 @@ import { displayError } from '../../lib/userFacingError';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const MATERIAL_TYPES: ResourceItem['contentType'][] = ['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set'];
-const MAX_FILE_BYTES = 4 * 1024 * 1024;
+// A full PYQ paper set with worked solutions is a few MB of text; 4 MB used to
+// reject perfectly normal uploads. Parsing stays client-side, so this is a
+// browser-memory bound, not a server one.
+const MAX_FILE_BYTES = 16 * 1024 * 1024;
 
 function download(name: string, content: string, type = 'text/plain') {
   try {
@@ -65,7 +68,7 @@ export const BulkContentUpload: React.FC = () => {
   const readFile = (file: File): Promise<string> =>
     new Promise((resolve, reject) => {
       if (file.size > MAX_FILE_BYTES) {
-        reject(new Error('File is larger than 4 MB — split it into smaller sheets.'));
+        reject(new Error('File is larger than 16 MB — split it into smaller sheets.'));
         return;
       }
       const reader = new FileReader();

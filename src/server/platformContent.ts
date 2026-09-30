@@ -13,6 +13,7 @@
  * Money is deliberately OUT of scope: no price tiering is enforced anywhere.
  * Items keep their `price` text for later, but nothing here gates on it.
  */
+import { createHash } from 'node:crypto';
 import type { Express, Request } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -42,103 +43,292 @@ export function registerPlatformContent(
 
   /* ── Question bank ─────────────────────────────────────────────────────── */
 
-  // GET — the whole bank, newest first (admin manages it; filters optional).
-  // RESILIENT: older deploys may not have deleted_at/author_id columns yet (migration not applied).
-  // We try strict select first, then fall back to minimal columns so UI never shows "Bank load nahi hua".
+  /**
+   * Hard ceilings. A PYQ bank is ~15,000 rows of LaTeX + worked solutions, so
+   * the old caps (2 000-char question, 4 000-char explanation) silently TRUNCATED
+   * real content. These are generous enough for a full JEE solution and still
+   * bounded so a single request can never blow the 10 MB body limit.
+   */
+  const Q_LIMITS = {
+    text: 8000,
+    option: 2000,
+    explanation: 20000,
+    shift: 120,
+    tag: 60,
+    tags: 24,
+    options: 6,
+  } as const;
+  /** One request may carry at most this many questions (client chunks for us). */
+  const MAX_BULK_ITEMS = 500;
+  /** A list page may never be unbounded — the admin UI pages through instead. */
+  const MAX_PAGE = 200;
+
+  const CANON_TYPES = new Set(['single_correct', 'numerical', 'assertion_reason']);
+  /**
+   * The old route hard-coded `'mcq'`, which is NOT one of the three shapes the
+   * app understands (`src/types.ts`) — every imported numerical question lost
+   * its answer and rendered as a broken MCQ. Normalise instead.
+   */
+  const normalizeQuestionType = (raw: unknown, hasNumeric: boolean, optionCount: number): string => {
+    const key = String(raw ?? '').toLowerCase().replace(/[^a-z]/g, '');
+    if (key.startsWith('num') || key === 'integer' || key === 'nat') return 'numerical';
+    if (key.startsWith('assertion') || key === 'ar') return 'assertion_reason';
+    if (CANON_TYPES.has(String(raw ?? ''))) return String(raw);
+    if (!optionCount && hasNumeric) return 'numerical';
+    return 'single_correct';
+  };
+
+  const finiteOrNull = (v: unknown): number | null => {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  };
+
+  /**
+   * Deterministic id — THE duplicate fix.
+   *
+   * The old route stamped `Date.now() + Math.random()` on every row, so
+   * re-uploading the same CSV produced a second copy of all 15 000 questions
+   * and there was no way to correct a paper by re-importing it. The same
+   * question (same exam + year + shift + text + options) now always hashes to
+   * the same id, so an import is an UPSERT: first time inserts, second time
+   * updates in place.
+   */
+  const stableQuestionId = (parts: {
+    examType: string; year: number | null; shift: string; text: string; options: string[];
+  }): string => {
+    const seed = [
+      parts.examType.toLowerCase().trim(),
+      parts.year ?? '',
+      parts.shift.toLowerCase().trim(),
+      parts.text.replace(/\s+/g, ' ').trim().toLowerCase(),
+      parts.options.map((o) => o.replace(/\s+/g, ' ').trim().toLowerCase()).join('|'),
+    ].join('~');
+    return `q_pf_${createHash('sha1').update(seed).digest('hex').slice(0, 24)}`;
+  };
+
+  /**
+   * PostgREST parses `or=(…)` itself, so a comma / parenthesis / wildcard typed
+   * into the admin search box would change the FILTER, not the search. Strip
+   * every character with meaning in that grammar before it is interpolated.
+   */
+  const safeSearchTerm = (raw: unknown): string =>
+    sanitizeString(raw, 80).replace(/[,().*%\\"']/g, ' ').trim();
+
+  /** camelCase row the admin console consumes. Kept in one place so GET, paper
+   * building and the CSV export can never drift apart. */
+  const questionFromRow = (r: unknown) => {
+    const row = r as Record<string, unknown>;
+    const numericalAnswer = finiteOrNull(row.numerical_answer);
+    const numericalTolerance = finiteOrNull(row.numerical_tolerance);
+    return {
+      id: String(row.id || ''),
+      testId: row.test_id ? String(row.test_id) : undefined,
+      examType: String(row.exam_type || (row as any).examType || ''),
+      subject: String(row.subject || ''),
+      chapter: String(row.chapter || ''),
+      topic: String(row.topic || ''),
+      year: Number(row.year) || undefined,
+      shiftOrSet: String(row.shift_or_set || ''),
+      difficulty: String(row.difficulty || ''),
+      questionText: String(row.question_text || (row as any).questionText || ''),
+      questionType: String(row.question_type || 'single_correct'),
+      options: Array.isArray(row.options) ? (row.options as string[]).map(String) : [],
+      correctOptionIndex: Number(row.correct_option_index ?? (row as any).correctOptionIndex) || 0,
+      numericalAnswer: numericalAnswer === null ? undefined : numericalAnswer,
+      numericalTolerance: numericalTolerance === null ? undefined : numericalTolerance,
+      explanation: String(row.explanation || ''),
+      formulaUsed: row.formula_used ? String(row.formula_used) : undefined,
+      keyConcept: row.key_concept ? String(row.key_concept) : undefined,
+      tags: Array.isArray(row.tags) ? (row.tags as string[]).map(String) : [],
+      authorId: String(row.author_id || ''),
+      createdAt: String(row.created_at || row.updated_at || ''),
+      withdrawnAt: row.deleted_at ? String(row.deleted_at) : undefined,
+    };
+  };
+
+  const Q_SELECT =
+    'id,test_id,exam_type,subject,chapter,topic,year,shift_or_set,difficulty,question_text,question_type,' +
+    'options,correct_option_index,numerical_answer,numerical_tolerance,explanation,formula_used,key_concept,tags,author_id';
+
+  /** Applies every admin filter to a query builder (shared by list / bulk ops). */
+  const applyQuestionFilters = (query: any, req: Request, uid: string) => {
+    let q = query;
+    const exam = sanitizeString(req.query?.exam ?? (req.body as any)?.exam, 60).trim();
+    const subject = sanitizeString(req.query?.subject ?? (req.body as any)?.subject, 60).trim();
+    const chapter = sanitizeString(req.query?.chapter ?? (req.body as any)?.chapter, 120).trim();
+    const shift = sanitizeString(req.query?.shift ?? (req.body as any)?.shift, Q_LIMITS.shift).trim();
+    const type = sanitizeString(req.query?.type ?? (req.body as any)?.type, 30).trim();
+    const difficulty = sanitizeString(req.query?.difficulty ?? (req.body as any)?.difficulty, 20).trim();
+    const year = finiteOrNull(req.query?.year ?? (req.body as any)?.year);
+    const search = safeSearchTerm(req.query?.q ?? (req.body as any)?.q);
+    const mine = String(req.query?.mine ?? (req.body as any)?.mine ?? '') === 'true';
+
+    if (exam) q = q.eq('exam_type', exam);
+    if (subject) q = q.eq('subject', subject);
+    if (chapter) q = q.eq('chapter', chapter);
+    if (shift) q = q.eq('shift_or_set', shift);
+    if (type) q = q.eq('question_type', type);
+    if (difficulty) q = q.eq('difficulty', difficulty);
+    if (year !== null) q = q.eq('year', Math.trunc(year));
+    if (mine) q = q.eq('author_id', uid);
+    if (search) q = q.or(`question_text.ilike.%${search}%,chapter.ilike.%${search}%,topic.ilike.%${search}%`);
+    return q;
+  };
+
+  /** `live` (default) | `withdrawn` | `all` — withdrawn rows stay reachable so a
+   * mistaken withdraw can be undone instead of being lost. */
+  const applyStatus = (query: any, req: Request) => {
+    const status = sanitizeString(req.query?.status ?? (req.body as any)?.status, 12).trim() || 'live';
+    if (status === 'withdrawn') return query.not('deleted_at', 'is', null);
+    if (status === 'all') return query;
+    return query.is('deleted_at', null);
+  };
+
+  // GET — one page of the bank. Server-side filters + pagination: the console
+  // used to load the newest 100 rows and search only inside those, which made
+  // question #4 000 of a 15 000-row bank literally unreachable.
   app.get('/api/platform-content/questions', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);
     if (!uid) return nope(res);
     const db = getDb();
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Question bank backend available nahi hai. Thodi der baad try karein.', 503);
-    const exam = sanitizeString(req.query?.exam, 60);
-    const subject = sanitizeString(req.query?.subject, 60);
-    const limit = Math.min(200, Math.max(1, Number(req.query?.limit) || 100));
-    const offset = Math.max(0, Number(req.query?.offset) || 0);
 
-    // The ORDER column is part of the fallback ladder, not a constant. It used
-    // to be a hard-coded `created_at` applied to EVERY attempt (including the
-    // `select('*')` one), and `questions` had no such column until migration
-    // 037 — so on a fully-migrated project every attempt died with
-    // `42703: column questions.created_at does not exist` and the owner's bank
-    // answered "Bank load nahi hua". A deploy that is behind 037 still has
-    // `updated_at` (migration 010), and the oldest deploys still have `id`.
-    const buildQuery = (selectStr: string, withDeletedFilter: boolean, orderBy: string) => {
-      let q = db.from('questions').select(selectStr, { count: 'exact' }).order(orderBy, { ascending: false }).range(offset, offset + limit - 1);
-      if (withDeletedFilter) q = (q as any).is('deleted_at', null);
-      if (exam) q = q.eq('exam_type', exam);
-      if (subject) q = q.eq('subject', subject);
-      return q;
+    const limit = Math.min(MAX_PAGE, Math.max(1, Number(req.query?.limit) || 50));
+    const offset = Math.max(0, Math.min(500000, Number(req.query?.offset) || 0));
+
+    // The ORDER column is part of the fallback ladder, not a constant: a deploy
+    // behind migration 037 has no `questions.created_at`, an older one has only
+    // `updated_at`, and the oldest has just `id`.
+    const build = (selectStr: string, withStatus: boolean, orderBy: string) => {
+      let q = db.from('questions').select(selectStr, { count: 'exact' });
+      q = applyQuestionFilters(q, req, uid);
+      if (withStatus) q = applyStatus(q, req);
+      return q.order(orderBy, { ascending: false }).range(offset, offset + limit - 1);
     };
+
+    const attempts = [
+      { sel: `${Q_SELECT},created_at,deleted_at`, status: true, order: 'created_at' },
+      { sel: `${Q_SELECT},created_at`, status: false, order: 'created_at' },
+      { sel: `${Q_SELECT},updated_at,deleted_at`, status: true, order: 'updated_at' },
+      { sel: '*', status: false, order: 'id' },
+    ];
 
     let data: any[] | null = null;
     let count: number | null = null;
     let lastErr: any = null;
-
-    const CORE = 'id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id';
-    const attempts = [
-      { sel: `${CORE},created_at,deleted_at`, del: true, order: 'created_at' },
-      { sel: `${CORE},created_at`, del: false, order: 'created_at' },
-      { sel: `${CORE},updated_at,deleted_at`, del: true, order: 'updated_at' },
-      { sel: '*', del: false, order: 'id' },
-    ];
-
     for (const at of attempts) {
-      const { data: d, error, count: c } = await buildQuery(at.sel, at.del, at.order);
+      const { data: d, error, count: c } = await build(at.sel, at.status, at.order);
       if (!error) { data = d as any[]; count = c; break; }
       lastErr = error;
-      // only retry if column missing
       const msg = String((error as any)?.message || '').toLowerCase();
-      if (!msg.includes('column') && !msg.includes('does not exist') && !msg.includes('deleted_at') && !msg.includes('author_id')) break;
+      if (!msg.includes('column') && !msg.includes('does not exist')) break;
     }
-
     if (!data && lastErr) {
       console.error('[platform-content/questions] load failed:', lastErr?.message || lastErr);
-      return bad(res, 'DB_ERROR', `Bank load nahi hua: ${String(lastErr?.message || '').slice(0,120)}`, 500);
+      return bad(res, 'DB_ERROR', `Bank load nahi hua: ${String(lastErr?.message || '').slice(0, 120)}`, 500);
     }
 
+    const rows = (data as unknown[]) || [];
     res.json({
       ok: true,
-      total: count || (data as unknown[])?.length || 0,
-      questions: ((data as unknown[]) || []).map((r) => {
-        const row = r as Record<string, unknown>;
-        return {
-          id: String(row.id || ''),
-          examType: String(row.exam_type || (row as any).examType || ''),
-          subject: String(row.subject || ''),
-          chapter: String(row.chapter || ''),
-          topic: String(row.topic || ''),
-          year: Number(row.year) || undefined,
-          difficulty: String(row.difficulty || ''),
-          questionText: String(row.question_text || (row as any).questionText || ''),
-          questionType: String(row.question_type || (row as any).questionType || 'mcq'),
-          options: Array.isArray(row.options) ? (row.options as string[]).map(String) : [],
-          correctOptionIndex: Number(row.correct_option_index ?? (row as any).correctOptionIndex) || 0,
-          explanation: String(row.explanation || ''),
-          authorId: String(row.author_id || (row as any).authorId || ''),
-          // `updated_at` is the best available stand-in on a deploy that has
-          // not run migration 037 yet (the fallback attempt selects it).
-          createdAt: String(row.created_at || row.updated_at || (row as any).createdAt || ''),
-        };
-      }),
+      total: count ?? rows.length,
+      limit,
+      offset,
+      questions: rows.map(questionFromRow),
     });
   });
 
-  // DELETE ALL — bulk purge bank (platform admin only, confirm required)
-  app.delete('/api/platform-content/questions', auth, limiter, async (req: Request, res) => {
+  /**
+   * GET facets — every exam / year / shift / subject that actually exists in the
+   * bank, with counts. This is what turns a flat 15 000-row table into the
+   * "year → date → shift" browsing the PYQ product needs, and it feeds the
+   * filter dropdowns and the one-click paper builder.
+   *
+   * PostgREST cannot GROUP BY without a view, so the light columns are scanned
+   * in pages and aggregated here, behind a short cache (the bank changes only
+   * when an admin imports).
+   */
+  let facetCache: { at: number; payload: unknown } | null = null;
+  const FACET_TTL_MS = 60_000;
+  const FACET_SCAN_CAP = 40_000;
+
+  app.get('/api/platform-content/questions/facets', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);
     if (!uid) return nope(res);
     const db = getDb();
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
-    const confirm = String((req.query?.confirm || (req.body as any)?.confirm || '')).trim();
-    if (confirm !== 'PURGE') return bad(res, 'CONFIRM_REQUIRED', 'confirm=PURGE bhejo bulk delete ke liye.');
-    // hard delete all (including soft-deleted)
-    const { error, count } = await (db as any).from('questions').delete({ count: 'exact' }).neq('id', '__never__');
-    if (error) return bad(res, 'DB_ERROR', `Purge fail: ${error.message}`.slice(0,200), 500);
-    res.json({ ok: true, deleted: count || 0, message: `${count || 0} questions delete ho gaye.` });
+    const fresh = String(req.query?.refresh || '') === 'true';
+    if (!fresh && facetCache && Date.now() - facetCache.at < FACET_TTL_MS) {
+      return res.json({ ok: true, cached: true, ...(facetCache.payload as Record<string, unknown>) });
+    }
+
+    const papers = new Map<string, { examType: string; year: number | null; shiftOrSet: string; count: number; withdrawn: number; linked: number }>();
+    const exams = new Map<string, number>();
+    const subjects = new Map<string, number>();
+    let scanned = 0;
+    let withdrawn = 0;
+    let truncated = false;
+
+    for (let page = 0; page * 1000 < FACET_SCAN_CAP; page += 1) {
+      const { data, error } = await db
+        .from('questions')
+        .select('exam_type,year,shift_or_set,subject,deleted_at,test_id')
+        .order('id', { ascending: true })
+        .range(page * 1000, page * 1000 + 999);
+      if (error) {
+        // Deploy behind the soft-delete migration: retry once without the column.
+        if (page === 0 && String(error.message || '').toLowerCase().includes('deleted_at')) {
+          const retry = await db.from('questions').select('exam_type,year,shift_or_set,subject').range(0, 999);
+          if (retry.error) return bad(res, 'DB_ERROR', 'Facets load nahi hue.', 500);
+          (retry.data as unknown[]).forEach((r) => {
+            const row = r as Record<string, unknown>;
+            const examType = String(row.exam_type || '—');
+            exams.set(examType, (exams.get(examType) || 0) + 1);
+          });
+          break;
+        }
+        return bad(res, 'DB_ERROR', `Facets load nahi hue: ${String(error.message || '').slice(0, 120)}`, 500);
+      }
+      const rows = (data as unknown[]) || [];
+      rows.forEach((r) => {
+        const row = r as Record<string, unknown>;
+        const examType = String(row.exam_type || '—');
+        const year = Number(row.year) || null;
+        const shiftOrSet = String(row.shift_or_set || '');
+        const isOut = Boolean(row.deleted_at);
+        const key = `${examType}|${year ?? ''}|${shiftOrSet}`;
+        const cur = papers.get(key) || { examType, year, shiftOrSet, count: 0, withdrawn: 0, linked: 0 };
+        cur.count += 1;
+        if (isOut) cur.withdrawn += 1;
+        if (row.test_id) cur.linked += 1;
+        papers.set(key, cur);
+        exams.set(examType, (exams.get(examType) || 0) + 1);
+        const subject = String(row.subject || '—');
+        subjects.set(subject, (subjects.get(subject) || 0) + 1);
+        if (isOut) withdrawn += 1;
+      });
+      scanned += rows.length;
+      if (rows.length < 1000) break;
+      if (scanned >= FACET_SCAN_CAP) { truncated = true; break; }
+    }
+
+    const payload = {
+      total: scanned,
+      withdrawn,
+      truncated,
+      exams: [...exams.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
+      subjects: [...subjects.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
+      papers: [...papers.values()].sort((a, b) => (b.year || 0) - (a.year || 0) || a.shiftOrSet.localeCompare(b.shiftOrSet)),
+    };
+    facetCache = { at: Date.now(), payload };
+    res.json({ ok: true, cached: false, ...payload });
   });
 
-  // POST — one question or a BULK {items:[…]} import (CSV/JSON paste parsi ho
-  // chuka hota hai client par; server har row ko phir bhi khud validate karta hai).
+  // POST — one question or a bulk {items:[…]} import. Every row is validated
+  // here too (the client parser is a convenience, never the gate) and written
+  // as an UPSERT on a deterministic id, so a re-import corrects instead of
+  // duplicating.
   app.post('/api/platform-content/questions', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);
     if (!uid) return nope(res);
@@ -146,46 +336,117 @@ export function registerPlatformContent(
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Question bank backend available nahi hai.', 503);
     const rawItems: unknown[] = Array.isArray(req.body?.items) ? req.body.items : [req.body];
     if (!rawItems.length) return bad(res, 'BAD_REQUEST', 'Koi question nahi mila.');
+    if (rawItems.length > MAX_BULK_ITEMS) {
+      return bad(res, 'BATCH_TOO_LARGE', `Ek request me max ${MAX_BULK_ITEMS} questions. Client ko chunk karke bhejna chahiye.`);
+    }
+
     const rows: Record<string, unknown>[] = [];
     const errors: string[] = [];
+    const seen = new Set<string>();
+
     rawItems.forEach((it, i) => {
-      const b = it as Record<string, unknown>;
-      const text = sanitizeString(b.questionText ?? b.question_text, 2000).trim();
-      const options = Array.isArray(b.options) ? (b.options as unknown[]).map((o) => sanitizeString(o, 500)) : [];
-      const correct = Number(b.correctOptionIndex);
+      const b = (it && typeof it === 'object' ? it : {}) as Record<string, unknown>;
+      const text = sanitizeString(b.questionText ?? b.question_text, Q_LIMITS.text).trim();
+      const rawOptions = Array.isArray(b.options) ? (b.options as unknown[]) : [];
+      const options = rawOptions
+        .slice(0, Q_LIMITS.options)
+        .map((o) => sanitizeString(o, Q_LIMITS.option))
+        .filter((o) => o.trim() !== '');
       const examType = sanitizeString(b.examType ?? b.exam_type, 60).trim();
       const subject = sanitizeString(b.subject, 60).trim();
       const chapter = sanitizeString(b.chapter, 120).trim();
+      const yearNum = finiteOrNull(b.year);
+      const year = yearNum === null ? null : Math.trunc(yearNum);
+      const shift = sanitizeString(b.shiftOrSet ?? b.shift_or_set ?? b.shift ?? b.session, Q_LIMITS.shift).trim();
+      const numericalAnswer = finiteOrNull(b.numericalAnswer ?? b.numerical_answer);
+      const questionType = normalizeQuestionType(b.questionType ?? b.question_type, numericalAnswer !== null, options.length);
+      const toleranceRaw = finiteOrNull(b.numericalTolerance ?? b.numerical_tolerance);
+
       if (!text) { errors.push(`#${i + 1}: questionText khali hai`); return; }
-      if (options.length < 2 || options.length > 5) { errors.push(`#${i + 1}: 2–5 options chahiye`); return; }
-      if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) { errors.push(`#${i + 1}: correctOptionIndex galat`); return; }
       if (!examType || !subject || !chapter) { errors.push(`#${i + 1}: exam/subject/chapter zaroori`); return; }
+      if (year !== null && (year < 1990 || year > new Date().getFullYear() + 1)) {
+        errors.push(`#${i + 1}: year ${year} galat hai`); return;
+      }
+
+      let correct = 0;
+      if (questionType === 'numerical') {
+        if (numericalAnswer === null) { errors.push(`#${i + 1}: numerical question me numericalAnswer chahiye`); return; }
+        if (toleranceRaw !== null && toleranceRaw < 0) { errors.push(`#${i + 1}: tolerance >= 0 hona chahiye`); return; }
+      } else {
+        if (options.length < 2) { errors.push(`#${i + 1}: 2–${Q_LIMITS.options} options chahiye`); return; }
+        const c = Number(b.correctOptionIndex ?? b.correct_option_index);
+        if (!Number.isInteger(c) || c < 0 || c >= options.length) { errors.push(`#${i + 1}: correctOptionIndex galat`); return; }
+        correct = c;
+      }
+
+      const providedId = sanitizeString(b.id, 120).trim();
+      const id = providedId || stableQuestionId({ examType, year, shift, text, options });
+      if (seen.has(id)) { errors.push(`#${i + 1}: isi batch me duplicate — skip`); return; }
+      seen.add(id);
+
+      const tags = Array.isArray(b.tags)
+        ? (b.tags as unknown[]).slice(0, Q_LIMITS.tags).map((t) => sanitizeString(t, Q_LIMITS.tag)).filter(Boolean)
+        : [];
+
       rows.push({
-        id: `q_pf_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 7)}`,
+        id,
         exam_type: examType,
         subject,
         chapter,
-        topic: sanitizeString(b.topic, 120).trim(),
-        year: Number(b.year) || null,
-        question_type: 'mcq',
+        topic: sanitizeString(b.topic, 120).trim() || chapter,
+        year,
+        shift_or_set: shift || null,
+        question_type: questionType,
         difficulty: sanitizeString(b.difficulty, 20).trim() || 'Moderate',
         question_text: text,
         options,
         correct_option_index: correct,
-        explanation: sanitizeString(b.explanation, 4000).trim(),
+        numerical_answer: questionType === 'numerical' ? numericalAnswer : null,
+        numerical_tolerance: questionType === 'numerical' ? (toleranceRaw ?? 0) : null,
+        explanation: sanitizeString(b.explanation, Q_LIMITS.explanation).trim(),
         author_id: uid,
-        formula_used: sanitizeString(b.formulaUsed, 500).trim(),
-        key_concept: sanitizeString(b.keyConcept, 500).trim(),
-        tags: Array.isArray(b.tags) ? (b.tags as unknown[]).map((t) => sanitizeString(t, 40)) : [],
+        formula_used: sanitizeString(b.formulaUsed ?? b.formula_used, 500).trim(),
+        key_concept: sanitizeString(b.keyConcept ?? b.key_concept, 500).trim(),
+        tags,
+        deleted_at: null,
       });
     });
+
     if (!rows.length) return bad(res, 'ALL_INVALID', `Koi row valid nahi: ${errors.slice(0, 5).join('; ')}`);
-    const { error } = await db.from('questions').insert(rows);
-    if (error) return bad(res, 'DB_ERROR', `Insert fail hua: ${error.message}`.slice(0, 200), 500);
-    res.json({ ok: true, inserted: rows.length, skipped: errors, message: `${rows.length} question bank me add ho gaye.` });
+
+    // Insert-vs-update split, so the admin sees "120 naye, 30 update" instead of
+    // silently doubling their bank.
+    const ids = rows.map((r) => String(r.id));
+    let existing = 0;
+    const { data: existingRows } = await db.from('questions').select('id').in('id', ids);
+    if (Array.isArray(existingRows)) existing = existingRows.length;
+
+    const { error } = await (db as any).from('questions').upsert(rows, { onConflict: 'id' });
+    if (error) {
+      // A deploy behind the soft-delete migration has no deleted_at column.
+      if (String(error.message || '').toLowerCase().includes('deleted_at')) {
+        const stripped = rows.map(({ deleted_at, ...rest }) => rest);
+        const retry = await (db as any).from('questions').upsert(stripped, { onConflict: 'id' });
+        if (retry.error) return bad(res, 'DB_ERROR', `Insert fail hua: ${retry.error.message}`.slice(0, 200), 500);
+      } else {
+        return bad(res, 'DB_ERROR', `Insert fail hua: ${error.message}`.slice(0, 200), 500);
+      }
+    }
+    facetCache = null;
+    const inserted = rows.length - existing;
+    res.json({
+      ok: true,
+      inserted,
+      updated: existing,
+      received: rawItems.length,
+      skipped: errors,
+      message: `${inserted} naye add, ${existing} update hue${errors.length ? `, ${errors.length} skip` : ''}.`,
+    });
   });
 
-  // PUT — fix one question (edit-in-place).
+  // PUT — fix one question. Every field the app renders is patchable now; the
+  // old route accepted only text/explanation/chapter/topic/difficulty/year, so
+  // a wrong ANSWER KEY could not be corrected from the console at all.
   app.put('/api/platform-content/questions/:id', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);
     if (!uid) return nope(res);
@@ -193,37 +454,280 @@ export function registerPlatformContent(
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
     const id = sanitizeString(req.params?.id, 120);
     if (!id) return bad(res, 'BAD_REQUEST', 'id chahiye.');
+
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
     const patch: Record<string, unknown> = {};
-    if (req.body?.questionText !== undefined) patch.question_text = sanitizeString(req.body.questionText, 2000);
-    if (Array.isArray(req.body?.options)) patch.options = (req.body.options as unknown[]).map((o) => sanitizeString(o, 500));
-    if (req.body?.correctOptionIndex !== undefined) patch.correct_option_index = Number(req.body.correctOptionIndex);
-    if (req.body?.explanation !== undefined) patch.explanation = sanitizeString(req.body.explanation, 4000);
-    if (req.body?.chapter !== undefined) patch.chapter = sanitizeString(req.body.chapter, 120);
-    if (req.body?.topic !== undefined) patch.topic = sanitizeString(req.body.topic, 120);
-    if (req.body?.difficulty !== undefined) patch.difficulty = sanitizeString(req.body.difficulty, 20);
-    if (req.body?.year !== undefined) patch.year = Number(req.body.year) || null;
+    if (body.questionText !== undefined) patch.question_text = sanitizeString(body.questionText, Q_LIMITS.text);
+    if (body.explanation !== undefined) patch.explanation = sanitizeString(body.explanation, Q_LIMITS.explanation);
+    if (body.chapter !== undefined) patch.chapter = sanitizeString(body.chapter, 120);
+    if (body.topic !== undefined) patch.topic = sanitizeString(body.topic, 120);
+    if (body.subject !== undefined) patch.subject = sanitizeString(body.subject, 60);
+    if (body.examType !== undefined) patch.exam_type = sanitizeString(body.examType, 60);
+    if (body.shiftOrSet !== undefined) patch.shift_or_set = sanitizeString(body.shiftOrSet, Q_LIMITS.shift) || null;
+    if (body.difficulty !== undefined) patch.difficulty = sanitizeString(body.difficulty, 20);
+    if (body.formulaUsed !== undefined) patch.formula_used = sanitizeString(body.formulaUsed, 500);
+    if (body.keyConcept !== undefined) patch.key_concept = sanitizeString(body.keyConcept, 500);
+    if (body.year !== undefined) {
+      const y = finiteOrNull(body.year);
+      if (y !== null && (y < 1990 || y > new Date().getFullYear() + 1)) return bad(res, 'BAD_REQUEST', 'Year galat hai.');
+      patch.year = y === null ? null : Math.trunc(y);
+    }
+    if (Array.isArray(body.tags)) {
+      patch.tags = (body.tags as unknown[]).slice(0, Q_LIMITS.tags).map((t) => sanitizeString(t, Q_LIMITS.tag)).filter(Boolean);
+    }
+
+    // Answer-shape edits are validated together: options, key and numerical
+    // answer must stay consistent or the CBT engine marks honest attempts wrong.
+    const wantsAnswerEdit =
+      body.options !== undefined || body.correctOptionIndex !== undefined ||
+      body.questionType !== undefined || body.numericalAnswer !== undefined || body.numericalTolerance !== undefined;
+
+    if (wantsAnswerEdit) {
+      const { data: currentRow, error: curErr } = await db
+        .from('questions')
+        .select('question_type,options,correct_option_index,numerical_answer,numerical_tolerance')
+        .eq('id', id)
+        .maybeSingle();
+      if (curErr || !currentRow) return bad(res, 'NOT_FOUND', 'Question mila nahi.', 404);
+      const cur = currentRow as Record<string, unknown>;
+
+      const options = Array.isArray(body.options)
+        ? (body.options as unknown[]).slice(0, Q_LIMITS.options).map((o) => sanitizeString(o, Q_LIMITS.option)).filter((o) => o.trim() !== '')
+        : ((cur.options as string[] | null) || []).map(String);
+      const numericalAnswer = body.numericalAnswer !== undefined ? finiteOrNull(body.numericalAnswer) : finiteOrNull(cur.numerical_answer);
+      const questionType = body.questionType !== undefined
+        ? normalizeQuestionType(body.questionType, numericalAnswer !== null, options.length)
+        : String(cur.question_type || 'single_correct');
+
+      if (questionType === 'numerical') {
+        if (numericalAnswer === null) return bad(res, 'BAD_REQUEST', 'Numerical question me answer chahiye.');
+        const tol = body.numericalTolerance !== undefined ? finiteOrNull(body.numericalTolerance) : finiteOrNull(cur.numerical_tolerance);
+        if (tol !== null && tol < 0) return bad(res, 'BAD_REQUEST', 'Tolerance >= 0 hona chahiye.');
+        patch.question_type = 'numerical';
+        patch.options = options;
+        patch.numerical_answer = numericalAnswer;
+        patch.numerical_tolerance = tol ?? 0;
+        patch.correct_option_index = 0;
+      } else {
+        if (options.length < 2) return bad(res, 'BAD_REQUEST', 'Kam se kam 2 options chahiye.');
+        const correct = body.correctOptionIndex !== undefined
+          ? Number(body.correctOptionIndex)
+          : Number(cur.correct_option_index ?? 0);
+        if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) {
+          return bad(res, 'BAD_REQUEST', 'Sahi option ka index range se bahar hai.');
+        }
+        patch.question_type = questionType;
+        patch.options = options;
+        patch.correct_option_index = correct;
+        patch.numerical_answer = null;
+        patch.numerical_tolerance = null;
+      }
+    }
+
+    // Restore = undo a withdraw. Without this a mis-click was permanent.
+    if (body.restore === true) patch.deleted_at = null;
+
     if (!Object.keys(patch).length) return bad(res, 'BAD_REQUEST', 'Kuch badalne ko nahi mila.');
     const { error } = await db.from('questions').update(patch).eq('id', id);
-    if (error) return bad(res, 'DB_ERROR', 'Update fail hua.', 500);
-    res.json({ ok: true, message: 'Question update ho gaya.' });
+    if (error) {
+      if (String(error.message || '').toLowerCase().includes('deleted_at')) {
+        const { deleted_at, ...rest } = patch;
+        if (Object.keys(rest).length) {
+          const retry = await db.from('questions').update(rest).eq('id', id);
+          if (retry.error) return bad(res, 'DB_ERROR', 'Update fail hua.', 500);
+        }
+      } else {
+        return bad(res, 'DB_ERROR', `Update fail hua: ${String(error.message || '').slice(0, 120)}`, 500);
+      }
+    }
+    facetCache = null;
+    res.json({ ok: true, message: body.restore === true ? 'Question wapas live hai.' : 'Question update ho gaya.' });
   });
 
-  // DELETE — withdraw (soft delete; attempt history stays honest).
+  // DELETE one — withdraw (soft) by default so student attempt history stays
+  // honest; `?hard=true` really removes the row.
   app.delete('/api/platform-content/questions/:id', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);
     if (!uid) return nope(res);
     const db = getDb();
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
     const id = sanitizeString(req.params?.id, 120);
+    if (!id) return bad(res, 'BAD_REQUEST', 'id chahiye.');
+    const hard = String(req.query?.hard || '') === 'true';
+
+    if (hard) {
+      const { error } = await db.from('questions').delete().eq('id', id);
+      if (error) return bad(res, 'DB_ERROR', 'Delete fail hua.', 500);
+      facetCache = null;
+      return res.json({ ok: true, message: 'Question permanently delete ho gaya.' });
+    }
     const { error } = await db.from('questions').update({ deleted_at: new Date().toISOString() }).eq('id', id);
     if (error) return bad(res, 'DB_ERROR', 'Withdraw fail hua.', 500);
-    res.json({ ok: true, message: 'Question bank se withdraw ho gaya.' });
+    facetCache = null;
+    res.json({ ok: true, message: 'Question withdraw ho gaya — Restore se wapas aa sakta hai.' });
   });
 
-  /* ── Official tests ────────────────────────────────────────────────────── */
+  /**
+   * DELETE many — the old route could ONLY nuke the entire bank (`confirm=PURGE`,
+   * hard, no undo, no filter). Now a scope is required: either explicit ids or
+   * at least one filter (exam / year / shift / subject / chapter / search), and
+   * the default is a reversible withdraw. Purging everything still needs the
+   * explicit `confirm=PURGE`, and `mode=hard` needs `confirm=DELETE`.
+   */
+  app.delete('/api/platform-content/questions', auth, limiter, async (req: Request, res) => {
+    const uid = await requirePlatformAdmin(req);
+    if (!uid) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
 
-  // POST — compose a platform test from banked questions. The paper reaches
-  // every student through the normal test-series flow (isPublic row).
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+    const confirm = String(req.query?.confirm || body.confirm || '').trim();
+    const mode = String(req.query?.mode || body.mode || 'withdraw').trim();
+    const ids = Array.isArray(body.ids)
+      ? (body.ids as unknown[]).slice(0, 2000).map((x) => sanitizeString(x, 120)).filter(Boolean)
+      : [];
+
+    const hasFilter = Boolean(
+      sanitizeString(req.query?.exam ?? body.exam, 60).trim() ||
+      sanitizeString(req.query?.subject ?? body.subject, 60).trim() ||
+      sanitizeString(req.query?.chapter ?? body.chapter, 120).trim() ||
+      sanitizeString(req.query?.shift ?? body.shift, Q_LIMITS.shift).trim() ||
+      sanitizeString(req.query?.type ?? body.type, 30).trim() ||
+      safeSearchTerm(req.query?.q ?? body.q) ||
+      finiteOrNull(req.query?.year ?? body.year) !== null
+    );
+
+    if (!ids.length && !hasFilter && confirm !== 'PURGE') {
+      return bad(res, 'SCOPE_REQUIRED', 'Scope do: ids bhejo, ya koi filter lagao. Poora bank khatam karne ke liye confirm=PURGE.');
+    }
+    if (mode === 'hard' && confirm !== 'DELETE' && confirm !== 'PURGE') {
+      return bad(res, 'CONFIRM_REQUIRED', 'Permanent delete ke liye confirm=DELETE bhejo (withdraw default hai aur wapas ho sakta hai).');
+    }
+
+    const scoped = (q: any) => {
+      let out = q;
+      if (ids.length) out = out.in('id', ids);
+      else out = applyQuestionFilters(out, req, uid);
+      return out;
+    };
+
+    if (mode === 'hard') {
+      const { error, count } = await scoped((db as any).from('questions').delete({ count: 'exact' }));
+      if (error) return bad(res, 'DB_ERROR', `Delete fail: ${error.message}`.slice(0, 200), 500);
+      facetCache = null;
+      return res.json({ ok: true, deleted: count || 0, mode: 'hard', message: `${count || 0} questions permanently delete ho gaye.` });
+    }
+
+    const { error, count } = await scoped(
+      (db as any).from('questions').update({ deleted_at: new Date().toISOString() }, { count: 'exact' }).is('deleted_at', null)
+    );
+    if (error) return bad(res, 'DB_ERROR', `Withdraw fail: ${error.message}`.slice(0, 200), 500);
+    facetCache = null;
+    res.json({ ok: true, deleted: count || 0, mode: 'withdraw', message: `${count || 0} questions withdraw ho gaye — Restore se wapas aa sakte hain.` });
+  });
+
+  /** POST restore — undo a withdraw for ids or for a whole filtered scope. */
+  app.post('/api/platform-content/questions/restore', auth, limiter, async (req: Request, res) => {
+    const uid = await requirePlatformAdmin(req);
+    if (!uid) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+    const ids = Array.isArray(body.ids)
+      ? (body.ids as unknown[]).slice(0, 2000).map((x) => sanitizeString(x, 120)).filter(Boolean)
+      : [];
+    let q: any = (db as any).from('questions').update({ deleted_at: null }, { count: 'exact' }).not('deleted_at', 'is', null);
+    q = ids.length ? q.in('id', ids) : applyQuestionFilters(q, req, uid);
+    const { error, count } = await q;
+    if (error) return bad(res, 'DB_ERROR', `Restore fail: ${error.message}`.slice(0, 200), 500);
+    facetCache = null;
+    res.json({ ok: true, restored: count || 0, message: `${count || 0} questions wapas live hain.` });
+  });
+
+  /* ── Official tests & PYQ papers ───────────────────────────────────────── */
+
+  /** JEE Main's pattern changed three times; a "real exam" replay must use the
+   * marking scheme of ITS year, not today's. */
+  const markingSchemeFor = (examType: string, year: number | null) => {
+    const exam = examType.toLowerCase();
+    if (exam.includes('neet')) return { marks: 4, negative: 1, duration: 200 };
+    if (exam.includes('jee')) {
+      // 2013–2019: 90 Qs, all MCQ. 2020–2024: 75 attempted of 90.
+      // 2025 onwards: 75 compulsory, numericals also carry −1.
+      return { marks: 4, negative: 1, duration: 180, era: !year ? 'current' : year >= 2025 ? '2025+' : year >= 2020 ? '2020-24' : 'pre-2020' };
+    }
+    return { marks: 4, negative: 1, duration: 180 };
+  };
+
+  /** Physics → Chemistry → Mathematics, MCQs before numericals: the order a
+   * real NTA paper uses, so a replayed paper feels like the real exam. */
+  const SUBJECT_ORDER = ['Physics', 'Chemistry', 'Mathematics', 'Maths', 'Biology', 'Botany', 'Zoology'];
+  const paperSort = (a: { subject: string; questionType: string }, b: { subject: string; questionType: string }) => {
+    const si = (s: string) => {
+      const i = SUBJECT_ORDER.indexOf(s);
+      return i === -1 ? SUBJECT_ORDER.length : i;
+    };
+    if (si(a.subject) !== si(b.subject)) return si(a.subject) - si(b.subject);
+    const ti = (t: string) => (t === 'numerical' ? 1 : 0);
+    return ti(a.questionType) - ti(b.questionType);
+  };
+
+  /**
+   * SECURITY — the embedded copy in a `tests` row is WORLD-READABLE (migration
+   * 016 / 045 publish public tests to every signed-in student), while the
+   * answer key lives in `questions`, which only the service role reads. This
+   * route used to embed the full question objects, so every published paper
+   * leaked its own answer key, explanations included, to anyone who could list
+   * tests. Same key list as `dataService.stripEmbeddedAnswers` /
+   * `questionBanks.stripAnswerKey`, kept in sync deliberately.
+   */
+  const EMBEDDED_ANSWER_KEYS = new Set([
+    'correctOptionIndex', 'correct_option_index',
+    'numericalAnswer', 'numerical_answer',
+    'numericalTolerance', 'numerical_tolerance',
+    'explanation', 'formulaUsed', 'formula_used', 'keyConcept', 'key_concept',
+  ]);
+  const stripAnswerKey = (q: Record<string, unknown>): Record<string, unknown> => {
+    const clean: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(q)) {
+      if (!EMBEDDED_ANSWER_KEYS.has(k)) clean[k] = v;
+    }
+    return clean;
+  };
+
+  const buildTestRow = (opts: {
+    id: string; title: string; questions: ReturnType<typeof questionFromRow>[];
+    targetExam: string; testType: string; subject: string; duration: number; difficulty: string; uid: string;
+    marks: number; negative: number; year?: number | null; shift?: string;
+  }) => ({
+    id: opts.id,
+    title: opts.title,
+    duration_minutes: opts.duration,
+    total_marks: opts.questions.length * opts.marks,
+    target_exam: opts.targetExam,
+    test_type: opts.testType,
+    subject: opts.subject,
+    difficulty: opts.difficulty,
+    // The questions jsonb keeps the app's camelCase shape, exactly like
+    // dataService stores client-authored tests — MINUS the answer key, which
+    // the CBT engine reads server-side from `questions` instead.
+    questions: opts.questions.map((q) => stripAnswerKey(q as unknown as Record<string, unknown>)),
+    year: opts.year ?? undefined,
+    instructions: [
+      `Total duration is ${opts.duration} minutes.`,
+      `Marking Scheme: +${opts.marks} for Correct, -${opts.negative} for Incorrect, 0 for Unattempted.`,
+      opts.shift ? `Original paper: ${opts.shift}.` : 'Questions are shown in the original paper order.',
+    ],
+    author_name: OFFICIAL_AUTHOR,
+    author_id: opts.uid,
+    is_public: true,
+    marks_per_question: opts.marks,
+    negative_marks: opts.negative,
+    created_at: new Date().toISOString(),
+  });
+
+  // POST — compose a platform test from hand-picked banked questions. The paper
+  // reaches every student through the normal test-series flow (isPublic row).
   app.post('/api/platform-content/tests', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);
     if (!uid) return nope(res);
@@ -235,66 +739,143 @@ export function registerPlatformContent(
     const subject = sanitizeString(req.body?.subject, 60).trim() || 'All';
     const duration = Math.min(360, Math.max(5, Number(req.body?.durationMinutes) || 180));
     const difficulty = sanitizeString(req.body?.difficulty, 20).trim() || 'Moderate';
-    const ids: string[] = Array.isArray(req.body?.questionIds) ? (req.body.questionIds as unknown[]).map((x) => sanitizeString(x, 120)).filter(Boolean) : [];
+    const ids: string[] = Array.isArray(req.body?.questionIds)
+      ? (req.body.questionIds as unknown[]).slice(0, 300).map((x) => sanitizeString(x, 120)).filter(Boolean)
+      : [];
     if (!title || !targetExam) return bad(res, 'BAD_REQUEST', 'Title aur target exam zaroori hai.');
     if (ids.length < 1) return bad(res, 'BAD_REQUEST', 'Kam se kam 1 question chuno.');
 
     const { data: qRows, error } = await db
       .from('questions')
-      .select('id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,numerical_answer,numerical_tolerance,explanation,formula_used,key_concept,tags')
+      .select(Q_SELECT)
       .is('deleted_at', null)
       .in('id', ids);
     if (error || !(qRows as unknown[])?.length) return bad(res, 'DB_ERROR', 'Questions load nahi hue.', 500);
-    const questions = ((qRows as unknown[]) || []).map((r) => {
-      const row = r as Record<string, unknown>;
-      return {
-        id: String(row.id || ''),
-        examType: String(row.exam_type || ''),
-        subject: String(row.subject || ''),
-        chapter: String(row.chapter || ''),
-        topic: String(row.topic || ''),
-        year: Number(row.year) || undefined,
-        difficulty: String(row.difficulty || ''),
-        questionType: String(row.question_type || 'mcq'),
-        questionText: String(row.question_text || ''),
-        options: Array.isArray(row.options) ? (row.options as string[]).map(String) : [],
-        correctOptionIndex: Number(row.correct_option_index) || 0,
-        numericalAnswer: row.numerical_answer === null || row.numerical_answer === undefined ? undefined : Number(row.numerical_answer),
-        numericalTolerance: row.numerical_tolerance === null || row.numerical_tolerance === undefined ? undefined : Number(row.numerical_tolerance),
-        explanation: String(row.explanation || ''),
-        formulaUsed: row.formula_used ? String(row.formula_used) : undefined,
-        keyConcept: row.key_concept ? String(row.key_concept) : undefined,
-        tags: Array.isArray(row.tags) ? (row.tags as string[]).map(String) : [],
-      };
+    // Keep the admin's chosen order instead of whatever the database returned.
+    const byId = new Map(((qRows as unknown[]) || []).map((r) => {
+      const q = questionFromRow(r);
+      return [q.id, q] as const;
+    }));
+    const questions = ids.map((id) => byId.get(id)).filter(Boolean) as ReturnType<typeof questionFromRow>[];
+
+    const scheme = markingSchemeFor(targetExam, null);
+    const test = buildTestRow({
+      id: `test_pf_${Date.now()}`, title, questions, targetExam, testType, subject,
+      duration, difficulty, uid, marks: scheme.marks, negative: scheme.negative,
     });
-    // The `tests` table is snake_case (migration 013 + test_marking_scheme) —
-    // this insert bypasses dataService, so keys are written snake_case here.
-    // The questions jsonb keeps the app's camelCase question shape inside,
-    // exactly like dataService stores client-authored tests.
-    const test = {
-      id: `test_pf_${Date.now()}`,
-      title,
-      duration_minutes: duration,
-      total_marks: questions.length * 4,
-      target_exam: targetExam,
-      test_type: testType,
-      subject,
-      difficulty,
-      questions,
-      instructions: [
-        `Total duration is ${duration} minutes.`,
-        'Marking Scheme: +4 for Correct, -1 for Incorrect, 0 for Unattempted.',
-      ],
-      author_name: OFFICIAL_AUTHOR,
-      author_id: uid,
-      is_public: true,
-      marks_per_question: 4,
-      negative_marks: 1,
-      created_at: new Date().toISOString(),
-    };
     const { error: tErr } = await db.from('tests').insert(test);
     if (tErr) return bad(res, 'DB_ERROR', 'Test save nahi hua.', 500);
+    // Link the questions to their paper so chapter/paper views can group them.
+    await db.from('questions').update({ test_id: test.id }).in('id', questions.map((q) => q.id));
     res.json({ ok: true, message: `"${title}" publish ho gaya — sab students ko Test Series me dikhega.`, testId: test.id });
+  });
+
+  /**
+   * POST papers — ONE CLICK builds the real paper(s) from the bank.
+   *
+   * Hand-ticking 75 checkboxes × 176 shifts was the blocker that made a
+   * year/shift-wise PYQ product impossible from the console. Give this a scope
+   * (exam + optionally year / shift) and it creates one `tests` row PER SHIFT,
+   * in real paper order, with that year's marking scheme, and links every
+   * question to its paper. Re-running it UPDATES the same paper (the id is
+   * derived from exam+year+shift) instead of publishing duplicates.
+   */
+  app.post('/api/platform-content/papers', auth, limiter, async (req: Request, res) => {
+    const uid = await requirePlatformAdmin(req);
+    if (!uid) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
+
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+    const examType = sanitizeString(body.examType ?? body.exam, 60).trim();
+    if (!examType) return bad(res, 'BAD_REQUEST', 'examType zaroori hai (jaise "JEE Main").');
+    const yearFilter = finiteOrNull(body.year);
+    const shiftFilter = sanitizeString(body.shift ?? body.shiftOrSet, Q_LIMITS.shift).trim();
+    const dryRun = body.dryRun === true;
+    // A single call may publish at most this many papers, so one click can
+    // never lock the database for a whole year of imports.
+    const maxPapers = Math.min(40, Math.max(1, Number(body.maxPapers) || 20));
+
+    let query: any = db.from('questions').select(Q_SELECT).is('deleted_at', null).eq('exam_type', examType);
+    if (yearFilter !== null) query = query.eq('year', Math.trunc(yearFilter));
+    if (shiftFilter) query = query.eq('shift_or_set', shiftFilter);
+    // Cap the scan: 40 papers × 90 questions is the realistic ceiling.
+    const { data, error } = await query.limit(4000);
+    if (error) return bad(res, 'DB_ERROR', `Questions load nahi hue: ${String(error.message || '').slice(0, 120)}`, 500);
+
+    const all = ((data as unknown[]) || []).map(questionFromRow);
+    if (!all.length) return bad(res, 'EMPTY_SCOPE', 'Is scope me koi question nahi mila. Pehle import karein.');
+
+    // Group by the real paper: exam + year + shift.
+    const groups = new Map<string, ReturnType<typeof questionFromRow>[]>();
+    all.forEach((q) => {
+      const shift = q.shiftOrSet || (q.year ? `${q.year} ${examType}` : examType);
+      const key = `${q.year ?? ''}|${shift}`;
+      const arr = groups.get(key) || [];
+      arr.push(q);
+      groups.set(key, arr);
+    });
+
+    const planned = [...groups.entries()]
+      .map(([key, questions]) => {
+        const [yearRaw, shift] = key.split('|');
+        const year = Number(yearRaw) || null;
+        return { year, shift, questions: questions.sort(paperSort) };
+      })
+      .sort((a, b) => (b.year || 0) - (a.year || 0) || a.shift.localeCompare(b.shift));
+
+    if (planned.length > maxPapers) {
+      return bad(
+        res,
+        'TOO_MANY_PAPERS',
+        `Is scope me ${planned.length} papers hain (max ${maxPapers} per click). Year ya shift filter lagayein.`
+      );
+    }
+
+    if (dryRun) {
+      return res.json({
+        ok: true,
+        dryRun: true,
+        papers: planned.map((p) => ({ year: p.year, shift: p.shift, questions: p.questions.length })),
+        message: `${planned.length} papers banenge (${all.length} questions).`,
+      });
+    }
+
+    const results: Array<{ testId: string; title: string; year: number | null; shift: string; questions: number }> = [];
+    for (const paper of planned) {
+      const scheme = markingSchemeFor(examType, paper.year);
+      // Deterministic id → re-running refreshes the same paper.
+      const testId = `test_pyq_${createHash('sha1').update(`${examType}|${paper.year ?? ''}|${paper.shift}`.toLowerCase()).digest('hex').slice(0, 20)}`;
+      const title = paper.shift.toLowerCase().includes(String(paper.year ?? ''))
+        ? `${examType} — ${paper.shift}`
+        : `${examType} ${paper.year ?? ''} — ${paper.shift}`.replace(/\s+/g, ' ').trim();
+      const row = buildTestRow({
+        id: testId,
+        title,
+        questions: paper.questions,
+        targetExam: examType,
+        testType: 'PYQ Paper',
+        subject: 'All',
+        duration: scheme.duration,
+        difficulty: 'Moderate',
+        uid,
+        marks: scheme.marks,
+        negative: scheme.negative,
+        year: paper.year,
+        shift: paper.shift,
+      });
+      const { error: upErr } = await (db as any).from('tests').upsert(row, { onConflict: 'id' });
+      if (upErr) return bad(res, 'DB_ERROR', `Paper save fail: ${String(upErr.message || '').slice(0, 120)}`, 500);
+      await db.from('questions').update({ test_id: testId }).in('id', paper.questions.map((q) => q.id));
+      results.push({ testId, title, year: paper.year, shift: paper.shift, questions: paper.questions.length });
+    }
+
+    facetCache = null;
+    res.json({
+      ok: true,
+      papers: results,
+      message: `${results.length} paper${results.length === 1 ? '' : 's'} publish ho gaye (${all.length} questions) — Test Series me year/shift wise dikhenge.`,
+    });
   });
 
   /* ── Official notes / material → real marketplace rows ─────────────────── */

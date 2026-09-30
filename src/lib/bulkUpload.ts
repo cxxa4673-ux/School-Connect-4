@@ -66,7 +66,22 @@ const HEADER_ALIASES: Record<string, string> = {
   type: 'questionType', questiontype: 'questionType',
   formula: 'formulaUsed', formulaused: 'formulaUsed', concept: 'keyConcept', keyconcept: 'keyConcept',
   tags: 'tags', marks: 'marks',
+  // Figure-based questions: JEE/NEET papers are full of them. The image cannot
+  // live inside a CSV cell, so a URL column is accepted and folded into the
+  // question text using the same `[Figure: … — url]` convention the shipped
+  // question banks use (see data/question-banks/README.md).
+  figure: 'figureUrl', figureurl: 'figureUrl', image: 'figureUrl', imageurl: 'figureUrl',
+  diagram: 'figureUrl', img: 'figureUrl', picture: 'figureUrl',
+  figurecaption: 'figureCaption', imagecaption: 'figureCaption', caption: 'figureCaption',
 };
+
+/** Only http(s) — a `javascript:` or `data:` "image" must never reach a student. */
+function safeFigureUrl(raw: unknown): string {
+  const url = String(raw ?? '').trim();
+  if (!url) return '';
+  if (!/^https?:\/\//i.test(url)) return '';
+  return url.slice(0, 500);
+}
 
 const SUBJECT_ALIASES: Record<string, SubjectName> = {
   physics: 'Physics', phy: 'Physics', chemistry: 'Chemistry', chem: 'Chemistry',
@@ -195,6 +210,15 @@ function toQuestion(rawIn: Raw, rowNo: number, defaults: UploadDefaults): { ques
   const examType = String(raw.examType ?? '').trim() || defaults.examType;
   const tags = Array.isArray(raw.tags) ? raw.tags.map(String) : typeof raw.tags === 'string' && raw.tags.trim() ? raw.tags.split(/\s*[|;,]\s*/) : [];
 
+  // Fold an image column into the text so the question is still complete when
+  // it reaches the PYQ explorer / CBT engine.
+  const figureUrl = safeFigureUrl(raw.figureUrl);
+  const figureCaption = String(raw.figureCaption ?? '').trim().slice(0, 200);
+  if (raw.figureUrl && !figureUrl) return { error: 'Figure URL must start with http:// or https://.' };
+  const textWithFigure = figureUrl
+    ? `${text}\n\n[Figure: ${figureCaption || 'see image'} — ${figureUrl}]`
+    : text;
+
   const question: Question = {
     id: `q_up_${hash(`${defaults.authorId}|${examType}|${text}|${options.join('|')}|${numericalAnswer ?? ''}`)}`,
     subject,
@@ -203,7 +227,7 @@ function toQuestion(rawIn: Raw, rowNo: number, defaults: UploadDefaults): { ques
     examType: examType as ExamType,
     year,
     shiftOrSet: String(raw.shiftOrSet ?? '').trim() || `${year} ${examType} — ${defaults.authorName}`,
-    questionText: text,
+    questionText: textWithFigure,
     questionType: isNumerical ? 'numerical' : 'single_correct',
     options: isNumerical ? [] : options,
     correctOptionIndex,
@@ -216,7 +240,7 @@ function toQuestion(rawIn: Raw, rowNo: number, defaults: UploadDefaults): { ques
     authorId: defaults.authorId,
     teacherId: defaults.authorId,
     authorName: defaults.authorName,
-    tags: Array.from(new Set(['Faculty Upload', subject, examType, ...tags.map((t) => String(t).trim()).filter(Boolean)])),
+    tags: Array.from(new Set(['Faculty Upload', subject, examType, ...(figureUrl ? ['Figure-based'] : []), ...tags.map((t) => String(t).trim()).filter(Boolean)])),
   };
   const check = validateQuestion(question);
   if (!check.valid) return { error: check.message };
@@ -280,10 +304,10 @@ export function parseQuestionUpload(text: string, fileName: string, defaults: Up
 }
 
 export const QUESTION_CSV_TEMPLATE = [
-  'subject,chapter,topic,exam,year,difficulty,type,question,option_a,option_b,option_c,option_d,answer,numerical_answer,tolerance,explanation',
-  'Physics,Laws of Motion,Friction,JEE Main,2025,Medium,mcq,"A block of mass 2 kg rests on a rough surface (μ = 0.5). The minimum horizontal force to start motion is (g = 10 m/s²)",5 N,10 N,20 N,2 N,b,,,"Limiting friction f = μN = μmg = 0.5 × 2 × 10 = 10 N. Any force above 10 N starts the motion, so the minimum is 10 N."',
-  'Chemistry,Structure of Atom,Bohr model,NEET UG,2025,Easy,mcq,"The energy of an electron in the n = 2 orbit of hydrogen is",−13.6 eV,−3.4 eV,−1.51 eV,−0.85 eV,option b,,,"E_n = −13.6/n² eV. For n = 2: E = −13.6/4 = −3.4 eV."',
-  'Mathematics,Definite Integrals,King property,JEE Main,2025,Hard,numerical,"Evaluate ∫₀^π x·sin x /(1 + cos² x) dx and give the value of (4/π²) × the integral",,,,,,1,0.01,"Apply f(x) = f(π − x): 2I = π ∫₀^π sin x/(1 + cos² x) dx = π[−tan⁻¹(cos x)]₀^π = π(π/2) so I = π²/4, hence (4/π²)·I = 1."',
+  'subject,chapter,topic,exam,year,shift,difficulty,type,question,option_a,option_b,option_c,option_d,answer,numerical_answer,tolerance,figure,explanation',
+  'Physics,Laws of Motion,Friction,JEE Main,2025,2025 Jan 22 Shift 1,Medium,mcq,"A block of mass 2 kg rests on a rough surface (μ = 0.5). The minimum horizontal force to start motion is (g = 10 m/s²)",5 N,10 N,20 N,2 N,b,,,,"Limiting friction f = μN = μmg = 0.5 × 2 × 10 = 10 N. Any force above 10 N starts the motion, so the minimum is 10 N."',
+  'Chemistry,Structure of Atom,Bohr model,NEET UG,2025,2025 May 05 Paper 1,Easy,mcq,"The energy of an electron in the n = 2 orbit of hydrogen is",−13.6 eV,−3.4 eV,−1.51 eV,−0.85 eV,option b,,,,"E_n = −13.6/n² eV. For n = 2: E = −13.6/4 = −3.4 eV."',
+  'Mathematics,Definite Integrals,King property,JEE Main,2025,2025 Jan 22 Shift 2,Hard,numerical,"Evaluate ∫₀^π x·sin x /(1 + cos² x) dx and give the value of (4/π²) × the integral",,,,,,1,0.01,,"Apply f(x) = f(π − x): 2I = π ∫₀^π sin x/(1 + cos² x) dx = π[−tan⁻¹(cos x)]₀^π = π(π/2) so I = π²/4, hence (4/π²)·I = 1."',
 ].join('\n');
 
 /* ------------------------------------------------------------------ */

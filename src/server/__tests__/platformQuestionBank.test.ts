@@ -76,10 +76,15 @@ function fakeDb(columns: string[], rows: Record<string, unknown>[]) {
   return { db: { from } as any, attempts };
 }
 
+// Mirrors the REAL base schema (migration 20260826112805): shift_or_set,
+// numerical_answer/tolerance, tags, test_id, formula_used and key_concept have
+// existed since day one — only created_at (037) / deleted_at (009) / author_id
+// arrived later, which is what the fallback ladder exists for.
 const BASE_COLUMNS = [
-  'id', 'exam_type', 'subject', 'chapter', 'topic', 'year', 'difficulty',
-  'question_text', 'question_type', 'options', 'correct_option_index',
-  'explanation', 'author_id', 'deleted_at', 'updated_at',
+  'id', 'test_id', 'exam_type', 'subject', 'chapter', 'topic', 'year', 'shift_or_set',
+  'difficulty', 'question_text', 'question_type', 'options', 'correct_option_index',
+  'numerical_answer', 'numerical_tolerance', 'explanation', 'formula_used', 'key_concept',
+  'tags', 'author_id', 'deleted_at', 'updated_at',
 ];
 
 const ROW = {

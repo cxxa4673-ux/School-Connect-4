@@ -8,26 +8,72 @@
  * not list this account, whatever the UI thinks.
  */
 
+import { parseCsv } from '../lib/bulkUpload';
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
 
 export interface PlatformQuestion {
   id: string;
+  testId?: string;
   examType: string;
   subject: string;
   chapter: string;
   topic?: string;
   year?: number;
+  /** "2025 Jan 22 Shift 1" — the real paper this question came from. */
+  shiftOrSet?: string;
   difficulty?: string;
   questionText: string;
   questionType: string;
   options: string[];
   correctOptionIndex: number;
+  numericalAnswer?: number;
+  numericalTolerance?: number;
   explanation?: string;
+  formulaUsed?: string;
+  keyConcept?: string;
+  tags?: string[];
   authorId?: string;
   createdAt?: string;
+  /** Set when the question is withdrawn (soft delete) — restorable. */
+  withdrawnAt?: string;
+}
+
+/** One real exam paper as it exists inside the bank. */
+export interface BankPaper {
+  examType: string;
+  year: number | null;
+  shiftOrSet: string;
+  count: number;
+  withdrawn: number;
+  linked: number;
+}
+
+export interface BankFacets {
+  total: number;
+  withdrawn: number;
+  truncated: boolean;
+  exams: Array<{ name: string; count: number }>;
+  subjects: Array<{ name: string; count: number }>;
+  papers: BankPaper[];
+}
+
+export interface QuestionFilters {
+  exam?: string;
+  subject?: string;
+  chapter?: string;
+  year?: number;
+  shift?: string;
+  type?: string;
+  difficulty?: string;
+  q?: string;
+  mine?: boolean;
+  status?: 'live' | 'withdrawn' | 'all';
 }
 
 export interface QuestionDraft {
+  /** Optional — the server derives a stable id from the content when omitted,
+   * which is what makes a re-import an update instead of a duplicate. */
+  id?: string;
   questionText: string;
   options: string[];
   correctOptionIndex: number;
@@ -36,8 +82,15 @@ export interface QuestionDraft {
   chapter: string;
   topic?: string;
   year?: number;
+  shiftOrSet?: string;
+  questionType?: 'single_correct' | 'numerical' | 'assertion_reason';
+  numericalAnswer?: number;
+  numericalTolerance?: number;
   difficulty?: string;
   explanation?: string;
+  formulaUsed?: string;
+  keyConcept?: string;
+  tags?: string[];
 }
 
 export interface PlatformAnalytics {
@@ -98,25 +151,122 @@ async function send<T>(
 
 /* ── Question bank ──────────────────────────────────────────────────────── */
 
-export function listPlatformQuestions(
-  opts: { exam?: string; subject?: string; limit?: number; offset?: number } = {},
-  profile?: Record<string, unknown> | null
-): Promise<ContentResult<{ total: number; questions: PlatformQuestion[] }>> {
+/** Builds the query string every question route understands. */
+function filterParams(f: QuestionFilters = {}): URLSearchParams {
   const params = new URLSearchParams();
-  if (opts.exam) params.set('exam', opts.exam);
-  if (opts.subject) params.set('subject', opts.subject);
-  params.set('limit', String(opts.limit ?? 100));
-  params.set('offset', String(opts.offset ?? 0));
+  if (f.exam) params.set('exam', f.exam);
+  if (f.subject) params.set('subject', f.subject);
+  if (f.chapter) params.set('chapter', f.chapter);
+  if (f.shift) params.set('shift', f.shift);
+  if (f.type) params.set('type', f.type);
+  if (f.difficulty) params.set('difficulty', f.difficulty);
+  if (typeof f.year === 'number' && Number.isFinite(f.year)) params.set('year', String(f.year));
+  if (f.q && f.q.trim()) params.set('q', f.q.trim());
+  if (f.mine) params.set('mine', 'true');
+  if (f.status && f.status !== 'live') params.set('status', f.status);
+  return params;
+}
+
+export function listPlatformQuestions(
+  opts: QuestionFilters & { limit?: number; offset?: number } = {},
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{ total: number; limit: number; offset: number; questions: PlatformQuestion[] }>> {
+  const params = filterParams(opts);
+  params.set('limit', String(Math.min(200, Math.max(1, opts.limit ?? 50))));
+  params.set('offset', String(Math.max(0, opts.offset ?? 0)));
   return send('GET', `/api/platform-content/questions?${params.toString()}`, undefined, profile);
 }
 
-/** Single question ya poori bulk list — server har row dobara validate karta hai. */
-export function uploadPlatformQuestions(
-  items: QuestionDraft[] | QuestionDraft,
+/**
+ * Every exam / year / shift present in the bank, with counts — this is what the
+ * console browses instead of "the newest 100 rows".
+ */
+export function fetchBankFacets(
+  opts: { refresh?: boolean } = {},
   profile?: Record<string, unknown> | null
-): Promise<ContentResult<{ inserted: number; skipped: string[] }>> {
-  const payload = Array.isArray(items) ? { items } : (items as unknown as Record<string, unknown>);
-  return send('POST', '/api/platform-content/questions', payload, profile);
+): Promise<ContentResult<BankFacets>> {
+  const suffix = opts.refresh ? '?refresh=true' : '';
+  return send('GET', `/api/platform-content/questions/facets${suffix}`, undefined, profile);
+}
+
+/**
+ * Chunk size. The server accepts 500 per request and the body limit is 10 MB;
+ * a JEE question with a worked solution is ~3 KB, so 150 per request keeps
+ * every call around 0.5 MB even for the heaviest papers. A 15 000-question
+ * import therefore just works instead of dying on "request entity too large".
+ */
+export const UPLOAD_CHUNK_SIZE = 150;
+
+export interface UploadProgress {
+  done: number;
+  total: number;
+  inserted: number;
+  updated: number;
+}
+
+export interface UploadSummary {
+  inserted: number;
+  updated: number;
+  received: number;
+  skipped: string[];
+  batches: number;
+  failedBatches: number;
+}
+
+/**
+ * Single question ya poori bulk list — server har row dobara validate karta hai.
+ *
+ * Large imports are split into chunks automatically and reported as one
+ * summary; a failed chunk never rolls back the chunks that already landed
+ * (re-running is safe because ids are content-derived).
+ */
+export async function uploadPlatformQuestions(
+  items: QuestionDraft[] | QuestionDraft,
+  profile?: Record<string, unknown> | null,
+  onProgress?: (p: UploadProgress) => void
+): Promise<ContentResult<UploadSummary>> {
+  const list = Array.isArray(items) ? items : [items];
+  if (!list.length) return { ok: false, code: 'BAD_REQUEST', message: 'Koi question nahi mila.' };
+
+  const summary: UploadSummary = { inserted: 0, updated: 0, received: 0, skipped: [], batches: 0, failedBatches: 0 };
+  let lastError: ContentResult<unknown> | null = null;
+
+  for (let i = 0; i < list.length; i += UPLOAD_CHUNK_SIZE) {
+    const chunk = list.slice(i, i + UPLOAD_CHUNK_SIZE);
+    const res = await send<{ inserted?: number; updated?: number; received?: number; skipped?: string[] }>(
+      'POST',
+      '/api/platform-content/questions',
+      { items: chunk },
+      profile
+    );
+    summary.batches += 1;
+    if (res.ok && res.data) {
+      summary.inserted += Number(res.data.inserted) || 0;
+      summary.updated += Number(res.data.updated) || 0;
+      summary.received += Number(res.data.received) || chunk.length;
+      if (Array.isArray(res.data.skipped)) summary.skipped.push(...res.data.skipped.slice(0, 20));
+    } else {
+      summary.failedBatches += 1;
+      lastError = res;
+      summary.skipped.push(`Batch ${summary.batches}: ${res.message || 'fail'}`);
+    }
+    onProgress?.({
+      done: Math.min(i + chunk.length, list.length),
+      total: list.length,
+      inserted: summary.inserted,
+      updated: summary.updated,
+    });
+  }
+
+  if (summary.inserted === 0 && summary.updated === 0 && lastError) {
+    return { ok: false, code: lastError.code, message: lastError.message, data: summary };
+  }
+  const tail = summary.failedBatches ? ` · ${summary.failedBatches} batch fail` : '';
+  return {
+    ok: true,
+    data: summary,
+    message: `${summary.inserted} naye add, ${summary.updated} update hue${tail}.`,
+  };
 }
 
 export function updatePlatformQuestion(
@@ -127,11 +277,60 @@ export function updatePlatformQuestion(
   return send('PUT', `/api/platform-content/questions/${encodeURIComponent(id)}`, patch, profile);
 }
 
+/** Soft withdraw by default (restorable); `hard` really deletes the row. */
 export function withdrawPlatformQuestion(
   id: string,
-  profile?: Record<string, unknown> | null
+  profile?: Record<string, unknown> | null,
+  opts: { hard?: boolean } = {}
 ): Promise<ContentResult> {
-  return send('DELETE', `/api/platform-content/questions/${encodeURIComponent(id)}`, undefined, profile);
+  const suffix = opts.hard ? '?hard=true' : '';
+  return send('DELETE', `/api/platform-content/questions/${encodeURIComponent(id)}${suffix}`, undefined, profile);
+}
+
+/** Undo a withdraw — for one id, a list of ids, or a whole filtered scope. */
+export function restorePlatformQuestions(
+  opts: { ids?: string[]; filters?: QuestionFilters } = {},
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{ restored: number }>> {
+  const params = filterParams(opts.filters);
+  const qs = params.toString();
+  const suffix = qs ? `?${qs}` : '';
+  return send('POST', `/api/platform-content/questions/restore${suffix}`, { ids: opts.ids || [] }, profile);
+}
+
+/**
+ * Bulk withdraw/delete with a SCOPE — "2019 ke sab hatao" instead of the old
+ * all-or-nothing purge. `mode: 'hard'` needs confirm 'DELETE'; wiping the whole
+ * bank still needs confirm 'PURGE'.
+ */
+export function bulkDeleteQuestions(
+  opts: { ids?: string[]; filters?: QuestionFilters; mode?: 'withdraw' | 'hard'; confirm?: string } = {},
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{ deleted: number; mode: string }>> {
+  const params = filterParams(opts.filters);
+  params.set('mode', opts.mode || 'withdraw');
+  if (opts.confirm) params.set('confirm', opts.confirm);
+  return send(
+    'DELETE',
+    `/api/platform-content/questions?${params.toString()}`,
+    { ids: opts.ids || [] },
+    profile
+  );
+}
+
+/**
+ * One click → real papers. Groups the banked questions by exam + year + shift
+ * and publishes one `tests` row per shift, in paper order, with that era's
+ * marking scheme. Re-running refreshes the same papers.
+ */
+export function buildPyqPapers(
+  opts: { examType: string; year?: number; shift?: string; dryRun?: boolean; maxPapers?: number },
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{
+  papers: Array<{ testId?: string; title?: string; year: number | null; shift: string; questions: number }>;
+  dryRun?: boolean;
+}>> {
+  return send('POST', '/api/platform-content/papers', opts, profile);
 }
 
 /* ── Official tests ─────────────────────────────────────────────────────── */
@@ -218,10 +417,12 @@ export function purgePlatformTables(
   return send('POST', '/api/platform-admin/purge', { confirm: 'PURGE_ALL_FAKE', tables }, profile);
 }
 
+/** Nuclear option — permanently removes EVERY question. Prefer
+ * `bulkDeleteQuestions` with a filter; this exists for "start from zero". */
 export function purgeQuestionBank(
   profile?: Record<string, unknown> | null
 ): Promise<ContentResult<{ deleted: number }>> {
-  return send('DELETE', '/api/platform-content/questions?confirm=PURGE', undefined, profile);
+  return send('DELETE', '/api/platform-content/questions?confirm=PURGE&mode=hard', { ids: [] }, profile);
 }
 
 /* ── Featured (directory pinning) ───────────────────────────────────────── */
@@ -242,14 +443,125 @@ export interface ParsedImport {
 }
 
 /**
- * CSV header (order-free, case-free):
- *   questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,difficulty,explanation
- * correctOption: A/B/C/D (ya 1-based number). JSON: QuestionDraft[] shape.
+ * CSV header (order-free, case-free). Everything except the first three is
+ * optional:
+ *   questionText, optionA..optionE, correctOption,
+ *   examType, subject, chapter, topic, year, shift, type,
+ *   numericalAnswer, tolerance, difficulty, explanation, tags, id
+ *
+ * `correctOption` accepts A/B/C/D, 1–5, or the option text itself.
+ * `type` accepts mcq / single_correct / numerical / integer / assertion_reason.
+ * JSON: an array of QuestionDraft objects (or `{items:[…]}`).
  */
 export function parseBulkImport(raw: string): ParsedImport {
   const errors: string[] = [];
   const text = raw.trim();
   if (!text) return { items: [], errors: ['Kuch paste nahi kiya.'] };
+
+  const num = (v: unknown): number | undefined => {
+    if (v === undefined || v === null || String(v).trim() === '') return undefined;
+    const n = Number(String(v).trim());
+    return Number.isFinite(n) ? n : undefined;
+  };
+  const normType = (v: unknown, opts: string[], hasNumeric: boolean): QuestionDraft['questionType'] => {
+    const key = String(v ?? '').toLowerCase().replace(/[^a-z]/g, '');
+    if (key.startsWith('num') || key === 'integer' || key === 'nat') return 'numerical';
+    if (key.startsWith('assertion') || key === 'ar') return 'assertion_reason';
+    if (!opts.length && hasNumeric) return 'numerical';
+    return 'single_correct';
+  };
+  /** Only http(s) — a `javascript:`/`data:` "image" must never reach a student. */
+  const safeFigureUrl = (v: unknown): string => {
+    const url = String(v ?? '').trim();
+    return /^https?:\/\//i.test(url) ? url.slice(0, 500) : '';
+  };
+  const splitTags = (v: unknown): string[] | undefined => {
+    if (Array.isArray(v)) return v.map((t) => String(t).trim()).filter(Boolean);
+    const sv = String(v ?? '').trim();
+    if (!sv) return undefined;
+    return sv.split(/\s*[|;]\s*/).map((t) => t.trim()).filter(Boolean);
+  };
+
+  /**
+   * Shared row → draft, so CSV and JSON can never validate differently.
+   *
+   * `numericBase` is the one place they legitimately differ: a spreadsheet's
+   * "Answer" column numbers the options 1–4, while a JSON draft carries the
+   * app's 0-based `correctOptionIndex`.
+   */
+  const toDraft = (
+    b: Record<string, unknown>,
+    label: string,
+    numericBase: 'zero' | 'one' = 'zero'
+  ): QuestionDraft | null => {
+    const baseText = String(b.questionText ?? '').trim();
+    if (!baseText) { errors.push(`${label}: questionText khali`); return null; }
+    // JEE/NEET papers are full of diagram questions. The image itself cannot
+    // live in a CSV cell, so a URL column is folded into the text with the same
+    // `[Figure: … — url]` convention the shipped banks use.
+    const rawFigure = String(b.figureUrl ?? '').trim();
+    const figureUrl = safeFigureUrl(rawFigure);
+    if (rawFigure && !figureUrl) { errors.push(`${label}: figure URL http(s) hona chahiye`); return null; }
+    const questionText = figureUrl ? `${baseText}\n\n[Figure: see image — ${figureUrl}]` : baseText;
+    const options = (Array.isArray(b.options) ? b.options : [])
+      .map((o) => String(o ?? '').trim())
+      .filter(Boolean);
+    const numericalAnswer = num(b.numericalAnswer);
+    const questionType = normType(b.questionType, options, numericalAnswer !== undefined);
+
+    if (questionType === 'numerical') {
+      if (numericalAnswer === undefined) { errors.push(`${label}: numerical question me answer chahiye`); return null; }
+    } else if (options.length < 2) {
+      errors.push(`${label}: kam se kam 2 options chahiye`);
+      return null;
+    }
+
+    let correctOptionIndex = 0;
+    if (questionType !== 'numerical') {
+      const rawCorrect = b.correctOptionIndex;
+      const asNum = num(rawCorrect);
+      const sv = String(rawCorrect ?? '').trim();
+      const letter = sv.toUpperCase().match(/^\(?([A-E])\)?$/);
+      if (letter) correctOptionIndex = letter[1].charCodeAt(0) - 65;
+      else if (asNum !== undefined && Number.isInteger(asNum)) {
+        correctOptionIndex = numericBase === 'one' ? Math.max(0, asNum - 1) : asNum;
+      } else if (sv) {
+        const idx = options.findIndex((o) => o.toLowerCase() === sv.toLowerCase());
+        correctOptionIndex = idx >= 0 ? idx : 0;
+      }
+      if (correctOptionIndex < 0 || correctOptionIndex >= options.length) {
+        errors.push(`${label}: correct option (${sv || '—'}) options ke range me nahi`);
+        return null;
+      }
+    }
+
+    const year = num(b.year);
+    if (year !== undefined && (year < 1990 || year > new Date().getFullYear() + 1)) {
+      errors.push(`${label}: year ${year} galat hai`);
+      return null;
+    }
+
+    return {
+      id: b.id ? String(b.id).trim() : undefined,
+      questionText,
+      options,
+      correctOptionIndex,
+      examType: String(b.examType ?? '').trim(),
+      subject: String(b.subject ?? '').trim(),
+      chapter: String(b.chapter ?? '').trim(),
+      topic: b.topic ? String(b.topic).trim() : undefined,
+      year,
+      shiftOrSet: b.shiftOrSet ? String(b.shiftOrSet).trim() : undefined,
+      questionType,
+      numericalAnswer: questionType === 'numerical' ? numericalAnswer : undefined,
+      numericalTolerance: questionType === 'numerical' ? num(b.numericalTolerance) ?? 0 : undefined,
+      difficulty: b.difficulty ? String(b.difficulty).trim() : undefined,
+      explanation: b.explanation ? String(b.explanation) : undefined,
+      formulaUsed: b.formulaUsed ? String(b.formulaUsed).trim() : undefined,
+      keyConcept: b.keyConcept ? String(b.keyConcept).trim() : undefined,
+      tags: figureUrl ? [...(splitTags(b.tags) || []), 'Figure-based'] : splitTags(b.tags),
+    };
+  };
 
   // JSON first — an array of drafts, or {items:[…]}.
   if (text.startsWith('[') || text.startsWith('{')) {
@@ -259,22 +571,27 @@ export function parseBulkImport(raw: string): ParsedImport {
       if (!Array.isArray(arr) || !arr.length) return { items: [], errors: ['JSON me questions ki array nahi mili.'] };
       const items: QuestionDraft[] = [];
       (arr as unknown[]).forEach((it, i) => {
-        const b = it as Record<string, unknown>;
-        const options = Array.isArray(b.options) ? (b.options as unknown[]).map(String) : [];
-        if (!String(b.questionText || '').trim()) { errors.push(`#${i + 1}: questionText khali`); return; }
-        if (options.length < 2) { errors.push(`#${i + 1}: kam se kam 2 options`); return; }
-        items.push({
-          questionText: String(b.questionText),
-          options,
-          correctOptionIndex: Number(b.correctOptionIndex) || 0,
-          examType: String(b.examType || ''),
-          subject: String(b.subject || ''),
-          chapter: String(b.chapter || ''),
-          topic: b.topic ? String(b.topic) : undefined,
-          year: b.year ? Number(b.year) : undefined,
-          difficulty: b.difficulty ? String(b.difficulty) : undefined,
-          explanation: b.explanation ? String(b.explanation) : undefined,
-        });
+        const b = { ...(it as Record<string, unknown>) };
+        // Accept the snake_case shape our exports/seed files use as well.
+        const alias = (from: string, to: string) => {
+          if (b[to] === undefined && b[from] !== undefined) b[to] = b[from];
+        };
+        alias('question_text', 'questionText');
+        alias('exam_type', 'examType');
+        alias('shift_or_set', 'shiftOrSet');
+        alias('shift', 'shiftOrSet');
+        alias('session', 'shiftOrSet');
+        alias('question_type', 'questionType');
+        alias('correct_option_index', 'correctOptionIndex');
+        alias('numerical_answer', 'numericalAnswer');
+        alias('numerical_tolerance', 'numericalTolerance');
+        alias('formula_used', 'formulaUsed');
+        alias('key_concept', 'keyConcept');
+        alias('figure', 'figureUrl');
+        alias('image', 'figureUrl');
+        alias('imageUrl', 'figureUrl');
+        const draft = toDraft(b, `#${i + 1}`);
+        if (draft) items.push(draft);
       });
       return { items, errors };
     } catch {
@@ -282,30 +599,11 @@ export function parseBulkImport(raw: string): ParsedImport {
     }
   }
 
-  // CSV — first row must be the header.
-  const splitCsvLine = (line: string): string[] => {
-    const out: string[] = [];
-    let cur = '';
-    let inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (ch === '"') {
-        if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
-        else inQ = !inQ;
-      } else if (ch === ',' && !inQ) {
-        out.push(cur);
-        cur = '';
-      } else cur += ch;
-    }
-    out.push(cur);
-    return out.map((s) => s.trim());
-  };
-  const lines = text.split(/\r?\n/).filter((l) => l.trim());
-  if (lines.length < 2) return { items: [], errors: ['CSV me header + kam se kam 1 question chahiye.'] };
-  // Keep digits too — the option1..option5 aliases must be able to match a
-  // header literally written "option1" (digits stripped → 'option' → never
-  // matched, and the whole numeric-alias format silently broke).
-  const header = splitCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
+  // CSV — RFC-4180 aware (quoted commas AND newlines survive, which matters
+  // because a worked solution routinely contains both).
+  const rows = parseCsv(text);
+  if (rows.length < 2) return { items: [], errors: ['CSV me header + kam se kam 1 question chahiye.'] };
+  const header = rows[0].map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
   const idxOf = (...names: string[]) => {
     for (const n of names) {
       const i = header.indexOf(n);
@@ -313,45 +611,60 @@ export function parseBulkImport(raw: string): ParsedImport {
     }
     return -1;
   };
-  const iTxt = idxOf('questiontext', 'question', 'text');
-  const iOptStart = idxOf('optiona', 'option1', 'a');
-  const iCorrect = idxOf('correctoption', 'correct', 'answer');
+  const iTxt = idxOf('questiontext', 'question', 'text', 'statement');
+  const iCorrect = idxOf('correctoption', 'correct', 'answer', 'correctoptionindex', 'key');
   const iExam = idxOf('examtype', 'exam');
   const iSub = idxOf('subject');
-  const iChap = idxOf('chapter');
-  const iTopic = idxOf('topic');
+  const iChap = idxOf('chapter', 'unit');
+  const iTopic = idxOf('topic', 'subtopic');
   const iYear = idxOf('year');
-  const iDiff = idxOf('difficulty');
+  const iShift = idxOf('shift', 'shiftorset', 'session', 'paper', 'set');
+  const iType = idxOf('type', 'questiontype');
+  const iNum = idxOf('numericalanswer', 'numeric', 'value');
+  const iTol = idxOf('tolerance', 'numericaltolerance');
+  const iDiff = idxOf('difficulty', 'level');
   const iExp = idxOf('explanation', 'solution');
-  if (iTxt < 0 || iOptStart < 0 || iCorrect < 0) {
-    return { items: [], errors: ['Header me questionText, optionA..D aur correctOption chahiye.'] };
+  const iTags = idxOf('tags');
+  const iFig = idxOf('figure', 'figureurl', 'image', 'imageurl', 'diagram', 'img');
+  const iId = idxOf('id');
+  const optionCols = ['a', 'b', 'c', 'd', 'e'].map((letter, k) =>
+    idxOf(`option${letter}`, `option${k + 1}`, letter, `opt${k + 1}`, `choice${letter}`)
+  );
+
+  if (iTxt < 0) return { items: [], errors: ['Header me questionText column chahiye.'] };
+  if (iCorrect < 0 && iNum < 0) {
+    return { items: [], errors: ['Header me correctOption (MCQ) ya numericalAnswer (numerical) chahiye.'] };
   }
+
   const items: QuestionDraft[] = [];
-  for (let l = 1; l < lines.length; l++) {
-    const cols = splitCsvLine(lines[l]);
-    const grab = (i: number) => (i >= 0 && i < cols.length ? cols[i] : '');
-    const options: string[] = [];
-    for (let k = 0; k < 5; k++) {
-      const oi = idxOf(`option${'abcde'[k]}`, `option${k + 1}`, 'abcde'[k]);
-      if (oi >= 0 && grab(oi)) options.push(grab(oi));
-    }
-    const correctRaw = grab(iCorrect).toUpperCase();
-    const letterIdx = 'ABCD'.indexOf(correctRaw);
-    const correct = letterIdx >= 0 ? letterIdx : Number(correctRaw) ? Number(correctRaw) - 1 : 0;
-    if (!grab(iTxt)) { errors.push(`Row ${l + 1}: questionText khali`); continue; }
-    if (options.length < 2) { errors.push(`Row ${l + 1}: kam se kam 2 options`); continue; }
-    items.push({
-      questionText: grab(iTxt),
-      options,
-      correctOptionIndex: Math.min(Math.max(0, correct), options.length - 1),
-      examType: grab(iExam),
-      subject: grab(iSub),
-      chapter: grab(iChap),
-      topic: grab(iTopic) || undefined,
-      year: grab(iYear) ? Number(grab(iYear)) : undefined,
-      difficulty: grab(iDiff) || undefined,
-      explanation: grab(iExp) || undefined,
-    });
+  for (let l = 1; l < rows.length; l += 1) {
+    const cols = rows[l];
+    const grab = (i: number) => (i >= 0 && i < cols.length ? String(cols[i] ?? '').trim() : '');
+    const options = optionCols.map(grab).filter(Boolean);
+    const draft = toDraft(
+      {
+        id: grab(iId) || undefined,
+        questionText: grab(iTxt),
+        options,
+        correctOptionIndex: grab(iCorrect),
+        examType: grab(iExam),
+        subject: grab(iSub),
+        chapter: grab(iChap),
+        topic: grab(iTopic),
+        year: grab(iYear),
+        shiftOrSet: grab(iShift),
+        questionType: grab(iType),
+        numericalAnswer: grab(iNum),
+        numericalTolerance: grab(iTol),
+        difficulty: grab(iDiff),
+        explanation: grab(iExp),
+        tags: grab(iTags),
+        figureUrl: grab(iFig),
+      },
+      `Row ${l + 1}`,
+      'one'
+    );
+    if (draft) items.push(draft);
   }
   return { items, errors };
 }

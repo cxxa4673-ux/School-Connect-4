@@ -1,0 +1,373 @@
+/**
+ * Platform-admin question bank WRITE paths.
+ *
+ * The console could add questions but not run a real PYQ product on them:
+ *
+ *  1. the import route never wrote `shift_or_set`, so "2025 Jan 22 Shift 1"
+ *     was lost and shift-wise papers were impossible;
+ *  2. it forced `question_type: 'mcq'` — not one of the three shapes the app
+ *     understands — so every JEE Section-B numerical lost its answer;
+ *  3. ids were `Date.now() + Math.random()`, so re-importing the same file
+ *     doubled the bank instead of correcting it;
+ *  4. the answer key could not be edited at all, and a withdraw could not be
+ *     undone;
+ *  5. bulk delete was all-or-nothing (`confirm=PURGE`, hard, no filter).
+ *
+ * These cases pin each of those fixes.
+ */
+import { describe, expect, it, vi } from 'vitest';
+import { registerPlatformContent } from '../platformContent';
+
+type Handler = (req: any, res: any) => unknown;
+
+function fakeApp() {
+  const routes = new Map<string, Handler>();
+  const register = (verb: string) => (p: string, ..._mw: unknown[]) => {
+    routes.set(`${verb} ${p}`, _mw[_mw.length - 1] as Handler);
+  };
+  return {
+    app: { get: register('GET'), post: register('POST'), put: register('PUT'), delete: register('DELETE') } as any,
+    routes,
+  };
+}
+
+function fakeRes() {
+  const out: { status: number; body: any } = { status: 200, body: null };
+  const res: any = {
+    status: (s: number) => { out.status = s; return res; },
+    json: (b: any) => { out.body = b; return res; },
+  };
+  return { res, out };
+}
+
+/** In-memory PostgREST double: enough of the chain for these routes. */
+function memoryDb(seed: Record<string, unknown>[] = []) {
+  const tables: Record<string, Record<string, unknown>[]> = { questions: [...seed], tests: [] };
+  const calls: string[] = [];
+
+  const from = (table: string) => {
+    let rows = () => tables[table] || (tables[table] = []);
+    const filters: Array<(r: Record<string, unknown>) => boolean> = [];
+    let op: 'select' | 'update' | 'delete' | 'insert' | 'upsert' = 'select';
+    let payload: any = null;
+    let single = false;
+
+    const run = () => {
+      const all = rows();
+      if (op === 'insert' || op === 'upsert') {
+        const items: Record<string, unknown>[] = Array.isArray(payload) ? payload : [payload];
+        items.forEach((item) => {
+          const i = all.findIndex((r) => r.id === item.id);
+          if (i >= 0 && op === 'upsert') all[i] = { ...all[i], ...item };
+          else if (i >= 0) return;
+          else all.push({ ...item });
+        });
+        return { data: items, error: null, count: items.length };
+      }
+      const matched = all.filter((r) => filters.every((f) => f(r)));
+      if (op === 'update') {
+        matched.forEach((r) => Object.assign(r, payload));
+        return { data: matched, error: null, count: matched.length };
+      }
+      if (op === 'delete') {
+        tables[table] = all.filter((r) => !matched.includes(r));
+        rows = () => tables[table];
+        return { data: matched, error: null, count: matched.length };
+      }
+      return { data: single ? (matched[0] ?? null) : matched, error: null, count: matched.length };
+    };
+
+    const builder: any = {
+      select: (_s?: string) => { if (op === 'select') calls.push(`${table}.select`); return builder; },
+      insert: (p: any) => { op = 'insert'; payload = p; return builder; },
+      upsert: (p: any) => { op = 'upsert'; payload = p; calls.push(`${table}.upsert`); return builder; },
+      update: (p: any) => { op = 'update'; payload = p; return builder; },
+      delete: () => { op = 'delete'; return builder; },
+      eq: (c: string, v: unknown) => { filters.push((r) => String(r[c] ?? '') === String(v)); return builder; },
+      in: (c: string, v: unknown[]) => { filters.push((r) => v.map(String).includes(String(r[c] ?? ''))); return builder; },
+      is: (c: string, v: unknown) => { filters.push((r) => (v === null ? r[c] === null || r[c] === undefined : r[c] === v)); return builder; },
+      not: (c: string, _o: string, v: unknown) => { filters.push((r) => !(v === null ? r[c] === null || r[c] === undefined : r[c] === v)); return builder; },
+      or: () => builder,
+      order: () => builder,
+      range: () => builder,
+      limit: () => builder,
+      maybeSingle: () => { single = true; return builder; },
+      then: (resolve: (v: unknown) => void) => resolve(run()),
+    };
+    return builder;
+  };
+
+  return { db: { from } as any, tables, calls };
+}
+
+function setup(seed: Record<string, unknown>[] = []) {
+  const { app, routes } = fakeApp();
+  const { db, tables, calls } = memoryDb(seed);
+  registerPlatformContent(app, vi.fn(), vi.fn(), () => db, () => true);
+  const call = async (key: string, req: any) => {
+    const handler = routes.get(key);
+    if (!handler) throw new Error(`no route ${key}`);
+    const { res, out } = fakeRes();
+    await handler({ user: { email: 'owner@example.com', id: 'u1' }, query: {}, params: {}, body: {}, ...req }, res);
+    return out;
+  };
+  return { call, tables, calls, routes };
+}
+
+const mcq = (over: Record<string, unknown> = {}) => ({
+  questionText: 'A body is projected at 45°. Max height?',
+  options: ['u²/2g', 'u²/4g', 'u²/8g', 'u²/g'],
+  correctOptionIndex: 1,
+  examType: 'JEE Main',
+  subject: 'Physics',
+  chapter: 'Kinematics',
+  year: 2025,
+  shiftOrSet: '2025 Jan 22 Shift 1',
+  explanation: 'H = u²sin²θ/2g',
+  ...over,
+});
+
+describe('question import — shift, numericals and duplicates', () => {
+  it('persists the shift so year → date → shift browsing is possible', async () => {
+    const { call, tables } = setup();
+    const out = await call('POST /api/platform-content/questions', { body: { items: [mcq()] } });
+
+    expect(out.body.ok).toBe(true);
+    expect(tables.questions).toHaveLength(1);
+    expect(tables.questions[0].shift_or_set).toBe('2025 Jan 22 Shift 1');
+    // …and the canonical type the app renders, never the bogus 'mcq'.
+    expect(tables.questions[0].question_type).toBe('single_correct');
+  });
+
+  it('keeps a numerical question numerical, with its answer and tolerance', async () => {
+    const { call, tables } = setup();
+    const out = await call('POST /api/platform-content/questions', {
+      body: {
+        items: [mcq({
+          questionText: 'If 2x + 3 = 11, find x.',
+          options: [],
+          correctOptionIndex: undefined,
+          questionType: 'numerical',
+          numericalAnswer: 4,
+          numericalTolerance: 0.01,
+        })],
+      },
+    });
+
+    expect(out.body.ok).toBe(true);
+    const row = tables.questions[0];
+    expect(row.question_type).toBe('numerical');
+    expect(row.numerical_answer).toBe(4);
+    expect(row.numerical_tolerance).toBe(0.01);
+  });
+
+  it('refuses a numerical question with no answer instead of storing a broken one', async () => {
+    const { call, tables } = setup();
+    const out = await call('POST /api/platform-content/questions', {
+      body: { items: [mcq({ options: [], questionType: 'numerical' })] },
+    });
+
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('ALL_INVALID');
+    expect(tables.questions).toHaveLength(0);
+  });
+
+  it('re-importing the same file updates in place instead of duplicating', async () => {
+    const { call, tables } = setup();
+    await call('POST /api/platform-content/questions', { body: { items: [mcq()] } });
+    const again = await call('POST /api/platform-content/questions', {
+      body: { items: [mcq({ explanation: 'corrected solution' })] },
+    });
+
+    expect(tables.questions).toHaveLength(1);
+    expect(again.body.inserted).toBe(0);
+    expect(again.body.updated).toBe(1);
+    expect(tables.questions[0].explanation).toBe('corrected solution');
+  });
+
+  it('drops duplicates inside one batch and reports them', async () => {
+    const { call, tables } = setup();
+    const out = await call('POST /api/platform-content/questions', { body: { items: [mcq(), mcq()] } });
+
+    expect(tables.questions).toHaveLength(1);
+    expect(out.body.skipped.join(' ')).toMatch(/duplicate/i);
+  });
+
+  it('rejects an oversized batch so one request can never blow the body limit', async () => {
+    const { call } = setup();
+    const items = Array.from({ length: 501 }, (_, i) => mcq({ questionText: `Q${i}` }));
+    const out = await call('POST /api/platform-content/questions', { body: { items } });
+
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('BATCH_TOO_LARGE');
+  });
+});
+
+describe('question edit — the answer key is fixable', () => {
+  const seeded = () => setup([{
+    id: 'q1', exam_type: 'JEE Main', subject: 'Physics', chapter: 'Optics',
+    question_text: 'Q?', question_type: 'single_correct', options: ['a', 'b', 'c', 'd'],
+    correct_option_index: 0, numerical_answer: null, numerical_tolerance: null, deleted_at: null,
+  }]);
+
+  it('updates options and the correct option together', async () => {
+    const { call, tables } = seeded();
+    const out = await call('PUT /api/platform-content/questions/:id', {
+      params: { id: 'q1' },
+      body: { options: ['a', 'b', 'c', 'd'], correctOptionIndex: 2 },
+    });
+
+    expect(out.body.ok).toBe(true);
+    expect(tables.questions[0].correct_option_index).toBe(2);
+  });
+
+  it('refuses an answer index outside the options', async () => {
+    const { call, tables } = seeded();
+    const out = await call('PUT /api/platform-content/questions/:id', {
+      params: { id: 'q1' },
+      body: { correctOptionIndex: 9 },
+    });
+
+    expect(out.status).toBe(400);
+    expect(tables.questions[0].correct_option_index).toBe(0);
+  });
+
+  it('can retype an MCQ as numerical without leaving a stale key behind', async () => {
+    const { call, tables } = seeded();
+    await call('PUT /api/platform-content/questions/:id', {
+      params: { id: 'q1' },
+      body: { questionType: 'numerical', numericalAnswer: 7 },
+    });
+
+    expect(tables.questions[0].question_type).toBe('numerical');
+    expect(tables.questions[0].numerical_answer).toBe(7);
+  });
+
+  it('restores a withdrawn question', async () => {
+    const { call, tables } = seeded();
+    await call('DELETE /api/platform-content/questions/:id', { params: { id: 'q1' } });
+    expect(tables.questions[0].deleted_at).toBeTruthy();
+
+    await call('PUT /api/platform-content/questions/:id', { params: { id: 'q1' }, body: { restore: true } });
+    expect(tables.questions[0].deleted_at).toBeNull();
+  });
+});
+
+describe('bulk delete — scoped, reversible by default', () => {
+  const seeded = () => setup([
+    { id: 'a', exam_type: 'JEE Main', year: 2019, subject: 'Physics', chapter: 'C', question_text: 'a', options: [], deleted_at: null },
+    { id: 'b', exam_type: 'JEE Main', year: 2024, subject: 'Physics', chapter: 'C', question_text: 'b', options: [], deleted_at: null },
+  ]);
+
+  it('refuses a scopeless bulk delete', async () => {
+    const { call, tables } = seeded();
+    const out = await call('DELETE /api/platform-content/questions', { query: {}, body: {} });
+
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('SCOPE_REQUIRED');
+    expect(tables.questions.every((r) => r.deleted_at === null)).toBe(true);
+  });
+
+  it('withdraws only the filtered year, and the rows survive for restore', async () => {
+    const { call, tables } = seeded();
+    const out = await call('DELETE /api/platform-content/questions', { query: { year: '2019' }, body: {} });
+
+    expect(out.body.ok).toBe(true);
+    expect(out.body.mode).toBe('withdraw');
+    expect(tables.questions.find((r) => r.id === 'a')!.deleted_at).toBeTruthy();
+    expect(tables.questions.find((r) => r.id === 'b')!.deleted_at).toBeNull();
+
+    await call('POST /api/platform-content/questions/restore', { query: { year: '2019' }, body: {} });
+    expect(tables.questions.find((r) => r.id === 'a')!.deleted_at).toBeNull();
+  });
+
+  it('needs an explicit confirmation before anything is permanently deleted', async () => {
+    const { call, tables } = seeded();
+    const blocked = await call('DELETE /api/platform-content/questions', { query: { year: '2019', mode: 'hard' }, body: {} });
+    expect(blocked.status).toBe(400);
+    expect(blocked.body.code).toBe('CONFIRM_REQUIRED');
+    expect(tables.questions).toHaveLength(2);
+
+    const done = await call('DELETE /api/platform-content/questions', {
+      query: { year: '2019', mode: 'hard', confirm: 'DELETE' },
+      body: {},
+    });
+    expect(done.body.ok).toBe(true);
+    expect(tables.questions.map((r) => r.id)).toEqual(['b']);
+  });
+});
+
+describe('paper auto-build', () => {
+  const seeded = () => setup([
+    { id: 'p1', exam_type: 'JEE Main', year: 2025, shift_or_set: '2025 Jan 22 Shift 1', subject: 'Mathematics', chapter: 'C', question_text: 'm', question_type: 'single_correct', options: ['a', 'b'], correct_option_index: 0, deleted_at: null },
+    { id: 'p2', exam_type: 'JEE Main', year: 2025, shift_or_set: '2025 Jan 22 Shift 1', subject: 'Physics', chapter: 'C', question_text: 'p', question_type: 'single_correct', options: ['a', 'b'], correct_option_index: 1, deleted_at: null },
+    { id: 'p3', exam_type: 'JEE Main', year: 2025, shift_or_set: '2025 Jan 22 Shift 2', subject: 'Physics', chapter: 'C', question_text: 'x', question_type: 'numerical', options: [], correct_option_index: 0, numerical_answer: 5, deleted_at: null },
+  ]);
+
+  it('groups the bank into one paper per shift, in real paper order', async () => {
+    const { call, tables } = seeded();
+    const out = await call('POST /api/platform-content/papers', { body: { examType: 'JEE Main', year: 2025 } });
+
+    expect(out.body.ok).toBe(true);
+    expect(out.body.papers).toHaveLength(2);
+    expect(tables.tests).toHaveLength(2);
+    const shift1 = tables.tests.find((t: any) => String(t.title).includes('Shift 1')) as any;
+    // Physics before Mathematics, exactly like the printed paper.
+    expect(shift1.questions.map((q: any) => q.subject)).toEqual(['Physics', 'Mathematics']);
+    expect(shift1.test_type).toBe('PYQ Paper');
+    // …and every question is linked back to its paper.
+    expect(tables.questions.find((r) => r.id === 'p1')!.test_id).toBe(shift1.id);
+  });
+
+  it('is idempotent — re-running refreshes the same papers, never duplicates', async () => {
+    const { call, tables } = seeded();
+    await call('POST /api/platform-content/papers', { body: { examType: 'JEE Main', year: 2025 } });
+    await call('POST /api/platform-content/papers', { body: { examType: 'JEE Main', year: 2025 } });
+
+    expect(tables.tests).toHaveLength(2);
+  });
+
+  it('previews without publishing when dryRun is set', async () => {
+    const { call, tables } = seeded();
+    const out = await call('POST /api/platform-content/papers', { body: { examType: 'JEE Main', dryRun: true } });
+
+    expect(out.body.dryRun).toBe(true);
+    expect(out.body.papers).toHaveLength(2);
+    expect(tables.tests).toHaveLength(0);
+  });
+
+  it('never embeds the answer key in the world-readable tests row', async () => {
+    const { call, tables } = seeded();
+    await call('POST /api/platform-content/papers', { body: { examType: 'JEE Main', year: 2025 } });
+
+    const embedded = (tables.tests as any[]).flatMap((t) => t.questions as any[]);
+    expect(embedded.length).toBeGreaterThan(0);
+    embedded.forEach((q) => {
+      expect(q).not.toHaveProperty('correctOptionIndex');
+      expect(q).not.toHaveProperty('numericalAnswer');
+      expect(q).not.toHaveProperty('numericalTolerance');
+      expect(q).not.toHaveProperty('explanation');
+    });
+    // The key still exists where only the service role can read it.
+    expect(tables.questions.find((r) => r.id === 'p3')!.numerical_answer).toBe(5);
+  });
+
+  it('strips the answer key from a hand-composed test too', async () => {
+    const { call, tables } = seeded();
+    await call('POST /api/platform-content/tests', {
+      body: { title: 'Mixed mock', targetExam: 'JEE Main', questionIds: ['p1', 'p2'] },
+    });
+
+    const embedded = (tables.tests[0] as any).questions as any[];
+    expect(embedded).toHaveLength(2);
+    embedded.forEach((q) => expect(q).not.toHaveProperty('correctOptionIndex'));
+  });
+
+  it('says so instead of publishing an empty paper', async () => {
+    const { call } = setup();
+    const out = await call('POST /api/platform-content/papers', { body: { examType: 'JEE Main' } });
+
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('EMPTY_SCOPE');
+  });
+});
