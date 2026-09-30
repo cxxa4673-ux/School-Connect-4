@@ -23,11 +23,12 @@
  * Exit code 0 = the file is safe to paste into the Supabase SQL editor.
  */
 import { PGlite } from '@electric-sql/pglite';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 const SETUP = path.join('supabase', 'dashboard_setup.sql');
 const SEED = path.join('supabase', 'seed_pyq_admin.sql');
+const PARTS_DIR = path.join('supabase', 'seed_pyq_admin');
 const ADMIN_EMAIL = 'owner@example.com';
 
 const SUPABASE_SHIM = `
@@ -79,15 +80,31 @@ if (!existsSync(SEED)) {
 const seedSql = readFreshSeed(ADMIN_EMAIL);
 function readFreshSeed(email) {
   const raw = readFileSync(SEED, 'utf8');
-  const patched = raw.replace(
-    /(CREATE TEMP TABLE _seed_cfg[^;]*?lower\(')[^']*('\)[^;]*;)/,
-    `$1${email}$2`
-  );
+  const patched = patchEmail(raw, email);
   if (patched === raw) {
-    console.error('Could not find the admin-email line in the seed — did the generator change?');
+    console.error('Could not find the admin-email line in the combined seed — did the generator change?');
     process.exit(2);
   }
   return patched;
+}
+
+/**
+ * Point the placeholder email at our fixture user. Only part 1 (and the
+ * combined file) carries the line; the other parts read the id from the helper
+ * table, so for them this is deliberately a no-op.
+ */
+function patchEmail(sql, email) {
+  return sql.replace(
+    /(CREATE TEMP TABLE _seed_cfg[^;]*?lower\(')[^']*('\)[^;]*;)/,
+    `$1${email}$2`
+  );
+}
+
+/** The split files, in the order the README tells the operator to run them. */
+function partFiles() {
+  return readdirSync(PARTS_DIR)
+    .filter((f) => f.endsWith('.sql'))
+    .sort();
 }
 
 async function freshProject({ withAdmin = true } = {}) {
@@ -221,7 +238,7 @@ let refused = false;
 try {
   await db2.exec(readFreshSeed('nobody@example.com'));
 } catch (err) {
-  refused = /Admin user not found/i.test(String(err.message || err));
+  refused = /admin user (not found|nahi mila)/i.test(String(err.message || err));
 }
 // The RAISE aborted the transaction; end it before reading, or every query
 // just answers 25P02 instead of telling us whether rows survived.
@@ -230,9 +247,139 @@ const strayRows = await one(db2, 'SELECT count(*) FROM public.questions');
 check(refused, 'refuses with a clear message when the admin email is unknown', 'ran without a real admin account');
 check(strayRows === 0, 'nothing is half-written when it refuses', `${strayRows} rows were left behind`);
 
+/* ── 8. the SPLIT parts, run the way the README says ──────────────────── */
+console.log('\n  Split parts (supabase/seed_pyq_admin/)');
+const parts = partFiles();
+check(parts.length > 2, `${parts.length} parts found`, 'no split parts generated');
+
+const dbP = await freshProject();
+let partsOk = true;
+for (const f of parts) {
+  try {
+    await dbP.exec(patchEmail(readFileSync(path.join(PARTS_DIR, f), 'utf8'), ADMIN_EMAIL));
+  } catch (err) {
+    partsOk = false;
+    fail(`${f} failed: ${String(err.message || err).slice(0, 200)}`);
+    await dbP.exec('ROLLBACK;').catch(() => {});
+    break;
+  }
+}
+if (partsOk) ok('every part applies, in order');
+
+const pq = await one(dbP, 'SELECT count(*) FROM public.questions');
+const pt = await one(dbP, "SELECT count(*) FROM public.tests WHERE test_type = 'PYQ Paper'");
+check(
+  pq === qCount && pt === tCount,
+  `the parts produce the same database as the single file (${pq} questions, ${pt} papers)`,
+  `parts gave ${pq}/${pt}, single file gave ${qCount}/${tCount}`
+);
+
+const helperGone = await one(
+  dbP,
+  "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND tablename='_sc_seed_admin'"
+);
+check(helperGone === 0, 'the last part cleans up its helper table', 'the _sc_seed_admin helper table was left behind');
+
+// Re-running every part is the realistic "I lost my place" case.
+let rerunOk = true;
+for (const f of parts) {
+  try {
+    await dbP.exec(patchEmail(readFileSync(path.join(PARTS_DIR, f), 'utf8'), ADMIN_EMAIL));
+  } catch (err) {
+    rerunOk = false;
+    fail(`re-running ${f} failed: ${String(err.message || err).slice(0, 200)}`);
+    await dbP.exec('ROLLBACK;').catch(() => {});
+    break;
+  }
+}
+const pq2 = await one(dbP, 'SELECT count(*) FROM public.questions');
+check(rerunOk && pq2 === qCount, 'running all the parts a second time changes nothing', `re-run left ${pq2} questions`);
+
+/**
+ * Out-of-order is the mistake this split invites, so it has to be impossible
+ * to half-apply: part 3 with no part 1 must refuse and write nothing.
+ */
+const dbO = await freshProject();
+let orderRefused = false;
+try {
+  await dbO.exec(patchEmail(readFileSync(path.join(PARTS_DIR, parts[2]), 'utf8'), ADMIN_EMAIL));
+} catch (err) {
+  orderRefused = /pehle part 1|part 1 .*chalao/i.test(String(err.message || err));
+}
+await dbO.exec('ROLLBACK;').catch(() => {});
+const strayO = await one(dbO, 'SELECT count(*) FROM public.questions');
+check(orderRefused, `running ${parts[2]} before part 1 is refused with a clear message`, 'a later part ran without part 1');
+check(strayO === 0, 'an out-of-order part writes nothing', `${strayO} rows leaked from an out-of-order part`);
+
+/* ── 9. the admin console still works on this data ────────────────────── */
+console.log('\n  Admin console operations on the seeded bank');
+
+// question_count is kept by a trigger on tests; the console and the student
+// list both read it.
+const badCount = await one(
+  dbP,
+  `SELECT count(*) FROM public.tests
+    WHERE test_type = 'PYQ Paper' AND question_count <> jsonb_array_length(questions)`
+);
+check(badCount === 0, 'tests.question_count matches the paper (the trigger fired)', `${badCount} papers have a stale question_count`);
+
+// Every embedded id must exist in `questions`, or scoring cannot find the key.
+const unscorable = await one(
+  dbP,
+  `SELECT count(*) FROM public.tests t, jsonb_array_elements(t.questions) e
+    LEFT JOIN public.questions q ON q.id = e->>'id'
+   WHERE q.id IS NULL`
+);
+check(unscorable === 0, 'every embedded question resolves to a row with its answer (scoring works)', `${unscorable} embedded questions cannot be scored`);
+
+// Edit → withdraw → restore, exactly what the console's buttons do.
+const sampleId = (await dbP.query("SELECT id FROM public.questions ORDER BY id LIMIT 1")).rows[0].id;
+const edited = (await dbP.query(
+  `UPDATE public.questions SET explanation = 'edited by admin' WHERE id = '${sampleId}' RETURNING id`
+)).rows.length;
+check(edited === 1, 'a question can be edited by id (console Edit)', 'edit did not match exactly one row');
+
+const withdrawn = (await dbP.query(
+  `UPDATE public.questions SET deleted_at = now() WHERE id = '${sampleId}' RETURNING id`
+)).rows.length;
+const liveAfter = await one(dbP, 'SELECT count(*) FROM public.questions WHERE deleted_at IS NULL');
+const restored = (await dbP.query(
+  `UPDATE public.questions SET deleted_at = NULL WHERE id = '${sampleId}' RETURNING id`
+)).rows.length;
+check(
+  withdrawn === 1 && liveAfter === qCount - 1 && restored === 1,
+  'withdraw hides a question and restore brings it back (console Withdraw/Restore)',
+  'withdraw/restore did not behave'
+);
+
+// Scoped bulk delete — the console never deletes without a filter.
+const scoped = await one(
+  dbP,
+  "SELECT count(*) FROM public.questions WHERE exam_type = 'JEE Main' AND year = 2025"
+);
+check(scoped > 0, `a scoped bulk operation finds its rows (${scoped} in JEE Main 2025)`, 'scoped filter matched nothing');
+
+// The auto-build route upserts papers on the SAME id — it must update the
+// seeded row, not create a second copy of the paper.
+const dupPapers = await one(
+  dbP,
+  `SELECT count(*) FROM (
+     SELECT target_exam, year, title FROM public.tests
+      WHERE test_type = 'PYQ Paper' GROUP BY 1,2,3 HAVING count(*) > 1
+   ) d`
+);
+check(dupPapers === 0, 'no duplicate papers — auto-build will refresh these rows', `${dupPapers} duplicated papers`);
+
+// Facets drive the custom-test builder; they must see every question.
+const facetRows = await one(
+  dbP,
+  'SELECT count(*) FROM public.questions WHERE deleted_at IS NULL AND chapter <> \'\' AND topic <> \'\''
+);
+check(facetRows === qCount, 'every live question shows up in the chapter/topic facets', `${facetRows} of ${qCount} questions are facet-visible`);
+
 console.log('-'.repeat(68));
 if (failures) {
   console.log(`${failures} check(s) failed.\n`);
   process.exit(1);
 }
-console.log('All checks passed — supabase/seed_pyq_admin.sql is safe to paste.\n');
+console.log('All checks passed — the single file and the split parts are safe to paste.\n');

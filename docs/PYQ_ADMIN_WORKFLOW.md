@@ -228,11 +228,28 @@ npm run build:admin-seed   # → supabase/seed_pyq_admin.sql  (regenerate kabhi 
 npm run check:admin-seed   # asli Postgres (PGlite) par chala kar verify karta hai
 ```
 
-**Chalane ka tarika**
+**Chalane ka tarika — 14 chhote parts (recommended)**
 
-1. Supabase → SQL Editor → New query → poori file paste karo.
-2. Section 0 me **"EDIT THIS ONE LINE"** wali line me apna admin email daalo.
-3. Run. Poori file ek transaction hai — ya sab chadhega ya kuch nahi.
+Poori file 1.3 MB ki hai, browser ka SQL editor itna bada paste theek se nahi
+leta. Isliye `supabase/seed_pyq_admin/` me **numbered parts** hain:
+
+1. `01_admin_and_schema.sql` paste karo → usme **"EDIT THIS ONE LINE"** wali
+   line me apna **admin email** daalo → **Run**. (Email sirf isi part me hai.)
+2. Phir `02_…`, `03_…` … `14_finish_and_verify.sql` — **number ke order me**,
+   ek-ek karke paste karke Run. In me kuch edit nahi karna.
+3. Last part me VERIFY queries comment me hain; unhe uncomment karke chala kar
+   dekh lo — **#4 ka jawab 0 aana chahiye** (answer key leak check).
+
+Order galat ho gaya to ghabrane ki zaroorat nahi: part 2 se aage har part shuru
+me check karta hai ki part 1 chala tha ya nahi, aur nahi chala to **saaf message
+ke saath ruk jata hai, kuch likhta nahi**. Har part apna transaction hai aur
+dobara chalane par duplicate nahi banata.
+
+**CLI wala tarika (ek hi file)**
+
+```bash
+psql "$SUPABASE_DB_URL" -f supabase/seed_pyq_admin.sql
+```
 
 **File me kya hai**
 
@@ -264,5 +281,23 @@ Answer key (`correct_option_index`, `numerical_answer`, `explanation`,
 jsonb — jo har student padh sakta hai — usme se ye sab strip hai. `check:admin-seed`
 isi ko 22 checks me se ek check karta hai.
 
+**Admin panel ke baaki functions par asar?**
+
+`npm run check:admin-seed` asli Postgres par chala kar ye sab verify karta hai
+(36 checks):
+
+| Function | Check |
+|---|---|
+| Question list / filters | har row me year, chapter, topic, shift bhare hain |
+| Edit | id se update exactly 1 row chhuta hai |
+| Withdraw → Restore | `deleted_at` set/clear dono kaam karte hain |
+| Scoped bulk delete | filter (jaise JEE Main 2025) rows dhundh leta hai |
+| "My uploads" | har row ka `author_id` aapka admin id hai |
+| Paper auto-build | paper id wahi hash hai → dobara build karne par **refresh**, duplicate nahi |
+| Custom PYQ test | har live question chapter/topic facets me dikhta hai |
+| Re-import (console se) | wahi `q_pf_` id → rows update hoti hain |
+| Student attempt/scoring | har embedded question ka answer `questions` me milta hai |
+| `tests.question_count` | trigger chal kar sahi count bharta hai |
+
 > Bank badle (naye papers add ho) to `npm run build:admin-seed` dobara chala kar
-> nayi file le lo — purane rows update ho jayenge, duplicate nahi banenge.
+> nayi files le lo — purane rows update ho jayenge, duplicate nahi banenge.
