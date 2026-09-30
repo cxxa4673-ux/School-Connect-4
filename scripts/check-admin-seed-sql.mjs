@@ -1,0 +1,238 @@
+#!/usr/bin/env node
+/**
+ * check-admin-seed-sql.mjs — actually RUN `supabase/seed_pyq_admin.sql`.
+ *
+ * A seed file that has never been executed is a guess. This boots a real
+ * PostgreSQL engine in memory (PGlite) with the same Supabase shim
+ * `check-sql-applies.mjs` uses, sets up a fresh project, and then runs the
+ * generated seed TWICE — because the whole promise of the file is that pasting
+ * it again corrects the bank instead of duplicating it.
+ *
+ * What it asserts:
+ *   1. the file applies on a fresh project set up from dashboard_setup.sql;
+ *   2. it applies a SECOND time with no duplicate rows (idempotent);
+ *   3. every question is owned by the admin account and attached to a paper;
+ *   4. answer keys are present in `questions` …
+ *   5. … and absent from the world-readable `tests.questions` jsonb;
+ *   6. year / chapter / topic are populated, so the filters and the custom
+ *      test builder have something to work with;
+ *   7. it refuses (does not half-apply) when the admin email does not exist.
+ *
+ *   node scripts/check-admin-seed-sql.mjs
+ *
+ * Exit code 0 = the file is safe to paste into the Supabase SQL editor.
+ */
+import { PGlite } from '@electric-sql/pglite';
+import { readFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
+
+const SETUP = path.join('supabase', 'dashboard_setup.sql');
+const SEED = path.join('supabase', 'seed_pyq_admin.sql');
+const ADMIN_EMAIL = 'owner@example.com';
+
+const SUPABASE_SHIM = `
+CREATE ROLE anon;
+CREATE ROLE authenticated;
+CREATE ROLE service_role;
+CREATE ROLE supabase_admin;
+CREATE SCHEMA auth;
+CREATE SCHEMA storage;
+CREATE SCHEMA extensions;
+CREATE TABLE auth.users (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  email text,
+  raw_user_meta_data jsonb DEFAULT '{}',
+  raw_app_meta_data jsonb DEFAULT '{}',
+  created_at timestamptz DEFAULT now(),
+  deleted_at timestamptz
+);
+CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
+  $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS
+  $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'anon') $$;
+CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS
+  $$ SELECT coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb) $$;
+CREATE TABLE storage.buckets (
+  id text PRIMARY KEY, name text, public boolean DEFAULT false,
+  file_size_limit bigint, allowed_mime_types text[], created_at timestamptz DEFAULT now()
+);
+CREATE TABLE storage.objects (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), bucket_id text, name text,
+  owner uuid, created_at timestamptz DEFAULT now(), metadata jsonb
+);
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+CREATE PUBLICATION supabase_realtime;
+GRANT USAGE ON SCHEMA public, auth, storage TO anon, authenticated, service_role;
+`;
+
+let failures = 0;
+const ok = (msg) => console.log(`  ✅ ${msg}`);
+const fail = (msg) => { failures += 1; console.log(`  ❌ ${msg}`); };
+const check = (cond, good, bad) => (cond ? ok(good) : fail(bad));
+
+if (!existsSync(SEED)) {
+  console.error(`${SEED} missing — run: node scripts/build-admin-seed-sql.mjs`);
+  process.exit(2);
+}
+
+/** The file ships with a placeholder email; point it at our fixture user. */
+const seedSql = readFreshSeed(ADMIN_EMAIL);
+function readFreshSeed(email) {
+  const raw = readFileSync(SEED, 'utf8');
+  const patched = raw.replace(
+    /(CREATE TEMP TABLE _seed_cfg[^;]*?lower\(')[^']*('\)[^;]*;)/,
+    `$1${email}$2`
+  );
+  if (patched === raw) {
+    console.error('Could not find the admin-email line in the seed — did the generator change?');
+    process.exit(2);
+  }
+  return patched;
+}
+
+async function freshProject({ withAdmin = true } = {}) {
+  const db = new PGlite();
+  await db.exec(SUPABASE_SHIM);
+  await db.exec(readFileSync(SETUP, 'utf8'));
+  if (withAdmin) {
+    await db.exec(`INSERT INTO auth.users (email) VALUES ('${ADMIN_EMAIL}');`);
+  }
+  return db;
+}
+
+const one = async (db, sql) => Number(Object.values((await db.query(sql)).rows[0])[0]);
+
+console.log(`\nAdmin seed check — real PostgreSQL engine (PGlite)\n${'-'.repeat(68)}`);
+
+/* ── 1 + 2. applies, twice ────────────────────────────────────────────── */
+const db = await freshProject();
+try {
+  await db.exec(seedSql);
+  ok('seed applies on a fresh project');
+} catch (err) {
+  fail(`seed failed on a fresh project: ${String(err.message || err).slice(0, 300)}`);
+  process.exit(1);
+}
+
+const qCount = await one(db, 'SELECT count(*) FROM public.questions');
+const tCount = await one(db, "SELECT count(*) FROM public.tests WHERE test_type = 'PYQ Paper'");
+console.log(`     ${qCount} questions · ${tCount} PYQ papers`);
+check(qCount > 0 && tCount > 0, 'rows landed', 'seed applied but wrote nothing');
+
+try {
+  // A second paste is the realistic case: the admin re-runs after an edit.
+  // The SQL editor reuses ONE session, so leftovers from the first run
+  // (temp tables) are still around — exactly what broke the first version.
+  await db.exec(readFreshSeed(ADMIN_EMAIL));
+  const qAgain = await one(db, 'SELECT count(*) FROM public.questions');
+  const tAgain = await one(db, "SELECT count(*) FROM public.tests WHERE test_type = 'PYQ Paper'");
+  check(
+    qAgain === qCount && tAgain === tCount,
+    `re-running the file changes nothing (${qAgain} questions, ${tAgain} papers)`,
+    `re-running duplicated rows: ${qCount}→${qAgain} questions, ${tCount}→${tAgain} papers`
+  );
+} catch (err) {
+  fail(`second run failed: ${String(err.message || err).slice(0, 200)}`);
+  // The failed transaction poisons the connection; clear it so the remaining
+  // checks still report instead of cascading 25P02 errors.
+  await db.exec('ROLLBACK;').catch(() => {});
+}
+
+/* ── 3. ownership + paper linkage ─────────────────────────────────────── */
+const orphanAuthor = await one(db, 'SELECT count(*) FROM public.questions WHERE author_id IS NULL');
+check(orphanAuthor === 0, 'every question is owned by the admin account', `${orphanAuthor} questions have no author_id`);
+
+const adminUid = (await db.query(
+  `SELECT id::text AS id FROM auth.users WHERE lower(email) = '${ADMIN_EMAIL}'`
+)).rows[0].id;
+const wrongOwner = await one(db, `SELECT count(*) FROM public.questions WHERE author_id <> '${adminUid}'`);
+check(wrongOwner === 0, 'author_id is the admin auth.users id (console shows them as "mine")', `${wrongOwner} rows have some other author`);
+
+const unlinked = await one(db, 'SELECT count(*) FROM public.questions WHERE test_id IS NULL');
+check(unlinked === 0, 'every question is attached to its paper', `${unlinked} questions are not in any paper`);
+
+const danglingIds = await one(
+  db,
+  'SELECT count(*) FROM public.questions q LEFT JOIN public.tests t ON t.id = q.test_id WHERE t.id IS NULL'
+);
+check(danglingIds === 0, 'no question points at a paper that does not exist', `${danglingIds} dangling test_id values`);
+
+const badIdShape = await one(db, "SELECT count(*) FROM public.questions WHERE id NOT LIKE 'q\\_pf\\_%'");
+check(badIdShape === 0, 'ids are the console\'s stable q_pf_ hashes (a re-import updates, not duplicates)', `${badIdShape} ids are not q_pf_…`);
+
+/* ── 4. answer keys present where they belong ─────────────────────────── */
+const noKey = await one(
+  db,
+  `SELECT count(*) FROM public.questions
+    WHERE (question_type = 'numerical' AND numerical_answer IS NULL)
+       OR (question_type <> 'numerical' AND correct_option_index IS NULL)`
+);
+check(noKey === 0, 'every question has its answer key', `${noKey} questions have no answer`);
+
+const noSolution = await one(db, "SELECT count(*) FROM public.questions WHERE coalesce(explanation, '') = ''");
+check(noSolution === 0, 'every question has a written solution', `${noSolution} questions have no explanation`);
+
+/* ── 5. and absent from the world-readable copy ───────────────────────── */
+const leaked = await one(
+  db,
+  `SELECT count(*) FROM public.tests t, jsonb_array_elements(t.questions) e
+    WHERE e ? 'correctOptionIndex' OR e ? 'correct_option_index'
+       OR e ? 'numericalAnswer'    OR e ? 'numerical_answer'
+       OR e ? 'numericalTolerance' OR e ? 'numerical_tolerance'
+       OR e ? 'explanation' OR e ? 'formulaUsed' OR e ? 'formula_used'
+       OR e ? 'keyConcept'  OR e ? 'key_concept'`
+);
+check(leaked === 0, 'no answer key in the world-readable tests.questions jsonb', `${leaked} embedded questions leak the key`);
+
+const embeddedNoId = await one(
+  db,
+  `SELECT count(*) FROM public.tests t, jsonb_array_elements(t.questions) e WHERE NOT (e ? 'id')`
+);
+check(embeddedNoId === 0, 'every embedded question keeps its id (the scorer needs it)', `${embeddedNoId} embedded questions have no id`);
+
+const embeddedTotal = await one(
+  db,
+  `SELECT coalesce(sum(jsonb_array_length(questions)), 0) FROM public.tests WHERE test_type = 'PYQ Paper'`
+);
+check(embeddedTotal === qCount, `papers embed all ${qCount} questions`, `papers embed ${embeddedTotal} of ${qCount} questions`);
+
+/* ── 6. the filter columns the custom-test builder needs ──────────────── */
+for (const [col, label] of [['year', 'year'], ['chapter', 'chapter'], ['topic', 'topic'], ['shift_or_set', 'shift']]) {
+  const missing = await one(db, `SELECT count(*) FROM public.questions WHERE ${col} IS NULL OR ${col}::text = ''`);
+  check(missing === 0, `${label} is set on every question (filters work)`, `${missing} questions have no ${label}`);
+}
+
+const chapters = await one(db, 'SELECT count(DISTINCT chapter) FROM public.questions');
+const topics = await one(db, 'SELECT count(DISTINCT topic) FROM public.questions');
+const yearsN = await one(db, 'SELECT count(DISTINCT year) FROM public.questions');
+console.log(`     filterable: ${yearsN} years · ${chapters} chapters · ${topics} topics`);
+check(chapters > 10 && topics > 10, 'there is real chapter/topic variety to filter on', 'too few distinct chapters/topics');
+
+const idx = await one(
+  db,
+  `SELECT count(*) FROM pg_indexes WHERE schemaname='public' AND tablename='questions'
+     AND indexname IN ('idx_questions_exam_year','idx_questions_subject_chapter','idx_questions_topic')`
+);
+check(idx === 3, 'filter indexes created', `only ${idx}/3 filter indexes exist`);
+
+/* ── 7. refuses when the admin does not exist ─────────────────────────── */
+const db2 = await freshProject({ withAdmin: false });
+let refused = false;
+try {
+  await db2.exec(readFreshSeed('nobody@example.com'));
+} catch (err) {
+  refused = /Admin user not found/i.test(String(err.message || err));
+}
+// The RAISE aborted the transaction; end it before reading, or every query
+// just answers 25P02 instead of telling us whether rows survived.
+await db2.exec('ROLLBACK;').catch(() => {});
+const strayRows = await one(db2, 'SELECT count(*) FROM public.questions');
+check(refused, 'refuses with a clear message when the admin email is unknown', 'ran without a real admin account');
+check(strayRows === 0, 'nothing is half-written when it refuses', `${strayRows} rows were left behind`);
+
+console.log('-'.repeat(68));
+if (failures) {
+  console.log(`${failures} check(s) failed.\n`);
+  process.exit(1);
+}
+console.log('All checks passed — supabase/seed_pyq_admin.sql is safe to paste.\n');

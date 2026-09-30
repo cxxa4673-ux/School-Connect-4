@@ -215,3 +215,54 @@ shift ka attemptable paper ban jayega.
 > Licence: kaunsa archive istemal kiya ja sakta hai aur kaunsa nahi, uska
 > audit `docs/JEE_PYQ_INVENTORY.md` section 5 me hai. Bina licence wala
 > dataset import mat karo.
+
+---
+
+## 8. Ek hi SQL file — seedha Supabase me daalo
+
+Admin panel se 513 questions upload karne ke bajaye, ek file paste karke wahi
+result pao:
+
+```bash
+npm run build:admin-seed   # → supabase/seed_pyq_admin.sql  (regenerate kabhi bhi)
+npm run check:admin-seed   # asli Postgres (PGlite) par chala kar verify karta hai
+```
+
+**Chalane ka tarika**
+
+1. Supabase → SQL Editor → New query → poori file paste karo.
+2. Section 0 me **"EDIT THIS ONE LINE"** wali line me apna admin email daalo.
+3. Run. Poori file ek transaction hai — ya sab chadhega ya kuch nahi.
+
+**File me kya hai**
+
+| Section | Kya karta hai |
+|---|---|
+| 0 | Admin account dhoondta hai (`auth.users` → `profiles`). Na mile to **RAISE** karke sab rollback — 513 questions bina maalik ke nahi padte, warna console se edit hi nahi honge. |
+| 1 | Jo columns/indexes is build ko chahiye, sab `IF NOT EXISTS`. Filter indexes bhi (exam+year, subject+chapter, topic, type) — inke bina har filter poore bank ka scan hai. |
+| 2 | Migration 046 (`question_insert_scoped`) — teacher ab kisi official paper me question nahi ghusa sakta. |
+| 3 | 7 PYQ papers → `tests`, bilkul waise jaise Test Composer ka auto-build likhta hai. |
+| 4 | 513 questions → `questions`, answer + year + chapter + topic + difficulty + tags ke saath. |
+| 5 | Verify karne wali read-only queries (commented) — inme ek answer-key leak check bhi hai jo **0** aana chahiye. |
+
+**Ye "admin ne daala hai" jaisa kyun lagta hai**
+
+* Question id wahi `q_pf_<sha1>` hai jo server khud banata hai. Isliye baad me
+  wahi file admin panel se import karoge to rows **update** hongi, duplicate
+  nahi banengi.
+* `author_id` aapka admin account hai → console me "My uploads" filter kaam
+  karta hai, Edit/Withdraw/Restore sab normal.
+* `topic` khali ho to chapter bhar deta hai — wahi rule jo import route ka hai,
+  taki filter me koi blank bucket na aaye.
+* Paper rows ka id, title, order, marking scheme, instructions — sab auto-build
+  wale formula se.
+
+**Security**
+
+Answer key (`correct_option_index`, `numerical_answer`, `explanation`,
+`formula_used`, `key_concept`) sirf `questions` me jati hai. `tests.questions`
+jsonb — jo har student padh sakta hai — usme se ye sab strip hai. `check:admin-seed`
+isi ko 22 checks me se ek check karta hai.
+
+> Bank badle (naye papers add ho) to `npm run build:admin-seed` dobara chala kar
+> nayi file le lo — purane rows update ho jayenge, duplicate nahi banenge.
