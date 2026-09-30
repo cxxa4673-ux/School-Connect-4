@@ -310,10 +310,11 @@ export function withdrawPlatformQuestion(
 
 /** Undo a withdraw — for one id, a list of ids, or a whole filtered scope. */
 export function restorePlatformQuestions(
-  opts: { ids?: string[]; filters?: QuestionFilters } = {},
+  opts: { ids?: string[]; filters?: QuestionFilters; confirm?: string } = {},
   profile?: Record<string, unknown> | null
 ): Promise<ContentResult<{ restored: number }>> {
   const params = filterParams(opts.filters);
+  if (opts.confirm) params.set('confirm', opts.confirm);
   const qs = params.toString();
   const suffix = qs ? `?${qs}` : '';
   return send('POST', `/api/platform-content/questions/restore${suffix}`, { ids: opts.ids || [] }, profile);

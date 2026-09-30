@@ -59,7 +59,7 @@ const PAGE_SIZES = [25, 50, 100, 200];
 
 const SAMPLE_CSV = `questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,shift,type,numericalAnswer,tolerance,difficulty,explanation
 "A body is projected with speed u at angle 45°. Max height?","u²/2g","u²/4g","u²/8g","u²/g",B,JEE Main,Physics,Kinematics,Projectile Motion,2023,2023 Jan 24 Shift 1,single_correct,,,Moderate,"H = u²sin²θ/2g = u²/4g at 45°"
-"If 2x + 3 = 11, find x.",,,,,,JEE Main,Mathematics,Linear Equations,Basics,2024,2024 Jan 27 Shift 2,numerical,4,0,Easy,"2x = 8 ⇒ x = 4"`;
+"If 2x + 3 = 11, find x.",,,,,,JEE Main,Mathematics,Linear Equations,Basics,2024,2024 Jan 27 Shift 2,numerical,4,0.01,Easy,"2x = 8 ⇒ x = 4"`;
 
 const emptyDraft = (): QuestionDraft => ({
   questionText: '',
@@ -309,7 +309,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
 
   /* ── scoped bulk actions ──────────────────────────────────────────────── */
 
-  const hasScope = Boolean(exam || subject || year || shift || qType || search || onlyMine);
+  // Mirrors the server's scope test (`hasAnyScope`). Viewing "Withdrawn" is a
+  // scope as well — "restore everything I just withdrew" is a real workflow.
+  const hasScope = Boolean(exam || subject || year || shift || qType || search || onlyMine || status !== 'live');
 
   const scopeLabel = [
     exam || null,
@@ -332,9 +334,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
   };
 
   const bulkRestore = async () => {
-    if (!hasScope) { flash(false, 'Pehle koi filter lagao.'); return; }
+    // No scope at all = "bring back every question I ever withdrew", which is
+    // rarely what someone means. Ask before doing it.
+    if (!hasScope && !window.confirm('Bank ke SAARE withdrawn questions wapas live kar dein?')) return;
     setBusy(true);
-    const res = await restorePlatformQuestions({ filters }, me);
+    const res = await restorePlatformQuestions({ filters, confirm: hasScope ? undefined : 'ALL' }, me);
     setBusy(false);
     if (res.ok) { flash(true, res.message || 'Restore ho gaya.'); void refreshAll(); }
     else flash(false, res.message || 'Restore fail hua.');

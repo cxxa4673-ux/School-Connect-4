@@ -184,6 +184,25 @@ export function registerPlatformContent(
     return q;
   };
 
+  /**
+   * Does the request carry ANY scope? Must list exactly what
+   * `applyQuestionFilters` + `applyStatus` understand: the two hand-written
+   * copies this replaced had forgotten `mine` and `difficulty`, so filtering
+   * the console down to "My uploads" and pressing a bulk button answered
+   * SCOPE_REQUIRED even though the screen was clearly scoped.
+   */
+  const hasAnyScope = (req: Request, body: Record<string, unknown>): boolean => {
+    const pick = (key: string, max: number) => sanitizeString((req.query as any)?.[key] ?? body[key], max).trim();
+    return Boolean(
+      pick('exam', 60) || pick('subject', 60) || pick('chapter', 120) ||
+      pick('shift', Q_LIMITS.shift) || pick('type', 30) || pick('difficulty', 20) ||
+      safeSearchTerm((req.query as any)?.q ?? body.q) ||
+      finiteOrNull((req.query as any)?.year ?? body.year) !== null ||
+      String((req.query as any)?.mine ?? body.mine ?? '') === 'true' ||
+      ['withdrawn', 'all'].includes(pick('status', 12))
+    );
+  };
+
   /** `live` (default) | `withdrawn` | `all` — withdrawn rows stay reachable so a
    * mistaken withdraw can be undone instead of being lost. */
   const applyStatus = (query: any, req: Request) => {
@@ -612,15 +631,7 @@ export function registerPlatformContent(
       ? (body.ids as unknown[]).slice(0, 2000).map((x) => sanitizeString(x, 120)).filter(Boolean)
       : [];
 
-    const hasFilter = Boolean(
-      sanitizeString(req.query?.exam ?? body.exam, 60).trim() ||
-      sanitizeString(req.query?.subject ?? body.subject, 60).trim() ||
-      sanitizeString(req.query?.chapter ?? body.chapter, 120).trim() ||
-      sanitizeString(req.query?.shift ?? body.shift, Q_LIMITS.shift).trim() ||
-      sanitizeString(req.query?.type ?? body.type, 30).trim() ||
-      safeSearchTerm(req.query?.q ?? body.q) ||
-      finiteOrNull(req.query?.year ?? body.year) !== null
-    );
+    const hasFilter = hasAnyScope(req, body);
 
     if (!ids.length && !hasFilter && confirm !== 'PURGE') {
       return bad(res, 'SCOPE_REQUIRED', 'Scope do: ids bhejo, ya koi filter lagao. Poora bank khatam karne ke liye confirm=PURGE.');
@@ -680,15 +691,7 @@ export function registerPlatformContent(
     // Restore is not destructive, but a scopeless one resurrects every
     // question an admin ever withdrew — including the wrong/duplicate ones
     // they withdrew ON PURPOSE. Same scope rule as delete.
-    const hasRestoreFilter = Boolean(
-      sanitizeString(req.query?.exam ?? body.exam, 60).trim() ||
-      sanitizeString(req.query?.subject ?? body.subject, 60).trim() ||
-      sanitizeString(req.query?.chapter ?? body.chapter, 120).trim() ||
-      sanitizeString(req.query?.shift ?? body.shift, Q_LIMITS.shift).trim() ||
-      sanitizeString(req.query?.type ?? body.type, 30).trim() ||
-      safeSearchTerm(req.query?.q ?? body.q) ||
-      finiteOrNull(req.query?.year ?? body.year) !== null
-    );
+    const hasRestoreFilter = hasAnyScope(req, body);
     const restoreAll = String(req.query?.confirm || body.confirm || '').trim() === 'ALL';
     if (!ids.length && !hasRestoreFilter && !restoreAll) {
       return bad(res, 'SCOPE_REQUIRED', 'Scope do: ids ya filter. Sab withdrawn wapas laane ke liye confirm=ALL.');

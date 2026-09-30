@@ -85,6 +85,7 @@ import { mergeRemoteMessages } from '../lib/chatMerge';
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
+import { changedRows, seedFingerprint, type SyncFingerprint } from '../lib/syncDiff';
 import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
@@ -1588,6 +1589,41 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
   useEffect(() => saveLocal('classes', classes), [classes]);
 
+  /**
+   * `questions` and `tests` are written one row per request (see
+   * UPSERT_BLOCKED_TABLES), and that path refuses any batch over 50 rows. The
+   * effects below used to hand it the WHOLE collection, so as soon as a
+   * teacher's bank passed 50 questions every save was refused in full —
+   * "Nothing was sent" — and their uploads never left the device. Track what
+   * the backend already accepted and send only the difference.
+   */
+  const syncPrints = useRef<Record<string, SyncFingerprint>>({});
+  const syncSeeded = useRef<Record<string, string>>({});
+
+  const writeChangedRows = useCallback(
+    (collection: 'questions' | 'tests', rows: Record<string, unknown>[], scopeKey: string) => {
+      // A fresh account scope: these rows came FROM the backend, so record them
+      // as already synced instead of re-uploading the entire bank on boot.
+      if (syncSeeded.current[collection] !== scopeKey) {
+        syncSeeded.current[collection] = scopeKey;
+        syncPrints.current[collection] = seedFingerprint(rows);
+        return;
+      }
+      const previous = syncPrints.current[collection] || new Map();
+      const { changed, next } = changedRows(rows, previous);
+      if (!changed.length) {
+        syncPrints.current[collection] = next;
+        return;
+      }
+      void upsertCollectionResult(collection, changed).then((result) => {
+        // Remember only what was actually accepted — a failed write must be
+        // retried on the next change, not silently forgotten.
+        if (result?.ok) syncPrints.current[collection] = next;
+      });
+    },
+    []
+  );
+
   // Write-through to the real backend (Supabase) whenever data changes. These are
   // fire-and-forget — localStorage remains the instant render cache and Supabase
   // is the durable store, so the two stay in sync across devices.
@@ -1602,8 +1638,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // the console with errors. The localStorage cache stays intact and syncs
     // once the user signs in.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
-    upsertCollection('tests', stripDemoRecords(tests.filter(t => !t.localOnly && !t.practiceQuestionIds && !t.id.startsWith('practice_')), currentUser) as unknown as Record<string, unknown>[]);
-  }, [isAuthenticated, tests, currentUser, accountDataReady]);
+    writeChangedRows(
+      'tests',
+      stripDemoRecords(tests.filter(t => !t.localOnly && !t.practiceQuestionIds && !t.id.startsWith('practice_')), currentUser) as unknown as Record<string, unknown>[],
+      `${currentUser.id}|${userDataScope}`
+    );
+  }, [isAuthenticated, tests, currentUser, accountDataReady, writeChangedRows, userDataScope]);
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) return;
@@ -1619,8 +1659,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // denied" and pollutes the sync error banner with a permanent error that
     // nothing the user does can fix. Skip the write for non-staff roles.
     if (currentUser.role !== 'teacher' && currentUser.role !== 'institution_admin') return;
-    upsertCollection('questions', questions as unknown as Record<string, unknown>[]);
-  }, [isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending, accountDataReady]);
+    writeChangedRows('questions', questions as unknown as Record<string, unknown>[], `${currentUser.id}|${userDataScope}`);
+  }, [isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending, currentUser.id, accountDataReady, writeChangedRows, userDataScope]);
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) return;
