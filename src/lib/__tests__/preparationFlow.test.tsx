@@ -22,6 +22,7 @@ import { TestHistoryView } from "../../components/history/TestHistoryView";
 import { StructuredSeries } from "../../components/preparation/StructuredSeries";
 import { PYQExplorer } from "../../components/pyq/PYQExplorer";
 import type { Question } from "../../types";
+import { chapterKey } from "../preparation";
 const state = vi.hoisted(() => ({
   currentUser: { id: "student-a", name: "A", role: "student" },
   currentExam: "JEE Main",
@@ -82,6 +83,7 @@ beforeEach(() => {
   localStorage.clear();
   vi.clearAllMocks();
   state.currentUser = { id: "student-a", name: "A", role: "student" };
+  state.currentExam = "JEE Main";
   state.questions = [question];
   state.testAttempts = [];
   state.tests = [];
@@ -157,6 +159,31 @@ describe("connected preparation workflows", () => {
       screen.getByRole("option", { name: "My practice test" }),
     ).toBeTruthy();
   });
+  it("builds a NEET-only custom test with prefilled year, sitting, chapter and topic", () => {
+    state.currentExam = 'NEET UG';
+    const paper = '2022-09-04 | NEET-UG | Re-test';
+    const neet: Question = {
+      ...question, id: 'neet-1', examType: 'NEET UG', subject: 'Biology',
+      chapter: 'Cell', topic: 'Cytology', year: 2022, shiftOrSet: paper,
+      questionText: 'Cell division question',
+    };
+    // The global bank can omit old rows; use the independently loaded NEET bank.
+    state.questions = [];
+    mount(<CustomTestBuilder questionBank={[neet, { ...neet, id: 'neet-2', year: 2023 }]}
+      initialFilters={{ year: 2022, paper, subjects: ['Biology'],
+        chapters: [chapterKey('NEET UG', 'Biology', 'Cell')],
+        topic: 'Cytology', searchText: 'division', difficulty: 'Easy' }} startExpanded />);
+    expect((screen.getByLabelText('Custom test year') as HTMLSelectElement).value).toBe('2022');
+    expect((screen.getByLabelText('Custom test paper') as HTMLSelectElement).value).toBe(paper);
+    expect((screen.getByLabelText('Custom test topic') as HTMLSelectElement).value).toBe('Cytology');
+    expect(screen.getByText(/1 matching questions/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Questions'), { target: { value: '1' } });
+    fireEvent.click(screen.getByText('Start custom test'));
+    expect(state.startCBTTest).toHaveBeenCalledWith(expect.objectContaining({
+      targetExam: 'NEET UG', practiceQuestionIds: ['neet-1'], totalMarks: 4,
+    }));
+  });
+
   it("creates bookmark collections and copies selected questions", () => {
     state.bookmarks = [{ id: "b1", questionId: "q1", question }];
     mount(
@@ -423,6 +450,30 @@ describe("connected preparation workflows", () => {
       ).toBe(true),
     );
   });
+  it("lets a NEET student turn question filters into a prefilled custom test", () => {
+    state.currentExam = 'NEET UG';
+    const paper = '2022-09-04 | NEET-UG | Re-test';
+    state.questions = [{ ...question, id: 'neet-filter-1', examType: 'NEET UG', year: 2022,
+      shiftOrSet: paper, subject: 'Biology', chapter: 'Cell', topic: 'Cytology',
+      questionText: 'Cell division?' }];
+    mount(<PYQExplorer />);
+    fireEvent.change(screen.getByLabelText('Filter by year'), { target: { value: '2022' } });
+    fireEvent.change(screen.getByLabelText('Filter by paper'), { target: { value: paper } });
+    fireEvent.change(screen.getByLabelText('Filter by subject'), { target: { value: 'Biology' } });
+    fireEvent.change(screen.getByLabelText('Filter by chapter'), { target: { value: 'Cell' } });
+    fireEvent.change(screen.getByLabelText('Filter by topic'), { target: { value: 'Cytology' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Build custom test from these filters' }));
+    expect(screen.getByRole('dialog', { name: 'Create your perfect test' })).toBeTruthy();
+    expect((screen.getByLabelText('Custom test year') as HTMLSelectElement).value).toBe('2022');
+    expect((screen.getByLabelText('Custom test paper') as HTMLSelectElement).value).toBe(paper);
+    expect((screen.getByLabelText('Custom test topic') as HTMLSelectElement).value).toBe('Cytology');
+    expect((screen.getByLabelText('Questions') as HTMLInputElement).value).toBe('1');
+    fireEvent.click(screen.getByText('Start custom test'));
+    expect(state.startCBTTest).toHaveBeenCalledWith(expect.objectContaining({
+      targetExam: 'NEET UG', practiceQuestionIds: ['neet-filter-1'], localOnly: true,
+    }));
+  });
+
   it("paginates history and filters custom attempts", () => {
     state.testAttempts = Array.from({ length: 12 }, (_, i) => ({
       id: `a${i}`,

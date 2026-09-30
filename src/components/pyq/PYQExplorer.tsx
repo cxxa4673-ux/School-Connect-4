@@ -1,5 +1,5 @@
 import { usePreparation } from '../../context/PreparationContext';
-import { questionStats, ownAttempts } from '../../lib/preparation';
+import { chapterKey, questionStats, ownAttempts, type TestTemplate } from '../../lib/preparation';
 import { button, PrepSyncNotice } from '../preparation/PrepUI';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
@@ -8,6 +8,9 @@ import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
 import { TestSeriesList } from '../test-engine/TestSeriesList';
 import { SubjectPage } from './SubjectPage';
 import { ChapterPage } from './ChapterPage';
+import { NeetPyqQuestionFilters, type NeetQuestionSelection } from './NeetPyqQuestionFilters';
+import { fetchQuestionsSafe } from '../../services/dataService';
+import { getStorageMode } from '../../lib/config';
 import { mergeDemoQuestions } from '../../lib/pyqEnrich';
 import {
   scopeKey,
@@ -16,7 +19,7 @@ import {
   timeSpentSeconds,
   formatDuration,
 } from '../../lib/pyqStats';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { consumePyqOpen } from '../../lib/studyHandoff';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -26,7 +29,7 @@ import {
   StaggerItem,
 } from '../ui/animations';
 import { useApp } from '../../context/AppContext';
-import { SubjectName } from '../../types';
+import { SubjectName, type Question } from '../../types';
 import {
   BookOpen,
   CalendarDays,
@@ -174,10 +177,26 @@ export const PYQExplorer: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState<SubjectName | null>(null);
   const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
   const [builderOpen, setBuilderOpen] = useState(false);
+  const [builderPrefill, setBuilderPrefill] = useState<Partial<TestTemplate> | undefined>();
 
   /** The home filter panel is gone — the chapter flow owns filtering now,
    *  so the exam scope simply follows the app-wide current exam. */
   const selectedExam = currentExam;
+  const [completeNeetBank, setCompleteNeetBank] = useState<Question[] | null>(null);
+  useEffect(() => {
+    // The shared context intentionally caps its all-exam snapshot at 5,000
+    // safe rows. If that cap is hit, re-read only NEET; 23 dated paper patterns
+    // fit under 5,000 slots even when other exams fill the shared bank first.
+    if (selectedExam !== 'NEET UG' || getStorageMode() !== 'supabase' || questions.length < 5000) {
+      setCompleteNeetBank(null);
+      return;
+    }
+    let active = true;
+    fetchQuestionsSafe('NEET UG').then((rows) => {
+      if (active) setCompleteNeetBank(rows.length ? rows : null);
+    });
+    return () => { active = false; };
+  }, [selectedExam, questions.length, currentUser.id]);
 
   const attempts = useMemo(
     () => ownAttempts(testAttempts, currentUser.id),
@@ -185,18 +204,31 @@ export const PYQExplorer: React.FC = () => {
   );
 
   const directoryQuestions = useMemo(
-    () => bank.filter((q) => q.examType === selectedExam),
-    [bank, selectedExam],
+    () => selectedExam === 'NEET UG' && completeNeetBank
+      ? completeNeetBank
+      : bank.filter((q) => q.examType === selectedExam),
+    [bank, selectedExam, completeNeetBank],
   );
+
+  const buildFromNeetFilters = (filters: NeetQuestionSelection, matchingCount: number) => {
+    const chapters = filters.chapter
+      ? [...new Set(directoryQuestions
+        .filter((q) => q.chapter === filters.chapter && (!filters.subject || q.subject === filters.subject))
+        .map((q) => chapterKey(q.examType, q.subject, q.chapter)))]
+      : [];
+    setBuilderPrefill({
+      year: filters.year, paper: filters.paper,
+      subjects: filters.subject ? [filters.subject] : [], chapters,
+      topic: filters.topic, difficulty: filters.difficulty || 'All',
+      searchText: filters.searchText, count: Math.min(10, matchingCount),
+    });
+    setBuilderOpen(true);
+  };
 
   const subjectCards = useMemo(
     () =>
       SUBJECTS.map((subject) => {
-        const qs = bank.filter(
-          (q) =>
-            q.subject === subject &&
-            (q.examType === selectedExam),
-        );
+        const qs = directoryQuestions.filter((q) => q.subject === subject);
         if (!qs.length) return null;
         const ys = qs.map((q) => q.year).filter(Boolean);
         return {
@@ -213,7 +245,7 @@ export const PYQExplorer: React.FC = () => {
     lo: number;
     hi: number;
   }[],
-    [bank, selectedExam],
+    [directoryQuestions],
   );
 
   const yearSections = useMemo(() => {
@@ -365,7 +397,7 @@ export const PYQExplorer: React.FC = () => {
                 PYQ Practice Bank
               </span>
               <span className="text-xs text-slate-400 font-mono">
-                Real Exam Questions
+                PYQs &amp; Practice Questions
               </span>
             </div>
             <h1 className="text-lg sm:text-xl font-black text-white mt-1">
@@ -426,6 +458,8 @@ export const PYQExplorer: React.FC = () => {
             transition={{ duration: 0.22 }}
             className="space-y-3"
           >
+            {selectedExam === 'NEET UG' && <NeetPyqQuestionFilters questions={directoryQuestions} onBuildTest={currentUser.role === 'student' ? buildFromNeetFilters : undefined} />}
+
             {/* subject cards */}
             <section aria-label="Subjects" className="space-y-3">
               <StaggerList className="grid gap-3 sm:grid-cols-2">
@@ -578,7 +612,7 @@ export const PYQExplorer: React.FC = () => {
                   </div>
                 </div>
                 <div className="shrink-0 flex lg:flex-col items-center gap-2">
-                  <Button variant="primary" onClick={() => setBuilderOpen(true)}>
+                  <Button variant="primary" onClick={() => { setBuilderPrefill(undefined); setBuilderOpen(true); }}>
                     Start Creating
                   </Button>
                   <p className="text-[11px] text-slate-400 lg:text-center">
@@ -787,7 +821,7 @@ export const PYQExplorer: React.FC = () => {
               tabIndex={-1}
               aria-label="Close test builder"
               className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
-              onClick={() => setBuilderOpen(false)}
+              onClick={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }}
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -800,11 +834,15 @@ export const PYQExplorer: React.FC = () => {
                 <h2 className="text-sm font-bold text-white">
                   Create your perfect test
                 </h2>
-                <Button variant="ghost" onClick={() => setBuilderOpen(false)} title="Close">
+                <Button variant="ghost" onClick={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
                 </Button>
               </div>
-              <CustomTestBuilder />
+              <CustomTestBuilder
+                questionBank={selectedExam === 'NEET UG' ? directoryQuestions : undefined}
+                initialFilters={builderPrefill}
+                startExpanded={Boolean(builderPrefill)}
+              />
             </motion.div>
           </div>
         )}

@@ -1,0 +1,108 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { PGlite } from '@electric-sql/pglite';
+
+const source = readFileSync(join(process.cwd(), 'supabase/NEET_PYQ_ONE_SHOT.sql'), 'utf8');
+const sql = source.replaceAll('YOUR_PLATFORM_ADMIN_EMAIL@example.com', 'owner@example.com');
+
+async function database() {
+  const db = new PGlite();
+  await db.exec(`
+    CREATE ROLE anon NOLOGIN;
+    CREATE ROLE authenticated NOLOGIN;
+    CREATE TABLE public.profiles (id text PRIMARY KEY, email text);
+    INSERT INTO public.profiles VALUES ('real-admin-id', 'owner@example.com');
+    CREATE TABLE public.questions (
+      id text PRIMARY KEY, exam_type text, subject text, chapter text, topic text,
+      year integer, shift_or_set text, question_text text, question_type text,
+      options text[], correct_option_index integer, explanation text, author_id text,
+      deleted_at timestamptz
+    );
+    CREATE VIEW public.questions_safe WITH (security_invoker = true) AS SELECT id, exam_type, year, shift_or_set,
+      subject, chapter, topic, question_text, question_type, options, deleted_at
+      FROM public.questions;
+  `);
+  return db;
+}
+
+describe('single Supabase NEET SQL paste', () => {
+  it('fails safely if the real admin email has not been supplied', async () => {
+    const db = await database();
+    try {
+      await expect(db.exec(source)).rejects.toThrow(/Set YOUR_PLATFORM_ADMIN_EMAIL/);
+      await db.exec('ROLLBACK'); // the preflight deliberately aborted its explicit transaction
+      const { rows } = await db.query<{ catalog: string | null }>(`SELECT to_regclass('public.neet_pyq_papers') AS catalog`);
+      expect(rows[0].catalog).toBeNull();
+    } finally { await db.close(); }
+  }, 30_000);
+
+  it('refuses an answer-leaking questions_safe view before changing the database', async () => {
+    const db = await database();
+    try {
+      await db.exec(`DROP VIEW public.questions_safe;
+        CREATE VIEW public.questions_safe WITH (security_invoker = true) AS
+        SELECT id, correct_option_index, explanation FROM public.questions;`);
+      await expect(db.exec(sql)).rejects.toThrow(/exposes answer keys/);
+      await db.exec('ROLLBACK');
+      const { rows } = await db.query<{ catalog: string | null }>(`SELECT to_regclass('public.neet_pyq_papers') AS catalog`);
+      expect(rows[0].catalog).toBeNull();
+    } finally { await db.close(); }
+  }, 30_000);
+
+  it('refuses a safe view without invoker security before changing the database', async () => {
+    const db = await database();
+    try {
+      await db.exec('ALTER VIEW public.questions_safe SET (security_invoker = false)');
+      await expect(db.exec(sql)).rejects.toThrow(/must be security_invoker=true/);
+      await db.exec('ROLLBACK');
+      const { rows } = await db.query<{ catalog: string | null }>(`SELECT to_regclass('public.neet_pyq_papers') AS catalog`);
+      expect(rows[0].catalog).toBeNull();
+    } finally { await db.close(); }
+  }, 30_000);
+
+  it('seeds 23 admin-owned reference sittings but zero fabricated questions, and is re-runnable', async () => {
+    const db = await database();
+    try {
+      await db.exec(sql);
+      await db.exec(sql);
+      const { rows } = await db.query<{ count: number; cancelled: number; owners: number }>(`
+        SELECT count(*)::integer AS count,
+          count(*) FILTER (WHERE status = 'cancelled')::integer AS cancelled,
+          count(*) FILTER (WHERE created_by = 'real-admin-id')::integer AS owners
+        FROM public.neet_pyq_papers
+      `);
+      expect(rows[0]).toMatchObject({ count: 23, cancelled: 2, owners: 23 });
+      const qs = await db.query<{ count: number }>('SELECT count(*)::integer AS count FROM public.questions');
+      expect(qs.rows[0].count).toBe(0);
+      const auth = await db.query<{ can_read: boolean; can_write: boolean; anon_read: boolean; rls: boolean }>(`
+        SELECT has_table_privilege('authenticated', 'public.neet_pyq_papers', 'SELECT') AS can_read,
+          has_table_privilege('authenticated', 'public.neet_pyq_papers', 'INSERT') AS can_write,
+          has_table_privilege('anon', 'public.neet_pyq_papers', 'SELECT') AS anon_read,
+          (SELECT relrowsecurity FROM pg_class WHERE oid = 'public.neet_pyq_papers'::regclass) AS rls
+      `);
+      expect(auth.rows[0]).toMatchObject({ can_read: true, can_write: false, anon_read: false, rls: true });
+    } finally { await db.close(); }
+  }, 30_000);
+
+  it('rejects incomplete direct SQL uploads but accepts a complete attributed row', async () => {
+    const db = await database();
+    try {
+      await db.exec(sql);
+      const insert = (topic: string, explanation: string, authorId = 'real-admin-id') => db.query(`
+        INSERT INTO public.questions (id, exam_type, subject, chapter, topic, year,
+          shift_or_set, question_text, question_type, options, correct_option_index,
+          explanation, author_id)
+        VALUES ('test-only', 'NEET UG', 'Biology', 'Cell', $1, 2022,
+          '2022-09-04 | NEET-UG | Re-test', 'Ephemeral test fixture?', 'single_correct',
+          ARRAY['one','two','three','four'], 1, $2, $3)
+      `, [topic, explanation, authorId]);
+      await expect(insert('', 'A written solution')).rejects.toThrow(/Incomplete dated NEET PYQ/);
+      await expect(insert('Cytology', '')).rejects.toThrow(/Incomplete dated NEET PYQ/);
+      await expect(insert('Cytology', 'A written solution', 'invented-id')).rejects.toThrow(/Incomplete dated NEET PYQ/);
+      await insert('Cytology', 'Step one, then step two. Correct answer B.');
+      const { rows } = await db.query<{ author_id: string; correct_option_index: number }>('SELECT author_id, correct_option_index FROM public.questions');
+      expect(rows[0]).toMatchObject({ author_id: 'real-admin-id', correct_option_index: 1 });
+    } finally { await db.close(); }
+  }, 30_000);
+});

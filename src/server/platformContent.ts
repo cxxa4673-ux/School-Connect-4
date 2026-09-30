@@ -15,12 +15,20 @@
  */
 import type { Express, Request } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { datedNeetPyqError } from '../lib/neetPyqQuestionFormat';
 
 /** Same trim/length rule server.ts uses — kept local so this module stays
  * dependency-free and the pattern cannot drift apart. */
 const sanitizeString = (input: unknown, maxLength = 2000): string => {
   if (input === null || input === undefined) return '';
   return String(input).slice(0, maxLength);
+};
+
+const normalizeQuestionDifficulty = (input: unknown): 'Easy' | 'Medium' | 'Hard' => {
+  const value = sanitizeString(input, 20).trim().toLowerCase();
+  if (value === 'easy') return 'Easy';
+  if (value === 'hard' || value === 'tough') return 'Hard';
+  return 'Medium'; // existing "Moderate" and blank values
 };
 
 export function registerPlatformContent(
@@ -52,6 +60,7 @@ export function registerPlatformContent(
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Question bank backend available nahi hai. Thodi der baad try karein.', 503);
     const exam = sanitizeString(req.query?.exam, 60);
     const subject = sanitizeString(req.query?.subject, 60);
+    const paper = sanitizeString(req.query?.paper, 120).trim();
     const limit = Math.min(200, Math.max(1, Number(req.query?.limit) || 100));
     const offset = Math.max(0, Number(req.query?.offset) || 0);
 
@@ -67,6 +76,7 @@ export function registerPlatformContent(
       if (withDeletedFilter) q = (q as any).is('deleted_at', null);
       if (exam) q = q.eq('exam_type', exam);
       if (subject) q = q.eq('subject', subject);
+      if (paper) q = q.eq('shift_or_set', paper);
       return q;
     };
 
@@ -74,7 +84,7 @@ export function registerPlatformContent(
     let count: number | null = null;
     let lastErr: any = null;
 
-    const CORE = 'id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id';
+    const CORE = 'id,exam_type,subject,chapter,topic,year,shift_or_set,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id';
     const attempts = [
       { sel: `${CORE},created_at,deleted_at`, del: true, order: 'created_at' },
       { sel: `${CORE},created_at`, del: false, order: 'created_at' },
@@ -108,11 +118,13 @@ export function registerPlatformContent(
           chapter: String(row.chapter || ''),
           topic: String(row.topic || ''),
           year: Number(row.year) || undefined,
+          shiftOrSet: String(row.shift_or_set || ''),
           difficulty: String(row.difficulty || ''),
           questionText: String(row.question_text || (row as any).questionText || ''),
           questionType: String(row.question_type || (row as any).questionType || 'mcq'),
           options: Array.isArray(row.options) ? (row.options as string[]).map(String) : [],
-          correctOptionIndex: Number(row.correct_option_index ?? (row as any).correctOptionIndex) || 0,
+          correctOptionIndex: (row.correct_option_index ?? (row as any).correctOptionIndex) == null
+            ? -1 : Number(row.correct_option_index ?? (row as any).correctOptionIndex),
           explanation: String(row.explanation || ''),
           authorId: String(row.author_id || (row as any).authorId || ''),
           // `updated_at` is the best available stand-in on a deploy that has
@@ -149,30 +161,43 @@ export function registerPlatformContent(
     const rows: Record<string, unknown>[] = [];
     const errors: string[] = [];
     rawItems.forEach((it, i) => {
+      if (!it || typeof it !== 'object' || Array.isArray(it)) { errors.push(`#${i + 1}: question object chahiye`); return; }
       const b = it as Record<string, unknown>;
-      const text = sanitizeString(b.questionText ?? b.question_text, 2000).trim();
-      const options = Array.isArray(b.options) ? (b.options as unknown[]).map((o) => sanitizeString(o, 500)) : [];
+      // Do not silently cut an authentic paper statement or option mid-sentence.
+      const text = String(b.questionText ?? b.question_text ?? '').trim();
+      const options = Array.isArray(b.options) ? (b.options as unknown[]).map((o) => String(o ?? '').trim()) : [];
+      if (text.length > 10000 || options.some((o) => o.length > 2000)) {
+        errors.push(`#${i + 1}: question 10000 aur har option 2000 characters ke andar rakhein`); return;
+      }
       const correct = Number(b.correctOptionIndex);
       const examType = sanitizeString(b.examType ?? b.exam_type, 60).trim();
       const subject = sanitizeString(b.subject, 60).trim();
       const chapter = sanitizeString(b.chapter, 120).trim();
+      const topic = sanitizeString(b.topic, 120).trim();
+      const year = Number(b.year) || null;
+      const shiftOrSet = sanitizeString(b.shiftOrSet ?? b.shift_or_set, 120).trim();
+      const explanation = typeof b.explanation === 'string' ? b.explanation.trim() : '';
       if (!text) { errors.push(`#${i + 1}: questionText khali hai`); return; }
-      if (options.length < 2 || options.length > 5) { errors.push(`#${i + 1}: 2–5 options chahiye`); return; }
-      if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) { errors.push(`#${i + 1}: correctOptionIndex galat`); return; }
+      if (options.length < 2 || options.length > 5 || options.some((o) => !o.trim())) { errors.push(`#${i + 1}: 2–5 nonempty options chahiye`); return; }
+      if (typeof b.correctOptionIndex !== 'number' || !Number.isInteger(correct) || correct < 0 || correct >= options.length) { errors.push(`#${i + 1}: correctOptionIndex galat`); return; }
       if (!examType || !subject || !chapter) { errors.push(`#${i + 1}: exam/subject/chapter zaroori`); return; }
+      if (explanation.length > 10000) { errors.push(`#${i + 1}: explanation 10000 characters se chhota rakhein`); return; }
+      const neetError = datedNeetPyqError({ examType, subject, chapter, topic, year, shiftOrSet, explanation, options, correctOptionIndex: correct });
+      if (neetError) { errors.push(`#${i + 1}: ${neetError}`); return; }
       rows.push({
         id: `q_pf_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 7)}`,
         exam_type: examType,
         subject,
         chapter,
-        topic: sanitizeString(b.topic, 120).trim(),
-        year: Number(b.year) || null,
-        question_type: 'mcq',
-        difficulty: sanitizeString(b.difficulty, 20).trim() || 'Moderate',
+        topic,
+        year,
+        shift_or_set: shiftOrSet || null,
+        question_type: 'single_correct',
+        difficulty: normalizeQuestionDifficulty(b.difficulty),
         question_text: text,
         options,
         correct_option_index: correct,
-        explanation: sanitizeString(b.explanation, 4000).trim(),
+        explanation,
         author_id: uid,
         formula_used: sanitizeString(b.formulaUsed, 500).trim(),
         key_concept: sanitizeString(b.keyConcept, 500).trim(),
@@ -180,6 +205,8 @@ export function registerPlatformContent(
       });
     });
     if (!rows.length) return bad(res, 'ALL_INVALID', `Koi row valid nahi: ${errors.slice(0, 5).join('; ')}`);
+    // Do not silently store half an exam paper: fix all invalid rows before uploading any.
+    if (errors.length) return bad(res, 'INVALID_ROWS', `${errors.length} invalid rows — kuch bhi import nahi hua: ${errors.slice(0, 5).join('; ')}`);
     const { error } = await db.from('questions').insert(rows);
     if (error) return bad(res, 'DB_ERROR', `Insert fail hua: ${error.message}`.slice(0, 200), 500);
     res.json({ ok: true, inserted: rows.length, skipped: errors, message: `${rows.length} question bank me add ho gaye.` });
@@ -194,15 +221,58 @@ export function registerPlatformContent(
     const id = sanitizeString(req.params?.id, 120);
     if (!id) return bad(res, 'BAD_REQUEST', 'id chahiye.');
     const patch: Record<string, unknown> = {};
-    if (req.body?.questionText !== undefined) patch.question_text = sanitizeString(req.body.questionText, 2000);
-    if (Array.isArray(req.body?.options)) patch.options = (req.body.options as unknown[]).map((o) => sanitizeString(o, 500));
-    if (req.body?.correctOptionIndex !== undefined) patch.correct_option_index = Number(req.body.correctOptionIndex);
-    if (req.body?.explanation !== undefined) patch.explanation = sanitizeString(req.body.explanation, 4000);
-    if (req.body?.chapter !== undefined) patch.chapter = sanitizeString(req.body.chapter, 120);
-    if (req.body?.topic !== undefined) patch.topic = sanitizeString(req.body.topic, 120);
-    if (req.body?.difficulty !== undefined) patch.difficulty = sanitizeString(req.body.difficulty, 20);
+    if (req.body?.questionText !== undefined) {
+      if (typeof req.body.questionText !== 'string' || req.body.questionText.length > 10000) return bad(res, 'BAD_REQUEST', 'Question text 10000 characters se chhota rakhein.');
+      patch.question_text = req.body.questionText.trim();
+    }
+    if (Array.isArray(req.body?.options)) {
+      const options = (req.body.options as unknown[]).map((o) => String(o ?? '').trim());
+      if (options.some((o) => o.length > 2000)) return bad(res, 'BAD_REQUEST', 'Har option 2000 characters se chhota rakhein.');
+      patch.options = options;
+    }
+    if (req.body?.correctOptionIndex !== undefined) {
+      if (typeof req.body.correctOptionIndex !== 'number' || !Number.isInteger(req.body.correctOptionIndex)) {
+        return bad(res, 'BAD_REQUEST', 'Correct answer ka A–D index number hona chahiye.');
+      }
+      patch.correct_option_index = req.body.correctOptionIndex;
+    }
+    if (req.body?.explanation !== undefined) {
+      if (typeof req.body.explanation !== 'string' || req.body.explanation.length > 10000) return bad(res, 'BAD_REQUEST', 'explanation 10000 characters se chhota rakhein.');
+      patch.explanation = req.body.explanation.trim();
+    }
+    if (req.body?.subject !== undefined) patch.subject = sanitizeString(req.body.subject, 60).trim();
+    if (req.body?.chapter !== undefined) patch.chapter = sanitizeString(req.body.chapter, 120).trim();
+    if (req.body?.topic !== undefined) patch.topic = sanitizeString(req.body.topic, 120).trim();
+    if (req.body?.difficulty !== undefined) patch.difficulty = normalizeQuestionDifficulty(req.body.difficulty);
     if (req.body?.year !== undefined) patch.year = Number(req.body.year) || null;
+    if (req.body?.shiftOrSet !== undefined) patch.shift_or_set = sanitizeString(req.body.shiftOrSet, 120).trim() || null;
     if (!Object.keys(patch).length) return bad(res, 'BAD_REQUEST', 'Kuch badalne ko nahi mila.');
+    if ('question_text' in patch && !String(patch.question_text).trim()) return bad(res, 'BAD_REQUEST', 'questionText khali nahi ho sakta.');
+    if (('subject' in patch && !patch.subject) || ('chapter' in patch && !patch.chapter)) {
+      return bad(res, 'BAD_REQUEST', 'Subject aur chapter khali nahi ho sakte.');
+    }
+    // Validate the resulting *whole row*, not just submitted fields: a partial
+    // edit must not turn a complete verified PYQ into a keyless/solutionless one.
+    const { data: existing, error: readError } = await db.from('questions')
+      .select('exam_type,subject,chapter,topic,year,shift_or_set,explanation,options,correct_option_index')
+      .eq('id', id).maybeSingle();
+    if (readError) return bad(res, 'DB_ERROR', 'Validation ke liye question load nahi hua.', 500);
+    if (!existing) return bad(res, 'NOT_FOUND', 'Question nahi mila.', 404);
+    const merged = { ...existing, ...patch };
+    const options = merged.options;
+    const index = merged.correct_option_index;
+    if (('options' in patch || 'correct_option_index' in patch) &&
+      (!Array.isArray(options) || options.length < 2 || options.length > 5 ||
+        options.some((o: unknown) => !String(o || '').trim()) ||
+        !Number.isInteger(index) || index < 0 || index >= options.length)) {
+      return bad(res, 'BAD_REQUEST', 'Options aur sahi answer index check karein.');
+    }
+    const neetError = datedNeetPyqError({
+      examType: merged.exam_type, subject: merged.subject, chapter: merged.chapter,
+      topic: merged.topic, year: merged.year, shiftOrSet: merged.shift_or_set,
+      explanation: merged.explanation, options, correctOptionIndex: index,
+    });
+    if (neetError) return bad(res, 'INVALID_PYQ', neetError);
     const { error } = await db.from('questions').update(patch).eq('id', id);
     if (error) return bad(res, 'DB_ERROR', 'Update fail hua.', 500);
     res.json({ ok: true, message: 'Question update ho gaya.' });
@@ -241,7 +311,7 @@ export function registerPlatformContent(
 
     const { data: qRows, error } = await db
       .from('questions')
-      .select('id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,numerical_answer,numerical_tolerance,explanation,formula_used,key_concept,tags')
+      .select('id,exam_type,subject,chapter,topic,year,shift_or_set,difficulty,question_text,question_type,options,correct_option_index,numerical_answer,numerical_tolerance,explanation,formula_used,key_concept,tags')
       .is('deleted_at', null)
       .in('id', ids);
     if (error || !(qRows as unknown[])?.length) return bad(res, 'DB_ERROR', 'Questions load nahi hue.', 500);
@@ -254,6 +324,7 @@ export function registerPlatformContent(
         chapter: String(row.chapter || ''),
         topic: String(row.topic || ''),
         year: Number(row.year) || undefined,
+        shiftOrSet: String(row.shift_or_set || ''),
         difficulty: String(row.difficulty || ''),
         questionType: String(row.question_type || 'mcq'),
         questionText: String(row.question_text || ''),

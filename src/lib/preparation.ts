@@ -43,6 +43,11 @@ export interface TestTemplate {
   chapters: string[];
   difficulty: string;
   questionType: string;
+  /** Optional NEET question-bank filters; old saved setups without these still work. */
+  year?: number;
+  paper?: string;
+  topic?: string;
+  searchText?: string;
   count: number;
   minutes: number;
 }
@@ -140,8 +145,13 @@ export function matchingQuestions(questions: Question[], t: TestTemplate) {
       (!t.subjects.length || t.subjects.includes(q.subject)) &&
       (!t.chapters.length ||
         t.chapters.includes(chapterKey(q.examType, q.subject, q.chapter))) &&
+      (!t.year || q.year === t.year) &&
+      (!t.paper || q.shiftOrSet === t.paper) &&
+      (!t.topic || q.topic === t.topic) &&
+      (!t.searchText?.trim() || `${q.questionText} ${q.subject} ${q.chapter} ${q.topic || ''} ${q.shiftOrSet || ''}`.toLocaleLowerCase().includes(t.searchText.trim().toLocaleLowerCase())) &&
       (t.difficulty === "All" || q.difficulty === t.difficulty) &&
-      (t.questionType === "All" || q.questionType === t.questionType),
+      (t.questionType === "All" || q.questionType === t.questionType ||
+        (t.questionType === "single_correct" && String(q.questionType) === "mcq")),
   );
 }
 export function selectQuestions(

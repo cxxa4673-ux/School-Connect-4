@@ -45,6 +45,7 @@ vi.mock('../../lib/supabase', () => ({
 import {
   fetchCollection,
   fetchQuestionsByTest,
+  fetchQuestionsSafe,
   isMissingColumnError,
   getCollectionError,
   clearAllCollectionErrors,
@@ -152,6 +153,15 @@ describe('fetchCollection — soft-delete filter against read views', () => {
     const testIdFilter = mocks.calls[1].filters.find((f) => f.col === 'test_id');
     expect(testIdFilter).toEqual({ op: 'eq', col: 'test_id', value: 't1' });
     expect(rows).toHaveLength(1);
+  });
+
+  it('loads a complete NEET-only filter directory through the keyless view', async () => {
+    const rows = await fetchQuestionsSafe('NEET UG');
+    expect(mocks.calls[0].source).toBe('questions_safe');
+    expect(mocks.calls[0].filters).toContainEqual({ op: 'eq', col: 'exam_type', value: 'NEET UG' });
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).not.toHaveProperty('correctOptionIndex');
+    expect(rows[0]).not.toHaveProperty('explanation');
   });
 
   it('remembers the probe — the next read does not send deleted_at at all', async () => {
