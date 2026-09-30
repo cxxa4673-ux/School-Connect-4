@@ -127,3 +127,60 @@ describe('parseNotesUpload', () => {
     expect(parseNotesUpload('- a\n- b', 'x.txt', untitled).error).toMatch(/title/);
   });
 });
+
+describe('answer key vs blank option columns', () => {
+  /**
+   * A teacher's sheet routinely has a gap: three-option questions still carry
+   * an empty `option_b`. The parser used to compact the options first and then
+   * read "answer: c" as index 2 of the SHORT list — silently marking the wrong
+   * option correct on every such row.
+   */
+  it('reads the answer letter against the original columns, not the compacted list', () => {
+    const csv = [
+      'subject,chapter,question,option_a,option_b,option_c,option_d,answer',
+      'Physics,Optics,"Which lens converges light?",convex,,concave,,a',
+      'Physics,Optics,"Which lens diverges light?",convex,,concave,,c',
+    ].join('\n');
+    const result = parseQuestionUpload(csv, 'q.csv', defaults);
+
+    expect(result.issues).toEqual([]);
+    expect(result.questions).toHaveLength(2);
+    expect(result.questions[0].options).toEqual(['convex', 'concave']);
+    expect(result.questions[0].options[result.questions[0].correctOptionIndex]).toBe('convex');
+    expect(result.questions[1].options[result.questions[1].correctOptionIndex]).toBe('concave');
+  });
+
+  it('refuses an answer that points at an empty column', () => {
+    const csv = [
+      'subject,chapter,question,option_a,option_b,option_c,option_d,answer',
+      'Physics,Optics,"Which lens converges light?",convex,,concave,,b',
+    ].join('\n');
+    const result = parseQuestionUpload(csv, 'q.csv', defaults);
+
+    expect(result.questions).toHaveLength(0);
+    expect(result.issues.map((i) => i.message).join(' ')).toMatch(/Answer must be/i);
+  });
+
+  it('accepts an http image column and tags the question as figure-based', () => {
+    const csv = [
+      'subject,chapter,question,option_a,option_b,answer,figure',
+      'Physics,Optics,"Find the ray path.",left,right,a,https://cdn.example.com/ray.png',
+    ].join('\n');
+    const result = parseQuestionUpload(csv, 'q.csv', defaults);
+
+    expect(result.issues).toEqual([]);
+    expect(result.questions[0].questionText).toContain('https://cdn.example.com/ray.png');
+    expect(result.questions[0].tags).toContain('Figure-based');
+  });
+
+  it('refuses a non-http image URL so a script URL can never reach a student', () => {
+    const csv = [
+      'subject,chapter,question,option_a,option_b,answer,figure',
+      'Physics,Optics,"Find the ray path.",left,right,a,javascript:alert(1)',
+    ].join('\n');
+    const result = parseQuestionUpload(csv, 'q.csv', defaults);
+
+    expect(result.questions).toHaveLength(0);
+    expect(result.issues.map((i) => i.message).join(' ')).toMatch(/Figure URL/i);
+  });
+});

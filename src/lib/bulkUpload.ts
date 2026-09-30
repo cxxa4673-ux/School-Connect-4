@@ -169,12 +169,16 @@ function toQuestion(rawIn: Raw, rowNo: number, defaults: UploadDefaults): { ques
   const text = String(raw.questionText ?? '').trim();
   if (!text) return { error: 'Question text is missing.' };
 
-  let options: string[] = [];
-  if (Array.isArray(raw.options)) options = raw.options.map((o) => String(o ?? '').trim());
-  else if (raw.options && typeof raw.options === 'object') options = Object.values(raw.options as Raw).map((o) => String(o ?? '').trim());
-  else if (typeof raw.options === 'string' && raw.options.trim()) options = raw.options.split(/\s*\|\s*|\s*;\s*/).map((o) => o.trim());
-  else options = ['a', 'b', 'c', 'd'].map((k) => String(raw[k] ?? '').trim());
-  options = options.filter((o) => o !== '');
+  let rawOptions: string[] = [];
+  if (Array.isArray(raw.options)) rawOptions = raw.options.map((o) => String(o ?? '').trim());
+  else if (raw.options && typeof raw.options === 'object') rawOptions = Object.values(raw.options as Raw).map((o) => String(o ?? '').trim());
+  else if (typeof raw.options === 'string' && raw.options.trim()) rawOptions = raw.options.split(/\s*\|\s*|\s*;\s*/).map((o) => o.trim());
+  else rawOptions = ['a', 'b', 'c', 'd'].map((k) => String(raw[k] ?? '').trim());
+  // `rawOptions` keeps the SPREADSHEET's column positions; `options` is what we
+  // store. The answer letter is resolved against the positions, because a sheet
+  // with an empty option_b still means "answer c" = the third column — reading
+  // the key off the compacted list shifted it one option to the left.
+  const options = rawOptions.filter((o) => o !== '');
 
   const typeRaw = norm(String(raw.questionType ?? ''));
   const numericalGiven = raw.numericalAnswer !== undefined && raw.numericalAnswer !== '' && raw.numericalAnswer !== null;
@@ -200,9 +204,11 @@ function toQuestion(rawIn: Raw, rowNo: number, defaults: UploadDefaults): { ques
     }
   } else {
     if (options.length < 2) return { error: 'At least two options are required (columns option_a … option_d).' };
-    const idx = resolveAnswerIndex(raw.answer, options);
-    if (idx === null) return { error: 'Answer must be a, b, c, d (or 1–4, or the option text).' };
-    correctOptionIndex = idx;
+    const slot = resolveAnswerIndex(raw.answer, rawOptions);
+    if (slot === null || !rawOptions[slot]) {
+      return { error: 'Answer must be a, b, c, d (or 1–4, or the option text) and must point at a filled option.' };
+    }
+    correctOptionIndex = rawOptions.slice(0, slot).filter((o) => o !== '').length;
   }
 
   const yearRaw = Number(raw.year ?? defaults.year ?? new Date().getFullYear());

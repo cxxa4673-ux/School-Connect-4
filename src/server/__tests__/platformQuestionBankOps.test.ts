@@ -371,3 +371,132 @@ describe('paper auto-build', () => {
     expect(out.body.code).toBe('EMPTY_SCOPE');
   });
 });
+
+describe('scope safety — a filter the admin cannot see must not widen the blast radius', () => {
+  const mixed = () => setup([
+    { id: 'live', exam_type: 'JEE Main', year: 2019, subject: 'Physics', chapter: 'C', question_text: 'live', options: [], deleted_at: null, test_id: null },
+    { id: 'gone', exam_type: 'JEE Main', year: 2019, subject: 'Physics', chapter: 'C', question_text: 'gone', options: [], deleted_at: '2026-01-01T00:00:00Z', test_id: null },
+  ]);
+
+  it('permanently deletes only the rows the status filter shows', async () => {
+    const { call, tables } = mixed();
+    const out = await call('DELETE /api/platform-content/questions', {
+      query: { year: '2019', status: 'withdrawn', mode: 'hard', confirm: 'DELETE' },
+      body: {},
+    });
+
+    expect(out.body.ok).toBe(true);
+    // The live question the admin was NOT looking at survives.
+    expect(tables.questions.map((r) => r.id)).toEqual(['live']);
+  });
+
+  it('refuses a scopeless restore, so deliberately withdrawn questions stay out', async () => {
+    const { call, tables } = mixed();
+    const out = await call('POST /api/platform-content/questions/restore', { query: {}, body: {} });
+
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('SCOPE_REQUIRED');
+    expect(tables.questions.find((r) => r.id === 'gone')!.deleted_at).toBeTruthy();
+
+    const all = await call('POST /api/platform-content/questions/restore', { query: { confirm: 'ALL' }, body: {} });
+    expect(all.body.ok).toBe(true);
+    expect(tables.questions.find((r) => r.id === 'gone')!.deleted_at).toBeNull();
+  });
+
+  it('warns when a withdraw breaks a published paper instead of letting students find out at Submit', async () => {
+    const { call } = setup([
+      { id: 'inpaper', exam_type: 'JEE Main', year: 2025, subject: 'Physics', chapter: 'C', question_text: 'q', options: [], deleted_at: null, test_id: 'test_pyq_abc' },
+    ]);
+    const out = await call('DELETE /api/platform-content/questions/:id', { params: { id: 'inpaper' } });
+
+    expect(out.body.ok).toBe(true);
+    expect(out.body.linkedTestId).toBe('test_pyq_abc');
+    expect(out.body.message).toMatch(/Build/i);
+  });
+});
+
+describe('composer and builder do not fight over the same questions', () => {
+  it('a custom mock never steals a question that already belongs to a PYQ paper', async () => {
+    const { call, tables } = setup([
+      { id: 'pyq', exam_type: 'JEE Main', year: 2025, subject: 'Physics', chapter: 'C', question_text: 'a', question_type: 'single_correct', options: ['a', 'b'], correct_option_index: 0, deleted_at: null, test_id: 'test_pyq_original' },
+      { id: 'loose', exam_type: 'JEE Main', year: 2025, subject: 'Physics', chapter: 'C', question_text: 'b', question_type: 'single_correct', options: ['a', 'b'], correct_option_index: 1, deleted_at: null, test_id: null },
+    ]);
+    await call('POST /api/platform-content/tests', {
+      body: { title: 'Custom mock', targetExam: 'JEE Main', questionIds: ['pyq', 'loose'] },
+    });
+
+    // The PYQ paper keeps its question; only the unlinked one joins the mock.
+    expect(tables.questions.find((r) => r.id === 'pyq')!.test_id).toBe('test_pyq_original');
+    expect(String(tables.questions.find((r) => r.id === 'loose')!.test_id)).toMatch(/^test_pf_/);
+    // …and the mock itself still contains both questions.
+    expect((tables.tests[0] as any).questions).toHaveLength(2);
+  });
+
+  it('says the selection is unavailable instead of blaming the database', async () => {
+    const { call } = setup([
+      { id: 'w', exam_type: 'JEE Main', subject: 'Physics', chapter: 'C', question_text: 'w', options: ['a', 'b'], correct_option_index: 0, deleted_at: '2026-01-01T00:00:00Z' },
+    ]);
+    const out = await call('POST /api/platform-content/tests', {
+      body: { title: 'Mock', targetExam: 'JEE Main', questionIds: ['w'] },
+    });
+
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('QUESTIONS_UNAVAILABLE');
+  });
+
+  it('previews a too-large scope instead of refusing it', async () => {
+    const seed = Array.from({ length: 6 }, (_, i) => ({
+      id: `s${i}`, exam_type: 'JEE Main', year: 2025, shift_or_set: `Shift ${i}`,
+      subject: 'Physics', chapter: 'C', question_text: `q${i}`, question_type: 'single_correct',
+      options: ['a', 'b'], correct_option_index: 0, deleted_at: null,
+    }));
+    const { call, tables } = setup(seed);
+    const preview = await call('POST /api/platform-content/papers', {
+      body: { examType: 'JEE Main', dryRun: true, maxPapers: 2 },
+    });
+
+    expect(preview.body.ok).toBe(true);
+    expect(preview.body.overLimit).toBe(true);
+    expect(preview.body.papers).toHaveLength(6);
+    expect(tables.tests).toHaveLength(0);
+
+    const build = await call('POST /api/platform-content/papers', { body: { examType: 'JEE Main', maxPapers: 2 } });
+    expect(build.status).toBe(400);
+    expect(build.body.code).toBe('TOO_MANY_PAPERS');
+  });
+
+  it('keeps the original publish date when a paper is rebuilt', async () => {
+    const { call, tables } = setup([
+      { id: 'p1', exam_type: 'JEE Main', year: 2019, shift_or_set: '2019 Apr 08 Shift 1', subject: 'Physics', chapter: 'C', question_text: 'q', question_type: 'single_correct', options: ['a', 'b'], correct_option_index: 0, deleted_at: null },
+    ]);
+    await call('POST /api/platform-content/papers', { body: { examType: 'JEE Main', year: 2019 } });
+    const firstPublished = (tables.tests[0] as any).created_at;
+    expect(firstPublished).toBeTruthy();
+
+    await new Promise((r) => setTimeout(r, 5));
+    await call('POST /api/platform-content/papers', { body: { examType: 'JEE Main', year: 2019 } });
+
+    expect(tables.tests).toHaveLength(1);
+    expect((tables.tests[0] as any).created_at).toBe(firstPublished);
+  });
+});
+
+describe('numerical tolerance', () => {
+  it('defaults to a usable tolerance instead of demanding exact float equality', async () => {
+    const { call, tables } = setup();
+    await call('POST /api/platform-content/questions', {
+      body: { items: [mcq({ options: [], questionType: 'numerical', numericalAnswer: 0.33 })] },
+    });
+
+    expect(tables.questions[0].numerical_tolerance).toBe(0.01);
+  });
+
+  it('still respects an author who explicitly wants an exact match', async () => {
+    const { call, tables } = setup();
+    await call('POST /api/platform-content/questions', {
+      body: { items: [mcq({ options: [], questionType: 'numerical', numericalAnswer: 7, numericalTolerance: 0 })] },
+    });
+
+    expect(tables.questions[0].numerical_tolerance).toBe(0);
+  });
+});

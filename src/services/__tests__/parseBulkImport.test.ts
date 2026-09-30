@@ -98,7 +98,13 @@ describe('parseBulkImport — CSV mode', () => {
     expect(items[0].options).toEqual(['x', 'y']);
   });
 
-  it('flags empty-text rows and clamps out-of-range correct answers', () => {
+  /**
+   * An answer cell the parser cannot read is the most dangerous row in a bulk
+   * import: it used to fall back to index 0, so the bank silently filled up
+   * with questions whose key said "option A" for no reason, and nobody could
+   * tell those apart from real keys. Refusing the row is the only safe answer.
+   */
+  it('refuses a row whose answer cannot be read instead of guessing option A', () => {
     const raw = [
       HEADER,
       '"",a,b,A,JEE,Ph,Ch',
@@ -106,10 +112,27 @@ describe('parseBulkImport — CSV mode', () => {
     ].join('\n');
     const { items, errors } = parseBulkImport(raw);
     expect(errors.some((e) => e.includes('Row 2') && e.includes('questionText khali'))).toBe(true);
-    // Unknown answer letter falls back to 0 and is clamped into range.
-    expect(items).toHaveLength(1);
-    expect(items[0].correctOptionIndex).toBeGreaterThanOrEqual(0);
-    expect(items[0].correctOptionIndex).toBeLessThan(items[0].options.length);
+    // Row 3's broken quoting swallows the answer cell — it is refused too.
+    expect(errors).toHaveLength(2);
+    expect(items).toHaveLength(0);
+  });
+
+  it('refuses a row with no answer at all', () => {
+    const { items, errors } = parseBulkImport([HEADER, '"Q?","a","b",,,,JEE,Ph,Ch'].join('\n'));
+    expect(items).toHaveLength(0);
+    expect(errors.some((e) => e.includes('answer column khali'))).toBe(true);
+  });
+
+  /**
+   * A spreadsheet with an empty option B still means "answer C" = the third
+   * column. Compacting the options before reading the key shifted the answer
+   * one option to the left — a wrong key on every such row.
+   */
+  it('keeps the key pointing at the right option when an option column is blank', () => {
+    const { items, errors } = parseBulkImport([HEADER, '"Q?","alpha",,"gamma",,C,JEE,Ph,Ch'].join('\n'));
+    expect(errors).toEqual([]);
+    expect(items[0].options).toEqual(['alpha', 'gamma']);
+    expect(items[0].options[items[0].correctOptionIndex]).toBe('gamma');
   });
 
   it('rejects a header without the required columns and a header-only paste', () => {

@@ -141,7 +141,15 @@ async function send<T>(
   if (res.ok && body?.ok === true) return { ok: true, message: body.message as string | undefined, data: body as unknown as T };
   return {
     ok: false,
-    code: (body?.code as string) || (res.status === 401 ? 'SESSION_EXPIRED' : res.status === 403 ? 'NOT_PLATFORM_ADMIN' : 'FAILED'),
+    code:
+      (body?.code as string) ||
+      (res.status === 401
+        ? 'SESSION_EXPIRED'
+        : res.status === 403
+          ? 'NOT_PLATFORM_ADMIN'
+          : res.status === 429
+            ? 'RATE_LIMITED'
+            : 'FAILED'),
     message:
       res.status === 401 || res.status === 403
         ? explainAuthFailure(res.status, body)
@@ -233,12 +241,19 @@ export async function uploadPlatformQuestions(
 
   for (let i = 0; i < list.length; i += UPLOAD_CHUNK_SIZE) {
     const chunk = list.slice(i, i + UPLOAD_CHUNK_SIZE);
-    const res = await send<{ inserted?: number; updated?: number; received?: number; skipped?: string[] }>(
+    let res = await send<{ inserted?: number; updated?: number; received?: number; skipped?: string[] }>(
       'POST',
       '/api/platform-content/questions',
       { items: chunk },
       profile
     );
+    // A long import WILL meet the rate limiter eventually. Waiting a few
+    // seconds and retrying is the difference between "15 000 questions loaded"
+    // and "the bank is half loaded and you do not know which half".
+    for (let attempt = 0; !res.ok && res.code === 'RATE_LIMITED' && attempt < 4; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 5000 * (attempt + 1)));
+      res = await send('POST', '/api/platform-content/questions', { items: chunk }, profile);
+    }
     summary.batches += 1;
     if (res.ok && res.data) {
       summary.inserted += Number(res.data.inserted) || 0;
@@ -256,6 +271,12 @@ export async function uploadPlatformQuestions(
       inserted: summary.inserted,
       updated: summary.updated,
     });
+    // A dead session or a missing admin grant will not fix itself on chunk 74.
+    // Stop and say so, instead of firing 99 more doomed requests.
+    if (!res.ok && (res.code === 'SESSION_EXPIRED' || res.code === 'NOT_PLATFORM_ADMIN')) {
+      summary.skipped.push(`Baaki ${Math.max(0, list.length - i - chunk.length)} questions bheje hi nahi gaye.`);
+      break;
+    }
   }
 
   if (summary.inserted === 0 && summary.updated === 0 && lastError) {
@@ -503,9 +524,11 @@ export function parseBulkImport(raw: string): ParsedImport {
     const figureUrl = safeFigureUrl(rawFigure);
     if (rawFigure && !figureUrl) { errors.push(`${label}: figure URL http(s) hona chahiye`); return null; }
     const questionText = figureUrl ? `${baseText}\n\n[Figure: see image — ${figureUrl}]` : baseText;
-    const options = (Array.isArray(b.options) ? b.options : [])
-      .map((o) => String(o ?? '').trim())
-      .filter(Boolean);
+    // Positions matter: a spreadsheet with a blank option B still means
+    // "answer C" = the THIRD column. Compacting first and then reading the key
+    // silently shifted the answer one option to the left.
+    const rawOptions = (Array.isArray(b.options) ? b.options : []).map((o) => String(o ?? '').trim());
+    const options = rawOptions.filter(Boolean);
     const numericalAnswer = num(b.numericalAnswer);
     const questionType = normType(b.questionType, options, numericalAnswer !== undefined);
 
@@ -521,18 +544,20 @@ export function parseBulkImport(raw: string): ParsedImport {
       const rawCorrect = b.correctOptionIndex;
       const asNum = num(rawCorrect);
       const sv = String(rawCorrect ?? '').trim();
+      // An unreadable or missing answer used to fall through to 0, quietly
+      // marking option A correct. On a 15 000-row import that is a bank full
+      // of wrong keys nobody can see — refuse the row instead.
+      if (!sv) { errors.push(`${label}: answer column khali hai`); return null; }
       const letter = sv.toUpperCase().match(/^\(?([A-E])\)?$/);
-      if (letter) correctOptionIndex = letter[1].charCodeAt(0) - 65;
-      else if (asNum !== undefined && Number.isInteger(asNum)) {
-        correctOptionIndex = numericBase === 'one' ? Math.max(0, asNum - 1) : asNum;
-      } else if (sv) {
-        const idx = options.findIndex((o) => o.toLowerCase() === sv.toLowerCase());
-        correctOptionIndex = idx >= 0 ? idx : 0;
-      }
-      if (correctOptionIndex < 0 || correctOptionIndex >= options.length) {
-        errors.push(`${label}: correct option (${sv || '—'}) options ke range me nahi`);
+      let slot = -1; // index into the UNCOMPACTED option columns
+      if (letter) slot = letter[1].charCodeAt(0) - 65;
+      else if (asNum !== undefined && Number.isInteger(asNum)) slot = numericBase === 'one' ? asNum - 1 : asNum;
+      else slot = rawOptions.findIndex((o) => o.toLowerCase() === sv.toLowerCase());
+      if (slot < 0 || slot >= rawOptions.length || !rawOptions[slot]) {
+        errors.push(`${label}: correct option (${sv}) kisi option se match nahi karta`);
         return null;
       }
+      correctOptionIndex = rawOptions.slice(0, slot).filter(Boolean).length;
     }
 
     const year = num(b.year);
@@ -554,7 +579,9 @@ export function parseBulkImport(raw: string): ParsedImport {
       shiftOrSet: b.shiftOrSet ? String(b.shiftOrSet).trim() : undefined,
       questionType,
       numericalAnswer: questionType === 'numerical' ? numericalAnswer : undefined,
-      numericalTolerance: questionType === 'numerical' ? num(b.numericalTolerance) ?? 0 : undefined,
+      // Left undefined on purpose when the sheet has no tolerance column, so
+      // the server applies its default instead of demanding exact equality.
+      numericalTolerance: questionType === 'numerical' ? num(b.numericalTolerance) : undefined,
       difficulty: b.difficulty ? String(b.difficulty).trim() : undefined,
       explanation: b.explanation ? String(b.explanation) : undefined,
       formulaUsed: b.formulaUsed ? String(b.formulaUsed).trim() : undefined,
@@ -640,7 +667,9 @@ export function parseBulkImport(raw: string): ParsedImport {
   for (let l = 1; l < rows.length; l += 1) {
     const cols = rows[l];
     const grab = (i: number) => (i >= 0 && i < cols.length ? String(cols[i] ?? '').trim() : '');
-    const options = optionCols.map(grab).filter(Boolean);
+    // NOT compacted here — toDraft resolves the answer letter against the
+    // original column positions first, then drops the blanks.
+    const options = optionCols.map(grab);
     const draft = toDraft(
       {
         id: grab(iId) || undefined,

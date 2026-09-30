@@ -60,6 +60,14 @@ export function registerPlatformContent(
   } as const;
   /** One request may carry at most this many questions (client chunks for us). */
   const MAX_BULK_ITEMS = 500;
+  /**
+   * A numerical answer typed by a student is compared with `Math.abs(diff) <=
+   * tolerance`, so a missing tolerance meant EXACT float equality: a paper
+   * whose key is 0.33 marked an honest 0.33 wrong when the stored value was
+   * 0.333…. NTA itself accepts the 2-decimal value, so an unspecified
+   * tolerance becomes this. An author who really wants exact can still send 0.
+   */
+  const DEFAULT_NUMERIC_TOLERANCE = 0.01;
   /** A list page may never be unbounded — the admin UI pages through instead. */
   const MAX_PAGE = 200;
 
@@ -402,7 +410,7 @@ export function registerPlatformContent(
         options,
         correct_option_index: correct,
         numerical_answer: questionType === 'numerical' ? numericalAnswer : null,
-        numerical_tolerance: questionType === 'numerical' ? (toleranceRaw ?? 0) : null,
+        numerical_tolerance: questionType === 'numerical' ? (toleranceRaw ?? DEFAULT_NUMERIC_TOLERANCE) : null,
         explanation: sanitizeString(b.explanation, Q_LIMITS.explanation).trim(),
         author_id: uid,
         formula_used: sanitizeString(b.formulaUsed ?? b.formula_used, 500).trim(),
@@ -418,8 +426,13 @@ export function registerPlatformContent(
     // silently doubling their bank.
     const ids = rows.map((r) => String(r.id));
     let existing = 0;
-    const { data: existingRows } = await db.from('questions').select('id').in('id', ids);
-    if (Array.isArray(existingRows)) existing = existingRows.length;
+    // `in('id', […])` travels in the URL. 500 × 30-char ids is a ~15 KB query
+    // string, which nginx/PostgREST answer with 414 instead of data — the
+    // counter silently reported "all new" and, worse, the whole probe failed.
+    for (let i = 0; i < ids.length; i += 100) {
+      const { data: existingRows } = await db.from('questions').select('id').in('id', ids.slice(i, i + 100));
+      if (Array.isArray(existingRows)) existing += existingRows.length;
+    }
 
     const { error } = await (db as any).from('questions').upsert(rows, { onConflict: 'id' });
     if (error) {
@@ -506,7 +519,7 @@ export function registerPlatformContent(
         patch.question_type = 'numerical';
         patch.options = options;
         patch.numerical_answer = numericalAnswer;
-        patch.numerical_tolerance = tol ?? 0;
+        patch.numerical_tolerance = tol ?? DEFAULT_NUMERIC_TOLERANCE;
         patch.correct_option_index = 0;
       } else {
         if (options.length < 2) return bad(res, 'BAD_REQUEST', 'Kam se kam 2 options chahiye.');
@@ -561,10 +574,22 @@ export function registerPlatformContent(
       facetCache = null;
       return res.json({ ok: true, message: 'Question permanently delete ho gaya.' });
     }
+    // A question that is part of a published paper cannot just vanish: the
+    // scorer needs EVERY question of that paper (`loadScorablePaper` refuses
+    // with INCOMPLETE_PAPER otherwise), so students would be unable to submit.
+    // The withdraw still happens — the admin is told what it costs.
+    const { data: linkRow } = await db.from('questions').select('test_id').eq('id', id).maybeSingle();
+    const linkedTest = (linkRow as Record<string, unknown> | null)?.test_id;
     const { error } = await db.from('questions').update({ deleted_at: new Date().toISOString() }).eq('id', id);
     if (error) return bad(res, 'DB_ERROR', 'Withdraw fail hua.', 500);
     facetCache = null;
-    res.json({ ok: true, message: 'Question withdraw ho gaya — Restore se wapas aa sakta hai.' });
+    res.json({
+      ok: true,
+      linkedTestId: linkedTest ? String(linkedTest) : undefined,
+      message: linkedTest
+        ? 'Question withdraw ho gaya. Ye ek published paper ka hissa tha — us paper ko dobara Build karein, warna students uska attempt submit nahi kar payenge.'
+        : 'Question withdraw ho gaya — Restore se wapas aa sakta hai.',
+    });
   });
 
   /**
@@ -606,9 +631,13 @@ export function registerPlatformContent(
 
     const scoped = (q: any) => {
       let out = q;
-      if (ids.length) out = out.in('id', ids);
-      else out = applyQuestionFilters(out, req, uid);
-      return out;
+      if (ids.length) return out.in('id', ids);
+      out = applyQuestionFilters(out, req, uid);
+      // The STATUS filter is part of the scope too. Without it, "show
+      // withdrawn → delete permanently" also hard-deleted every LIVE question
+      // matching the same exam/year — silent data loss on the rows the admin
+      // could not even see on screen.
+      return applyStatus(out, req);
     };
 
     if (mode === 'hard') {
@@ -618,12 +647,24 @@ export function registerPlatformContent(
       return res.json({ ok: true, deleted: count || 0, mode: 'hard', message: `${count || 0} questions permanently delete ho gaye.` });
     }
 
+    // How many of these are wired into a published paper? Those papers stop
+    // being scorable until they are rebuilt — say so instead of letting
+    // students discover it at Submit.
+    const { count: linkedCount } = await scoped(
+      (db as any).from('questions').select('id', { count: 'exact', head: true }).not('test_id', 'is', null)
+    );
     const { error, count } = await scoped(
       (db as any).from('questions').update({ deleted_at: new Date().toISOString() }, { count: 'exact' }).is('deleted_at', null)
     );
     if (error) return bad(res, 'DB_ERROR', `Withdraw fail: ${error.message}`.slice(0, 200), 500);
     facetCache = null;
-    res.json({ ok: true, deleted: count || 0, mode: 'withdraw', message: `${count || 0} questions withdraw ho gaye — Restore se wapas aa sakte hain.` });
+    res.json({
+      ok: true,
+      deleted: count || 0,
+      linkedToPapers: linkedCount || 0,
+      mode: 'withdraw',
+      message: `${count || 0} questions withdraw ho gaye — Restore se wapas aa sakte hain.${linkedCount ? ` Inme se ${linkedCount} published paper me the — un papers ko dobara Build karein.` : ''}`,
+    });
   });
 
   /** POST restore — undo a withdraw for ids or for a whole filtered scope. */
@@ -636,6 +677,22 @@ export function registerPlatformContent(
     const ids = Array.isArray(body.ids)
       ? (body.ids as unknown[]).slice(0, 2000).map((x) => sanitizeString(x, 120)).filter(Boolean)
       : [];
+    // Restore is not destructive, but a scopeless one resurrects every
+    // question an admin ever withdrew — including the wrong/duplicate ones
+    // they withdrew ON PURPOSE. Same scope rule as delete.
+    const hasRestoreFilter = Boolean(
+      sanitizeString(req.query?.exam ?? body.exam, 60).trim() ||
+      sanitizeString(req.query?.subject ?? body.subject, 60).trim() ||
+      sanitizeString(req.query?.chapter ?? body.chapter, 120).trim() ||
+      sanitizeString(req.query?.shift ?? body.shift, Q_LIMITS.shift).trim() ||
+      sanitizeString(req.query?.type ?? body.type, 30).trim() ||
+      safeSearchTerm(req.query?.q ?? body.q) ||
+      finiteOrNull(req.query?.year ?? body.year) !== null
+    );
+    const restoreAll = String(req.query?.confirm || body.confirm || '').trim() === 'ALL';
+    if (!ids.length && !hasRestoreFilter && !restoreAll) {
+      return bad(res, 'SCOPE_REQUIRED', 'Scope do: ids ya filter. Sab withdrawn wapas laane ke liye confirm=ALL.');
+    }
     let q: any = (db as any).from('questions').update({ deleted_at: null }, { count: 'exact' }).not('deleted_at', 'is', null);
     q = ids.length ? q.in('id', ids) : applyQuestionFilters(q, req, uid);
     const { error, count } = await q;
@@ -750,13 +807,19 @@ export function registerPlatformContent(
       .select(Q_SELECT)
       .is('deleted_at', null)
       .in('id', ids);
-    if (error || !(qRows as unknown[])?.length) return bad(res, 'DB_ERROR', 'Questions load nahi hue.', 500);
+    if (error) return bad(res, 'DB_ERROR', `Questions load nahi hue: ${String(error.message || '').slice(0, 120)}`, 500);
+    if (!(qRows as unknown[])?.length) {
+      // Not a server fault: the chosen questions are withdrawn or gone. Saying
+      // "DB error" sent the admin hunting a problem that did not exist.
+      return bad(res, 'QUESTIONS_UNAVAILABLE', 'Chune hue questions ab bank me live nahi hain (withdraw ho gaye?). Refresh karke dobara chunein.');
+    }
     // Keep the admin's chosen order instead of whatever the database returned.
     const byId = new Map(((qRows as unknown[]) || []).map((r) => {
       const q = questionFromRow(r);
       return [q.id, q] as const;
     }));
     const questions = ids.map((id) => byId.get(id)).filter(Boolean) as ReturnType<typeof questionFromRow>[];
+    const missing = ids.length - questions.length;
 
     const scheme = markingSchemeFor(targetExam, null);
     const test = buildTestRow({
@@ -764,10 +827,23 @@ export function registerPlatformContent(
       duration, difficulty, uid, marks: scheme.marks, negative: scheme.negative,
     });
     const { error: tErr } = await db.from('tests').insert(test);
-    if (tErr) return bad(res, 'DB_ERROR', 'Test save nahi hua.', 500);
-    // Link the questions to their paper so chapter/paper views can group them.
-    await db.from('questions').update({ test_id: test.id }).in('id', questions.map((q) => q.id));
-    res.json({ ok: true, message: `"${title}" publish ho gaya — sab students ko Test Series me dikhega.`, testId: test.id });
+    if (tErr) return bad(res, 'DB_ERROR', `Test save nahi hua: ${String(tErr.message || '').slice(0, 120)}`, 500);
+    // Link the questions to their paper — but NEVER steal a question that
+    // already belongs to a PYQ paper. `test_id` is what groups "2025 Jan 22
+    // Shift 1" in the PYQ explorer and what the scorer falls back to; a custom
+    // mock built out of PYQs used to silently re-point all of them at itself
+    // and break the original papers.
+    const unlinkedIds = questions.map((q) => q.id);
+    for (let i = 0; i < unlinkedIds.length; i += 100) {
+      await db.from('questions').update({ test_id: test.id }).is('test_id', null).in('id', unlinkedIds.slice(i, i + 100));
+    }
+    res.json({
+      ok: true,
+      message: `"${title}" publish ho gaya — sab students ko Test Series me dikhega.${missing ? ` (${missing} question available nahi the.)` : ''}`,
+      testId: test.id,
+      questions: questions.length,
+      missing,
+    });
   });
 
   /**
@@ -796,14 +872,30 @@ export function registerPlatformContent(
     // never lock the database for a whole year of imports.
     const maxPapers = Math.min(40, Math.max(1, Number(body.maxPapers) || 20));
 
-    let query: any = db.from('questions').select(Q_SELECT).is('deleted_at', null).eq('exam_type', examType);
-    if (yearFilter !== null) query = query.eq('year', Math.trunc(yearFilter));
-    if (shiftFilter) query = query.eq('shift_or_set', shiftFilter);
-    // Cap the scan: 40 papers × 90 questions is the realistic ceiling.
-    const { data, error } = await query.limit(4000);
-    if (error) return bad(res, 'DB_ERROR', `Questions load nahi hue: ${String(error.message || '').slice(0, 120)}`, 500);
+    // PostgREST caps a response at ~1000 rows, and the old single `.limit(4000)`
+    // both relied on that cap being raised AND truncated silently past it — a
+    // 2000-question year published papers that were quietly MISSING questions.
+    // Page instead, and refuse rather than build a partial paper.
+    const SCAN_PAGE = 1000;
+    const SCAN_CAP = 6000;
+    const scanRows: unknown[] = [];
+    let scanTruncated = false;
+    for (let page = 0; page * SCAN_PAGE < SCAN_CAP; page += 1) {
+      let query: any = db.from('questions').select(Q_SELECT).is('deleted_at', null).eq('exam_type', examType);
+      if (yearFilter !== null) query = query.eq('year', Math.trunc(yearFilter));
+      if (shiftFilter) query = query.eq('shift_or_set', shiftFilter);
+      const { data, error } = await query.order('id', { ascending: true }).range(page * SCAN_PAGE, page * SCAN_PAGE + SCAN_PAGE - 1);
+      if (error) return bad(res, 'DB_ERROR', `Questions load nahi hue: ${String(error.message || '').slice(0, 120)}`, 500);
+      const got = (data as unknown[]) || [];
+      scanRows.push(...got);
+      if (got.length < SCAN_PAGE) break;
+      if (scanRows.length >= SCAN_CAP) { scanTruncated = true; break; }
+    }
+    if (scanTruncated) {
+      return bad(res, 'SCOPE_TOO_BIG', `Is scope me ${SCAN_CAP}+ questions hain — adhoora paper banane se accha hai year/shift filter lagayein.`);
+    }
 
-    const all = ((data as unknown[]) || []).map(questionFromRow);
+    const all = scanRows.map(questionFromRow);
     if (!all.length) return bad(res, 'EMPTY_SCOPE', 'Is scope me koi question nahi mila. Pehle import karein.');
 
     // Group by the real paper: exam + year + shift.
@@ -824,6 +916,21 @@ export function registerPlatformContent(
       })
       .sort((a, b) => (b.year || 0) - (a.year || 0) || a.shift.localeCompare(b.shift));
 
+    // Preview is read-only, so it must ALWAYS answer — the old order made
+    // "Preview" on a broad scope fail with TOO_MANY_PAPERS, which is exactly
+    // the moment the admin needs to see the list to pick a filter.
+    if (dryRun) {
+      return res.json({
+        ok: true,
+        dryRun: true,
+        overLimit: planned.length > maxPapers,
+        papers: planned.map((p) => ({ year: p.year, shift: p.shift, questions: p.questions.length })),
+        message: planned.length > maxPapers
+          ? `${planned.length} papers mile (${all.length} questions) — ek click me max ${maxPapers} banenge, filter laga kar build karein.`
+          : `${planned.length} papers banenge (${all.length} questions).`,
+      });
+    }
+
     if (planned.length > maxPapers) {
       return bad(
         res,
@@ -832,12 +939,18 @@ export function registerPlatformContent(
       );
     }
 
-    if (dryRun) {
-      return res.json({
-        ok: true,
-        dryRun: true,
-        papers: planned.map((p) => ({ year: p.year, shift: p.shift, questions: p.questions.length })),
-        message: `${planned.length} papers banenge (${all.length} questions).`,
+    // Which of these papers already exist? A rebuild must keep the original
+    // created_at (and the row's place in every "newest first" list) instead of
+    // pretending the 2019 paper was published today.
+    const plannedIds = planned.map((paper) =>
+      `test_pyq_${createHash('sha1').update(`${examType}|${paper.year ?? ''}|${paper.shift}`.toLowerCase()).digest('hex').slice(0, 20)}`
+    );
+    const existingCreatedAt = new Map<string, string>();
+    for (let i = 0; i < plannedIds.length; i += 100) {
+      const { data: existingTests } = await db.from('tests').select('id,created_at').in('id', plannedIds.slice(i, i + 100));
+      ((existingTests as unknown[]) || []).forEach((r) => {
+        const row = r as Record<string, unknown>;
+        if (row.created_at) existingCreatedAt.set(String(row.id), String(row.created_at));
       });
     }
 
@@ -864,6 +977,8 @@ export function registerPlatformContent(
         year: paper.year,
         shift: paper.shift,
       });
+      const keptCreatedAt = existingCreatedAt.get(testId);
+      if (keptCreatedAt) (row as Record<string, unknown>).created_at = keptCreatedAt;
       const { error: upErr } = await (db as any).from('tests').upsert(row, { onConflict: 'id' });
       if (upErr) return bad(res, 'DB_ERROR', `Paper save fail: ${String(upErr.message || '').slice(0, 120)}`, 500);
       await db.from('questions').update({ test_id: testId }).in('id', paper.questions.map((q) => q.id));

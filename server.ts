@@ -687,6 +687,13 @@ const bankInstallLimiter = makeLimiter('rl:bankinstall', 60 * 1000, 30, 'Too man
 // H4 — parent-link endpoints.
 const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
 const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
+// Platform content (owner-only, platform-admin gated). It used to share the
+// institution budget of 30/min, which quietly capped a bulk import at ~30
+// chunks: uploading a 15 000-question PYQ bank died with 429 a third of the
+// way through and left the bank half-loaded. These routes are reachable only
+// by an allow-listed admin email, so a much larger ceiling is safe — and it is
+// still a ceiling.
+const platformContentLimiter = makeLimiter('rl:pfcontent', 60 * 1000, 240, 'Too many content updates. Please wait a minute and retry.');
 // Institute Discovery — public read-only directory (no session needed, so it
 // still gets its own budget instead of riding PUBLIC_BY_DESIGN).
 const directoryLimiter = makeLimiter('rl:dir', 60 * 1000, 60, 'Too many directory requests. Please wait a moment and retry.');
@@ -5997,7 +6004,7 @@ const isPlatformAdminEmail = (email: unknown): boolean => {
 // Platform content: official question bank / tests / notes + analytics
 // (ExamGoal-model — the PLATFORM itself authors content for every student,
 // independent candidates included).
-registerPlatformContent(app, requireAppAuth, institutionLimiter, getSupabaseRest, isPlatformAdminEmail);
+registerPlatformContent(app, requireAppAuth, platformContentLimiter, getSupabaseRest, isPlatformAdminEmail);
 
 const sessionUser = (req: Request): { id: string; email: string } => {
   const u = (req as Request & { user?: { id?: string; email?: string } }).user;
