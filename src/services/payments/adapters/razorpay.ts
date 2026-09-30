@@ -20,14 +20,15 @@ import type {
   PaymentIntentResult,
   PaymentVerifyRequest,
   VerifyResult,
-  RefundResult,
 } from '../types';
 
 const KEY_ID = String(import.meta.env?.VITE_RAZORPAY_KEY_ID || '').trim();
 /** Order banane ke liye secret server par hi rahega — browser me kabhi nahi. */
 const ORDER_ENDPOINT = '/api/payments/razorpay/order';
 const VERIFY_ENDPOINT = '/api/payments/razorpay/verify';
-const REFUND_ENDPOINT = '/api/payments/razorpay/refund';
+// Refund ab gateway-agnostic hai: seller panel `/api/payments/store/orders/refund`
+// call karta hai (order ownership check + manual/UPI/Razorpay teeno sambhalta
+// hai) — is adapter ko alag `refund()` implement karne ki zaroorat nahi.
 
 export const razorpayGateway: PaymentGateway = {
   id: 'razorpay',
@@ -92,19 +93,6 @@ export const razorpayGateway: PaymentGateway = {
     };
   },
 
-  refund: async (orderId: string, amountPaise: number): Promise<RefundResult> => {
-    const res = await fetch(REFUND_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ orderId, amountPaise }),
-    });
-    const data = (await res.json().catch(() => ({}))) as {
-      ok?: boolean;
-      refundId?: string;
-      error?: string;
-    };
-    return { ok: Boolean(data.ok), refundId: data.refundId, error: data.error };
-  },
 };
 
 /**

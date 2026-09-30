@@ -37,6 +37,14 @@ export interface StoreOrder {
   sellerEarningPaise: number;
   createdAt: string;
   updatedAt: string;
+  /** Buyer ne "problem hai" report kiya? ('none' default — kabhi issue hi nahi hua) */
+  supportStatus?: 'none' | 'open' | 'resolved';
+  /** Buyer ka complaint text (jab supportStatus 'open'/'resolved' ho). */
+  supportNote?: string;
+  /** Seller/admin ne kya kiya/bola — buyer ko yahi dikhta hai. */
+  supportResolution?: string;
+  /** Refund kab process hua — sirf status 'refunded' hone par set. */
+  refundedAt?: string;
 }
 
 /** Sirf wahi log rating de sakte hain jinhone book li hai (paid order). */

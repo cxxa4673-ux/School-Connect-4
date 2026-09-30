@@ -283,6 +283,62 @@ export const cancelOrder = (
     return { ...o, status: 'cancelled' as OrderStatus, updatedAt: at };
   });
 
+/**
+ * Kitni der tak bina payment ke 'pending'/'created' order pada rehta hai
+ * uske baad buyer khud use expire kar sakta hai (server route:
+ * `/api/payments/store/orders/expire`, jo age dobara check karta hai —
+ * yahan sirf UI ke liye hai).
+ */
+export const PENDING_ORDER_EXPIRY_HOURS = 48;
+
+/** Kya ye pending order itna purana ho gaya ki buyer use khud expire kar sake? */
+export const isExpiredPending = (
+  order: Pick<StoreOrder, 'status' | 'createdAt'>,
+  now: string = new Date().toISOString(),
+): boolean => {
+  if (order.status !== 'pending' && order.status !== 'created') return false;
+  const createdAt = Date.parse(order.createdAt || '');
+  const stamp = Date.parse(now);
+  if (!Number.isFinite(createdAt) || !Number.isFinite(stamp)) return false;
+  return (stamp - createdAt) / 3_600_000 >= PENDING_ORDER_EXPIRY_HOURS;
+};
+
+/** Refund ke baad local state turant update (server call caller karta hai). */
+export const refundOrderLocal = (
+  orders: StoreOrder[],
+  orderId: string,
+  now: string = new Date().toISOString(),
+): StoreOrder[] =>
+  orders.map((o) =>
+    o.id === orderId ? { ...o, status: 'refunded' as OrderStatus, refundedAt: now, updatedAt: now } : o,
+  );
+
+/** Buyer ne "problem hai" report kiya — local state turant update. */
+export const raiseOrderIssueLocal = (
+  orders: StoreOrder[],
+  orderId: string,
+  note: string,
+  now: string = new Date().toISOString(),
+): StoreOrder[] =>
+  orders.map((o) =>
+    o.id === orderId
+      ? { ...o, supportStatus: 'open' as const, supportNote: note, supportResolution: undefined, updatedAt: now }
+      : o,
+  );
+
+/** Seller/admin ne resolve kar diya — local state turant update. */
+export const resolveOrderIssueLocal = (
+  orders: StoreOrder[],
+  orderId: string,
+  resolution: string,
+  now: string = new Date().toISOString(),
+): StoreOrder[] =>
+  orders.map((o) =>
+    o.id === orderId
+      ? { ...o, supportStatus: 'resolved' as const, supportResolution: resolution, updatedAt: now }
+      : o,
+  );
+
 /* ----------------------------------------------------- paid file (private) */
 
 /**
