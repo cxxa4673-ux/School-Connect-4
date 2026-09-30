@@ -833,7 +833,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const bootProfile = loadLocal<UserProfile | null>('currentUser', null);
-  const bootIsDemo = !bootProfile || isDemoUser(bootProfile);
+  const bootIsDemo = import.meta.env.DEV && (!bootProfile || isDemoUser(bootProfile));
   /** Demo seed for demo sessions; empty for real users. */
   const seedIfDemo = <T,>(demoSeed: T, empty: T): T => (bootIsDemo ? demoSeed : empty);
 

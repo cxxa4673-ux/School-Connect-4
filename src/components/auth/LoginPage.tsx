@@ -452,6 +452,34 @@ export const LoginPage: React.FC = () => {
           <div className="flex items-center justify-center gap-2 mb-4 lg:hidden">
             <GraduationCap className="w-5 h-5 text-blue-400" />
           </div>
+          {import.meta.env.DEV && app ? (
+            <div className="mb-5 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3">
+              <div className="mb-2.5 flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-amber-300" />
+                <div>
+                  <p className="text-xs font-bold text-amber-100">Development mock school</p>
+                  <p className="text-[10px] text-amber-200/70">Choose a connected profile to preview. Production me ye panel nahi aata.</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {([
+                  ['institution_admin', 'Institute'],
+                  ['teacher', 'Teacher'],
+                  ['parent', 'Parent'],
+                  ['student', 'Student'],
+                ] as const).map(([role, label]) => (
+                  <button
+                    key={role}
+                    type="button"
+                    onClick={() => app.switchRole(role)}
+                    className="rounded-lg border border-amber-300/20 bg-slate-950/60 px-3 py-2 text-[11px] font-semibold text-slate-100 transition hover:border-amber-300/50 hover:bg-slate-800"
+                  >
+                    Preview {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
           <AuthCard />
         </div>
       )}
