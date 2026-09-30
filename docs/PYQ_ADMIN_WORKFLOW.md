@@ -28,9 +28,9 @@ Header order maayne nahi rakhta, case bhi nahi. Ye sab aliases chalte hain:
 | `chapter`, `topic` | — | chapter zaroori |
 | `year` | — | 2002–2026 |
 | **`shift`** | session, shiftorset, set, slot | **`2025 Jan 22 Shift 1`** — yahi paper ki pehchaan hai |
-| `questionType` | type | `single_correct` \| `multi_correct` \| `numerical` |
+| `questionType` | type | `single_correct` \| `numerical` \| `assertion_reason` (yahi teen canonical hain — `src/types.ts`) |
 | `numericalAnswer` | numerical, nat | Section B ke liye zaroori |
-| `numericalTolerance` | tolerance | default 0.01 |
+| `numericalTolerance` | tolerance | khaali chhodo to **0.01**; `0` likha to exact match (server explicit 0 ko preserve karta hai) |
 | `explanation` | solution, detailed solution | 20,000 chars tak |
 | `formulaUsed` | formula | — |
 | `keyConcept` | concept | — |
@@ -101,10 +101,26 @@ me aa jata hai.
 ## 5. Teacher / institution path
 
 Faculty Desk → Question Bank Manager → Bulk upload. Wahi CSV schema (shift,
-numerical, figure, tags sab support hai), 16 MB file limit. Ye path
-**platform-wide publish nahi karta** — browser se `questions`/`tests` tables par
-direct upsert block hai (`UPSERT_BLOCKED_TABLES`), isliye teacher ka upload uske
-apne scope me rehta hai. Platform-wide PYQ content sirf admin console se jata hai.
+numerical, figure, tags sab support hai), 16 MB file limit. Upload karne se
+pehle **Default year** aur **Default shift / paper** set kar lo — ek sheet =
+ek shift. Pehle in donon ke bina parser current year maan leta tha (2019 ka
+paper 2026 me chala jata tha) aur shift ki jagah `2026 JEE Main — <teacher ka
+naam>` chipka deta tha, jo PYQ Explorer me ek naqli paper jaisa dikhta tha.
+Ab bina shift ke rows `Faculty Practice Set` me jaati hain.
+
+Ye path **platform-wide publish nahi karta**, aur iski wajah RLS hai —
+`UPSERT_BLOCKED_TABLES` nahi (wo sirf upsert ki jagah UPDATE-phir-INSERT
+karwata hai, rokta kuch nahi):
+
+* `question_insert_scoped` (migration 046): teacher sirf **apne naam** ki row
+  daal sakta hai (`author_id = auth.uid()`), aur use kisi paper se tabhi jod
+  sakta hai jab wo paper uska ya uske institution ka ho. Isse pehle koi bhi
+  teacher `test_id` set karke official PYQ paper me question ghusa sakta tha.
+* `question_update_scoped` / `question_delete_scoped` (migration 031): sirf
+  apni row ya apne institution ke paper ki row.
+
+Platform-wide PYQ content sirf admin console se jata hai (service role, RLS se
+upar) — aur wahan pahunchne ke liye email allow-list chahiye.
 
 ---
 

@@ -138,6 +138,12 @@ export interface UploadDefaults {
   subject?: SubjectName;
   chapter?: string;
   year?: number;
+  /**
+   * "2025 Jan 22 Shift 1" for a whole sheet. A PYQ paper is uploaded one shift
+   * at a time, and repeating the same value in 75 rows is how sheets end up
+   * with three spellings of the same shift.
+   */
+  shiftOrSet?: string;
 }
 
 export interface UploadIssue {
@@ -232,7 +238,15 @@ function toQuestion(rawIn: Raw, rowNo: number, defaults: UploadDefaults): { ques
     topic: String(raw.topic ?? '').trim() || chapter,
     examType: examType as ExamType,
     year,
-    shiftOrSet: String(raw.shiftOrSet ?? '').trim() || `${year} ${examType} — ${defaults.authorName}`,
+    // A sheet without a shift column used to be stamped
+    // `2026 JEE Main — Ms. Rao`, which READS like a real paper: the PYQ
+    // explorer groups by this field, so a teacher's practice questions showed
+    // up as a shift of that year's exam. Use the sheet's value, else the
+    // teacher's chosen default, else a label that cannot be mistaken for NTA's.
+    shiftOrSet:
+      String(raw.shiftOrSet ?? '').trim() ||
+      String(defaults.shiftOrSet ?? '').trim() ||
+      'Faculty Practice Set',
     questionText: textWithFigure,
     questionType: isNumerical ? 'numerical' : 'single_correct',
     options: isNumerical ? [] : options,

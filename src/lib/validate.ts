@@ -189,7 +189,11 @@ export function validateQuestion(question: {
   numericalTolerance?: number;
 }): { valid: boolean; message: string } {
   if (!question.questionText || !question.questionText.trim()) return { valid: false, message: 'Question text is required.' };
-  if (question.questionText.trim().length > 4000) return { valid: false, message: 'Question text must be 4000 characters or fewer.' };
+  // Matches Q_LIMITS.text on the server (src/server/platformContent.ts). These
+  // two used to disagree (4000 here, 8000 there), so a long comprehension /
+  // matrix-match stem was accepted by the API and then rejected by the very
+  // form used to edit it afterwards.
+  if (question.questionText.trim().length > 8000) return { valid: false, message: 'Question text must be 8000 characters or fewer.' };
   if (!question.subject) return { valid: false, message: 'Subject is required.' };
   if (!question.chapter) return { valid: false, message: 'Chapter is required.' };
   const type = question.questionType || 'single_correct';

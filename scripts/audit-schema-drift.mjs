@@ -24,6 +24,7 @@
 
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { stripSqlComments } from './lib/sql-comments.mjs';
 
 const MIG_DIR = 'supabase/migrations';
 const args = process.argv.slice(2);
@@ -51,9 +52,7 @@ for (const file of files) {
   // chunk then starts with `--`, so it never matched the column regex. That
   // silently dropped real columns (e.g. `calls.kind`, which sits directly under
   // `-- 'audio' | 'video'`) and reported them as missing.
-  const sql = readFileSync(file, 'utf8')
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/--[^\n]*/g, '');
+  const sql = stripSqlComments(readFileSync(file, 'utf8'));
   let m;
 
   // CREATE TABLE [IF NOT EXISTS] name ( ... );

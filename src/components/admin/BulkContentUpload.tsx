@@ -56,6 +56,10 @@ export const BulkContentUpload: React.FC = () => {
   const [exam, setExam] = useState<string>(currentExam || availableExams[0] || 'JEE Main');
   const [defaultSubject, setDefaultSubject] = useState<SubjectName | ''>('');
   const [defaultChapter, setDefaultChapter] = useState('');
+  // A PYQ sheet is one shift of one year. Without these the parser had to
+  // guess, and guessed the CURRENT year for a 2019 paper.
+  const [defaultShift, setDefaultShift] = useState('');
+  const [defaultYear, setDefaultYear] = useState('');
   const [fileName, setFileName] = useState('');
   const [preview, setPreview] = useState<QuestionUploadResult | null>(null);
   const [published, setPublished] = useState<string | null>(null);
@@ -91,6 +95,8 @@ export const BulkContentUpload: React.FC = () => {
         authorName: currentUser.name,
         subject: defaultSubject || undefined,
         chapter: defaultChapter.trim() || undefined,
+        shiftOrSet: defaultShift.trim() || undefined,
+        year: defaultYear ? Number(defaultYear) : undefined,
       });
       setPreview(result);
       if (result.questions.length === 0 && result.issues.length === 0) setError('No questions were found in this file.');
@@ -199,8 +205,8 @@ export const BulkContentUpload: React.FC = () => {
       {tab === 'questions' && (
         <div className="space-y-3" data-testid="bulk-question-upload">
           <p className="text-[11px] text-slate-400 leading-relaxed">
-            One row per question. Columns: <span className="font-mono text-slate-300">subject, chapter, topic, exam, year, difficulty, type, question, option_a…option_d, answer, numerical_answer, tolerance, explanation</span>.
-            The answer can be a letter (b), a number (2) or the option text. Rows with problems are listed — nothing is published until you confirm.
+            One row per question. Columns: <span className="font-mono text-slate-300">subject, chapter, topic, exam, year, shift, difficulty, type, question, option_a…option_d, answer, numerical_answer, tolerance, figure, explanation</span>.
+            The answer can be a letter (b), a number (2) or the option text. <span className="text-slate-300">shift</span> is the real paper ("2025 Jan 22 Shift 1") and <span className="text-slate-300">figure</span> takes an image URL. Rows with problems are listed — nothing is published until you confirm.
           </p>
           <div className="grid sm:grid-cols-3 gap-2">
             <label className="text-[11px] text-slate-400">
@@ -223,6 +229,25 @@ export const BulkContentUpload: React.FC = () => {
             <label className="text-[11px] text-slate-400">
               Default chapter (optional)
               <input className={`${inputCls} w-full mt-1`} value={defaultChapter} onChange={(e) => setDefaultChapter(e.target.value)} placeholder="e.g. Laws of Motion" />
+            </label>
+            <label className="text-[11px] text-slate-400">
+              Default year (optional)
+              <input
+                className={`${inputCls} w-full mt-1`}
+                value={defaultYear}
+                onChange={(e) => setDefaultYear(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
+                inputMode="numeric"
+                placeholder="e.g. 2019"
+              />
+            </label>
+            <label className="text-[11px] text-slate-400 sm:col-span-2">
+              Default shift / paper (optional)
+              <input
+                className={`${inputCls} w-full mt-1`}
+                value={defaultShift}
+                onChange={(e) => setDefaultShift(e.target.value.slice(0, 120))}
+                placeholder="e.g. 2025 Jan 22 Shift 1 — one sheet per shift"
+              />
             </label>
           </div>
           <div className="flex flex-wrap items-center gap-2">

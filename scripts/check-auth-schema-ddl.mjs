@@ -38,6 +38,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripSqlComments } from './lib/sql-comments.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCAN_DIR = path.join(ROOT, 'supabase');
@@ -69,10 +70,7 @@ const RULES = [
 
 /** Strip block comments, line comments and every dollar-quoted body. */
 function stripToTopLevelSql(src) {
-  return src
-    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
-    .replace(/--[^\n]*/g, '')
-    .replace(/\$([A-Za-z_][A-Za-z0-9_]*)?\$[\s\S]*?\$\1\$/g, (m) => m.replace(/[^\n]/g, ' '));
+  return stripSqlComments(src, { blank: true, stripDollarBodies: true });
 }
 
 const files = [];

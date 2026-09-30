@@ -31,6 +31,7 @@
 
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { stripSqlComments } from './lib/sql-comments.mjs';
 
 const MIG_DIR = 'supabase/migrations';
 const SETUP = path.join('supabase', 'dashboard_setup.sql');
@@ -45,8 +46,10 @@ const ALLOW_SETUP_ONLY = new Map([
   // Nothing today. Add "OBJECT" -> "why" here, with a reason.
 ]);
 
-const strip = (sql) =>
-  sql.replace(/\/\*[\s\S]*?\*\//g, '').replace(/--[^\n]*/g, '');
+// Ek comment-aware scanner (scripts/lib/sql-comments.mjs). Pehle yahan do
+// regex the jo block comments ko line comments se pehle hatate the — ek line
+// comment ke andar likha `/api/parent-link/*` 600 lines nigal gaya tha.
+const strip = (sql) => stripSqlComments(sql);
 
 /** Every named object a SQL file creates, normalised to `KIND name`. */
 function objectsIn(sql) {

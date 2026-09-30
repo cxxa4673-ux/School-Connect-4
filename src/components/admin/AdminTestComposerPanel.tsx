@@ -163,6 +163,14 @@ export const AdminTestComposerPanel: React.FC = () => {
   };
 
   const runBuild = async (dryRun: boolean) => {
+    // Build publishes PUBLIC papers to every student in one click. Preview is
+    // free; publishing gets a confirmation with what is about to go live.
+    if (!dryRun) {
+      const scope = [buildExam, buildYear || 'sab years', buildShift].filter(Boolean).join(' · ');
+      const count = preview?.length;
+      const what = count ? `${count} paper${count === 1 ? '' : 's'}` : 'is scope ke saare papers';
+      if (!window.confirm(`${what} (${scope}) sab students ke liye publish honge. Aage badhein?`)) return;
+    }
     setBuilding(true);
     const res = await buildPyqPapers(
       {

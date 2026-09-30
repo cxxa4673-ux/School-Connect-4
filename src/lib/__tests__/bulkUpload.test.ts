@@ -184,3 +184,42 @@ describe('answer key vs blank option columns', () => {
     expect(result.issues.map((i) => i.message).join(' ')).toMatch(/Figure URL/i);
   });
 });
+
+describe('paper identity on a teacher sheet', () => {
+  const sheet = (rows: string[]) => ['subject,chapter,question,option_a,option_b,answer', ...rows].join('\n');
+
+  /**
+   * The parser used to stamp `2026 JEE Main — Ms. Rao` on any sheet without a
+   * shift column. The PYQ explorer groups papers by exactly this field, so a
+   * teacher's practice questions appeared as a shift of that year's real exam.
+   */
+  it('never invents a shift label that reads like a real paper', () => {
+    const r = parseQuestionUpload(sheet(['Physics,Optics,"Q?",a,b,a']), 'q.csv', defaults);
+
+    expect(r.questions[0].shiftOrSet).toBe('Faculty Practice Set');
+    expect(r.questions[0].shiftOrSet).not.toContain(defaults.authorName);
+  });
+
+  it('uses the shift and year the teacher set for the whole sheet', () => {
+    const r = parseQuestionUpload(sheet(['Physics,Optics,"Q?",a,b,a']), 'q.csv', {
+      ...defaults,
+      shiftOrSet: '2019 Apr 08 Shift 1',
+      year: 2019,
+    });
+
+    expect(r.questions[0].shiftOrSet).toBe('2019 Apr 08 Shift 1');
+    // A 2019 paper must not be filed under the current year.
+    expect(r.questions[0].year).toBe(2019);
+  });
+
+  it('lets a row override the sheet default', () => {
+    const csv = [
+      'subject,chapter,question,option_a,option_b,answer,shift,year',
+      'Physics,Optics,"Q?",a,b,a,2020 Sep 02 Shift 2,2020',
+    ].join('\n');
+    const r = parseQuestionUpload(csv, 'q.csv', { ...defaults, shiftOrSet: '2019 Apr 08 Shift 1', year: 2019 });
+
+    expect(r.questions[0].shiftOrSet).toBe('2020 Sep 02 Shift 2');
+    expect(r.questions[0].year).toBe(2020);
+  });
+});
