@@ -1,3 +1,6 @@
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip, ChipChoice } from '../ui/Chip';
 import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -154,42 +157,21 @@ export const SubjectPage: React.FC<{
     <div className="space-y-3">
       {/* top tabs — centered like ExamGoal */}
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-        <button
-          onClick={onBack}
-          className="justify-self-start flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-blue-500 hover:text-white transition"
-        >
+        <Button variant="secondary" onClick={onBack}>
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           Subjects
-        </button>
+        </Button>
         <div
           role="tablist"
           aria-label={`${subject} sections`}
           className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700"
         >
-          <button
-            role="tab"
-            aria-selected={tab === 'chapters'}
-            onClick={() => setTab('chapters')}
-            className={`px-5 py-2 rounded-md text-sm font-medium transition ${
-              tab === 'chapters'
-                ? 'bg-blue-600 text-white font-bold'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
+          <ChipChoice selected={tab === 'chapters'} className="flex-1 justify-center" role="tab" aria-selected={tab === 'chapters'} onClick={() => setTab('chapters')}>
             Chapters
-          </button>
-          <button
-            role="tab"
-            aria-selected={tab === 'analytics'}
-            onClick={() => setTab('analytics')}
-            className={`px-5 py-2 rounded-md text-sm font-medium transition ${
-              tab === 'analytics'
-                ? 'bg-blue-600 text-white font-bold'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
+          </ChipChoice>
+          <ChipChoice selected={tab === 'analytics'} className="flex-1 justify-center" role="tab" aria-selected={tab === 'analytics'} onClick={() => setTab('analytics')}>
             Analytics
-          </button>
+          </ChipChoice>
         </div>
         <span aria-hidden="true" />
       </div>
@@ -232,18 +214,9 @@ export const SubjectPage: React.FC<{
                 <div className="flex items-center gap-1 bg-slate-800/80 p-0.5 rounded-lg border border-slate-700 overflow-x-auto custom-scrollbar">
                   {(['All', 'Out of Syllabus', 'Syllabus Reduced'] as const).map(
                     (p) => (
-                      <button
-                        key={p}
-                        onClick={() => setPill(p)}
-                        aria-pressed={pill === p}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition ${
-                          pill === p
-                            ? 'bg-blue-600 text-white font-bold'
-                            : 'text-slate-400 hover:text-slate-200'
-                        }`}
-                      >
+                      <Chip selected={pill === p} key={p} onClick={() => setPill(p)} aria-pressed={pill === p}>
                         {p}
-                      </button>
+                      </Chip>
                     ),
                   )}
                 </div>
@@ -278,10 +251,7 @@ export const SubjectPage: React.FC<{
                 <StaggerList className="grid sm:grid-cols-2 gap-2.5">
                   {list.map((r) => (
                     <StaggerItem key={r.name} className="h-full">
-                      <button
-                        onClick={() => onOpenChapter(r.name)}
-                        className="w-full h-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900 hover:border-blue-500/40 hover:bg-slate-850 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition"
-                      >
+                      <Button variant="secondary" align="left" wrap className="w-full h-full" onClick={() => onOpenChapter(r.name)}>
                         <div className="flex items-center gap-3">
                           <div className="min-w-0 flex-1">
                             <p className="text-sm font-bold text-slate-100 truncate">
@@ -340,7 +310,7 @@ export const SubjectPage: React.FC<{
                             }}
                           />
                         </div>
-                      </button>
+                      </Button>
                     </StaggerItem>
                   ))}
                 </StaggerList>
@@ -373,18 +343,9 @@ export const SubjectPage: React.FC<{
               </p>
               <div className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 w-fit">
                 {(['daily', 'weekly', 'monthly'] as const).map((m) => (
-                  <button
-                    key={m}
-                    onClick={() => setSeriesMode(m)}
-                    aria-pressed={seriesMode === m}
-                    className={`px-3 py-1 rounded-md text-xs font-medium capitalize transition ${
-                      seriesMode === m
-                        ? 'bg-blue-600 text-white font-bold'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
+                  <Chip selected={seriesMode === m} key={m} onClick={() => setSeriesMode(m)} aria-pressed={seriesMode === m}>
                     {m}
-                  </button>
+                  </Chip>
                 ))}
               </div>
               {seriesEmpty ? (

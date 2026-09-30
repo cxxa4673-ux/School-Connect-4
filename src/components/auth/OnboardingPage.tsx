@@ -1,3 +1,6 @@
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { ExamTrackPicker } from './ExamTrackPicker';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
@@ -332,16 +335,7 @@ export const OnboardingPage: React.FC = () => {
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
                   {roleCards.map((r) => (
-                    <button
-                      key={r.id}
-                      type="button"
-                      onClick={() => setRole(r.id)}
-                      className={`p-3 rounded-xl border text-left transition ${
-                        role === r.id
-                          ? 'bg-blue-600/20 border-blue-500 ring-1 ring-blue-500'
-                          : 'bg-slate-800 border-slate-700 hover:border-slate-600'
-                      }`}
-                    >
+                    <Chip selected={role === r.id} className="w-full flex-col items-start justify-start gap-1 text-left" key={r.id} onClick={() => setRole(r.id)}>
                       <div className={`mb-1.5 ${r.color}`}>{r.icon}</div>
                       <span className="block font-bold text-white text-sm">
                         {r.title}
@@ -349,7 +343,7 @@ export const OnboardingPage: React.FC = () => {
                       <span className="text-[10px] text-slate-400">
                         {r.desc}
                       </span>
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               </div>
@@ -713,37 +707,21 @@ export const OnboardingPage: React.FC = () => {
           {step < 3 ? (
             <div className="flex gap-2">
               {step > 1 && (
-                <button
-                  type="button"
-                  onClick={back}
-                  className="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition flex items-center justify-center gap-1.5"
-                >
+                <Button variant="secondary" onClick={back}>
                   <ArrowLeft className="w-4 h-4" /> Back
-                </button>
+                </Button>
               )}
-              <button
-                type="button"
-                onClick={next}
-                className="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2"
-              >
+              <Button variant="primary" className="flex-1" onClick={next}>
                 <span>Next</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Button>
             </div>
           ) : (
             <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={back}
-                className="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition flex items-center justify-center gap-1.5"
-              >
+              <Button variant="secondary" onClick={back}>
                 <ArrowLeft className="w-4 h-4" /> Back
-              </button>
-              <button
-                type="submit"
-                disabled={loading}
-                className="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
-              >
+              </Button>
+              <Button variant="primary" className="flex-1" type="submit" disabled={loading}>
                 {loading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -764,7 +742,7 @@ export const OnboardingPage: React.FC = () => {
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
-              </button>
+              </Button>
             </div>
           )}
         </form>

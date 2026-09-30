@@ -7,6 +7,7 @@
  * - "Test notification" fires a sample alert.
  */
 import React, { useState } from 'react';
+import { Button } from '../ui/Button';
 import { Bell, BellOff, Check, Clock } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
@@ -70,13 +71,9 @@ export const NotificationSettings: React.FC = () => {
             </span>
           </div>
           {permission !== 'denied' && (
-            <button
-              type="button"
-              onClick={requestAccess}
-              className="shrink-0 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold"
-            >
+            <Button variant="danger" onClick={requestAccess} className="shrink-0">
               Enable
-            </button>
+            </Button>
           )}
         </div>
       ) : (
@@ -84,14 +81,10 @@ export const NotificationSettings: React.FC = () => {
           <span className="flex items-center gap-2 text-xs text-emerald-200">
             <Check className="w-4 h-4" /> Browser notifications enabled
           </span>
-          <button
-            type="button"
-            onClick={sendTest}
-            className="shrink-0 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center gap-1.5"
-          >
-            {tested ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Bell className="w-3.5 h-3.5" />}
+          <Button variant="secondary" onClick={sendTest} className="shrink-0">
+            {tested ? <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" /> : <Bell className="w-3.5 h-3.5" aria-hidden="true" />}
             {tested ? 'Sent!' : 'Test'}
-          </button>
+          </Button>
         </div>
       )}
 

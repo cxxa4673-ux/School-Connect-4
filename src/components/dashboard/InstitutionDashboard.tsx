@@ -15,7 +15,6 @@ import { fetchCollection } from '../../services/dataService';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
-  AnimatedButton,
   AnimatedCard,
   StaggerList,
   StaggerItem,
@@ -23,6 +22,9 @@ import {
 } from '../ui/animations';
 // ✨ Animation: motion for <motion.tr> staggered table rows
 import { motion } from 'motion/react';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 
 interface AuditEntry {
@@ -797,14 +799,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto">
-          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
-            onClick={() => setShowCreateBatch((v) => !v)}
-            className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs shadow-md"
-          >
+          <Button variant="primary" className="flex-1 md:flex-none" onClick={() => setShowCreateBatch((v) => !v)}>
             <Plus className="w-4 h-4" />
             <span>{showCreateBatch ? 'Cancel' : 'Create New Batch'}</span>
-          </AnimatedButton>
+          </Button>
         </div>
       </div>
 
@@ -895,9 +893,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             </div>
           </div>
           {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-          <AnimatedButton type="submit" className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs">
+          <Button variant="primary" type="submit">
             Create Batch
-          </AnimatedButton>
+          </Button>
         </form>
       )}
 
@@ -927,12 +925,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             <p className="text-xs text-amber-300/90">
               Create a batch first — students are enrolled into one.
             </p>
-            <AnimatedButton
-              onClick={() => setShowCreateBatch(true)}
-              className="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-bold shrink-0"
-            >
+            <Button variant="primary" className="shrink-0" onClick={() => setShowCreateBatch(true)}>
               + Create a batch
-            </AnimatedButton>
+            </Button>
           </div>
         ) : (
         <form onSubmit={handleEnrollStudent} className="flex flex-wrap items-center gap-2 w-full md:w-auto">
@@ -959,13 +954,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             ))}
           </select>
           {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-          <AnimatedButton
-            type="submit"
-            disabled={isEnrolling}
-            className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-xs font-semibold shrink-0"
-          >
+          <Button variant="primary" className="shrink-0" type="submit" disabled={isEnrolling}>
             {isEnrolling ? 'Verifying…' : 'Send Invite'}
-          </AnimatedButton>
+          </Button>
         </form>
         )}
       </div>
@@ -985,72 +976,37 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
       {/* Tabs: Overview | Batches | Students | Faculty Showcase | CBT Exams */}
       <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto">
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('overview')}
-          className={`px-3.5 py-1.5 rounded-lg ${
-            activeTab === 'overview' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        <Chip selected={activeTab === 'overview'} onClick={() => setActiveTab('overview')}>
           Campus Overview
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('batches')}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'batches' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        </Chip>
+        <Chip selected={activeTab === 'batches'} onClick={() => setActiveTab('batches')}>
           Active Batches ({institution.batches.length})
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('students')}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'students' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        </Chip>
+        <Chip selected={activeTab === 'students'} onClick={() => setActiveTab('students')}>
           Enrolled Students ({rosterCount}) · Requests ({(institution.joinRequests || []).filter(r => r.status === 'pending').length})
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('faculty')}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'faculty' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        </Chip>
+        <Chip selected={activeTab === 'faculty'} onClick={() => setActiveTab('faculty')}>
           Showcase Faculty ({visibleFaculty.length})
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('tests')}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'tests' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        </Chip>
+        <Chip selected={activeTab === 'tests'} onClick={() => setActiveTab('tests')}>
           Institute CBT Exams & Ranks
-        </AnimatedButton>
+        </Chip>
         {/* Institute Discovery: curate the public listing + answer join requests */}
-        <AnimatedButton
-          onClick={() => setActiveTab('public-profile')}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'public-profile' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        <Chip selected={activeTab === 'public-profile'} onClick={() => setActiveTab('public-profile')}>
           <Globe className="w-3.5 h-3.5 inline mr-1" />
           Public Profile {(institution.listingStatus || 'off') === 'pending' ? '⏳' : (institution.listingStatus || 'off') === 'approved' ? '✓' : ''}
-        </AnimatedButton>
-        <AnimatedButton
-          onClick={() => setActiveTab('join-requests')}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'join-requests' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        </Chip>
+        <Chip selected={activeTab === 'join-requests'} onClick={() => setActiveTab('join-requests')}>
           Join Requests
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('settings')}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'settings' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        </Chip>
+        <Chip selected={activeTab === 'settings'} onClick={() => setActiveTab('settings')}>
           <Settings className="w-3.5 h-3.5 inline mr-1" />
           Exams & Classes
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('audit')}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'audit' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
+        </Chip>
+        <Chip selected={activeTab === 'audit'} onClick={() => setActiveTab('audit')}>
           <History className="w-3.5 h-3.5 inline mr-1" />
           Activity Log
-        </AnimatedButton>
+        </Chip>
       </div>
 
       {/* Tab: Institute Discovery — public listing curator */}
@@ -1072,12 +1028,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
             {/* Used to call setActiveTab('audit') — a no-op once you are already
                 on this tab, so the button did nothing at all. */}
-            <AnimatedButton
-              onClick={() => setAuditNonce((n) => n + 1)}
-              className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold"
-            >
+            <Button variant="secondary" onClick={() => setAuditNonce((n) => n + 1)}>
               Refresh
-            </AnimatedButton>
+            </Button>
           </div>
 
           {auditLoading ? (
@@ -1179,19 +1132,14 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               <Award className="w-4 h-4 text-amber-400" />
               <span>Institutional Mock Test Series & Batch Leaderboard</span>
             </h2>
-            {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
             {/* Honest label: this opens the Test Series, where institute CBT
                 tests are authored. It used to read "+ Schedule Institute Test"
                 and then dump the admin on a platform-wide screen with no way
                 back to the campus report. */}
             {seesClassroomTests(currentUser) && (
-              <AnimatedButton
-                onClick={() => setCurrentView('test-series')}
-                title="Opens the Test Series — publish the test there and it appears in this campus report"
-                className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold"
-              >
+              <Button variant="primary" onClick={() => setCurrentView('test-series')} title="Opens the Test Series — publish the test there and it appears in this campus report">
                 + Open Test Series
-              </AnimatedButton>
+              </Button>
             )}
           </div>
 
@@ -1201,22 +1149,16 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
           {pendingDeleteTest && (
             <div className="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/40 flex items-center justify-between gap-3">
-              <p className="text-xs text-rose-200">
+              <p className="text-xs text-rose-300">
                 Remove “{tests.find((t) => t.id === pendingDeleteTest)?.title}” from the catalog? Recorded attempts stay in the audit log.
               </p>
               <div className="flex gap-2 shrink-0">
-                <button
-                  onClick={() => confirmDeleteTest(pendingDeleteTest)}
-                  className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
-                >
+                <Button variant="danger" onClick={() => confirmDeleteTest(pendingDeleteTest)}>
                   Yes, delete
-                </button>
-                <button
-                  onClick={() => setPendingDeleteTest(null)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition"
-                >
+                </Button>
+                <Button variant="secondary" onClick={() => setPendingDeleteTest(null)}>
                   Cancel
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -1244,13 +1186,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   </>
                 )}
               </p>
-              <button
-                type="button"
-                onClick={() => { setReportBatchId(null); setAssignBatchId(null); setReportStudentId(null); }}
-                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold border border-slate-700"
-              >
+              <Button variant="secondary" type="button" onClick={() => { setReportBatchId(null); setAssignBatchId(null); setReportStudentId(null); }}>
                 {assignBatchId ? 'Done' : 'Clear filter'}
-              </button>
+              </Button>
             </div>
           )}
 
@@ -1260,7 +1198,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
           {tests.length === 0 ? (
             <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-              <Award className="w-8 h-8 text-slate-600 mx-auto" />
+              <Award className="w-8 h-8 text-slate-500 mx-auto" />
               <p className="text-sm font-bold text-white">No institute tests yet</p>
               <p className="text-xs text-slate-400">Schedule one from the Test Series — stats here are computed from real student attempts.</p>
             </div>
@@ -1298,13 +1236,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   </div>
                   <div className="flex items-start gap-2 shrink-0">
                     <span className="text-[11px] font-mono text-slate-400">Duration: {t.durationMinutes} mins</span>
-                    <button
-                      onClick={() => setPendingDeleteTest(t.id)}
-                      className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
-                      title="Remove this test from the institutional catalog"
-                    >
+                    <Button variant="danger" onClick={() => setPendingDeleteTest(t.id)} title="Remove this test from the institutional catalog">
                       Delete
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
@@ -1357,22 +1291,13 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                       : 'Not assigned to any batch yet'}
                   </span>
                   {assignBatchId && (
-                    <button
-                      type="button"
-                      onClick={() => toggleTestAssignment(assignBatchId, t.id)}
-                      aria-label={`${(institution.batches.find((b) => b.id === assignBatchId)?.assignedTests || []).includes(t.id) ? 'Unassign' : 'Assign'} test ${t.title} ${' '}${
+                    <Chip selected={(institution.batches.find((b) => b.id === assignBatchId)?.assignedTests || []).includes(t.id)} type="button" onClick={() => toggleTestAssignment(assignBatchId, t.id)} aria-label={`${(institution.batches.find((b) => b.id === assignBatchId)?.assignedTests || []).includes(t.id) ? 'Unassign' : 'Assign'} test ${t.title} ${' '}${
                         institution.batches.find((b) => b.id === assignBatchId)?.name || ''
-                      }`}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition border ${
-                        (institution.batches.find((b) => b.id === assignBatchId)?.assignedTests || []).includes(t.id)
-                          ? 'bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border-emerald-500/40'
-                          : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
-                      }`}
-                    >
+                      }`}>
                       {(institution.batches.find((b) => b.id === assignBatchId)?.assignedTests || []).includes(t.id)
                         ? 'Assigned ✓'
                         : 'Assign'}
-                    </button>
+                    </Chip>
                   )}
                 </div>
               </AnimatedCard>
@@ -1475,19 +1400,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     </select>
                   </label>
                   <div className="flex items-center gap-2 pt-1">
-                    <button
-                      type="submit"
-                      className="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-slate-950 text-[10px] font-bold transition"
-                    >
+                    <Button variant="success" type="submit">
                       Save
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEditingBatchId(null)}
-                      className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
-                    >
+                    </Button>
+                    <Button variant="secondary" type="button" onClick={() => setEditingBatchId(null)}>
                       Cancel
-                    </button>
+                    </Button>
                   </div>
                 </form>
               ) : (
@@ -1508,67 +1426,32 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 {/* Batch-scoped actions (M7): every one of these keeps the
                     batch it was pressed on — the previous versions opened a
                     platform-wide screen and dropped the batch entirely. */}
-                <AnimatedButton
-                  onClick={() => openAssignMode(batch.id)}
-                  title={`Assign institute CBT tests to ${batch.name}`}
-                  aria-label={`Assign CBT tests to batch ${batch.name}`}
-                  className="flex-1 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200"
-                >
+                <Button variant="secondary" className="flex-1" onClick={() => openAssignMode(batch.id)} title={`Assign institute CBT tests to ${batch.name}`} aria-label={`Assign CBT tests to batch ${batch.name}`}>
                   Assign CBT Test{(batch.assignedTests || []).length > 0 ? ` (${batch.assignedTests!.length})` : ''}
-                </AnimatedButton>
-                <AnimatedButton
-                  onClick={() => openRoster(batch.id)}
-                  title={`Show only the students enrolled in ${batch.name}`}
-                  aria-label={`Show roster for batch ${batch.name}`}
-                  className="py-1.5 px-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold"
-                >
+                </Button>
+                <Button variant="secondary" onClick={() => openRoster(batch.id)} title={`Show only the students enrolled in ${batch.name}`} aria-label={`Show roster for batch ${batch.name}`}>
                   Roster
-                </AnimatedButton>
-                <AnimatedButton
-                  onClick={() => openBatchReport(batch.id)}
-                  title={`Show test performance for ${batch.name} only`}
-                  aria-label={`Show report for batch ${batch.name}`}
-                  className="py-1.5 px-2.5 rounded bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold"
-                >
+                </Button>
+                <Button variant="secondary" onClick={() => openBatchReport(batch.id)} title={`Show test performance for ${batch.name} only`} aria-label={`Show report for batch ${batch.name}`}>
                   Report
-                </AnimatedButton>
+                </Button>
                 {pendingDeleteBatch === batch.id ? (
                   <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => confirmDeleteBatch(batch.id)}
-                      className="py-1.5 px-2 rounded bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition"
-                    >
+                    <Button variant="danger" type="button" onClick={() => confirmDeleteBatch(batch.id)}>
                       Confirm
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPendingDeleteBatch(null)}
-                      className="py-1.5 px-2 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
-                    >
+                    </Button>
+                    <Button variant="secondary" type="button" onClick={() => setPendingDeleteBatch(null)}>
                       Cancel
-                    </button>
+                    </Button>
                   </div>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => setPendingDeleteBatch(batch.id)}
-                    title="Delete this batch (only when no student is enrolled in it)"
-                    aria-label={`Delete batch ${batch.name}`}
-                    className="py-1.5 px-2 rounded bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
-                  >
+                  <Button variant="danger" type="button" onClick={() => setPendingDeleteBatch(batch.id)} title="Delete this batch (only when no student is enrolled in it)" aria-label={`Delete batch ${batch.name}`}>
                     Delete
-                  </button>
+                  </Button>
                 )}
-                <button
-                  type="button"
-                  onClick={() => startEditBatch(batch)}
-                  title="Rename this batch or change its exam / class / schedule"
-                  aria-label={`Edit batch ${batch.name}`}
-                  className="py-1.5 px-2 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
-                >
+                <Button variant="secondary" type="button" onClick={() => startEditBatch(batch)} title="Rename this batch or change its exam / class / schedule" aria-label={`Edit batch ${batch.name}`}>
                   Edit
-                </button>
+                </Button>
                 </>
                 )}
               </div>
@@ -1590,26 +1473,22 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
           {visibleStudents.length === 0 ? (
             <div className="py-10 text-center space-y-2">
-              <Users className="w-8 h-8 text-slate-600 mx-auto" />
+              <Users className="w-8 h-8 text-slate-500 mx-auto" />
               <p className="text-sm font-bold text-white">No students enrolled yet</p>
               <p className="text-xs text-slate-400">Use the “Add Student by Unique School-Connect ID” bar above — the ID is verified before anything is written.</p>
             </div>
           ) : filteredStudents.length === 0 ? (
             <div className="py-10 text-center space-y-3">
-              <Search className="w-8 h-8 text-slate-600 mx-auto" />
+              <Search className="w-8 h-8 text-slate-500 mx-auto" />
               <p className="text-sm font-bold text-white">No students match this filter</p>
               <p className="text-xs text-slate-400">
                 {rosterBatchFilter
                   ? 'This batch has no enrolled students, or no enrolled student matches the search text.'
                   : 'No enrolled student matches the search text.'}
               </p>
-              <button
-                type="button"
-                onClick={() => { setStudentQuery(''); setRosterBatchFilter(''); setRosterPage(0); }}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700"
-              >
+              <Button variant="secondary" type="button" onClick={() => { setStudentQuery(''); setRosterBatchFilter(''); setRosterPage(0); }}>
                 Clear filters
-              </button>
+              </Button>
             </div>
           ) : (
             <>
@@ -1645,19 +1524,17 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
               {pendingUnenroll && (
                 <div className="p-3 rounded-lg bg-rose-950/40 border border-rose-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <p className="text-xs text-rose-200">
+                  <p className="text-xs text-rose-300">
                     Remove <strong>{pendingUnenroll.name}</strong> ({pendingUnenroll.id}) from{' '}
                     {pendingUnenroll.batch}? Their recorded attempts are kept.
                   </p>
                   <div className="flex gap-2 shrink-0">
-                    <button type="button" onClick={confirmUnenroll}
-                      className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+                    <Button variant="danger" type="button" onClick={confirmUnenroll}>
                       Yes, remove
-                    </button>
-                    <button type="button" onClick={() => setPendingUnenroll(null)}
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition border border-slate-700">
+                    </Button>
+                    <Button variant="secondary" type="button" onClick={() => setPendingUnenroll(null)}>
                       Cancel
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -1682,20 +1559,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                           className="py-2.5 px-3"
                           aria-sort={active ? (rosterSort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
                         >
-                          <button
-                            type="button"
-                            onClick={() => toggleRosterSort(col.key)}
-                            title={`Sort by ${col.label}`}
-                            aria-label={`Sort by ${col.label}`}
-                            className={`flex items-center gap-1 uppercase tracking-wide hover:text-blue-300 transition ${
-                              active ? 'text-blue-300' : ''
-                            }`}
-                          >
+                          <Button variant="ghost" type="button" onClick={() => toggleRosterSort(col.key)} title={`Sort by ${col.label}`} aria-label={`Sort by ${col.label}`}>
                             {col.label}
                             <span aria-hidden="true" className="text-[9px]">
                               {active ? (rosterSort.dir === 'asc' ? '▲' : '▼') : '↕'}
                             </span>
-                          </button>
+                          </Button>
                         </th>
                       );
                     })}
@@ -1725,14 +1594,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                       <td className="py-3 px-3">
                         {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <AnimatedButton
-                            onClick={() => openStudentReport(stu.id)}
-                            title={`Show only ${stu.name}’s attempts`}
-                            aria-label={`View tests for ${stu.name}`}
-                            className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-blue-300"
-                          >
+                          <Button variant="secondary" onClick={() => openStudentReport(stu.id)} title={`Show only ${stu.name}’s attempts`} aria-label={`View tests for ${stu.name}`}>
                             View Tests
-                          </AnimatedButton>
+                          </Button>
                           {/* Move between batches (M4): inline picker so a
                               mis- enrolled student can be corrected without
                               removing and re-adding them. */}
@@ -1756,36 +1620,22 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                                       <option key={b.id} value={b.id}>{b.name}</option>
                                     ))}
                                 </select>
-                                <button
-                                  type="button"
-                                  onClick={() => setMovingStudentId(null)}
-                                  className="px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] border border-slate-700"
-                                >
+                                <Button variant="secondary" type="button" onClick={() => setMovingStudentId(null)}>
                                   Cancel
-                                </button>
+                                </Button>
                               </span>
                             ) : (
-                              <button
-                                type="button"
-                                onClick={() => setMovingStudentId(stu.id)}
-                                className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 border border-slate-700"
-                                title={`Move ${stu.name} to another batch`}
-                              >
+                              <Button variant="secondary" type="button" onClick={() => setMovingStudentId(stu.id)} title={`Move ${stu.name} to another batch`}>
                                 Move
-                              </button>
+                              </Button>
                             )
                           )}
                           {/* Only rows that came from a real enrollment can be
                               removed — the seeded showcase rows cannot. */}
                           {stu.canRemove && (
-                            <button
-                              type="button"
-                              onClick={() => setPendingUnenroll({ id: stu.id, name: stu.name, batch: stu.batch })}
-                              className="px-2 py-1 rounded bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[11px] font-bold transition border border-slate-700"
-                              title="Remove this student from the batch"
-                            >
+                            <Button variant="danger" type="button" onClick={() => setPendingUnenroll({ id: stu.id, name: stu.name, batch: stu.batch })} title="Remove this student from the batch">
                               Remove
-                            </button>
+                            </Button>
                           )}
                         </div>
                       </td>
@@ -1798,17 +1648,15 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               {/* Pagination: a real roster can hold thousands of rows. */}
               {totalPages > 1 && (
                 <div className="flex items-center justify-between gap-2 pt-1">
-                  <button type="button" disabled={rosterPage === 0} onClick={() => setRosterPage((p) => Math.max(0, p - 1))}
-                    className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-[11px] text-slate-200 transition">
+                  <Button variant="secondary" type="button" disabled={rosterPage === 0} onClick={() => setRosterPage((p) => Math.max(0, p - 1))}>
                     ← Previous
-                  </button>
+                  </Button>
                   <span className="text-[11px] text-slate-400 font-mono">
                     Page {rosterPage + 1} / {totalPages}
                   </span>
-                  <button type="button" disabled={rosterPage >= totalPages - 1} onClick={() => setRosterPage((p) => Math.min(totalPages - 1, p + 1))}
-                    className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-[11px] text-slate-200 transition">
+                  <Button variant="secondary" type="button" disabled={rosterPage>= totalPages - 1} onClick={() => setRosterPage((p) => Math.min(totalPages - 1, p + 1))}>
                     Next →
-                  </button>
+                  </Button>
                 </div>
               )}
             </>
@@ -1826,12 +1674,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 <Users className="w-4 h-4 text-purple-400" />
                 <span>Faculty Onboarding</span>
               </h2>
-              <AnimatedButton
-                onClick={() => setShowAddFaculty((v) => !v)}
-                className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold"
-              >
+              <Button variant="primary" onClick={() => setShowAddFaculty((v) => !v)}>
                 {showAddFaculty ? 'Cancel' : '+ Add Faculty'}
-              </AnimatedButton>
+              </Button>
             </div>
 
             {showAddFaculty && (
@@ -1848,13 +1693,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     className="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-purple-500"
                     aria-label="Faculty School-Connect ID"
                   />
-                  <button
-                    type="submit"
-                    disabled={isAddingFaculty || !facultyIdInput.trim()}
-                    className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-50 transition"
-                  >
+                  <Button variant="primary" type="submit" disabled={isAddingFaculty || !facultyIdInput.trim()}>
                     {isAddingFaculty ? 'Adding…' : 'Add to Roster'}
-                  </button>
+                  </Button>
                 </div>
               </form>
             )}
@@ -1866,7 +1707,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
         {visibleFaculty.length === 0 ? (
           <div className="py-10 text-center space-y-2 rounded-xl bg-slate-900 border border-slate-800">
-            <Users className="w-8 h-8 text-slate-600 mx-auto" />
+            <Users className="w-8 h-8 text-slate-500 mx-auto" />
             <p className="text-sm font-bold text-white">No faculty on the roster yet</p>
             <p className="text-xs text-slate-400">
               Press “+ Add Faculty” and enter the teacher’s School-Connect ID — it is verified before anything is written.
@@ -1887,7 +1728,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="w-12 h-12 shrink-0 rounded-full border border-purple-500/40 bg-purple-600/25 text-purple-200 flex items-center justify-center text-sm font-black"
+                    className="w-12 h-12 shrink-0 rounded-full border border-purple-500/40 bg-purple-600/25 text-purple-300 flex items-center justify-center text-sm font-black"
                   >
                     {initialsOf(fac.name)}
                   </div>
@@ -1909,31 +1750,23 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
                 {fac.isReal ? (
                   <div className="flex items-center gap-2 w-full justify-between">
-                    <button
-                      onClick={() =>
+                    <Button variant="primary" onClick={() =>
                         void runPeopleAction(
                           fac.id,
                           () => openDirectChat(fac.id, fac.name, `Hello ${fac.name}, this is ${currentUser.name} from ${institution.name}.`)
                         )
-                      }
-                      disabled={peopleBusy === fac.id}
-                      className="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[10px] font-bold transition disabled:opacity-50"
-                    >
+                      } disabled={peopleBusy === fac.id}>
                       {peopleBusy === fac.id ? 'Opening…' : 'Message'}
-                    </button>
+                    </Button>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold">
                       On Your Roster
                     </span>
-                    <button
-                      onClick={() => {
+                    <Button variant="danger" onClick={() => {
                         const res = removeTeacherFromInstitution(fac.id);
                         setFacultyMsg({ ok: res.ok, text: res.message });
-                      }}
-                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
-                      title="Remove this teacher from the faculty roster"
-                    >
+                      }} title="Remove this teacher from the faculty roster">
                       Remove
-                    </button>
+                    </Button>
                   </div>
                 ) : (
                   <>

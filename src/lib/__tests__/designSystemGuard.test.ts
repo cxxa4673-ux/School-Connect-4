@@ -1,0 +1,229 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+/**
+ * Inventory guard for the design system (usability audit 2026-09-28, issues 1–3).
+ *
+ * The three consistency findings — 22 text colours, 8 radii, 44 button styles —
+ * were not caused by one bad component. They happened because nothing stopped
+ * the next component from inventing its own button, its own accent step or its
+ * own corner radius. This test is that "nothing": it classifies the buttons on
+ * the audited page and locks the two rules that keep the vocabulary closed.
+ *
+ *   1. `Button.tsx` owns exactly five variants (colour) and two sizes (geometry),
+ *      and the two never mix inside one class string.
+ *   2. The ?view=dashboard files contain no hand-rolled `<button>` — the only
+ *      exception is a `role="switch"`, which is a different control family.
+ *   3. The typography floor and the radius scale are still in `src/index.css`.
+ *
+ * A new bespoke button fails this test until somebody either adopts `Button`
+ * or moves the file out of the audited page scope — which is exactly the
+ * decision that was missed 44 times.
+ *
+ * The full metric audit (resolved colours/radii/styles against the built CSS)
+ * lives in `scripts/audit-design-tokens.mjs`, run with `npm run check:design`.
+ */
+
+const ROOT = path.resolve(__dirname, '../../..');
+const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8');
+
+/** Same lists as the audit script (`npm run check:design --view=…`). */
+const PAGE_FILES = [
+  'src/components/layout/Navbar.tsx',
+  'src/components/layout/Sidebar.tsx',
+  'src/components/dashboard/StudentDashboard.tsx',
+  'src/components/dashboard/LibraryQuickCard.tsx',
+  'src/components/dashboard/DailyChallenges.tsx',
+  'src/components/dashboard/PerformanceTrendsAnalytics.tsx',
+  'src/components/dashboard/RevisionSchedule.tsx',
+  'src/components/institution/AffiliationPanel.tsx',
+  'src/components/settings/NotificationSettings.tsx',
+  'src/components/study/StudyTimer.tsx',
+  'src/components/ui/ExportButton.tsx',
+  'src/components/ui/HeatmapCalendar.tsx',
+  // The same ?view=dashboard URL renders this one for a parent session…
+  'src/components/dashboard/ParentDashboard.tsx',
+  'src/components/dashboard/TeacherDashboard.tsx',
+  'src/components/dashboard/InstitutionDashboard.tsx',
+  // …and these two tabs for an institution session.
+  'src/components/dashboard/PublicProfilePanel.tsx',
+  'src/components/dashboard/JoinRequestsPanel.tsx',
+  'src/components/ai/ConnectAIAssistant.tsx',
+  // Rendered on this page too: the profile modal (navbar avatar / sidebar
+  // profile card) and the phone's whole navigation bar.
+  'src/components/modals/ProfileModal.tsx',
+  'src/components/layout/MobileBottomNavigation.tsx',
+];
+
+/** Everything the ?view=auth scope renders (the sign-in page + the account modal). */
+const AUTH_FILES = [
+  'src/components/auth/LoginPage.tsx',
+  'src/components/auth/AuthCard.tsx',
+  'src/components/auth/AuthForm.tsx',
+  'src/components/AuthForm.tsx',
+  'src/components/auth/PhoneOtpForm.tsx',
+  'src/components/auth/GoogleLoginDoctor.tsx',
+  'src/components/modals/AuthModal.tsx',
+  'src/components/auth/OnboardingPage.tsx',
+];
+
+/** Everything the ?view=pyq scope renders (previous-year questions). */
+const PYQ_FILES = [
+  'src/components/pyq/PYQExplorer.tsx',
+  'src/components/pyq/SubjectPage.tsx',
+  'src/components/pyq/ChapterPage.tsx',
+  'src/components/pyq/QuestionCard.tsx',
+];
+
+/** The ?view=flashcards studio (mind map + cards) — the shell files it renders
+ *  are already in PAGE_FILES, so only the studio itself is new here. */
+const FLASHCARDS_FILES = ['src/components/study/MapsWithCards.tsx'];
+
+/** The ?view=test-engine exam screen (rendered full-bleed, without the shell). */
+const TEST_ENGINE_FILES = ['src/components/test-engine/CBTTestEngine.tsx'];
+
+/** The ?view=bookmarks shelf (the shell files it renders are already listed). */
+const BOOKMARKS_FILES = ['src/components/bookmarks/BookmarksView.tsx'];
+
+/** The ?view=forum community page (the shell files it renders are already listed). */
+const FORUM_FILES = ['src/components/forum/ForumView.tsx'];
+
+/** The ?view=mistakes notebook (the shell files it renders are already listed). */
+const MISTAKES_FILES = ['src/components/study/MistakeNotebook.tsx'];
+
+/** The ?view=study hub (the shell files it renders are already listed). */
+const STUDY_FILES = ['src/components/study/StudyHub.tsx'];
+
+/** Everything the ?view=doubt-chat (messenger) scope renders. */
+const CHAT_FILES = [
+  'src/components/layout/Navbar.tsx',
+  'src/components/layout/Sidebar.tsx',
+  'src/components/layout/SyncErrorBanner.tsx',
+  'src/components/layout/SessionNoticeBanner.tsx',
+  'src/components/layout/BlockedViewNotice.tsx',
+  'src/components/layout/OfflineIndicator.tsx',
+  'src/components/chat/DoubtChatSystem.tsx',
+  'src/components/chat/AddClassmateModal.tsx',
+  'src/components/chat/AddTeacherModal.tsx',
+  'src/components/chat/AddParentModal.tsx',
+  'src/components/chat/CallHistoryPanel.tsx',
+  'src/components/chat/CallOverlay.tsx',
+  'src/components/chat/MediaLightboxModal.tsx',
+  'src/components/modals/ProfileModal.tsx',
+  'src/components/layout/MobileBottomNavigation.tsx',
+];
+
+/** Comments explain markup; they are not markup. */
+const stripComments = (source: string) =>
+  source
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .split('\n')
+    .filter((line) => !/^\s*\/\//.test(line))
+    .join('\n');
+
+/** JSX arrows contain a `>` — neutralise it before reading a tag's attributes. */
+const scan = (source: string) => stripComments(source).replace(/=>/g, '=\u00bb');
+
+/** Raw <button> tags that are exempt from the shared vocabulary, with the reason. */
+const EXEMPT_BUTTONS = /role="switch"|data-glyph-cell|data-structural|data-stateful|data-surface/;
+
+function rawButtons(file: string): string[] {
+  const tags: string[] = [];
+  for (const m of scan(read(file)).matchAll(/<button((?:[^>]|\n)*?)>/g)) tags.push(m[1]);
+  return tags;
+}
+
+const buttonFactory = read('src/components/ui/Button.tsx');
+const chipFactory = read('src/components/ui/Chip.tsx');
+
+const pickMap = (source: string, name: string) => {
+  const start = source.indexOf(`const ${name}`);
+  const end = source.indexOf('};', start);
+  return [...source.slice(start, end).matchAll(/(\w+):\s*'([^']*)'/g)].map((m) => [m[1], m[2]] as const);
+};
+
+describe('design system — button vocabulary', () => {
+  const variants = pickMap(buttonFactory, 'VARIANT_CLASSES');
+  const sizes = pickMap(buttonFactory, 'SIZE_CLASSES');
+
+  it('declares five colour-only variants and two geometry-only sizes', () => {
+    expect(variants.map(([name]) => name)).toEqual(['primary', 'secondary', 'ghost', 'success', 'danger']);
+    expect(sizes.map(([name]) => name)).toEqual(['md', 'sm']);
+  });
+
+  it('keeps geometry out of variants and colour out of sizes', () => {
+    const geometry = /(^|\s)(px-|py-|p-|min-h-|h-|gap-|rounded|text-(?:xs|sm|base|lg))($|\s)/;
+    const colour = /(^|\s)(bg-|text-(?:white|slate|blue|emerald|rose|amber|cyan|violet|purple|red|green|yellow|sky|indigo|gray)|border-(?:slate|white|transparent)\b)/;
+    for (const [name, classes] of variants) {
+      expect(`${name}: ${classes}`).not.toMatch(geometry);
+    }
+    for (const [name, classes] of sizes) {
+      expect(`${name}: ${classes}`).not.toMatch(colour);
+    }
+  });
+
+  it('uses the shared palettes for the chip states, so filters add states not styles', () => {
+    // selected → primary palette, unselected → secondary palette
+    const selected = (chipFactory.match(/const SELECTED_CLASSES = '([^']*)'/) || [])[1] || '';
+    const unselected = (chipFactory.match(/const UNSELECTED_CLASSES = '([^']*)'/) || [])[1] || '';
+    const primary = variants.find(([name]) => name === 'primary')![1];
+    const secondary = variants.find(([name]) => name === 'secondary')![1];
+    for (const util of ['bg-blue-600', 'text-white']) expect(primary).toContain(util);
+    for (const util of ['bg-blue-600', 'text-white']) expect(selected).toContain(util);
+    for (const util of ['bg-slate-800', 'text-slate-200', 'border-slate-700']) expect(secondary).toContain(util);
+    for (const util of ['bg-slate-800', 'text-slate-200', 'border-slate-700']) expect(unselected).toContain(util);
+  });
+
+  it('labels the chip state for assistive tech', () => {
+    expect(chipFactory).toMatch(/aria-pressed=\{selected\}/);
+    expect(buttonFactory).toMatch(/aria-busy=\{loading \|\| undefined\}/);
+  });
+});
+
+describe('design system — the audited pages have no hand-rolled buttons', () => {
+  it.each([...PAGE_FILES, ...CHAT_FILES, ...AUTH_FILES, ...PYQ_FILES, ...FLASHCARDS_FILES, ...TEST_ENGINE_FILES, ...BOOKMARKS_FILES, ...FORUM_FILES, ...MISTAKES_FILES, ...STUDY_FILES])('%s only renders <Button>/<Chip>', (file) => {
+    const offenders = rawButtons(file).filter((tag) => !EXEMPT_BUTTONS.test(tag));
+    expect(offenders).toEqual([]);
+    expect(stripComments(read(file))).not.toMatch(/<AnimatedButton/);
+  });
+
+  it('the exemptions stay narrow: a switch, a glyph cell or a click-catcher', () => {
+    // If an exemption ever grows into "any button with a class name", the guard
+    // is worthless — so pin the reasons down to the three families above.
+    const exempt = CHAT_FILES.flatMap(rawButtons).filter((tag) => EXEMPT_BUTTONS.test(tag));
+    expect(exempt.length).toBeGreaterThan(0);
+    for (const tag of exempt) {
+      expect(/role="switch"|data-glyph-cell|data-structural/.test(tag)).toBe(true);
+      // …and each of them still carries an accessible name.
+      expect(/aria-label=|["`]?aria-labelledby=|>\s*\w|\{\w+\}/.test(tag)).toBe(true);
+    }
+  });
+});
+
+describe('design system — tokens are still the only scale', () => {
+  const css = read('src/index.css');
+
+  it('keeps the 12px typography floor for arbitrary sub-12px sizes', () => {
+    expect(css).toMatch(/\.text-\\\[9px\\\],\s*\.text-\\\[10px\\\],\s*\.text-\\\[11px\\\]\s*\{[^}]*font-size:\s*0\.75rem/);
+  });
+
+  it('collapses Tailwind’s radius ramp to five roles', () => {
+    for (const [token, value] of [
+      ['--radius-xs', '4px'],
+      ['--radius-md', '8px'],
+      ['--radius-xl', '12px'],
+      ['--radius-2xl', '16px'],
+      ['--radius-full', '9999px'],
+    ]) {
+      expect(css).toMatch(new RegExp(`${token}:\\s*${value}`));
+    }
+  });
+
+  it('declares one semantic text ramp for both themes', () => {
+    for (const token of ['--sc-text-strong', '--sc-text-body', '--sc-text-muted']) {
+      // once under :root (dark) and once under html.light
+      expect(css.split(token).length - 1).toBeGreaterThanOrEqual(2);
+    }
+  });
+});

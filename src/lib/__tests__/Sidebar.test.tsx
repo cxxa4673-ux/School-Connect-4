@@ -129,6 +129,80 @@ describe('Sidebar layout width', () => {
 });
 
 /**
+ * COLLAPSIBLE NAV GROUPS (usability audit 2026-09-28, issue 14: "too many
+ * sidebar items in a tight stack — suggested: collapsible categories").
+ *
+ * The contract these tests pin down:
+ *  - every section heading is a real disclosure button with `aria-expanded`
+ *    and an `aria-controls` that points at the list it folds;
+ *  - groups start EXPANDED — navigation must never hide itself on first load;
+ *  - folding a group hides its list (so its links leave the tab order too, which
+ *    is what `hidden` does and `overflow-hidden` would not);
+ *  - the fold is remembered per device, and a corrupt/absent value degrades to
+ *    "everything open" instead of an empty rail.
+ */
+describe('Sidebar nav groups collapse (audit #14)', () => {
+  beforeEach(() => {
+    cleanup();
+    window.localStorage.clear();
+    state.currentUser = user;
+    state.isSidebarOpen = true;
+  });
+
+  function heading(): HTMLElement {
+    const { container } = render(<Sidebar />);
+    const el = container.querySelector('h2#sidebar-tools-heading button');
+    if (!el) throw new Error('Tools group heading is not a disclosure button');
+    return el as HTMLElement;
+  }
+
+  it('every group heading is a disclosure wired to its own list', () => {
+    const { container } = render(<Sidebar />);
+    const headings = Array.from(container.querySelectorAll('h2[id$="-heading"]'));
+    expect(headings.length, 'student rail should have three section headings').toBe(3);
+    for (const h of headings) {
+      const button = h.querySelector('button');
+      expect(button, `${h.id} has no heading button`).not.toBeNull();
+      expect(button!.getAttribute('aria-expanded')).toBe('true');
+      const controls = button!.getAttribute('aria-controls');
+      expect(controls, `${h.id} does not describe what it folds`).toBe(`${h.id}-list`);
+      expect(
+        container.querySelector(`#${controls}`),
+        `${h.id} points aria-controls at a list that does not exist`
+      ).not.toBeNull();
+    }
+  });
+
+  it('collapsing a group hides its list and flips aria-expanded', () => {
+    const button = heading();
+    fireEvent.click(button);
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    const nav = document.querySelector('#sidebar-tools-heading-list') as HTMLElement;
+    expect(nav.hidden, 'a folded group must not keep its links in the tab order').toBe(true);
+    // The rest of the rail stays usable.
+    const core = document.querySelector('#sidebar-core-heading-list') as HTMLElement;
+    expect(core.hidden).toBe(false);
+  });
+
+  it('remembers the fold per device, and a bad value degrades to everything open', () => {
+    fireEvent.click(heading());
+    cleanup();
+
+    const reopened = render(<Sidebar />);
+    const restored = reopened.container.querySelector(
+      '#sidebar-tools-heading button'
+    ) as HTMLElement;
+    expect(restored.getAttribute('aria-expanded'), 'fold should survive a remount').toBe('false');
+    cleanup();
+
+    window.localStorage.setItem('sc-sidebar-collapsed-groups', '{not json');
+    const recovered = render(<Sidebar />);
+    const safe = recovered.container.querySelector('#sidebar-tools-heading button') as HTMLElement;
+    expect(safe.getAttribute('aria-expanded'), 'bad storage must not empty the rail').toBe('true');
+  });
+});
+
+/**
  * INDEPENDENT SCROLLBARS (the "sidebar scrolls away with the dashboard" bug).
  *
  * The page itself must never scroll: the shell is a fixed viewport-height flex

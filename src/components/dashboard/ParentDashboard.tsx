@@ -8,7 +8,6 @@ import { TrendingUp, Award, Clock, CircleCheck as CheckCircle2, TriangleAlert as
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
-  AnimatedButton,
   AnimatedCard,
   StaggerList,
   StaggerItem,
@@ -18,6 +17,9 @@ import {
 import { motion } from 'motion/react';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { NotificationSettings } from '../settings/NotificationSettings';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 
 interface ParentDashboardProps {
   initialTab?: 'overview' | 'reports' | 'link' | 'tests';
@@ -321,18 +323,14 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               <Users className="w-3.5 h-3.5 text-slate-400" />
               <span className="text-[11px] text-slate-400">Viewing:</span>
               {roster.map((code) => (
-                <button
+                <Chip
                   key={code}
-                  type="button"
+                  selected={code === linkedId}
                   onClick={() => setActiveChildId(code)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                    code === linkedId
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
-                  }`}
+                  aria-label={`View the dashboard for ${nameForChild(code)}`}
                 >
                   {nameForChild(code)}
-                </button>
+                </Chip>
               ))}
             </div>
           )}
@@ -340,15 +338,13 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
 
         <div className="flex flex-wrap items-center gap-2.5">
           {/* ✨ Animation: spring header buttons (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
-            onClick={() => setCurrentView('syllabus')}
-            className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs"
-          >
-            <BookOpen className="w-4 h-4 text-emerald-400" />
+          <Button variant="secondary" onClick={() => setCurrentView('syllabus')}>
+            <BookOpen className="w-4 h-4 text-emerald-300" />
             <span>Live Syllabus</span>
-          </AnimatedButton>
+          </Button>
 
-          <AnimatedButton
+          <Button
+            variant="primary"
             onClick={async () => {
               setChatError(null);
               if (!linkedId) {
@@ -358,66 +354,41 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               const res = await openDirectChat(linkedId, childName);
               if (!res.ok) setChatError(res.message);
             }}
-            className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-md shadow-indigo-600/30"
           >
             <MessageSquare className="w-4 h-4" />
             <span>Chat with Child</span>
-          </AnimatedButton>
+          </Button>
 
-          <AnimatedButton
+          <Button
+            variant="success"
             onClick={generateAIProgressGuard}
             disabled={isGeneratingReport}
-            className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-md shadow-emerald-600/30 disabled:opacity-50"
           >
-            <Sparkles className="w-4 h-4 text-emerald-200" />
+            <Sparkles className="w-4 h-4 text-emerald-300" />
             <span>{isGeneratingReport ? 'Generating AI Guard...' : 'AI Guard Report'}</span>
-          </AnimatedButton>
+          </Button>
         </div>
         {chatError && <p className="text-[11px] text-rose-300 mt-1">{chatError}</p>}
       </div>
 
       {/* Tabs Navigation Bar */}
       <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto">
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('overview')}
-          className={`px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 ${
-            activeTab === 'overview' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
-        >
+        <Chip selected={activeTab === 'overview'} onClick={() => setActiveTab('overview')}>
           <Activity className="w-3.5 h-3.5" />
           <span>Child Live Overview</span>
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('reports')}
-          className={`px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 ${
-            activeTab === 'reports' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
-        >
+        </Chip>
+        <Chip selected={activeTab === 'reports'} onClick={() => setActiveTab('reports')}>
           <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
           <span>AI Progress Guard</span>
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('tests')}
-          className={`px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 ${
-            activeTab === 'tests' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
-        >
+        </Chip>
+        <Chip selected={activeTab === 'tests'} onClick={() => setActiveTab('tests')}>
           <BarChart2 className="w-3.5 h-3.5" />
           <span>CBT Test Scorecards ({attempts.length})</span>
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('link')}
-          className={`px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 ${
-            activeTab === 'link' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
-        >
+        </Chip>
+        <Chip selected={activeTab === 'link'} onClick={() => setActiveTab('link')}>
           <Link2 className="w-3.5 h-3.5" />
           <span>Linked Child IDs ({currentUser.linkedChildIds?.length || 0})</span>
-        </AnimatedButton>
+        </Chip>
       </div>
 
       {/* Tab: Link Child */}
@@ -445,21 +416,21 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               onChange={(e) => setInputChildId(e.target.value)}
               className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 uppercase"
             />
-            {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-            <AnimatedButton
+            <Button
               type="submit"
+              variant="primary"
               disabled={isLinking}
-              className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-xs font-semibold shrink-0"
+              className="shrink-0"
             >
               {isLinking ? 'Sending…' : 'Link ID'}
-            </AnimatedButton>
+            </Button>
           </form>
         </div>
       )}
 
       {!linkedId && (
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-300 flex items-center gap-2">
-          <Link2 className="w-4 h-4 text-cyan-400 shrink-0" />
+          <Link2 className="w-4 h-4 text-cyan-300 shrink-0" />
           <span>No student linked yet. Enter your child's School-Connect Student ID (e.g. SC-STU-XXXX) to start monitoring.</span>
         </div>
       )}
@@ -475,28 +446,29 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 space-y-2">
           <div className="flex items-center justify-between gap-3">
             <p className="text-xs font-bold text-amber-300 uppercase tracking-wide">Pending requests — waiting for the student to accept</p>
-            <button
-              type="button"
+            <Button
+              variant="secondary"
               onClick={handleRefreshLinks}
               disabled={isRefreshing}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-50 text-amber-200 text-[11px] font-bold border border-amber-500/30 transition"
+              aria-label="Refresh the link requests"
             >
               <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
               {isRefreshing ? 'Checking…' : 'Refresh status'}
-            </button>
+            </Button>
           </div>
           {pendingSentRequests.map((r) => (
             <div key={r.id} className="flex items-center justify-between gap-3 text-xs">
               <span className="font-mono text-white">{r.studentSchoolConnectId || r.childId}</span>
               <span className="text-amber-300/80 hidden sm:inline">Sent{r.requestedAt ? ` · ${new Date(r.requestedAt).toLocaleDateString()}` : ''} — ask your child to tap Accept on their dashboard</span>
-              <button
-                type="button"
+              <Button
+                variant="danger"
+                className="shrink-0"
                 onClick={() => handleCancelRequest(r.id)}
-                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-[11px] font-bold border border-slate-700 transition shrink-0"
+                aria-label={`Cancel the request to ${r.studentSchoolConnectId || r.childId}`}
               >
                 <X className="w-3 h-3" />
                 Cancel
-              </button>
+              </Button>
             </div>
           ))}
         </div>
@@ -510,15 +482,16 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
             return (
               <div key={r.id} className="flex items-center justify-between gap-3 text-xs">
                 <span className="font-mono text-white">{code || 'Unknown ID'}</span>
-                <button
-                  type="button"
+                <Button
+                  variant="primary"
+                  className="shrink-0"
                   onClick={() => code && handleResend(code)}
                   disabled={!code}
-                  className="flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-[11px] font-bold transition shrink-0"
+                  aria-label={`Send the link request to ${code || 'this student'} again`}
                 >
                   <RotateCcw className="w-3 h-3" />
                   Send again
-                </button>
+                </Button>
               </div>
             );
           })}
@@ -529,27 +502,28 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30 space-y-2">
           <div className="flex items-center justify-between gap-3">
             <p className="text-xs font-bold text-emerald-300 uppercase tracking-wide">Linked children ({roster.length})</p>
-            <button
-              type="button"
+            <Button
+              variant="secondary"
               onClick={handleRefreshLinks}
               disabled={isRefreshing}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 disabled:opacity-50 text-emerald-200 text-[11px] font-bold border border-emerald-500/30 transition"
+              aria-label="Refresh the linked children"
             >
               <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
               {isRefreshing ? 'Checking…' : 'Refresh status'}
-            </button>
+            </Button>
           </div>
           {roster.map((code) => (
             <div key={code} className="flex items-center justify-between gap-3 text-xs">
               <span className="text-white font-semibold">{nameForChild(code)} <span className="font-mono font-normal text-slate-400">· {code}</span></span>
-              <button
-                type="button"
+              <Button
+                variant="danger"
+                className="shrink-0"
                 onClick={() => handleUnlink(code)}
-                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-[11px] font-bold border border-slate-700 transition shrink-0"
+                aria-label={`Unlink ${nameForChild(code)}`}
               >
                 <X className="w-3 h-3" />
                 Unlink
-              </button>
+              </Button>
             </div>
           ))}
         </div>
@@ -563,10 +537,10 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
           <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 shadow-sm">
             <div className="flex items-center justify-between text-slate-400 text-xs">
               <span>Overall Accuracy</span>
-              <TrendingUp className="w-4 h-4 text-emerald-400" />
+              <TrendingUp className="w-4 h-4 text-emerald-300" />
             </div>
             <div className="mt-2.5">
-              <span className="text-2xl font-extrabold text-emerald-400">{avgAccuracy}%</span>
+              <span className="text-2xl font-extrabold text-emerald-300">{avgAccuracy}%</span>
               <p className="text-[10px] text-slate-400 mt-0.5">{attempts.length} test{attempts.length === 1 ? '' : 's'} taken</p>
             </div>
           </AnimatedCard>
@@ -589,7 +563,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
           <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 shadow-sm">
             <div className="flex items-center justify-between text-slate-400 text-xs">
               <span>Avg Test Time</span>
-              <Clock className="w-4 h-4 text-amber-400" />
+              <Clock className="w-4 h-4 text-amber-300" />
             </div>
             <div className="mt-2.5">
               <span className="text-2xl font-extrabold text-amber-300">{avgTimeMin} min</span>
@@ -617,22 +591,22 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       {(activeTab === 'reports' || activeTab === 'overview') && (
         <>
           {reportError && !aiReport && activeTab === 'overview' && (
-            <div role="alert" className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] text-rose-200 flex items-center justify-between gap-3">
+            <div role="alert" className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] text-rose-300 flex items-center justify-between gap-3">
               <span>Report nahi ban paya — {reportError}</span>
-              <button
-                type="button"
+              <Button
+                variant="danger"
+                className="shrink-0"
                 onClick={generateAIProgressGuard}
                 disabled={isGeneratingReport}
-                className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-[11px] font-bold shrink-0"
               >
                 {isGeneratingReport ? 'Retrying…' : 'Retry'}
-              </button>
+              </Button>
             </div>
           )}
 
           {!aiReport && activeTab === 'reports' && (
             <div className="p-8 rounded-xl bg-slate-900 border border-slate-800 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center mx-auto">
                 <Sparkles className="w-6 h-6" />
               </div>
               <div>
@@ -642,13 +616,13 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 </p>
               </div>
               {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
-              <AnimatedButton
+              <Button
+                variant="success"
                 onClick={generateAIProgressGuard}
                 disabled={isGeneratingReport}
-                className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg"
               >
                 {isGeneratingReport ? 'Analyzing Academic Data...' : reportError ? 'Retry Guard Report' : 'Generate Comprehensive Guard Report'}
-              </AnimatedButton>
+              </Button>
 
               {reportError && (
                 <p role="alert" className="text-[11px] leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2 max-w-md mx-auto">
@@ -669,7 +643,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {aiReport.source === 'ai' && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-500/40" title="A real AI model wrote this report from your child's data.">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/40" title="A real AI model wrote this report from your child's data.">
                       🤖 AI-written
                     </span>
                   )}
@@ -679,27 +653,25 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                     </span>
                   )}
                   <span className="text-xs text-slate-400 font-mono">{aiReport.generatedDate}</span>
-                  <button
-                    type="button"
+                  <Button
+                    variant="success"
                     onClick={generateAIProgressGuard}
                     disabled={isGeneratingReport}
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-[11px] font-bold transition"
                     title="Rebuild this report from the latest data"
                   >
                     <RotateCcw className={`w-3 h-3 ${isGeneratingReport ? 'animate-spin' : ''}`} />
                     {isGeneratingReport ? 'Rebuilding…' : 'Regenerate'}
-                  </button>
-                  <button
-                    type="button"
+                  </Button>
+                  <Button
+                    variant="secondary"
                     onClick={() => exportProgressReport(buildPdfInput(), childName)}
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold border border-slate-700 transition"
                     title="Download a PDF summary of your child's stats"
                   >
                     <Download className="w-3 h-3" />
                     PDF
-                  </button>
-                  <button
-                    type="button"
+                  </Button>
+                  <Button
+                    variant="success"
                     onClick={() =>
                       shareToWhatsApp({
                         type: 'progress',
@@ -712,12 +684,11 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                         },
                       })
                     }
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
                     title="Share your child's progress on WhatsApp"
                   >
                     <Share2 className="w-3 h-3" />
                     Share
-                  </button>
+                  </Button>
                 </div>
               </div>
               {aiReport.note && (
@@ -749,7 +720,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="p-3.5 rounded-lg bg-emerald-950/30 border border-emerald-500/30 space-y-2">
-                  <span className="font-bold text-emerald-400 flex items-center gap-1.5">
+                  <span className="font-bold text-emerald-300 flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />
                     Key Academic Strengths:
                   </span>
@@ -761,7 +732,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 </div>
 
                 <div className="p-3.5 rounded-lg bg-amber-950/30 border border-amber-500/30 space-y-2">
-                  <span className="font-bold text-amber-400 flex items-center gap-1.5">
+                  <span className="font-bold text-amber-300 flex items-center gap-1.5">
                     <AlertTriangle className="w-4 h-4" />
                     Areas Needing Support:
                   </span>
@@ -773,8 +744,8 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 text-xs text-blue-200 flex items-start gap-2.5">
-                <Heart className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 text-xs text-blue-300 flex items-start gap-2.5">
+                <Heart className="w-4 h-4 text-rose-300 shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white">Actionable Parent Advice: </strong>
                   {aiReport.parentActionableAdvice}
@@ -782,7 +753,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               </div>
 
               {aiReport.institutionRating && (
-                <div className="p-3 rounded-lg bg-purple-950/30 border border-purple-500/30 text-xs text-purple-200 flex items-start gap-2.5">
+                <div className="p-3 rounded-lg bg-purple-950/30 border border-purple-500/30 text-xs text-purple-300 flex items-start gap-2.5">
                   <Award className="w-4 h-4 text-purple-300 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-white">Institution Fit: </strong>
@@ -856,7 +827,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                     <td className="py-3 px-3 font-bold text-blue-400">
                       {att.score} / {att.maxScore}
                     </td>
-                    <td className="py-3 px-3 font-bold text-emerald-400">{att.accuracy}%</td>
+                    <td className="py-3 px-3 font-bold text-emerald-300">{att.accuracy}%</td>
                     <td className="py-3 px-3 font-mono text-purple-400">{att.percentile != null ? `${att.percentile} %ile` : '—'}</td>
                     <td className="py-3 px-3 text-slate-300">
                       <span className="text-[11px] text-amber-300" title={att.aiAnalysis?.weakTopics?.[0] ? undefined : 'AI diagnostic pending'}>

@@ -1,6 +1,9 @@
 import { usePreparation } from '../../context/PreparationContext';
 import { questionStats, ownAttempts } from '../../lib/preparation';
 import { button, PrepSyncNotice } from '../preparation/PrepUI';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip, ChipChoice } from '../ui/Chip';
 import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
 import { TestSeriesList } from '../test-engine/TestSeriesList';
 import { SubjectPage } from './SubjectPage';
@@ -392,32 +395,14 @@ export const PYQExplorer: React.FC = () => {
           aria-label="PYQ sections"
           className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 w-fit mx-auto"
         >
-          <button
-            role="tab"
-            aria-selected={tab === 'subjects'}
-            onClick={() => setTab('subjects')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition font-medium whitespace-nowrap text-xs ${
-              tab === 'subjects'
-                ? 'bg-blue-600 text-white font-bold'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
+          <ChipChoice selected={tab === 'subjects'} className="flex-1 justify-center" role="tab" aria-selected={tab === 'subjects'} onClick={() => setTab('subjects')}>
             <Layers className="w-3.5 h-3.5" aria-hidden="true" />
             Subjects & Papers
-          </button>
-          <button
-            role="tab"
-            aria-selected={tab === 'mocks'}
-            onClick={() => setTab('mocks')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition font-medium whitespace-nowrap text-xs ${
-              tab === 'mocks'
-                ? 'bg-blue-600 text-white font-bold'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
+          </ChipChoice>
+          <ChipChoice selected={tab === 'mocks'} className="flex-1 justify-center" role="tab" aria-selected={tab === 'mocks'} onClick={() => setTab('mocks')}>
             <Clock className="w-3.5 h-3.5" aria-hidden="true" />
             Mock Tests
-          </button>
+          </ChipChoice>
         </div>
       </div>
 
@@ -477,36 +462,27 @@ export const PYQExplorer: React.FC = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
-                          <button
-                            className={iconBtn}
-                            title={`${card.subject} statistics`}
-                            onClick={() => setStatsTarget(card.subject)}
-                          >
+                          <Button variant="secondary" title={`${card.subject} statistics`} onClick={() => setStatsTarget(card.subject)}>
                             <BarChart3 className="w-4 h-4" aria-hidden="true" />
-                          </button>
+                          </Button>
                           <div className="relative">
-                            <button
-                              className={iconBtn}
-                              aria-haspopup="menu"
-                              aria-expanded={menuOpen === card.subject}
-                              title={`${card.subject} menu`}
-                              onClick={() =>
+                            <Button variant="secondary" aria-haspopup="menu" aria-expanded={menuOpen === card.subject} title={`${card.subject} menu`} onClick={() =>
                                 setMenuOpen(
                                   menuOpen === card.subject
                                     ? null
                                     : card.subject,
                                 )
-                              }
-                            >
+                              }>
                               <MoreHorizontal
                                 className="w-4 h-4"
                                 aria-hidden="true"
                               />
-                            </button>
+                            </Button>
                             <AnimatePresence>
                               {menuOpen === card.subject && (
                                 <>
                                   <button
+                                    data-structural=""
                                     tabIndex={-1}
                                     aria-label="Close menu"
                                     className="fixed inset-0 z-20 cursor-default"
@@ -520,37 +496,29 @@ export const PYQExplorer: React.FC = () => {
                                     transition={{ duration: 0.12 }}
                                     className="absolute right-0 z-30 mt-1 w-44 rounded-lg border border-slate-700 bg-slate-900 shadow-lg py-1"
                                   >
-                                    <button
-                                      role="menuitem"
-                                      className="w-full text-left px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 flex items-center gap-2"
-                                      onClick={() => {
+                                    <Chip role="menuitem" aria-pressed={undefined} className="w-full justify-start" onClick={() => {
                                         setMenuOpen(null);
                                         setStatsTarget(card.subject);
-                                      }}
-                                    >
+                                      }}>
                                       <BarChart3
                                         className="w-3.5 h-3.5 text-blue-400"
                                         aria-hidden="true"
                                       />
                                       View Statistics
-                                    </button>
-                                    <button
-                                      role="menuitem"
-                                      className="w-full text-left px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 flex items-center gap-2"
-                                      onClick={() => {
+                                    </Chip>
+                                    <Chip role="menuitem" aria-pressed={undefined} className="w-full justify-start" onClick={() => {
                                         setMenuOpen(null);
                                         setLevel({
                                           t: 'subject',
                                           subject: card.subject,
                                         });
-                                      }}
-                                    >
+                                      }}>
                                       <BookOpen
                                         className="w-3.5 h-3.5 text-blue-400"
                                         aria-hidden="true"
                                       />
                                       Explore chapters
-                                    </button>
+                                    </Chip>
                                   </motion.div>
                                 </>
                               )}
@@ -558,15 +526,12 @@ export const PYQExplorer: React.FC = () => {
                           </div>
                         </div>
                       </div>
-                      <button
-                        onClick={() =>
+                      <Button variant="secondary" className="w-full justify-between" onClick={() =>
                           setLevel({ t: 'subject', subject: card.subject })
-                        }
-                        className="w-full flex items-center justify-between gap-2 border-t border-slate-800 px-4 py-2.5 text-xs font-semibold text-blue-300 hover:bg-slate-850 transition"
-                      >
+                        }>
                         Explore chapters
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </button>
+                      </Button>
                     </AnimatedCard>
                   </StaggerItem>
                 ))}
@@ -613,12 +578,9 @@ export const PYQExplorer: React.FC = () => {
                   </div>
                 </div>
                 <div className="shrink-0 flex lg:flex-col items-center gap-2">
-                  <AnimatedButton
-                    className={button}
-                    onClick={() => setBuilderOpen(true)}
-                  >
+                  <Button variant="primary" onClick={() => setBuilderOpen(true)}>
                     Start Creating
-                  </AnimatedButton>
+                  </Button>
                   <p className="text-[11px] text-slate-400 lg:text-center">
                     Uses your PYQ bank · saved setups reuse anytime
                   </p>
@@ -666,12 +628,9 @@ export const PYQExplorer: React.FC = () => {
                             </span>
                           </div>
                           <div className="flex items-center gap-1.5">
-                            <AnimatedButton
-                              className={rowPrimary}
-                              onClick={() => runPaper(section.year, paper)}
-                            >
+                            <Button variant="primary" onClick={() => runPaper(section.year, paper)}>
                               Practice
-                            </AnimatedButton>
+                            </Button>
                           </div>
                         </AnimatedCard>
                       </StaggerItem>
@@ -701,6 +660,7 @@ export const PYQExplorer: React.FC = () => {
             aria-label={`${statsData.subject} statistics`}
           >
             <button
+              data-structural=""
               tabIndex={-1}
               aria-label="Close statistics"
               className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
@@ -722,13 +682,9 @@ export const PYQExplorer: React.FC = () => {
                   </span>
                   {statsData.subject}
                 </h2>
-                <button
-                  className={iconBtn}
-                  onClick={() => setStatsTarget(null)}
-                  title="Close"
-                >
+                <Button variant="ghost" onClick={() => setStatsTarget(null)} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </Button>
               </div>
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-slate-200">
@@ -800,17 +756,14 @@ export const PYQExplorer: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <button
-                onClick={() =>
+              <Button variant="danger" className="w-full" onClick={() =>
                   put('reset', scopeKey(['subject', statsData.subject]), {
                     at: new Date().toISOString(),
                   })
-                }
-                className="w-full flex items-center justify-center gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2.5 text-xs font-bold text-rose-300 hover:bg-rose-500/20 transition"
-              >
+                }>
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 Reset Progress
-              </button>
+              </Button>
               <p className="rounded-lg border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-[11px] text-amber-300">
                 Resetting subject progress will also reset all associated
                 chapters, topics, and buckets.
@@ -830,6 +783,7 @@ export const PYQExplorer: React.FC = () => {
             aria-label="Create your perfect test"
           >
             <button
+              data-structural=""
               tabIndex={-1}
               aria-label="Close test builder"
               className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
@@ -846,13 +800,9 @@ export const PYQExplorer: React.FC = () => {
                 <h2 className="text-sm font-bold text-white">
                   Create your perfect test
                 </h2>
-                <button
-                  className={iconBtn}
-                  onClick={() => setBuilderOpen(false)}
-                  title="Close"
-                >
+                <Button variant="ghost" onClick={() => setBuilderOpen(false)} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </Button>
               </div>
               <CustomTestBuilder />
             </motion.div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { UserPlus, Search, Sparkles, X, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Button } from '../ui/Button';
 import { useApp } from '../../context/AppContext';
 import { CLASSMATE_DIRECTORY } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
@@ -113,13 +114,9 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
               <p className="text-xs text-slate-400">Connect using unique School-Connect ID</p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <Button variant="ghost" onClick={onClose} aria-label="Close" title="Close">
+            <X className="w-4 h-4" aria-hidden="true" />
+          </Button>
         </div>
 
         {/* Input by Custom Unique ID */}
@@ -140,15 +137,15 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
                 className="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-mono text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 uppercase font-bold"
               />
             </div>
-            <button
-              type="button"
+            <Button
+              variant="primary"
               onClick={() => handleAddById(uniqueIdInput)}
               disabled={!uniqueIdInput.trim()}
-              className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-1.5 shrink-0"
+              className="shrink-0"
             >
-              <span>Add & Chat</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+              <span>Add &amp; Chat</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Button>
           </div>
 
           {feedback && (
@@ -171,7 +168,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               <span>{isTeacherVariant ? 'Student Directory' : 'Classmates Directory'}</span>
             </h4>
-            <span className="text-[10px] text-slate-500">{currentUser.standardClass}</span>
+            <span className="text-xs text-slate-500">{currentUser.standardClass}</span>
           </div>
 
           <div className="relative">
@@ -187,9 +184,16 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
 
           <div className="max-h-56 overflow-y-auto space-y-2 pr-1 divide-y divide-slate-800/40">
             {loading && <p role="status">Loading classmates…</p>}
-            {directoryError && <p role="alert">{directoryError} <button onClick={() => setRetry((n) => n + 1)}>Retry</button></p>}
+            {directoryError && (
+              <p role="alert">
+                {directoryError}{' '}
+                <Button variant="ghost" onClick={() => setRetry((n) => n + 1)}>
+                  Retry
+                </Button>
+              </p>
+            )}
             {!loading && !directoryError && filteredDirectory.length === 0 && (
-              <p className="text-[11px] text-slate-500 py-4 text-center">
+              <p className="text-xs text-slate-500 py-4 text-center">
                 {directorySearch
                   ? isTeacherVariant
                     ? 'No student matches that search.'
@@ -221,30 +225,33 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <h5 className="text-xs font-bold text-white truncate">{cm.name}</h5>
-                      <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-indigo-300 border border-slate-700">
+                      <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-indigo-300 border border-slate-700">
                         {cm.schoolConnectId}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 truncate">{cm.standardClass}</p>
-                    <p className="text-[10px] text-slate-500 truncate">{cm.bio}</p>
+                    <p className="text-xs text-slate-400 truncate">{cm.standardClass}</p>
+                    <p className="text-xs text-slate-500 truncate">{cm.bio}</p>
                   </div>
                 </div>
 
-                <button
-                  type="button"
+                {/* Audit #3: a row action is a Button. The name stays "Chat" —
+                    it is the contract the discovery tests and the muscle memory
+                    of the list rely on. */}
+                <Button
+                  variant="secondary"
                   onClick={() => handleAddById(cm.schoolConnectId)}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-indigo-600 text-slate-300 hover:text-white rounded-lg text-xs font-bold transition shrink-0 flex items-center gap-1 shadow-sm"
+                  className="shrink-0"
                 >
-                  <UserPlus className="w-3.5 h-3.5" />
+                  <UserPlus className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Chat</span>
-                </button>
+                </Button>
               </div>
             ))}
           </div>
         </div>
 
         {/* Info notice */}
-        <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-start gap-2.5 text-[11px] text-slate-400">
+        <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-start gap-2.5 text-xs text-slate-400">
           <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
           <span>
             School-Connect peer chats are end-to-end moderated for academic safety. You can share formulas, notes, test doubts, and voice explanations.

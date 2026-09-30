@@ -1,4 +1,7 @@
 import { AccessibleDialog } from '../ui/AccessibleDialog';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, QuestionResponse, TestAttempt, SubjectName } from '../../types';
@@ -208,18 +211,12 @@ export const CBTTestEngine: React.FC = () => {
           would be recorded against you, not them.
         </p>
         <div className="flex items-center justify-center gap-2">
-          <button
-            onClick={() => setCurrentView('parent-mirror')}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold"
-          >
+          <Button variant="success" onClick={() => setCurrentView('parent-mirror')}>
             Back to Parent Mirror
-          </button>
-          <button
-            onClick={() => setCurrentView('parent-reports')}
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold"
-          >
+          </Button>
+          <Button variant="secondary" onClick={() => setCurrentView('parent-reports')}>
             See past results
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -229,12 +226,9 @@ export const CBTTestEngine: React.FC = () => {
     return (
       <div className="p-8 text-center space-y-4 max-w-md mx-auto">
         <h2 className="text-lg font-bold text-white">No Active Test Selected</h2>
-        <button
-          onClick={() => setCurrentView('test-series')}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
-        >
+        <Button variant="primary" onClick={() => setCurrentView('test-series')}>
           Browse Test Series
-        </button>
+        </Button>
       </div>
     );
   }
@@ -252,12 +246,9 @@ export const CBTTestEngine: React.FC = () => {
           {opensAt !== null ? ` (${embargoCountdown(opensAt)})` : ''}. Your teacher set that time —
           the questions are not on this device until then.
         </p>
-        <button
-          onClick={() => setCurrentView('test-series')}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
-        >
+        <Button variant="primary" onClick={() => setCurrentView('test-series')}>
           Back to Test Series
-        </button>
+        </Button>
       </div>
     );
   }
@@ -287,12 +278,9 @@ export const CBTTestEngine: React.FC = () => {
           Run migration <span className="font-mono text-cyan-300">013_tests_missing_columns.sql</span> and
           re-save the test, or open a different test.
         </p>
-        <button
-          onClick={() => setCurrentView('test-series')}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
-        >
+        <Button variant="primary" onClick={() => setCurrentView('test-series')}>
           Back to Test Series
-        </button>
+        </Button>
       </div>
     );
   }
@@ -308,21 +296,15 @@ export const CBTTestEngine: React.FC = () => {
           No marks were recorded for this attempt — your answers are still saved locally.
         </p>
         <div className="flex items-center justify-center gap-2">
-          <button
-            onClick={() => {
+          <Button variant="primary" onClick={() => {
               setScoringError(null);
               void handleSubmitTest();
-            }}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold"
-          >
+            }}>
             Retry submission
-          </button>
-          <button
-            onClick={() => setCurrentView('test-series')}
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold"
-          >
+          </Button>
+          <Button variant="secondary" onClick={() => setCurrentView('test-series')}>
             Back to Test Series
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -744,31 +726,21 @@ export const CBTTestEngine: React.FC = () => {
         {/* Right Tools & Submit Action */}
         <div className="flex items-center gap-2">
           {/* Mobile Palette Toggle Button */}
-          <button
-            onClick={() => setIsMobilePaletteOpen(!isMobilePaletteOpen)}
-            className="lg:hidden flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-300 border border-blue-500/40 text-xs font-semibold"
-            title="Toggle Question Palette"
-          >
+          <Button variant="secondary" onClick={() => setIsMobilePaletteOpen(!isMobilePaletteOpen)} title="Toggle Question Palette">
             <Layers className="w-3.5 h-3.5" />
             <span>Q-Grid</span>
-          </button>
+          </Button>
 
-          <button
-            onClick={() => setIsPaperModalOpen(true)}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200"
-          >
+          <Button variant="secondary" onClick={() => setIsPaperModalOpen(true)}>
             <FileText className="w-3.5 h-3.5" />
             <span>Question Paper</span>
-          </button>
+          </Button>
 
-          <button
-            onClick={() => setIsSubmitModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition"
-          >
+          <Button variant="success" onClick={() => setIsSubmitModalOpen(true)}>
             <Send className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Submit Test</span>
             <span className="sm:hidden">Submit</span>
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -780,20 +752,12 @@ export const CBTTestEngine: React.FC = () => {
         {subjectList.map((sub) => {
           const isCurrentSection = currentSubject === sub;
           return (
-            <button
-              key={sub}
-              onClick={() => {
+            <Chip selected={isCurrentSection} key={sub} onClick={() => {
                 const firstIdxOfSubject = questions.findIndex((q) => q.subject === sub);
                 if (firstIdxOfSubject !== -1) handleJumpToQuestion(firstIdxOfSubject);
-              }}
-              className={`px-3 py-1 rounded text-xs font-semibold transition ${
-                isCurrentSection
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-slate-800 text-slate-400 hover:text-slate-200'
-              }`}
-            >
+              }}>
               Section {sub}
-            </button>
+            </Chip>
           );
         })}
       </div>
@@ -853,7 +817,10 @@ export const CBTTestEngine: React.FC = () => {
                 {currentQ.options.map((opt, optIdx) => {
                   const isSelected = currentResp?.selectedOption === optIdx;
                   return (
+                    // The fill IS the state (idle / chosen / correct / wrong):
+                    // a state the five colour variants cannot express, marked.
                     <button
+                      data-stateful=""
                       key={optIdx}
                       onClick={() => handleSelectOption(optIdx)}
                       className={`w-full p-4 rounded-xl border text-left text-xs sm:text-sm transition flex items-start gap-3.5 min-h-[48px] active:scale-[0.99] cursor-pointer ${
@@ -882,39 +849,25 @@ export const CBTTestEngine: React.FC = () => {
           {/* Bottom Action Footer - Fixed/Sticky Thumb Zone on Mobile */}
           <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3.5 mt-6 border-t border-slate-800/90 bg-slate-950/90 backdrop-blur-md sticky bottom-0 z-20 -mx-4 -mb-4 p-4 sm:static sm:m-0 sm:p-0 sm:border-t safe-area-pb">
             <div className="flex items-center gap-2 flex-1 sm:flex-initial">
-              <button
-                onClick={handleMarkForReviewAndNext}
-                className="flex-1 sm:flex-initial px-3 py-2.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-300 text-xs font-bold transition active:scale-95 min-h-[42px]"
-              >
+              <Button variant="secondary" onClick={handleMarkForReviewAndNext}>
                 <span className="hidden sm:inline">Mark for Review & Next</span>
                 <span className="sm:hidden">Mark & Next</span>
-              </button>
+              </Button>
 
-              <button
-                onClick={handleClearResponse}
-                className="px-3 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-750 text-slate-300 text-xs font-medium transition active:scale-95 min-h-[42px]"
-              >
+              <Button variant="secondary" onClick={handleClearResponse}>
                 Clear
-              </button>
+              </Button>
             </div>
 
             <div className="flex items-center gap-2">
-              <button
-                disabled={currentIdx === 0}
-                onClick={() => setCurrentIdx((prev) => Math.max(0, prev - 1))}
-                className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium disabled:opacity-30 transition active:scale-95 min-h-[42px] min-w-[42px] flex items-center justify-center"
-                title="Previous Question"
-              >
+              <Button variant="secondary" disabled={currentIdx === 0} onClick={() => setCurrentIdx((prev) => Math.max(0, prev - 1))} title="Previous Question">
                 <ChevronLeft className="w-5 h-5" />
-              </button>
+              </Button>
 
-              <button
-                onClick={handleSaveAndNext}
-                className="flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow-lg shadow-blue-600/30 transition active:scale-95 min-h-[42px]"
-              >
+              <Button variant="primary" onClick={handleSaveAndNext}>
                 <span>Save & Next</span>
                 <ChevronRight className="w-4 h-4" />
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -932,12 +885,9 @@ export const CBTTestEngine: React.FC = () => {
               </h2>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-blue-400 text-xs">{questions.length} Total</span>
-                <button
-                  onClick={() => setIsMobilePaletteOpen(false)}
-                  className="lg:hidden text-xs text-slate-400 hover:text-white px-2 py-0.5 rounded bg-slate-800"
-                >
+                <Button variant="ghost" onClick={() => setIsMobilePaletteOpen(false)}>
                   Close
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -991,7 +941,11 @@ export const CBTTestEngine: React.FC = () => {
                   }
 
                   return (
+                    // The palette's colour IS the response status (answered,
+                    // marked, not answered, not visited) — marked, like the
+                    // option rows.
                     <button
+                      data-stateful=""
                       key={q.id}
                       onClick={() => handleJumpToQuestion(idx)}
                       className={`h-8 rounded text-xs font-mono font-bold transition flex items-center justify-center ${colorClass} ${
@@ -1007,12 +961,9 @@ export const CBTTestEngine: React.FC = () => {
           </div>
 
           <div className="pt-4 border-t border-slate-800">
-            <button
-              onClick={() => setIsSubmitModalOpen(true)}
-              className="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition"
-            >
+            <Button variant="success" fullWidth onClick={() => setIsSubmitModalOpen(true)}>
               Submit CBT Test
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -1050,20 +1001,12 @@ export const CBTTestEngine: React.FC = () => {
             </p>
 
             <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                disabled={isSubmitting}
-                onClick={() => setIsSubmitModalOpen(false)}
-                className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
-              >
+              <Button variant="secondary" disabled={isSubmitting} onClick={() => setIsSubmitModalOpen(false)}>
                 Back to Test
-              </button>
-              <button
-                disabled={isSubmitting}
-                onClick={handleSubmitTest}
-                className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md transition disabled:opacity-50"
-              >
+              </Button>
+              <Button variant="success" disabled={isSubmitting} onClick={handleSubmitTest}>
                 {isSubmitting ? 'Saving results...' : 'Yes, Submit Test Now'}
-              </button>
+              </Button>
             </div>
           </AccessibleDialog>
         </div>
@@ -1077,12 +1020,9 @@ export const CBTTestEngine: React.FC = () => {
               <h2 className="text-sm font-bold text-white uppercase tracking-wide">
                 Full Question Paper Preview
               </h2>
-              <button
-                onClick={() => setIsPaperModalOpen(false)}
-                className="text-xs text-slate-400 hover:text-white px-2 py-1 bg-slate-800 rounded"
-              >
+              <Button variant="ghost" onClick={() => setIsPaperModalOpen(false)}>
                 Close
-              </button>
+              </Button>
             </div>
 
             <div className="flex-1 overflow-y-auto space-y-4 text-xs text-slate-300 pr-2">

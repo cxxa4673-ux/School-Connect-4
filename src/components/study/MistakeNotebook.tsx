@@ -1,3 +1,6 @@
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import React, { useMemo, useState } from 'react';
 import { Brain, ChevronDown, ChevronRight, Circle as XCircle, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -75,12 +78,12 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={retryAll} disabled={shown.length === 0} className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white font-bold text-xs transition active:scale-95 inline-flex items-center gap-1.5">
+          <Button variant="primary" onClick={retryAll} disabled={shown.length === 0}>
             <Target className="w-3.5 h-3.5" /> Retry {Math.min(shown.length, 30) || ''} as a timed set
-          </button>
-          <button type="button" onClick={() => setCurrentView('test-series')} className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs transition active:scale-95">
+          </Button>
+          <Button variant="secondary" onClick={() => setCurrentView('test-series')}>
             Take a mock test
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -91,19 +94,19 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
           <p className="text-sm font-bold text-white">No unresolved mistakes yet</p>
           <p className="text-xs text-slate-400">Solve questions in the PYQ bank or run a rapid drill — anything you get wrong is collected here with its solution and chapter links.</p>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-            <button type="button" onClick={() => setCurrentView('pyq')} className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Open PYQ bank</button>
+            <Button variant="primary" onClick={() => setCurrentView('pyq')}>Open PYQ bank</Button>
           </div>
         </div>
       ) : (
         <>
           <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
-            <button type="button" onClick={() => setChapterFilter('All')} className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap ${chapterFilter === 'All' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+            <Chip selected={chapterFilter === 'All'} onClick={() => setChapterFilter('All')}>
               All ({wrong.length})
-            </button>
+            </Chip>
             {chapters.map(([c, n]) => (
-              <button key={c} type="button" onClick={() => setChapterFilter(c)} className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap ${chapterFilter === c ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+              <Chip selected={chapterFilter === c} key={c} onClick={() => setChapterFilter(c)}>
                 {c} <span className="font-mono text-[9px] text-rose-300">{n}</span>
-              </button>
+              </Chip>
             ))}
           </div>
 
@@ -126,9 +129,9 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
                       <div className={`text-xs sm:text-sm text-slate-200 ${open ? '' : 'line-clamp-2'}`}><RichText text={q.questionText} /></div>
                       <div className="text-[11px]"><span className="text-rose-300">Your answer: {yourAnswer}</span> <span className="text-slate-500">·</span> <span className="text-emerald-300">Correct: {answerLabel(q)}</span></div>
                     </div>
-                    <button type="button" onClick={() => setOpenId(open ? null : q.id)} className="text-slate-400 hover:text-white shrink-0" aria-label={open ? 'Hide solution' : 'Show solution'}>
+                    <Button variant="ghost" onClick={() => setOpenId(open ? null : q.id)} aria-label={open ? 'Hide solution' : 'Show solution'}>
                       {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                    </button>
+                    </Button>
                   </div>
                   {open && (
                     <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
@@ -136,11 +139,11 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
                     </div>
                   )}
                   <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] pl-6">
-                    <button type="button" onClick={() => setOpenId(open ? null : q.id)} className="text-cyan-300 hover:underline">{open ? 'Hide solution' : 'Show solution'}</button>
-                    <button type="button" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter, search: q.questionText.replace(/\$[^$]*\$/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 48) }); setCurrentView('pyq'); }} className="text-cyan-300 hover:underline">Retry in PYQ bank</button>
-                    {k && <button type="button" onClick={() => onOpenDeck(k.id)} className="text-cyan-300 hover:underline inline-flex items-center gap-1"><Brain className="w-3 h-3" /> Chapter deck</button>}
-                    {k && <button type="button" onClick={() => onOpenFormulas(k.id)} className="text-cyan-300 hover:underline inline-flex items-center gap-1"><Sigma className="w-3 h-3" /> Formula sheet</button>}
-                    <button type="button" onClick={() => setFlash(importQuestionAsCard(q, `Mistakes · ${q.subject}`) ? 'Saved to your “Mistakes” deck.' : 'Already in your flashcards.')} className="text-cyan-300 hover:underline">Save as flashcard</button>
+                    <Button variant="ghost" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Show solution'}</Button>
+                    <Button variant="ghost" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter, search: q.questionText.replace(/\$[^$]*\$/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 48) }); setCurrentView('pyq'); }}>Retry in PYQ bank</Button>
+                    {k && <Button variant="ghost" onClick={() => onOpenDeck(k.id)}><Brain className="w-3 h-3" /> Chapter deck</Button>}
+                    {k && <Button variant="ghost" onClick={() => onOpenFormulas(k.id)}><Sigma className="w-3 h-3" /> Formula sheet</Button>}
+                    <Button variant="ghost" onClick={() => setFlash(importQuestionAsCard(q, `Mistakes · ${q.subject}`) ? 'Saved to your “Mistakes” deck.' : 'Already in your flashcards.')}>Save as flashcard</Button>
                   </div>
                 </li>
               );
@@ -158,9 +161,9 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
             </div>
             <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800">
               {['All', ...trapSubjects].map((sub) => (
-                <button key={sub} type="button" onClick={() => setTrapSubject(sub)} className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${trapSubject === sub ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-white'}`}>
+                <Chip selected={trapSubject === sub} key={sub} onClick={() => setTrapSubject(sub)}>
                   {sub}
-                </button>
+                </Chip>
               ))}
             </div>
           </div>
@@ -184,12 +187,12 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
                   </ul>
                   <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
                     {k.mistakes.length > 2 && (
-                      <button type="button" onClick={() => setTrapOpen(open ? null : k.id)} className="text-amber-300 hover:underline">{open ? 'Show less' : `All ${k.mistakes.length} traps`}</button>
+                      <Button variant="ghost" onClick={() => setTrapOpen(open ? null : k.id)}>{open ? 'Show less' : `All ${k.mistakes.length} traps`}</Button>
                     )}
-                    {onOpenDrill && <button type="button" onClick={() => onOpenDrill(k.id)} className="text-cyan-300 hover:underline inline-flex items-center gap-1"><Target className="w-3 h-3" /> Drill this chapter</button>}
-                    <button type="button" onClick={() => onOpenDeck(k.id)} className="text-cyan-300 hover:underline inline-flex items-center gap-1"><Brain className="w-3 h-3" /> Chapter deck</button>
-                    <button type="button" onClick={() => onOpenFormulas(k.id)} className="text-cyan-300 hover:underline inline-flex items-center gap-1"><Sigma className="w-3 h-3" /> Formula sheet</button>
-                    <button type="button" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: k.chapter }); setCurrentView('pyq'); }} className="text-cyan-300 hover:underline">PYQs</button>
+                    {onOpenDrill && <Button variant="ghost" onClick={() => onOpenDrill(k.id)}><Target className="w-3 h-3" /> Drill this chapter</Button>}
+                    <Button variant="ghost" onClick={() => onOpenDeck(k.id)}><Brain className="w-3 h-3" /> Chapter deck</Button>
+                    <Button variant="ghost" onClick={() => onOpenFormulas(k.id)}><Sigma className="w-3 h-3" /> Formula sheet</Button>
+                    <Button variant="ghost" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: k.chapter }); setCurrentView('pyq'); }}>PYQs</Button>
                   </div>
                 </li>
               );
@@ -228,20 +231,16 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
                       const [subj, chap] = key.split('|');
                       const k = findChapterKnowledge(items, subj || undefined, chap || undefined);
                       return (
-                        <button key={key} type="button" onClick={() => (k ? onOpenDeck(k.id) : (requestPyqOpen({ subject: subj, chapter: chap }), setCurrentView('pyq')))} className="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200">
+                        <Chip key={key} onClick={() => (k ? onOpenDeck(k.id) : (requestPyqOpen({ subject: subj, chapter: chap }), setCurrentView('pyq')))}>
                           {chap || subj}
-                        </button>
+                        </Chip>
                       );
                     })}
                   </div>
                 )}
-                <button
-                  type="button"
-                  onClick={() => triggerAIQuickPrompt(`Analyse my ${attempt.targetExam} mock "${attempt.testTitle}": ${attempt.score}/${attempt.maxScore} marks, ${attempt.correctAnswers} correct, ${attempt.incorrectAnswers} wrong, ${attempt.unattempted} unattempted, accuracy ${Math.round(attempt.accuracy || 0)}%. Weak chapters: ${weakChapters.map((w) => w.split('|')[1]).filter(Boolean).join(', ') || 'unknown'}. Give me a remedial plan for the next 7 days.`)}
-                  className="w-full py-2 rounded-xl bg-slate-800 hover:bg-cyan-600 text-slate-200 hover:text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
-                >
+                <Button variant="secondary" fullWidth onClick={() => triggerAIQuickPrompt(`Analyse my ${attempt.targetExam} mock "${attempt.testTitle}": ${attempt.score}/${attempt.maxScore} marks, ${attempt.correctAnswers} correct, ${attempt.incorrectAnswers} wrong, ${attempt.unattempted} unattempted, accuracy ${Math.round(attempt.accuracy || 0)}%. Weak chapters: ${weakChapters.map((w) => w.split('|')[1]).filter(Boolean).join(', ') || 'unknown'}. Give me a remedial plan for the next 7 days.`)}>
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Explain my mistakes & remedial steps
-                </button>
+                </Button>
               </div>
             );
           })

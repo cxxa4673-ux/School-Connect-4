@@ -22,6 +22,19 @@ import {
   Loader2,
 } from 'lucide-react';
 import { useCalls } from '../../context/CallContext';
+
+/**
+ * Circular call controls (accept / decline / mute / camera / end).
+ *
+ * These are NOT the rectangular Button vocabulary: a call's primary controls are
+ * 48–56px discs whose shape carries the meaning (green accept, red decline/end)
+ * and whose hit area must stay thumb-sized on a phone. They are therefore a marked
+ * control family — `data-glyph-cell` — reviewed by
+ * `src/lib/__tests__/designSystemGuard.test.ts`, exactly like the emoji cells in
+ * the composer. Each one keeps an `aria-label` that states its state.
+ */
+const CALL_CONTROL =
+  'flex items-center justify-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70';
 import { avatarSrc } from '../../lib/avatar';
 import type { RemotePeerStream } from '../../types';
 
@@ -149,19 +162,21 @@ export const CallOverlay: React.FC = () => {
           <div className="mt-8 flex items-center justify-center gap-6">
             <button
               type="button"
+              data-glyph-cell=""
               onClick={() => void declineIncoming()}
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-rose-600 text-white transition hover:bg-rose-500"
+              className={`${CALL_CONTROL} h-14 w-14 bg-rose-600 text-white hover:bg-rose-500`}
               aria-label="Decline call"
             >
-              <PhoneOff className="h-6 w-6" />
+              <PhoneOff className="h-6 w-6" aria-hidden="true" />
             </button>
             <button
               type="button"
+              data-glyph-cell=""
               onClick={() => void acceptIncoming()}
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white transition hover:bg-emerald-500"
+              className={`${CALL_CONTROL} h-14 w-14 bg-emerald-600 text-white hover:bg-emerald-500`}
               aria-label="Accept call"
             >
-              <Phone className="h-6 w-6" />
+              <Phone className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -204,7 +219,7 @@ export const CallOverlay: React.FC = () => {
             {peers.map((p) => (
               <div key={p.userId} className="relative overflow-hidden rounded-lg bg-black">
                 <RemoteVideo stream={p.stream} />
-                <span className="absolute bottom-1 left-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-semibold text-slate-100">
+                <span className="absolute bottom-1 left-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-xs font-semibold text-slate-100">
                   {activeCall.participantNames?.[p.userId] ||
                     `Participant ${p.userId.slice(0, 4)}`}
                 </span>
@@ -273,8 +288,9 @@ export const CallOverlay: React.FC = () => {
       <div className="flex items-center justify-center gap-5 p-6">
         <button
           type="button"
+          data-glyph-cell=""
           onClick={toggleMute}
-          className={`flex h-12 w-12 items-center justify-center rounded-full transition ${
+          className={`${CALL_CONTROL} h-12 w-12 ${
             activeCall.isMuted
               ? 'bg-slate-700 text-rose-300'
               : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
@@ -282,14 +298,19 @@ export const CallOverlay: React.FC = () => {
           aria-label={activeCall.isMuted ? 'Unmute' : 'Mute'}
           title={activeCall.isMuted ? 'Unmute' : 'Mute'}
         >
-          {activeCall.isMuted ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+          {activeCall.isMuted ? (
+            <MicOff className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Mic className="h-5 w-5" aria-hidden="true" />
+          )}
         </button>
 
         {isVideo ? (
           <button
             type="button"
+            data-glyph-cell=""
             onClick={toggleVideo}
-            className={`flex h-12 w-12 items-center justify-center rounded-full transition ${
+            className={`${CALL_CONTROL} h-12 w-12 ${
               activeCall.isVideoOn
                 ? 'bg-slate-800 text-slate-200 hover:bg-slate-700'
                 : 'bg-slate-700 text-rose-300'
@@ -297,21 +318,26 @@ export const CallOverlay: React.FC = () => {
             aria-label={activeCall.isVideoOn ? 'Turn camera off' : 'Turn camera on'}
             title={activeCall.isVideoOn ? 'Turn camera off' : 'Turn camera on'}
           >
-            {activeCall.isVideoOn ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5" />}
+            {activeCall.isVideoOn ? (
+              <Video className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <VideoOff className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         ) : null}
 
         <button
           type="button"
+          data-glyph-cell=""
           onClick={() => void endCall()}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-rose-600 text-white transition hover:bg-rose-500"
+          className={`${CALL_CONTROL} h-14 w-14 bg-rose-600 text-white hover:bg-rose-500`}
           aria-label="End call"
         >
-          <PhoneOff className="h-6 w-6" />
+          <PhoneOff className="h-6 w-6" aria-hidden="true" />
         </button>
       </div>
 
-      <p className="pb-4 text-center text-[11px] text-slate-500">Press Esc to hang up</p>
+      <p className="pb-4 text-center text-xs text-slate-500">Press Esc to hang up</p>
     </div>
   );
 };
@@ -363,7 +389,7 @@ const AvatarTile: React.FC<{
         </span>
       ) : null}
       {isSelf ? (
-        <span className="absolute bottom-1 left-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">
+        <span className="absolute bottom-1 left-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-xs font-bold text-slate-300">
           You
         </span>
       ) : null}

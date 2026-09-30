@@ -1,0 +1,83 @@
+/**
+ * Chip — the single filter / segmented-control primitive.
+ *
+ * Companion to `Button.tsx` (usability audit 2026-09-28, issue 3). A filter chip
+ * IS a button with a persistent state, so it reuses the shared geometry and two
+ * of the five button palettes instead of inventing a look of its own:
+ *
+ *   unselected → `secondary` palette   (slate fill, hairline border)
+ *   selected   → `primary` palette     (solid blue, white label)
+ *
+ * That is what keeps a page full of filters inside the five-style budget: the
+ * chip row adds states, not styles.
+ *
+ * Accessibility: renders a real <button type="button"> with `aria-pressed`, so
+ * the selected state is announced instead of being colour-only.
+ */
+import React from 'react';
+import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react';
+import { buttonSpring } from './animations';
+
+const BASE_CLASSES =
+  'inline-flex items-center justify-center rounded-md border font-semibold leading-snug ' +
+  'whitespace-nowrap px-3.5 py-2 min-h-9 gap-2 text-xs ' +
+  'transition-colors select-none disabled:opacity-50 disabled:pointer-events-none';
+
+const SELECTED_CLASSES = 'bg-blue-600 text-white border-transparent shadow-sm shadow-blue-600/30 hover:bg-blue-500';
+const UNSELECTED_CLASSES = 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700';
+
+export interface ChipProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {
+  /** Selected (pressed) state — also sets `aria-pressed`. */
+  selected?: boolean;
+  /** LAYOUT ONLY (margins, widths, flex placement). Never colour/padding/type. */
+  className?: string;
+}
+
+export const Chip: React.FC<ChipProps> = ({ selected = false, className = '', children, ...rest }) => {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.button
+      type="button"
+      aria-pressed={selected}
+      whileHover={reduceMotion ? undefined : { scale: 1.05 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.95 }}
+      transition={buttonSpring}
+      className={[BASE_CLASSES, selected ? SELECTED_CLASSES : UNSELECTED_CLASSES, className]
+        .filter(Boolean)
+        .join(' ')}
+      {...rest}
+    >
+      {children}
+    </motion.button>
+  );
+};
+
+/**
+ * ChipChoice — Chip's art with the ARIA of a *choice* family.
+ *
+ * Chips that belong to a `tablist` (Email / Phone OTP, Sign In / Create
+ * Account, the chapter tabs), a `radiogroup` (role pickers) or a `menu` of
+ * checkable items (the PYQ filter menu) need the state attribute their family
+ * defines. `Chip` renders a
+ * `role="button"` whose state is `aria-pressed`, which is not valid on a tab or
+ * a radio, so this variant keeps Chip's geometry AND its two palettes — the page
+ * still adds zero button styles — while exposing the state attribute its own
+ * family defines. The dashboards' tab rows use plain `Chip` (aria-pressed);
+ * these three screens are queried by `role="tab"` / `role="radio"` in the auth
+ * suites, so their semantics are load-bearing.
+ */
+export const ChipChoice: React.FC<ChipProps & { role: 'tab' | 'radio' | 'menuitemcheckbox' }> = ({
+  role,
+  selected = false,
+  ...rest
+}) => (
+  <Chip
+    selected={selected}
+    role={role}
+    aria-pressed={undefined}
+    {...(role === 'tab' ? { 'aria-selected': selected } : { 'aria-checked': selected })}
+    {...rest}
+  />
+);
+
+export default Chip;

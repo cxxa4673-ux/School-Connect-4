@@ -597,7 +597,7 @@ export const StudyAnalyticsView: React.FC = () => {
                         <div
                           key={h}
                           title={`${weekdayLabel(d)} ${formatHour(h)} — ${minutes} min`}
-                          className="flex-1 h-6 rounded-[4px] border border-slate-800/60"
+                          className="flex-1 h-6 rounded-xs border border-slate-800/60"
                           style={{
                             background:
                               minutes === 0

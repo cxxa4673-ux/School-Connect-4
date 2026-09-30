@@ -86,20 +86,24 @@ describe('merged Study page', () => {
     expect(within(dialog).getByText(/Critical angle is defined only/i)).toBeTruthy();
   });
 
-  it('tabs (Explore | Meri Study) exactly beech me hain — search unke baad', () => {
+  it('tabs left-aligned, aur search un filters ke saath ek hi group me (audit #11)', () => {
     const { container } = render(<StudyHub />);
     const explore = screen.getByRole('button', { name: 'Explore' });
     const tabsRow = explore.parentElement as HTMLElement;
     const search = container.querySelector('input[aria-label="Study material me dhoondo"]')!;
+    const firstShelf = container.querySelector('button[data-shelf]')!;
 
-    // Tabs ke dono taraf barabar jagah: pehla grid column spacer hai aur usme
-    // kuch nahi hota, search teesre (aakhri) column me chala jata hai.
-    expect(tabsRow.className).toContain('mx-auto');
-    expect(tabsRow.parentElement!.className).toContain('grid-cols-[1fr_auto_1fr]');
-    const spacer = container.querySelector('[aria-hidden="true"]')!;
-    expect(spacer.textContent).toBe('');
-    expect(spacer.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(tabsRow.contains(search)).toBe(false);
+    // Tabs apne hi row me, left se shuru — pehle ye centred grid me the aur
+    // search ko panel ke doosre kinare par dhakel dete the.
+    expect(tabsRow.className).toContain('self-start');
+    expect(tabsRow.className).not.toContain('mx-auto');
+
+    // Search aur category shelves EK group hain: "kis shelf me" + "kya dhoondo"
+    // ek hi decision hai, isliye dono ek wrapper ke andar rehte hain.
+    const group = search.closest('div.flex') as HTMLElement;
+    expect(group).toBeTruthy();
+    expect(group.className).toContain('lg:flex-row');
+    expect(group.contains(firstShelf)).toBe(true);
   });
 
   it('jo shelf zyada use hui wo `All` ke turant baad dikhti hai', () => {

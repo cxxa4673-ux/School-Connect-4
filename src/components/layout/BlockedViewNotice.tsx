@@ -1,4 +1,5 @@
 import React from 'react';
+import { Button } from '../ui/Button';
 import { useApp } from '../../context/AppContext';
 import { ShieldQuestion, X } from 'lucide-react';
 
@@ -30,25 +31,25 @@ export const BlockedViewNotice: React.FC = () => {
       role="status"
       aria-live="polite"
       data-blocked-view={blockedView}
-      className="mx-auto mt-2 flex max-w-7xl items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-100 sm:mx-0"
+      className="mx-auto mt-2 flex max-w-7xl items-center gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 sm:mx-0"
     >
-      <ShieldQuestion className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+      <ShieldQuestion className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
       <p className="flex-1 leading-snug">
-        <strong className="font-semibold text-amber-50">
+        <strong className="font-semibold text-amber-200">
           {blockedView.replace(/[-_]/g, ' ')}
         </strong>{' '}
         is a screen for {owner} — it stayed locked for your{' '}
         {currentUser?.role ? currentUser.role.replace('_', ' ') : 'student'} account, so here&apos;s
         your own dashboard instead.
       </p>
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         onClick={dismissBlockedView}
-        aria-label="Dismiss"
-        className="rounded-md p-1 text-amber-200/70 transition hover:bg-amber-500/15 hover:text-amber-50"
+        aria-label="Dismiss the blocked-screen notice"
+        title="Dismiss"
       >
-        <X className="h-3.5 w-3.5" />
-      </button>
+        <X className="h-3.5 w-3.5" aria-hidden="true" />
+      </Button>
     </div>
   );
 };

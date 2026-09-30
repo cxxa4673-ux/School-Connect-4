@@ -1,4 +1,7 @@
 import React, { useMemo, useState } from 'react';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip, ChipChoice } from '../ui/Chip';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   BarChart,
@@ -58,20 +61,8 @@ type ChapterTab =
   | 'more';
 type Order = 'new' | 'old' | 'random';
 
-const tabBtn = (active: boolean) =>
-  `px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition ${
-    active
-      ? 'bg-blue-600 text-white font-bold'
-      : 'text-slate-400 hover:text-slate-200'
-  }`;
 const tile =
   'rounded-lg border p-2 flex items-center gap-2';
-const radioCard = (selected: boolean) =>
-  `w-full text-left p-3 rounded-xl border transition flex items-center gap-3 ${
-    selected
-      ? 'border-blue-500 bg-blue-950/40'
-      : 'border-slate-700 bg-slate-900 hover:border-slate-600'
-  }`;
 
 interface Filters {
   difficulty: string[];
@@ -338,12 +329,7 @@ export const ChapterPage: React.FC<{
     value: string[];
   }> = ({ id, label, icon, options, value }) => (
     <div className="relative">
-      <button
-        className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-blue-500 transition"
-        aria-haspopup="menu"
-        aria-expanded={openDrop === id}
-        onClick={() => setOpenDrop(openDrop === id ? '' : id)}
-      >
+      <Button variant="secondary" aria-haspopup="menu" aria-expanded={openDrop === id} onClick={() => setOpenDrop(openDrop === id ? '' : id)}>
         {icon}
         {label}
         {value.length > 0 && (
@@ -352,11 +338,12 @@ export const ChapterPage: React.FC<{
           </span>
         )}
         <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-      </button>
+      </Button>
       <AnimatePresence>
         {openDrop === id && (
           <>
             <button
+              data-structural=""
               tabIndex={-1}
               aria-label="Close filter"
               className="fixed inset-0 z-20 cursor-default"
@@ -371,12 +358,7 @@ export const ChapterPage: React.FC<{
               className="absolute left-0 z-30 mt-1 w-52 rounded-lg border border-slate-700 bg-slate-900 shadow-lg py-1"
             >
               {options.map(([label, count]) => (
-                <button
-                  key={label}
-                  role="menuitemcheckbox"
-                  aria-checked={value.includes(label)}
-                  className="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800"
-                  onClick={() =>
+                <ChipChoice className="w-full justify-start" key={label} role="menuitemcheckbox" aria-checked={value.includes(label)} onClick={() =>
                     setApplied((f) => ({
                       ...f,
                       [id === 'diff'
@@ -387,8 +369,7 @@ export const ChapterPage: React.FC<{
                         ? value.filter((v) => v !== label)
                         : [...value, label],
                     }))
-                  }
-                >
+                  }>
                   <span
                     className={`h-3.5 w-3.5 rounded-full border ${
                       value.includes(label)
@@ -397,7 +378,7 @@ export const ChapterPage: React.FC<{
                     }`}
                   />
                   <span className="flex-1 text-left">{label} ({count})</span>
-                </button>
+                </ChipChoice>
               ))}
             </motion.div>
           </>
@@ -426,18 +407,15 @@ export const ChapterPage: React.FC<{
             </p>
           </div>
         </div>
-        <button
-          className="rounded-md bg-blue-500/10 border border-blue-500/30 px-2.5 py-1 text-[11px] font-semibold text-blue-300 hover:bg-blue-500/20 transition"
-          onClick={() =>
+        <Button variant="secondary" onClick={() =>
             onChange(
               value.length === options.length
                 ? []
                 : options.map(([l]) => l),
             )
-          }
-        >
+          }>
           Select all
-        </button>
+        </Button>
       </div>
       <div className="p-3 space-y-2">
         {options.map(([label, count]) => (
@@ -474,13 +452,10 @@ export const ChapterPage: React.FC<{
 
   return (
     <div className="space-y-3">
-      <button
-        onClick={onBack}
-        className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-blue-500 hover:text-white transition"
-      >
+      <Button variant="secondary" onClick={onBack}>
         <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
         {subject} chapters
-      </button>
+      </Button>
 
       {/* section tabs — top of the page, centered, ExamGoal style */}
       <div className="flex justify-center">
@@ -499,15 +474,9 @@ export const ChapterPage: React.FC<{
               ['more', 'More'],
             ] as const
           ).map(([id, label]) => (
-            <button
-              key={id}
-              role="tab"
-              aria-selected={tab === id}
-              onClick={() => setTab(id)}
-              className={tabBtn(tab === id)}
-            >
+            <ChipChoice key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
               {label}
-            </button>
+            </ChipChoice>
           ))}
         </div>
       </div>
@@ -536,25 +505,17 @@ export const ChapterPage: React.FC<{
           </div>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              onClick={() => runTest(ordered, `${chapter} · test`)}
-              disabled={!ordered.length}
-              className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-40 transition"
-            >
+            <Button variant="primary" onClick={() => runTest(ordered, `${chapter} · test`)} disabled={!ordered.length}>
               <FileText className="w-4 h-4" aria-hidden="true" />
               Take Test
-            </button>
-            <button
-              onClick={() => {
+            </Button>
+            <Button variant="secondary" onClick={() => {
                 setSessionMode(hasSession ? 'resume' : 'dont');
                 setSessionOpen(true);
-              }}
-              disabled={!ordered.length}
-              className="flex items-center gap-1.5 rounded-lg border border-blue-500/50 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-300 hover:bg-blue-500/20 disabled:opacity-40 transition"
-            >
+              }} disabled={!ordered.length}>
               <PlayCircle className="w-4 h-4" aria-hidden="true" />
               {hasSession ? 'Resume Practice Session' : 'Start Practice Session'}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -581,29 +542,17 @@ export const ChapterPage: React.FC<{
                 [10, 'Last 10 years'],
               ] as const
             ).map(([v, label]) => (
-              <button
-                key={label}
-                onClick={() => setRange(v)}
-                aria-pressed={range === v}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition ${
-                  range === v
-                    ? 'bg-blue-600 text-white font-bold'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
+              <Chip selected={range === v} key={label} onClick={() => setRange(v)} aria-pressed={range === v}>
                 {label}
-              </button>
+              </Chip>
               ))}
               </div>
-              <button
-                onClick={() =>
+              <Button variant="ghost" onClick={() =>
                   put('reset', scope, { at: new Date().toISOString() })
-                }
-                className="flex items-center gap-1 text-[11px] font-semibold text-rose-300 hover:text-rose-200 transition"
-              >
+                }>
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 Reset Progress
-              </button>
+              </Button>
             </div>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
@@ -721,33 +670,26 @@ export const ChapterPage: React.FC<{
                   options={typeOptions}
                   value={applied.type}
                 />
-                <button
-                  onClick={() => {
+                <Button variant="secondary" onClick={() => {
                     setDraft(applied);
                     setSheetOpen(true);
-                  }}
-                  className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-blue-500 transition"
-                >
+                  }}>
                   <Filter className="w-3.5 h-3.5" aria-hidden="true" />
                   All Filters
-                </button>
+                </Button>
               </div>
               {byYear.map(([year, qs]) => (
                 <div
                   key={year}
                   className="rounded-xl border border-slate-800 bg-slate-900 overflow-hidden"
                 >
-                  <button
-                    onClick={() =>
+                  <Button variant="secondary" className="w-full justify-between" onClick={() =>
                       setOpenYears((y) =>
                         y.includes(year)
                           ? y.filter((v) => v !== year)
                           : [...y, year],
                       )
-                    }
-                    aria-expanded={openYears.includes(year)}
-                    className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-slate-850 transition"
-                  >
+                    } aria-expanded={openYears.includes(year)}>
                     <span className="text-sm font-bold text-white">
                       {year}
                     </span>
@@ -760,7 +702,7 @@ export const ChapterPage: React.FC<{
                         aria-hidden="true"
                       />
                     </span>
-                  </button>
+                  </Button>
                   {openYears.includes(year) && (
                     <div className="p-3 pt-0 space-y-3">
                       {qs.map((q, i) => (
@@ -825,15 +767,7 @@ export const ChapterPage: React.FC<{
                     ? Math.round((t.correct / t.attempted) * 100)
                     : null;
                   return (
-                    <button
-                      key={t.name}
-                      onClick={() => setSelectedTopic(t.name)}
-                      className={`w-full text-left rounded-lg border p-3 transition ${
-                        active
-                          ? 'border-blue-500/60 bg-blue-950/30'
-                          : 'border-slate-800 hover:border-slate-600'
-                      }`}
-                    >
+                    <Chip selected={active} className="w-full justify-start" key={t.name} onClick={() => setSelectedTopic(t.name)}>
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`text-sm font-bold truncate ${
@@ -878,7 +812,7 @@ export const ChapterPage: React.FC<{
                           </span>
                         )}
                       </div>
-                    </button>
+                    </Chip>
                   );
                 })}
               </div>
@@ -902,25 +836,19 @@ export const ChapterPage: React.FC<{
                     % of chapter weightage
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      onClick={() =>
+                    <Button variant="primary" onClick={() =>
                         runTest(activeTopic.qs, `${activeTopic.name} · test`)
-                      }
-                      className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-500 transition"
-                    >
+                      }>
                       Take Test
-                    </button>
-                    <button
-                      onClick={() =>
+                    </Button>
+                    <Button variant="secondary" onClick={() =>
                         runPractice(
                           activeTopic.qs,
                           `${activeTopic.name} · practice`,
                         )
-                      }
-                      className="rounded-lg border border-blue-500/50 bg-blue-500/10 px-3.5 py-2 text-xs font-semibold text-blue-300 hover:bg-blue-500/20 transition"
-                    >
+                      }>
                       Practice
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -951,15 +879,7 @@ export const ChapterPage: React.FC<{
                   const acc = c + w ? Math.round((c / (c + w)) * 100) : null;
                   const active = (activeSet?.[0] ?? null) === year;
                   return (
-                    <button
-                      key={year}
-                      onClick={() => setSelectedSet(year)}
-                      className={`w-full text-left rounded-lg border p-3 transition ${
-                        active
-                          ? 'border-blue-500/60 bg-blue-950/30'
-                          : 'border-slate-800 hover:border-slate-600'
-                      }`}
-                    >
+                    <Chip selected={active} className="w-full justify-start" key={year} onClick={() => setSelectedSet(year)}>
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`text-sm font-bold truncate ${
@@ -1002,7 +922,7 @@ export const ChapterPage: React.FC<{
                           </span>
                         )}
                       </div>
-                    </button>
+                    </Chip>
                   );
                 })}
               </div>
@@ -1016,25 +936,19 @@ export const ChapterPage: React.FC<{
                     {activeSet[1].length} questions
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      onClick={() =>
+                    <Button variant="primary" onClick={() =>
                         runTest(activeSet[1], `${activeSet[0]} must-do · test`)
-                      }
-                      className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-500 transition"
-                    >
+                      }>
                       Take Test
-                    </button>
-                    <button
-                      onClick={() =>
+                    </Button>
+                    <Button variant="secondary" onClick={() =>
                         runPractice(
                           activeSet[1],
                           `${activeSet[0]} must-do · practice`,
                         )
-                      }
-                      className="rounded-lg border border-blue-500/50 bg-blue-500/10 px-3.5 py-2 text-xs font-semibold text-blue-300 hover:bg-blue-500/20 transition"
-                    >
+                      }>
                       Practice
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -1058,18 +972,9 @@ export const ChapterPage: React.FC<{
               </div>
               <div className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 w-fit">
                 {(['daily', 'weekly', 'monthly'] as const).map((m) => (
-                  <button
-                    key={m}
-                    onClick={() => setSeriesMode(m)}
-                    aria-pressed={seriesMode === m}
-                    className={`px-3 py-1 rounded-md text-xs font-medium capitalize transition ${
-                      seriesMode === m
-                        ? 'bg-blue-600 text-white font-bold'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
+                  <Chip selected={seriesMode === m} key={m} onClick={() => setSeriesMode(m)} aria-pressed={seriesMode === m}>
                     {m}
-                  </button>
+                  </Chip>
                 ))}
               </div>
               {seriesEmpty ? (
@@ -1132,14 +1037,7 @@ export const ChapterPage: React.FC<{
                 <p className="text-xs font-bold uppercase tracking-wider text-blue-400">
                   More
                 </p>
-                <button
-                  onClick={() => setMoreRow('bookmarks')}
-                  className={`w-full flex items-center gap-3 rounded-lg border p-3 text-left transition ${
-                    moreRow === 'bookmarks'
-                      ? 'border-blue-500/60 bg-blue-950/30'
-                      : 'border-slate-800 hover:border-slate-600'
-                  }`}
-                >
+                <Chip selected={moreRow === 'bookmarks'} className="w-full justify-start" onClick={() => setMoreRow('bookmarks')}>
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-800 text-blue-300">
                     <Bookmark className="w-4 h-4" aria-hidden="true" />
                   </span>
@@ -1154,15 +1052,8 @@ export const ChapterPage: React.FC<{
                   <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
                     {bookmarkedQs.length}
                   </span>
-                </button>
-                <button
-                  onClick={() => setMoreRow('notes')}
-                  className={`w-full flex items-center gap-3 rounded-lg border p-3 text-left transition ${
-                    moreRow === 'notes'
-                      ? 'border-blue-500/60 bg-blue-950/30'
-                      : 'border-slate-800 hover:border-slate-600'
-                  }`}
-                >
+                </Chip>
+                <Chip selected={moreRow === 'notes'} className="w-full justify-start" onClick={() => setMoreRow('notes')}>
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-800 text-slate-300">
                     <StickyNote className="w-4 h-4" aria-hidden="true" />
                   </span>
@@ -1179,15 +1070,8 @@ export const ChapterPage: React.FC<{
                   <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
                     {noteRows.length}
                   </span>
-                </button>
-                <button
-                  onClick={() => setMoreRow('stats')}
-                  className={`w-full flex items-center gap-3 rounded-lg border p-3 text-left transition ${
-                    moreRow === 'stats'
-                      ? 'border-blue-500/60 bg-blue-950/30'
-                      : 'border-slate-800 hover:border-slate-600'
-                  }`}
-                >
+                </Chip>
+                <Chip selected={moreRow === 'stats'} className="w-full justify-start" onClick={() => setMoreRow('stats')}>
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-800 text-slate-300">
                     <BarChart3 className="w-4 h-4" aria-hidden="true" />
                   </span>
@@ -1202,7 +1086,7 @@ export const ChapterPage: React.FC<{
                   <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
                     {questions.length}
                   </span>
-                </button>
+                </Chip>
               </div>
 
               {moreRow === 'bookmarks' && (
@@ -1218,16 +1102,12 @@ export const ChapterPage: React.FC<{
                     <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
                       {bookmarkedQs.length} questions
                     </span>
-                    <button
-                      onClick={() =>
+                    <Button variant="secondary" className="ml-auto" onClick={() =>
                         runPractice(bookmarkedQs, `${chapter} · bookmarks`)
-                      }
-                      disabled={!bookmarkedQs.length}
-                      className="ml-auto flex items-center gap-1.5 rounded-lg border border-blue-500/50 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-300 hover:bg-blue-500/20 disabled:opacity-40 transition"
-                    >
+                      } disabled={!bookmarkedQs.length}>
                       <Play className="w-3.5 h-3.5" aria-hidden="true" />
                       Practice all
-                    </button>
+                    </Button>
                   </div>
                   {bookmarkedQs.length === 0 && (
                     <p className="text-xs text-slate-400 p-3">
@@ -1252,22 +1132,19 @@ export const ChapterPage: React.FC<{
                             {q.chapter} · {q.subject}
                           </p>
                         </div>
-                        <button
-                          onClick={() =>
+                        <Chip selected={openBookmarks.includes(q.id)} onClick={() =>
                             setOpenBookmarks((b) =>
                               b.includes(q.id)
                                 ? b.filter((v) => v !== q.id)
                                 : [...b, q.id],
                             )
-                          }
-                          className="flex items-center gap-1 rounded-lg bg-blue-500/10 border border-blue-500/40 px-2.5 py-1 text-[11px] font-semibold text-blue-300 hover:bg-blue-500/20 transition"
-                        >
+                          }>
                           {openBookmarks.includes(q.id) ? 'Close' : 'Open'}
                           <ChevronRight
                             className="w-3 h-3"
                             aria-hidden="true"
                           />
-                        </button>
+                        </Chip>
                       </div>
                       <p className="text-[11px] text-slate-400 line-clamp-3 bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
                         {q.questionText.slice(0, 220)}
@@ -1310,25 +1187,19 @@ export const ChapterPage: React.FC<{
                           }
                         />
                         <div className="flex items-center gap-2">
-                          <button
-                            onClick={() =>
+                          <Button variant="primary" onClick={() =>
                               put('note', qid, {
                                 text: noteDrafts[qid] ?? '',
                                 at: new Date().toISOString(),
                               })
-                            }
-                            className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 transition"
-                          >
+                            }>
                             Save note
-                          </button>
-                          <button
-                            onClick={() =>
+                          </Button>
+                          <Button variant="secondary" onClick={() =>
                               put('note', qid, { deleted: true })
-                            }
-                            className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-300 hover:border-rose-500 hover:text-rose-300 transition"
-                          >
+                            }>
                             Delete
-                          </button>
+                          </Button>
                         </div>
                       </div>
                     );
@@ -1423,6 +1294,7 @@ export const ChapterPage: React.FC<{
             aria-label="All filters"
           >
             <button
+              data-structural=""
               tabIndex={-1}
               aria-label="Close filters"
               className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
@@ -1445,13 +1317,9 @@ export const ChapterPage: React.FC<{
                     Customize your questions
                   </p>
                 </div>
-                <button
-                  onClick={() => setSheetOpen(false)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-white transition"
-                  title="Close"
-                >
+                <Button variant="ghost" onClick={() => setSheetOpen(false)} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </Button>
               </div>
               <div className="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2.5">
                 <SheetSection
@@ -1497,9 +1365,7 @@ export const ChapterPage: React.FC<{
                         </p>
                       </div>
                     </div>
-                    <button
-                      className="rounded-md bg-blue-500/10 border border-blue-500/30 px-2.5 py-1 text-[11px] font-semibold text-blue-300 hover:bg-blue-500/20 transition"
-                      onClick={() =>
+                    <Button variant="secondary" onClick={() =>
                         setDraft((d) => ({
                           ...d,
                           years:
@@ -1507,10 +1373,9 @@ export const ChapterPage: React.FC<{
                               ? []
                               : yearCounts.map(([y]) => y),
                         }))
-                      }
-                    >
+                      }>
                       Select all
-                    </button>
+                    </Button>
                   </div>
                   <div className="p-3 space-y-2">
                     {yearCounts.map(([year, count]) => (
@@ -1543,23 +1408,17 @@ export const ChapterPage: React.FC<{
                 </div>
               </div>
               <div className="px-3 py-2.5 border-t border-slate-800 flex items-center gap-2">
-                <button
-                  onClick={() => setDraft(EMPTY_FILTERS)}
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2.5 text-xs font-semibold text-slate-300 hover:border-slate-600 transition"
-                >
+                <Button variant="secondary" className="flex-1" onClick={() => setDraft(EMPTY_FILTERS)}>
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   Reset
-                </button>
-                <button
-                  onClick={() => {
+                </Button>
+                <Button variant="primary" className="flex-1" onClick={() => {
                     setApplied(draft);
                     setSheetOpen(false);
-                  }}
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2.5 text-xs font-semibold text-white hover:bg-blue-500 transition"
-                >
+                  }}>
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   Apply Filters
-                </button>
+                </Button>
               </div>
             </motion.div>
           </div>
@@ -1576,6 +1435,7 @@ export const ChapterPage: React.FC<{
             aria-label="Configure your session"
           >
             <button
+              data-structural=""
               tabIndex={-1}
               aria-label="Close session configure"
               className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
@@ -1589,13 +1449,9 @@ export const ChapterPage: React.FC<{
               className="relative w-full max-w-lg max-h-[88vh] overflow-y-auto custom-scrollbar rounded-t-2xl sm:rounded-2xl border border-slate-700 bg-slate-900"
             >
               <div className="sticky top-0 z-10 flex items-center gap-3 px-3 py-2.5 border-b border-slate-800 bg-slate-900">
-                <button
-                  onClick={() => setSessionOpen(false)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-white transition"
-                  title="Close"
-                >
+                <Button variant="ghost" onClick={() => setSessionOpen(false)} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </Button>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-bold text-white truncate">
                     {chapter}
@@ -1624,11 +1480,7 @@ export const ChapterPage: React.FC<{
                       ['random', 'Random', 'Shuffle questions', Shuffle],
                     ] as const
                   ).map(([v, title, sub, Icon]) => (
-                    <button
-                      key={v}
-                      onClick={() => setOrder(v)}
-                      className={radioCard(order === v)}
-                    >
+                    <Chip selected={order === v} className="w-full justify-start" key={v} onClick={() => setOrder(v)}>
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                           order === v
@@ -1646,7 +1498,7 @@ export const ChapterPage: React.FC<{
                           {sub}
                         </span>
                       </span>
-                    </button>
+                    </Chip>
                   ))}
                 </div>
                 {hasSession && (
@@ -1685,11 +1537,7 @@ export const ChapterPage: React.FC<{
                         ],
                       ] as const
                     ).map(([v, title, sub, badge]) => (
-                      <button
-                        key={v}
-                        onClick={() => setSessionMode(v)}
-                        className={radioCard(sessionMode === v)}
-                      >
+                      <Chip selected={sessionMode === v} className="w-full justify-start" key={v} onClick={() => setSessionMode(v)}>
                         <span
                           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                             sessionMode === v
@@ -1721,7 +1569,7 @@ export const ChapterPage: React.FC<{
                             {sub}
                           </span>
                         </span>
-                      </button>
+                      </Chip>
                     ))}
                   </div>
                 )}
@@ -1734,16 +1582,12 @@ export const ChapterPage: React.FC<{
                 )}
               </div>
               <div className="sticky bottom-0 px-3 py-2.5 border-t border-slate-800 bg-slate-900">
-                <button
-                  onClick={confirmSession}
-                  disabled={!ordered.length}
-                  className="w-full flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-sm font-bold text-white hover:bg-blue-500 disabled:opacity-40 transition"
-                >
+                <Button variant="primary" fullWidth onClick={confirmSession} disabled={!ordered.length}>
                   <Play className="w-4 h-4" aria-hidden="true" />
                   {hasSession && sessionMode === 'resume'
                     ? 'Resume Practice Session'
                     : 'Start Practice Session'}
-                </button>
+                </Button>
               </div>
             </motion.div>
           </div>

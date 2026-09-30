@@ -36,6 +36,9 @@ import { DevOnly } from './DevOnly';
 import { DeploymentNotice } from './DeploymentNotice';
 import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { PhoneOtpForm } from './PhoneOtpForm';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip, ChipChoice } from '../ui/Chip';
 
 /**
  * The auth card (screenshot design): one dark card that handles everything.
@@ -81,10 +84,9 @@ function detectKind(raw: string): Kind {
 
 const inputCls =
   'w-full bg-slate-800/80 border border-slate-700 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition';
-const labelCls = 'block text-[11px] font-semibold text-slate-400 mb-1';
+const labelCls = 'block text-xs font-semibold text-slate-400 mb-1';
 const selectCls =
   'w-full bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40';
-const toggleBase = 'py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2';
 
 export const AuthCard: React.FC = () => {
   const { loginAccount, registerAccount, loginWithGoogle, applyAuthResult, classes } = useApp();
@@ -394,12 +396,7 @@ export const AuthCard: React.FC = () => {
       <DeploymentNotice />
 
       {/* Social row — Google (real OAuth provider). */}
-      <button
-        type="button"
-        onClick={handleGoogle}
-        disabled={busy !== ''}
-        className="w-full flex items-center justify-center gap-2.5 py-3 rounded-xl bg-slate-50 hover:bg-white text-slate-800 text-sm font-bold shadow-md transition disabled:opacity-60"
-      >
+      <Button variant="secondary" fullWidth onClick={handleGoogle} disabled={busy !== ''}>
         {busy === 'google' ? (
           <Loader2 className="w-4 h-4 animate-spin" />
         ) : (
@@ -411,21 +408,21 @@ export const AuthCard: React.FC = () => {
           </svg>
         )}
         Continue with Google
-      </button>
+      </Button>
 
       {/* Deployment heads-up + live diagnosis: both are written for whoever is
           deploying this app, so both render only behind the dev gate
           (`?dev=1` or a local dev build). A visitor just gets the button. */}
       <DevOnly>
         {getStorageMode() === 'local' && isFirebaseConfigured() && (
-          <p className="text-[10px] leading-relaxed text-slate-500">
+          <p className="text-xs leading-relaxed text-slate-500">
             Google login uses Firebase in this deployment. If the popup does not open, enable
             Google under Firebase Authentication → Sign-in method and add this domain in
             Authorized domains. Email and mobile OTP below also work right now.
           </p>
         )}
         {getStorageMode() === 'local' && !isFirebaseConfigured() && (
-          <p className="text-[10px] leading-relaxed text-slate-500">
+          <p className="text-xs leading-relaxed text-slate-500">
             Google login turns on once this deployment is connected to Supabase or Firebase
             (set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then enable the Google provider).
             Email and mobile OTP below work fully right now.
@@ -437,7 +434,7 @@ export const AuthCard: React.FC = () => {
       {/* or divider */}
       <div className="flex items-center gap-3" aria-hidden="true">
         <span className="h-px flex-1 bg-slate-700/70" />
-        <span className="text-[11px] font-semibold text-slate-500">or</span>
+        <span className="text-xs font-semibold text-slate-500">or</span>
         <span className="h-px flex-1 bg-slate-700/70" />
       </div>
 
@@ -451,46 +448,46 @@ export const AuthCard: React.FC = () => {
       {error && isRedirectMismatch && (
         <div role="alert" aria-live="assertive" className="space-y-3 p-3 bg-rose-500/10 border border-amber-500/40 rounded-xl">
           <div className="flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-amber-400" />
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-amber-300" />
             <div className="space-y-2">
               <p className="text-xs font-bold text-amber-200">
                 {isDevPanelEnabled() ? 'Error 400: redirect_uri_mismatch' : 'Google sign-in could not be completed'}
               </p>
-              <p className="text-[11px] leading-relaxed text-rose-200 whitespace-pre-wrap">
+              <p className="text-xs leading-relaxed text-rose-300 whitespace-pre-wrap">
                 {isDevPanelEnabled() ? error : userFacingMessage(error, GOOGLE_UNAVAILABLE)}
               </p>
             </div>
           </div>
           <DevOnly>
           <div className="rounded-lg bg-slate-800/80 border border-slate-700 p-2.5 space-y-2">
-            <p className="text-[11px] font-bold text-slate-200">In URLs ko Google Cloud me add karo:</p>
+            <p className="text-xs font-bold text-slate-200">In URLs ko Google Cloud me add karo:</p>
             {(checklist.length
               ? checklist.map((row) => ({ key: row.route, url: row.url, why: row.why }))
               : [{ key: 'supabase', url: supabaseCallback, why: 'Supabase OAuth callback' }]
             ).map((row) => (
               <div key={row.key} className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 text-[11px] font-mono text-cyan-300 break-all">{row.url}</code>
-                  <button type="button" onClick={()=>handleCopy(row.url)} aria-label={`Copy ${row.key} redirect URI`} className="shrink-0 p-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200">
-                    {copied===row.url ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400"/> : <Copy className="w-3.5 h-3.5"/>}
-                  </button>
+                  <code className="flex-1 text-xs font-mono text-cyan-300 break-all">{row.url}</code>
+                  <Button variant="secondary" onClick={()=>handleCopy(row.url)} aria-label={`Copy ${row.key} redirect URI`}>
+                    {copied===row.url ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300"/> : <Copy className="w-3.5 h-3.5"/>}
+                  </Button>
                 </div>
-                <p className="text-[10px] text-slate-500">{row.why}</p>
+                <p className="text-xs text-slate-500">{row.why}</p>
               </div>
             ))}
-            <p className="text-[10px] text-slate-500">Google Cloud Console → Credentials → Web OAuth client → Authorized redirect URIs → + ADD URI → paste → SAVE → 5 min wait</p>
-            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-cyan-400 hover:underline">Open Google Cloud Console <ExternalLink className="w-3 h-3"/></a>
+            <p className="text-xs text-slate-500">Google Cloud Console → Credentials → Web OAuth client → Authorized redirect URIs → + ADD URI → paste → SAVE → 5 min wait</p>
+            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-cyan-400 hover:underline">Open Google Cloud Console <ExternalLink className="w-3 h-3"/></a>
           </div>
           <div className="rounded-lg bg-blue-500/10 border border-blue-500/20 p-2.5">
-            <p className="text-[11px] font-bold text-blue-200">Quick check:</p>
-            <p className="text-[11px] leading-relaxed text-blue-100/90">
+            <p className="text-xs font-bold text-blue-300">Quick check:</p>
+            <p className="text-xs leading-relaxed text-blue-100/90">
               Supabase Dashboard → Authentication → Providers → Google me Client ID/Secret sahi hai?
               Authorized JavaScript origins me{originList.length ? ` ${originList.join(', ')}` : ' is site ka domain'} bhi add hona chahiye.
             </p>
           </div>
           </DevOnly>
           <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-2">
-            <p className="text-[11px] leading-relaxed text-emerald-200">
+            <p className="text-xs leading-relaxed text-emerald-200">
               {isDevPanelEnabled()
                 ? 'Jab tak fix nahi hota, Email + Password ya Mobile OTP se login turant ho jayega — wo methods abhi working hai.'
                 : 'Email + Password ya Mobile OTP se login turant ho jayega — wo methods abhi kaam kar rahe hain.'}
@@ -500,7 +497,7 @@ export const AuthCard: React.FC = () => {
       )}
       {!error && notice && (
         <div role="status" aria-live="polite" className="p-3 bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 rounded-lg text-xs flex items-start gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0 mt-px text-emerald-400" />
+          <CheckCircle2 className="w-4 h-4 shrink-0 mt-px text-emerald-300" />
           <span>{notice}</span>
         </div>
       )}
@@ -510,24 +507,12 @@ export const AuthCard: React.FC = () => {
         <>
           {/* Create Account / Sign In (phone: OTP decides, mode kept for copy) */}
           <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Sign in or create account">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'signup'}
-              onClick={() => switchMode('signup')}
-              className={`${toggleBase} ${mode === 'signup' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-slate-200'}`}
-            >
+            <ChipChoice selected={mode === 'signup'} className="flex-1 justify-center" role="tab" aria-selected={mode === 'signup'} onClick={() => switchMode('signup')}>
               Create Account
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'signin'}
-              onClick={() => switchMode('signin')}
-              className={`${toggleBase} ${mode === 'signin' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-slate-200'}`}
-            >
+            </ChipChoice>
+            <ChipChoice selected={mode === 'signin'} className="flex-1 justify-center" role="tab" aria-selected={mode === 'signin'} onClick={() => switchMode('signin')}>
               Sign In
-            </button>
+            </ChipChoice>
           </div>
 
           {/* Auto-detecting identifier */}
@@ -549,7 +534,7 @@ export const AuthCard: React.FC = () => {
                 className={inputCls}
               />
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               {mode === 'signup'
                 ? 'Mobile number detected — verify the SMS code and your student account is created.'
                 : 'Mobile number detected — sign in with a one-time SMS code.'}
@@ -564,54 +549,26 @@ export const AuthCard: React.FC = () => {
         <form onSubmit={mode === 'signup' ? handleSignup : handleLogin} className="space-y-4">
           {/* Create Account / Sign In */}
           <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Sign in or create account">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'signup'}
-              onClick={() => switchMode('signup')}
-              className={`${toggleBase} ${mode === 'signup' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-slate-200'}`}
-            >
+            <ChipChoice selected={mode === 'signup'} className="flex-1 justify-center" role="tab" aria-selected={mode === 'signup'} onClick={() => switchMode('signup')}>
               Create Account
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'signin'}
-              onClick={() => switchMode('signin')}
-              className={`${toggleBase} ${mode === 'signin' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-slate-200'}`}
-            >
+            </ChipChoice>
+            <ChipChoice selected={mode === 'signin'} className="flex-1 justify-center" role="tab" aria-selected={mode === 'signin'} onClick={() => switchMode('signin')}>
               Sign In
-            </button>
+            </ChipChoice>
           </div>
 
           {mode === 'signup' && (
             <>
               {/* Independent / Institution */}
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setEntryType('independent')}
-                  className={`py-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition ${
-                    entryType === 'independent'
-                      ? 'border-blue-500/70 bg-blue-600/15 text-slate-100'
-                      : 'border-slate-700 bg-slate-800/60 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
+                <Chip selected={entryType === 'independent'} className="flex-col w-full gap-1" onClick={() => setEntryType('independent')}>
                   <Users className={`w-4 h-4 ${entryType === 'independent' ? 'text-blue-400' : 'text-slate-500'}`} />
                   Independent
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setEntryType('institution')}
-                  className={`py-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition ${
-                    entryType === 'institution'
-                      ? 'border-blue-500/70 bg-blue-600/15 text-slate-100'
-                      : 'border-slate-700 bg-slate-800/60 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <Building2 className="w-4 h-4 text-amber-400" />
+                </Chip>
+                <Chip selected={entryType === 'institution'} className="flex-col w-full gap-1" onClick={() => setEntryType('institution')}>
+                  <Building2 className="w-4 h-4 text-amber-300" />
                   Institution
-                </button>
+                </Chip>
               </div>
 
               {/* Your Role */}
@@ -620,20 +577,9 @@ export const AuthCard: React.FC = () => {
                   <span className={labelCls}>Your Role</span>
                   <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Your role">
                     {ROLES.map((r) => (
-                      <button
-                        key={r.value}
-                        type="button"
-                        role="radio"
-                        aria-checked={role === r.value}
-                        onClick={() => setRole(r.value)}
-                        className={`py-2 rounded-lg text-xs font-bold border transition ${
-                          role === r.value
-                            ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-600/30'
-                            : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:text-slate-200'
-                        }`}
-                      >
+                      <ChipChoice selected={role === r.value} className="w-full" key={r.value} role="radio" aria-checked={role === r.value} onClick={() => setRole(r.value)}>
                         {r.label}
-                      </button>
+                      </ChipChoice>
                     ))}
                   </div>
                 </div>
@@ -753,7 +699,7 @@ export const AuthCard: React.FC = () => {
                     onChange={(e) => setParentChildId(e.target.value)}
                     className={`${inputCls} pl-3 uppercase placeholder:normal-case`}
                   />
-                  <p className="text-[10px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     Saved for now — the link request goes out from your dashboard, and your child appears once they accept.
                   </p>
                 </div>
@@ -841,7 +787,7 @@ export const AuthCard: React.FC = () => {
                 className={inputCls}
               />
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               {kind === 'email'
                 ? 'Email detected — continue with your password.'
                 : 'Type your email for password sign-in, or a mobile number for an SMS code.'}
@@ -863,17 +809,12 @@ export const AuthCard: React.FC = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 className={inputCls}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-500 hover:text-slate-300 hover:bg-slate-700/60 transition"
-              >
+              <Button variant="ghost" className="absolute right-2 top-1/2 -translate-y-1/2" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
+              </Button>
             </div>
             {mode === 'signup' && (
-              <p className={`text-[11px] mt-1 ${password && !strength.valid ? 'text-amber-300' : 'text-slate-500'}`}>
+              <p className={`text-xs mt-1 ${password && !strength.valid ? 'text-amber-300' : 'text-slate-500'}`}>
                 {password
                   ? (strength.valid ? 'Strong enough.' : strength.message)
                   // QA-STU-02: the label said 8 while this hint promised 6 — the
@@ -903,28 +844,20 @@ export const AuthCard: React.FC = () => {
 
           {mode === 'signin' && (
             <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => {
+              <Button variant="ghost" onClick={() => {
                   setView('forgot');
                   setResetSent(false);
                   clearMessages();
-                }}
-                className="text-[11px] text-blue-400 hover:text-blue-300 hover:underline transition"
-              >
+                }}>
                 Forgot password?
-              </button>
+              </Button>
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={busy !== ''}
-            className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-600/30 transition active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
-          >
+          <Button variant="primary" fullWidth type="submit" disabled={busy !== ''}>
             {busy === 'form' ? <Loader2 className="w-4 h-4 animate-spin" /> : <User className="w-4 h-4" />}
             {mode === 'signup' ? 'Create Account' : 'Sign In'}
-          </button>
+          </Button>
         </form>
       )}
 
@@ -944,15 +877,9 @@ export const AuthCard: React.FC = () => {
                   ? 'Demo inbox — no real email is sent here. Your code:'
                   : 'No email could be delivered in this session. Your code:'}
               </span>
-              <button
-                type="button"
-                onClick={() => setConfirmCode(devCode)}
-                title="Tap to fill the code"
-                aria-label={`Fill in the code ${devCode}`}
-                className="font-mono tracking-[0.3em] text-sm font-bold shrink-0 text-amber-100 hover:text-white"
-              >
+              <Button variant="ghost" onClick={() => setConfirmCode(devCode)} title="Tap to fill the code" aria-label={`Fill in the code ${devCode}`}>
                 {devCode}
-              </button>
+              </Button>
             </div>
           )}
           <div>
@@ -976,34 +903,25 @@ export const AuthCard: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-500 leading-relaxed">
+          <p className="text-xs text-slate-500 leading-relaxed">
             Not there within 2–3 minutes? Check the <strong>Spam / Junk</strong> folder, then tap
             “Send the code again”. A Gmail address you signed up with Google can also use
             “Continue with Google” — no code needed.
           </p>
-          <button
-            type="submit"
-            disabled={busy !== '' || confirmCode.length !== 6}
-            className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-600/30 transition disabled:opacity-60 flex items-center justify-center gap-2"
-          >
+          <Button variant="primary" fullWidth type="submit" disabled={busy !== '' || confirmCode.length !== 6}>
             {busy === 'form' ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
             Confirm &amp; continue
-          </button>
+          </Button>
 
-          <button
-            type="button"
-            onClick={handleResendConfirmation}
-            disabled={busy !== ''}
-            className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition disabled:opacity-60 flex items-center justify-center gap-1.5"
-          >
+          <Button variant="secondary" fullWidth onClick={handleResendConfirmation} disabled={busy !== ''}>
             <RotateCcw className="w-3.5 h-3.5" />
             Send the code again
-          </button>
+          </Button>
 
           <div className="text-center">
-            <button type="button" onClick={() => setView('form')} className="text-[11px] text-blue-400 hover:text-blue-300 hover:underline transition">
+            <Button variant="ghost" onClick={() => setView('form')}>
               Back to sign in
-            </button>
+            </Button>
           </div>
         </form>
       )}
@@ -1026,13 +944,9 @@ export const AuthCard: React.FC = () => {
                   className={inputCls}
                 />
               </div>
-              <button
-                type="submit"
-                disabled={busy !== ''}
-                className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-600/30 transition disabled:opacity-60"
-              >
+              <Button variant="primary" fullWidth type="submit" disabled={busy !== ''}>
                 Send reset code
-              </button>
+              </Button>
             </form>
           ) : (
             <form onSubmit={handleReset} className="space-y-4">
@@ -1063,19 +977,15 @@ export const AuthCard: React.FC = () => {
                   className={inputCls}
                 />
               </div>
-              <button
-                type="submit"
-                disabled={busy !== ''}
-                className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-600/30 transition disabled:opacity-60"
-              >
+              <Button variant="primary" fullWidth type="submit" disabled={busy !== ''}>
                 Set new password
-              </button>
+              </Button>
             </form>
           )}
           <div className="text-center">
-            <button type="button" onClick={() => setView('form')} className="text-[11px] text-blue-400 hover:text-blue-300 hover:underline transition">
+            <Button variant="ghost" onClick={() => setView('form')}>
               Back to sign in
-            </button>
+            </Button>
           </div>
         </>
       )}

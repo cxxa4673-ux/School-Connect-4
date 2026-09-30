@@ -81,13 +81,38 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
   });
 
   it('Library active view par highlight hota hai (book-store/seller-panel bhi)', () => {
+    // Pehle highlight sirf `text-cyan-400` class se pata chalta tha — screen
+    // reader ke liye state thi hi nahi. Ab tab ek shared Button hai jo active
+    // hone par `primary` variant leta hai aur `aria-current="page"` announce
+    // karta hai, isliye test dono cheezein check karta hai.
     for (const view of ['ncert', 'book-store', 'seller-panel']) {
       cleanup();
       state.currentView = view;
       render(<MobileBottomNavigation />);
       const tab = document.getElementById('mobile-nav-library-tab')!;
-      expect(tab.className, view).toContain('text-cyan-400');
+      expect(tab.className, view).toContain('bg-blue-600'); // primary variant
+      expect(tab.getAttribute('aria-current'), view).toBe('page');
     }
+  });
+
+  it('inactive tabs state announce nahi karte (colour-only nahi)', () => {
+    state.currentView = 'dashboard';
+    render(<MobileBottomNavigation />);
+    for (const id of ['mobile-nav-study-tab', 'mobile-nav-chat-tab', 'mobile-nav-library-tab']) {
+      const tab = document.getElementById(id)!;
+      expect(tab.getAttribute('aria-current'), id).toBeNull();
+      expect(tab.className, id).not.toContain('bg-blue-600');
+    }
+    // …aur jo active hai wahi ek tab `aria-current` rakhta hai.
+    expect(document.getElementById('mobile-nav-home-tab')!.getAttribute('aria-current')).toBe('page');
+  });
+
+  it('AI Mentor orb ka apna accessible name hai (title par nirbhar nahi)', () => {
+    render(<MobileBottomNavigation />);
+    const orb = document.getElementById('mobile-nav-ai-mentor-tab')!;
+    expect(orb.getAttribute('aria-label')).toBe('Open Connect AI Mentor');
+    fireEvent.click(orb);
+    expect(state.setIsAIAssistantOpen).toHaveBeenCalledWith(true);
   });
 
   it('profile phir bhi ek tap me milta hai — top bar ke avatar se', () => {

@@ -27,6 +27,9 @@ import { isDevPanelEnabled } from '../lib/devPanel';
 import type { UserProfile, UserRole } from '../types';
 import { displayError, NOTICE_OK } from '../lib/userFacingError';
 import { validatePassword } from '../lib/validate';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from './ui/Button';
+import { Chip, ChipChoice } from './ui/Chip';
 
 /**
  * Standalone tabbed auth card — Email/Password (login + sign-up) and Phone OTP.
@@ -71,9 +74,6 @@ const inputCls =
 
 const labelCls = 'block text-sm font-medium text-slate-300';
 
-const submitCls =
-  'w-full py-3 rounded-xl font-bold text-sm text-white shadow-md transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed ' +
-  'bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 shadow-blue-600/30';
 
 export interface StandaloneAuthFormProps {
   /** Called once a session has been applied, so a host (modal, page) can close. */
@@ -368,7 +368,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         <div
           role="alert"
           aria-live="assertive"
-          className="mb-4 p-3 bg-rose-500/10 border border-rose-500/40 text-rose-200 rounded-lg text-sm flex items-start gap-2"
+          className="mb-4 p-3 bg-rose-500/10 border border-rose-500/40 text-rose-300 rounded-lg text-sm flex items-start gap-2"
         >
           <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
           <span>{displayError(error)}</span>
@@ -380,7 +380,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
           aria-live="polite"
           className="mb-4 p-3 bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 rounded-lg text-sm flex items-start gap-2"
         >
-          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-emerald-300" />
           <span>{displayError(successMsg, NOTICE_OK)}</span>
         </div>
       )}
@@ -391,23 +391,10 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
           const Icon = type === 'email' ? Mail : Smartphone;
           const active = authType === type;
           return (
-            <button
-              key={type}
-              type="button"
-              role="tab"
-              id={`auth-tab-${type}`}
-              aria-selected={active}
-              aria-controls={`auth-panel-${type}`}
-              onClick={() => switchType(type)}
-              className={`flex-1 py-2.5 font-medium text-center text-sm flex items-center justify-center gap-2 transition ${
-                active
-                  ? 'border-b-2 border-blue-500 text-white'
-                  : 'border-b-2 border-transparent text-slate-400 hover:text-slate-200'
-              }`}
-            >
+            <ChipChoice selected={active} className="flex-1 justify-center" key={type} role="tab" id={`auth-tab-${type}`} aria-selected={active} aria-controls={`auth-panel-${type}`} onClick={() => switchType(type)}>
               <Icon className="w-4 h-4" />
               {type === 'email' ? 'Email / Password' : 'Phone OTP'}
-            </button>
+            </ChipChoice>
           );
         })}
       </div>
@@ -431,14 +418,9 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                   ? 'Demo inbox — no real email is sent here. Your code:'
                   : 'No email could be delivered in this session. Your code:'}
               </span>
-              <button
-                type="button"
-                onClick={() => setConfirmCode(devCode)}
-                title="Tap to fill the code"
-                className="font-mono tracking-[0.3em] text-sm font-bold shrink-0 hover:text-white"
-              >
+              <Button variant="ghost" onClick={() => setConfirmCode(devCode)} title="Tap to fill the code">
                 {devCode}
-              </button>
+              </Button>
             </div>
           )}
           <div>
@@ -458,7 +440,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
               placeholder="123456"
             />
           </div>
-          <button type="submit" disabled={loading || confirmCode.length !== 6} aria-busy={loading} className={submitCls}>
+          <Button variant="primary" fullWidth type="submit" disabled={loading || confirmCode.length !== 6} aria-busy={loading}>
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -467,29 +449,20 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
             ) : (
               'Confirm & continue'
             )}
-          </button>
-          <button
-            type="button"
-            onClick={handleResendConfirmation}
-            disabled={loading}
-            className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition flex items-center justify-center gap-1.5"
-          >
+          </Button>
+          <Button variant="ghost" fullWidth onClick={handleResendConfirmation} disabled={loading}>
             <RotateCcw className="w-3.5 h-3.5" />
             Send the code again
-          </button>
+          </Button>
           <div className="text-center">
-            <button
-              type="button"
-              onClick={() => {
+            <Button variant="ghost" onClick={() => {
                 setConfirmFor(null);
                 setConfirmCode('');
                 setError(null);
                 setSuccessMsg(null);
-              }}
-              className="text-sm text-blue-400 hover:text-blue-300 transition"
-            >
+              }}>
               Back to sign in
-            </button>
+            </Button>
           </div>
         </form>
       )}
@@ -519,19 +492,9 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
               <legend className={labelCls}>I am a</legend>
               <div className="mt-1.5 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Select your role">
                 {(['student', 'parent', 'teacher'] as const).map((role) => (
-                  <button
-                    key={role}
-                    type="button"
-                    aria-pressed={signupRole === role}
-                    onClick={() => setSignupRole(role)}
-                    className={`rounded-lg border py-2 text-xs font-semibold capitalize transition ${
-                      signupRole === role
-                        ? 'border-blue-500/60 bg-blue-500/10 text-blue-300'
-                        : 'border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800'
-                    }`}
-                  >
+                  <Chip selected={signupRole === role} className="w-full" key={role} aria-pressed={signupRole === role} onClick={() => setSignupRole(role)}>
                     {role}
-                  </button>
+                  </Chip>
                 ))}
               </div>
             </fieldset>
@@ -588,25 +551,15 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
             />
-            <button
-              type="button"
-              onClick={() => setShowPassword((v) => !v)}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-500 hover:text-slate-300 hover:bg-slate-700/60 transition"
-            >
+            <Button variant="ghost" className="absolute right-2 top-1/2 -translate-y-1/2" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            </button>
+            </Button>
             </div>
-            <p className="text-[11px] text-slate-500 mt-1.5">
+            <p className="text-xs text-slate-500 mt-1.5">
               {isLogin ? 'Your password.' : 'At least 8 characters, including a letter and a number.'}
             </p>
           </div>
-          <button
-            type="submit"
-            disabled={loading}
-            aria-busy={loading}
-            className={submitCls}
-          >
+          <Button variant="primary" fullWidth type="submit" disabled={loading} aria-busy={loading}>
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -618,20 +571,16 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
-          </button>
+          </Button>
 
           <div className="text-center mt-4">
-            <button
-              type="button"
-              onClick={() => {
+            <Button variant="ghost" onClick={() => {
                 setIsLogin(!isLogin);
                 setError(null);
                 setSuccessMsg(null);
-              }}
-              className="text-sm text-blue-400 hover:text-blue-300 transition"
-            >
+              }}>
               {isLogin ? "Don't have an account? Sign Up" : 'Already have an account? Login'}
-            </button>
+            </Button>
           </div>
         </form>
       )}
@@ -640,7 +589,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
       {authType === 'phone' && (
         <div role="tabpanel" id="auth-panel-phone" aria-labelledby="auth-tab-phone">
           {!phoneUsable && (
-            <p className="mb-4 text-[11px] leading-relaxed text-amber-300/90 bg-amber-500/10 border border-amber-500/25 rounded-lg p-2.5">
+            <p className="mb-4 text-xs leading-relaxed text-amber-300/90 bg-amber-500/10 border border-amber-500/25 rounded-lg p-2.5">
               {isDevPanelEnabled() ? (
                 <>
                   No SMS provider is enabled on this deployment yet. Sending will report exactly that instead of
@@ -674,7 +623,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                   placeholder="+919876543210"
                 />
               </div>
-              <button type="submit" disabled={loading} aria-busy={loading} className={submitCls}>
+              <Button variant="primary" fullWidth type="submit" disabled={loading} aria-busy={loading}>
                 {loading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -683,7 +632,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                 ) : (
                   'Send OTP'
                 )}
-              </button>
+              </Button>
             </form>
           ) : (
             <form onSubmit={handleVerifyOTP} className="space-y-4">
@@ -703,17 +652,12 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                   className={`${inputCls} tracking-widest text-center text-lg`}
                   placeholder="123456"
                 />
-                <p className="text-[11px] text-slate-500 mt-1.5">
+                <p className="text-xs text-slate-500 mt-1.5">
                   Sent to <span className="text-slate-300">{sentTo}</span>. Codes expire in ~5 minutes —{' '}
                   if you already have one, enter it here.
                 </p>
               </div>
-              <button
-                type="submit"
-                disabled={loading || otpCode.length !== 6}
-                aria-busy={loading}
-                className={submitCls}
-              >
+              <Button variant="primary" fullWidth type="submit" disabled={loading || otpCode.length !== 6} aria-busy={loading}>
                 {loading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -722,14 +666,10 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                 ) : (
                   'Verify & Login'
                 )}
-              </button>
-              <button
-                type="button"
-                onClick={resetPhoneStep}
-                className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition"
-              >
+              </Button>
+              <Button variant="ghost" fullWidth onClick={resetPhoneStep}>
                 Wrong number? Start over
-              </button>
+              </Button>
             </form>
           )}
         </div>
