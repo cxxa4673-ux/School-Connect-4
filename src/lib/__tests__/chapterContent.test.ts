@@ -141,7 +141,11 @@ describe('solution helpers', () => {
     const neet = bankQuestions('neet.json');
     const jee = bankQuestions('jee-main-pyq.json');
     expect(neet.length).toBe(144);
-    expect(jee.length).toBe(370);
+    // 5 shifts x 75 = 375 minus the 6 questions withheld in
+    // data/question-banks/sources/*.json (each one carries a reason in
+    // manifest.json: unreconstructable transcription, or options that exist
+    // only as images).
+    expect(jee.length).toBe(369);
     for (const q of [...neet, ...jee]) {
       expect(q.explanation, q.id).toContain('### Concept');
       expect(q.explanation, q.id).toContain('### Solution');

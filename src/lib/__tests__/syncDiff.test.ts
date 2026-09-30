@@ -8,7 +8,7 @@
  * banner to show for it.
  */
 import { describe, expect, it } from 'vitest';
-import { changedRows, seedFingerprint } from '../syncDiff';
+import { changedRows, mergeFingerprint, seedFingerprint } from '../syncDiff';
 
 const q = (id: string, text: string, extra: Record<string, unknown> = {}) => ({
   id,
@@ -92,5 +92,41 @@ describe('changedRows', () => {
 
     expect(changedRows(bank, seedFingerprint(bank)).changed).toEqual([]);
     expect(changedRows(bank, new Map()).changed).toHaveLength(80);
+  });
+});
+
+describe('mergeFingerprint', () => {
+  const q = (id: string, text: string) => ({ id, questionText: text });
+
+  /**
+   * Installing a question bank writes 370 rows server-side and then
+   * re-hydrates. Those rows must not come back out as "local changes".
+   */
+  it('treats a bank that arrived from the backend as already synced', () => {
+    const mine = [q('mine1', 'My question')];
+    let print = seedFingerprint(mine);
+
+    const installed = Array.from({ length: 370 }, (_, i) => q(`bank${i}`, `Bank ${i}`));
+    print = mergeFingerprint(print, installed);
+
+    expect(changedRows([...mine, ...installed], print).changed).toEqual([]);
+  });
+
+  it('keeps a local edit that was still pending when the hydration landed', () => {
+    const original = [q('q1', 'Original')];
+    const print = seedFingerprint(original);
+    const edited = [q('q1', 'Edited locally')];
+
+    // Hydration brings unrelated rows; the pending edit must survive it.
+    const merged = mergeFingerprint(print, [q('bank1', 'Bank row')]);
+
+    expect(changedRows([...edited, q('bank1', 'Bank row')], merged).changed).toEqual([q('q1', 'Edited locally')]);
+  });
+
+  it('accepts the backend copy as the new truth when it differs', () => {
+    const print = seedFingerprint([q('q1', 'Stale local copy')]);
+    const fromBackend = [q('q1', 'Server copy')];
+
+    expect(changedRows(fromBackend, mergeFingerprint(print, fromBackend)).changed).toEqual([]);
   });
 });

@@ -85,7 +85,7 @@ import { mergeRemoteMessages } from '../lib/chatMerge';
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
-import { changedRows, seedFingerprint, type SyncFingerprint } from '../lib/syncDiff';
+import { changedRows, mergeFingerprint, seedFingerprint, type SyncFingerprint } from '../lib/syncDiff';
 import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
@@ -1600,6 +1600,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const syncPrints = useRef<Record<string, SyncFingerprint>>({});
   const syncSeeded = useRef<Record<string, string>>({});
 
+  /**
+   * Rows that just came FROM the backend (question-bank install, sync retry
+   * re-hydration). Without this they look like brand-new local rows and the
+   * next write-through shoves the whole bank back at the server, where the
+   * row-by-row path refuses any batch over 50 rows and the staff member gets
+   * a sync error for doing nothing wrong.
+   */
+  const markRowsSynced = useCallback(
+    (collection: 'questions' | 'tests', rows: Record<string, unknown>[], scopeKey: string) => {
+      syncSeeded.current[collection] = scopeKey;
+      syncPrints.current[collection] = mergeFingerprint(syncPrints.current[collection] || new Map(), rows);
+    },
+    []
+  );
+
   const writeChangedRows = useCallback(
     (collection: 'questions' | 'tests', rows: Record<string, unknown>[], scopeKey: string) => {
       // A fresh account scope: these rows came FROM the backend, so record them
@@ -2363,8 +2378,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // Real users NEVER see Aarav Sharma's mock scores or external school assessments.
           const scopedTests = filterScopedTests(testsDb as Test[], currentUser);
           setTests(prev => [...prev.filter(t => t.authorId === currentUser.id && (t.localOnly || t.id.startsWith('practice_'))), ...scopedTests]);
+          // These rows ARE the backend's copy — record them as synced so the
+          // write-through does not bounce a freshly installed question bank
+          // straight back at the server.
+          const syncScope = `${currentUser.id}|${userDataScope}`;
+          markRowsSynced('tests', scopedTests as unknown as Record<string, unknown>[], syncScope);
 
-          if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
+          if (questionsDb.length) {
+            setQuestions(questionsDb as unknown as Question[]);
+            markRowsSynced('questions', questionsDb as unknown as Record<string, unknown>[], syncScope);
+          }
 
           const scopedMarketplace = filterScopedMarketplace(marketplaceDb as unknown as ResourceItem[], currentUser);
           setMarketplaceItems(scopedMarketplace);

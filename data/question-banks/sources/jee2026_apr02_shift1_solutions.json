@@ -1,0 +1,21 @@
+{
+  "_meta": {
+    "paper": "JEE Main 2026 (2 Apr, Shift 1)",
+    "note": "Corrections and hand-derived solutions for jeeMain_2026_02April_shift1.json (Samkarya/online-exam-questions). The source ships one solution per question; most are sound and are left alone. Entries here are the ones that were re-derived from scratch because the shipped text hedged instead of deriving ('the intended value evaluates to…', 'best matches the option', 'assuming the intended value'). Anything that cannot be reconstructed reliably is excluded with a reason rather than guessed at."
+  },
+
+  "21": {
+    "exclude": "Stem and expression contradict each other. The printed domain shape is (-inf, a] u {b} u [c, d) u (e, inf), but sqrt(log_0.6((2x-5)/(x^2-4))) needs 0 < (2x-5)/(x^2-4) <= 1, which gives {1} u (2.5, inf) -- two pieces, no left-unbounded interval, so a, c and d have nothing to bind to and a+b+c+d+e cannot be formed. The source 'solution' derived exactly this domain and then asserted the key (4) anyway. The original NTA wording cannot be reconstructed from the transcription, so the question is withheld instead of shipped with an unusable stem."
+  },
+
+  "41": {
+    "chapter": "Ray Optics and Optical Instruments",
+    "topic": "Refraction at a Spherical Surface",
+    "difficulty": "Hard",
+    "tags": ["text_corrected", "hand_verified"],
+    "fix": {
+      "question_text": "![Object near a concave spherical refracting surface with marked pole and center of curvature](https://cracku.in/media/uploads/image_STnkdxu.png)\nRefer the figure given. An object of height 2 cm is placed 40 cm from the pole $P$ of a single spherical refracting surface. The center of curvature $C$ is at a distance of 20 cm from $P$, situated between the object and the pole. $\\mu_1 = 1$ and $\\mu_2 = 1.5$ are the refractive indices of air and of the medium. The magnitude of the height of the image will be _______ cm."
+    },
+    "explanation": "### Concept\n**Ray Optics and Optical Instruments → Refraction at a single spherical surface.** For light going from medium $\\mu_1$ into medium $\\mu_2$ across a surface of radius $R$:\n$$\\frac{\\mu_2}{v} - \\frac{\\mu_1}{u} = \\frac{\\mu_2 - \\mu_1}{R}, \\qquad m = \\frac{h_i}{h_o} = \\frac{\\mu_1 v}{\\mu_2 u}.$$\nDistances are measured from the pole $P$, positive along the direction of incident light. Note the magnification here is **not** $v/u$ — that form belongs to mirrors and thin lenses, where the medium is the same on both sides.\n\n### Solution\n1. Sign convention, with light travelling left to right and $P$ as origin: object distance $u = -40$ cm, and $C$ lies on the same side as the object, so $R = -20$ cm.\n2. Substitute in the refraction formula: $\\dfrac{1.5}{v} - \\dfrac{1}{-40} = \\dfrac{1.5 - 1}{-20}$.\n3. $\\dfrac{1.5}{v} + \\dfrac{1}{40} = -\\dfrac{0.5}{20} = -\\dfrac{1}{40}$.\n4. $\\dfrac{1.5}{v} = -\\dfrac{1}{40} - \\dfrac{1}{40} = -\\dfrac{1}{20} \\Rightarrow v = -30$ cm. The image is 30 cm from $P$, on the same side as the object, so it is virtual.\n5. Magnification: $m = \\dfrac{\\mu_1 v}{\\mu_2 u} = \\dfrac{1 \\times (-30)}{1.5 \\times (-40)} = \\dfrac{-30}{-60} = +0.5$ (positive, so the image is erect).\n6. Height: $|h_i| = |m| \\, h_o = 0.5 \\times 2 = 1$ cm.\n\n**Final answer:** (a) 1\n\n### Why the other options are wrong\n- **(b) 0.5 cm** — this is $m$ itself; it still has to multiply the 2 cm object height.\n- **(c) 1.2 cm** — comes from using $m = v/u = -30/-40 = 0.75$, the mirror/thin-lens magnification, which ignores the $\\mu_1/\\mu_2$ factor that a single refracting surface carries.\n- **(d) 0.25 cm** — comes from $m = \\mu_1 v/(\\mu_2 u)$ with $R$ taken as $+20$ cm, i.e. placing $C$ on the far side of $P$; the stem puts $C$ between the object and the pole.\n\n### Note on the source\nThe transcription this bank was built from carried \"$\\mu_2 = 1.54$ (approximated behavior as 1.5 in intended keys)\" inside the question itself, and its solution then switched to 1.5 mid-derivation to reach a listed option. $\\mu_2 = 1.5$ is the only value that makes the stated data land exactly on an option (1.54 gives 0.96 cm), so the stem is corrected to 1.5 and the derivation carried out once, honestly."
+  }
+}

@@ -73,9 +73,22 @@ question is filterable in the PYQ Explorer by exam / year / subject / chapter.
 
 ```bash
 git clone https://github.com/Samkarya/online-exam-questions /tmp/online-exam-questions
-git clone https://github.com/AkashPriyadarshii/neet-cbt /tmp/neet-cbt   # optional
-node scripts/build-question-banks.mjs --source /tmp/online-exam-questions --neet-cbt /tmp/neet-cbt
+node scripts/build-question-banks.mjs --source /tmp/online-exam-questions
+python3 scripts/solutions/apply_jee.py      # structure the JEE solutions
+python3 scripts/solutions/apply_neet.py     # apply the hand-written NEET solutions
+node scripts/refresh-question-bank-derivatives.mjs
 ```
+
+All four steps are required — the first one alone leaves the solutions in their
+raw source form and the derivatives stale. Run them in that order and the
+committed files come back byte-for-byte except for the timestamps.
+
+The neet-cbt community sample no longer needs a clone: those 64 questions are
+vendored in `sources/neet_cbt_community_bank.json` (MIT). Pass
+`--neet-cbt /path/to/neet-cbt` only to re-vendor from a fresh clone. Before that
+file existed, a rebuild without the clone silently shipped **80** NEET questions
+instead of 144 and `apply_neet.py` then died on the 64 missing ids — i.e.
+following the "never hand-edit, always regenerate" rule truncated the bank.
 
 The builder applies the patches in `sources/`, converts inline SVG / HTML tables
 / Markdown images to text (`[Figure: … — url]` + tag `Figure-based`), maps
@@ -85,6 +98,17 @@ problem. Every `$…$` fragment in the output has been rendered through KaTeX
 without errors.
 
 ## What was done to the source data
+
+* **JEE Main 2026 (2 Apr S1 + S2)** – the source ships one solution per
+  question and most are sound, so they are kept as-is (tagged *Solution:
+  ExamOven source (not independently verified)*). Three were not: 2 Apr S1 Q41
+  and 2 Apr S2 Q42 hedged instead of deriving ("assuming the intended value",
+  "either NTA intended the other expression, or there was a diagrammatic
+  swap"), and 2 Apr S1 Q21's printed domain shape cannot be produced by the
+  printed expression. The first two are re-derived by hand in
+  `sources/jee2026_apr02_shift*_solutions.json` (tagged *hand-derived &
+  verified*, with a *Why the other options are wrong* section); the third is
+  withheld, with the reason recorded in `manifest.json`.
 
 * **JEE Main 2025 (22 Jan S1 + S2)** – the source had answer keys only. All 150
   questions were solved by hand; the worked solutions live in

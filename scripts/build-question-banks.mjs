@@ -81,6 +81,7 @@ const JEE_PAPERS = [
     year: 2026,
     shiftOrSet: '2026 Apr 02 Shift 1',
     title: 'JEE Main 2026 – 2 Apr Shift 1 (Official PYQ)',
+    patch: 'jee2026_apr02_shift1_solutions.json',
     solutionTag: 'Solution: ExamOven source (not independently verified)',
   },
   {
@@ -89,6 +90,7 @@ const JEE_PAPERS = [
     year: 2026,
     shiftOrSet: '2026 Apr 02 Shift 2',
     title: 'JEE Main 2026 – 2 Apr Shift 2 (Official PYQ)',
+    patch: 'jee2026_apr02_shift2_solutions.json',
     solutionTag: 'Solution: ExamOven source (not independently verified)',
   },
   {
@@ -193,6 +195,9 @@ const PATCH_TAGS = {
   key_corrected: 'Answer key corrected vs source',
   key_disputed: 'Answer key disputed – see solution',
   figure_described: 'Figure described in text',
+  // Per-question upgrade: the paper as a whole still carries the source's
+  // solutions, but THIS one was re-derived and checked by hand.
+  hand_verified: 'Solution: School-Connect (hand-derived & verified)',
 };
 
 // --------------------------------------------------------------------------- helpers
@@ -402,6 +407,38 @@ function buildJeePaper(cfg) {
 }
 
 // --------------------------------------------------------------------------- NEET (original)
+/**
+ * NCERT chapter names for the community NEET sample, whose source uses loose
+ * headings ("Units & Measurement", "Kinematics", "Cell Structure"). The
+ * shipped bank has always carried the canonical names -- the mapping simply
+ * lived nowhere, so regenerating the bank quietly changed 41 chapters and
+ * broke the "no & in a chapter name" guard. Every pair below is exactly what
+ * data/question-banks/neet.json already ships.
+ */
+const NEET_CHAPTER_ALIASES = {
+  'Acids & Bases': 'Equilibrium',
+  'Body Fluids & Circulation': 'Body Fluids and Circulation',
+  'Breathing & Respiration': 'Breathing and Exchange of Gases',
+  'Cell Structure': 'Cell: The Unit of Life',
+  'Chemical Coordination': 'Chemical Coordination and Integration',
+  'Classification of Elements': 'Classification of Elements and Periodicity in Properties',
+  Digestion: 'Digestion and Absorption',
+  'Diversity of Life': 'The Living World',
+  'Dual Nature of Matter': 'Dual Nature of Radiation and Matter',
+  Electrostatics: 'Electric Charges and Fields',
+  'Human Physiology': 'Body Fluids and Circulation',
+  Kinematics: 'Motion in a Straight Line',
+  'Locomotion & Movement': 'Locomotion and Movement',
+  'Neural Control': 'Neural Control and Coordination',
+  'Organic Chemistry': 'Organic Chemistry \u2013 Some Basic Principles and Techniques',
+  Photosynthesis: 'Photosynthesis in Higher Plants',
+  'Plant Growth': 'Plant Growth and Development',
+  'Ray Optics': 'Ray Optics and Optical Instruments',
+  'Some Basic Concepts': 'Some Basic Concepts of Chemistry',
+  'Units & Measurement': 'Units and Measurements',
+  'Work, Energy & Power': 'Work, Energy and Power',
+};
+
 const NEET_SUBJECT = { Physics: 'Physics', Chemistry: 'Chemistry', Botany: 'Biology', Zoology: 'Biology', Biology: 'Biology' };
 
 function buildNeetBank({ name, source, questions }, { idPrefix, shiftOrSet, year, tags: baseTags, testId, title, instructions, authorName = 'School-Connect' }) {
@@ -416,7 +453,7 @@ function buildNeetBank({ name, source, questions }, { idPrefix, shiftOrSet, year
       id: `${idPrefix}-${key}-${String(counters[key]).padStart(3, '0')}`,
       testId,
       subject: subj,
-      chapter: q.chapter,
+      chapter: NEET_CHAPTER_ALIASES[q.chapter] || q.chapter,
       topic: q.topic || q.chapter,
       examType: 'NEET UG',
       year,
@@ -570,8 +607,17 @@ function main() {
   });
 
   let neetCbt = null;
-  if (fs.existsSync(path.join(NEET_CBT_DIR, 'index.html'))) {
-    const bank = loadNeetCbtBank(NEET_CBT_DIR);
+  // The 64 community questions used to come ONLY from a clone of neet-cbt
+  // passed with --neet-cbt. Without that clone the build silently shipped a
+  // NEET bank of 80 instead of 144 and apply_neet.py then died on the missing
+  // ids -- i.e. following the documented "never hand-edit, always regenerate"
+  // rule truncated the bank. The source is vendored now (MIT), so a clone is
+  // optional and only used when it is actually there (to re-vendor).
+  const vendoredNeetCbt = path.join(PATCH_DIR, 'neet_cbt_community_bank.json');
+  if (fs.existsSync(path.join(NEET_CBT_DIR, 'index.html')) || fs.existsSync(vendoredNeetCbt)) {
+    const bank = fs.existsSync(path.join(NEET_CBT_DIR, 'index.html'))
+      ? loadNeetCbtBank(NEET_CBT_DIR)
+      : readJson(vendoredNeetCbt);
     neetCbt = buildNeetBank(bank, {
       idPrefix: 'neet-cbt',
       shiftOrSet: 'Community Sample Set',
@@ -587,7 +633,7 @@ function main() {
       ],
     });
   } else {
-    console.warn(`neet-cbt not found at ${NEET_CBT_DIR} – skipping the community sample set.`);
+    console.warn(`neet-cbt not found at ${NEET_CBT_DIR} and no vendored copy at ${vendoredNeetCbt} – skipping the community sample set.`);
   }
 
   if (problems.length) {

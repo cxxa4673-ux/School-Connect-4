@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-09-20T15:31:27.618Z",
+  "generatedAt": "2026-09-30T15:07:31.290Z",
   "generator": "scripts/build-question-banks.mjs",
   "format": "School-Connect `Question` / `Test` interfaces (src/types.ts), camelCase. SQL seed uses the snake_case Supabase columns.",
   "files": {
     "jee-main-pyq.json": {
-      "questions": 370,
+      "questions": 369,
       "bySubject": {
-        "Mathematics": 123,
+        "Mathematics": 122,
         "Physics": 124,
         "Chemistry": 123
       },
       "byPaper": {
         "2025 Jan 22 Shift 1": 72,
         "2025 Jan 22 Shift 2": 74,
-        "2026 Apr 02 Shift 1": 75,
+        "2026 Apr 02 Shift 1": 74,
         "2026 Apr 02 Shift 2": 75,
         "2026 Apr 04 Shift 1": 74
       },
       "byDifficulty": {
         "Medium": 208,
         "Easy": 108,
-        "Hard": 54
+        "Hard": 53
       },
-      "numerical": 73
+      "numerical": 72
     },
     "neet.json": {
       "questions": 144,
@@ -55,7 +55,7 @@
     "supabase/seed_question_banks.sql": {
       "rows": {
         "tests": 7,
-        "questions": 514
+        "questions": 513
       }
     },
     "install-bundle.json": {
@@ -367,9 +367,22 @@
       "paper": "JEE Main 2026 – 2 Apr Shift 1 (Official PYQ)",
       "source": "jeeMain_2026_02April_shift1.json (ExamOven)",
       "total": 75,
-      "kept": 75,
-      "excluded": [],
-      "corrections": [],
+      "kept": 74,
+      "excluded": [
+        {
+          "q": 21,
+          "reason": "Stem and expression contradict each other. The printed domain shape is (-inf, a] u {b} u [c, d) u (e, inf), but sqrt(log_0.6((2x-5)/(x^2-4))) needs 0 < (2x-5)/(x^2-4) <= 1, which gives {1} u (2.5, inf) -- two pieces, no left-unbounded interval, so a, c and d have nothing to bind to and a+b+c+d+e cannot be formed. The source 'solution' derived exactly this domain and then asserted the key (4) anyway. The original NTA wording cannot be reconstructed from the transcription, so the question is withheld instead of shipped with an unusable stem."
+        }
+      ],
+      "corrections": [
+        {
+          "q": 41,
+          "tags": [
+            "text_corrected",
+            "hand_verified"
+          ]
+        }
+      ],
       "figures": [
         32,
         36,
@@ -383,7 +396,14 @@
       "total": 75,
       "kept": 75,
       "excluded": [],
-      "corrections": [],
+      "corrections": [
+        {
+          "q": 42,
+          "tags": [
+            "hand_verified"
+          ]
+        }
+      ],
       "figures": [
         28,
         30,

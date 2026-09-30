@@ -78,3 +78,22 @@ export function seedFingerprint<RowType extends Record<string, unknown>>(
 ): SyncFingerprint {
   return changedRows(rows, new Map(), idOf).next;
 }
+
+/**
+ * Same idea as `seedFingerprint`, but for rows that arrive from the backend
+ * LATER — a staff member installing a question bank, or the re-hydration that
+ * follows a sync retry. Those rows are already in the database; treating them
+ * as local edits would push a whole bank straight back at the server (and the
+ * row-by-row path refuses anything over 50 rows, so the push fails as a
+ * block). Everything already tracked is kept, so genuine local edits made
+ * before the hydration are still pending.
+ */
+export function mergeFingerprint<RowType extends Record<string, unknown>>(
+  previous: SyncFingerprint,
+  rows: RowType[],
+  idOf: (row: RowType) => string = (row) => String(row.id ?? '')
+): SyncFingerprint {
+  const merged = new Map(previous);
+  seedFingerprint(rows, idOf).forEach((print, id) => merged.set(id, print));
+  return merged;
+}

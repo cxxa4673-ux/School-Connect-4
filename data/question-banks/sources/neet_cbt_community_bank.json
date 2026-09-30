@@ -1,0 +1,844 @@
+{
+  "_meta": {
+    "vendored_from": "https://github.com/AkashPriyadarshii/neet-cbt (index.html, const BUILTIN_BANK)",
+    "licence": "MIT licence (github.com/AkashPriyadarshii/neet-cbt) - community sample, verify against NCERT.",
+    "why": "The build used to read these 64 questions out of a CLONE of that repo passed via --neet-cbt. Without the clone the build quietly dropped all 64 (the shipped NEET bank has 144, a rebuild produced 80) and scripts/solutions/apply_neet.py then died on the missing ids. Vendoring the source keeps `data/question-banks/` regenerable from this repo alone. Re-vendor with: node scripts/vendor-neet-cbt.mjs --neet-cbt <clone>",
+    "questions": 64
+  },
+  "name": "Sample bank (SAMPLE)",
+  "source": "Community practice questions. SAMPLE ONLY — verify against NCERT before trusting.",
+  "questions": [
+    {
+      "subject": "Physics",
+      "chapter": "Units & Measurement",
+      "q": "The SI unit of force is:",
+      "opts": [
+        "Watt",
+        "Newton",
+        "Joule",
+        "Pascal"
+      ],
+      "ans": 1,
+      "expl": "Force = mass × acceleration → kg·m/s² = Newton."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Units & Measurement",
+      "q": "Speed of light in vacuum is approximately:",
+      "opts": [
+        "3 × 10<sup>6</sup> m/s",
+        "3 × 10<sup>8</sup> m/s",
+        "3 × 10<sup>10</sup> m/s",
+        "3 × 10<sup>4</sup> m/s"
+      ],
+      "ans": 1,
+      "expl": "c ≈ 3 × 10⁸ m/s (NCERT Class 11)."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Electrostatics",
+      "q": "SI unit of electric charge:",
+      "opts": [
+        "Ampere",
+        "Volt",
+        "Coulomb",
+        "Ohm"
+      ],
+      "ans": 2,
+      "expl": "Charge is measured in coulomb (C)."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Laws of Motion",
+      "q": "Newton's second law of motion is expressed as:",
+      "opts": [
+        "F = ma",
+        "E = mc<sup>2</sup>",
+        "V = IR",
+        "P = F/A"
+      ],
+      "ans": 0,
+      "expl": "F = ma — rate of change of momentum."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Work, Energy & Power",
+      "q": "Work done by the centripetal force on a body moving uniformly in a circle:",
+      "opts": [
+        "Positive",
+        "Negative",
+        "Zero",
+        "Depends on radius"
+      ],
+      "ans": 2,
+      "expl": "Force is perpendicular to displacement → W = Fd cos 90° = 0."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Current Electricity",
+      "q": "Ohm's law relates:",
+      "opts": [
+        "V = IR",
+        "F = ma",
+        "KE = ½mv<sup>2</sup>",
+        "W = Fd"
+      ],
+      "ans": 0,
+      "expl": "V = IR, where R is constant at fixed temperature."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Gravitation",
+      "q": "Acceleration due to gravity near Earth's surface is about:",
+      "opts": [
+        "9.8 m/s<sup>2</sup>",
+        "8.9 m/s<sup>2</sup>",
+        "11.2 m/s<sup>2</sup>",
+        "3.0 × 10<sup>8</sup> m/s<sup>2</sup>"
+      ],
+      "ans": 0,
+      "expl": "g ≈ 9.8 m/s² at Earth's surface."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Dual Nature of Matter",
+      "q": "Energy of a photon is given by:",
+      "opts": [
+        "E = hν",
+        "E = mc",
+        "E = qV",
+        "E = ½mv<sup>2</sup>"
+      ],
+      "ans": 0,
+      "expl": "E = hν (Planck relation)."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Laws of Motion",
+      "q": "SI unit of momentum:",
+      "opts": [
+        "N",
+        "J",
+        "kg·m/s",
+        "W"
+      ],
+      "ans": 2,
+      "expl": "Momentum p = mv → kg·m/s."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Kinematics",
+      "q": "Which of the following is a vector quantity?",
+      "opts": [
+        "Speed",
+        "Distance",
+        "Velocity",
+        "Mass"
+      ],
+      "ans": 2,
+      "expl": "Velocity has both magnitude and direction."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Work, Energy & Power",
+      "q": "Kinetic energy of a body of mass m moving with speed v:",
+      "opts": [
+        "mgh",
+        "½mv<sup>2</sup>",
+        "mv",
+        "mg"
+      ],
+      "ans": 1,
+      "expl": "KE = ½mv²."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Work, Energy & Power",
+      "q": "SI unit of power:",
+      "opts": [
+        "Joule",
+        "Watt",
+        "Newton",
+        "Hertz"
+      ],
+      "ans": 1,
+      "expl": "Power = work/time → joule/s = watt."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Waves",
+      "q": "SI unit of frequency:",
+      "opts": [
+        "Hertz",
+        "Watt",
+        "Tesla",
+        "Farad"
+      ],
+      "ans": 0,
+      "expl": "Frequency is measured in hertz (Hz)."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Ray Optics",
+      "q": "Which lens diverges parallel rays of light?",
+      "opts": [
+        "Convex",
+        "Concave",
+        "Plano-convex",
+        "Biconvex"
+      ],
+      "ans": 1,
+      "expl": "Concave lens is diverging."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Thermodynamics",
+      "q": "Absolute zero is equal to:",
+      "opts": [
+        "−273.15 °C",
+        "−100 °C",
+        "0 °C",
+        "273.15 °C"
+      ],
+      "ans": 0,
+      "expl": "0 K = −273.15 °C."
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Kinematics",
+      "q": "Who first demonstrated that falling bodies accelerate equally (ignoring air resistance)?",
+      "opts": [
+        "Newton",
+        "Galileo",
+        "Einstein",
+        "Archimedes"
+      ],
+      "ans": 1,
+      "expl": "Galileo's experiments on inclined planes."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Structure of Atom",
+      "q": "The atomic number of an element equals the number of:",
+      "opts": [
+        "Protons",
+        "Neutrons",
+        "Nucleons",
+        "Electrons + neutrons"
+      ],
+      "ans": 0,
+      "expl": "Z = number of protons."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Equilibrium",
+      "q": "pH of pure water at 25 °C:",
+      "opts": [
+        "0",
+        "7",
+        "14",
+        "1"
+      ],
+      "ans": 1,
+      "expl": "[H⁺] = 10⁻⁷ M → pH = 7."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Some Basic Concepts",
+      "q": "Avogadro's number is:",
+      "opts": [
+        "6.022 × 10<sup>23</sup>",
+        "3.14 × 10<sup>23</sup>",
+        "1.6 × 10<sup>−19</sup>",
+        "9.1 × 10<sup>−31</sup>"
+      ],
+      "ans": 0,
+      "expl": "Nₐ = 6.022 × 10²³ mol⁻¹."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Some Basic Concepts",
+      "q": "Chemical formula of water:",
+      "opts": [
+        "H<sub>2</sub>O<sub>2</sub>",
+        "H<sub>2</sub>O",
+        "OH<sup>−</sup>",
+        "H<sub>3</sub>O<sup>+</sup>"
+      ],
+      "ans": 1,
+      "expl": "Water = H₂O."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Environmental Chemistry",
+      "q": "Most abundant gas in Earth's atmosphere:",
+      "opts": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide",
+        "Argon"
+      ],
+      "ans": 1,
+      "expl": "N₂ ≈ 78% of dry air."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Some Basic Concepts",
+      "q": "Valency of oxygen:",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "ans": 1,
+      "expl": "Oxygen needs 2 electrons to complete its octet."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Acids & Bases",
+      "q": "Which of the following is an acid?",
+      "opts": [
+        "NaOH",
+        "HCl",
+        "NaCl",
+        "KOH"
+      ],
+      "ans": 1,
+      "expl": "HCl releases H⁺ in water."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Structure of Atom",
+      "q": "Smallest particle of an element that retains its chemical properties:",
+      "opts": [
+        "Molecule",
+        "Atom",
+        "Electron",
+        "Proton"
+      ],
+      "ans": 1,
+      "expl": "Atom is the smallest unit of an element."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry",
+      "q": "Organic compounds are compounds of:",
+      "opts": [
+        "Oxygen",
+        "Carbon",
+        "Nitrogen",
+        "Silicon"
+      ],
+      "ans": 1,
+      "expl": "Organic chemistry = chemistry of carbon compounds."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Equilibrium",
+      "q": "An acidic solution has pH:",
+      "opts": [
+        "greater than 7",
+        "less than 7",
+        "equal to 7",
+        "always 0"
+      ],
+      "ans": 1,
+      "expl": "pH < 7 for acidic solutions."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Some Basic Concepts",
+      "q": "Chemical formula of common salt:",
+      "opts": [
+        "KCl",
+        "NaCl",
+        "CaCl<sub>2</sub>",
+        "MgCl<sub>2</sub>"
+      ],
+      "ans": 1,
+      "expl": "Common salt = sodium chloride."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Classification of Elements",
+      "q": "Which of the following is a noble gas?",
+      "opts": [
+        "O<sub>2</sub>",
+        "He",
+        "Cl<sub>2</sub>",
+        "N<sub>2</sub>"
+      ],
+      "ans": 1,
+      "expl": "Helium belongs to group 18 (noble gases)."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Redox Reactions",
+      "q": "Oxidation is:",
+      "opts": [
+        "Loss of electrons",
+        "Gain of electrons",
+        "Gain of protons",
+        "Loss of neutrons"
+      ],
+      "ans": 0,
+      "expl": "Oxidation = loss of electrons (OIL RIG)."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Some Basic Concepts",
+      "q": "One mole of any substance contains:",
+      "opts": [
+        "6.022 × 10<sup>23</sup> particles",
+        "3 × 10<sup>8</sup> particles",
+        "10<sup>10</sup> particles",
+        "22.4 particles"
+      ],
+      "ans": 0,
+      "expl": "1 mol = 6.022 × 10²³ particles."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Acids & Bases",
+      "q": "Which of the following is a base?",
+      "opts": [
+        "HCl",
+        "H<sub>2</sub>SO<sub>4</sub>",
+        "NaOH",
+        "HNO<sub>3</sub>"
+      ],
+      "ans": 2,
+      "expl": "NaOH releases OH⁻ in water."
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Classification of Elements",
+      "q": "Valency of sodium:",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "ans": 0,
+      "expl": "Na has one valence electron (electronic config 2,8,1)."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Photosynthesis",
+      "q": "Main photosynthetic pigment in plants:",
+      "opts": [
+        "Chlorophyll",
+        "Xanthophyll",
+        "Carotene",
+        "Phycoerythrin"
+      ],
+      "ans": 0,
+      "expl": "Chlorophyll a is the primary pigment."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Cell Structure",
+      "q": "Plant cell wall is mainly made of:",
+      "opts": [
+        "Cellulose",
+        "Chitin",
+        "Peptidoglycan",
+        "Pectin only"
+      ],
+      "ans": 0,
+      "expl": "Cellulose microfibrils form the cell wall."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Cell Structure",
+      "q": "'Powerhouse of the cell' is:",
+      "opts": [
+        "Nucleus",
+        "Mitochondrion",
+        "Ribosome",
+        "Golgi body"
+      ],
+      "ans": 1,
+      "expl": "Mitochondria produce ATP via cellular respiration."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Photosynthesis",
+      "q": "Photosynthesis releases:",
+      "opts": [
+        "CO<sub>2</sub>",
+        "O<sub>2</sub>",
+        "N<sub>2</sub>",
+        "H<sub>2</sub>"
+      ],
+      "ans": 1,
+      "expl": "Oxygen is released as a by-product."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Transport in Plants",
+      "q": "Water-conducting tissue in plants:",
+      "opts": [
+        "Phloem",
+        "Xylem",
+        "Cambium",
+        "Epidermis"
+      ],
+      "ans": 1,
+      "expl": "Xylem conducts water and minerals upward."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Transport in Plants",
+      "q": "Loss of water vapour from plant leaves:",
+      "opts": [
+        "Transpiration",
+        "Respiration",
+        "Guttation",
+        "Photosynthesis"
+      ],
+      "ans": 0,
+      "expl": "Transpiration occurs mainly through stomata."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Photosynthesis",
+      "q": "Photosynthesis occurs in:",
+      "opts": [
+        "Chloroplast",
+        "Nucleus",
+        "Vacuole",
+        "Cell wall"
+      ],
+      "ans": 0,
+      "expl": "Chloroplasts contain chlorophyll and the Calvin cycle enzymes."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Mineral Nutrition",
+      "q": "Nitrogen-fixing bacterium found in root nodules of legumes:",
+      "opts": [
+        "E. coli",
+        "Rhizobium",
+        "Streptococcus",
+        "Yeast"
+      ],
+      "ans": 1,
+      "expl": "Rhizobium symbiotically fixes atmospheric nitrogen."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Biomolecules",
+      "q": "Food is stored in plants mainly as:",
+      "opts": [
+        "Glucose",
+        "Starch",
+        "Glycogen",
+        "Cellulose"
+      ],
+      "ans": 1,
+      "expl": "Starch is the storage polysaccharide in plants."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Sexual Reproduction in Flowering Plants",
+      "q": "Male reproductive organ of a flower:",
+      "opts": [
+        "Stamen",
+        "Carpel",
+        "Petal",
+        "Sepal"
+      ],
+      "ans": 0,
+      "expl": "Stamen = anther + filament, produces pollen."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Plant Growth",
+      "q": "Which hormone promotes plant growth?",
+      "opts": [
+        "Insulin",
+        "Auxin",
+        "Thyroxine",
+        "Adrenaline"
+      ],
+      "ans": 1,
+      "expl": "Auxin promotes cell elongation and growth."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Mineral Nutrition",
+      "q": "Roots mainly absorb:",
+      "opts": [
+        "Water and minerals",
+        "Carbon dioxide",
+        "Oxygen only",
+        "Light"
+      ],
+      "ans": 0,
+      "expl": "Root hairs absorb water and dissolved minerals from soil."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Diversity of Life",
+      "q": "Scientific name of mango:",
+      "opts": [
+        "Mangifera indica",
+        "Ficus religiosa",
+        "Oryza sativa",
+        "Solanum tuberosum"
+      ],
+      "ans": 0,
+      "expl": "Binomial nomenclature — Mangifera indica."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Transport in Plants",
+      "q": "Food-conducting tissue in plants:",
+      "opts": [
+        "Phloem",
+        "Xylem",
+        "Sclerenchyma",
+        "Collenchyma"
+      ],
+      "ans": 0,
+      "expl": "Phloem translocates food (sugars) from source to sink."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Transport in Plants",
+      "q": "Transpiration occurs mainly through:",
+      "opts": [
+        "Cuticle",
+        "Stomata",
+        "Lenticels",
+        "Root hairs"
+      ],
+      "ans": 1,
+      "expl": "Stomata are the primary sites of transpiration."
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Sexual Reproduction in Flowering Plants",
+      "q": "Pollination carried out by insects is called:",
+      "opts": [
+        "Anemophily",
+        "Entomophily",
+        "Hydrophily",
+        "Zoochory"
+      ],
+      "ans": 1,
+      "expl": "Entomophily = insect pollination."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Cell Structure",
+      "q": "Basic structural and functional unit of life:",
+      "opts": [
+        "Cell",
+        "Tissue",
+        "Organ",
+        "Atom"
+      ],
+      "ans": 0,
+      "expl": "Cell is the fundamental unit of life."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Body Fluids & Circulation",
+      "q": "Red blood cells are produced in the:",
+      "opts": [
+        "Liver",
+        "Bone marrow",
+        "Spleen",
+        "Kidney"
+      ],
+      "ans": 1,
+      "expl": "Haematopoiesis (RBC production) occurs in bone marrow."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Body Fluids & Circulation",
+      "q": "Oxygen-carrying pigment in human blood:",
+      "opts": [
+        "Haemoglobin",
+        "Insulin",
+        "Fibrinogen",
+        "Albumin"
+      ],
+      "ans": 0,
+      "expl": "Haemoglobin binds oxygen in RBCs."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Digestion",
+      "q": "Largest gland in the human body:",
+      "opts": [
+        "Pancreas",
+        "Liver",
+        "Thyroid",
+        "Pituitary"
+      ],
+      "ans": 1,
+      "expl": "Liver is the largest gland (~1.5 kg)."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Breathing & Respiration",
+      "q": "Normal human body temperature is about:",
+      "opts": [
+        "40 °C",
+        "37 °C",
+        "35 °C",
+        "42 °C"
+      ],
+      "ans": 1,
+      "expl": "Normal ≈ 37 °C (98.6 °F)."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Breathing & Respiration",
+      "q": "Respiratory organ of fish:",
+      "opts": [
+        "Lungs",
+        "Skin",
+        "Gills",
+        "Trachea"
+      ],
+      "ans": 2,
+      "expl": "Fish breathe through gills."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Chemical Coordination",
+      "q": "Insulin is secreted by the:",
+      "opts": [
+        "Liver",
+        "Kidney",
+        "Pancreas",
+        "Stomach"
+      ],
+      "ans": 2,
+      "expl": "β-cells of pancreatic islets secrete insulin."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Body Fluids & Circulation",
+      "q": "Human heart has:",
+      "opts": [
+        "4 chambers",
+        "2 chambers",
+        "3 chambers",
+        "5 chambers"
+      ],
+      "ans": 0,
+      "expl": "Two atria + two ventricles."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Molecular Basis of Inheritance",
+      "q": "DNA stands for:",
+      "opts": [
+        "Deoxyribonucleic acid",
+        "Ribonucleic acid",
+        "Dinucleic acid",
+        "Deoxyribose acid"
+      ],
+      "ans": 0,
+      "expl": "DNA = deoxyribonucleic acid, the genetic material."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Neural Control",
+      "q": "Body coordination is controlled by the:",
+      "opts": [
+        "Digestive system",
+        "Nervous system",
+        "Excretory system",
+        "Respiratory system"
+      ],
+      "ans": 1,
+      "expl": "Nervous system + endocrine system coordinate body functions."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Digestion",
+      "q": "Scurvy is caused by deficiency of:",
+      "opts": [
+        "Vitamin D",
+        "Vitamin C",
+        "Vitamin A",
+        "Vitamin B<sub>12</sub>"
+      ],
+      "ans": 1,
+      "expl": "Vitamin C (ascorbic acid) deficiency → scurvy."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Digestion",
+      "q": "Main site of digestion and absorption:",
+      "opts": [
+        "Stomach",
+        "Small intestine",
+        "Large intestine",
+        "Mouth"
+      ],
+      "ans": 1,
+      "expl": "Small intestine absorbs most nutrients."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Digestion",
+      "q": "Vitamin synthesised in the skin on sunlight exposure:",
+      "opts": [
+        "Vitamin C",
+        "Vitamin K",
+        "Vitamin D",
+        "Vitamin B<sub>12</sub>"
+      ],
+      "ans": 2,
+      "expl": "Vitamin D₃ synthesised from cholesterol in sunlight."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Molecular Basis of Inheritance",
+      "q": "Hereditary material of a cell:",
+      "opts": [
+        "DNA",
+        "RNA",
+        "Protein",
+        "Lipid"
+      ],
+      "ans": 0,
+      "expl": "DNA carries genetic information."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Human Physiology",
+      "q": "Normal blood pressure of a healthy adult is about:",
+      "opts": [
+        "120/80 mmHg",
+        "80/120 mmHg",
+        "100/60 mmHg",
+        "140/100 mmHg"
+      ],
+      "ans": 0,
+      "expl": "Normal ≈ 120/80 mmHg (systolic/diastolic)."
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Locomotion & Movement",
+      "q": "Which vitamin is essential for calcium absorption?",
+      "opts": [
+        "Vitamin A",
+        "Vitamin B<sub>1</sub>",
+        "Vitamin C",
+        "Vitamin D"
+      ],
+      "ans": 3,
+      "expl": "Vitamin D promotes calcium absorption."
+    }
+  ]
+}

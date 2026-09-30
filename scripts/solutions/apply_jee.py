@@ -55,6 +55,12 @@ if __name__ == '__main__':
     for q in qs:
         new = build(q)
         if new is None:
+            # Already in the format -- a hand-written solution from
+            # data/question-banks/sources/*.json. Leave the text alone but
+            # still tag it: the tag means "this explanation is structured",
+            # and the bank test asserts every JEE question carries it.
+            if q['explanation'].lstrip().startswith('### ') and TAG not in q.setdefault('tags', []):
+                q['tags'].append(TAG)
             continue
         q['explanation'] = new
         if TAG not in q.setdefault('tags', []):
