@@ -288,7 +288,7 @@ describe('POST /store/orders/cancel', () => {
 
   it('pending order cancel hota hai — cloud row par status cancelled', async () => {
     const calls = stubCloud((_url, init) =>
-      init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ({}) } : orderRow({}),
+      init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({}),
     );
     const { server, base } = await startAsSeller('tea-1', (() => undefined) as never);
     try {
@@ -306,7 +306,7 @@ describe('POST /store/orders/cancel', () => {
 
   it('paid order cancel nahi hota (access kabhi band nahi hota)', async () => {
     const calls = stubCloud((_url, init) =>
-      init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ({}) } : orderRow({ status: 'paid' }),
+      init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({ status: 'paid' }),
     );
     const { server, base } = await startAsSeller('tea-1', (() => undefined) as never);
     try {
@@ -322,7 +322,7 @@ describe('POST /store/orders/cancel', () => {
 
   it('dusre ki book ka order cancel nahi hota', async () => {
     const calls = stubCloud((url, init) => {
-      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) };
       if (url.includes('marketplace_items')) {
         return { ok: true, status: 200, json: async () => [{ id: 'bk-1', author_id: 'tea-9' }] };
       }
@@ -334,6 +334,168 @@ describe('POST /store/orders/cancel', () => {
       expect(res.status).toBe(403);
       expect(res.body.error).toBe('not_your_book');
       expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  // RACE — CAS filter (status=in.(pending,created)) 0 rows deta hai (buyer ne
+  // isi second /mark-paid maar diya, order ab 'paid' hai). Recheck 'paid'
+  // dikhata hai, to cancel 409 deta hai (order cancel NAHI hua — paid order
+  // kabhi cancel se access nahi khota).
+  it('cancel ke waqt order already paid ho chuka ho (race) to 409 (access nahi chhinta)', async () => {
+    stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 200, json: async () => ([]) }; // CAS lost
+      if (url.includes('select=status')) return { ok: true, status: 200, json: async () => [{ status: 'paid' }] };
+      return orderRow({});
+    });
+    const { server, base } = await startAsSeller('tea-1', (() => undefined) as never);
+    try {
+      const res = await post(`${base}/store/orders/cancel`, { orderId: 'o1' });
+      expect(res.status).toBe(409);
+      expect(res.body.error).toBe('not_cancellable');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+describe('POST /store/orders/mark-paid — seller offline/manual settlement', () => {
+  const realFetch = globalThis.fetch;
+  const startAsSeller = (callerId: string) =>
+    new Promise<{ server: http.Server; base: string }>((resolve) => {
+      const app = express();
+      app.use(express.json());
+      app.use(
+        '/api/payments',
+        createPaymentRouter({
+          requireAuth: (req: any, _res: any, next: () => void) => {
+            req.user = { id: callerId };
+            next();
+          },
+          limiter: noopLimiter,
+          env: (n) =>
+            n === 'SUPABASE_URL'
+              ? 'https://db.example'
+              : n === 'SUPABASE_SERVICE_ROLE_KEY'
+                ? 'svc_key'
+                : '',
+        }),
+      );
+      const server = app.listen(0, '127.0.0.1', () => {
+        const addr = server.address() as { port: number };
+        resolve({ server, base: `http://127.0.0.1:${addr.port}/api/payments` });
+      });
+    });
+
+  const stubCloud = (respond: (url: string, init?: { method?: string; body?: string }) => unknown) => {
+    const calls: { url: string; method?: string; body?: string }[] = [];
+    vi.stubGlobal('fetch', (input: unknown, init?: { method?: string; body?: string }) => {
+      const url = String(input);
+      if (!url.includes('db.example')) {
+        return (realFetch as unknown as typeof fetch)(input as never, init as never);
+      }
+      calls.push({ url, method: init?.method, body: init?.body });
+      return Promise.resolve(respond(url, init) as never);
+    });
+    return calls;
+  };
+
+  const orderRow = (patch: Record<string, unknown>) => ({
+    ok: true,
+    status: 200,
+    json: async () => [
+      { id: 'o1', item_id: 'bk-1', seller_id: 'tea-1', status: 'pending', ...patch },
+    ],
+  });
+
+  it('seller pending order ko manual "paid" mark kar sakta hai', async () => {
+    const calls = stubCloud((_url, init) =>
+      init?.method === 'PATCH' ? { ok: true, status: 200, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({}),
+    );
+    const { server, base } = await startAsSeller('tea-1');
+    try {
+      const res = await post(`${base}/store/orders/mark-paid`, { orderId: 'o1' });
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe('paid');
+      const patch = calls.find((c) => c.method === 'PATCH');
+      const body = JSON.parse(String(patch!.body));
+      expect(body.status).toBe('paid');
+      expect(body.gateway).toBe('manual');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  // SECURITY — caller sirf 'manual'/'upi' bol sakta hai, 'razorpay' kabhi
+  // self-report se nahi likha jaata (uski apni cryptographic verify /razorpay
+  // /verify route par hoti hai). Warna ek offline order "razorpay" ban kar
+  // baad me refund/audit logic ko confuse kar sakta tha.
+  it('gateway "razorpay" self-report allow nahi hota — "manual" me coerce ho jata hai', async () => {
+    const calls = stubCloud((_url, init) =>
+      init?.method === 'PATCH' ? { ok: true, status: 200, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({}),
+    );
+    const { server, base } = await startAsSeller('tea-1');
+    try {
+      const res = await post(`${base}/store/orders/mark-paid`, { orderId: 'o1', gateway: 'razorpay' });
+      expect(res.status).toBe(200);
+      const patch = calls.find((c) => c.method === 'PATCH');
+      expect(JSON.parse(String(patch!.body)).gateway).toBe('manual');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('already-paid order par dobara call idempotent 200 deta hai (koi extra PATCH nahi)', async () => {
+    const calls = stubCloud((_url, init) =>
+      init?.method === 'PATCH' ? { ok: true, status: 200, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({ status: 'paid' }),
+    );
+    const { server, base } = await startAsSeller('tea-1');
+    try {
+      const res = await post(`${base}/store/orders/mark-paid`, { orderId: 'o1' });
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe('paid');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('refunded order dobara "paid" nahi ho sakta (access wapas nahi milta)', async () => {
+    stubCloud((_url, init) =>
+      init?.method === 'PATCH' ? { ok: true, status: 200, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({ status: 'refunded' }),
+    );
+    const { server, base } = await startAsSeller('tea-1');
+    try {
+      const res = await post(`${base}/store/orders/mark-paid`, { orderId: 'o1' });
+      expect(res.status).toBe(409);
+      expect(res.body.error).toBe('not_payable');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  // RACE — expire isi second chal gaya (order ab 'cancelled'), mark-paid ka
+  // CAS 0 rows deta hai; recheck 'cancelled' dikhata hai (na ki 'paid'), to
+  // 409 — seller ko pata chal jaata hai ki confirm nahi hua, chup-chaap paid
+  // nahi dikhta.
+  it('CAS race me order cancel ho chuka nikla to 409 (chup-chaap paid nahi hota)', async () => {
+    stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 200, json: async () => ([]) };
+      if (url.includes('select=status')) return { ok: true, status: 200, json: async () => [{ status: 'cancelled' }] };
+      return orderRow({});
+    });
+    const { server, base } = await startAsSeller('tea-1');
+    try {
+      const res = await post(`${base}/store/orders/mark-paid`, { orderId: 'o1' });
+      expect(res.status).toBe(409);
+      expect(res.body.error).toBe('not_payable');
     } finally {
       server.close();
       vi.unstubAllGlobals();
@@ -404,7 +566,7 @@ describe('POST /razorpay/verify — order server par paid karta hai', () => {
 
   it('signature valid → order cloud par paid + payment id save', async () => {
     const calls = stubCloud((url, init) => {
-      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) };
       if (url.includes('store_orders')) {
         return {
           ok: true,
@@ -439,7 +601,7 @@ describe('POST /razorpay/verify — order server par paid karta hai', () => {
   it('dusre student ke order par verify nahi chalta (403)', async () => {
     razorpay.mockResolvedValue(paymentLookup({ id: 'pay_9', order_id: 'order_rzp_9', amount: 29900 }));
     stubCloud((url, init) => {
-      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) };
       if (url.includes('store_orders')) {
         return {
           ok: true,
@@ -493,7 +655,7 @@ describe('POST /razorpay/verify — order server par paid karta hai', () => {
   it('kam paisa de kar mehngi book nahi khulti (amount_mismatch, koi PATCH nahi)', async () => {
     razorpay.mockResolvedValue(paymentLookup({ order_id: 'order_rzp_1', amount: 100 }));
     const calls = stubCloud((url, init) => {
-      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) };
       if (url.includes('store_orders')) {
         return {
           ok: true,
@@ -528,7 +690,7 @@ describe('POST /razorpay/verify — order server par paid karta hai', () => {
   it('poori keemat par order paid hota hai', async () => {
     razorpay.mockResolvedValue(paymentLookup({ order_id: 'order_rzp_1', amount: 29900 }));
     const calls = stubCloud((url, init) => {
-      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) };
       if (url.includes('store_orders')) {
         return {
           ok: true,
@@ -685,7 +847,7 @@ describe('POST /store/orders/upi-webhook — free direct-UPI auto-confirm', () =
 
   it('sahi secret + note match: order paid ho jata hai', async () => {
     const calls = stubCloud((url, init) => {
-      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) };
       if (url.includes('gateway_order_id=eq.SC-req_1')) {
         return {
           ok: true,
@@ -716,7 +878,7 @@ describe('POST /store/orders/upi-webhook — free direct-UPI auto-confirm', () =
 
   it('note na mile to amount se fallback match hota hai', async () => {
     const calls = stubCloud((url, init) => {
-      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) };
       if (url.includes('gateway_order_id=eq.')) return { ok: true, status: 200, json: async () => [] };
       if (url.includes('amount_paise=eq.29900')) {
         return {
@@ -773,6 +935,106 @@ describe('POST /store/orders/upi-webhook — free direct-UPI auto-confirm', () =
       expect(res.body.error).toBe('invalid_amount');
     } finally {
       server.close();
+    }
+  });
+
+  // SECURITY — isi amount ke 2+ pending order me se koi ek guess karna
+  // khatarnak hai (kisi aur ke order ka paisa "chura" sakta tha). Isliye ab
+  // ambiguous match par seedha reject hota hai, koi order chhua nahi jata.
+  it('isi amount ke 2+ pending order milein to ambiguous_match (409), koi PATCH nahi', async () => {
+    const calls = stubCloud((url) => {
+      if (url.includes('amount_paise=eq.29900')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [
+            { id: 'ord-a', amount_paise: 29900, created_at: '2026-09-29T00:00:00Z' },
+            { id: 'ord-b', amount_paise: 29900, created_at: '2026-09-29T01:00:00Z' },
+          ],
+        };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startForWebhook(WEBHOOK_SECRET);
+    try {
+      const res = await postWithSecret(
+        `${base}/store/orders/upi-webhook`,
+        { amountPaise: 29900 },
+        WEBHOOK_SECRET,
+      );
+      expect(res.status).toBe(409);
+      expect(res.body.error).toBe('ambiguous_match');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  // SECURITY — note match milne ke baad bhi order ka ASLI amount webhook ke
+  // report kiye amount se milna chahiye. Warna koi apna guess kiya hua note
+  // bhej kar, ₹1 pay karke, kisi mehenge order ko poora 'paid' marwa sakta
+  // tha (pehle ye check sirf fallback path par tha, note-match par nahi).
+  it('note match ho par order ka asli amount alag ho to amount_mismatch (409), koi PATCH nahi', async () => {
+    const calls = stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) };
+      if (url.includes('gateway_order_id=eq.SC-req_1')) {
+        return {
+          ok: true,
+          status: 200,
+          // Order asal me ₹499 ka hai, lekin webhook sirf ₹1 (100 paise) report kar raha hai.
+          json: async () => [{ id: 'ord-expensive', amount_paise: 49900, created_at: '2026-09-29T00:00:00Z' }],
+        };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startForWebhook(WEBHOOK_SECRET);
+    try {
+      const res = await postWithSecret(
+        `${base}/store/orders/upi-webhook`,
+        { amountPaise: 100, note: 'SC-req_1' },
+        WEBHOOK_SECRET,
+      );
+      expect(res.status).toBe(409);
+      expect(res.body.error).toBe('amount_mismatch');
+      expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  // RACE — do webhook calls (jaise automation retry) usi order ko do baar na
+  // process karein: PATCH filter (status=in.(pending,created)) doosri baar
+  // 0 rows deta hai (order pehle hi 'paid' hai), lekin route usse "already
+  // paid" recognise kar ke idempotent 200 deta hai, error nahi.
+  it('order pehle hi paid ho chuka ho (race) to bhi idempotent 200', async () => {
+    stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 200, json: async () => ([]) }; // CAS filter matched 0 rows
+      if (url.includes('gateway_order_id=eq.SC-req_1')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{ id: 'ord-upi-1', amount_paise: 49900, created_at: '2026-09-29T00:00:00Z' }],
+        };
+      }
+      if (url.includes('select=status')) {
+        return { ok: true, status: 200, json: async () => [{ status: 'paid' }] };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startForWebhook(WEBHOOK_SECRET);
+    try {
+      const res = await postWithSecret(
+        `${base}/store/orders/upi-webhook`,
+        { amountPaise: 49900, note: 'SC-req_1' },
+        WEBHOOK_SECRET,
+      );
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe('paid');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
     }
   });
 });
@@ -840,7 +1102,7 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
   describe('refund', () => {
     it('seller apne paid order ka manual refund kar sakta hai', async () => {
       const calls = stubCloud((_url, init) =>
-        init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ({}) } : orderRow({}),
+        init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({}),
       );
       const { server, base } = await startAs('tea-1');
       try {
@@ -857,7 +1119,7 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
 
     it('dusre ki book ka order refund nahi hota (403)', async () => {
       stubCloud((_url, init) =>
-        init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ({}) } : orderRow({}),
+        init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({}),
       );
       const { server, base } = await startAs('someone-else');
       try {
@@ -871,7 +1133,7 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
 
     it('pending order refund nahi hota (sirf paid ho sakta hai)', async () => {
       stubCloud((_url, init) =>
-        init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ({}) } : orderRow({ status: 'pending' }),
+        init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({ status: 'pending' }),
       );
       const { server, base } = await startAs('tea-1');
       try {
@@ -886,7 +1148,7 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
 
     it('dobara refund call karna idempotent hai (already refunded)', async () => {
       stubCloud((_url, init) =>
-        init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ({}) } : orderRow({ status: 'refunded' }),
+        init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({ status: 'refunded' }),
       );
       const { server, base } = await startAs('tea-1');
       try {
@@ -898,12 +1160,123 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
         vi.unstubAllGlobals();
       }
     });
+
+    // RACE — parallel double-click / do alag requests ek saath refund maarein:
+    // claim CAS (status paid -> refunded) doosri baar 0 rows deta hai, order
+    // pehle hi 'refunded' hai to idempotent 200 (Razorpay ko DOUBLE refund
+    // call kabhi nahi jaata — sirf jeetne wala hi gateway ko call karta hai).
+    it('claim CAS race ho jaaye (order pehle hi refunded) to bhi idempotent 200', async () => {
+      const calls = stubCloud((url, init) => {
+        if (init?.method === 'PATCH') return { ok: true, status: 200, json: async () => ([]) }; // claim lost the race
+        if (url.includes('select=status')) return { ok: true, status: 200, json: async () => [{ status: 'refunded' }] };
+        return orderRow({});
+      });
+      const { server, base } = await startAs('tea-1');
+      try {
+        const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
+        expect(res.status).toBe(200);
+        expect(res.body.status).toBe('refunded');
+        // Razorpay refund API kabhi call nahi hua (gateway 'manual' hai is fixture me,
+        // aur beech me bhi koi upstream Razorpay call nahi hona chahiye).
+        expect(calls.filter((c) => c.url.includes('razorpay.com')).length).toBe(0);
+      } finally {
+        server.close();
+        vi.unstubAllGlobals();
+      }
+    });
+
+    // SECURITY (double-charge) — claim jeetne ke baad Razorpay ka refund call
+    // FAIL ho (gateway down/declined): order 'refunded' hi nahi rehna chahiye
+    // (buyer ka asli paisa wapas hi nahi gaya) — compensate karke wapas 'paid'
+    // par le aana chahiye, taaki seller dobara try kar sake.
+    describe('razorpay refund + compensate', () => {
+      const startWithRazorpay = (callerId: string, fetchImpl: typeof fetch) =>
+        new Promise<{ server: http.Server; base: string }>((resolve) => {
+          const app = express();
+          app.use(express.json());
+          app.use(
+            '/api/payments',
+            createPaymentRouter({
+              requireAuth: (req: any, _res: any, next: () => void) => {
+                req.user = { id: callerId };
+                next();
+              },
+              limiter: noopLimiter,
+              env: (n) =>
+                n === 'RAZORPAY_KEY_ID'
+                  ? KEY_ID
+                  : n === 'RAZORPAY_KEY_SECRET'
+                    ? KEY_SECRET
+                    : n === 'SUPABASE_URL'
+                      ? 'https://db.example'
+                      : n === 'SUPABASE_SERVICE_ROLE_KEY'
+                        ? 'svc_key'
+                        : '',
+              fetchImpl,
+            }),
+          );
+          const server = app.listen(0, '127.0.0.1', () => {
+            const addr = server.address() as { port: number };
+            resolve({ server, base: `http://127.0.0.1:${addr.port}/api/payments` });
+          });
+        });
+
+      it('Razorpay refund declined hone par order compensate ho kar wapas "paid" ho jata hai', async () => {
+        // DB (store_orders) global `fetch` se hoti hai; Razorpay upstream call
+        // `httpFetch` (injected fetchImpl) se — bilkul waise hi jaise asli
+        // route dono ke liye alag rasta istemal karta hai.
+        const razorpay = vi.fn().mockResolvedValue({
+          ok: false,
+          status: 502,
+          json: async () => ({ error: { description: 'Gateway declined the refund' } }),
+        } as unknown as Response);
+        const calls = stubCloud((_url, init) =>
+          init?.method === 'PATCH'
+            ? { ok: true, status: 200, json: async () => ([{ id: 'o1', status: 'ok' }]) } // claim + compensate, dono "matched"
+            : orderRow({ gateway: 'razorpay', gateway_payment_id: 'pay_123', amount_paise: 29900 }),
+        );
+        const { server, base } = await startWithRazorpay('tea-1', razorpay as unknown as typeof fetch);
+        try {
+          const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
+          expect(res.status).toBe(502);
+          expect(res.body.error).toBe('refund_failed');
+          expect(razorpay).toHaveBeenCalledTimes(1); // sirf ek hi baar gateway ko call hua
+          const patches = calls.filter((c) => c.method === 'PATCH');
+          // Claim (-> refunded) aur compensate (-> paid) dono chalne chahiye.
+          expect(patches.length).toBe(2);
+          expect(JSON.parse(String(patches[0].body)).status).toBe('refunded');
+          expect(JSON.parse(String(patches[1].body)).status).toBe('paid');
+        } finally {
+          server.close();
+          vi.unstubAllGlobals();
+        }
+      });
+
+      it('amount_paise <= 0 (free item) ho to Razorpay ko call hi nahi kiya jaata', async () => {
+        const razorpay = vi.fn();
+        stubCloud((_url, init) =>
+          init?.method === 'PATCH'
+            ? { ok: true, status: 200, json: async () => ([{ id: 'o1', status: 'ok' }]) }
+            : orderRow({ gateway: 'razorpay', gateway_payment_id: 'pay_123', amount_paise: 0 }),
+        );
+        const { server, base } = await startWithRazorpay('tea-1', razorpay as unknown as typeof fetch);
+        try {
+          const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
+          expect(res.status).toBe(200);
+          expect(res.body.status).toBe('refunded');
+          expect(razorpay).not.toHaveBeenCalled();
+        } finally {
+          server.close();
+          vi.unstubAllGlobals();
+        }
+      });
+    });
   });
 
   describe('support', () => {
     it('buyer apna complaint raise kar sakta hai', async () => {
       const calls = stubCloud((url, init) => {
-        if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ({}) };
+        if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) };
         if (url.includes('store_orders?id=eq.o1&select=id,buyer_id')) {
           return { ok: true, status: 200, json: async () => [{ id: 'o1', buyer_id: 'stu-1' }] };
         }
@@ -943,7 +1316,7 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
 
     it('seller complaint resolve kar sakta hai', async () => {
       const calls = stubCloud((_url, init) =>
-        init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ({}) } : orderRow({ support_status: 'open' }),
+        init?.method === 'PATCH' ? { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) } : orderRow({ support_status: 'open' }),
       );
       const { server, base } = await startAs('tea-1');
       try {
@@ -966,7 +1339,7 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
     it('bahut purana pending order buyer khud expire kar sakta hai', async () => {
       const calls = stubCloud((_url, init) =>
         init?.method === 'PATCH'
-          ? { ok: true, status: 204, json: async () => ({}) }
+          ? { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) }
           : orderRow({ status: 'pending', created_at: '2000-01-01T00:00:00Z' }),
       );
       const { server, base } = await startAs('stu-1');
@@ -984,7 +1357,7 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
     it('abhi purana nahi hua order expire nahi hota', async () => {
       stubCloud((_url, init) =>
         init?.method === 'PATCH'
-          ? { ok: true, status: 204, json: async () => ({}) }
+          ? { ok: true, status: 204, json: async () => ([{ id: 'o1', status: 'ok' }]) }
           : orderRow({ status: 'pending', created_at: new Date().toISOString() }),
       );
       const { server, base } = await startAs('stu-1');

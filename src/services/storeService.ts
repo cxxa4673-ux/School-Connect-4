@@ -36,8 +36,26 @@ const reviewKey = (uid: string) => `sc_store_reviews_v1_${uid}`;
 const ALL_REVIEWS_KEY = 'sc_store_reviews_v1_all';
 const payoutKey = (uid: string) => `sc_store_payouts_v1_${uid}`;
 
-const newId = (prefix: string): string =>
-  `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+/**
+ * Order/review/payout id — inme se ek ('req_...') seedha UPI payment ke
+ * 'note'/reference tak jaata hai (`src/services/payments/adapters/upi.ts`
+ * ka `noteFor`), jise seller ka phone-automation webhook wapas padh kar
+ * "yahi order paid hua" decide karta hai. Isliye ye id guessable NAHI honi
+ * chahiye — pehle sirf `Math.random()` (non-cryptographic, predictable)
+ * + public timestamp istemal hota tha, jisse kisi aur ka pending order ka
+ * note guess/brute-force karna easier tha. `crypto.randomUUID()` (har modern
+ * browser me hai) se cryptographically strong id milti hai.
+ */
+const newId = (prefix: string): string => {
+  const c = (globalThis as { crypto?: Crypto }).crypto;
+  if (c && typeof c.randomUUID === 'function') {
+    return `${prefix}_${c.randomUUID().replace(/-/g, '')}`;
+  }
+  // Bahut purana browser jahan Web Crypto na ho — kai random chunks jod kar
+  // entropy badhayi, akele ek `Math.random()` jitni predictable nahi.
+  const rand = () => Math.random().toString(36).slice(2, 10);
+  return `${prefix}_${Date.now().toString(36)}${rand()}${rand()}${rand()}`;
+};
 
 const readCache = <T>(key: string, uid: string): T[] => {
   try {
