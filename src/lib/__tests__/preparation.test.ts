@@ -72,25 +72,17 @@ describe("preparation activity", () => {
       dailyActivity([event, event], [attempt], activityDay(at), "JEE Main"),
     ).toEqual({ questions: 2, tests: 1 });
   });
-  it("isolates exam and local day and excludes sample attempts", () => {
+  it("isolates exam and local day", () => {
     expect(
-      dailyActivity(
-        [event],
-        [{ ...attempt, isSample: true }],
-        activityDay(at),
-        "NEET UG",
-      ),
+      dailyActivity([event], [attempt], activityDay(at), "NEET UG"),
     ).toEqual({ questions: 0, tests: 0 });
     expect(
       dailyActivity([event], [attempt], "2020-01-01", "JEE Main").questions,
     ).toBe(0);
   });
-  it("excludes other users and sample scorecards", () => {
+  it("excludes other users' attempts", () => {
     expect(
-      ownAttempts(
-        [attempt, { ...attempt, userId: "u2" }, { ...attempt, isSample: true }],
-        "u1",
-      ),
+      ownAttempts([attempt, { ...attempt, userId: "u2" }], "u1"),
     ).toHaveLength(1);
   });
   it("uses the latest answered verdict, not an unattempted verdict", () => {

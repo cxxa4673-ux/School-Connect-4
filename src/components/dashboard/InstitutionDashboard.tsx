@@ -6,8 +6,6 @@ import { PublicProfilePanel } from './PublicProfilePanel';
 import { JoinRequestsPanel } from './JoinRequestsPanel';
 import { validateLinkedId } from '../../lib/validate';
 import { seesClassroomTests } from '../../lib/trackRules';
-import { STUDENT_PARENT_DIRECTORY, CLASSMATE_DIRECTORY } from '../../data/mockData';
-import { isDemoUser } from '../../lib/userScope';
 import { avatarSrc } from '../../lib/avatar';
 import { ExamClassManager } from '../admin/ExamClassManager';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
@@ -460,18 +458,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     }
   }, [initialTab]);
 
-  // Known student IDs used to validate an enroll request.
-  //
-  // This is the seeded demo directory, and `validateLinkedId` treats a non-empty
-  // `directory` as an allow-list. Passing it for a real institution meant every
-  // genuine student ID was rejected with "This ID does not exist", so a real
-  // admin could never enrol anyone. Only demo sessions use the allow-list.
-  const knownStudentIds = isDemoUser(currentUser)
-    ? [
-        ...CLASSMATE_DIRECTORY.map((c) => c.schoolConnectId),
-        ...STUDENT_PARENT_DIRECTORY.map((s) => s.studentSchoolConnectId),
-      ]
-    : [];
+  // `validateLinkedId` treats a non-empty `directory` as an ALLOW-LIST, so it
+  // stays empty: the real check is the account lookup in `enrollStudentById`.
+  // Anything else rejects genuine student IDs with "This ID does not exist".
+  const knownStudentIds: string[] = [];
 
   const handleEnrollStudent = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -493,52 +483,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     }
   };
 
-  // Demo-only showcase rows (real admins never see these).
-  const sampleEnrolledStudents = [
-    { id: 'SC-STU-4821', name: 'Aarav Sharma', batch: 'JEE 2026 Pinnacle Alpha', accuracy: '80%', testsTaken: 12, lastActive: 'Today', status: 'Active' },
-    { id: 'SC-STU-1092', name: 'Ishaan Verma', batch: 'JEE 2026 Pinnacle Alpha', accuracy: '84%', testsTaken: 9, lastActive: 'Yesterday', status: 'Active' },
-    { id: 'SC-STU-3321', name: 'Pooja Iyer', batch: 'NEET 2026 Target AIIMS', accuracy: '88%', testsTaken: 15, lastActive: 'Today', status: 'Active' },
-    { id: 'SC-STU-7789', name: 'Rohan Mehra', batch: 'CBSE 12th Board Crash', accuracy: '76%', testsTaken: 6, lastActive: '2 days ago', status: 'Active' },
-  ];
-
-  const facultyProfiles = [
-    {
-      id: 'SC-TCH-3120',
-      name: 'Dr. Vandana Rao',
-      subject: 'Physics (JEE Advanced / NEET)',
-      qualifications: 'Ph.D. Physics (IIT Delhi)',
-      experience: '14+ Years',
-      rating: 4.9,
-      reviews: 184,
-      avatar: '',
-      specialty: 'Optics, Electrodynamics & Modern Physics',
-    },
-    {
-      id: 'SC-TCH-4412',
-      name: 'Prof. Alok Mukherjee',
-      subject: 'Organic & Inorganic Chemistry',
-      qualifications: 'M.Sc. Chemistry (BITS Pilani)',
-      experience: '11+ Years',
-      rating: 4.8,
-      reviews: 142,
-      avatar: '',
-      specialty: 'Reaction Mechanisms & Coordination Compounds',
-    },
-    {
-      id: 'SC-TCH-8819',
-      name: 'Er. Sandeep Gulati',
-      subject: 'Mathematics (Calculus & Algebra)',
-      qualifications: 'B.Tech (IIT Bombay)',
-      experience: '16+ Years',
-      rating: 4.95,
-      reviews: 230,
-      avatar: '',
-      specialty: 'Calculus, Definite Integrals & 3D Geometry',
-    },
-  ];
-
-  // Real roster rows come from actual enrollments (this admin's own data);
-  // the seeded showcase students are dev/demo-only content on top.
+  // Real roster rows come from actual enrollments — this admin's own data.
   const realEnrollments = (institution.enrolledStudents || []).map((r) => {
     // Stats come from recorded attempts only — no attendance is tracked yet,
     // so the column shows last test activity instead of a fabricated %.
@@ -572,28 +517,13 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       canRemove: true,
     };
   });
-  const visibleStudents = [
-    ...realEnrollments,
-    ...(isDemoUser(currentUser)
-      ? sampleEnrolledStudents.map((s) => ({
-          ...s,
-          batchId: '',
-          canRemove: false,
-          accuracyValue: Number.parseInt(String(s.accuracy), 10) || null,
-          status: 'Showcase',
-          enrolledTs: '',
-          testsValue: typeof s.testsTaken === 'number' ? s.testsTaken : null,
-          lastActiveTs: '',
-        }))
-      : []),
-  ];
+  const visibleStudents = realEnrollments;
 
   // Search + paging over the roster (a real institution can have thousands of
   // rows; rendering them all in one table made the tab unusable).
   const query = studentQuery.trim().toLowerCase();
   const filteredStudents = visibleStudents.filter((s) => {
-    // Batch filter comes from the batch card's "Roster" button (M7). Real rows
-    // carry `batchId`; the seeded showcase rows only know the batch name.
+    // Batch filter comes from the batch card's "Roster" button (M7).
     if (rosterBatchFilter) {
       const batchName =
         institution.batches.find((b) => b.id === rosterBatchFilter)?.name || '';
@@ -652,14 +582,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   /**
    * The count a batch card should show. `batch.studentCount` is maintained by
    * hand and drifts the moment a roster row is written any other way, so the
-   * real roster wins; only the demo seed (which has no roster rows) keeps its
-   * showcase number.
+   * real roster always wins.
    */
-  const displayBatchCount = (batch: (typeof institution.batches)[number]): number => {
-    const derived = batchStudentCount(batch.id);
-    if (isDemoUser(currentUser)) return derived > 0 ? derived : batch.studentCount || 0;
-    return derived;
-  };
+  const displayBatchCount = (batch: (typeof institution.batches)[number]): number =>
+    batchStudentCount(batch.id);
 
   /** Batches a test is currently assigned to. */
   const batchesForTest = (testId: string) =>
@@ -671,11 +597,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const rosterCodes = new Set(
     (institution.enrolledStudents || []).map((r) => (r.studentId || '').toUpperCase())
   );
-  const campusAttempts = (testAttempts || []).filter((a) => {
-    // Demo sessions have no verified roster, so their seeded attempts stand in.
-    if (isDemoUser(currentUser)) return true;
-    return rosterCodes.has((a.userSchoolConnectId || '').toUpperCase());
-  });
+  const campusAttempts = (testAttempts || []).filter((a) =>
+    rosterCodes.has((a.userSchoolConnectId || '').toUpperCase())
+  );
   const attemptedQ = campusAttempts.reduce((s, a) => s + (a.attemptedQuestions || 0), 0);
   const correctQ = campusAttempts.reduce((s, a) => s + (a.correctAnswers || 0), 0);
   const campusAccuracy = attemptedQ > 0 ? `${Math.round((correctQ / attemptedQ) * 100)}%` : '—';
@@ -719,11 +643,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     },
     { label: 'Campus Accuracy', value: campusAccuracy, hint: 'correct / attempted' },
   ];
-  // Headline count: demo keeps the seeded 480-student showcase; real admins
-  // see their true roster size instead of a fake baseline.
-  const rosterCount = isDemoUser(currentUser) ? institution.totalStudents : realEnrollments.length;
-  // Real faculty rows come from actual onboarding (this admin's own data); the
-  // seeded showcase profiles are dev/demo-only content on top.
+  // Headline count is the true roster size, never a baseline figure.
+  const rosterCount = realEnrollments.length;
+  // Faculty rows come from actual onboarding — this admin's own data.
   const realFaculty = (institution.enrolledTeachers || []).map((r) => ({
     id: r.teacherId,
     name: r.teacherName,
@@ -738,24 +660,14 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     specialty: `Onboarded ${new Date(r.addedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`,
     isReal: true,
   }));
-  const visibleFaculty = [
-    ...realFaculty,
-    ...(isDemoUser(currentUser) ? facultyProfiles.map((f) => ({ ...f, isReal: false })) : []),
-  ];
+  const visibleFaculty = realFaculty;
 
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* WHY DATA SHOWS EVEN WITHOUT UPLOAD - Explainer for Institution Admin */}
-      {isDemoUser(currentUser) ? (
-        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex gap-2 text-xs">
-          <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
-          <div className="text-[11px] text-amber-200 leading-relaxed">
-            <b>Showcase account hai:</b> Is account me 480 students, 24 teachers ka sample data pehle se dikh raha hai — ye sirf dikhane ke liye hai, aapne upload nahi kiya. Real account banayein to shuruaat me 0 students dikhenge, aur aap jo add karoge wahi dikhega.
-          </div>
-        </div>
-      ) : realEnrollments.length === 0 && institution.batches.length === 0 ? (
+      {realEnrollments.length === 0 && institution.batches.length === 0 ? (
         <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 flex gap-2 text-xs">
           <AlertCircle className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
           <div className="text-[11px] text-blue-200 leading-relaxed">
@@ -983,7 +895,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
         </div>
       )}
 
-      {/* Tabs: Overview | Batches | Students | Faculty Showcase | CBT Exams */}
+      {/* Tabs: Overview | Batches | Students | Faculty | CBT Exams */}
       <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto">
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
@@ -1012,7 +924,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
           onClick={() => setActiveTab('faculty')}
           className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'faculty' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
-          Showcase Faculty ({visibleFaculty.length})
+          Faculty ({visibleFaculty.length})
         </AnimatedButton>
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
@@ -1816,7 +1728,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
         </div>
       )}
 
-      {/* Tab 3: Faculty Showcase */}
+      {/* Tab 3: Faculty */}
       {/* ✨ Animation: faculty cards stagger in + lift on hover */}
       {activeTab === 'faculty' && (
         <div className="space-y-4">
@@ -1907,8 +1819,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               </p>
 
               <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
-                {fac.isReal ? (
-                  <div className="flex items-center gap-2 w-full justify-between">
+                <div className="flex items-center gap-2 w-full justify-between">
                     <button
                       onClick={() =>
                         void runPeopleAction(
@@ -1934,19 +1845,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     >
                       Remove
                     </button>
-                  </div>
-                ) : (
-                  <>
-                    <div className="flex items-center gap-1 text-amber-400 font-bold">
-                      <Star className="w-3.5 h-3.5 fill-amber-400" />
-                      <span>{fac.rating}</span>
-                      <span className="text-[10px] text-slate-400 font-normal">({fac.reviews} reviews)</span>
-                    </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">
-                      Showcase Faculty
-                    </span>
-                  </>
-                )}
+                </div>
               </div>
             </AnimatedCard>
             </StaggerItem>

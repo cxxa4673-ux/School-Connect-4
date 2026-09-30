@@ -149,7 +149,7 @@ export function deriveWeakTopics(input: WeakTopicInput): WeakTopic[] {
   };
 
   const rows = (Array.isArray(input.attempts) ? input.attempts : [])
-    .filter((a) => a && typeof a === 'object' && !(a as { isSample?: boolean }).isSample)
+    .filter((a) => a && typeof a === 'object')
     .filter((a) => !input.userId || a.userId === input.userId)
     .sort((a, b) => stamp(b) - stamp(a))
     .slice(0, recent);

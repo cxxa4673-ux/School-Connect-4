@@ -44,14 +44,42 @@ vi.mock('../../services/aiService', async (importOriginal) => {
 let clockOffset = 0;
 const realNow = Date.now;
 
-beforeEach(() => {
+/**
+ * The signed-in account these tests run as.
+ *
+ * The suite used to run as the seeded demo student (`sc_dev_demo` + the
+ * bundled `user_stu_1` profile with starter cards and starter maps). Nothing
+ * is bundled any more, so each test creates a REAL local account first — which
+ * is also the honest setup: every id and storage key below is derived from it.
+ */
+let uid = '';
+
+beforeEach(async () => {
   localStorage.clear();
   sessionStorage.clear();
-  sessionStorage.setItem('sc_dev_demo', '1');
   cleanup();
   clockOffset = 0;
+
+  const auth = await import('../../services/authService');
+  const email = `study.store.${realNow()}@local.test`;
+  const res = await auth.signup({
+    email,
+    password: 'Str0ng!passw0rd',
+    name: 'Study Student',
+    role: 'student',
+    accountType: 'independent',
+    targetExam: 'JEE Main',
+  });
+  await auth.verifyEmailOtp(email, res.devOtp as string);
+  uid = auth.restoreLocalSession()?.id || '';
+  expect(uid).toBeTruthy();
+
   vi.spyOn(Date, 'now').mockImplementation(() => realNow() + clockOffset);
 });
+
+/** Per-account localStorage key: every collection is scoped to its owner. */
+const stored = <T,>(key: string): T[] =>
+  JSON.parse(localStorage.getItem(`sc_${key}_${uid}`) || '[]') as T[];
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -91,6 +119,14 @@ const Harness = () => {
       <span data-testid="branch-label">{firstBranch?.label || ''}</span>
       <span data-testid="branch-name">{firstBranch?.name || ''}</span>
       <button onClick={() => { const c = s.addFlashcard({ front: 'F', back: 'B', deck: 'Probe' }); document.title = c ? `ok:${c.id}` : 'null'; }}>add</button>
+      <button
+        onClick={() => {
+          const map = s.createMindMap({ title: 'Probe Map', subject: 'Physics', rootLabel: 'Probe Root' });
+          s.addMindMapNode(map.id, 'root', 'Probe Branch');
+        }}
+      >
+        seed map
+      </button>
       <button onClick={() => s.resetScheduling('Probe')}>reset probe</button>
       <button
         onClick={() => {
@@ -211,7 +247,7 @@ describe('study store return contract', () => {
     await waitFor(() => expect(document.title).toBe('2/0:0/2'));
     expect(Number(screen.getByTestId('cards').textContent)).toBe(before + 2);
     const ids = screen.getByTestId('library-ids').textContent!.split(',');
-    expect(ids).toEqual(['fc_lib_user_stu_1_lib_phy-ray-optics_f0', 'fc_lib_user_stu_1_lib_phy-ray-optics_n0']);
+    expect(ids).toEqual([`fc_lib_${uid}_lib_phy-ray-optics_f0`, `fc_lib_${uid}_lib_phy-ray-optics_n0`]);
     // A second click must not add anything (StrictMode double-invocation included).
     document.title = '';
     click('import library');
@@ -219,16 +255,24 @@ describe('study store return contract', () => {
     expect(Number(screen.getByTestId('cards').textContent)).toBe(before + 2);
   });
 
-  it('scopes starter flashcard primary keys to their owner', async () => {
+  it('a brand-new account owns no flashcards and no mind maps', async () => {
+    // The app used to hand every new account six starter cards and two starter
+    // maps. A student's Revise screen must show only what the student made.
     await mount();
-    expect(screen.getByTestId('first-card-id').textContent).toMatch(/^fc_starter_user_stu_1_\d+$/);
+    expect(screen.getByTestId('cards').textContent).toBe('0');
+    expect(screen.getByTestId('maps').textContent).toBe('0');
+    expect(screen.getByTestId('first-card-id').textContent).toBe('');
+  });
 
-    const persisted = JSON.parse(localStorage.getItem('sc_flashcards') || '[]') as Array<{
-      id: string;
-      userId: string;
-    }>;
-    expect(persisted.length).toBeGreaterThan(0);
-    expect(persisted.every((card) => card.id.startsWith(`fc_starter_${card.userId}_`))).toBe(true);
+  it('every card a student creates is stored under that student\'s own key', async () => {
+    await mount();
+    click('add');
+
+    const persisted = stored<{ id: string; userId: string }>('flashcards');
+    expect(persisted.length).toBe(1);
+    expect(persisted.every((card) => card.userId === uid)).toBe(true);
+    // Nothing is written to the old device-wide key any more.
+    expect(localStorage.getItem('sc_flashcards')).toBeNull();
   });
 
   it('addFlashcard hands back the card it saved', async () => {
@@ -249,19 +293,18 @@ describe('study store return contract', () => {
 
     expect(screen.getByTestId('probe-due').textContent).toBe('0');
     expect(screen.getByTestId('other-due').textContent).toBe(otherBefore);
-    const persisted = JSON.parse(localStorage.getItem('sc_flashcards') || '[]') as Array<{ deck: string; dueAt: string }>;
+    const persisted = stored<{ deck: string; dueAt: string }>('flashcards');
     expect(persisted.find((c) => c.deck === 'Probe')?.dueAt).toBeTruthy();
   });
 
   it('persists edited mind-map branch details across a provider remount', async () => {
     const mounted = await mount();
+    click('seed map');
     click('save map note');
     expect(screen.getByTestId('branch-note').textContent).toBe('Persisted branch detail');
 
     await waitFor(() => {
-      const saved = JSON.parse(localStorage.getItem('sc_mindMaps') || '[]') as Array<{
-        nodes: Array<{ note?: string }>;
-      }>;
+      const saved = stored<{ nodes: Array<{ note?: string }> }>('mindMaps');
       expect(saved.some((map) => map.nodes.some((node) => node.note === 'Persisted branch detail'))).toBe(true);
     });
 
@@ -272,14 +315,13 @@ describe('study store return contract', () => {
 
   it('persists renamed branch/name and node label across save and remount', async () => {
     const mounted = await mount();
+    click('seed map');
     click('rename branch');
     expect(screen.getByTestId('branch-label').textContent).toBe('Renamed Branch Label');
     expect(screen.getByTestId('branch-name').textContent).toBe('Renamed Branch Label');
 
     await waitFor(() => {
-      const saved = JSON.parse(localStorage.getItem('sc_mindMaps') || '[]') as Array<{
-        nodes: Array<{ label?: string; name?: string }>;
-      }>;
+      const saved = stored<{ nodes: Array<{ label?: string; name?: string }> }>('mindMaps');
       expect(
         saved.some((map) =>
           map.nodes.some((node) => node.label === 'Renamed Branch Label' && node.name === 'Renamed Branch Label')
@@ -381,6 +423,7 @@ describe('study store return contract', () => {
 
   it('a review schedules, and one undo rolls exactly that review back', async () => {
     await mount();
+    click('add');
     expect(screen.getByTestId('reps').textContent).toBe('0');
 
     click('review');

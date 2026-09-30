@@ -10,13 +10,12 @@ import { displayError } from '../../lib/userFacingError';
 import { AddClassmateModal } from './AddClassmateModal';
 import { AddTeacherModal } from './AddTeacherModal';
 import { AddParentModal } from './AddParentModal';
-import {
-  TEACHER_CLASSES,
+import type {
   TeacherClassItem,
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
-} from '../../data/mockData';
-import { filterScopedChannels, isDemoUser } from '../../lib/userScope';
+} from '../../types';
+import { filterScopedChannels } from '../../lib/userScope';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
@@ -342,12 +341,10 @@ export const DoubtChatSystem: React.FC = () => {
     setHasNewMessages(false);
   };
 
-  // TEACHER_CLASSES is seeded demo content ("Class 12-A JEE Alpha", 45 students).
-  // A real teacher has their own batches, so the demo list must not be offered.
-  const teacherClasses = useMemo(
-    () => (isDemoUser(currentUser) ? TEACHER_CLASSES : []),
-    [currentUser]
-  );
+  // A teacher's batches come from their institution, never from a bundled
+  // list. Empty until the roster is wired up, and every consumer below has to
+  // handle that instead of falling back to an invented batch.
+  const teacherClasses = useMemo<TeacherClassItem[]>(() => [], []);
 
   // Find currently active class details for teacher. Null when a real teacher has
   // no batch assigned yet — callers must handle that instead of reading `.name`.
@@ -390,9 +387,9 @@ export const DoubtChatSystem: React.FC = () => {
       } else if (currentUser.role === 'teacher') {
         // Teachers see: parents, students, and class groups for their assigned/selected class
         const matchesClass =
-          // Real teachers do not use the seeded TEACHER_CLASSES picker. Their
-          // server-returned memberships are already the assignment boundary, so
-          // a hardcoded `class_12_a` must not hide an existing B/C/11 group.
+          // With no batch picker, server-returned memberships are already the
+          // assignment boundary, so a hardcoded `class_12_a` must not hide an
+          // existing B/C/11 group.
           teacherClasses.length === 0 ||
           !ch.classId ||
           ch.classId === selectedTeacherClassId ||
@@ -2715,7 +2712,6 @@ export const DoubtChatSystem: React.FC = () => {
             openChatWithParentForTeacher(item);
           }}
           onAddByUniqueId={(id: string) => addParentChatByUniqueId(id)}
-          activeClassId={selectedTeacherClassId}
         />
       )}
 

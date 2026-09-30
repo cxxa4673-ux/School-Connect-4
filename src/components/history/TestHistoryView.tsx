@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { attemptKind } from '../../lib/preparation';
 import { field, secondary } from '../preparation/PrepUI';
 import { useApp } from '../../context/AppContext';
-import { ArrowRight, Eye, FlaskConical } from 'lucide-react';
-import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
+import { ArrowRight } from 'lucide-react';
 // ✨ Animation: page fade, spring buttons, lift cards, stagger list
 import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 
@@ -17,7 +16,7 @@ export const TestHistoryView: React.FC = () => {
   const [kind, setKind] = useState('All'), [exam, setExam] = useState('All'), [search, setSearch] = useState('');
   const [from, setFrom] = useState(''), [to, setTo] = useState(''), [sort, setSort] = useState('newest');
   const [page, setPage] = useState(1);
-  const own = testAttempts.filter(a => a.userId === currentUser.id && !a.isSample);
+  const own = testAttempts.filter(a => a.userId === currentUser.id);
   const filtered = own.filter(a => (kind === 'All' || attemptKind(a, tests) === kind) && (exam === 'All' || a.targetExam === exam) &&
     a.testTitle.toLowerCase().includes(search.toLowerCase()) && (!from || new Date(a.completedAt) >= new Date(from + 'T00:00:00')) && (!to || new Date(a.completedAt) <= new Date(to + 'T23:59:59.999')))
     .sort((a,b) => sort === 'score' ? b.score-a.score : sort === 'oldest' ? a.completedAt.localeCompare(b.completedAt) : b.completedAt.localeCompare(a.completedAt));
@@ -97,22 +96,6 @@ export const TestHistoryView: React.FC = () => {
             </AnimatedButton>
           </div>
 
-          <div className="p-6 bg-slate-900 border border-purple-500/30 rounded-xl space-y-3" data-testid="sample-scorecard-card">
-            <div className="flex items-center gap-2">
-              <FlaskConical className="w-4 h-4 text-purple-300" />
-              <span className="text-[10px] uppercase tracking-wider font-bold text-purple-300">Labelled sample — not your result</span>
-            </div>
-            <h2 className="text-sm font-bold text-white">See how a completed scorecard works</h2>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Preview analytics, subject insights, targeted practice and detailed solutions. This sample is never added to your history or progress.
-            </p>
-            <AnimatedButton
-              onClick={() => viewAttemptResult(SAMPLE_SCORECARD_ATTEMPT)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-bold shadow-md"
-            >
-              <Eye className="w-4 h-4" /> Open Sample Scorecard
-            </AnimatedButton>
-          </div>
         </div>
       ) : (
         // ✨ Animation: result scorecards stagger in one-by-one (0.1s) + lift on hover

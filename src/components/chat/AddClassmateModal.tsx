@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { UserPlus, Search, Sparkles, X, ShieldCheck, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { CLASSMATE_DIRECTORY } from '../../data/mockData';
-import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode } from '../../lib/config';
 import { listLocalProfilesByRole } from '../../services/authService';
 import { findProfileDirectory, type DirectoryProfile } from '../../services/dataService';
@@ -11,10 +9,9 @@ interface AddClassmateModalProps {
   onClose: () => void;
   /**
    * FIX(M15): who is opening this. A teacher uses the exact same ID lookup to
-   * reach a STUDENT, but the copy said "classmate" and the demo directory was
-   * labelled "Apex Academy Classmates Directory" — nonsense for faculty. The
-   * underlying addPeerChatByUniqueId() now mints the right channel type per
-   * role, so only the wording has to change.
+   * reach a STUDENT, but the copy said "classmate" — nonsense for faculty. The
+   * underlying addPeerChatByUniqueId() mints the right channel type per role,
+   * so only the wording has to change.
    */
   variant?: 'classmate' | 'student';
 }
@@ -44,7 +41,6 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
   const [directoryError, setDirectoryError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
-    if (isDemoUser(currentUser)) return;
     let cancelled = false;
     setLoading(true);
     setDirectoryError(null);
@@ -63,7 +59,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
     return () => { cancelled = true; window.clearTimeout(timer); };
   }, [currentUser.id, directorySearch, retry]);
 
-  const directory = isDemoUser(currentUser) ? CLASSMATE_DIRECTORY : profiles.map((p) => ({
+  const directory = profiles.map((p) => ({
     ...p, standardClass: p.standardClass || '', batchName: p.institutionName || '',
     bio: p.institutionName || '', status: 'Offline',
   }));
