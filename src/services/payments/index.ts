@@ -1,4 +1,5 @@
 import { manualGateway } from './manualGateway';
+import { razorpayGateway } from './adapters/razorpay';
 import type { PaymentGateway } from './types';
 
 /**
@@ -36,14 +37,14 @@ export const getActiveGateway = (): PaymentGateway =>
   manualGateway;
 
 registerPaymentGateway(manualGateway);
+registerPaymentGateway(razorpayGateway);
 
 /**
- * RAZORPAY ON KARNE KE LIYE (sirf 2 line):
- *   import { razorpayGateway } from './adapters/razorpay';
- *   registerPaymentGateway(razorpayGateway);
- * Server routes (`src/server/paymentRoutes.ts`) pehle se taiyar hain — bas env
- * me RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET / VITE_RAZORPAY_KEY_ID daal do.
- * Bina keys ke wahi gateway skip ho jata hai (manual chalta rehta hai).
+ * RAZORPAY — registered above, but stays INACTIVE until env keys are set:
+ *   RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET / VITE_RAZORPAY_KEY_ID
+ * `getActiveGateway()` only picks it when `isConfigured()` is true, so
+ * until those env vars exist in Vercel (or your local .env), the store
+ * keeps using the free manual (offline/UPI) gateway automatically.
  */
 export * from './types';
 export { manualGateway };
