@@ -6,7 +6,11 @@ import { PublicProfilePanel } from './PublicProfilePanel';
 import { JoinRequestsPanel } from './JoinRequestsPanel';
 import { validateLinkedId } from '../../lib/validate';
 import { seesClassroomTests } from '../../lib/trackRules';
-import { STUDENT_PARENT_DIRECTORY, CLASSMATE_DIRECTORY } from '../../data/mockData';
+import {
+  STUDENT_PARENT_DIRECTORY,
+  CLASSMATE_DIRECTORY,
+  DEV_INSTITUTION_ACTIVITY,
+} from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
 import { avatarSrc } from '../../lib/avatar';
 import { ExamClassManager } from '../admin/ExamClassManager';
@@ -446,9 +450,28 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     (async () => {
       try {
         const rows = await fetchCollection<AuditEntry>('auditLogs');
-        if (!cancelled) setAuditLogs(rows.slice(0, 50));
+        if (!cancelled) {
+          const devFallback = import.meta.env.DEV && isDemoUser(currentUser)
+            ? DEV_INSTITUTION_ACTIVITY.map((entry) => ({
+                ...entry,
+                actorRole: entry.role,
+                afterData: { detail: entry.detail },
+              }))
+            : [];
+          setAuditLogs((rows.length > 0 ? rows : devFallback).slice(0, 50));
+        }
       } catch {
-        if (!cancelled) setAuditLogs([]);
+        if (!cancelled) {
+          setAuditLogs(
+            import.meta.env.DEV && isDemoUser(currentUser)
+              ? DEV_INSTITUTION_ACTIVITY.map((entry) => ({
+                  ...entry,
+                  actorRole: entry.role,
+                  afterData: { detail: entry.detail },
+                }))
+              : []
+          );
+        }
       } finally {
         if (!cancelled) setAuditLoading(false);
       }
@@ -577,7 +600,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const visibleStudents = [
     ...realEnrollments,
     ...(isDemoUser(currentUser)
-      ? sampleEnrolledStudents.map((s) => ({
+      ? sampleEnrolledStudents
+        .filter((sample) => !realEnrollments.some((row) => row.id === sample.id))
+        .map((s) => ({
           ...s,
           batchId: '',
           canRemove: false,
@@ -742,7 +767,11 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   }));
   const visibleFaculty = [
     ...realFaculty,
-    ...(isDemoUser(currentUser) ? facultyProfiles.map((f) => ({ ...f, isReal: false })) : []),
+    ...(isDemoUser(currentUser)
+      ? facultyProfiles
+        .filter((profile) => !realFaculty.some((row) => row.id === profile.id))
+        .map((f) => ({ ...f, isReal: false }))
+      : []),
   ];
 
   return (
@@ -754,7 +783,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
         <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex gap-2 text-xs">
           <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
           <div className="text-[11px] text-amber-200 leading-relaxed">
-            <b>Showcase account hai:</b> Is account me 480 students, 24 teachers ka sample data pehle se dikh raha hai — ye sirf dikhane ke liye hai, aapne upload nahi kiya. Real account banayein to shuruaat me 0 students dikhenge, aur aap jo add karoge wahi dikhega.
+            <b>Development mock hai:</b> Is school me {institution.totalStudents} students aur {institution.totalTeachers} teachers ka connected sample data hai — ye sirf local development me dikhta hai. Production aur real accounts hamesha apne actual data se shuru hote hain.
           </div>
         </div>
       ) : realEnrollments.length === 0 && institution.batches.length === 0 ? (
@@ -1049,6 +1078,11 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   <div className="min-w-0">
                     <span className="font-bold text-white">{entry.action || 'action'}</span>
                     <span className="text-slate-400"> on {entry.targetTable} → {entry.targetId}</span>
+                    {typeof (entry.afterData as { detail?: unknown } | undefined)?.detail === 'string' && (
+                      <p className="mt-1 text-slate-300">
+                        {(entry.afterData as { detail: string }).detail}
+                      </p>
+                    )}
                   </div>
                   <div className="text-slate-500 shrink-0 font-mono">
                     {entry.actorRole || '?'} · {entry.createdAt ? new Date(entry.createdAt).toLocaleString() : ''}

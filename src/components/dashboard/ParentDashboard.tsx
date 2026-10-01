@@ -17,6 +17,7 @@ import {
 import { motion } from 'motion/react';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { NotificationSettings } from '../settings/NotificationSettings';
+import { isDemoUser } from '../../lib/userScope';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -116,8 +117,17 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       // child they can only be that child's.
       return all.filter((a) => !a.userSchoolConnectId);
     }
-    return childMirror[linkedId]?.testAttempts || [];
-  }, [linkedId, isSupabase, testAttempts, childMirror, roster.length]);
+    const localAttempts = childMirror[linkedId]?.testAttempts || [];
+    // The four development personas are one connected school story. Their
+    // shared seed lives in mockData.ts rather than the local account registry,
+    // so the parent preview mirrors the linked demo student's seeded rows.
+    if (localAttempts.length === 0 && import.meta.env.DEV && isDemoUser(currentUser)) {
+      return (testAttempts || []).filter(
+        (a) => (a.userSchoolConnectId || '').trim().toUpperCase() === linkedId
+      );
+    }
+    return localAttempts;
+  }, [linkedId, isSupabase, testAttempts, childMirror, roster.length, currentUser]);
   const childSyllabus = useMemo(() => {
     if (!linkedId) return [];
     if (isSupabase) {
@@ -126,8 +136,15 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       );
       return rec?.chapters || [];
     }
-    return childMirror[linkedId]?.syllabus || [];
-  }, [linkedId, isSupabase, studentSyllabusRecords, childMirror]);
+    const localSyllabus = childMirror[linkedId]?.syllabus || [];
+    if (localSyllabus.length === 0 && import.meta.env.DEV && isDemoUser(currentUser)) {
+      const seeded = (studentSyllabusRecords || []).find(
+        (r) => (r.schoolConnectId || '').trim().toUpperCase() === linkedId
+      );
+      return seeded?.chapters || [];
+    }
+    return localSyllabus;
+  }, [linkedId, isSupabase, studentSyllabusRecords, childMirror, currentUser]);
   const avgAccuracy = attempts.length
     ? Math.round(attempts.reduce((s, a) => s + (a.accuracy || 0), 0) / attempts.length)
     : 0;

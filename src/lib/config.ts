@@ -398,14 +398,14 @@ export const isDemoSessionActive = (): boolean => false;
  * Whether the signed-in user may preview the OTHER role portals (student /
  * parent / teacher / institution) via the role switcher.
  *
- * Rule: only when there is no real Supabase backend. In local mode every
+ * Rule: only in a development build with no real Supabase backend. In local mode every
  * account lives on this device, so previewing another role's portal swaps in a
  * local profile and costs nothing. In Supabase mode the role comes from the
  * authenticated JWT (and RLS enforces it), so impersonating another role would
  * either break every write or fake access the account must not have — there
  * the switcher is hidden entirely, so no button exists that does nothing.
  */
-export const canSwitchRoles = (): boolean => getStorageMode() !== 'supabase';
+export const canSwitchRoles = (): boolean => import.meta.env.DEV && getStorageMode() !== 'supabase';
 
 /**
  * Remove any demo session artefacts a previous build left in this browser.
