@@ -14,6 +14,7 @@
  */
 import React from 'react';
 import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, Search, CheckCircle2, AlertCircle, Info, User, Trash } from 'lucide-react';
+import { Button } from '../ui/Button';
 import { useApp } from '../../context/AppContext';
 import {
   listPlatformQuestions,
@@ -351,7 +352,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
           <input value={filterChapter} onChange={(e) => { setFilterChapter(e.target.value); setPage(0); }} placeholder="Chapter" className={`${inputCls} text-xs`} />
           <input value={filterTopic} onChange={(e) => { setFilterTopic(e.target.value); setPage(0); }} placeholder="Topic" className={`${inputCls} text-xs`} />
           <input value={filterYear} onChange={(e) => { setFilterYear(e.target.value.replace(/\D/g, '').slice(0, 4)); setPage(0); }} placeholder="Year" inputMode="numeric" className={`${inputCls} text-xs`} />
-          <button onClick={() => { setFilterExam(''); setFilterSubject(''); setFilterChapter(''); setFilterTopic(''); setFilterYear(''); setFilterDifficulty(''); setSearch(''); setShowOnlyMine(false); setPage(0); }} className="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-700">Clear filters</button>
+          <Button size="sm" variant="secondary" onClick={() => { setFilterExam(''); setFilterSubject(''); setFilterChapter(''); setFilterTopic(''); setFilterYear(''); setFilterDifficulty(''); setSearch(''); setShowOnlyMine(false); setPage(0); }}>Clear filters</Button>
         </div>
       </div>
 
@@ -430,9 +431,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
             {page * pageSize + 1}–{Math.min((page + 1) * pageSize, total)} of {total} questions
           </p>
           <div className="flex items-center gap-2">
-            <button disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs disabled:opacity-40">Previous</button>
+            <Button size="sm" variant="secondary" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Previous</Button>
             <span className="text-xs text-slate-400">Page {page + 1} / {totalPages}</span>
-            <button disabled={page + 1 >= totalPages} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs disabled:opacity-40">Next</button>
+            <Button size="sm" variant="secondary" disabled={page + 1 >= totalPages} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>Next</Button>
           </div>
         </div>
       )}

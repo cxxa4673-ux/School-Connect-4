@@ -13,6 +13,7 @@
 import React from 'react';
 import { Play, RefreshCw, CheckCircle2, AlertCircle, Search, Info, User } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { Button } from '../ui/Button';
 import {
   listPlatformQuestions,
   publishPlatformTest,
@@ -191,7 +192,7 @@ export const AdminTestComposerPanel: React.FC = () => {
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
           <div className="flex items-center gap-2">
             <h4 className="text-xs font-bold text-slate-300">Bank se questions add karo ({selected.size} selected · {visible.length} visible)</h4>
-            {visible.length > 0 && <button onClick={() => setSelected((s) => { const next = new Set(s); const allAdded = visible.every((q) => next.has(q.id)); visible.forEach((q) => allAdded ? next.delete(q.id) : next.add(q.id)); return next; })} className="px-2 py-1 rounded-md bg-indigo-600/20 border border-indigo-500/40 text-indigo-200 text-[10px] font-bold">{visible.every((q) => selected.has(q.id)) ? 'Remove visible' : 'Add visible'}</button>}
+            {visible.length > 0 && <Button size="sm" variant="secondary" onClick={() => setSelected((s) => { const next = new Set(s); const allAdded = visible.every((q) => next.has(q.id)); visible.forEach((q) => allAdded ? next.delete(q.id) : next.add(q.id)); return next; })}>{visible.every((q) => selected.has(q.id)) ? 'Remove visible' : 'Add visible'}</Button>}
           </div>
           <div className="flex gap-2 flex-wrap">
             <div className="relative">
@@ -205,7 +206,7 @@ export const AdminTestComposerPanel: React.FC = () => {
             <button onClick={() => { setShowOnlyMine(!showOnlyMine); setPage(0); }} className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 border ${showOnlyMine ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300'}`}>
               <User className="w-3 h-3" /> {showOnlyMine ? `Mine (${myTotal})` : `All (${total})`}
             </button>
-            <button onClick={() => { setQExam(''); setQSubject(''); setQChapter(''); setQTopic(''); setQYear(''); setQDifficulty(''); setQSearch(''); setShowOnlyMine(false); setPage(0); }} className="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] text-slate-300">Clear filters</button>
+            <Button size="sm" variant="secondary" onClick={() => { setQExam(''); setQSubject(''); setQChapter(''); setQTopic(''); setQYear(''); setQDifficulty(''); setQSearch(''); setShowOnlyMine(false); setPage(0); }}>Clear filters</Button>
             <button onClick={load} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white" title="Refresh question bank">
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             </button>
@@ -249,9 +250,9 @@ export const AdminTestComposerPanel: React.FC = () => {
           <div className="flex items-center justify-between gap-2 mt-3 pt-2 border-t border-slate-800">
             <span className="text-[10px] text-slate-500">{page * pageSize + 1}–{Math.min((page + 1) * pageSize, total)} of {total}</span>
             <div className="flex items-center gap-2">
-              <button disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))} className="px-2 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[10px] disabled:opacity-40">Previous</button>
+              <Button size="sm" variant="secondary" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Previous</Button>
               <span className="text-[10px] text-slate-500">Page {page + 1} / {totalPages}</span>
-              <button disabled={page + 1 >= totalPages} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))} className="px-2 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[10px] disabled:opacity-40">Next</button>
+              <Button size="sm" variant="secondary" disabled={page + 1 >= totalPages} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>Next</Button>
             </div>
           </div>
         )}
