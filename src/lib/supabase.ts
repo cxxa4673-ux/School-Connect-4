@@ -12,6 +12,7 @@
 import { createClient, SupabaseClient, Session } from '@supabase/supabase-js';
 import { getSupabaseUrl, getSupabaseAnonKey } from './config';
 import { ChatChannel, ChatMessage } from '../types';
+import { isBrowserOnline } from './networkStatus';
 
 let client: SupabaseClient | null = null;
 /** The credentials the cached client was built with, so a runtime config
@@ -108,9 +109,13 @@ export function subscribeToChatMessages(
   onStatus?: (status: 'live' | 'connecting' | 'offline') => void
 ): () => void {
   const supabase = getSupabase();
-  if (!supabase) return () => {};
+  if (!supabase || !isBrowserOnline()) {
+    if (supabase) onStatus?.('offline');
+    return () => {};
+  }
 
   const channel = supabase.channel('chat_messages_changes');
+  let active = true;
   const handle = (
     payload: { new?: Record<string, unknown> | null },
     event: 'INSERT' | 'UPDATE'
@@ -135,10 +140,13 @@ export function subscribeToChatMessages(
   channel
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages' }, (p) => handle(p, 'INSERT'))
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'chat_messages' }, (p) => handle(p, 'UPDATE'))
-    .subscribe((status) => onStatus?.(realtimeStatusLabel(status)));
+    .subscribe((status) => {
+      if (active) onStatus?.(realtimeStatusLabel(status));
+    });
 
   return () => {
-    supabase.removeChannel(channel);
+    active = false;
+    void supabase.removeChannel(channel);
   };
 }
 
@@ -160,9 +168,13 @@ export function subscribeToNewChannels(
   onStatus?: (status: 'live' | 'connecting' | 'offline') => void
 ): () => void {
   const supabase = getSupabase();
-  if (!supabase) return () => {};
+  if (!supabase || !isBrowserOnline()) {
+    if (supabase) onStatus?.('offline');
+    return () => {};
+  }
 
   const channel = supabase.channel('chat_channels_changes');
+  let active = true;
   const handle = (payload: { new?: Record<string, unknown> | null }) => {
     if (!payload?.new) return;
     onChannel(snakeToCamelRow(payload.new as Record<string, unknown>) as unknown as ChatChannel);
@@ -170,10 +182,13 @@ export function subscribeToNewChannels(
   channel
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_channels' }, handle)
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'chat_channels' }, handle)
-    .subscribe((status) => onStatus?.(realtimeStatusLabel(status)));
+    .subscribe((status) => {
+      if (active) onStatus?.(realtimeStatusLabel(status));
+    });
 
   return () => {
-    supabase.removeChannel(channel);
+    active = false;
+    void supabase.removeChannel(channel);
   };
 }
 
@@ -201,7 +216,7 @@ export function createTypingPresence(opts: {
   onPeer: (peer: TypingPeer) => void;
 }): { publish: (channelId: string, name?: string) => void; close: () => void } | null {
   const supabase = getSupabase();
-  if (!supabase || !opts.channelId) return null;
+  if (!supabase || !opts.channelId || !isBrowserOnline()) return null;
 
   const channel = supabase.channel(`sc_typing_${opts.channelId}`, {
     config: { broadcast: { self: false } },
@@ -259,7 +274,7 @@ export function createOnlinePresence(opts: {
   onSync: (onlineUserIds: string[]) => void;
 }): { close: () => void } | null {
   const supabase = getSupabase();
-  if (!supabase || !opts.userId || !opts.channelId) return null;
+  if (!supabase || !opts.userId || !opts.channelId || !isBrowserOnline()) return null;
 
   const channel = supabase.channel(`sc_online_${opts.channelId}`, {
     config: { presence: { key: opts.userId } },
