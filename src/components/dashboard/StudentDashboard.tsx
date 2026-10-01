@@ -181,6 +181,13 @@ export const StudentDashboard: React.FC = () => {
   const [activeSubjectTab, setActiveSubjectTab] = useState<'All' | 'Physics' | 'Chemistry' | 'Mathematics'>('All');
 
   const latestAttempt = testAttempts[0];
+  // An independent aspirant may still choose to take a test, but their home
+  // dashboard must not imply that they belong to an institution's CBT setup.
+  const isIndependentAspirant = currentUser.accountType === 'independent' || !currentUser.institutionId;
+  const accuracyMetricLabel = isIndependentAspirant ? 'Recent Practice Accuracy' : 'Recent Test Accuracy';
+  const emptyAccuracyHint = isIndependentAspirant ? 'Try a practice set' : 'Take your first test';
+  const browseTestsCtaLabel = isIndependentAspirant ? 'Explore Practice Tests' : 'Browse Test Series';
+  const latestAttemptLabel = isIndependentAspirant ? 'practice attempt' : 'mock test';
 
   // The "AI Weakness Alert" must never invent a topic for a user with no data.
   // Derive the weakest subject from the latest attempt's own subject scores;
@@ -283,6 +290,11 @@ export const StudentDashboard: React.FC = () => {
   const mockTest = tests.find((t) => t.testType === 'Full Mock');
   // No fallback: starting a Full Mock while calling it an "AI Booster" is a mislabel.
   const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster');
+  const mockCtaLabel = mockTest
+    ? isIndependentAspirant
+      ? 'Start Practice Test'
+      : 'Start Full Mock'
+    : browseTestsCtaLabel;
 
   const handleLaunchMock = () => {
     if (mockTest) {
@@ -327,7 +339,7 @@ export const StudentDashboard: React.FC = () => {
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
-    <div className="space-y-5 max-w-7xl mx-auto pb-10">
+    <div className="space-y-4 max-w-7xl mx-auto pb-8">
       {/* Aaj ka test — the student's next classroom test, top of dashboard */}
       {currentUser.role === 'student' && currentUser.institutionId && (() => {
         const mine = tests.filter(
@@ -429,7 +441,7 @@ export const StudentDashboard: React.FC = () => {
       {/* Top Banner / Student Greeting */}
       <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 shadow-sm text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
               {currentExam} Target
             </span>
@@ -450,15 +462,15 @@ export const StudentDashboard: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3 w-full md:w-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
           {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
           <Button
             variant="primary"
             onClick={handleLaunchMock}
-            className="flex-1 md:flex-none"
+            className="flex-1 sm:flex-none"
           >
             <Play className="w-4 h-4 fill-white" aria-hidden="true" />
-            <span>{mockTest ? 'Launch Live CBT Mock Test' : 'Browse Test Series'}</span>
+            <span>{mockCtaLabel}</span>
           </Button>
           {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
           <Button variant="secondary" onClick={() => setCurrentView('pyq')}>
@@ -509,15 +521,15 @@ export const StudentDashboard: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-slate-300 mt-1">
-                You missed questions in <strong className="text-amber-200">{weakSubject || 'a few topics'}</strong> on your last mock test.{' '}
+                You missed questions in <strong className="text-amber-200">{weakSubject || 'a few topics'}</strong> on your latest {latestAttemptLabel}.{' '}
                 {aiBoosterTest
                   ? 'A 10-minute targeted booster test is ready.'
-                  : 'No booster test is published yet — ask the tutor below or browse the test series.'}
+                  : `No booster test is published yet — ask the tutor below or ${browseTestsCtaLabel.toLowerCase()}.`}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
             {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
             <Button
               variant="primary"
@@ -525,7 +537,7 @@ export const StudentDashboard: React.FC = () => {
               className="flex-1 sm:flex-none"
             >
               <Play className="w-3.5 h-3.5 fill-white" aria-hidden="true" />
-              <span>{aiBoosterTest ? 'Start 10-Min AI Booster' : 'Browse Test Series'}</span>
+              <span>{aiBoosterTest ? 'Start 10-Min AI Booster' : browseTestsCtaLabel}</span>
             </Button>
             {/* Weak-topic AI pack: flashcards + mind map + notes + plan + booster, saved in Revise */}
             <Button
@@ -573,7 +585,7 @@ export const StudentDashboard: React.FC = () => {
             wrap
             onClick={() => (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
             loading={peopleBusy === 'parent'}
-            className="flex-col items-start"
+            className="h-full min-h-24 flex-col items-start"
             title={
               parentLinked
                 ? 'Open the chat with your linked parent'
@@ -606,7 +618,7 @@ export const StudentDashboard: React.FC = () => {
             fullWidth
             align="left"
             wrap
-            className="flex-col items-start"
+            className="h-full min-h-24 flex-col items-start"
             onClick={() => {
               if (classGroupChannel) {
                 openClassGroupChat(classGroupChannel.subject);
@@ -631,7 +643,7 @@ export const StudentDashboard: React.FC = () => {
             fullWidth
             align="left"
             wrap
-            className="flex-col items-start"
+            className="h-full min-h-24 flex-col items-start"
             onClick={async () => {
               // FIX(C5): openChatWithTeacher is async now — it resolves a real
               // teacher and CREATES the channel when none exists, instead of
@@ -662,10 +674,10 @@ export const StudentDashboard: React.FC = () => {
       {/* ✨ Animation: grid staggers each stats card in 0.1s apart */}
       <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {/* ✨ Animation: stats card lifts on hover (y:-8, spring 300) */}
-        <StaggerItem>
+        <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('syllabus')}
-          className="p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-semibold text-slate-300">Syllabus Completion</span>
@@ -687,13 +699,13 @@ export const StudentDashboard: React.FC = () => {
         </StaggerItem>
 
         {/* ✨ Animation: stats card lifts on hover + stagger entrance */}
-        <StaggerItem>
+        <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('test-series')}
-          className="p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
         >
           <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">Recent CBT Accuracy</span>
+            <span className="text-xs font-semibold text-slate-300">{accuracyMetricLabel}</span>
             <TrendingUp className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="mt-3">
@@ -706,7 +718,7 @@ export const StudentDashboard: React.FC = () => {
                   ? latestAttempt.percentile != null
                     ? `Percentile: ${latestAttempt.percentile}`
                     : `${latestAttempt.correctAnswers}/${latestAttempt.totalQuestions} correct`
-                  : 'Take your first test'}
+                  : emptyAccuracyHint}
               </span>
             </div>
             <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
@@ -720,10 +732,10 @@ export const StudentDashboard: React.FC = () => {
         </StaggerItem>
 
         {/* ✨ Animation: streak stats card lifts on hover + stagger entrance */}
-        <StaggerItem>
+        <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('daily-goals')}
-          className="p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-semibold text-slate-300">Daily Prep Streak</span>
@@ -754,10 +766,10 @@ export const StudentDashboard: React.FC = () => {
         </StaggerItem>
 
         {/* ✨ Animation: stats card lifts on hover + stagger entrance */}
-        <StaggerItem>
+        <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('pyq')}
-          className="p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-semibold text-slate-300">Solved PYQs Bank</span>
@@ -815,23 +827,29 @@ export const StudentDashboard: React.FC = () => {
       </StaggerList>
 
       {/* Main Grid: Left (Daily Goals & PYQ Quick launch) | Right (Syllabus & Recent Tests) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Left Column (2 cols on desktop) */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-4">
           {/* Library / Book Store / Meri Study — ek tap me (Library hi base hai) */}
           <LibraryQuickCard />
 
           {/* Quick PYQ Launcher Box */}
           <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-blue-400" />
-                <h2 className="text-sm font-bold text-white">
-                  High-Yield PYQs Explorer {pyqYearRange}
-                </h2>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-3">
+              <div className="min-w-0 flex items-start gap-2">
+                <FileText className="w-4 h-4 shrink-0 mt-0.5 text-blue-400" />
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold leading-snug text-white">High-Yield PYQs Explorer</h2>
+                  {pyqYearRange && <p className="mt-0.5 text-xs font-medium text-slate-400">{pyqYearRange}</p>}
+                </div>
               </div>
               {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
-              <Button variant="ghost" onClick={() => setCurrentView('pyq')}>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="shrink-0 self-start sm:self-center"
+                onClick={() => setCurrentView('pyq')}
+              >
                 <span className="text-blue-400">View All Papers</span>
                 <ArrowRight className="w-3 h-3" aria-hidden="true" />
               </Button>
@@ -842,17 +860,20 @@ export const StudentDashboard: React.FC = () => {
               {pyqSubjectCards.map((card) => {
                 const tone = PYQ_CARD_TONE[card.subj] || PYQ_CARD_TONE.Physics;
                 return (
-                  <StaggerItem key={card.subj}>
+                  <StaggerItem key={card.subj} className="h-full">
                     <AnimatedCard
                       onClick={() => openPyqSubject(card.subj, card.topChapter)}
                       lift={-5}
-                      className="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 shadow-sm cursor-pointer group"
+                      className="h-full min-h-28 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 shadow-sm cursor-pointer group"
                     >
                       <div className={`flex items-center justify-between text-xs font-semibold ${tone.text}`}>
                         <span>{card.subj}</span>
                         <span className={`text-[10px] px-1.5 py-0.5 rounded ${tone.badge}`}>{card.maxYear || '—'}</span>
                       </div>
-                      <p className={`text-xs text-slate-300 font-bold mt-1.5 transition ${tone.hover}`}>
+                      <p
+                        title={card.topChapter || 'No questions yet'}
+                        className={`min-h-9 text-xs text-slate-300 font-bold mt-1.5 line-clamp-2 transition ${tone.hover}`}
+                      >
                         {card.topChapter || 'No questions yet'}
                       </p>
                       <span className="text-xs text-slate-400 mt-1 block">{card.count} Questions</span>
@@ -928,7 +949,7 @@ export const StudentDashboard: React.FC = () => {
         </div>
 
         {/* Right Column: Pomodoro Timer, Daily Challenges, Syllabus & Repetition */}
-        <div className="space-y-6">
+        <div className="space-y-4">
           {/* Pomodoro Focus Timer */}
           <StudyTimer />
 
