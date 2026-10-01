@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { questionHasKey } from '../../lib/preparation';
+import { isDatedNeetPaperLabel } from '../../lib/neetPyqQuestionFormat';
 import { field, button } from '../preparation/PrepUI';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
@@ -58,6 +59,9 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
 
   const hasAnswered = userChoice !== undefined;
   const keyKnown = questionHasKey(q);
+  // Official-paper explanations must come from the admin-verified upload,
+  // never from a generated guess (especially when the safe list hides the key).
+  const isDatedNeetPyq = isDatedNeetPaperLabel(q.examType, q.shiftOrSet);
   const effectiveCorrectIdx = keyKnown
     ? q.correctOptionIndex
     : check?.correctOptionIndex;
@@ -359,16 +363,18 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="secondary" onClick={() => void handleFetchAIExplanation()} disabled={loadingAi}>
-            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-            <span>
-              {loadingAi
-                ? 'Analyzing...'
-                : aiError
-                  ? 'Retry AI Breakdown'
-                  : 'AI Step-by-Step Breakdown'}
-            </span>
-          </Button>
+          {!isDatedNeetPyq && (
+            <Button variant="secondary" onClick={() => void handleFetchAIExplanation()} disabled={loadingAi}>
+              <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+              <span>
+                {loadingAi
+                  ? 'Analyzing...'
+                  : aiError
+                    ? 'Retry AI Breakdown'
+                    : 'AI Step-by-Step Breakdown'}
+              </span>
+            </Button>
+          )}
 
           <Button variant="secondary" onClick={handleToggleExplanation}>
             {showExp ? 'Hide Solution' : 'View Solution'}

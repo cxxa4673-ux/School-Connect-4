@@ -9,6 +9,8 @@
  */
 
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
+import { parseCsv } from '../lib/bulkUpload';
+import { datedNeetPyqError } from '../lib/neetPyqQuestionFormat';
 import { normalizeQuestionDifficulty, questionFingerprint, sanitizeQuestionYear } from '../lib/questionTaxonomy';
 
 export interface PlatformQuestion {
@@ -18,6 +20,7 @@ export interface PlatformQuestion {
   chapter: string;
   topic?: string;
   year?: number;
+  shiftOrSet?: string;
   difficulty?: string;
   questionText: string;
   questionType: string;
@@ -37,6 +40,8 @@ export interface QuestionDraft {
   chapter: string;
   topic?: string;
   year?: number;
+  /** Date-wise paper/sitting label, kept identical for all booklet codes of one sitting. */
+  shiftOrSet?: string;
   difficulty?: string;
   explanation?: string;
 }
@@ -109,6 +114,7 @@ export function listPlatformQuestions(
     difficulty?: string;
     search?: string;
     authorId?: string;
+    paper?: string;
     /** Ask for "…and how many of these are this author's?" in the SAME request.
      *  Two HTTP calls per filter change used to produce that one badge. */
     mineOf?: string;
@@ -126,6 +132,7 @@ export function listPlatformQuestions(
   if (opts.difficulty) params.set('difficulty', opts.difficulty);
   if (opts.search) params.set('search', opts.search);
   if (opts.authorId) params.set('authorId', opts.authorId);
+  if (opts.paper) params.set('paper', opts.paper);
   if (opts.mineOf) params.set('mineOf', opts.mineOf);
   params.set('limit', String(opts.limit ?? 100));
   params.set('offset', String(opts.offset ?? 0));
@@ -349,8 +356,9 @@ function dedupeDrafts(items: QuestionDraft[]): { items: QuestionDraft[]; duplica
 
 /**
  * CSV header (order-free, case-free):
- *   questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,difficulty,explanation
+ *   questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,shiftOrSet,difficulty,explanation
  * correctOption: A/B/C/D (ya 1-based number). JSON: QuestionDraft[] shape.
+ * shiftOrSet groups date-wise papers in the PYQ directory; metadata-only catalog rows are NOT questions.
  */
 export function parseBulkImport(raw: string): ParsedImport {
   const errors: string[] = [];
@@ -361,26 +369,34 @@ export function parseBulkImport(raw: string): ParsedImport {
   if (text.startsWith('[') || text.startsWith('{')) {
     try {
       const parsed = JSON.parse(text) as unknown;
-      const arr = Array.isArray(parsed) ? parsed : (parsed as { items?: unknown[] }).items;
+      const arr = Array.isArray(parsed) ? parsed : (parsed && typeof parsed === 'object' ? (parsed as { items?: unknown[] }).items : undefined);
       if (!Array.isArray(arr) || !arr.length) return { items: [], errors: ['JSON me questions ki array nahi mili.'], duplicates: 0 };
       const items: QuestionDraft[] = [];
-      (arr as unknown[]).forEach((it, i) => {
-        const b = it as Record<string, unknown>;
-        const options = Array.isArray(b.options) ? (b.options as unknown[]).map(String) : [];
+      arr.forEach((it, i) => {
+        const b = it && typeof it === 'object' ? it as Record<string, unknown> : {};
+        const options = Array.isArray(b.options) ? (b.options as unknown[]).map((o) => o === null || o === undefined ? '' : String(o)) : [];
+        const correct = b.correctOptionIndex;
         if (!String(b.questionText || '').trim()) { errors.push(`#${i + 1}: questionText khali`); return; }
-        if (options.length < 2) { errors.push(`#${i + 1}: kam se kam 2 options`); return; }
-        items.push({
+        if (options.length < 2 || options.length > 5 || options.some((o) => !o.trim())) { errors.push(`#${i + 1}: 2–5 nonempty options chahiye`); return; }
+        if (typeof correct !== 'number' || !Number.isInteger(correct) || correct < 0 || correct >= options.length) {
+          errors.push(`#${i + 1}: correctOptionIndex 0 se ${options.length - 1} tak chahiye`); return;
+        }
+        const draft: QuestionDraft = {
           questionText: String(b.questionText),
           options,
-          correctOptionIndex: Number(b.correctOptionIndex) || 0,
+          correctOptionIndex: correct,
           examType: String(b.examType || ''),
           subject: String(b.subject || ''),
           chapter: String(b.chapter || ''),
           topic: b.topic ? String(b.topic) : undefined,
           year: sanitizeQuestionYear(b.year) ?? undefined,
+          shiftOrSet: b.shiftOrSet ? String(b.shiftOrSet) : undefined,
           difficulty: b.difficulty ? String(b.difficulty) : undefined,
           explanation: b.explanation ? String(b.explanation) : undefined,
-        });
+        };
+        const neetError = datedNeetPyqError(draft);
+        if (neetError) { errors.push(`#${i + 1}: ${neetError}`); return; }
+        items.push(draft);
       });
       const deduped = dedupeDrafts(items);
       return { items: deduped.items, errors: [...errors, ...deduped.notes], duplicates: deduped.duplicates };
@@ -389,30 +405,11 @@ export function parseBulkImport(raw: string): ParsedImport {
     }
   }
 
-  // CSV — first row must be the header.
-  const splitCsvLine = (line: string): string[] => {
-    const out: string[] = [];
-    let cur = '';
-    let inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (ch === '"') {
-        if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
-        else inQ = !inQ;
-      } else if (ch === ',' && !inQ) {
-        out.push(cur);
-        cur = '';
-      } else cur += ch;
-    }
-    out.push(cur);
-    return out.map((s) => s.trim());
-  };
-  const lines = text.split(/\r?\n/).filter((l) => l.trim());
+  // Reuse the RFC-4180 parser so quoted multi-line PYQs and explanations stay one row.
+  const lines = parseCsv(text);
   if (lines.length < 2) return { items: [], errors: ['CSV me header + kam se kam 1 question chahiye.'], duplicates: 0 };
-  // Keep digits too — the option1..option5 aliases must be able to match a
-  // header literally written "option1" (digits stripped → 'option' → never
-  // matched, and the whole numeric-alias format silently broke).
-  const header = splitCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
+  // Keep digits too — the option1..option5 aliases must match literally.
+  const header = lines[0].map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
   const idxOf = (...names: string[]) => {
     for (const n of names) {
       const i = header.indexOf(n);
@@ -428,6 +425,7 @@ export function parseBulkImport(raw: string): ParsedImport {
   const iChap = idxOf('chapter');
   const iTopic = idxOf('topic');
   const iYear = idxOf('year');
+  const iShift = idxOf('shiftorset', 'sitting', 'paper');
   const iDiff = idxOf('difficulty');
   const iExp = idxOf('explanation', 'solution');
   if (iTxt < 0 || iOptStart < 0 || iCorrect < 0) {
@@ -435,30 +433,38 @@ export function parseBulkImport(raw: string): ParsedImport {
   }
   const items: QuestionDraft[] = [];
   for (let l = 1; l < lines.length; l++) {
-    const cols = splitCsvLine(lines[l]);
-    const grab = (i: number) => (i >= 0 && i < cols.length ? cols[i] : '');
-    const options: string[] = [];
+    const cols = lines[l];
+    const grab = (i: number) => (i >= 0 && i < cols.length ? cols[i].trim() : '');
+    const rawOptions: string[] = [];
     for (let k = 0; k < 5; k++) {
       const oi = idxOf(`option${'abcde'[k]}`, `option${k + 1}`, 'abcde'[k]);
-      if (oi >= 0 && grab(oi)) options.push(grab(oi));
+      rawOptions.push(grab(oi));
     }
+    const options = rawOptions.filter(Boolean);
     const correctRaw = grab(iCorrect).toUpperCase();
-    const letterIdx = 'ABCD'.indexOf(correctRaw);
-    const correct = letterIdx >= 0 ? letterIdx : Number(correctRaw) ? Number(correctRaw) - 1 : 0;
+    const letterIdx = correctRaw.length === 1 ? 'ABCD'.indexOf(correctRaw) : -1;
+    const correct = letterIdx >= 0 ? letterIdx : /^[1-4]$/.test(correctRaw) ? Number(correctRaw) - 1 : -1;
     if (!grab(iTxt)) { errors.push(`Row ${l + 1}: questionText khali`); continue; }
-    if (options.length < 2) { errors.push(`Row ${l + 1}: kam se kam 2 options`); continue; }
-    items.push({
+    if (options.length < 2 || options.length > 5) { errors.push(`Row ${l + 1}: 2–5 options chahiye`); continue; }
+    if (rawOptions.slice(0, options.length).some((o) => !o)) { errors.push(`Row ${l + 1}: optionA se bina gap ke bharein`); continue; }
+    // An absent/invalid answer is NOT A. Reject it rather than silently creating an incorrect PYQ key.
+    if (correct < 0 || correct >= options.length) { errors.push(`Row ${l + 1}: correctOption A–D ya 1–4 chahiye`); continue; }
+    const draft: QuestionDraft = {
       questionText: grab(iTxt),
       options,
-      correctOptionIndex: Math.min(Math.max(0, correct), options.length - 1),
+      correctOptionIndex: correct,
       examType: grab(iExam),
       subject: grab(iSub),
       chapter: grab(iChap),
       topic: grab(iTopic) || undefined,
       year: sanitizeQuestionYear(grab(iYear)) ?? undefined,
+      shiftOrSet: grab(iShift) || undefined,
       difficulty: grab(iDiff) || undefined,
       explanation: grab(iExp) || undefined,
-    });
+    };
+    const neetError = datedNeetPyqError(draft);
+    if (neetError) { errors.push(`Row ${l + 1}: ${neetError}`); continue; }
+    items.push(draft);
   }
   const deduped = dedupeDrafts(items);
   return { items: deduped.items, errors: [...errors, ...deduped.notes], duplicates: deduped.duplicates };

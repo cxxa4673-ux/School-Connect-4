@@ -43,6 +43,7 @@ export function isDemoUser(user?: Partial<UserProfile> | null): boolean {
 }
 
 import {
+  SAMPLE_QUESTIONS,
   INITIAL_TESTS,
   INITIAL_TEST_ATTEMPTS,
   INITIAL_BOOKMARKS,
@@ -65,6 +66,7 @@ import {
  */
 export const DEMO_RECORD_IDS: Set<string> = new Set<string>(
   [
+    ...SAMPLE_QUESTIONS, // includes the misleading 'NEET 2024 Main Paper' demo question
     ...INITIAL_TESTS,
     ...INITIAL_TEST_ATTEMPTS,
     ...INITIAL_BOOKMARKS,

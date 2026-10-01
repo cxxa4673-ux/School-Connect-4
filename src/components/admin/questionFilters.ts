@@ -221,7 +221,22 @@ export function useQuestionFilters(
   React.useEffect(() => {
     let alive = true;
     setFacetsLoading(true);
-    fetchQuestionFacets({ authorId: authorId || undefined }, profile).then((res) => {
+    // Older clients/tests can provide only the listing API. The rows loaded on
+    // screen still feed fallbackCombos, so a missing facets endpoint/export
+    // must degrade to those values instead of crashing the entire console.
+    let facetsFn: typeof fetchQuestionFacets | undefined;
+    try {
+      facetsFn = fetchQuestionFacets;
+    } catch {
+      // Some module proxies throw while an absent named export is read.
+      facetsFn = undefined;
+    }
+    if (typeof facetsFn !== 'function') {
+      setFacetsLoading(false);
+      setServerCombos(null);
+      return () => { alive = false; };
+    }
+    facetsFn({ authorId: authorId || undefined }, profile).then((res) => {
       if (!alive) return;
       setFacetsLoading(false);
       if (res.ok && res.data) {

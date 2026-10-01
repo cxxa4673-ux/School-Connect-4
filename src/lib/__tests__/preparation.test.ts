@@ -132,6 +132,27 @@ describe("custom practice", () => {
       ),
     ).toEqual([q]);
   });
+  it("builds a NEET test from year, sitting, chapter, topic and text without reading the key", () => {
+    const paper = '2022-09-04 | NEET-UG | Re-test';
+    const safe = {
+      ...q, id: 'neet-1', examType: 'NEET UG', year: 2022, shiftOrSet: paper,
+      chapter: 'Optics', topic: 'Lens', questionText: 'Refraction at a lens?',
+      questionType: 'mcq', correctOptionIndex: undefined, explanation: undefined,
+    } as unknown as Question; // Hosted questions_safe intentionally has no key/solution.
+    const filters: TestTemplate = {
+      ...template, exam: 'NEET UG', subjects: ['Physics'],
+      chapters: [chapterKey('NEET UG', 'Physics', 'Optics')], year: 2022,
+      paper, topic: 'Lens', searchText: 'REFRACTION', difficulty: 'Easy',
+      questionType: 'single_correct',
+    };
+    const otherYear = { ...safe, id: 'neet-2', year: 2023 };
+    const otherPaper = { ...safe, id: 'neet-3', shiftOrSet: '2022-07-17 | NEET-UG | Main' };
+    const otherTopic = { ...safe, id: 'neet-4', topic: 'Reflection' };
+    const otherText = { ...safe, id: 'neet-5', questionText: 'Another question?' };
+    expect(matchingQuestions([safe, otherYear, otherPaper, otherTopic, otherText], filters).map((row) => row.id)).toEqual(['neet-1']);
+    expect(matchingQuestions([safe], { ...filters, year: undefined, paper: undefined, topic: undefined, searchText: undefined })).toEqual([safe]);
+  });
+
   it("draws distinct questions without mutating the bank", () => {
     const bank = [q, q, { ...q, id: "q2" }];
     expect(selectQuestions(bank, 200, () => 0)).toHaveLength(2);
