@@ -574,6 +574,37 @@ const GENERATED_AT = new Date().toISOString();
 const paperUnits = paperList.map(paperUnit);
 const questionUnits = chunk(rekeyed, 40).map(questionUnit);
 
+/**
+ * How to cut the parts up.
+ *
+ *   year  (default) — one part per exam year, papers AND their questions
+ *                     together. Each file is self-contained, so you can load
+ *                     2026, look at the site, then load 2025 tomorrow.
+ *   size            — purely by byte budget (papers first, then questions).
+ */
+const SPLIT_BY = arg('--split-by', 'year');
+
+/** Group papers + questions by year, newest first. */
+const byYearUnits = () => {
+  const years = [...new Set(rekeyed.map((r) => r.year ?? 0))].sort((a, b) => b - a);
+  return years.map((year) => {
+    const papers = paperList.filter((p) => (p.year ?? 0) === year);
+    const questions = rekeyed.filter((r) => (r.year ?? 0) === year);
+    return {
+      year,
+      label: year ? `year_${year}` : 'year_unknown',
+      units: [
+        `-- ${papers.length} paper(s) and ${questions.length} question(s) for ${year || 'no year'}`,
+        '',
+        ...papers.map(paperUnit),
+        ...chunk(questions, 40).map(questionUnit),
+      ],
+      papers: papers.length,
+      questions: questions.length,
+    };
+  });
+};
+
 /** Greedy pack: never split one statement, keep each file under the budget. */
 const pack = (units, maxBytes) => {
   const out2 = [];
@@ -593,14 +624,23 @@ const pack = (units, maxBytes) => {
 };
 
 const MAX_BYTES = Math.max(20, Number(arg('--max-kb', '150'))) * 1024;
-const paperFiles = pack(paperUnits, MAX_BYTES);
-const questionFiles = pack(questionUnits, MAX_BYTES);
+const yearGroups = SPLIT_BY === 'year' ? byYearUnits() : [];
+// A single year can still be bigger than one comfortable paste, so each year's
+// units get packed by the same byte budget and numbered 1/n, 2/n …
+const yearFiles = yearGroups.flatMap((g) =>
+  pack(g.units, MAX_BYTES).map((units, i, allOfYear) => ({
+    label: allOfYear.length > 1 ? `${g.label}_${i + 1}` : g.label,
+    units,
+  }))
+);
+const paperFiles = SPLIT_BY === 'year' ? [] : pack(paperUnits, MAX_BYTES);
+const questionFiles = SPLIT_BY === 'year' ? [] : pack(questionUnits, MAX_BYTES);
 
 const PARTS_DIR = path.resolve(REPO_ROOT, arg('--parts', 'supabase/seed_pyq_admin'));
 fs.rmSync(PARTS_DIR, { recursive: true, force: true });
 fs.mkdirSync(PARTS_DIR, { recursive: true });
 
-const totalParts = 1 + paperFiles.length + questionFiles.length + 1;
+const totalParts = 1 + yearFiles.length + paperFiles.length + questionFiles.length + 1;
 const written = [];
 let partNo = 0;
 
@@ -628,6 +668,8 @@ writePart('admin_and_schema', [...adminBlock(), '', ...schemaBlock(), ''], {
     '--    aur apna admin email daaliye. Baaki parts me kuch edit nahi karna.',
   ],
 });
+
+yearFiles.forEach((g) => writePart(g.label, g.units));
 
 paperFiles.forEach((units, i) =>
   writePart(`papers${paperFiles.length > 1 ? `_${i + 1}` : ''}`, [
@@ -664,7 +706,11 @@ const readme = [
   '3. Usme **"EDIT THIS ONE LINE"** likha hai — wahan apna **admin email** daaliye',
   '   (wahi jisse aap admin console me login karte hain). **Sirf isi part me** edit hai.',
   '4. **Run**. Green tick aaye to aage badhiye.',
-  '5. Ab baaki parts ko **number ke order me** ek-ek karke usi tarah chalaiye:',
+  '5. Ab baaki parts ko **number ke order me** ek-ek karke usi tarah chalaiye.',
+  '   Har `year_XXXX` file apne aap me poori hai — us saal ke papers AUR uske',
+  '   questions dono. Matlab aaj 2026 chadha kar site dekh lo, kal 2025 kar lo.',
+  '   Beech me rukna bilkul safe hai.',
+  '',
   '',
   ...written.slice(1).map((p, i) => `   ${i + 2}. \`${p.file}\` (${Math.round(p.bytes / 1024)} KB)`),
   '',

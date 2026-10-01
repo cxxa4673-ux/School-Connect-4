@@ -193,3 +193,58 @@ shape में जो admin panel का bulk importer पहले से ल�
 Repo के 5 papers पर verify किया गया: 375/375 accept, key आपके hand-verified
 bank से 332/345 पर exact match — बाकी 13 वही हैं जिन्हें patch files में
 `key_corrected` मार्क किया हुआ है, यानी importer source को ईमानदारी से पढ़ रहा है।
+
+
+---
+
+## 8. NTA ki official website se kyun nahi ho sakta (verified 2026-10-01)
+
+Ye sawaal baar baar aata hai, isliye saboot ke saath likh raha hoon. NTA ki
+official final answer key kholi gayi:
+
+`https://www.nta.ac.in/Download/Notice/Notice_20240422121837.pdf`
+(JEE Main 2024 Session 2 — Final Answer Key, B.E./B.Tech)
+
+Usme jo hai:
+
+```
+Exam Date : 04.04.2024    Exam Shift : First
+QUESTION ID      CORRECT OPTION ID
+87827055428      878270218242
+87827055448      45          <- Section B numerical ka asli answer
+87827055454      DROP        <- hataya gaya question
+```
+
+Matlab **sirf** ye milta hai:
+
+* exam date + shift ✅
+* question ID → correct option ID (dono internal numbers) ✅
+* Section B (numerical) ka asli numeric answer ✅
+
+Aur ye **nahi** milta:
+
+* question ka text ❌
+* options ka text ❌
+* solution ❌
+* option ID ka A/B/C/D se mapping ❌ — wo mapping sirf candidate ki apni
+  login-protected response sheet me hai
+
+**NTA question paper publish karta hi nahi.** Candidate apne login se apna
+paper dekh sakta hai, bas. Isi wajah se har "JEE Main 2024 question paper PDF"
+wali site (Allen, Resonance, Competishun, Collegedunia, Shiksha…) asal me us
+coaching institute ki **apni reconstruct ki hui copy** hai — unka copyright,
+public domain nahi. Use utha kar apne product me daalna legally risky hai.
+
+### Iska matlab kya nikla
+
+| Chahiye | NTA se milta hai? |
+|---|---|
+| Date + shift | ✅ |
+| Numerical (Section B) answers | ✅ |
+| MCQ ka sahi option (A/B/C/D) | ❌ sirf internal ID |
+| Question text / options | ❌ |
+| Solution | ❌ |
+
+To "official NTA route" se akela bank nahi ban sakta — usse sirf **answer key
+verify** ki ja sakti hai, agar question text kahin aur se (licensed source se)
+aa raha ho. Ye route isliye band nahi hua, par akela kaafi nahi hai.
