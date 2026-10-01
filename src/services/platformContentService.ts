@@ -168,7 +168,9 @@ export function uploadPlatformQuestions(
 
 export function updatePlatformQuestion(
   id: string,
-  patch: Partial<QuestionDraft>,
+  /** `confirmOther` is required by the server when the row belongs to a
+   *  different admin — the bank is shared, so that is never implicit. */
+  patch: Partial<QuestionDraft> & { confirmOther?: boolean },
   profile?: Record<string, unknown> | null
 ): Promise<ContentResult> {
   return send('PUT', `/api/platform-content/questions/${encodeURIComponent(id)}`, patch, profile);
@@ -176,9 +178,13 @@ export function updatePlatformQuestion(
 
 export function withdrawPlatformQuestion(
   id: string,
+  /** Set once the admin has confirmed they are withdrawing someone else's
+   *  question — the server rejects the call otherwise. */
+  opts: { confirmOther?: boolean } = {},
   profile?: Record<string, unknown> | null
 ): Promise<ContentResult> {
-  return send('DELETE', `/api/platform-content/questions/${encodeURIComponent(id)}`, undefined, profile);
+  const qs = opts.confirmOther ? '?confirmOther=1' : '';
+  return send('DELETE', `/api/platform-content/questions/${encodeURIComponent(id)}${qs}`, undefined, profile);
 }
 
 /* ── Official tests ─────────────────────────────────────────────────────── */
@@ -194,6 +200,9 @@ export function publishPlatformTest(
     marksPerQuestion?: number;
     negativeMarks?: number;
     questionIds: string[];
+    /** Publish with the questions that still exist, after the server has
+     *  reported which ones vanished. Never defaulted on. */
+    allowPartial?: boolean;
   },
   profile?: Record<string, unknown> | null
 ): Promise<ContentResult<{ testId: string }>> {
@@ -260,11 +269,26 @@ export async function fetchOptionStats(
 
 /* ── Purge fake / demo data (platform admin only) ─────────────────────── */
 
+/**
+ * `tables` is required and user-data tables need their own confirmation —
+ * this endpoint can delete every account row and every student's exam
+ * history, so the caller states exactly what it means to destroy.
+ */
 export function purgePlatformTables(
   tables: string[],
+  opts: { confirmUserData?: boolean } = {},
   profile?: Record<string, unknown> | null
-): Promise<ContentResult<{ results: Record<string, { deleted: number; error?: string }> }>> {
-  return send('POST', '/api/platform-admin/purge', { confirm: 'PURGE_ALL_FAKE', tables }, profile);
+): Promise<ContentResult<{ results: Record<string, { deleted: number; error?: string }>; tables: string[] }>> {
+  return send(
+    'POST',
+    '/api/platform-admin/purge',
+    {
+      confirm: 'PURGE_ALL_FAKE',
+      tables,
+      ...(opts.confirmUserData ? { confirmUserData: 'DELETE USER DATA' } : {}),
+    },
+    profile,
+  );
 }
 
 /**

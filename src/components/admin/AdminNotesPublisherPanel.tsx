@@ -13,7 +13,8 @@
 import React from 'react';
 import { BookOpen, Plus, Trash2, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { publishPlatformNotes } from '../../services/platformContentService';
+import { publishPlatformNotes, fetchQuestionFacets } from '../../services/platformContentService';
+import { mergeExamChoices } from '../../lib/questionTaxonomy';
 
 const inputCls =
   'w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500';
@@ -33,6 +34,24 @@ export const AdminNotesPublisherPanel: React.FC = () => {
   const [sections, setSections] = React.useState<Section[]>([]);
   const [busy, setBusy] = React.useState(false);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
+
+  // The exam tag and subject were free-text boxes. A note tagged "JEE Mian"
+  // is published successfully and then never appears under the JEE Main
+  // filter students browse with — the same spelling trap the question
+  // filters had. Both now offer the taxonomy the bank really uses.
+  const [bankExams, setBankExams] = React.useState<string[]>([]);
+  const [bankSubjects, setBankSubjects] = React.useState<string[]>([]);
+  React.useEffect(() => {
+    let alive = true;
+    fetchQuestionFacets({}, me).then((res) => {
+      if (!alive || !res.ok || !res.data) return;
+      const combos = res.data.combos || [];
+      setBankExams(Array.from(new Set(combos.map((c) => c.exam).filter(Boolean))).sort());
+      setBankSubjects(Array.from(new Set(combos.map((c) => c.subject).filter(Boolean))).sort());
+    });
+    return () => { alive = false; };
+  }, [me]);
+  const examChoices = React.useMemo(() => mergeExamChoices(bankExams, tag), [bankExams, tag]);
 
   const flash = (ok: boolean, text: string) => {
     setMsg({ ok, text });
@@ -104,8 +123,11 @@ export const AdminNotesPublisherPanel: React.FC = () => {
           <select value={contentType} onChange={(e) => setContentType(e.target.value)} className={inputCls}>
             {['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Course'].map((x) => <option key={x}>{x}</option>)}
           </select>
-          <input value={tag} onChange={(e) => setTag(e.target.value)} placeholder="Exam tag (JEE Main / NEET…)" className={inputCls} />
-          <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject (optional)" className={inputCls} />
+          <select value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Exam tag" className={inputCls}>
+            {examChoices.map((x) => <option key={x}>{x}</option>)}
+          </select>
+          <input list="notes-subjects" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject (optional)" className={inputCls} />
+          <datalist id="notes-subjects">{bankSubjects.map((v) => <option key={v} value={v} />)}</datalist>
         </div>
         <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="Short description — kya milega is material me?" className={inputCls} />
         <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Link (optional — PDF/hosted content ka URL)" className={inputCls} />

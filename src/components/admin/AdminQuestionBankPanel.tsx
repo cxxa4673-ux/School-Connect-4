@@ -126,6 +126,8 @@ export const AdminQuestionBankPanel: React.FC = () => {
     examType: '', subject: '', chapter: '', topic: '', difficulty: 'Medium', explanation: '',
   });
   const [savingEdit, setSavingEdit] = React.useState(false);
+  /** Row awaiting a second click before another admin's question is withdrawn. */
+  const [confirmWithdrawId, setConfirmWithdrawId] = React.useState('');
 
   // Purge is a hard, platform-wide delete — it gets a typed confirmation
   // panel instead of a browser confirm() that one stray Enter dismisses.
@@ -274,7 +276,14 @@ export const AdminQuestionBankPanel: React.FC = () => {
     setSavingEdit(true);
     const res = await updatePlatformQuestion(
       q.id,
-      { ...editDraft, options, correctOptionIndex: Math.min(editDraft.correctOptionIndex, options.length - 1) },
+      {
+        ...editDraft,
+        options,
+        correctOptionIndex: Math.min(editDraft.correctOptionIndex, options.length - 1),
+        // The row's owner is visible on screen; sending this says the admin
+        // saw the warning and still means to rewrite someone else's question.
+        ...(q.authorId && q.authorId !== currentUser.id ? { confirmOther: true } : {}),
+      },
       me,
     );
     setSavingEdit(false);
@@ -287,7 +296,16 @@ export const AdminQuestionBankPanel: React.FC = () => {
   };
 
   const withdraw = async (q: PlatformQuestion) => {
-    const res = await withdrawPlatformQuestion(q.id, me);
+    const isOthers = Boolean(q.authorId) && q.authorId !== currentUser.id;
+    // Withdrawing your own upload is a normal undo; withdrawing another
+    // admin's is not, and the list gives no other signal before it happens.
+    if (isOthers && confirmWithdrawId !== q.id) {
+      setConfirmWithdrawId(q.id);
+      flash(false, 'Ye question kisi aur admin ka hai — withdraw confirm karne ke liye dobara dabayein.');
+      return;
+    }
+    setConfirmWithdrawId('');
+    const res = await withdrawPlatformQuestion(q.id, { confirmOther: isOthers }, me);
     if (res.ok) {
       flash(true, `"${q.questionText.slice(0, 40)}…" withdraw ho gaya.`);
       refresh();
@@ -548,7 +566,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     {q.year ? <span>· {q.year}</span> : null}
                     {q.difficulty ? <span>· {q.difficulty}</span> : null}
                     <span className="text-emerald-500/70">✓ {String.fromCharCode(65 + q.correctOptionIndex)}</span>
-                    {q.authorId === currentUser.id && <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px]">MY UPLOAD</span>}
+                    {q.authorId === currentUser.id
+                      ? <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px]">MY UPLOAD</span>
+                      : <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px]" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>}
                   </p>
                 </div>
                 <div className="flex gap-1.5">
@@ -562,7 +582,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
                       <button onClick={() => openEdit(q)} title="Edit — saare tags badal sakte hain" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => withdraw(q)} title="Withdraw" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-rose-300 hover:bg-rose-500/10">
+                      <button
+                        onClick={() => withdraw(q)}
+                        title={confirmWithdrawId === q.id ? 'Pakka? Dobara dabayein' : 'Withdraw'}
+                        className={`p-1.5 rounded-lg border ${confirmWithdrawId === q.id ? 'bg-rose-500/20 border-rose-400 text-rose-100' : 'bg-slate-800 border-slate-700 text-rose-300 hover:bg-rose-500/10'}`}
+                      >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </>
@@ -571,6 +595,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
               </div>
               {editId === q.id && (
                 <div className="mt-2.5 space-y-2">
+                  {q.authorId && q.authorId !== currentUser.id && (
+                    <p className="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
+                      ⚠ Ye question kisi aur admin ka hai. Save karne pe unka original badal jayega.
+                    </p>
+                  )}
                   <textarea value={editDraft.questionText} onChange={(e) => setEditDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question text" className={inputCls} />
                   <OptionsEditor
                     options={editDraft.options}

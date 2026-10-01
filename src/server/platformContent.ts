@@ -394,6 +394,18 @@ export function registerPlatformContent(
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
     const id = sanitizeString(req.params?.id, 120);
     if (!id) return bad(res, 'BAD_REQUEST', 'id chahiye.');
+
+    // The bank is shared, so this route could rewrite ANY admin's question
+    // with no trace — while the list UI stamps rows "MY UPLOAD", implying an
+    // ownership the API never enforced. Editing someone else's row stays
+    // possible (the platform owner needs it) but must be asked for.
+    const { data: ownerRow } = await db.from('questions').select('author_id').eq('id', id).maybeSingle();
+    if (!ownerRow) return bad(res, 'NOT_FOUND', 'Ye question bank me nahi mila.', 404);
+    const ownerId = String((ownerRow as Record<string, unknown>).author_id || '');
+    if (ownerId && ownerId !== uid && req.body?.confirmOther !== true) {
+      return bad(res, 'NOT_YOUR_QUESTION', 'Ye question kisi aur admin ka hai — edit karne ke liye confirm karna hoga.');
+    }
+
     const patch: Record<string, unknown> = {};
     if (req.body?.questionText !== undefined) patch.question_text = sanitizeString(req.body.questionText, 2000);
     if (Array.isArray(req.body?.options)) patch.options = (req.body.options as unknown[]).map((o) => sanitizeString(o, 500));
@@ -435,6 +447,14 @@ export function registerPlatformContent(
     const db = getDb();
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
     const id = sanitizeString(req.params?.id, 120);
+    if (!id) return bad(res, 'BAD_REQUEST', 'id chahiye.');
+    const { data: ownerRow } = await db.from('questions').select('author_id').eq('id', id).maybeSingle();
+    if (!ownerRow) return bad(res, 'NOT_FOUND', 'Ye question bank me nahi mila.', 404);
+    const ownerId = String((ownerRow as Record<string, unknown>).author_id || '');
+    const confirmedOther = req.query?.confirmOther === '1' || (req.body as any)?.confirmOther === true;
+    if (ownerId && ownerId !== uid && !confirmedOther) {
+      return bad(res, 'NOT_YOUR_QUESTION', 'Ye question kisi aur admin ka hai — withdraw karne ke liye confirm karna hoga.');
+    }
     const { error } = await db.from('questions').update({ deleted_at: new Date().toISOString() }).eq('id', id);
     if (error) return bad(res, 'DB_ERROR', 'Withdraw fail hua.', 500);
     res.json({ ok: true, message: 'Question bank se withdraw ho gaya.' });
@@ -473,9 +493,37 @@ export function registerPlatformContent(
       .select('id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,numerical_answer,numerical_tolerance,explanation,formula_used,key_concept,tags')
       .is('deleted_at', null)
       .in('id', ids);
-    if (error || !(qRows as unknown[])?.length) return bad(res, 'DB_ERROR', 'Questions load nahi hue.', 500);
-    const questions = ((qRows as unknown[]) || []).map((r) => {
+    if (error) return bad(res, 'DB_ERROR', 'Questions load nahi hue.', 500);
+    const byId = new Map<string, Record<string, unknown>>();
+    for (const r of ((qRows as unknown[]) || [])) {
       const row = r as Record<string, unknown>;
+      byId.set(String(row.id || ''), row);
+    }
+
+    // A question can disappear between picking it and pressing Publish —
+    // another admin withdraws it, or a purge runs. The old guard only fired
+    // when EVERY id was gone, so a 90-question paper whose bank had been
+    // half-cleared published as a 40-question paper and still reported
+    // success. Now the mismatch is named, and shrinking the paper has to be
+    // an explicit choice.
+    const missing = ids.filter((id) => !byId.has(id));
+    const allowPartial = req.body?.allowPartial === true;
+    if (missing.length && !allowPartial) {
+      return bad(
+        res,
+        'QUESTIONS_MISSING',
+        `${missing.length} question ab bank me nahi hain (withdraw ya delete ho chuke). ${ids.length - missing.length} bache hain.`,
+      );
+    }
+    if (!byId.size) return bad(res, 'QUESTIONS_MISSING', 'Chune hue questions me se ek bhi bank me nahi mila.');
+
+    // ORDER: `.in()` returns rows in whatever order Postgres likes, and that
+    // order was being written straight into the paper. The admin's sequence
+    // is the paper's sequence, so the rows are re-sorted back onto `ids`.
+    const questions = ids
+      .map((id) => byId.get(id))
+      .filter((row): row is Record<string, unknown> => Boolean(row))
+      .map((row) => {
       return {
         id: String(row.id || ''),
         examType: String(row.exam_type || ''),
@@ -593,10 +641,39 @@ export function registerPlatformContent(
     const body = (req.body || {}) as Record<string, unknown>;
     const confirm = String(body.confirm || '').trim();
     if (confirm !== 'PURGE_ALL_FAKE') return bad(res, 'CONFIRM_REQUIRED', 'confirm=PURGE_ALL_FAKE bhejo.');
-    const requested: string[] = Array.isArray(body.tables) ? (body.tables as unknown[]).map((t)=>String(t)) : ['questions','tests','marketplace_items','test_attempts'];
-    const allowed = new Set(['questions','tests','marketplace_items','test_attempts','bookmarks','daily_goals','chat_messages','chat_channels','profiles','institution_profile','student_syllabus_records']);
-    const targets = requested.filter(t=>allowed.has(t));
+
+    // Two tiers, because these tables are not comparable. CONTENT can be
+    // re-uploaded from a spreadsheet; USER_DATA cannot be recreated at all —
+    // `profiles` is every account row and `test_attempts` is every student's
+    // exam history. One confirmation string used to unlock both.
+    const CONTENT_TABLES = ['questions', 'tests', 'marketplace_items'];
+    const USER_DATA_TABLES = [
+      'test_attempts', 'bookmarks', 'daily_goals', 'chat_messages',
+      'chat_channels', 'profiles', 'institution_profile', 'student_syllabus_records',
+    ];
+    const allowed = new Set([...CONTENT_TABLES, ...USER_DATA_TABLES]);
+
+    // No default list. It used to fall back to
+    // ['questions','tests','marketplace_items','test_attempts'], so a POST
+    // that named NO table still wiped four of them — including every
+    // student's attempt history.
+    if (!Array.isArray(body.tables)) {
+      return bad(res, 'BAD_REQUEST', 'tables list bhejna zaroori hai — koi default purge nahi hota.');
+    }
+    const requested: string[] = (body.tables as unknown[]).map((t) => String(t));
+    const unknownTables = requested.filter((t) => !allowed.has(t));
+    if (unknownTables.length) return bad(res, 'BAD_REQUEST', `Unknown table: ${unknownTables.slice(0, 3).join(', ')}`);
+    const targets = requested.filter((t) => allowed.has(t));
     if (!targets.length) return bad(res, 'BAD_REQUEST', 'Koi valid table nahi.');
+
+    const userDataTargets = targets.filter((t) => USER_DATA_TABLES.includes(t));
+    if (userDataTargets.length && String(body.confirmUserData || '').trim() !== 'DELETE USER DATA') {
+      return bad(
+        res,
+        'USER_DATA_CONFIRM_REQUIRED',
+        `${userDataTargets.join(', ')} me users ka apna data hai (attempts, accounts, chats) — ye wapas nahi aata. confirmUserData="DELETE USER DATA" bhejna hoga.`,
+      );
+    }
     const results: Record<string, { deleted: number; error?: string }> = {};
     for (const table of targets) {
       try {
@@ -618,7 +695,7 @@ export function registerPlatformContent(
         results[table] = { deleted: 0, error: String(e?.message || e) };
       }
     }
-    res.json({ ok: true, message: 'Purge complete — ab DB zero se start hoga.', results });
+    res.json({ ok: true, message: `Purge complete — ${targets.join(', ')} saaf ho gaye.`, results, tables: targets });
   });
 
   /* ── Analytics — decide what content to add next ───────────────────────── */

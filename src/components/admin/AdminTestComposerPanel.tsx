@@ -57,6 +57,10 @@ export const AdminTestComposerPanel: React.FC = () => {
   const loadRequestRef = React.useRef(0);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
   const [publishing, setPublishing] = React.useState(false);
+  /** Set when the server reports that some picked questions no longer exist,
+   *  so the admin can choose to shrink the paper instead of it happening
+   *  silently. */
+  const [missingWarning, setMissingWarning] = React.useState('');
   const [showWhy, setShowWhy] = React.useState(false);
 
   const resetPage = React.useCallback(() => setPage(0), []);
@@ -147,12 +151,13 @@ export const AdminTestComposerPanel: React.FC = () => {
       return next;
     });
 
-  const publish = async () => {
+  const publish = async (allowPartial = false) => {
     if (!title.trim()) return flash(false, 'Test ka title do.');
     if (!selected.size) return flash(false, 'Bank se kam se kam 1 question chuno.');
     setPublishing(true);
     const res = await publishPlatformTest(
       {
+        ...(allowPartial ? { allowPartial: true } : {}),
         title: title.trim(),
         targetExam: exam,
         testType,
@@ -167,11 +172,21 @@ export const AdminTestComposerPanel: React.FC = () => {
     );
     setPublishing(false);
     if (res.ok) {
+      setMissingWarning('');
       flash(true, res.message || 'Test publish ho gaya!');
       setTitle('');
       setSelected(new Map());
       setShowSelectedOnly(false);
-    } else flash(false, res.message || 'Publish fail hua.');
+      return;
+    }
+    // The paper used to shrink silently when picked questions had been
+    // withdrawn in the meantime. Now the admin decides.
+    if (res.code === 'QUESTIONS_MISSING') {
+      setMissingWarning(res.message || 'Kuch questions ab bank me nahi hain.');
+      return;
+    }
+    setMissingWarning('');
+    flash(false, res.message || 'Publish fail hua.');
   };
 
   const selectedList = React.useMemo(() => Array.from(selected.values()), [selected]);
@@ -278,9 +293,25 @@ export const AdminTestComposerPanel: React.FC = () => {
             )}
           </p>
         </div>
-        <button onClick={publish} disabled={publishing} className="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5">
+        <button onClick={() => publish()} disabled={publishing} className="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5">
           <Play className="w-3.5 h-3.5" /> {publishing ? 'Publish ho raha…' : 'Publish karein'}
         </button>
+        {/* A picked question can be withdrawn by another admin before you
+            press Publish. The paper used to just get smaller without saying
+            so — now it is a choice. */}
+        {missingWarning && (
+          <div className="rounded-xl bg-amber-500/10 border border-amber-500/40 p-3 space-y-2">
+            <p className="text-[11px] text-amber-200">⚠ {missingWarning}</p>
+            <div className="flex gap-2 flex-wrap">
+              <Button size="sm" variant="secondary" onClick={() => publish(true)} disabled={publishing}>
+                Jo bache hain unse publish karein
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => { setMissingWarning(''); refresh(); }}>
+                Cancel — bank refresh karein
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Question picker */}

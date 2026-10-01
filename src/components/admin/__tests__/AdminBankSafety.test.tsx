@@ -22,6 +22,7 @@ const fetchQuestionFacets = vi.fn();
 const purgeQuestionBank = vi.fn();
 const updatePlatformQuestion = vi.fn();
 const publishPlatformTest = vi.fn();
+const withdrawPlatformQuestion = vi.fn();
 
 vi.mock('../../../services/platformContentService', () => ({
   listPlatformQuestions: (...args: unknown[]) => listPlatformQuestions(...(args as [])),
@@ -30,7 +31,7 @@ vi.mock('../../../services/platformContentService', () => ({
   updatePlatformQuestion: (...args: unknown[]) => updatePlatformQuestion(...(args as [])),
   publishPlatformTest: (...args: unknown[]) => publishPlatformTest(...(args as [])),
   uploadPlatformQuestions: vi.fn(async () => ({ ok: true })),
-  withdrawPlatformQuestion: vi.fn(async () => ({ ok: true })),
+  withdrawPlatformQuestion: (...args: unknown[]) => withdrawPlatformQuestion(...(args as [])),
   parseBulkImport: vi.fn(() => ({ items: [], errors: [], duplicates: 0 })),
 }));
 
@@ -64,6 +65,8 @@ beforeEach(() => {
   purgeQuestionBank.mockReset();
   updatePlatformQuestion.mockReset();
   publishPlatformTest.mockReset();
+  withdrawPlatformQuestion.mockReset();
+  withdrawPlatformQuestion.mockResolvedValue({ ok: true });
   listPlatformQuestions.mockResolvedValue({
     ok: true,
     data: { total: 40, mineTotal: 3, questions: [mkQuestion('q1')] },
@@ -305,5 +308,96 @@ describe('Test Composer marking scheme', () => {
     await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalled());
     const diff = screen.getAllByDisplayValue('Moderate').find((el) => el.tagName === 'SELECT')!;
     expect(within(diff).getAllByRole('option').map((o) => o.textContent)).toEqual(['Easy', 'Moderate', 'Challenging']);
+  });
+});
+
+describe('withdrawing another admin\'s question', () => {
+  const othersQuestion = { ...mkQuestion('q9'), authorId: 'another-admin' };
+
+  beforeEach(() => {
+    listPlatformQuestions.mockResolvedValue({
+      ok: true,
+      data: { total: 1, mineTotal: 0, questions: [othersQuestion] },
+    });
+  });
+
+  it('labels the row instead of implying it is yours', async () => {
+    render(<AdminQuestionBankPanel />);
+    expect(await screen.findByText('DUSRE ADMIN KA')).toBeTruthy();
+    expect(screen.queryByText('MY UPLOAD')).toBeNull();
+  });
+
+  it('warns inside the edit drawer before overwriting it', async () => {
+    render(<AdminQuestionBankPanel />);
+    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalled());
+    fireEvent.click(await screen.findByTitle(/^Edit/));
+    expect(screen.getByText(/kisi aur admin ka hai/)).toBeTruthy();
+  });
+
+  it('sends the cross-admin confirmation when saved', async () => {
+    render(<AdminQuestionBankPanel />);
+    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalled());
+    fireEvent.click(await screen.findByTitle(/^Edit/));
+    fireEvent.click(screen.getByText('Save'));
+    await waitFor(() => expect(updatePlatformQuestion).toHaveBeenCalled());
+    expect(updatePlatformQuestion.mock.calls[0][1]).toMatchObject({ confirmOther: true });
+  });
+
+  it('needs a second click before withdrawing it', async () => {
+    render(<AdminQuestionBankPanel />);
+    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalled());
+    fireEvent.click(await screen.findByTitle('Withdraw'));
+    expect(withdrawPlatformQuestion).not.toHaveBeenCalled();
+    expect(screen.getByText(/dobara dabayein/)).toBeTruthy();
+
+    fireEvent.click(screen.getByTitle(/Pakka/));
+    await waitFor(() => expect(withdrawPlatformQuestion).toHaveBeenCalled());
+    expect(withdrawPlatformQuestion.mock.calls[0][1]).toMatchObject({ confirmOther: true });
+  });
+
+  it('withdraws your own upload on the first click', async () => {
+    listPlatformQuestions.mockResolvedValue({
+      ok: true,
+      data: { total: 1, mineTotal: 1, questions: [mkQuestion('q1')] },
+    });
+    render(<AdminQuestionBankPanel />);
+    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalled());
+    fireEvent.click(await screen.findByTitle('Withdraw'));
+    await waitFor(() => expect(withdrawPlatformQuestion).toHaveBeenCalled());
+    expect(withdrawPlatformQuestion.mock.calls[0][1]).toMatchObject({ confirmOther: false });
+  });
+});
+
+describe('Test Composer — questions that vanished before publish', () => {
+  it('offers a choice instead of shrinking the paper silently', async () => {
+    publishPlatformTest.mockResolvedValue({
+      ok: false,
+      code: 'QUESTIONS_MISSING',
+      message: '2 question ab bank me nahi hain (withdraw ya delete ho chuke). 1 bache hain.',
+    });
+    render(<AdminTestComposerPanel />);
+    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalled());
+    fireEvent.change(screen.getByPlaceholderText(/Test title/), { target: { value: 'Mock 1' } });
+    fireEvent.click(await screen.findByText(/Question q1/));
+    fireEvent.click(screen.getByText(/Publish karein/));
+
+    await waitFor(() => expect(screen.getByText(/ab bank me nahi hain/)).toBeTruthy());
+    // The selection is NOT cleared — the admin can still cancel and refresh.
+    expect(screen.getByText(/1 selected/)).toBeTruthy();
+
+    publishPlatformTest.mockResolvedValue({ ok: true, message: 'done' });
+    fireEvent.click(screen.getByText(/Jo bache hain unse publish karein/));
+    await waitFor(() => expect(publishPlatformTest).toHaveBeenCalledTimes(2));
+    expect(publishPlatformTest.mock.calls[1][0]).toMatchObject({ allowPartial: true });
+  });
+
+  it('never sends allowPartial on a normal publish', async () => {
+    render(<AdminTestComposerPanel />);
+    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalled());
+    fireEvent.change(screen.getByPlaceholderText(/Test title/), { target: { value: 'Mock 1' } });
+    fireEvent.click(await screen.findByText(/Question q1/));
+    fireEvent.click(screen.getByText(/Publish karein/));
+    await waitFor(() => expect(publishPlatformTest).toHaveBeenCalled());
+    expect(publishPlatformTest.mock.calls[0][0].allowPartial).toBeUndefined();
   });
 });
