@@ -55,6 +55,7 @@ import {
   mediaErrorMessage,
   stopStream,
 } from '../lib/webrtc';
+import { isBrowserOnline, subscribeToBrowserNetwork } from '../lib/networkStatus';
 
 /** How long we let it ring before giving up (ms). */
 const RING_TIMEOUT_MS = 45_000;
@@ -114,6 +115,9 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [incomingCall, setIncomingCall] = useState<IncomingCall | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [realtimeStatus, setRealtimeStatus] = useState<CallContextValue['realtimeStatus']>('local');
+  const [browserOnline, setBrowserOnline] = useState<boolean>(() => isBrowserOnline());
+
+  useEffect(() => subscribeToBrowserNetwork(setBrowserOnline), []);
 
   // Refs hold everything that must survive a re-render but must NOT trigger
   // one: the peer connection, the streams, and the timers.
@@ -339,6 +343,10 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const startCall = useCallback(
     async (options: StartCallOptions) => {
       setError(null);
+      if (!isBrowserOnline()) {
+        setError('You are offline. Reconnect to the internet before starting a call.');
+        return;
+      }
       if (!areCallsAvailable()) {
         setError('Calls need a signed-in account on the server. Your messages are unaffected.');
         return;
@@ -634,7 +642,15 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setRealtimeStatus('local');
       return;
     }
+    if (!browserOnline) {
+      // Removing this subscription closes the idle global Realtime channel, so
+      // supabase-js does not keep retrying a WebSocket while the device has no
+      // internet. The effect re-subscribes immediately on the online event.
+      setRealtimeStatus('offline');
+      return;
+    }
 
+    setRealtimeStatus('connecting');
     const unsubscribe = subscribeToIncomingCalls(currentUser.id, {
       onStatus: setRealtimeStatus,
       onParticipant: async (participant: CallParticipantEntry) => {
@@ -670,7 +686,7 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // of the dependency list and read via the latest render through a ref-free
     // closure recreated only when the user changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser?.id]);
+  }, [browserOnline, currentUser?.id]);
 
   const value = useMemo<CallContextValue>(
     () => ({

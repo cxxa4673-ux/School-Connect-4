@@ -97,6 +97,7 @@ import { forViewer, userFacingMessage } from '../lib/userFacingError';
 import { primarySubject } from '../lib/teacherSubject';
 import { accountScopedKeysFor } from '../lib/accountScopedStorage';
 import { embargoMessage, isTestEmbargoed } from '../lib/testEmbargo';
+import { isBrowserOnline, subscribeToBrowserNetwork } from '../lib/networkStatus';
 
 /**
  * Onboarding completion is persisted per user id (D).
@@ -1033,6 +1034,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // just re-reads the SAME error map without actually re-fetching from the
   // backend — which is why the old banner showed the same error forever.
   const [syncRetryCount, setSyncRetryCount] = useState(0);
+  /**
+   * One connectivity source for REST polling, write-through and Realtime.
+   * When the browser says it is offline we keep rendering the local cache and
+   * open no doomed requests/sockets. Reconnect bumps hydration once so changes
+   * made offline and remote changes missed during the outage catch up.
+   */
+  const [browserOnline, setBrowserOnline] = useState<boolean>(() => isBrowserOnline());
+  const browserOnlineRef = useRef(browserOnline);
+  useEffect(() => subscribeToBrowserNetwork((online) => {
+    const wasOnline = browserOnlineRef.current;
+    browserOnlineRef.current = online;
+    setBrowserOnline(online);
+    if (online && !wasOnline) setSyncRetryCount((count) => count + 1);
+  }), []);
   const refreshSyncErrors = () => {
     // Clear stale errors first so a successful re-fetch clears the banner.
     clearAllCollectionErrors();
@@ -1106,7 +1121,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    */
   const [chatRealtimeStatus, setChatRealtimeStatus] = useState<
     'live' | 'connecting' | 'offline' | 'local'
-  >(() => (getStorageModeFromConfig() === 'supabase' ? 'connecting' : 'local'));
+  >(() =>
+    getStorageModeFromConfig() !== 'supabase'
+      ? 'local'
+      : isBrowserOnline()
+        ? 'connecting'
+        : 'offline'
+  );
   const retryChatSync = useCallback(() => {
     clearAllCollectionErrors();
     setChatSyncError(null);
@@ -1605,9 +1626,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // that RLS rejects (new row violates row-level security policy), flooding
     // the console with errors. The localStorage cache stays intact and syncs
     // once the user signs in.
-    if (!isAuthenticated || currentUser.profileHydrationPending) return;
+    if (!browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection('tests', stripDemoRecords(tests.filter(t => !t.localOnly && !t.practiceQuestionIds && !t.id.startsWith('practice_')), currentUser) as unknown as Record<string, unknown>[]);
-  }, [isAuthenticated, tests, currentUser, accountDataReady]);
+  }, [browserOnline, isAuthenticated, tests, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) return;
@@ -1616,7 +1637,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // that RLS rejects (new row violates row-level security policy), flooding
     // the console with errors. The localStorage cache stays intact and syncs
     // once the user signs in.
-    if (!isAuthenticated || currentUser.profileHydrationPending) return;
+    if (!browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
     // Migration 005 restricts question writes to teachers/institution_admins only.
     // Students and parents can READ questions but cannot INSERT/UPDATE them.
     // Attempting to upsert as a non-staff user always fails with "permission
@@ -1624,46 +1645,46 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // nothing the user does can fix. Skip the write for non-staff roles.
     if (currentUser.role !== 'teacher' && currentUser.role !== 'institution_admin') return;
     upsertCollection('questions', questions as unknown as Record<string, unknown>[]);
-  }, [isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending, accountDataReady]);
+  }, [browserOnline, isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated || currentUser.profileHydrationPending) return;
+    if (!browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'testAttempts',
       stripDemoRecords(testAttempts, currentUser).filter((row) => row.userId === currentUser.id) as unknown as Record<string, unknown>[]
     );
-  }, [isAuthenticated, testAttempts, currentUser, accountDataReady]);
+  }, [browserOnline, isAuthenticated, testAttempts, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated || currentUser.profileHydrationPending) return;
+    if (!browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'bookmarks',
       stripDemoRecords(bookmarks, currentUser) as unknown as Record<string, unknown>[]
     );
-  }, [isAuthenticated, bookmarks, currentUser, accountDataReady]);
+  }, [browserOnline, isAuthenticated, bookmarks, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated || currentUser.profileHydrationPending) return;
+    if (!browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'dailyGoals',
       stripDemoRecords(dailyGoals, currentUser) as unknown as Record<string, unknown>[]
     );
-  }, [isAuthenticated, dailyGoals, currentUser, accountDataReady]);
+  }, [browserOnline, isAuthenticated, dailyGoals, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, the initial demo profile would be upserted on every boot,
     // causing RLS rejects since the demo profile has no owning user.
-    if (!isAuthenticated || currentUser.profileHydrationPending) return;
+    if (!browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection('currentUser', [currentUser as unknown as Record<string, unknown>]);
-  }, [isAuthenticated, currentUser, accountDataReady]);
+  }, [browserOnline, isAuthenticated, currentUser, accountDataReady]);
   // institution is written exactly once, by the single guarded effect below —
   // a second, unguarded writer used to upsert the seeded Apex Academy row
   // (id inst_apex_1) for every signed-in account, which RLS
@@ -1718,7 +1739,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
   useEffect(() => {
     if (isDemoUser(currentUser)) return;
-    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || currentUser.profileHydrationPending) return;
+    if (getStorageModeFromConfig() !== 'supabase' || !browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
     const seq = ++chatWriteSeqRef.current;
     let cancelled = false;
 
@@ -1877,7 +1898,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => {
       cancelled = true;
     };
-  }, [channels, chatMessages, currentUser, chatSyncNonce]);
+  }, [browserOnline, channels, chatMessages, currentUser, chatSyncNonce]);
 
   /**
    * Self-heal a failed send. `retryChatSync()` is the manual button; this is
@@ -1912,14 +1933,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated || currentUser.profileHydrationPending) return;
+    if (!browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'marketplaceItems',
       stripDemoRecords(marketplaceItems, currentUser).map(
         (it) => ({ ...it, authorId: it.authorId || currentUser.id }) as unknown as Record<string, unknown>
       )
     );
-  }, [isAuthenticated, marketplaceItems, currentUser]);
+  }, [browserOnline, isAuthenticated, marketplaceItems, currentUser]);
   // `exam_options` and `class_options` are catalog/reference tables. They are
   // seeded by Supabase migrations and are intentionally read-only for normal
   // students. Do not write a user's local selection back to these global tables:
@@ -1931,7 +1952,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // This is also what persists the enrollment roster/counters across devices.
   useEffect(() => {
     // Signed-out visitors have no usable uid — writing would be an RLS reject.
-    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || currentUser.profileHydrationPending) return;
+    if (getStorageModeFromConfig() !== 'supabase' || !browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
     // The seeded institution is Apex Academy (inst_apex_1). Writing it under a
     // real user's uid would hand them that organisation's row.
     if (isDemoRecord(institution)) {
@@ -1941,16 +1962,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
     upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
-  }, [institution, currentUser, isAuthenticated]);
+  }, [browserOnline, institution, currentUser, isAuthenticated]);
   useEffect(() => {
     if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated || currentUser.profileHydrationPending) return;
+    if (!browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'studentSyllabusRecords',
       stripDemoRecords(studentSyllabusRecords, currentUser) as unknown as Record<string, unknown>[]
     );
-  }, [isAuthenticated, studentSyllabusRecords, currentUser]);
+  }, [browserOnline, isAuthenticated, studentSyllabusRecords, currentUser]);
 
   // Realtime: subscribe to chat_messages INSERTs so messages sent by OTHER users
   // (a teacher replying from a different device, etc.) appear instantly. We skip
@@ -2010,6 +2031,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // conversation the other person created), we pull that channel in so it shows.
   useEffect(() => {
     if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
+    if (!browserOnline) {
+      setChatRealtimeStatus('offline');
+      return;
+    }
+    setChatRealtimeStatus('connecting');
     const unsubscribe = subscribeToChatMessages((raw, event) => {
       if (!raw?.id || !raw.channelId) return;
       const isNew = event === 'INSERT';
@@ -2076,7 +2102,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       (status) => setChatRealtimeStatus(status)
     );
     return unsubscribe;
-  }, [isAuthenticated]);
+  }, [browserOnline, isAuthenticated]);
 
   // Realtime: when ANOTHER user adds me to a conversation (they used my unique
   // ID), surface it right away instead of waiting for a reload. Also fires when
@@ -2085,14 +2111,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Channels already in my list are ignored (their own updates are cosmetic and
   // message-level traffic is handled by the chat_messages subscription).
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || !browserOnline) return;
     const unsubscribe = subscribeToNewChannels((channel) => {
       if (!channel?.id) return;
       if (channelsRef.current.some((c) => c.id === channel.id)) return;
       void absorbIncomingChannel(channel);
     }, (status) => setChatRealtimeStatus(status));
     return unsubscribe;
-  }, [isAuthenticated]);
+  }, [browserOnline, isAuthenticated]);
 
   // -------------------------------------------------------------------------
   // Realtime fallback — a plain poll, so a conversation still works when
@@ -2117,16 +2143,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [presenceChannelId]);
 
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || !browserOnline) return;
     let cancelled = false;
-    let inFlight = false;
+    let messageInFlight = false;
+    let channelListInFlight = false;
+
+    const tabIsHidden = () => typeof document !== 'undefined' && document.hidden;
 
     /** Pull the newest state of the OPEN conversation. */
     const pullOpenConversation = async () => {
-      if (inFlight || cancelled) return;
+      if (messageInFlight || cancelled || tabIsHidden() || !isBrowserOnline()) return;
       const channelId = presenceChannelIdRef.current;
       if (!channelId) return;
-      inFlight = true;
+      messageInFlight = true;
       try {
         const remote = await fetchRecentChannelMessages(channelId);
         if (cancelled || !remote.length) return;
@@ -2135,15 +2164,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return merged === null ? prev : { ...prev, [channelId]: merged };
         });
       } catch {
-        /* offline — the poll retries on the next tick */
+        /* transport helper applies backoff; the next eligible tick retries */
       } finally {
-        inFlight = false;
+        messageInFlight = false;
       }
     };
 
     /** Pull conversations I am not holding yet (someone added me by ID). */
     const pullChannelList = async () => {
-      if (cancelled) return;
+      if (channelListInFlight || cancelled || tabIsHidden() || !isBrowserOnline()) return;
+      channelListInFlight = true;
       try {
         const remote = await fetchMyChannels();
         if (cancelled) return;
@@ -2153,18 +2183,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           void absorbIncomingChannel(channel);
         }
       } catch {
-        /* offline — the poll retries on the next tick */
+        /* transport helper applies backoff; the next eligible tick retries */
+      } finally {
+        channelListInFlight = false;
       }
     };
 
     const pullAll = () => {
-      if (typeof document !== 'undefined' && document.hidden) return;
+      if (tabIsHidden() || !isBrowserOnline()) return;
       void pullOpenConversation();
       void pullChannelList();
     };
 
-    const messageTimer = setInterval(pullAll, CHAT_POLL_CONVERSATION_MS);
-    // The conversation list moves far less often than the open thread.
+    // The open thread is latency-sensitive. The channel list is not: keeping it
+    // out of the 5-second callback fixes the accidental 4× request rate that
+    // produced repeated fetchMyChannels errors during an outage.
+    const messageTimer = setInterval(pullOpenConversation, CHAT_POLL_CONVERSATION_MS);
     const channelTimer = setInterval(pullChannelList, CHAT_POLL_CHANNEL_LIST_MS);
     const onWake = () => pullAll();
     if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onWake);
@@ -2181,7 +2215,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (typeof window !== 'undefined') window.removeEventListener('focus', onWake);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthenticated]);
+  }, [browserOnline, isAuthenticated]);
 
   // One-time hydration: on a real (non-demo) Supabase session, load my
   // conversations from the backend so a reload shows everything — including
@@ -2225,13 +2259,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
     })();
     return () => { cancelled = true; };
-  }, [currentUser.id, isAuthenticated]);
+  }, [browserOnline, currentUser.id, isAuthenticated]);
 
   // L3: typing + online presence, scoped to the OPEN conversation only.
   // (One global topic used to expose every typing signal + the platform-wide
   // online roster to every signed-in client.)
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase' || !presenceChannelId) return;
+    if (getStorageModeFromConfig() !== 'supabase' || !presenceChannelId || !browserOnline) return;
     const presence = createTypingPresence({
       userId: currentUser.id,
       name: currentUser.name || 'Someone',
@@ -2245,10 +2279,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       presence.close();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser.id, presenceChannelId]);
+  }, [browserOnline, currentUser.id, presenceChannelId]);
 
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase' || !presenceChannelId) {
+    if (getStorageModeFromConfig() !== 'supabase' || !presenceChannelId || !browserOnline) {
       setOnlineUserIds([]);
       return;
     }
@@ -2260,12 +2294,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!presence) return;
     return () => presence.close();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser.id, presenceChannelId]);
+  }, [browserOnline, currentUser.id, presenceChannelId]);
 
   // History/analytics are independent of the question bank, marketplace and
   // institutional queries. Their slowest request must not gate scorecards.
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || !browserOnline) return;
     let cancelled = false;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 8000);
@@ -2283,7 +2317,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setDataSyncErrors({ ...getCollectionErrors() });
       }).finally(() => window.clearTimeout(timer));
     return () => { cancelled = true; controller.abort(); window.clearTimeout(timer); };
-  }, [currentUser.id, currentUser.role, currentUser.institutionId, isAuthenticated, syncRetryCount]);
+  }, [browserOnline, currentUser.id, currentUser.role, currentUser.institutionId, isAuthenticated, syncRetryCount]);
 
   // One-time and user-scoped hydration from the real backend (when Supabase is configured).
   // Automatically scopes requests based on currentUser role and institutionId,
@@ -2292,7 +2326,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let cancelled = false;
     (async () => {
       const mode = getStorageModeFromConfig();
-      if (mode !== 'supabase' || !isAuthenticated) return;
+      if (mode !== 'supabase' || !isAuthenticated || !browserOnline) return;
       const isDemo = isDemoUser(currentUser);
       try {
         const testFilter = getScopedQueryFilter('tests', currentUser);
@@ -2354,7 +2388,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, isAuthenticated, syncRetryCount]);
+  }, [browserOnline, currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, isAuthenticated, syncRetryCount]);
 
   // Warm Firebase before the user clicks Google, so the popup opens inside the
   // click's user activation (avoids auth/popup-blocked).

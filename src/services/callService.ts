@@ -25,6 +25,7 @@
 import { getSupabase } from '../lib/supabase';
 import { getStorageMode } from '../lib/config';
 import { uniqueLocalId } from '../lib/localId';
+import { isBrowserOnline } from '../lib/networkStatus';
 import {
   CallEndReason,
   CallKind,
@@ -424,9 +425,13 @@ export function subscribeToIncomingCalls(
   handlers: CallEventHandlers
 ): () => void {
   const supabase = getSupabase();
-  if (!supabase || !userId) return () => {};
+  if (!supabase || !userId || !isBrowserOnline()) {
+    if (supabase && userId) handlers.onStatus?.('offline');
+    return () => {};
+  }
 
   const channel = supabase.channel(`calls_incoming_${userId}`);
+  let active = true;
 
   channel.on(
     'postgres_changes',
@@ -441,19 +446,26 @@ export function subscribeToIncomingCalls(
     }
   );
 
-  channel.subscribe((status) => handlers.onStatus?.(realtimeLabel(status)));
+  channel.subscribe((status) => {
+    if (active) handlers.onStatus?.(realtimeLabel(status));
+  });
 
   return () => {
-    supabase.removeChannel(channel);
+    active = false;
+    void supabase.removeChannel(channel);
   };
 }
 
 /** Watch one call end-to-end: its row, its participants, and its signals. */
 export function subscribeToCall(callId: string, handlers: CallEventHandlers): () => void {
   const supabase = getSupabase();
-  if (!supabase || !callId) return () => {};
+  if (!supabase || !callId || !isBrowserOnline()) {
+    if (supabase && callId) handlers.onStatus?.('offline');
+    return () => {};
+  }
 
   const channel = supabase.channel(`call_${callId}`);
+  let active = true;
 
   channel.on(
     'postgres_changes',
@@ -479,10 +491,13 @@ export function subscribeToCall(callId: string, handlers: CallEventHandlers): ()
     }
   );
 
-  channel.subscribe((status) => handlers.onStatus?.(realtimeLabel(status)));
+  channel.subscribe((status) => {
+    if (active) handlers.onStatus?.(realtimeLabel(status));
+  });
 
   return () => {
-    supabase.removeChannel(channel);
+    active = false;
+    void supabase.removeChannel(channel);
   };
 }
 

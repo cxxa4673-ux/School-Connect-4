@@ -23,6 +23,7 @@ import { getStorageMode } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
 import { Question, UserRole, ChatChannel, ChatMessage } from '../types';
 import { parseLockedUntil } from '../lib/testEmbargo';
+import { isBrowserOnline, isNetworkFailure } from '../lib/networkStatus';
 
 /** Collection keys in the client map to Supabase table names. */
 export const TABLE_MAP = {
@@ -1110,6 +1111,12 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
   rows: RowType[]
 ): Promise<UpsertResult> {
   if (getStorageMode() !== 'supabase' || rows.length === 0) return { ok: true, skipped: true };
+  // The local cache is already authoritative while disconnected. Report a
+  // skipped write so chat keeps its pending ids, but do not start a guaranteed-
+  // failing auth/PostgREST request (or paint it as a schema/sync error).
+  if (!isBrowserOnline()) {
+    return { ok: false, skipped: true, error: 'Offline — waiting to sync.' };
+  }
 
   // Start the write-through acknowledgement synchronously (before any await) so
   // the UI shows 'syncing' immediately — the same contract ProfileModal relies
@@ -1320,7 +1327,9 @@ export async function fetchCollection<RowType>(
   filter?: Record<string, unknown>,
   signal?: AbortSignal
 ): Promise<RowType[]> {
-  if (getStorageMode() !== 'supabase') return [];
+  // An offline read is a cache hit, not a backend/schema failure. AppContext
+  // re-runs hydration on the browser's next online event.
+  if (getStorageMode() !== 'supabase' || !isBrowserOnline()) return [];
   const supabase = getSupabase();
   if (!supabase) return [];
 
@@ -1554,27 +1563,118 @@ export async function softDeleteRow(collection: CollectionKey, rowId: string): P
 // the same mapping the rest of the app uses.
 // ---------------------------------------------------------------------------
 
+/**
+ * Chat has both an open-thread poll and a channel-list poll. When the network
+ * disappears, letting both loops hit PostgREST on every tick creates an error
+ * storm without increasing the chance of recovery. A short exponential circuit
+ * breaker keeps cached chat usable and retries automatically (5s → 10s → … →
+ * 60s). A real browser `online` transition resets it on the next attempted read.
+ */
+const CHAT_READ_TIMEOUT_MS = 10_000;
+const CHAT_READ_BACKOFF_BASE_MS = 5_000;
+const CHAT_READ_BACKOFF_MAX_MS = 60_000;
+const CHAT_READ_WARNING_INTERVAL_MS = 60_000;
+let chatReadFailures = 0;
+let chatReadRetryAt = 0;
+let chatReadLastWarnAt = 0;
+let chatReadLastObservedOnline = true;
+const chatReadWarningByOperation = new Map<string, { message: string; at: number }>();
+
+function canAttemptChatRead(): boolean {
+  const online = isBrowserOnline();
+  if (!online) {
+    chatReadLastObservedOnline = false;
+    return false;
+  }
+  if (!chatReadLastObservedOnline) {
+    // A browser-confirmed reconnect deserves an immediate attempt, regardless
+    // of the old outage's remaining backoff.
+    chatReadFailures = 0;
+    chatReadRetryAt = 0;
+  }
+  chatReadLastObservedOnline = true;
+  return Date.now() >= chatReadRetryAt;
+}
+
+function chatReadSucceeded(): void {
+  chatReadFailures = 0;
+  chatReadRetryAt = 0;
+}
+
+function chatReadFailed(operation: string, error: unknown): void {
+  const message = errorMessage(error) || String(error || 'Unknown error');
+  const now = Date.now();
+
+  if (isNetworkFailure(error)) {
+    chatReadFailures += 1;
+    const delay = Math.min(
+      CHAT_READ_BACKOFF_MAX_MS,
+      CHAT_READ_BACKOFF_BASE_MS * 2 ** Math.max(0, chatReadFailures - 1)
+    );
+    chatReadRetryAt = now + delay;
+
+    // `offline` is already visible in OfflineIndicator. Do not turn a normal
+    // connectivity loss into a wall of scary console errors.
+    if (!isBrowserOnline()) return;
+    if (now - chatReadLastWarnAt < CHAT_READ_WARNING_INTERVAL_MS) return;
+    chatReadLastWarnAt = now;
+    console.warn(
+      `[dataService] Chat backend is temporarily unreachable; using cached conversations and retrying with backoff: ${message}`
+    );
+    return;
+  }
+
+  // Schema/RLS errors are actionable and must remain visible, but the same
+  // poll must not print the identical line every 5–20 seconds forever.
+  const previous = chatReadWarningByOperation.get(operation);
+  if (previous?.message === message && now - previous.at < CHAT_READ_WARNING_INTERVAL_MS) return;
+  chatReadWarningByOperation.set(operation, { message, at: now });
+  console.warn(`[dataService] ${operation} failed:`, message);
+}
+
+/** Test hook: each transport test starts with a closed circuit. */
+export function __resetChatReadNetworkStateForTests(): void {
+  chatReadFailures = 0;
+  chatReadRetryAt = 0;
+  chatReadLastWarnAt = 0;
+  chatReadLastObservedOnline = true;
+  chatReadWarningByOperation.clear();
+}
+
+function chatReadAbort(): { controller: AbortController | null; clear: () => void } {
+  if (typeof AbortController === 'undefined') return { controller: null, clear: () => {} };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CHAT_READ_TIMEOUT_MS);
+  return { controller, clear: () => clearTimeout(timer) };
+}
+
 /** The signed-in account's channels (newest activity first). Empty in local mode. */
 export async function fetchMyChannels(): Promise<ChatChannel[]> {
-  if (getStorageMode() !== 'supabase') return [];
+  if (getStorageMode() !== 'supabase' || !canAttemptChatRead()) return [];
   const supabase = getSupabase();
   if (!supabase) return [];
+  const abort = chatReadAbort();
   try {
-    const { data, error } = await supabase
+    let query = supabase
       .from('chat_channels')
       .select('*')
       .order('last_message_time', { ascending: false, nullsFirst: false })
       .limit(500);
+    if (abort.controller) query = query.abortSignal(abort.controller.signal);
+    const { data, error } = await query;
     if (error) {
-      console.warn('[dataService] fetchMyChannels failed:', error.message);
+      chatReadFailed('fetchMyChannels', error);
       return [];
     }
-    return (data as Record<string, unknown>[])
+    chatReadSucceeded();
+    return ((data || []) as Record<string, unknown>[])
       .map((r) => dbToRow<ChatChannel>(r))
       .map((c) => ({ ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) }));
   } catch (err) {
-    console.warn('[dataService] fetchMyChannels threw:', err);
+    chatReadFailed('fetchMyChannels', err);
     return [];
+  } finally {
+    abort.clear();
   }
 }
 
@@ -1593,20 +1693,30 @@ function toDisplayClock(value: unknown): string {
 
 /** Fetch one channel by id (RLS returns null unless the caller is a member). */
 export async function fetchChannelById(channelId: string): Promise<ChatChannel | null> {
-  if (getStorageMode() !== 'supabase' || !channelId) return null;
+  if (getStorageMode() !== 'supabase' || !channelId || !canAttemptChatRead()) return null;
   const supabase = getSupabase();
   if (!supabase) return null;
+  const abort = chatReadAbort();
   try {
-    const { data, error } = await supabase
+    let query = supabase
       .from('chat_channels')
       .select('*')
-      .eq('id', channelId)
-      .maybeSingle();
-    if (error || !data) return null;
+      .eq('id', channelId);
+    if (abort.controller) query = query.abortSignal(abort.controller.signal);
+    const { data, error } = await query.maybeSingle();
+    if (error) {
+      chatReadFailed('fetchChannelById', error);
+      return null;
+    }
+    chatReadSucceeded();
+    if (!data) return null;
     const c = dbToRow<ChatChannel>(data as Record<string, unknown>);
     return { ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) };
-  } catch {
+  } catch (err) {
+    chatReadFailed('fetchChannelById', err);
     return null;
+  } finally {
+    abort.clear();
   }
 }
 
@@ -1618,26 +1728,32 @@ export async function fetchRecentChannelMessages(
   channelId: string,
   limit = 200
 ): Promise<ChatMessage[]> {
-  if (getStorageMode() !== 'supabase' || !channelId) return [];
+  if (getStorageMode() !== 'supabase' || !channelId || !canAttemptChatRead()) return [];
   const supabase = getSupabase();
   if (!supabase) return [];
+  const abort = chatReadAbort();
   try {
-    const { data, error } = await supabase
+    let query = supabase
       .from('chat_messages')
       .select('*')
       .eq('channel_id', channelId)
       .order('timestamp', { ascending: true })
       .limit(limit);
+    if (abort.controller) query = query.abortSignal(abort.controller.signal);
+    const { data, error } = await query;
     if (error) {
-      console.warn('[dataService] fetchRecentChannelMessages failed:', error.message);
+      chatReadFailed('fetchRecentChannelMessages', error);
       return [];
     }
-    return (data as Record<string, unknown>[])
+    chatReadSucceeded();
+    return ((data || []) as Record<string, unknown>[])
       .map((r) => dbToRow<ChatMessage>(r))
       .map((m) => ({ ...m, timestamp: toDisplayClock(m.timestamp) }));
   } catch (err) {
-    console.warn('[dataService] fetchRecentChannelMessages threw:', err);
+    chatReadFailed('fetchRecentChannelMessages', err);
     return [];
+  } finally {
+    abort.clear();
   }
 }
 
