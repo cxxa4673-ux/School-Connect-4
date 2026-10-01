@@ -114,6 +114,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
                   const isSelected = selectedDay === cell.day;
                   return (
                     <Button variant="ghost"
+                      size="cell"
                       key={cell.day}
                       type="button"
                       disabled={cell.inFuture}

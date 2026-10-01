@@ -73,11 +73,11 @@ const AI_GLASS_ICON =
 const AI_GLASS_ICON_STATE =
   'grid h-9 w-9 shrink-0 place-items-center rounded-full text-white backdrop-blur-md transition focus-visible:bg-white/20';
 const AI_COMPOSER_ICON =
-  'grid h-9 w-9 shrink-0 place-items-center rounded-full border border-slate-200 bg-slate-100 text-slate-300 transition hover:bg-cyan-50 hover:text-cyan-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/80 dark:hover:text-cyan-400';
+  'grid h-10 w-10 shrink-0 place-items-center rounded-full border border-slate-200 bg-slate-100 text-slate-300 transition hover:bg-cyan-50 hover:text-cyan-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/80 dark:hover:text-cyan-400';
 const AI_VOICE_ICON =
-  'grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-400 transition hover:text-cyan-600 dark:hover:text-cyan-400';
+  'grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-400 transition hover:text-cyan-600 dark:hover:text-cyan-400';
 const AI_SEND_ICON =
-  'grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cyan-600 text-white shadow-md ' +
+  'grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cyan-600 text-white shadow-md ' +
   'shadow-cyan-500/30 transition hover:bg-cyan-700 disabled:bg-slate-200 disabled:text-slate-400 ' +
   'disabled:shadow-none dark:disabled:bg-slate-800';
 const AI_LAUNCHER =
@@ -886,7 +886,11 @@ export const ConnectAIAssistant: React.FC = () => {
       {/* 1. PERSISTENT FLOATING TRIGGER BUTTON (VISIBLE IN ALL NON-CHAT MODES) */}
       {showFloatingButton && (
         <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-3 select-none pointer-events-auto">
-          <Button variant="ghost" type="button" data-glyph-cell="" id="floating-gemini-ai-button" onClick={() => setIsAIAssistantOpen(true)} title="Open AI Mentor" aria-label="Open AI Mentor" className={AI_LAUNCHER}>
+          {/* `stateful` keeps the launcher's own gradient/border/shadow/padding.
+              Without it the Button strips those classes as "style drift" and
+              falls back to the transparent ghost fill — which is why this
+              floating logo was nearly invisible against the page. */}
+          <Button variant="ghost" type="button" data-glyph-cell="" id="floating-gemini-ai-button" stateful onClick={() => setIsAIAssistantOpen(true)} title="Open AI Mentor" aria-label="Open AI Mentor" className={AI_LAUNCHER}>
             {/* Glowing Pulse Ring */}
             <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-teal-400 via-cyan-500 to-blue-500 opacity-60 blur-md group-hover:opacity-100 animate-pulse" />
 
@@ -1087,7 +1091,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 }}
                                 selected={currentExam === exam}
                                 className="text-left">
-                                {exam}
+                                <span className="text-sm">{exam}</span>
                               </Chip>
                             ))}
                           </div>
@@ -1442,7 +1446,7 @@ export const ConnectAIAssistant: React.FC = () => {
 
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold tracking-tight">
+                        <span className="text-sm font-bold tracking-tight">
                           {currentUser?.role === 'parent'
                             ? 'Parent Mirror AI'
                             : currentUser?.role === 'teacher'
@@ -1451,7 +1455,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 ? 'Institutional AI'
                                 : 'AI Mentor'}
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.2 bg-black/25 rounded-full font-mono text-cyan-300">
+                        <span className="text-xs px-1.5 py-0.2 bg-black/25 rounded-full font-mono text-cyan-300">
                           {currentUser?.role === 'parent'
                             ? `Child: ${childDisplayName}`
                             : currentUser?.role === 'teacher'
@@ -1459,7 +1463,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               : currentExam}
                         </span>
                       </div>
-                      <span className="text-[10px] text-cyan-100 block -mt-0.5">
+                      <span className="text-xs text-cyan-100 block -mt-0.5">
                         {currentUser?.role === 'parent'
                           ? 'Academic & Well-being Advisor'
                           : currentUser?.role === 'teacher'
@@ -1527,16 +1531,16 @@ export const ConnectAIAssistant: React.FC = () => {
                         }`}
                       >
                         <div
-                          className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm ${
+                          className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-sm ${
                             isUser
                               ? 'bg-cyan-600 text-white'
                               : 'bg-gradient-to-tr from-cyan-600 to-blue-600 text-white'
                           }`}
                         >
                           {isUser ? (
-                            <User className="w-3.5 h-3.5" />
+                            <User className="w-4 h-4" />
                           ) : (
-                            <Bot className="w-3.5 h-3.5" />
+                            <Bot className="w-4 h-4" />
                           )}
                         </div>
 
@@ -1544,7 +1548,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           // The tutor's bubble is wider than the student's: a worked
                           // solution with a table or a display equation needs the room,
                           // and the answer is what the student came for.
-                          className={`p-3.5 rounded-2xl space-y-2 shadow-sm ${
+                          className={`p-4 rounded-2xl space-y-2 shadow-sm ${
                             isUser ? 'max-w-[85%]' : 'max-w-[93%] w-full'
                           } ${
                             isUser
@@ -1667,7 +1671,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           )}
 
                           <div
-                            className="select-text font-normal leading-relaxed text-xs sm:text-sm"
+                            className="select-text font-normal leading-relaxed text-sm sm:text-[15px]"
                             data-ai-source={msg.source || undefined}
                           >
                             {isUser ? (
@@ -1689,7 +1693,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               visibleMessages[visibleMessages.length - 1] && (
                               <div
                                 data-ai-deck-saved
-                                className="mt-1 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300"
+                                className="mt-1 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300"
                               >
                                 <Layers className="w-3.5 h-3.5 shrink-0" />
                                 <span>
@@ -1728,8 +1732,12 @@ export const ConnectAIAssistant: React.FC = () => {
                                       <Chip key={`${msg.id}-${act.action}`} data-ai-action={act.action} onClick={() =>
                                           handleSuggestedAction(resolved)
                                         }>
-                                        <Zap className="w-3 h-3" />
-                                        {act.label}
+                                        <Zap className="w-3.5 h-3.5" />
+                                        {/* The span carries the size: Chip's own
+                                            text-xs sits later in the stylesheet
+                                            than text-sm, so a class override on
+                                            the chip would lose. */}
+                                        <span className="text-sm">{act.label}</span>
                                       </Chip>
                                     );
                                   })}
@@ -1737,7 +1745,7 @@ export const ConnectAIAssistant: React.FC = () => {
                             )}
 
                           {!isUser && (
-                            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400">
+                            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-400">
                               <span className="font-mono">{msg.timestamp}</span>
                               <div className="flex items-center gap-2">
                                 <Button variant="ghost" onClick={() =>
@@ -1877,7 +1885,7 @@ export const ConnectAIAssistant: React.FC = () => {
                     <div className="flex flex-wrap gap-2">
                       {getPromptAssistList().map((prompt, idx) => (
                         <Chip key={idx} onClick={() => handleSendMessage(prompt)}>
-                          <span>{prompt}</span>
+                          <span className="text-sm">{prompt}</span>
                         </Chip>
                       ))}
                     </div>
@@ -1949,7 +1957,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1">
                   {getQuickActions().map((a) => (
                     <Chip key={a.label} onClick={() => handleSendMessage(a.prompt)}>
-                      {a.label}
+                      <span className="text-sm">{a.label}</span>
                     </Chip>
                   ))}
                 </div>
@@ -2029,7 +2037,7 @@ export const ConnectAIAssistant: React.FC = () => {
                     }
                   }}
                   disabled={isLoading}
-                  className="flex-1 bg-transparent text-xs sm:text-sm text-slate-100 placeholder-slate-400 focus:outline-none px-1 min-w-0"
+                  className="flex-1 bg-transparent text-sm sm:text-[15px] text-slate-100 placeholder-slate-400 focus:outline-none px-1 min-w-0"
                 />
 
                 {/* Voice Mic Button */}

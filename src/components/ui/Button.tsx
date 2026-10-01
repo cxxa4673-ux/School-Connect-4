@@ -20,6 +20,11 @@
  *
  *   size      md        default — 36px minimum height, 12px label
  *             sm        dense toolbars — 32px minimum height, 12px label
+ *             cell      fixed-pixel data-viz squares (contribution heatmap):
+ *                       a 13px day cell cannot carry the 36px tap target +
+ *                       padding of md, so this size strips geometry to zero
+ *                       and lets the caller own the exact box size. Never use
+ *                       for text-labelled actions.
  *
  * Two deliberate rules keep the vocabulary closed:
  *
@@ -48,7 +53,7 @@ import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react';
 import { buttonSpring } from './animations';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger';
-export type ButtonSize = 'sm' | 'md';
+export type ButtonSize = 'sm' | 'md' | 'cell';
 
 /** Variant = colour only. Geometry lives in SIZE_CLASSES so the two never mix. */
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
@@ -63,6 +68,10 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   md: 'min-h-9 px-3.5 py-2 gap-2 text-xs',
   sm: 'min-h-8 px-3 py-1.5 gap-1.5 text-xs',
+  // Contribution-grid cells: exact fixed-pixel squares, geometry stripped.
+  // Without this, md's padding + min-h-9 inflated every 13px heatmap day to
+  // ~41×36px and the 26-week grid grew a page-wide horizontal scroller.
+  cell: 'min-h-0 p-0',
 };
 
 const BASE_CLASSES =
@@ -152,20 +161,27 @@ export const Button: React.FC<ButtonProps> = ({
   // semantic, focus and motion behaviour.
   const layoutClassName = stateful ? className : layoutOnlyClassName(className);
 
+  // `wrap` must REPLACE `whitespace-nowrap`, not stack `whitespace-normal` on
+  // top of it: Tailwind v4 emits `.whitespace-nowrap` after `.whitespace-normal`
+  // in the stylesheet, so with equal specificity the stacked override silently
+  // loses and the label still cannot wrap (verified in the built CSS).
+  const classList = [
+    BASE_CLASSES,
+    VARIANT_CLASSES[resolvedVariant],
+    SIZE_CLASSES[size],
+    fullWidth ? 'w-full' : '',
+    align === 'left' ? 'justify-start text-left' : '',
+    layoutClassName,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <motion.button
       type="button"
-      className={[
-        BASE_CLASSES,
-        VARIANT_CLASSES[resolvedVariant],
-        SIZE_CLASSES[size],
-        fullWidth ? 'w-full' : '',
-        align === 'left' ? 'justify-start text-left' : '',
-        wrap ? 'whitespace-normal break-words' : '',
-        layoutClassName,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={
+        wrap ? classList.replace(/\bwhitespace-nowrap\b/, 'whitespace-normal break-words') : classList
+      }
       // A 5% spring made neighbours look as though they were jumping out of
       // their row in dense toolbars. Keep tactile feedback, but inside the
       // control's visual footprint so adjacent actions stay aligned.

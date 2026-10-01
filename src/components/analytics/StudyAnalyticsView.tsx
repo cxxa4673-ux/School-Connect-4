@@ -257,8 +257,11 @@ export const StudyAnalyticsView: React.FC = () => {
 
       {/* ---------------- OVERVIEW: HEATMAP ---------------- */}
       {tab === 'overview' && (
+        // `min-w-0` on both children is load-bearing: without it a grid item
+        // sizes to the heatmap's intrinsic width and the whole PAGE grows a
+        // horizontal scroller instead of the grid clipping to its column.
         <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
-          <div className={card}>
+          <div className={`${card} min-w-0`}>
             <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-4">
               <CalendarDays className="w-4 h-4 text-emerald-400" /> Study heatmap
             </h2>
@@ -269,7 +272,7 @@ export const StudyAnalyticsView: React.FC = () => {
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-4 min-w-0">
             <div className={card}>
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -576,7 +579,7 @@ export const StudyAnalyticsView: React.FC = () => {
       {/* ---------------- PATTERNS ---------------- */}
       {tab === 'patterns' && (
         <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
-          <div className={card}>
+          <div className={`${card} min-w-0`}>
             <h2 className="text-sm font-bold text-white flex items-center gap-2">
               <BarChart3 className="w-4 h-4 text-purple-400" /> When you actually study
             </h2>

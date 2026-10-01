@@ -384,8 +384,13 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
             <Button variant="ghost"
               key={item.id}
               type="button"
+              fullWidth
+              wrap
               onClick={() => setSelected(item)}
-              className="text-left p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:border-emerald-500/40 hover:bg-slate-900 transition-all duration-200 hover:-translate-y-0.5"
+              // flex-col: rows must stack vertically; the shared Button is a
+              // row flex container, so without this the card's lines ran
+              // side-by-side past the card edge.
+              className="flex-col items-stretch text-left p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:border-emerald-500/40 hover:bg-slate-900 transition-all duration-200 hover:-translate-y-0.5"
             >
               <div className="flex items-start justify-between gap-2">
                 <h3 className="text-sm font-bold text-white leading-snug">{item.title}</h3>
