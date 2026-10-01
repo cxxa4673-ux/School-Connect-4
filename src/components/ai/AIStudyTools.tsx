@@ -86,6 +86,12 @@ const ICONS: Record<StudyToolId, React.ComponentType<{ className?: string }>> = 
 const cardCls = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl backdrop-blur';
 const inputCls =
   'w-full bg-slate-900/60 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition';
+
+// Every study tool is one option in the same selector, not a different kind
+// of button. Keeping a single geometry here prevents long names/descriptions
+// (for example “Step-by-Step Solve”) from creating a visibly uneven picker.
+const toolTileCls =
+  'relative h-full min-h-28 w-full flex-col items-start justify-start rounded-2xl border border-transparent p-3 text-left transition-[background-color,box-shadow]';
 const labelCls = 'block text-slate-400 mb-1.5 text-xs font-semibold uppercase tracking-wide';
 
 const KNOWN_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
@@ -825,16 +831,20 @@ export const AIStudyTools: React.FC = () => {
         )}
       </motion.div>
 
-      {/* Tool picker — staggered in, with a sliding active ring */}
-      <StaggerList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+      {/* Tool picker — staggered in, with a sliding active ring. `auto-rows-fr`
+          plus the shared tile class keeps every option the same size, even when
+          a label or description wraps onto more lines. */}
+      <StaggerList className="grid auto-rows-fr grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
         {STUDY_TOOLS.map((t) => {
           const Icon = ICONS[t.id];
           const active = t.id === toolId;
           return (
-            <StaggerItem key={t.id}>
+            <StaggerItem key={t.id} className="h-full">
               <Button
                 stateful
                 type="button"
+                data-study-tool={t.id}
+                aria-pressed={active}
                 onClick={() => {
                   if (t.id === toolId) return;
                   cancelGeneration();
@@ -845,10 +855,10 @@ export const AIStudyTools: React.FC = () => {
                 whileHover={reduceMotion ? undefined : { y: -4 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.97 }}
                 transition={cardSpring}
-                className={`relative w-full text-left rounded-2xl border p-3 transition-colors ${
+                className={`${toolTileCls} ${
                   active
-                    ? 'border-blue-500 bg-blue-600/15 shadow-lg shadow-blue-900/30'
-                    : 'border-slate-700/60 bg-slate-800/50 hover:border-slate-500'
+                    ? 'bg-blue-600/15 shadow-md shadow-blue-900/20'
+                    : 'bg-slate-800/50 shadow-sm shadow-slate-950/5 hover:bg-slate-800/75 hover:shadow-md'
                 }`}
               >
                 {active && (

@@ -213,6 +213,29 @@ describe('AIStudyTools', () => {
     await waitFor(() => expect(screen.getByText('Idea')).toBeTruthy());
   });
 
+  it('renders every study tool as an equal-sized selector tile and marks the active one', () => {
+    render(<AIStudyTools />);
+
+    const tiles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-study-tool]'));
+    expect(tiles).toHaveLength(10);
+    tiles.forEach((tile) => {
+      // The picker has one shared geometry, so long labels/descriptions cannot
+      // turn a single tool into a differently sized button.
+      expect(tile.className).toContain('h-full');
+      expect(tile.className).toContain('min-h-28');
+      expect(tile.className).toContain('w-full');
+    });
+    const explain = document.querySelector<HTMLButtonElement>('[data-study-tool="explain"]');
+    const quiz = document.querySelector<HTMLButtonElement>('[data-study-tool="quiz"]');
+    expect(explain).toBeTruthy();
+    expect(quiz).toBeTruthy();
+    expect(explain?.getAttribute('aria-pressed')).toBe('true');
+
+    fireEvent.click(quiz as HTMLButtonElement);
+    expect(explain?.getAttribute('aria-pressed')).toBe('false');
+    expect(quiz?.getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('shows the count control only for countable tools', () => {
     render(<AIStudyTools />);
     // Explain (default) is not countable…
