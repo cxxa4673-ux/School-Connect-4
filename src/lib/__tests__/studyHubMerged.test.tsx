@@ -86,69 +86,62 @@ describe('merged Study page', () => {
     expect(within(dialog).getByText(/Critical angle is defined only/i)).toBeTruthy();
   });
 
-  it('tabs left-aligned, aur search un filters ke saath ek hi group me (audit #11)', () => {
+  it('keeps navigation, search and filters inside one compact finder', () => {
     const { container } = render(<StudyHub />);
     const explore = screen.getByRole('button', { name: 'Explore' });
-    const tabsRow = explore.parentElement as HTMLElement;
-    const search = container.querySelector('input[aria-label="Study material me dhoondo"]')!;
-    const firstShelf = container.querySelector('button[data-shelf]')!;
+    const finder = screen.getByLabelText('Study material finder');
+    const search = screen.getByLabelText('Study material me dhoondo');
+    const materialType = screen.getByLabelText('Material type');
+    const subject = screen.getByLabelText('Subject');
 
-    // Tabs apne hi row me, left se shuru — pehle ye centred grid me the aur
-    // search ko panel ke doosre kinare par dhakel dete the.
-    expect(tabsRow.className).toContain('self-start');
-    expect(tabsRow.className).not.toContain('mx-auto');
-
-    // Search aur category shelves EK group hain: "kis shelf me" + "kya dhoondo"
-    // ek hi decision hai, isliye dono ek wrapper ke andar rehte hain.
-    const group = search.closest('div.flex') as HTMLElement;
-    expect(group).toBeTruthy();
-    expect(group.className).toContain('lg:flex-row');
-    expect(group.contains(firstShelf)).toBe(true);
+    expect(finder.contains(explore)).toBe(true);
+    expect(finder.contains(search)).toBe(true);
+    expect(finder.contains(materialType)).toBe(true);
+    expect(finder.contains(subject)).toBe(true);
+    // The old page put eight category buttons plus subject buttons in stacked
+    // rows. The redesign keeps those filters as two clear selects instead.
+    expect(container.querySelectorAll('button[data-shelf]')).toHaveLength(0);
   });
 
-  it('jo shelf zyada use hui wo `All` ke turant baad dikhti hai', () => {
+  it('remembers the most-used material type without returning a row of filter buttons', () => {
     localStorage.clear();
-    const { container } = render(<StudyHub />);
-    const row = container.querySelector('.custom-scrollbar')!;
-    const order = () =>
-      Array.from(row.querySelectorAll('button[data-shelf]')).map((b) =>
-        b.getAttribute('data-shelf'),
-      );
+    const { unmount } = render(<StudyHub />);
+    const materialType = screen.getByLabelText('Material type') as HTMLSelectElement;
+    const optionValues = () => Array.from(materialType.options).map((option) => option.value);
 
-    // Shuruaat me default (canonical) order.
-    expect(order().slice(0, 3)).toEqual(['All', 'Books', 'Guides']);
+    expect(optionValues().slice(0, 3)).toEqual(['All', 'Books', 'Guides']);
 
-    // 3 tap Revision Papers par, 1 tap Notes par -> yaaddasht ban gayi.
-    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
-    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
-    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
-    fireEvent.click(screen.getByRole('button', { name: /^Notes/ }));
-    expect(order().slice(0, 3)).toEqual(['All', 'Revision Papers', 'Notes']);
+    fireEvent.change(materialType, { target: { value: 'Revision Papers' } });
+    fireEvent.change(materialType, { target: { value: 'Notes' } });
+    fireEvent.change(materialType, { target: { value: 'Revision Papers' } });
+    fireEvent.change(materialType, { target: { value: 'Revision Papers' } });
+    expect(optionValues().slice(0, 3)).toEqual(['All', 'Revision Papers', 'Notes']);
 
-    // Dobara mount (naya page open) par bhi wahi order — yaaddasht rehti hai.
-    cleanup();
-    const again = render(<StudyHub />);
-    const rowAgain = again.container.querySelector('.custom-scrollbar')!;
-    expect(
-      Array.from(rowAgain.querySelectorAll('button[data-shelf]')).map((b) =>
-        b.getAttribute('data-shelf'),
-      ).slice(0, 3),
-    ).toEqual(['All', 'Revision Papers', 'Notes']);
+    unmount();
+    render(<StudyHub />);
+    const remembered = screen.getByLabelText('Material type') as HTMLSelectElement;
+    expect(Array.from(remembered.options).map((option) => option.value).slice(0, 3)).toEqual([
+      'All',
+      'Revision Papers',
+      'Notes',
+    ]);
   });
 
-  it('shelves aur subject filter chalte hain (Concept Maps → Guides → Notes + Biology)', () => {
+  it('material type and subject filters still work', () => {
     render(<StudyHub />);
+    const materialType = screen.getByLabelText('Material type');
+    const subject = screen.getByLabelText('Subject');
 
-    fireEvent.click(screen.getByRole('button', { name: /^Concept Maps/ }));
+    fireEvent.change(materialType, { target: { value: 'Concept Maps' } });
     expect(screen.getByText('Organic Chemistry Functional-Group Concept Map')).toBeTruthy();
     expect(screen.getByText('Human Physiology Systems Concept Map')).toBeTruthy();
     expect(screen.queryByText('Ray Optics: NCERT-to-JEE Study Guide')).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: /^Guides/ }));
+    fireEvent.change(materialType, { target: { value: 'Guides' } });
     expect(screen.getByText('Ray Optics: NCERT-to-JEE Study Guide')).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: /^Notes/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Biology' }));
+    fireEvent.change(materialType, { target: { value: 'Notes' } });
+    fireEvent.change(subject, { target: { value: 'Biology' } });
     expect(screen.getByText('Molecular Basis of Inheritance — NCERT Notes')).toBeTruthy();
     expect(screen.queryByText('Electrostatics Core Notes and Formula Links')).toBeNull();
   });
@@ -281,7 +274,7 @@ describe('Library aur Book Store se live link', () => {
     render(<StudyHub />);
     expect(screen.getByText('Teacher ka Notes: Thermodynamics')).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: /^Notes/ }));
+    fireEvent.change(screen.getByLabelText('Material type'), { target: { value: 'Notes' } });
     expect(screen.getByText('Teacher ka Notes: Thermodynamics')).toBeTruthy();
   });
 
