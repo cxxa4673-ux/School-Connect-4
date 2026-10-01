@@ -86,7 +86,6 @@ export const LibraryQuickCard: React.FC = () => {
         </div>
         <Button
           variant="ghost"
-          size="sm"
           className="shrink-0"
           onClick={() => setCurrentView('ncert')}
         >

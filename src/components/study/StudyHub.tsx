@@ -361,7 +361,6 @@ export const StudyHub: React.FC = () => {
                 <div className="flex justify-end">
                   <Button
                     variant="ghost"
-                    size="sm"
                     type="button"
                     onClick={() => {
                       setQuery('');
@@ -478,7 +477,6 @@ export const StudyHub: React.FC = () => {
                     <div className="flex items-center gap-1.5">
                       <Button
                         variant="ghost"
-                        size="sm"
                         onClick={() =>
                           triggerAIQuickPrompt(
                             `Give me an interactive quiz and study guide on: ${item.title}`,
@@ -492,7 +490,6 @@ export const StudyHub: React.FC = () => {
                       </Button>
                       <Button
                         variant="primary"
-                        size="sm"
                         onClick={() => openGuide(item)}
                         aria-label={`Open ${item.title}`}
                       >

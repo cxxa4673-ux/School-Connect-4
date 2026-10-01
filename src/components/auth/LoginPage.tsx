@@ -456,7 +456,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
               <div className="mb-2.5 flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-amber-300" />
                 <div>
-                  <p className="text-xs font-bold text-amber-100">Development mock school</p>
+                  <p className="text-xs font-bold text-amber-200">Development mock school</p>
                   <p className="text-[10px] text-amber-200/70">Choose a connected profile to preview. Production me ye panel nahi aata.</p>
                 </div>
               </div>

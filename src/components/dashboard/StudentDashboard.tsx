@@ -846,7 +846,6 @@ export const StudentDashboard: React.FC = () => {
               {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
               <Button
                 variant="ghost"
-                size="sm"
                 className="shrink-0 self-start sm:self-center"
                 onClick={() => setCurrentView('pyq')}
               >
