@@ -52,6 +52,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const [page, setPage] = React.useState(0);
   const pageSize = 25;
   const [myTotal, setMyTotal] = React.useState(0);
+  const loadRequestRef = React.useRef(0);
 
   // Single-add form
   const [showAdd, setShowAdd] = React.useState(false);
@@ -82,6 +83,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
   }, [search]);
 
   const load = React.useCallback(async () => {
+    const requestId = ++loadRequestRef.current;
     setLoading(true);
     const commonFilters = {
       exam: filterExam || undefined,
@@ -103,7 +105,16 @@ export const AdminQuestionBankPanel: React.FC = () => {
     const mineRes = showOnlyMine
       ? res
       : await listPlatformQuestions({ ...commonFilters, authorId: currentUser.id, limit: 1, offset: 0 }, me);
+    if (requestId !== loadRequestRef.current) return;
     if (res.ok && res.data) {
+      // A delete/withdraw can make the current page disappear. Move back to
+      // the last valid page instead of leaving an apparently broken empty list.
+      const lastPage = Math.max(0, Math.ceil(res.data.total / pageSize) - 1);
+      if (page > lastPage) {
+        setPage(lastPage);
+        setLoading(false);
+        return;
+      }
       setQuestions(res.data.questions);
       setTotal(res.data.total);
       setMyTotal(mineRes.ok && mineRes.data ? mineRes.data.total : 0);
