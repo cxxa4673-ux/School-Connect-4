@@ -141,6 +141,84 @@ export function registerPlatformContent(
     });
   });
 
+  // GET — the bank's own taxonomy, so the Admin Console can offer DROPDOWNS
+  // instead of free-text filter boxes. A filter you have to type is a guessing
+  // game ("Phy"? "Physics"? "physics"?) and a typo silently returns nothing;
+  // the admin should only ever be offered values the bank actually contains.
+  //
+  // The payload is the list of DISTINCT (exam, subject, chapter, topic, year,
+  // difficulty) tuples with a row count each — not the rows themselves. A bank
+  // of thousands of questions collapses to a few hundred tuples, so the client
+  // can derive every cascade (exam → subject → chapter → topic → year) locally
+  // with no further round trips.
+  //
+  // Same column-fallback ladder as the listing route: a deploy that has not run
+  // migration 037 yet has no `deleted_at`, and must still get its taxonomy.
+  app.get('/api/platform-content/question-facets', auth, limiter, async (req: Request, res) => {
+    const uid = await requirePlatformAdmin(req);
+    if (!uid) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Question bank backend available nahi hai. Thodi der baad try karein.', 503);
+    const authorId = sanitizeString(req.query?.authorId, 120).trim();
+    // Hard cap so one admin request can never pull an unbounded table. If the
+    // bank ever outgrows it the response says so and the UI keeps its
+    // type-anything fallback instead of pretending the list is complete.
+    const SCAN_LIMIT = 5000;
+
+    const buildQuery = (selectStr: string, withDeletedFilter: boolean) => {
+      let q = db.from('questions').select(selectStr).range(0, SCAN_LIMIT - 1);
+      if (withDeletedFilter) q = (q as any).is('deleted_at', null);
+      if (authorId) q = q.eq('author_id', authorId);
+      return q;
+    };
+
+    const FACET_COLS = 'exam_type,subject,chapter,topic,year,difficulty';
+    const attempts = [
+      { sel: `${FACET_COLS},deleted_at`, del: true },
+      { sel: FACET_COLS, del: false },
+      { sel: '*', del: false },
+    ];
+
+    let data: any[] | null = null;
+    let lastErr: any = null;
+    for (const at of attempts) {
+      const { data: d, error } = await buildQuery(at.sel, at.del);
+      if (!error) { data = d as any[]; break; }
+      lastErr = error;
+      const msg = String((error as any)?.message || '').toLowerCase();
+      if (!msg.includes('column') && !msg.includes('does not exist') && !msg.includes('deleted_at') && !msg.includes('author_id')) break;
+    }
+
+    if (!data) {
+      console.error('[platform-content/question-facets] load failed:', lastErr?.message || lastErr);
+      return bad(res, 'DB_ERROR', `Filter options load nahi hue: ${String(lastErr?.message || '').slice(0, 120)}`, 500);
+    }
+
+    const byKey = new Map<string, { exam: string; subject: string; chapter: string; topic: string; year: number; difficulty: string; n: number }>();
+    for (const r of data as Record<string, unknown>[]) {
+      const combo = {
+        exam: sanitizeString(r.exam_type ?? (r as any).examType, 60).trim(),
+        subject: sanitizeString(r.subject, 60).trim(),
+        chapter: sanitizeString(r.chapter, 120).trim(),
+        topic: sanitizeString(r.topic, 120).trim(),
+        year: Number(r.year) || 0,
+        difficulty: sanitizeString(r.difficulty, 20).trim(),
+        n: 0,
+      };
+      const key = `${combo.exam}|${combo.subject}|${combo.chapter}|${combo.topic}|${combo.year}|${combo.difficulty}`;
+      const hit = byKey.get(key);
+      if (hit) hit.n += 1;
+      else byKey.set(key, { ...combo, n: 1 });
+    }
+
+    res.json({
+      ok: true,
+      scanned: data.length,
+      truncated: data.length >= SCAN_LIMIT,
+      combos: Array.from(byKey.values()),
+    });
+  });
+
   // DELETE ALL — bulk purge bank (platform admin only, confirm required)
   app.delete('/api/platform-content/questions', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);

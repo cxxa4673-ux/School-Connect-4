@@ -127,6 +127,31 @@ export function listPlatformQuestions(
   return send('GET', `/api/platform-content/questions?${params.toString()}`, undefined, profile);
 }
 
+/**
+ * One distinct (exam, subject, chapter, topic, year, difficulty) tuple that the
+ * bank actually contains, with `n` = how many questions carry it. The Admin
+ * Console turns these into cascading dropdowns, so a filter can never be a
+ * typo and every offered option is guaranteed to return rows.
+ */
+export interface QuestionFacetCombo {
+  exam: string;
+  subject: string;
+  chapter: string;
+  topic: string;
+  year: number;
+  difficulty: string;
+  n: number;
+}
+
+export function fetchQuestionFacets(
+  opts: { authorId?: string } = {},
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{ combos: QuestionFacetCombo[]; scanned: number; truncated: boolean }>> {
+  const params = new URLSearchParams();
+  if (opts.authorId) params.set('authorId', opts.authorId);
+  return send('GET', `/api/platform-content/question-facets?${params.toString()}`, undefined, profile);
+}
+
 /** Single question ya poori bulk list — server har row dobara validate karta hai. */
 export function uploadPlatformQuestions(
   items: QuestionDraft[] | QuestionDraft,
