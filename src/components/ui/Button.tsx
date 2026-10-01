@@ -118,6 +118,12 @@ export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {
   /** In-flight state: disables the button and exposes `aria-busy`. */
   loading?: boolean;
   /**
+   * Allows a selected/answered/palette control to retain its state-dependent
+   * fill and border. Use only when colour itself conveys the control's current
+   * state; ordinary actions must use a shared variant instead.
+   */
+  stateful?: boolean;
+  /**
    * LAYOUT ONLY (margins, widths, grid/flex placement, `flex-col`). Never pass
    * colour, radius, padding or type-size utilities here — that is exactly the
    * drift this component exists to remove.
@@ -132,6 +138,7 @@ export const Button: React.FC<ButtonProps> = ({
   align = 'center',
   wrap = false,
   loading = false,
+  stateful = false,
   disabled,
   className = '',
   children,
@@ -140,7 +147,10 @@ export const Button: React.FC<ButtonProps> = ({
   const reduceMotion = useReducedMotion();
   const isDisabled = disabled || loading;
   const resolvedVariant = inferLegacyVariant(variant, className);
-  const layoutClassName = layoutOnlyClassName(className);
+  // Stateful answer/tab/palette controls deliberately own a fill that conveys
+  // state. They opt out of class filtering while retaining the shared Button's
+  // semantic, focus and motion behaviour.
+  const layoutClassName = stateful ? className : layoutOnlyClassName(className);
 
   return (
     <motion.button

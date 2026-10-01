@@ -678,8 +678,7 @@ export const BookStore: React.FC = () => {
                           badge.kind === 'free'
                             ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
                             : 'bg-amber-600 hover:bg-amber-500 text-white'
-                        }`}
-                      >
+                        }`} stateful>
                         {busyItemId === item.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
                         ) : (
@@ -990,8 +989,7 @@ const Chip: React.FC<{ active: boolean; onClick: () => void; children: React.Rea
       active
         ? 'bg-blue-600 border-blue-500 text-white'
         : 'bg-slate-800/70 border-slate-700 text-slate-300 hover:text-white'
-    }`}
-  >
+    }`} stateful>
     {children}
   </Button>
 );

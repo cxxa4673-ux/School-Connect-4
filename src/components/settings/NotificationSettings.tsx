@@ -106,8 +106,7 @@ export const NotificationSettings: React.FC = () => {
               onClick={() => update({ [t.key]: !prefs[t.key] } as Partial<NotificationPreferences>)}
               className={`relative w-10 h-[22px] rounded-full transition-colors shrink-0 ${
                 prefs[t.key] ? 'bg-rose-500' : 'bg-slate-700'
-              }`}
-            >
+              }`} stateful>
               <motion.span
                 layout
                 transition={{ type: 'spring', stiffness: 500, damping: 30 }}

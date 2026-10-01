@@ -96,7 +96,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
         </div>
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
           {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
-            <Button variant="ghost" key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+            <Button variant="ghost" key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
               {s}
             </Button>
           ))}

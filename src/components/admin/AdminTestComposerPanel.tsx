@@ -412,8 +412,7 @@ export const AdminTestComposerPanel: React.FC = () => {
                 onClick={() => toggle(q)}
                 className={`w-full text-left p-2.5 rounded-lg border text-xs transition ${
                   selected.has(q.id) ? 'bg-indigo-500/15 border-indigo-500/60' : 'bg-slate-800/40 border-slate-800 hover:border-slate-600'
-                }`}
-              >
+                }`} stateful>
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-slate-200 truncate">{q.questionText.slice(0, 110)} {q.authorId === currentUser.id && <span className="text-emerald-400 text-[10px]">(MY)</span>}</p>
                   <span className={`shrink-0 px-2 py-1 rounded-md text-[10px] font-bold ${selected.has(q.id) ? 'bg-emerald-600 text-white' : 'bg-indigo-600/80 text-indigo-50'}`}>{selected.has(q.id) ? '✓ Added' : '+ Add'}</span>

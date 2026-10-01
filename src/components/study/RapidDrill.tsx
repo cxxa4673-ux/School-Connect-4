@@ -164,8 +164,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
               key={s}
               type="button"
               onClick={() => restart(s, null)}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${!focus && subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-            >
+              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${!focus && subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
               {s}
             </Button>
           ))}
@@ -215,8 +214,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
                   type="button"
                   disabled={showResult}
                   onClick={() => answer(i)}
-                  className={`w-full p-3 rounded-xl border text-xs sm:text-sm text-left transition flex items-start justify-between gap-3 ${cls}`}
-                >
+                  className={`w-full p-3 rounded-xl border text-xs sm:text-sm text-left transition flex items-start justify-between gap-3 ${cls}`} stateful>
                   <span className="flex gap-2 min-w-0"><span className="font-mono text-slate-500">({String.fromCharCode(97 + i)})</span><span className="min-w-0"><RichText text={opt} /></span></span>
                   {showResult && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />}
                   {showResult && isPicked && !isCorrect && <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />}

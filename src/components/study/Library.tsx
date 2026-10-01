@@ -117,8 +117,7 @@ export const Library: React.FC = () => {
                 section === key
                   ? 'bg-emerald-500 text-slate-900 shadow-lg shadow-emerald-500/20 scale-[1.02]'
                   : 'bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white'
-              }`}
-            >
+              }`} stateful>
               {label}
             </Button>
           ))}
@@ -285,8 +284,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
                 classLevel === c.value
                   ? 'bg-emerald-500 text-slate-900'
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
+              }`} stateful>
               {c.label}
             </Button>
           ))}
@@ -305,8 +303,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
                 subject === s
                   ? 'bg-emerald-500 text-slate-900'
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
+              }`} stateful>
               {s}
             </Button>
           ))}
@@ -363,8 +360,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
               shelf === s
                 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
                 : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:text-white'
-            }`}
-          >
+            }`} stateful>
             {SHELF_ICON[s]}
             {s}
             <span className="text-[10px] opacity-70">{count}</span>

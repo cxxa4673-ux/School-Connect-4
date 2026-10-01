@@ -684,8 +684,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                   selectedClass === cl
                     ? 'bg-emerald-600 text-white font-bold'
                     : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
+                }`} stateful>
                 Class {cl} NCERT
               </Button>
             ))}
@@ -702,8 +701,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                   selectedSubject === sub
                     ? 'bg-slate-700 text-emerald-300 font-bold'
                     : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
+                }`} stateful>
                 {sub}
               </Button>
             ))}
@@ -770,8 +768,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                   book === b.id
                     ? 'border-emerald-500 bg-emerald-950/30'
                     : 'border-slate-800 bg-slate-900 hover:border-emerald-500/40'
-                }`}
-              >
+                }`} stateful>
                 <p className="text-[11px] text-emerald-400 font-bold uppercase tracking-wider">
                   NCERT · Class {b.classLevel}
                 </p>
@@ -841,8 +838,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                       : isChapterRead(book, i + 1)
                         ? 'border-emerald-700 bg-emerald-950/40 text-emerald-300'
                         : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-emerald-500/40'
-                  }`}
-                >
+                  }`} stateful>
                   {isChapterRead(book, i + 1) ? '✓ ' : ''}
                   Chapter {i + 1}
                 </Button>

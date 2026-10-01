@@ -294,7 +294,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               // wrong) — a semantic state the five colour variants cannot
               // express, so it stays a marked stateful control.
               <Button variant="ghost"
-                data-stateful=""
+                stateful
                 key={optIdx}
                 disabled={checking || (hasAnswered && !check?.error)}
                 onClick={() => handleSelectOption(optIdx)}

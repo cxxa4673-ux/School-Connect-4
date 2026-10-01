@@ -13,8 +13,8 @@ import path from 'node:path';
  *
  *   1. `Button.tsx` owns exactly five variants (colour) and two sizes (geometry),
  *      and the two never mix inside one class string.
- *   2. The ?view=dashboard files contain no hand-rolled `<button>` — the only
- *      exception is a `role="switch"`, which is a different control family.
+ *   2. The audited views contain no hand-rolled `<button>`; even specialised
+ *      stateful controls route through the shared primitive.
  *   3. The typography floor and the radius scale are still in `src/index.css`.
  *
  * A new bespoke button fails this test until somebody either adopts `Button`
@@ -125,9 +125,6 @@ const stripComments = (source: string) =>
 /** JSX arrows contain a `>` — neutralise it before reading a tag's attributes. */
 const scan = (source: string) => stripComments(source).replace(/=>/g, '=\u00bb');
 
-/** Raw <button> tags that are exempt from the shared vocabulary, with the reason. */
-const EXEMPT_BUTTONS = /role="switch"|data-glyph-cell|data-structural|data-stateful|data-surface/;
-
 function rawButtons(file: string): string[] {
   const tags: string[] = [];
   for (const m of scan(read(file)).matchAll(/<button((?:[^>]|\n)*?)>/g)) tags.push(m[1]);
@@ -182,22 +179,15 @@ describe('design system — button vocabulary', () => {
 });
 
 describe('design system — the audited pages have no hand-rolled buttons', () => {
-  it.each([...PAGE_FILES, ...CHAT_FILES, ...AUTH_FILES, ...PYQ_FILES, ...FLASHCARDS_FILES, ...TEST_ENGINE_FILES, ...BOOKMARKS_FILES, ...FORUM_FILES, ...MISTAKES_FILES, ...STUDY_FILES])('%s only renders <Button>/<Chip>', (file) => {
-    const offenders = rawButtons(file).filter((tag) => !EXEMPT_BUTTONS.test(tag));
-    expect(offenders).toEqual([]);
+  const auditedFiles = [...PAGE_FILES, ...CHAT_FILES, ...AUTH_FILES, ...PYQ_FILES, ...FLASHCARDS_FILES, ...TEST_ENGINE_FILES, ...BOOKMARKS_FILES, ...FORUM_FILES, ...MISTAKES_FILES, ...STUDY_FILES];
+
+  it.each(auditedFiles)('%s only renders <Button>/<Chip>', (file) => {
+    expect(rawButtons(file)).toEqual([]);
     expect(stripComments(read(file))).not.toMatch(/<AnimatedButton/);
   });
 
-  it('the exemptions stay narrow: a switch, a glyph cell or a click-catcher', () => {
-    // If an exemption ever grows into "any button with a class name", the guard
-    // is worthless — so pin the reasons down to the three families above.
-    const exempt = CHAT_FILES.flatMap(rawButtons).filter((tag) => EXEMPT_BUTTONS.test(tag));
-    expect(exempt.length).toBeGreaterThan(0);
-    for (const tag of exempt) {
-      expect(/role="switch"|data-glyph-cell|data-structural/.test(tag)).toBe(true);
-      // …and each of them still carries an accessible name.
-      expect(/aria-label=|["`]?aria-labelledby=|>\s*\w|\{\w+\}/.test(tag)).toBe(true);
-    }
+  it('has no remaining chat-control exemptions', () => {
+    expect(CHAT_FILES.flatMap(rawButtons)).toEqual([]);
   });
 });
 

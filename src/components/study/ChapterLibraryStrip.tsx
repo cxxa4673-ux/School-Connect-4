@@ -93,8 +93,7 @@ export const ChapterLibraryStrip: React.FC<{
               className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-[11px] font-semibold transition hover:brightness-125 ${
                 TYPE_CHIP[item.contentType] ||
                 'bg-slate-800 text-slate-300 border-slate-700'
-              }`}
-            >
+              }`} stateful>
               <BookOpen className="w-3 h-3" aria-hidden="true" />
               {item.title}
               {(item.url || item.contentType === 'Book') && (

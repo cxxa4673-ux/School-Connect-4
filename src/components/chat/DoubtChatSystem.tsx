@@ -2107,8 +2107,7 @@ export const DoubtChatSystem: React.FC = () => {
                                 aria-expanded={menuOpen}
                                 className={`min-h-0 px-1 py-0.5 ${
                                   menuOpen ? 'opacity-100' : 'opacity-70 md:opacity-0 md:group-hover:opacity-100'
-                                }`}
-                              >
+                                }`} stateful>
                                 <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                               </Button>
                             )}
@@ -2225,8 +2224,7 @@ export const DoubtChatSystem: React.FC = () => {
                                   r.mine
                                     ? 'border-indigo-500/50 bg-indigo-600/25 text-slate-100'
                                     : 'border-slate-700 bg-slate-800 text-slate-200'
-                                }`}
-                              >
+                                }`} stateful>
                                 <span aria-hidden="true">{r.emoji}</span>
                                 {r.count > 1 && <span className="text-xs" aria-hidden="true">{r.count}</span>}
                               </Button>

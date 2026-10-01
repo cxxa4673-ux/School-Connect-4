@@ -92,8 +92,7 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
           isMine
             ? 'bg-white text-indigo-700 hover:bg-indigo-50'
             : 'bg-indigo-600 text-white hover:bg-indigo-500'
-        }`}
-      >
+        }`} stateful>
         {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
       </Button>
 

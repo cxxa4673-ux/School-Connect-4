@@ -166,8 +166,7 @@ export const CallOverlay: React.FC = () => {
               data-glyph-cell=""
               onClick={() => void declineIncoming()}
               className={`${CALL_CONTROL} h-14 w-14 bg-rose-600 text-white hover:bg-rose-500`}
-              aria-label="Decline call"
-            >
+              aria-label="Decline call" stateful>
               <PhoneOff className="h-6 w-6" aria-hidden="true" />
             </Button>
             <Button variant="ghost"
@@ -175,8 +174,7 @@ export const CallOverlay: React.FC = () => {
               data-glyph-cell=""
               onClick={() => void acceptIncoming()}
               className={`${CALL_CONTROL} h-14 w-14 bg-emerald-600 text-white hover:bg-emerald-500`}
-              aria-label="Accept call"
-            >
+              aria-label="Accept call" stateful>
               <Phone className="h-6 w-6" aria-hidden="true" />
             </Button>
           </div>
@@ -297,8 +295,7 @@ export const CallOverlay: React.FC = () => {
               : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
           }`}
           aria-label={activeCall.isMuted ? 'Unmute' : 'Mute'}
-          title={activeCall.isMuted ? 'Unmute' : 'Mute'}
-        >
+          title={activeCall.isMuted ? 'Unmute' : 'Mute'} stateful>
           {activeCall.isMuted ? (
             <MicOff className="h-5 w-5" aria-hidden="true" />
           ) : (
@@ -317,8 +314,7 @@ export const CallOverlay: React.FC = () => {
                 : 'bg-slate-700 text-rose-300'
             }`}
             aria-label={activeCall.isVideoOn ? 'Turn camera off' : 'Turn camera on'}
-            title={activeCall.isVideoOn ? 'Turn camera off' : 'Turn camera on'}
-          >
+            title={activeCall.isVideoOn ? 'Turn camera off' : 'Turn camera on'} stateful>
             {activeCall.isVideoOn ? (
               <Video className="h-5 w-5" aria-hidden="true" />
             ) : (
@@ -332,8 +328,7 @@ export const CallOverlay: React.FC = () => {
           data-glyph-cell=""
           onClick={() => void endCall()}
           className={`${CALL_CONTROL} h-14 w-14 bg-rose-600 text-white hover:bg-rose-500`}
-          aria-label="End call"
-        >
+          aria-label="End call" stateful>
           <PhoneOff className="h-6 w-6" aria-hidden="true" />
         </Button>
       </div>

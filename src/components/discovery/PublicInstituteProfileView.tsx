@@ -285,8 +285,7 @@ export const PublicInstituteProfileView: React.FC = () => {
             onClick={() => setTab(key)}
             className={`px-3.5 py-2 text-sm font-semibold border-b-2 whitespace-nowrap ${
               tab === key ? 'text-white border-indigo-500' : 'text-slate-400 border-transparent hover:text-slate-200'
-            }`}
-          >
+            }`} stateful>
             {label}
           </Button>
         ))}

@@ -154,8 +154,7 @@ const AdminApprovalsPanel: React.FC = () => {
                 onClick={() => setNoteFor(noteFor === row.id ? '' : row.id)}
                 className={`flex-1 px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 border ${
                   noteFor === row.id ? 'bg-rose-600 border-rose-500 text-white' : 'bg-slate-800 border-slate-700 text-rose-300 hover:bg-rose-500/10'
-                }`}
-              >
+                }`} stateful>
                 <X className="w-3.5 h-3.5" /> Reject
               </Button>
             </div>
@@ -329,8 +328,7 @@ export const AdminConsoleView: React.FC = () => {
             onClick={() => setTab(t.id)}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition ${
               tab === t.id ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
-            }`}
-          >
+            }`} stateful>
             {t.icon} {t.label}
           </Button>
         ))}

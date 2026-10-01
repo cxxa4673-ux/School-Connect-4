@@ -127,7 +127,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
                     <div className="text-slate-200"><span className="font-semibold">{f.name}:</span> <span className="font-mono text-cyan-200">{f.expr}</span></div>
                     <div className="text-[11px] text-slate-400 mt-0.5">{f.note}</div>
                   </div>
-                  <Button variant="ghost" type="button" onClick={() => { setSelectedId(k.id); setQuery(''); }} className={`text-[11px] font-semibold ${SUBJECT_TONE[k.subject]} hover:underline whitespace-nowrap`}>
+                  <Button variant="ghost" type="button" onClick={() => { setSelectedId(k.id); setQuery(''); }} className={`text-[11px] font-semibold ${SUBJECT_TONE[k.subject]} hover:underline whitespace-nowrap`} stateful>
                     {k.chapter} <ChevronRight className="w-3 h-3 inline" />
                   </Button>
                 </li>
@@ -150,8 +150,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
                       onClick={() => setSelectedId(k.id)}
                       className={`w-full text-left px-2 py-1.5 rounded-lg text-xs transition flex items-center justify-between gap-2 ${
                         selectedId === k.id ? 'bg-cyan-600/20 text-cyan-100 border border-cyan-500/40' : 'text-slate-300 hover:bg-slate-800 border border-transparent'
-                      }`}
-                    >
+                      }`} stateful>
                       <span className="truncate">{k.chapter}</span>
                       <span className="text-[10px] font-mono text-slate-500 shrink-0">{k.formulas.length}</span>
                     </Button>

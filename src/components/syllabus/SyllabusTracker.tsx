@@ -258,8 +258,7 @@ export const SyllabusTracker: React.FC = () => {
                       activeCode === child.code
                         ? 'bg-emerald-600 text-white shadow-sm'
                         : 'bg-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
+                    }`} stateful>
                     <User className="w-3.5 h-3.5" />
                     <span>{child.name} ({child.code})</span>
                   </Button>
@@ -330,8 +329,7 @@ export const SyllabusTracker: React.FC = () => {
               onClick={() => setSelectedSubject(sub)}
               className={`px-3.5 py-1.5 rounded-lg transition ${
                 selectedSubject === sub ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+              }`} stateful>
               {sub}
             </Button>
           ))}
@@ -871,8 +869,7 @@ export const SyllabusTracker: React.FC = () => {
               selectedSubject === sub
                 ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/30'
                 : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
-            }`}
-          >
+            }`} stateful>
             {sub === 'All' ? '✨ All Subjects' : sub === 'Physics' ? '⚡ Physics' : sub === 'Chemistry' ? '🧪 Chemistry' : '📐 Mathematics'}
           </Button>
         ))}
@@ -972,8 +969,7 @@ export const SyllabusTracker: React.FC = () => {
                               ? 'bg-blue-500/20 text-blue-200 border-blue-400/60'
                               : 'bg-slate-700/60 text-slate-200 border-slate-500/60'
                             : 'bg-slate-900 text-slate-500 border-slate-800 hover:text-slate-300 hover:border-slate-700'
-                        }`}
-                      >
+                        }`} stateful>
                         {st}
                       </Button>
                     ))}

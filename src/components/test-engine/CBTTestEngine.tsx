@@ -820,7 +820,7 @@ export const CBTTestEngine: React.FC = () => {
                     // The fill IS the state (idle / chosen / correct / wrong):
                     // a state the five colour variants cannot express, marked.
                     <Button variant="ghost"
-                      data-stateful=""
+                      stateful
                       key={optIdx}
                       onClick={() => handleSelectOption(optIdx)}
                       className={`w-full p-4 rounded-xl border text-left text-xs sm:text-sm transition flex items-start gap-3.5 min-h-[48px] active:scale-[0.99] cursor-pointer ${
@@ -945,7 +945,7 @@ export const CBTTestEngine: React.FC = () => {
                     // marked, not answered, not visited) — marked, like the
                     // option rows.
                     <Button variant="ghost"
-                      data-stateful=""
+                      stateful
                       key={q.id}
                       onClick={() => handleJumpToQuestion(idx)}
                       className={`h-8 rounded text-xs font-mono font-bold transition flex items-center justify-center ${colorClass} ${

@@ -585,8 +585,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                       <Button variant="ghost"
                         onClick={() => withdraw(q)}
                         title={confirmWithdrawId === q.id ? 'Pakka? Dobara dabayein' : 'Withdraw'}
-                        className={`p-1.5 rounded-lg border ${confirmWithdrawId === q.id ? 'bg-rose-500/20 border-rose-400 text-rose-100' : 'bg-slate-800 border-slate-700 text-rose-300 hover:bg-rose-500/10'}`}
-                      >
+                        className={`p-1.5 rounded-lg border ${confirmWithdrawId === q.id ? 'bg-rose-500/20 border-rose-400 text-rose-100' : 'bg-slate-800 border-slate-700 text-rose-300 hover:bg-rose-500/10'}`} stateful>
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
                     </>

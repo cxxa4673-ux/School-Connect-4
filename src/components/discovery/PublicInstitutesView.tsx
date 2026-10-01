@@ -123,8 +123,7 @@ export const PublicInstitutesView: React.FC = () => {
               onClick={() => setExamFilter('')}
               className={`px-3 py-1 rounded-full text-xs font-medium border ${
                 !examFilter ? 'bg-indigo-500/20 border-indigo-500/60 text-indigo-200' : 'bg-slate-900 border-slate-700 text-slate-400'
-              }`}
-            >
+              }`} stateful>
               Sab exams
             </Button>
             {exams.map((ex) => (
@@ -133,8 +132,7 @@ export const PublicInstitutesView: React.FC = () => {
                 onClick={() => setExamFilter(ex)}
                 className={`px-3 py-1 rounded-full text-xs font-medium border ${
                   examFilter === ex ? 'bg-indigo-500/20 border-indigo-500/60 text-indigo-200' : 'bg-slate-900 border-slate-700 text-slate-400'
-                }`}
-              >
+                }`} stateful>
                 {ex}
               </Button>
             ))}

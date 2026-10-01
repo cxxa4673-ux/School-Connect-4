@@ -185,10 +185,10 @@ export const BulkContentUpload: React.FC = () => {
           <span className="hidden sm:inline text-[11px] font-medium text-slate-400">questions (CSV / JSON) · study material (Markdown / text / JSON)</span>
         </h3>
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-          <Button variant="ghost" type="button" onClick={() => setTab('questions')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'questions' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+          <Button variant="ghost" type="button" onClick={() => setTab('questions')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'questions' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
             <FileSpreadsheet className="w-3 h-3 inline mr-1" /> Questions
           </Button>
-          <Button variant="ghost" type="button" onClick={() => setTab('material')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'material' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+          <Button variant="ghost" type="button" onClick={() => setTab('material')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'material' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
             <BookOpen className="w-3 h-3 inline mr-1" /> Study material
           </Button>
         </div>

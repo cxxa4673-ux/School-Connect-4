@@ -38,8 +38,6 @@ import { Button } from '../ui/Button';
 const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 const inputCls =
   'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
-const btnPrimary =
-  'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/30 active:scale-95 disabled:opacity-50 transition';
 
 type Tab = 'friends' | 'requests' | 'find';
 
@@ -199,7 +197,7 @@ export const FriendsView: React.FC = () => {
             account data — no separate social profile to maintain.
           </p>
         </div>
-        <Button variant="ghost" className={btnPrimary} onClick={() => setTab('find')}>
+        <Button variant="primary" onClick={() => setTab('find')}>
           <UserPlus className="w-4 h-4" /> Add friend
         </Button>
       </div>
@@ -247,8 +245,7 @@ export const FriendsView: React.FC = () => {
               onClick={() => setTab(t.id)}
               className={`px-3.5 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 font-semibold ${
                 tab === t.id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+              }`} stateful>
               <Icon className="w-3.5 h-3.5" />
               {t.label}
             </Button>
@@ -282,7 +279,7 @@ export const FriendsView: React.FC = () => {
                     : 'Try a different name or ID.'}
                 </p>
                 {friends.length === 0 && (
-                  <Button variant="ghost" className={`${btnPrimary} mt-3`} onClick={() => setTab('find')}>
+                  <Button variant="primary" className="mt-3" onClick={() => setTab('find')}>
                     <UserPlus className="w-4 h-4" /> Add your first friend
                   </Button>
                 )}
@@ -434,7 +431,7 @@ export const FriendsView: React.FC = () => {
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
               />
-              <Button variant="ghost" className={`${btnPrimary} w-full`} onClick={() => void submitRequest()} disabled={busy || !idInput.trim()}>
+              <Button variant="primary" fullWidth onClick={() => void submitRequest()} disabled={busy || !idInput.trim()}>
                 {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserPlus className="w-4 h-4" />}
                 {busy ? 'Checking…' : 'Send request'}
               </Button>

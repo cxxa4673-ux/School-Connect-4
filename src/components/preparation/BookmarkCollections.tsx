@@ -89,7 +89,7 @@ export function BookmarkCollections({
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <Button variant="ghost" className={button}>Create collection</Button>
+        <Button variant="primary" type="submit">Create collection</Button>
       </form>
       <div className="flex flex-wrap gap-2">
         <Button variant="ghost"

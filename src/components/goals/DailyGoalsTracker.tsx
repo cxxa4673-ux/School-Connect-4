@@ -24,13 +24,13 @@ import {
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
   PageLoadFade,
-  AnimatedButton,
   StaggerList,
   StaggerItem,
   StreakCounter,
   fireGoalConfetti,
 } from '../ui/animations';
 import { GoalCard, GoalRow, Pill, ProgressBar, RadialProgress, SectionHead } from './GoalUI';
+import { Button } from '../ui/Button';
 
 /**
  * Daily Targets — EK page, EK design.
@@ -204,9 +204,9 @@ export const DailyGoalsTracker: React.FC = () => {
             title="Mere daily goals"
             hint="Jo tum khud tick karte ho — category, quantity aur unit tumhare haath me"
             right={
-              <AnimatedButton
+              <Button
+                variant="primary"
                 onClick={() => setIsAdding((v) => !v)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm"
               >
                 {isAdding ? (
                   <>
@@ -219,7 +219,7 @@ export const DailyGoalsTracker: React.FC = () => {
                     Naya goal
                   </>
                 )}
-              </AnimatedButton>
+              </Button>
             }
           />
 
@@ -309,13 +309,10 @@ export const DailyGoalsTracker: React.FC = () => {
                 </div>
               </div>
 
-              {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-              <AnimatedButton
-                type="submit"
-                className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs"
-              >
+              {/* ✨ Animation: spring submit button (shared restrained hover/press feedback) */}
+              <Button variant="primary" type="submit">
                 Goal save karo
-              </AnimatedButton>
+              </Button>
             </form>
           )}
 
@@ -366,19 +363,20 @@ export const DailyGoalsTracker: React.FC = () => {
 
                   <div className="flex items-center gap-2 shrink-0">
                     <Pill tone="slate">{goal.category}</Pill>
-                    {/* ✨ Animation: spring icon button (hover 1.05 / tap 0.95) */}
-                    <AnimatedButton
+                    {/* ✨ Animation: spring icon button (shared restrained hover/press feedback) */}
+                    <Button
+                      variant="danger"
+                      size="sm"
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         deleteDailyGoal(goal.id);
                       }}
-                      className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800/80"
                       title="Goal delete karo"
                       aria-label={`Delete goal ${goal.title}`}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                    </AnimatedButton>
+                    </Button>
                   </div>
                 </StaggerItem>
               ))}

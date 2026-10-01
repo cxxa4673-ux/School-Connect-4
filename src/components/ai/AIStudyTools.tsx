@@ -47,7 +47,7 @@ import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyRe
 import { renderRichText } from '../../utils/mathRenderer';
 import { AiAnswerBody } from '../../utils/richBlocks';
 import { copyText } from '../../lib/clipboard';
-import { AnimatedButton, PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from '../ui/animations';
+import { PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from '../ui/animations';
 import type { SubjectName } from '../../types';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_TOPIC_MAX_CHARS } from '../../lib/aiTimeBudget';
@@ -87,10 +87,6 @@ const cardCls = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl backdrop
 const inputCls =
   'w-full bg-slate-900/60 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition';
 const labelCls = 'block text-slate-400 mb-1.5 text-xs font-semibold uppercase tracking-wide';
-const btnPrimary =
-  'relative overflow-hidden inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl px-5 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/25 disabled:opacity-50 transition';
-const btnGhost =
-  'inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white bg-slate-900/60 hover:bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 transition disabled:opacity-50';
 
 const KNOWN_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const toFlashcardSubject = (value: string): SubjectName | 'General' =>
@@ -177,7 +173,8 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
                   ? 'border-rose-500 bg-rose-500/10 text-rose-200'
                   : 'border-slate-800 text-slate-500';
                 return (
-                  <motion.button
+                  <Button
+                    stateful
                     key={oi}
                     type="button"
                     disabled={answered}
@@ -194,7 +191,7 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
                     <span className="font-semibold mr-2 text-slate-500">{String.fromCharCode(65 + oi)}.</span>
                     {renderRichText(opt)}
                     {reveal && isCorrect && <Check className="inline w-4 h-4 ml-1.5 text-emerald-400" />}
-                  </motion.button>
+                  </Button>
                 );
               })}
             </div>
@@ -220,7 +217,7 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
       })}
 
       {attempted > 0 && (
-        <Button variant="ghost" type="button" className={btnGhost} onClick={() => setPicked({})}>
+        <Button variant="ghost" type="button" onClick={() => setPicked({})}>
           <RotateCcw className="w-3.5 h-3.5" /> Retry quiz
         </Button>
       )}
@@ -258,7 +255,8 @@ function FlashcardsView({
         {cards.map((card, idx) => (
           <StaggerItem key={idx}>
             <div style={{ perspective: 1200 }} className="w-full">
-              <motion.button
+              <Button
+                stateful
                 type="button"
                 onClick={() => setFlipped((prev) => ({ ...prev, [idx]: !prev[idx] }))}
                 whileHover={reduceMotion ? undefined : { y: -4 }}
@@ -285,7 +283,7 @@ function FlashcardsView({
                     <p className="mt-2 text-xs text-emerald-300">{renderRichText(card.formula)}</p>
                   )}
                 </div>
-              </motion.button>
+              </Button>
             </div>
             <span className="mt-2 inline-block rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-[10px] font-semibold text-slate-400">
               {card.difficulty || 'Frequently Asked'}
@@ -296,9 +294,9 @@ function FlashcardsView({
 
       <div className="flex flex-wrap items-center gap-2">
         {saved === null && (
-          <AnimatedButton type="button" className={btnGhost} onClick={() => setSaved(onSave(cards))}>
+          <Button variant="secondary" type="button" onClick={() => setSaved(onSave(cards))}>
             <Layers className="w-3.5 h-3.5" /> Save all to my deck
-          </AnimatedButton>
+          </Button>
         )}
         <AnimatePresence>
           {saved !== null && (
@@ -834,7 +832,8 @@ export const AIStudyTools: React.FC = () => {
           const active = t.id === toolId;
           return (
             <StaggerItem key={t.id}>
-              <motion.button
+              <Button
+                stateful
                 type="button"
                 onClick={() => {
                   if (t.id === toolId) return;
@@ -868,7 +867,7 @@ export const AIStudyTools: React.FC = () => {
                 </motion.span>
                 <p className={`text-sm font-bold ${active ? 'text-white' : 'text-slate-200'}`}>{t.label}</p>
                 <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">{t.hint}</p>
-              </motion.button>
+              </Button>
             </StaggerItem>
           );
         })}
@@ -908,12 +907,11 @@ export const AIStudyTools: React.FC = () => {
                       if (e.key === 'Escape') setAddingSubject(false);
                     }}
                   />
-                  <AnimatedButton type="button" className={btnPrimary} onClick={commitSubject}>
+                  <Button variant="primary" type="button" onClick={commitSubject}>
                     Add
-                  </AnimatedButton>
+                  </Button>
                   <Button variant="ghost"
                     type="button"
-                    className={btnGhost}
                     onClick={() => {
                       setAddingSubject(false);
                       setSubjectDraft('');
@@ -978,12 +976,11 @@ export const AIStudyTools: React.FC = () => {
                       if (e.key === 'Escape') setAddingLevel(false);
                     }}
                   />
-                  <AnimatedButton type="button" className={btnPrimary} onClick={commitLevel}>
+                  <Button variant="primary" type="button" onClick={commitLevel}>
                     Add
-                  </AnimatedButton>
+                  </Button>
                   <Button variant="ghost"
                     type="button"
-                    className={btnGhost}
                     onClick={() => {
                       setAddingLevel(false);
                       setLevelDraft('');
@@ -1082,17 +1079,18 @@ export const AIStudyTools: React.FC = () => {
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] text-slate-500">Try:</span>
             {examples.map((example) => (
-              <motion.button
+              <Button
+                variant="ghost"
+                size="sm"
                 key={example}
                 type="button"
                 whileHover={reduceMotion ? undefined : { y: -2 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.96 }}
                 transition={cardSpring}
                 onClick={() => setTopic(example)}
-                className="rounded-full border border-slate-700 bg-slate-900/50 px-2.5 py-1 text-[11px] text-slate-300 hover:border-blue-500 hover:text-white"
               >
                 {example}
-              </motion.button>
+              </Button>
             ))}
           </div>
         </div>
@@ -1115,13 +1113,12 @@ export const AIStudyTools: React.FC = () => {
             </label>
           )}
 
-          <AnimatedButton
+          <Button
+            variant="primary"
             type="button"
-            className={btnPrimary}
+            className="relative overflow-hidden"
             onClick={generate}
             disabled={busy || !topic.trim()}
-            whileHover={busy || !topic.trim() || reduceMotion ? undefined : { scale: 1.04 }}
-            whileTap={busy || !topic.trim() || reduceMotion ? undefined : { scale: 0.96 }}
           >
             {busy ? (
               <>
@@ -1149,7 +1146,7 @@ export const AIStudyTools: React.FC = () => {
                 Generate {tool.label}
               </>
             )}
-          </AnimatedButton>
+          </Button>
           <span className="text-[11px] text-slate-500">Ctrl/Cmd + Enter se bhi chal sakta hai</span>
         </div>
       </motion.div>
@@ -1198,7 +1195,7 @@ export const AIStudyTools: React.FC = () => {
                 <span className="text-[10px] text-slate-500">{result.provider} · {result.model}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                <AnimatedButton type="button" className={btnGhost} onClick={copyResult}>
+                <Button variant="ghost" type="button" onClick={copyResult}>
                   <motion.span
                     key={copied ? 'copied' : 'copy'}
                     initial={reduceMotion ? undefined : { scale: 0.7, opacity: 0 }}
@@ -1209,23 +1206,23 @@ export const AIStudyTools: React.FC = () => {
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     {copied ? 'Copied' : 'Copy'}
                   </motion.span>
-                </AnimatedButton>
-                <AnimatedButton type="button" className={btnGhost} onClick={downloadResult}>
+                </Button>
+                <Button variant="ghost" type="button" onClick={downloadResult}>
                   <Download className="w-3.5 h-3.5" /> .txt
-                </AnimatedButton>
-                <AnimatedButton
+                </Button>
+                <Button
+                  variant="ghost"
                   type="button"
-                  className={btnGhost}
                   onClick={speakResult}
                   disabled={speaking}
                   aria-busy={speaking}
                 >
                   {speaking ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Volume2 className="w-3.5 h-3.5" />}
                   {speaking ? 'Ban raha hai…' : 'Sunen'}
-                </AnimatedButton>
-                <AnimatedButton type="button" className={btnGhost} onClick={generate}>
+                </Button>
+                <Button variant="ghost" type="button" onClick={generate}>
                   <RotateCcw className="w-3.5 h-3.5" /> Regenerate
-                </AnimatedButton>
+                </Button>
               </div>
             </div>
 
@@ -1285,20 +1282,21 @@ export const AIStudyTools: React.FC = () => {
               <h3 className="text-xs font-bold uppercase tracking-wide text-slate-400 flex items-center gap-1.5">
                 <History className="w-3.5 h-3.5" /> Recent
               </h3>
-              <AnimatedButton
+              <Button
+                variant="danger"
                 type="button"
-                className={btnGhost}
                 onClick={() => {
                   setHistory([]);
                   saveHistory(userId, []);
                 }}
               >
                 <Trash2 className="w-3.5 h-3.5" /> Clear
-              </AnimatedButton>
+              </Button>
             </div>
             <div className="flex flex-wrap gap-2">
               {history.map((entry) => (
-                <motion.button
+                <Button
+                  stateful
                   key={entry.id}
                   type="button"
                   layout
@@ -1318,7 +1316,7 @@ export const AIStudyTools: React.FC = () => {
                 >
                   <p className="text-[11px] font-semibold text-slate-400">{studyToolMeta(entry.task).label}</p>
                   <p className="text-xs text-slate-200 truncate">{entry.topic}</p>
-                </motion.button>
+                </Button>
               ))}
             </div>
           </motion.div>

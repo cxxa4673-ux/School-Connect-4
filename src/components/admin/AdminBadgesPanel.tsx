@@ -139,8 +139,7 @@ export const AdminBadgesPanel: React.FC = () => {
                     disabled={busyId === row.id + 'feature' || busyId === row.id + 'unfeature'}
                     className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 disabled:opacity-50 ${
                       row.featured ? 'bg-amber-500/20 border-amber-500/50 text-amber-200' : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
-                    }`}
-                  >
+                    }`} stateful>
                     <Star className={`w-3 h-3 ${row.featured ? 'fill-amber-300' : ''}`} /> {row.featured ? 'Unfeature' : 'Feature'}
                   </Button>
                 )}

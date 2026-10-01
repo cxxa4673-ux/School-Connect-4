@@ -1498,8 +1498,7 @@ export const ConnectAIAssistant: React.FC = () => {
                     }
                     className={`${AI_GLASS_ICON_STATE} ${
                       confirmClear ? 'bg-rose-500' : 'bg-white/20 hover:bg-rose-500/60'
-                    }`}
-                  >
+                    }`} stateful>
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   </Button>
 
@@ -2042,8 +2041,7 @@ export const ConnectAIAssistant: React.FC = () => {
                   aria-label={isListening ? 'Stop listening' : 'Start voice input'}
                   className={`${AI_VOICE_ICON} ${
                     isListening ? 'bg-rose-500 text-white animate-pulse motion-reduce:animate-none' : ''
-                  }`}
-                >
+                  }`} stateful>
                   {isListening ? (
                     <MicOff className="w-4 h-4" />
                   ) : (

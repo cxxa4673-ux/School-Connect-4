@@ -62,8 +62,7 @@ export function StructuredSeries() {
                   key={type}
                   aria-pressed={active === type}
                   className={`text-left rounded-xl border p-4 ${active === type ? "border-blue-500 bg-blue-950/30" : "border-slate-700 bg-slate-800"}`}
-                  onClick={() => setSelected(active === type ? "" : type)}
-                >
+                  onClick={() => setSelected(active === type ? "" : type)} stateful>
                   <h3 className="font-semibold">
                     {currentExam} · {groupName(type)}
                   </h3>

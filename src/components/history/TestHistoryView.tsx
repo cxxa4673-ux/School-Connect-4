@@ -5,7 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { ArrowRight, Eye, FlaskConical } from 'lucide-react';
 import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
 // ✨ Animation: page fade, spring buttons, lift cards, stagger list
-import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
+import { PageLoadFade, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 import { Button } from '../ui/Button';
 
 export const TestHistoryView: React.FC = () => {
@@ -48,15 +48,13 @@ export const TestHistoryView: React.FC = () => {
           </p>
         </div>
 
-        {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
+        {/* ✨ Animation: spring CTA button (shared restrained hover/press feedback) */}
+        <Button
+          variant={isParent ? 'success' : 'primary'}
           onClick={() => setCurrentView(isParent ? 'parent-mirror' : 'test-series')}
-          className={`px-4 py-2.5 rounded-lg text-white font-bold text-xs shadow-md ${
-            isParent ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-blue-600 hover:bg-blue-500'
-          }`}
         >
           {isParent ? 'Open Parent Mirror' : 'Take New Test'}
-        </AnimatedButton>
+        </Button>
       </div>
 
       {!isParent && <section className="space-y-3 rounded-xl border border-slate-700 bg-slate-900 p-4 text-slate-200">
@@ -77,25 +75,19 @@ export const TestHistoryView: React.FC = () => {
             You’re signed in as a parent — mock tests are taken from your child’s login. Their scorecards, accuracy
             trends, and AI diagnostics are on the Parent Mirror dashboard.
           </p>
-          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
-          <AnimatedButton
-            onClick={() => setCurrentView('parent-mirror')}
-            className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold shadow-md"
-          >
+          {/* ✨ Animation: spring CTA button (shared restrained hover/press feedback) */}
+          <Button variant="success" onClick={() => setCurrentView('parent-mirror')}>
             View Child's Scorecards
-          </AnimatedButton>
+          </Button>
         </div>
       ) : testAttempts.length === 0 ? (
         <div className="grid gap-4 md:grid-cols-2">
           <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
             <p className="text-sm font-bold text-white">No completed tests yet</p>
             <p className="text-slate-400 text-xs">Take a CBT to create your first real scorecard and analytics record.</p>
-            <AnimatedButton
-              onClick={() => setCurrentView('test-series')}
-              className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold shadow-md"
-            >
+            <Button variant="primary" onClick={() => setCurrentView('test-series')}>
               Explore Test Series
-            </AnimatedButton>
+            </Button>
           </div>
 
           <div className="p-6 bg-slate-900 border border-purple-500/30 rounded-xl space-y-3" data-testid="sample-scorecard-card">
@@ -107,12 +99,9 @@ export const TestHistoryView: React.FC = () => {
             <p className="text-xs text-slate-400 leading-relaxed">
               Preview analytics, subject insights, targeted practice and detailed solutions. This sample is never added to your history or progress.
             </p>
-            <AnimatedButton
-              onClick={() => viewAttemptResult(SAMPLE_SCORECARD_ATTEMPT)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-bold shadow-md"
-            >
+            <Button variant="primary" onClick={() => viewAttemptResult(SAMPLE_SCORECARD_ATTEMPT)}>
               <Eye className="w-4 h-4" /> Open Sample Scorecard
-            </AnimatedButton>
+            </Button>
           </div>
         </div>
       ) : (
@@ -159,14 +148,11 @@ export const TestHistoryView: React.FC = () => {
                   <span className="text-[11px] text-slate-400 font-mono">{Math.round(attempt.timeSpentSeconds / 60)} min spent</span>
                 </div>
 
-                {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
-                <AnimatedButton
-                  onClick={() => viewAttemptResult(attempt)}
-                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 shrink-0"
-                >
+                {/* ✨ Animation: spring button (shared restrained hover/press feedback) */}
+                <Button variant="secondary" onClick={() => viewAttemptResult(attempt)}>
                   <span>Scorecard</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </AnimatedButton>
+                </Button>
               </div>
             </AnimatedCard>
             </StaggerItem>
