@@ -1,4 +1,3 @@
-import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { RevisionSchedule } from './RevisionSchedule';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
@@ -390,8 +389,6 @@ export const StudentDashboard: React.FC = () => {
           </Button>
         );
       })()}
-      {/* Main ki institution discovery se aaya panel — dono dikhte hain. */}
-      <AffiliationPanel />
       {/* Parent link requests — student accepts/rejects before parent sees data */}
       {currentUser.incomingChildRequests && currentUser.incomingChildRequests.length > 0 && (
         <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 space-y-3">
