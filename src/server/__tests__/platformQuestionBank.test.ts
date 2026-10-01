@@ -136,6 +136,11 @@ describe('platform question bank listing', () => {
     let targetId = '';
     const db = {
       from: () => ({
+        select: () => ({
+          eq: () => ({
+            maybeSingle: () => Promise.resolve({ data: { author_id: 'u1' }, error: null }),
+          }),
+        }),
         update: (patch: Record<string, unknown>) => {
           updatedPatch = patch;
           return {
@@ -182,7 +187,9 @@ describe('platform question bank listing', () => {
       chapter: 'Periodic Classification',
       topic: 'Valency',
       year: 2026,
-      difficulty: 'Moderate',
+      // "Moderate" is a question-bank alias that normalizes onto the
+      // canonical Easy/Medium/Hard scale the student PYQ UI reads.
+      difficulty: 'Medium',
       explanation: 'Because sodium has 1 valence electron.',
     });
   });

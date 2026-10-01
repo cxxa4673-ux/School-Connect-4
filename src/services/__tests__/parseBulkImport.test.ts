@@ -83,7 +83,9 @@ describe('parseBulkImport — CSV mode', () => {
     // The comma inside the quoted explanation must survive the split.
     expect(q.explanation).toContain('so at 45°');
     expect(q.year).toBe(2023);
-    expect(q.difficulty).toBe('Moderate');
+    // A sheet saying "Moderate" is normalised to the scale the rest of the
+    // product reads (Easy/Medium/Hard) instead of being banked verbatim.
+    expect(q.difficulty).toBe('Medium');
   });
 
   it('understands header aliases and 1-based numeric correct answers', () => {
@@ -115,5 +117,67 @@ describe('parseBulkImport — CSV mode', () => {
   it('rejects a header without the required columns and a header-only paste', () => {
     expect(parseBulkImport('foo,bar\n1,2').errors[0]).toContain('Header me');
     expect(parseBulkImport(HEADER).errors[0]).toContain('header + kam se kam 1 question');
+  });
+});
+
+/**
+ * Duplicate handling — added after an admin could paste the same sheet twice
+ * and silently double the bank, with no way afterwards to tell the copies
+ * apart. The parser is the first of two gates; the server checks the same
+ * fingerprint against rows already stored.
+ */
+describe('parseBulkImport — duplicates', () => {
+  const header = 'questionText,optionA,optionB,correctOption,examType,subject,chapter';
+
+  it('drops a row repeated inside one paste', () => {
+    const row = '"What is g?",9.8,9.1,A,JEE Main,Physics,Gravitation';
+    const out = parseBulkImport([header, row, row].join('\n'));
+    expect(out.items).toHaveLength(1);
+    expect(out.duplicates).toBe(1);
+  });
+
+  it('treats casing/spacing/punctuation drift as the same question', () => {
+    const out = parseBulkImport([
+      header,
+      '"What is  g?",9.8,9.1,A,JEE Main,Physics,Gravitation',
+      '"what is g!",9.8,9.1,A,jee main,Physics,Gravitation',
+    ].join('\n'));
+    expect(out.items).toHaveLength(1);
+    expect(out.duplicates).toBe(1);
+  });
+
+  it('keeps the same statement when the exam differs', () => {
+    const out = parseBulkImport([
+      header,
+      '"Define osmosis",A,B,A,NEET UG,Biology,Transport',
+      '"Define osmosis",A,B,A,CBSE Class 12,Biology,Transport',
+    ].join('\n'));
+    expect(out.items).toHaveLength(2);
+    expect(out.duplicates).toBe(0);
+  });
+
+  it('explains each skip instead of dropping rows silently', () => {
+    const row = '"What is g?",9.8,9.1,A,JEE Main,Physics,Gravitation';
+    const out = parseBulkImport([header, row, row].join('\n'));
+    expect(out.errors.some((e) => e.toLowerCase().includes('duplicate') || e.includes('pehle se'))).toBe(true);
+  });
+});
+
+describe('parseBulkImport — value hygiene', () => {
+  const header = 'questionText,optionA,optionB,correctOption,examType,subject,chapter,year,difficulty';
+
+  it('normalises difficulty to the scale the student UI reads', () => {
+    const out = parseBulkImport([header, '"Q1",A,B,A,JEE Main,Physics,Kinematics,2023,Tough'].join('\n'));
+    expect(out.items[0].difficulty).toBe('Hard');
+  });
+
+  it('throws away an impossible year rather than banking it', () => {
+    const out = parseBulkImport([header, '"Q1",A,B,A,JEE Main,Physics,Kinematics,20233,Easy'].join('\n'));
+    expect(out.items[0].year).toBeUndefined();
+  });
+
+  it('keeps a real year', () => {
+    const out = parseBulkImport([header, '"Q1",A,B,A,JEE Main,Physics,Kinematics,2019,Easy'].join('\n'));
+    expect(out.items[0].year).toBe(2019);
   });
 });

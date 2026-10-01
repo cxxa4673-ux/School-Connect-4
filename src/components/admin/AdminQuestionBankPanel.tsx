@@ -7,15 +7,30 @@
  * year/difficulty tags — PYQ Explorer ke filters inhi pe chalte hain, isliye
  * bank bharte hi poora practice system jag ho jata hai.
  *
+ * Filtering mirrors uploading: the add form offers fixed choices, so the
+ * filter bar offers the same ones as DROPDOWNS built from the bank's real
+ * taxonomy (`useQuestionFilters`). Free-text filter boxes are gone — they
+ * needed you to guess the exact spelling and answered a typo with an empty
+ * bank.
+ *
  * FIX for "Maine koi data upload nahi kiya fir bhi data dikh raha hai":
  * - Bank platform-wide hai: sabhi admins ke uploads dikhte hain
  * - "My Uploads" filter se sirf aapke uploads dekhein
- * - Clear messaging jab aapne 0 upload kiya ho lekin bank me data ho
+ * - The explainer is one line with a "kyun?" toggle, not a permanent wall of
+ *   text — the list is what the screen is for.
  */
 import React from 'react';
-import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, Search, CheckCircle2, AlertCircle, Info, User, Trash } from 'lucide-react';
+import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, CheckCircle2, AlertCircle, Info, Trash } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { useApp } from '../../context/AppContext';
+import { QuestionFilterBar } from './QuestionFilterBar';
+import { useQuestionFilters } from './questionFilters';
+import {
+  QUESTION_DIFFICULTIES,
+  mergeExamChoices,
+  questionYearChoices,
+} from '../../lib/questionTaxonomy';
 import {
   listPlatformQuestions,
   uploadPlatformQuestions,
@@ -30,21 +45,45 @@ import {
 const inputCls =
   'w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500';
 
-const EXAM_OPTIONS = [
-  'JEE Main',
-  'JEE Advanced',
-  'NEET UG',
-  'CBSE Class 12',
-  'CBSE Class 11',
-  'CBSE Class 10',
-  'SSC CGL',
-  'UPSC CSE',
-];
-
-const DIFFICULTY_OPTIONS = ['Easy', 'Moderate', 'Medium', 'Tough', 'Hard'];
-
 const SAMPLE_CSV = `questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,difficulty,explanation
-"A body is projected with speed u at angle 45°. Max height?","u²/2g","u²/4g","u²/8g","u²/g",B,JEE Main,Physics,Kinematics,Projectile Motion,2023,Moderate,"H = u²sin²θ/2g = u²/4g at 45°"`;
+"A body is projected with speed u at angle 45°. Max height?","u²/2g","u²/4g","u²/8g","u²/g",B,JEE Main,Physics,Kinematics,Projectile Motion,2023,Medium,"H = u²sin²θ/2g = u²/4g at 45°"`;
+
+/**
+ * The 4-option editor with its "which one is correct?" picker.
+ * Single Add and the Edit drawer render the SAME control — the edit drawer
+ * used to have no option editing at all, and duplicating the markup would
+ * have been the next thing to drift apart.
+ */
+const OptionsEditor: React.FC<{
+  options: string[];
+  correctIndex: number;
+  onEdit: (index: number, value: string) => void;
+  onPickCorrect: (index: number) => void;
+}> = ({ options, correctIndex, onEdit, onPickCorrect }) => (
+  <div className="grid sm:grid-cols-2 gap-2">
+    {options.map((o, i) => (
+      <div key={i} className="flex items-center gap-1.5">
+        <Button
+          variant={correctIndex === i ? 'success' : 'secondary'}
+          size="sm"
+          aria-pressed={correctIndex === i}
+          aria-label={`Option ${String.fromCharCode(65 + i)} ko sahi jawab banayein`}
+          title="Sahi option chuno"
+          onClick={() => onPickCorrect(i)}
+          className="flex-shrink-0"
+        >
+          {String.fromCharCode(65 + i)}
+        </Button>
+        <input
+          value={o}
+          onChange={(e) => onEdit(i, e.target.value)}
+          placeholder={`Option ${String.fromCharCode(65 + i)}`}
+          className={inputCls}
+        />
+      </div>
+    ))}
+  </div>
+);
 
 export const AdminQuestionBankPanel: React.FC = () => {
   const { currentUser } = useApp();
@@ -54,25 +93,20 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const [total, setTotal] = React.useState(0);
   const [loading, setLoading] = React.useState(false);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
-  const [filterExam, setFilterExam] = React.useState('');
-  const [filterSubject, setFilterSubject] = React.useState('');
-  const [filterChapter, setFilterChapter] = React.useState('');
-  const [filterTopic, setFilterTopic] = React.useState('');
-  const [filterYear, setFilterYear] = React.useState('');
-  const [filterDifficulty, setFilterDifficulty] = React.useState('');
-  const [search, setSearch] = React.useState('');
-  const [debouncedSearch, setDebouncedSearch] = React.useState('');
-  const [showOnlyMine, setShowOnlyMine] = React.useState(false);
   const [page, setPage] = React.useState(0);
   const pageSize = 25;
   const [myTotal, setMyTotal] = React.useState(0);
+  const [showWhy, setShowWhy] = React.useState(false);
   const loadRequestRef = React.useRef(0);
+
+  const resetPage = React.useCallback(() => setPage(0), []);
+  const f = useQuestionFilters(me, { onChange: resetPage });
 
   // Single-add form
   const [showAdd, setShowAdd] = React.useState(false);
   const [draft, setDraft] = React.useState<QuestionDraft>({
     questionText: '', options: ['', '', '', ''], correctOptionIndex: 0,
-    examType: 'JEE Main', subject: 'Physics', chapter: '', topic: '', difficulty: 'Moderate', explanation: '',
+    examType: 'JEE Main', subject: 'Physics', chapter: '', topic: '', difficulty: 'Medium', explanation: '',
   });
 
   // Bulk import
@@ -83,17 +117,23 @@ export const AdminQuestionBankPanel: React.FC = () => {
 
   // Edit
   const [editId, setEditId] = React.useState('');
+  // The edit drawer used to hold only text + explanation, so a question
+  // imported under the wrong exam/subject/chapter/year could never be
+  // re-filed — and those tags are exactly what every filter and the test
+  // composer run on. Now it carries the whole row.
   const [editDraft, setEditDraft] = React.useState<QuestionDraft>({
-    questionText: '',
-    options: ['', '', '', ''],
-    correctOptionIndex: 0,
-    examType: 'JEE Main',
-    subject: 'Physics',
-    chapter: '',
-    topic: '',
-    difficulty: 'Moderate',
-    explanation: '',
+    questionText: '', options: ['', '', '', ''], correctOptionIndex: 0,
+    examType: '', subject: '', chapter: '', topic: '', difficulty: 'Medium', explanation: '',
   });
+  const [savingEdit, setSavingEdit] = React.useState(false);
+  /** Row awaiting a second click before another admin's question is withdrawn. */
+  const [confirmWithdrawId, setConfirmWithdrawId] = React.useState('');
+
+  // Purge is a hard, platform-wide delete — it gets a typed confirmation
+  // panel instead of a browser confirm() that one stray Enter dismisses.
+  const [purgeOpen, setPurgeOpen] = React.useState(false);
+  const [purgeScope, setPurgeScope] = React.useState<'mine' | 'all'>('mine');
+  const [purgeTyped, setPurgeTyped] = React.useState('');
   const [purging, setPurging] = React.useState(false);
 
   const flash = (ok: boolean, text: string) => {
@@ -101,34 +141,23 @@ export const AdminQuestionBankPanel: React.FC = () => {
     setTimeout(() => setMsg(null), 6000);
   };
 
-  React.useEffect(() => {
-    const timer = window.setTimeout(() => setDebouncedSearch(search), 300);
-    return () => window.clearTimeout(timer);
-  }, [search]);
+  const { apiFilters, onlyMine, ingestQuestions, reloadFacets } = f;
 
   const load = React.useCallback(async () => {
     const requestId = ++loadRequestRef.current;
     setLoading(true);
     const commonFilters = {
-      exam: filterExam || undefined,
-      subject: filterSubject || undefined,
-      chapter: filterChapter || undefined,
-      topic: filterTopic || undefined,
-      year: filterYear ? Number(filterYear) : undefined,
-      difficulty: filterDifficulty || undefined,
-      search: debouncedSearch.trim() || undefined,
+      ...apiFilters,
       limit: pageSize,
       offset: page * pageSize,
     };
+    // `mineOf` makes the server count the admin's own rows under the SAME
+    // filters and return both numbers in one response. This used to be a
+    // second, nearly identical request fired on every keystroke.
     const res = await listPlatformQuestions(
-      { ...commonFilters, authorId: showOnlyMine ? currentUser.id : undefined },
+      { ...commonFilters, authorId: onlyMine ? currentUser.id : undefined, mineOf: currentUser.id },
       me,
     );
-    // Keep the small badge accurate even while browsing All (the visible page
-    // is intentionally only 25 rows, so counting the page would be wrong).
-    const mineRes = showOnlyMine
-      ? res
-      : await listPlatformQuestions({ ...commonFilters, authorId: currentUser.id, limit: 1, offset: 0 }, me);
     if (requestId !== loadRequestRef.current) return;
     if (res.ok && res.data) {
       // A delete/withdraw can make the current page disappear. Move back to
@@ -141,7 +170,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
       }
       setQuestions(res.data.questions);
       setTotal(res.data.total);
-      setMyTotal(mineRes.ok && mineRes.data ? mineRes.data.total : 0);
+      setMyTotal(res.data.mineTotal ?? (onlyMine ? res.data.total : 0));
+      // Keeps the dropdowns alive on a deploy whose facets endpoint is missing.
+      ingestQuestions(res.data.questions);
     } else {
       const isEmptyError = (res.message || '').toLowerCase().includes('bank load');
       if (!isEmptyError) flash(false, res.message || 'Bank load nahi hua.');
@@ -150,16 +181,27 @@ export const AdminQuestionBankPanel: React.FC = () => {
       setMyTotal(0);
     }
     setLoading(false);
-  }, [filterExam, filterSubject, filterChapter, filterTopic, filterYear, filterDifficulty, debouncedSearch, page, showOnlyMine, currentUser.id, me]);
+  }, [apiFilters, page, onlyMine, currentUser.id, me, ingestQuestions]);
 
-  const handlePurgeAll = async () => {
-    if (!confirm('Saare questions delete karne hain? Ye action undo nahi hota. OK dabao.')) return;
+  const refresh = React.useCallback(() => {
+    load();
+    reloadFacets();
+  }, [load, reloadFacets]);
+
+  const purgePhrase = purgeScope === 'all' ? 'PURGE ALL' : 'PURGE';
+  const purgeArmed = purgeTyped.trim().toUpperCase() === purgePhrase;
+
+  const closePurge = () => { setPurgeOpen(false); setPurgeTyped(''); setPurgeScope('mine'); };
+
+  const handlePurge = async () => {
+    if (!purgeArmed) return;
     setPurging(true);
-    const res = await purgeQuestionBank(me);
+    const res = await purgeQuestionBank({ scope: purgeScope, confirm: purgePhrase }, me);
     setPurging(false);
     if (res.ok) {
-      flash(true, (res.data as any)?.message || `${(res.data as any)?.deleted || 0} questions delete ho gaye. Ab bank 0 se start hoga.`);
-      load();
+      closePurge();
+      flash(true, (res.data as any)?.message || `${(res.data as any)?.deleted || 0} questions delete ho gaye.`);
+      refresh();
     } else flash(false, res.message || 'Purge fail hua.');
   };
 
@@ -182,7 +224,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
       flash(true, res.message || 'Question add ho gaya.');
       setShowAdd(false);
       setDraft({ ...draft, questionText: '', chapter: '', topic: '', explanation: '' });
-      load();
+      refresh();
     } else flash(false, res.message || 'Add fail hua.');
   };
 
@@ -194,141 +236,200 @@ export const AdminQuestionBankPanel: React.FC = () => {
     const res = await uploadPlatformQuestions(parsed.items, me);
     setUploading(false);
     if (res.ok) {
-      flash(true, `${res.data?.inserted ?? parsed.items.length} questions import ho gaye!${parsed.errors.length ? ` (${parsed.errors.length} parse warnings)` : ''}`);
+      const inserted = res.data?.inserted ?? parsed.items.length;
+      const dupes = (res.data?.duplicates ?? 0) + parsed.duplicates;
+      flash(
+        inserted > 0,
+        `${inserted} questions import ho gaye!` +
+          (dupes ? ` ${dupes} duplicate skip kiye.` : '') +
+          (parsed.errors.length ? ` (${parsed.errors.length} parse warnings)` : ''),
+      );
       setShowBulk(false);
       setRawPaste('');
       setParsed(null);
-      load();
+      refresh();
     } else flash(false, res.message || 'Import fail hua.');
   };
 
-  const startEdit = (q: PlatformQuestion) => {
+  const openEdit = (q: PlatformQuestion) => {
     setEditId(q.id);
-    const opts = Array.isArray(q.options) && q.options.length > 0 ? [...q.options] : ['', '', '', ''];
-    while (opts.length < 4) {
-      opts.push('');
-    }
     setEditDraft({
-      questionText: q.questionText || '',
-      options: opts,
-      correctOptionIndex: typeof q.correctOptionIndex === 'number' ? q.correctOptionIndex : 0,
-      examType: q.examType || 'JEE Main',
+      questionText: q.questionText,
+      options: q.options?.length ? [...q.options] : ['', '', '', ''],
+      correctOptionIndex: q.correctOptionIndex || 0,
+      examType: q.examType || '',
       subject: q.subject || '',
       chapter: q.chapter || '',
       topic: q.topic || '',
-      year: q.year || undefined,
-      difficulty: q.difficulty || 'Moderate',
+      year: q.year,
+      difficulty: q.difficulty || 'Medium',
       explanation: q.explanation || '',
     });
   };
 
   const saveEdit = async (q: PlatformQuestion) => {
-    const trimmedText = editDraft.questionText.trim();
-    if (!trimmedText) {
-      flash(false, 'Question ka text zaroori hai.');
+    const options = editDraft.options.filter((o) => o.trim());
+    if (!editDraft.questionText.trim() || options.length < 2 || !editDraft.chapter.trim() || !editDraft.examType.trim() || !editDraft.subject.trim()) {
+      flash(false, 'Question, 2+ options, exam, subject aur chapter zaroori hain.');
       return;
     }
-    const filteredOptions = editDraft.options.map((o) => o.trim()).filter(Boolean);
-    if (filteredOptions.length < 2) {
-      flash(false, 'Kam se kam 2 options zaroori hain.');
-      return;
-    }
-    if (!editDraft.chapter.trim()) {
-      flash(false, 'Chapter zaroori hai.');
-      return;
-    }
-    if (!editDraft.subject.trim()) {
-      flash(false, 'Subject zaroori hai.');
-      return;
-    }
-
-    const chosenOptionText = editDraft.options[editDraft.correctOptionIndex]?.trim();
-    let finalCorrectIndex = filteredOptions.indexOf(chosenOptionText);
-    if (finalCorrectIndex === -1) {
-      finalCorrectIndex = Math.min(Math.max(0, editDraft.correctOptionIndex), filteredOptions.length - 1);
-    }
-
-    setUploading(true);
+    setSavingEdit(true);
     const res = await updatePlatformQuestion(
       q.id,
       {
-        questionText: trimmedText,
-        options: filteredOptions,
-        correctOptionIndex: finalCorrectIndex,
-        examType: editDraft.examType.trim() || 'JEE Main',
-        subject: editDraft.subject.trim(),
-        chapter: editDraft.chapter.trim(),
-        topic: editDraft.topic?.trim() || '',
-        year: editDraft.year || undefined,
-        difficulty: editDraft.difficulty?.trim() || 'Moderate',
-        explanation: editDraft.explanation?.trim() || '',
+        ...editDraft,
+        options,
+        correctOptionIndex: Math.min(editDraft.correctOptionIndex, options.length - 1),
+        // The row's owner is visible on screen; sending this says the admin
+        // saw the warning and still means to rewrite someone else's question.
+        ...(q.authorId && q.authorId !== currentUser.id ? { confirmOther: true } : {}),
       },
-      me
+      me,
     );
-    setUploading(false);
+    setSavingEdit(false);
     if (res.ok) {
-      flash(true, 'Question update ho gaya.');
+      flash(true, 'Update ho gaya.');
       setEditId('');
-      load();
-    } else {
-      flash(false, res.message || 'Update fail hua.');
-    }
+      // Re-tagging changes which facets exist, so the dropdowns reload too.
+      refresh();
+    } else flash(false, res.message || 'Update fail hua.');
   };
 
   const withdraw = async (q: PlatformQuestion) => {
-    const res = await withdrawPlatformQuestion(q.id, me);
+    const isOthers = Boolean(q.authorId) && q.authorId !== currentUser.id;
+    // Withdrawing your own upload is a normal undo; withdrawing another
+    // admin's is not, and the list gives no other signal before it happens.
+    if (isOthers && confirmWithdrawId !== q.id) {
+      setConfirmWithdrawId(q.id);
+      flash(false, 'Ye question kisi aur admin ka hai — withdraw confirm karne ke liye dobara dabayein.');
+      return;
+    }
+    setConfirmWithdrawId('');
+    const res = await withdrawPlatformQuestion(q.id, { confirmOther: isOthers }, me);
     if (res.ok) {
       flash(true, `"${q.questionText.slice(0, 40)}…" withdraw ho gaya.`);
-      load();
+      refresh();
     } else flash(false, res.message || 'Withdraw fail hua.');
   };
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const visible = questions;
+  // Defaults PLUS whatever the bank actually holds: a CSV can introduce an
+  // exam the hardcoded list never had, and that exam then had to be
+  // unselectable in every form on this screen.
+  const examChoices = React.useMemo(
+    () => mergeExamChoices(f.knownValues.exam, draft.examType),
+    [f.knownValues.exam, draft.examType],
+  );
+  const editExamChoices = React.useMemo(
+    () => mergeExamChoices(f.knownValues.exam, editDraft.examType),
+    [f.knownValues.exam, editDraft.examType],
+  );
+  const yearChoices = React.useMemo(() => questionYearChoices(), []);
 
   return (
-    <div className="space-y-4">
-      {/* ZERO-FAKE POLICY */}
-      <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
-        <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
-        <div className="text-[11px] text-slate-400 leading-relaxed">
-          <b className="text-slate-200">Zero fake data policy:</b> Naye deploy pe bank 0 se start hota hai. Demo seed kabhi Supabase me nahi jata.
-          {total > 0 ? (
-            <>
-              {' '}Abhi bank me <b className="text-slate-200">{total}</b> questions hain — ye purane test rows hain. Aapke uploads: <b className="text-emerald-300">{myTotal}</b>.
-              {myTotal === 0 && total > 0 && <span className="text-amber-300"> Isliye bina upload ke data dikh raha hai — Purge se zero kar sakte ho.</span>}
-            </>
-          ) : (
-            <span className="text-emerald-300"> Abhi bank khali hai — sahi hai, koi fake data nahi.</span>
-          )}
-        </div>
-      </div>
+    <div className="space-y-3">
+      {/* Shared by the add form AND the edit drawer, so both suggest the
+          taxonomy the bank already uses. */}
+      <datalist id="qb-subjects">{f.knownValues.subject.map((v) => <option key={v} value={v} />)}</datalist>
+      <datalist id="qb-chapters">{f.knownValues.chapter.map((v) => <option key={v} value={v} />)}</datalist>
+      <datalist id="qb-topics">{f.knownValues.topic.map((v) => <option key={v} value={v} />)}</datalist>
 
-            {/* Header actions */}
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <div>
+      {/* Header + the counts that used to need their own banner. */}
+      <div className="flex items-start justify-between flex-wrap gap-2">
+        <div className="min-w-[220px]">
           <h3 className="font-bold text-slate-100 text-sm">📚 Question Bank (PYQ + Practice)</h3>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Bank me <b className="text-indigo-300">{total}</b> questions hain · Aapke uploads: <b className="text-emerald-300">{myTotal}</b> · fresh deploy = 0.
+          <p className="text-[11px] text-slate-400 mt-0.5">
+            Bank: <b className="text-indigo-300">{total}</b> · Aapke uploads: <b className="text-emerald-300">{myTotal}</b> · fresh deploy = 0
+            <button onClick={() => setShowWhy((v) => !v)} className="ml-1.5 text-indigo-300 hover:text-indigo-200 underline underline-offset-2">
+              {showWhy ? 'band karein' : 'ye kyun?'}
+            </button>
           </p>
         </div>
-        <div className="flex gap-2 flex-wrap">
-          <button onClick={() => { setShowBulk(true); setParsed(null); }} className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-bold inline-flex items-center gap-1.5">
+        <div className="flex gap-1.5 flex-wrap">
+          <button onClick={() => { setShowBulk(true); setParsed(null); }} className="h-8 px-3 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-bold inline-flex items-center gap-1.5">
             <FileUp className="w-3.5 h-3.5" /> Bulk Import
           </button>
-          <button onClick={() => setShowAdd(!showAdd)} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold inline-flex items-center gap-1.5">
+          <button onClick={() => setShowAdd(!showAdd)} className="h-8 px-3 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold inline-flex items-center gap-1.5">
             <Plus className="w-3.5 h-3.5" /> Single Add
           </button>
-          <button onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
+          <button onClick={refresh} title="Refresh" className="h-8 px-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
           {total > 0 && (
-            <button onClick={handlePurgeAll} disabled={purging} className="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-200 text-xs font-bold inline-flex items-center gap-1.5">
-              <Trash className="w-3.5 h-3.5" /> {purging ? '...' : 'Purge All'}
+            <button onClick={() => (purgeOpen ? closePurge() : setPurgeOpen(true))} className="h-8 px-3 rounded-lg bg-red-500/20 border border-red-500/40 text-red-200 text-xs font-bold inline-flex items-center gap-1.5">
+              <Trash className="w-3.5 h-3.5" /> Purge…
             </button>
           )}
         </div>
       </div>
+
+      {showWhy && (
+        <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
+          <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
+          <div className="text-[11px] text-slate-400 leading-relaxed">
+            <b className="text-slate-200">Zero fake data policy:</b> Naye deploy pe bank 0 se start hota hai. Demo seed kabhi Supabase me nahi jata.
+            {total > 0 ? (
+              <>
+                {' '}Abhi bank me <b className="text-slate-200">{total}</b> questions hain — ye platform-wide hain (dusre admins ya purane test rows). Aapke uploads: <b className="text-emerald-300">{myTotal}</b>.
+                {myTotal === 0 && <span className="text-amber-300"> Isliye bina upload ke data dikh raha hai — "My Uploads" pe 0 dikhega (sahi hai), aur Purge All se bank zero kar sakte ho.</span>}
+              </>
+            ) : (
+              <span className="text-emerald-300"> Abhi bank khali hai — sahi hai, koi fake data nahi.</span>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* PURGE — hard delete, so the scope is explicit and the phrase must be
+          typed. Defaults to "only mine": the bank is shared, and the old
+          one-click confirm() wiped every other admin's uploads too. */}
+      {purgeOpen && (
+        <div className="rounded-2xl bg-rose-950/40 border border-rose-500/40 p-4 space-y-3">
+          <div className="flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-300 flex-shrink-0 mt-0.5" />
+            <div>
+              <h4 className="font-bold text-rose-100 text-sm">Questions permanently delete karein</h4>
+              <p className="text-[11px] text-rose-200/70 mt-0.5">Ye hard delete hai — undo nahi hota, backup nahi banta.</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {([
+              { id: 'mine', label: `Sirf mere uploads (${myTotal})` },
+              { id: 'all', label: `Poora bank (${total})` },
+            ] as const).map((opt) => (
+              <Chip
+                key={opt.id}
+                selected={purgeScope === opt.id}
+                onClick={() => { setPurgeScope(opt.id); setPurgeTyped(''); }}
+              >
+                {opt.label}
+              </Chip>
+            ))}
+            <span className="text-[11px] text-rose-200/70">
+              {purgeScope === 'mine'
+                ? 'Dusre admins ka data safe rahega.'
+                : 'Dusre admins ke uploads bhi delete ho jayenge.'}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <label className="text-[11px] text-rose-200/80">
+              Confirm karne ke liye <b className="text-rose-100">{purgePhrase}</b> type karein:
+            </label>
+            <input
+              value={purgeTyped}
+              onChange={(e) => setPurgeTyped(e.target.value)}
+              placeholder={purgePhrase}
+              aria-label={`Type ${purgePhrase} to confirm`}
+              className="px-3 py-1.5 rounded-lg bg-slate-900 border border-rose-500/40 text-rose-100 text-xs font-mono w-40 focus:outline-none focus:border-rose-400"
+            />
+            <Button variant="danger" size="sm" onClick={handlePurge} disabled={!purgeArmed || purging}>
+              {purging ? 'Delete ho raha…' : 'Delete karein'}
+            </Button>
+            <Button variant="secondary" size="sm" onClick={closePurge}>Cancel</Button>
+          </div>
+        </div>
+      )}
 
       {msg && (
         <p className={`text-xs rounded-xl px-3 py-2 border inline-flex items-center gap-1.5 ${msg.ok ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30' : 'text-rose-300 bg-rose-500/10 border-rose-500/30'}`}>
@@ -340,36 +441,31 @@ export const AdminQuestionBankPanel: React.FC = () => {
       {showAdd && (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
           <textarea value={draft.questionText} onChange={(e) => setDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question ka text…" className={inputCls} />
-          <div className="grid sm:grid-cols-2 gap-2">
-            {draft.options.map((o, i) => (
-              <div key={i} className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setDraft((d) => ({ ...d, correctOptionIndex: i }))}
-                  title="Sahi option chuno"
-                  className={`w-7 h-7 rounded-full border text-[11px] font-bold flex-shrink-0 transition ${draft.correctOptionIndex === i ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-slate-800 border-slate-600 text-slate-400 hover:border-slate-500'}`}
-                >
-                  {String.fromCharCode(65 + i)}
-                </button>
-                <input
-                  value={o}
-                  onChange={(e) => setDraft((d) => { const options = [...d.options]; options[i] = e.target.value; return { ...d, options }; })}
-                  placeholder={`Option ${String.fromCharCode(65 + i)}`}
-                  className={inputCls}
-                />
-              </div>
-            ))}
-          </div>
+          <OptionsEditor
+            options={draft.options}
+            correctIndex={draft.correctOptionIndex}
+            onEdit={(i, value) => setDraft((d) => { const options = [...d.options]; options[i] = value; return { ...d, options }; })}
+            onPickCorrect={(i) => setDraft((d) => ({ ...d, correctOptionIndex: i }))}
+          />
+          {/* The same vocabulary the filters use: pick an existing subject/
+              chapter/topic from the list, or type a brand-new one. Picking keeps
+              the bank's tags consistent, which is what makes filtering work. */}
           <div className="grid sm:grid-cols-3 gap-2">
             <select value={draft.examType} onChange={(e) => setDraft((d) => ({ ...d, examType: e.target.value }))} className={inputCls}>
-              {EXAM_OPTIONS.map((x) => <option key={x}>{x}</option>)}
+              {examChoices.map((x) => <option key={x}>{x}</option>)}
             </select>
-            <input value={draft.subject} onChange={(e) => setDraft((d) => ({ ...d, subject: e.target.value }))} placeholder="Subject" className={inputCls} />
-            <input value={draft.chapter} onChange={(e) => setDraft((d) => ({ ...d, chapter: e.target.value }))} placeholder="Chapter *" className={inputCls} />
-            <input value={draft.topic} onChange={(e) => setDraft((d) => ({ ...d, topic: e.target.value }))} placeholder="Topic" className={inputCls} />
-            <input value={draft.year ?? ''} onChange={(e) => setDraft((d) => ({ ...d, year: Number(e.target.value.replace(/\D/g, '')) || undefined }))} placeholder="Year (jaise 2023)" inputMode="numeric" className={inputCls} />
+            <input list="qb-subjects" value={draft.subject} onChange={(e) => setDraft((d) => ({ ...d, subject: e.target.value }))} placeholder="Subject" className={inputCls} />
+            <input list="qb-chapters" value={draft.chapter} onChange={(e) => setDraft((d) => ({ ...d, chapter: e.target.value }))} placeholder="Chapter *" className={inputCls} />
+            <input list="qb-topics" value={draft.topic} onChange={(e) => setDraft((d) => ({ ...d, topic: e.target.value }))} placeholder="Topic" className={inputCls} />
+            {/* A free-text year accepted "20233" and the row then matched no
+                filter. A picker cannot produce a year that does not exist. */}
+            <select value={draft.year ?? ''} onChange={(e) => setDraft((d) => ({ ...d, year: Number(e.target.value) || undefined }))} className={inputCls}>
+              <option value="">Year (optional)</option>
+              {yearChoices.map((y) => <option key={y} value={y}>{y}</option>)}
+            </select>
+            {/* Easy/Medium/Hard — the scale the student PYQ UI actually reads. */}
             <select value={draft.difficulty} onChange={(e) => setDraft((d) => ({ ...d, difficulty: e.target.value }))} className={inputCls}>
-              {DIFFICULTY_OPTIONS.map((x) => <option key={x}>{x}</option>)}
+              {QUESTION_DIFFICULTIES.map((x) => <option key={x}>{x}</option>)}
             </select>
           </div>
           <textarea value={draft.explanation} onChange={(e) => setDraft((d) => ({ ...d, explanation: e.target.value }))} rows={2} placeholder="Solution / explanation (students ko yahi dikhega)" className={inputCls} />
@@ -407,7 +503,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
             <div className="text-xs space-y-1">
               <p className={parsed.items.length ? 'text-emerald-300' : 'text-rose-300'}>
                 {parsed.items.length} valid question{parsed.items.length !== 1 ? 's' : ''} mile
+                {parsed.duplicates > 0 && <span className="text-amber-300"> · {parsed.duplicates} duplicate paste me hi skip kiye</span>}
               </p>
+              {parsed.items.length > 0 && (
+                <p className="text-slate-500">Jo questions bank me pehle se hain wo import ke waqt apne aap skip ho jayenge.</p>
+              )}
               {parsed.errors.slice(0, 5).map((e, i) => <p key={i} className="text-amber-300">⚠ {e}</p>)}
               {parsed.items.slice(0, 3).map((q, i) => (
                 <p key={i} className="text-slate-400 truncate">• {q.questionText.slice(0, 80)}… [{q.examType} · {q.subject} · {q.chapter}]</p>
@@ -417,43 +517,23 @@ export const AdminQuestionBankPanel: React.FC = () => {
         </div>
       )}
 
-      {/* Filters: every field is sent to the server, so search and filters cover the full bank. */}
-      <div className="rounded-xl bg-slate-900/70 border border-slate-800 p-3 space-y-2">
-        <div className="flex gap-2 flex-wrap items-center">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
-            <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} placeholder="Question, subject, chapter ya topic search…" className={`${inputCls} pl-8 text-xs`} />
-          </div>
-          <select value={filterExam} onChange={(e) => { setFilterExam(e.target.value); setPage(0); }} className={`${inputCls} w-auto text-xs`}>
-            <option value="">Sab exams</option>
-            {EXAM_OPTIONS.map((x) => <option key={x}>{x}</option>)}
-          </select>
-          <select value={filterDifficulty} onChange={(e) => { setFilterDifficulty(e.target.value); setPage(0); }} className={`${inputCls} w-auto text-xs`}>
-            <option value="">All difficulty</option>
-            {DIFFICULTY_OPTIONS.map((x) => <option key={x}>{x}</option>)}
-          </select>
-          <button onClick={() => { setShowOnlyMine(!showOnlyMine); setPage(0); }} className={`px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 border transition ${showOnlyMine ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}`}>
-            <User className="w-3.5 h-3.5" /> {showOnlyMine ? `My Uploads (${myTotal})` : `All (${total})`}
-          </button>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
-          <input value={filterSubject} onChange={(e) => { setFilterSubject(e.target.value); setPage(0); }} placeholder="Subject" className={`${inputCls} text-xs`} />
-          <input value={filterChapter} onChange={(e) => { setFilterChapter(e.target.value); setPage(0); }} placeholder="Chapter" className={`${inputCls} text-xs`} />
-          <input value={filterTopic} onChange={(e) => { setFilterTopic(e.target.value); setPage(0); }} placeholder="Topic" className={`${inputCls} text-xs`} />
-          <input value={filterYear} onChange={(e) => { setFilterYear(e.target.value.replace(/\D/g, '').slice(0, 4)); setPage(0); }} placeholder="Year" inputMode="numeric" className={`${inputCls} text-xs`} />
-          <Button size="sm" variant="secondary" onClick={() => { setFilterExam(''); setFilterSubject(''); setFilterChapter(''); setFilterTopic(''); setFilterYear(''); setFilterDifficulty(''); setSearch(''); setShowOnlyMine(false); setPage(0); }}>Clear filters</Button>
-        </div>
-      </div>
-
-      {/* My uploads zero but total >0 banner */}
-      {myTotal === 0 && total > 0 && !showOnlyMine && (
-        <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 flex gap-2">
-          <Info className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
-          <p className="text-[11px] text-amber-200">
-            Aapne abhi <b>0 questions</b> upload kiye hain, lekin bank me <b>{total} questions</b> pehle se hain (dusre admins ya seed data). Apne uploads dekhne ke liye "My Uploads" filter dabayein — wahan 0 dikhega, jo sahi hai kyunki aapne abhi upload nahi kiya.
-          </p>
-        </div>
-      )}
+      {/* Filters: dropdowns built from the bank itself, every field sent to the
+          server — so search and filters cover the full bank, not just this page. */}
+      <QuestionFilterBar
+        filters={f.filters}
+        options={f.options}
+        onFilterChange={f.setFilter}
+        search={f.search}
+        onSearchChange={f.setSearch}
+        onlyMine={f.onlyMine}
+        onToggleMine={f.toggleOnlyMine}
+        onClear={f.clearAll}
+        activeCount={f.activeCount}
+        total={total}
+        myTotal={myTotal}
+        facetsLoading={f.facetsLoading}
+        truncated={f.facetsTruncated}
+      />
 
       {/* List */}
       {loading ? (
@@ -461,12 +541,16 @@ export const AdminQuestionBankPanel: React.FC = () => {
       ) : visible.length === 0 ? (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
           <p className="text-slate-200 font-semibold text-sm">
-            {showOnlyMine ? 'Aapne abhi koi question upload nahi kiya' : 'Bank me abhi questions nahi hain'}
+            {f.activeCount > 0
+              ? 'In filters pe koi question nahi mila'
+              : f.onlyMine ? 'Aapne abhi koi question upload nahi kiya' : 'Bank me abhi questions nahi hain'}
           </p>
           <p className="text-xs text-slate-500 mt-1">
-            {showOnlyMine 
-              ? 'Ye normal hai — aap naye admin hain. "All" filter pe jayein to platform ka total data dikhega, ya Bulk Import se shuruaat karein.'
-              : 'Bulk Import se shuruaat karein — ek baar me 50-100 questions aa sakte hain.'}
+            {f.activeCount > 0
+              ? 'Filters thode dheele karein ya Clear dabayein — dropdown me sirf wahi values aati hain jo bank me hain.'
+              : f.onlyMine
+                ? 'Ye normal hai — aap naye admin hain. "All" pe jayein to platform ka total data dikhega, ya Bulk Import se shuruaat karein.'
+                : 'Bulk Import se shuruaat karein — ek baar me 50-100 questions aa sakte hain.'}
           </p>
         </div>
       ) : (
@@ -482,25 +566,27 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     {q.year ? <span>· {q.year}</span> : null}
                     {q.difficulty ? <span>· {q.difficulty}</span> : null}
                     <span className="text-emerald-500/70">✓ {String.fromCharCode(65 + q.correctOptionIndex)}</span>
-                    {q.authorId === currentUser.id && <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px]">MY UPLOAD</span>}
+                    {q.authorId === currentUser.id
+                      ? <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px]">MY UPLOAD</span>
+                      : <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px]" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>}
                   </p>
                 </div>
                 <div className="flex gap-1.5">
                   {editId === q.id ? (
                     <>
-                      <button onClick={() => saveEdit(q)} disabled={uploading} className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-[11px] font-bold">
-                        {uploading ? 'Saving…' : 'Save'}
-                      </button>
-                      <button onClick={() => setEditId('')} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 text-[11px]">
-                        Cancel
-                      </button>
+                      <button onClick={() => saveEdit(q)} disabled={savingEdit} className="px-2.5 py-1 rounded-lg bg-emerald-600 disabled:opacity-50 text-white text-[11px] font-bold">{savingEdit ? 'Save…' : 'Save'}</button>
+                      <button onClick={() => setEditId('')} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-[11px]">Cancel</button>
                     </>
                   ) : (
                     <>
-                      <button onClick={() => startEdit(q)} title="Edit" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
+                      <button onClick={() => openEdit(q)} title="Edit — saare tags badal sakte hain" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <button onClick={() => withdraw(q)} title="Withdraw" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-rose-300 hover:bg-rose-500/10">
+                      <button
+                        onClick={() => withdraw(q)}
+                        title={confirmWithdrawId === q.id ? 'Pakka? Dobara dabayein' : 'Withdraw'}
+                        className={`p-1.5 rounded-lg border ${confirmWithdrawId === q.id ? 'bg-rose-500/20 border-rose-400 text-rose-100' : 'bg-slate-800 border-slate-700 text-rose-300 hover:bg-rose-500/10'}`}
+                      >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </>
@@ -508,126 +594,35 @@ export const AdminQuestionBankPanel: React.FC = () => {
                 </div>
               </div>
               {editId === q.id && (
-                <div className="mt-3 pt-3 border-t border-slate-800 space-y-2.5">
-                  <textarea
-                    value={editDraft.questionText}
-                    onChange={(e) => setEditDraft((d) => ({ ...d, questionText: e.target.value }))}
-                    rows={2}
-                    placeholder="Question ka text…"
-                    className={inputCls}
+                <div className="mt-2.5 space-y-2">
+                  {q.authorId && q.authorId !== currentUser.id && (
+                    <p className="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
+                      ⚠ Ye question kisi aur admin ka hai. Save karne pe unka original badal jayega.
+                    </p>
+                  )}
+                  <textarea value={editDraft.questionText} onChange={(e) => setEditDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question text" className={inputCls} />
+                  <OptionsEditor
+                    options={editDraft.options}
+                    correctIndex={editDraft.correctOptionIndex}
+                    onEdit={(i, value) => setEditDraft((d) => { const options = [...d.options]; options[i] = value; return { ...d, options }; })}
+                    onPickCorrect={(i) => setEditDraft((d) => ({ ...d, correctOptionIndex: i }))}
                   />
-                  <div className="grid sm:grid-cols-2 gap-2">
-                    {editDraft.options.map((o, i) => (
-                      <div key={i} className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setEditDraft((d) => ({ ...d, correctOptionIndex: i }))}
-                          title="Sahi option chuno"
-                          className={`w-7 h-7 rounded-full border text-[11px] font-bold flex-shrink-0 transition ${
-                            editDraft.correctOptionIndex === i
-                              ? 'bg-emerald-600 border-emerald-500 text-white'
-                              : 'bg-slate-800 border-slate-600 text-slate-400 hover:border-slate-500'
-                          }`}
-                        >
-                          {String.fromCharCode(65 + i)}
-                        </button>
-                        <input
-                          value={o}
-                          onChange={(e) =>
-                            setEditDraft((d) => {
-                              const options = [...d.options];
-                              options[i] = e.target.value;
-                              return { ...d, options };
-                            })
-                          }
-                          placeholder={`Option ${String.fromCharCode(65 + i)}`}
-                          className={inputCls}
-                        />
-                      </div>
-                    ))}
-                  </div>
                   <div className="grid sm:grid-cols-3 gap-2">
-                    <select
-                      value={editDraft.examType}
-                      onChange={(e) => setEditDraft((d) => ({ ...d, examType: e.target.value }))}
-                      className={inputCls}
-                    >
-                      {EXAM_OPTIONS.includes(editDraft.examType) ? null : (
-                        <option value={editDraft.examType}>{editDraft.examType}</option>
-                      )}
-                      {EXAM_OPTIONS.map((x) => (
-                        <option key={x} value={x}>
-                          {x}
-                        </option>
-                      ))}
+                    <select value={editDraft.examType} onChange={(e) => setEditDraft((d) => ({ ...d, examType: e.target.value }))} className={inputCls}>
+                      {editExamChoices.map((x) => <option key={x}>{x}</option>)}
                     </select>
-                    <input
-                      value={editDraft.subject}
-                      onChange={(e) => setEditDraft((d) => ({ ...d, subject: e.target.value }))}
-                      placeholder="Subject"
-                      className={inputCls}
-                    />
-                    <input
-                      value={editDraft.chapter}
-                      onChange={(e) => setEditDraft((d) => ({ ...d, chapter: e.target.value }))}
-                      placeholder="Chapter *"
-                      className={inputCls}
-                    />
-                    <input
-                      value={editDraft.topic}
-                      onChange={(e) => setEditDraft((d) => ({ ...d, topic: e.target.value }))}
-                      placeholder="Topic"
-                      className={inputCls}
-                    />
-                    <input
-                      value={editDraft.year ?? ''}
-                      onChange={(e) =>
-                        setEditDraft((d) => ({
-                          ...d,
-                          year: Number(e.target.value.replace(/\D/g, '')) || undefined,
-                        }))
-                      }
-                      placeholder="Year (jaise 2023)"
-                      inputMode="numeric"
-                      className={inputCls}
-                    />
-                    <select
-                      value={editDraft.difficulty}
-                      onChange={(e) => setEditDraft((d) => ({ ...d, difficulty: e.target.value }))}
-                      className={inputCls}
-                    >
-                      {DIFFICULTY_OPTIONS.includes(editDraft.difficulty || '') ? null : (
-                        <option value={editDraft.difficulty}>{editDraft.difficulty}</option>
-                      )}
-                      {DIFFICULTY_OPTIONS.map((x) => (
-                        <option key={x} value={x}>
-                          {x}
-                        </option>
-                      ))}
+                    <input list="qb-subjects" value={editDraft.subject} onChange={(e) => setEditDraft((d) => ({ ...d, subject: e.target.value }))} placeholder="Subject *" className={inputCls} />
+                    <input list="qb-chapters" value={editDraft.chapter} onChange={(e) => setEditDraft((d) => ({ ...d, chapter: e.target.value }))} placeholder="Chapter *" className={inputCls} />
+                    <input list="qb-topics" value={editDraft.topic} onChange={(e) => setEditDraft((d) => ({ ...d, topic: e.target.value }))} placeholder="Topic" className={inputCls} />
+                    <select value={editDraft.year ?? ''} onChange={(e) => setEditDraft((d) => ({ ...d, year: Number(e.target.value) || undefined }))} className={inputCls}>
+                      <option value="">Year (optional)</option>
+                      {yearChoices.map((y) => <option key={y} value={y}>{y}</option>)}
+                    </select>
+                    <select value={editDraft.difficulty} onChange={(e) => setEditDraft((d) => ({ ...d, difficulty: e.target.value }))} className={inputCls}>
+                      {QUESTION_DIFFICULTIES.map((x) => <option key={x}>{x}</option>)}
                     </select>
                   </div>
-                  <textarea
-                    value={editDraft.explanation}
-                    onChange={(e) => setEditDraft((d) => ({ ...d, explanation: e.target.value }))}
-                    rows={2}
-                    placeholder="Solution / explanation (students ko yahi dikhega)"
-                    className={inputCls}
-                  />
-                  <div className="flex items-center gap-2 pt-1">
-                    <button
-                      onClick={() => saveEdit(q)}
-                      disabled={uploading}
-                      className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold"
-                    >
-                      {uploading ? 'Save ho raha…' : 'Save changes'}
-                    </button>
-                    <button
-                      onClick={() => setEditId('')}
-                      className="px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
-                    >
-                      Cancel
-                    </button>
-                  </div>
+                  <textarea value={editDraft.explanation} onChange={(e) => setEditDraft((d) => ({ ...d, explanation: e.target.value }))} rows={2} placeholder="Solution / explanation" className={inputCls} />
                 </div>
               )}
             </div>
