@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import type { Question } from "../../types";
 import { useApp } from "../../context/AppContext";
 import { usePreparation } from "../../context/PreparationContext";
 import {
@@ -10,40 +11,56 @@ import {
 } from "../../lib/preparation";
 import { Panel, button, field, secondary, PrepSyncNotice } from "./PrepUI";
 import { Button } from '../ui/Button';
-export function CustomTestBuilder() {
-  const { currentExam } = useApp();
-  return <Builder key={currentExam} />;
+
+interface BuilderProps {
+  /** A separately scoped NEET safe-bank read, when the all-exam 5,000-row cap is hit. */
+  questionBank?: Question[];
+  initialFilters?: Partial<TestTemplate>;
+  startExpanded?: boolean;
 }
-function Builder() {
+export function CustomTestBuilder(props: BuilderProps = {}) {
+  const { currentExam } = useApp();
+  return <Builder key={currentExam} {...props} />;
+}
+function Builder({ questionBank, initialFilters, startExpanded = false }: BuilderProps) {
   const { questions, currentExam, currentUser } = useApp();
   const { rows, put, startPractice } = usePreparation();
-  const [config, setConfig] = useState<TestTemplate>({
+  const [config, setConfig] = useState<TestTemplate>(() => ({
     name: "My practice test",
-    exam: currentExam,
     subjects: [],
     chapters: [],
     difficulty: "All",
     questionType: "All",
     count: 10,
     minutes: 20,
-  });
+    ...initialFilters,
+    // Pre-selected filters cannot silently launch another exam's questions.
+    exam: currentExam,
+  }));
   const [message, setMessage] = useState("");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startExpanded);
   const patch = (p: Partial<TestTemplate>) => {
     setConfig((c) => ({ ...c, ...p }));
     setMessage("");
   };
-  const bank = questions.filter((q) => q.examType === currentExam);
-  const subjects = [...new Set(bank.map((q) => q.subject))];
+  const bank = (questionBank ?? questions).filter((q) => q.examType === currentExam);
+  const isNeet = currentExam === 'NEET UG';
+  const years = [...new Set(bank.map((q) => q.year).filter((y) => Number.isInteger(y) && y > 0))].sort((a, b) => b - a);
+  const inYear = bank.filter((q) => !isNeet || !config.year || q.year === config.year);
+  const papers = [...new Set(inYear.map((q) => q.shiftOrSet).filter((label): label is string => !!label?.trim()))].sort();
+  const inPaper = inYear.filter((q) => !isNeet || !config.paper || q.shiftOrSet === config.paper);
+  const subjects = [...new Set(inPaper.map((q) => q.subject))];
   const chapters = [
     ...new Map(
-      bank
-        .filter(
-          (q) => !config.subjects.length || config.subjects.includes(q.subject),
-        )
+      inPaper
+        .filter((q) => !config.subjects.length || config.subjects.includes(q.subject))
         .map((q) => [chapterKey(q.examType, q.subject, q.chapter), q]),
     ).entries(),
   ];
+  const topics = [...new Set(inPaper
+    .filter((q) => (!config.subjects.length || config.subjects.includes(q.subject)) &&
+      (!config.chapters.length || config.chapters.includes(chapterKey(q.examType, q.subject, q.chapter))))
+    .map((q) => q.topic).filter((topic) => topic?.trim()))].sort();
   const matches = matchingQuestions(bank, config);
   const templates = rows.filter(
     (r) =>
@@ -114,6 +131,26 @@ function Builder() {
                 </select>
               </label>
             </div>
+            {isNeet && (
+              <div className="grid sm:grid-cols-2 gap-3">
+                <label>
+                  Year
+                  <select aria-label="Custom test year" className={field} value={config.year ?? ''}
+                    onChange={(e) => patch({ year: e.target.value ? Number(e.target.value) : undefined, paper: undefined, subjects: [], chapters: [], topic: undefined })}>
+                    <option value="">All years</option>
+                    {years.map((year) => <option key={year} value={year}>{year}</option>)}
+                  </select>
+                </label>
+                <label>
+                  Paper / sitting
+                  <select aria-label="Custom test paper" className={field} value={config.paper ?? ''}
+                    onChange={(e) => patch({ paper: e.target.value || undefined, subjects: [], chapters: [], topic: undefined })}>
+                    <option value="">All papers and practice</option>
+                    {papers.map((paper) => <option key={paper} value={paper}>{paper}</option>)}
+                  </select>
+                </label>
+              </div>
+            )}
             <fieldset>
               <legend className="text-sm mb-2">
                 Subjects (none selected = all)
@@ -130,6 +167,7 @@ function Builder() {
                             ? [...config.subjects, s]
                             : config.subjects.filter((v) => v !== s),
                           chapters: [],
+                          ...(isNeet ? { topic: undefined } : {}),
                         })
                       }
                     />
@@ -153,6 +191,7 @@ function Builder() {
                           chapters: e.target.checked
                             ? [...config.chapters, key]
                             : config.chapters.filter((v) => v !== key),
+                          ...(isNeet ? { topic: undefined } : {}),
                         })
                       }
                     />
@@ -161,6 +200,25 @@ function Builder() {
                 ))}
               </div>
             </fieldset>
+            {isNeet && (
+              <div className="grid sm:grid-cols-2 gap-3">
+                <label>
+                  Topic
+                  <select aria-label="Custom test topic" className={field} value={config.topic ?? ''}
+                    onChange={(e) => patch({ topic: e.target.value || undefined })}>
+                    <option value="">All topics</option>
+                    {topics.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
+                  </select>
+                </label>
+                <label>
+                  Search question text
+                  <input aria-label="Custom test question search" type="search" className={field}
+                    placeholder="Optional question text…" value={config.searchText ?? ''}
+                    onChange={(e) => patch({ searchText: e.target.value })} />
+                </label>
+                <p className="sm:col-span-2 text-xs text-slate-400">Correct answers aur detailed solutions test submit ke baad hi dikhte hain; unhe pehle se filter nahi karte.</p>
+              </div>
+            )}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <label>
                 Difficulty

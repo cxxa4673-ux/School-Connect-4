@@ -24,8 +24,10 @@ import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, CheckCircle2, AlertCir
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { useApp } from '../../context/AppContext';
+import { AdminNeetPaperCatalog, neetPaperReferences } from './AdminNeetPaperCatalog';
 import { QuestionFilterBar } from './QuestionFilterBar';
 import { useQuestionFilters } from './questionFilters';
+import { datedNeetPyqError } from '../../lib/neetPyqQuestionFormat';
 import {
   QUESTION_DIFFICULTIES,
   mergeExamChoices,
@@ -45,8 +47,8 @@ import {
 const inputCls =
   'w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500';
 
-const SAMPLE_CSV = `questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,difficulty,explanation
-"A body is projected with speed u at angle 45°. Max height?","u²/2g","u²/4g","u²/8g","u²/g",B,JEE Main,Physics,Kinematics,Projectile Motion,2023,Medium,"H = u²sin²θ/2g = u²/4g at 45°"`;
+// Blank format only — a fabricated example question must never be imported as a real PYQ.
+const NEET_QUESTION_CSV_HEADER = 'questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,shiftOrSet,difficulty,explanation';
 
 /**
  * The 4-option editor with its "which one is correct?" picker.
@@ -67,7 +69,7 @@ const OptionsEditor: React.FC<{
           variant={correctIndex === i ? 'success' : 'secondary'}
           size="sm"
           aria-pressed={correctIndex === i}
-          aria-label={`Option ${String.fromCharCode(65 + i)} ko sahi jawab banayein`}
+          aria-label={`Set correct answer ${String.fromCharCode(65 + i)}`}
           title="Sahi option chuno"
           onClick={() => onPickCorrect(i)}
           className="flex-shrink-0"
@@ -77,6 +79,7 @@ const OptionsEditor: React.FC<{
         <input
           value={o}
           onChange={(e) => onEdit(i, e.target.value)}
+          aria-label={`Edit option ${String.fromCharCode(65 + i)}`}
           placeholder={`Option ${String.fromCharCode(65 + i)}`}
           className={inputCls}
         />
@@ -92,20 +95,22 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const [questions, setQuestions] = React.useState<PlatformQuestion[]>([]);
   const [total, setTotal] = React.useState(0);
   const [loading, setLoading] = React.useState(false);
+  const [loadError, setLoadError] = React.useState<string | null>(null);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
   const [page, setPage] = React.useState(0);
-  const pageSize = 25;
+  const pageSize = 100;
   const [myTotal, setMyTotal] = React.useState(0);
   const [showWhy, setShowWhy] = React.useState(false);
   const loadRequestRef = React.useRef(0);
 
   const resetPage = React.useCallback(() => setPage(0), []);
   const f = useQuestionFilters(me, { onChange: resetPage });
+  const [filterPaper, setFilterPaper] = React.useState('');
 
   // Single-add form
   const [showAdd, setShowAdd] = React.useState(false);
   const [draft, setDraft] = React.useState<QuestionDraft>({
-    questionText: '', options: ['', '', '', ''], correctOptionIndex: 0,
+    questionText: '', options: ['', '', '', ''], correctOptionIndex: -1,
     examType: 'JEE Main', subject: 'Physics', chapter: '', topic: '', difficulty: 'Medium', explanation: '',
   });
 
@@ -148,6 +153,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
     setLoading(true);
     const commonFilters = {
       ...apiFilters,
+      paper: filterPaper || undefined,
       limit: pageSize,
       offset: page * pageSize,
     };
@@ -160,6 +166,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
     );
     if (requestId !== loadRequestRef.current) return;
     if (res.ok && res.data) {
+      setLoadError(null);
       // A delete/withdraw can make the current page disappear. Move back to
       // the last valid page instead of leaving an apparently broken empty list.
       const lastPage = Math.max(0, Math.ceil(res.data.total / pageSize) - 1);
@@ -174,14 +181,15 @@ export const AdminQuestionBankPanel: React.FC = () => {
       // Keeps the dropdowns alive on a deploy whose facets endpoint is missing.
       ingestQuestions(res.data.questions);
     } else {
-      const isEmptyError = (res.message || '').toLowerCase().includes('bank load');
-      if (!isEmptyError) flash(false, res.message || 'Bank load nahi hua.');
+      // A failed read is not an empty bank: retain an explicit error state so
+      // the console never reports a fabricated zero count.
+      setLoadError(res.message || 'Bank load nahi hua.');
       setQuestions([]);
       setTotal(0);
       setMyTotal(0);
     }
     setLoading(false);
-  }, [apiFilters, page, onlyMine, currentUser.id, me, ingestQuestions]);
+  }, [apiFilters, filterPaper, page, onlyMine, currentUser.id, me, ingestQuestions]);
 
   const refresh = React.useCallback(() => {
     load();
@@ -207,31 +215,55 @@ export const AdminQuestionBankPanel: React.FC = () => {
 
   React.useEffect(() => {
     load();
+    return () => { loadRequestRef.current++; };
   }, [load]);
 
+  React.useEffect(() => {
+    if (f.filters.exam !== 'NEET UG' && filterPaper) setFilterPaper('');
+  }, [f.filters.exam, filterPaper]);
+
   const submitSingle = async () => {
-    if (!draft.questionText.trim() || draft.options.filter((o) => o.trim()).length < 2 || !draft.chapter.trim()) {
+    const filledOptions = draft.options.filter((o) => o.trim());
+    if (!draft.questionText.trim() || filledOptions.length < 2 || !draft.chapter.trim()) {
       flash(false, 'Question, kam se kam 2 options aur chapter zaroori hain.');
       return;
     }
+    if (!draft.options[draft.correctOptionIndex]?.trim() || !draft.options.slice(0, filledOptions.length).every((o) => o.trim())) {
+      flash(false, 'Options bina gap ke bharein aur sahi answer wala option chunen.');
+      return;
+    }
+    const neetError = datedNeetPyqError({ ...draft, options: filledOptions });
+    if (neetError) { flash(false, neetError); return; }
     setUploading(true);
     const res = await uploadPlatformQuestions(
-      { ...draft, options: draft.options.filter((o) => o.trim()) },
+      { ...draft, options: filledOptions },
       me
     );
     setUploading(false);
     if (res.ok) {
       flash(true, res.message || 'Question add ho gaya.');
       setShowAdd(false);
-      setDraft({ ...draft, questionText: '', chapter: '', topic: '', explanation: '' });
+      setDraft({ ...draft, questionText: '', options: ['', '', '', ''], correctOptionIndex: -1, chapter: '', topic: '', explanation: '' });
       refresh();
     } else flash(false, res.message || 'Add fail hua.');
   };
 
   const runParse = () => setParsed(parseBulkImport(rawPaste));
 
+  const choosePaper = (paper: { year: number; shiftOrSet: string }) => {
+    f.setFilter('exam', 'NEET UG');
+    setFilterPaper(paper.shiftOrSet);
+    setPage(0);
+    setDraft((d) => ({
+      ...d, questionText: '', options: ['', '', '', ''], correctOptionIndex: -1,
+      chapter: '', topic: '', explanation: '', examType: 'NEET UG',
+      year: paper.year, shiftOrSet: paper.shiftOrSet,
+    }));
+    setShowAdd(true);
+  };
+
   const submitBulk = async () => {
-    if (!parsed?.items.length) return;
+    if (!parsed?.items.length || parsed.errors.length) return;
     setUploading(true);
     const res = await uploadPlatformQuestions(parsed.items, me);
     setUploading(false);
@@ -256,12 +288,13 @@ export const AdminQuestionBankPanel: React.FC = () => {
     setEditDraft({
       questionText: q.questionText,
       options: q.options?.length ? [...q.options] : ['', '', '', ''],
-      correctOptionIndex: q.correctOptionIndex || 0,
+      correctOptionIndex: q.correctOptionIndex >= 0 ? q.correctOptionIndex : -1,
       examType: q.examType || '',
       subject: q.subject || '',
       chapter: q.chapter || '',
       topic: q.topic || '',
       year: q.year,
+      shiftOrSet: q.shiftOrSet || '',
       difficulty: q.difficulty || 'Medium',
       explanation: q.explanation || '',
     });
@@ -273,6 +306,12 @@ export const AdminQuestionBankPanel: React.FC = () => {
       flash(false, 'Question, 2+ options, exam, subject aur chapter zaroori hain.');
       return;
     }
+    if (editDraft.correctOptionIndex < 0 || editDraft.correctOptionIndex >= options.length) {
+      flash(false, 'Options aur correct answer theek se bharein.');
+      return;
+    }
+    const neetError = datedNeetPyqError({ ...editDraft, options });
+    if (neetError) { flash(false, neetError); return; }
     setSavingEdit(true);
     const res = await updatePlatformQuestion(
       q.id,
@@ -340,7 +379,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
         <div className="min-w-[220px]">
           <h3 className="font-bold text-slate-100 text-sm">📚 Question Bank (PYQ + Practice)</h3>
           <p className="text-[11px] text-slate-400 mt-0.5">
-            Bank: <b className="text-indigo-300">{total}</b> · Aapke uploads: <b className="text-emerald-300">{myTotal}</b> · fresh deploy = 0
+            Bank: <b className="text-indigo-300">{loadError ? 'unknown (read failed)' : total}</b> · Aapke uploads: <b className="text-emerald-300">{myTotal}</b> · fresh deploy = 0
             <Button variant="ghost" onClick={() => setShowWhy((v) => !v)} className="ml-1.5 text-indigo-300 hover:text-indigo-200 underline underline-offset-2">
               {showWhy ? 'band karein' : 'ye kyun?'}
             </Button>
@@ -353,7 +392,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
           <Button variant="ghost" onClick={() => setShowAdd(!showAdd)} className="h-8 px-3 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold inline-flex items-center gap-1.5">
             <Plus className="w-3.5 h-3.5" /> Single Add
           </Button>
-          <Button variant="ghost" onClick={refresh} title="Refresh" className="h-8 px-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center">
+          <Button variant="ghost" onClick={refresh} title="Refresh" aria-label="Refresh question bank" className="h-8 px-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </Button>
           {total > 0 && (
@@ -436,6 +475,14 @@ export const AdminQuestionBankPanel: React.FC = () => {
           {msg.ok ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />} {msg.text}
         </p>
       )}
+      {loadError && !loading && (
+        <p role="alert" className="text-xs rounded-xl px-3 py-2 border text-rose-200 bg-rose-500/10 border-rose-500/30">
+          Question Bank read failed: {loadError} Actual question count unknown. Refresh karke retry karein;
+          zarurat ho to admin session aur database connection check karein.
+        </p>
+      )}
+
+      <AdminNeetPaperCatalog onSelectPaper={choosePaper} />
 
       {/* SINGLE ADD */}
       {showAdd && (
@@ -464,11 +511,15 @@ export const AdminQuestionBankPanel: React.FC = () => {
               {yearChoices.map((y) => <option key={y} value={y}>{y}</option>)}
             </select>
             {/* Easy/Medium/Hard — the scale the student PYQ UI actually reads. */}
+            <input value={draft.shiftOrSet || ''} onChange={(e) => setDraft((d) => ({ ...d, shiftOrSet: e.target.value }))} maxLength={120} placeholder="Paper/sitting (catalog ka shiftOrSet)" className={inputCls} />
             <select value={draft.difficulty} onChange={(e) => setDraft((d) => ({ ...d, difficulty: e.target.value }))} className={inputCls}>
               {QUESTION_DIFFICULTIES.map((x) => <option key={x}>{x}</option>)}
             </select>
           </div>
-          <textarea value={draft.explanation} onChange={(e) => setDraft((d) => ({ ...d, explanation: e.target.value }))} rows={2} placeholder="Solution / explanation (students ko yahi dikhega)" className={inputCls} />
+          <div className="text-xs text-slate-400">
+            Sahi answer: {draft.correctOptionIndex < 0 ? <span className="text-amber-300">A/B/C/D mein se ek option select karein</span> : <span className="text-emerald-300">{String.fromCharCode(65 + draft.correctOptionIndex)} — {draft.options[draft.correctOptionIndex]}</span>}
+          </div>
+          <textarea value={draft.explanation} onChange={(e) => setDraft((d) => ({ ...d, explanation: e.target.value }))} rows={8} maxLength={10000} placeholder="Detailed solution / explanation (dated NEET PYQ ke liye zaroori)" className={inputCls} />
           <Button variant="ghost" onClick={submitSingle} disabled={uploading} className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold">
             {uploading ? 'Save ho raha…' : 'Bank me add karein'}
           </Button>
@@ -482,19 +533,19 @@ export const AdminQuestionBankPanel: React.FC = () => {
             <h4 className="font-bold text-slate-100 text-sm inline-flex items-center gap-1.5">
               <Upload className="w-4 h-4 text-indigo-400" /> Bulk Import — CSV ya JSON paste karein
             </h4>
-            <Button variant="ghost" onClick={() => setRawPaste(SAMPLE_CSV)} className="text-[11px] text-indigo-300 hover:text-indigo-200 underline">
-              Sample CSV format dikhein
+            <Button variant="ghost" onClick={() => { setRawPaste(NEET_QUESTION_CSV_HEADER); setParsed(null); }} className="text-[11px] text-indigo-300 hover:text-indigo-200 underline">
+              Blank NEET CSV header dikhein
             </Button>
           </div>
           <p className="text-[11px] text-slate-400">
             Excel me banao → rows copy → yahan paste → Parse. Header row zaroori:
-            <code className="ml-1 text-[10px] text-slate-300">questionText, optionA..E, correctOption(A-D), examType, subject, chapter, topic, year, difficulty, explanation</code>
+            <code className="ml-1 text-[10px] text-slate-300">questionText, optionA..D, correctOption(A-D), examType, subject, chapter, topic, year, shiftOrSet, difficulty, explanation</code>
           </p>
-          <textarea value={rawPaste} onChange={(e) => setRawPaste(e.target.value)} rows={6} placeholder="Ya JSON array paste karein: [{ questionText, options:[…], correctOptionIndex, examType, subject, chapter, … }]" className={`${inputCls} font-mono text-xs`} />
+          <textarea value={rawPaste} onChange={(e) => { setRawPaste(e.target.value); setParsed(null); }} rows={6} placeholder="Ya JSON array paste karein: [{ questionText, options:[…], correctOptionIndex, examType, subject, chapter, year, shiftOrSet, … }]" className={`${inputCls} font-mono text-xs`} />
           <div className="flex gap-2">
             <Button variant="ghost" onClick={runParse} className="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">Parse karein</Button>
             {parsed && (
-              <Button variant="ghost" onClick={submitBulk} disabled={uploading || !parsed.items.length} className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold">
+              <Button variant="ghost" onClick={submitBulk} disabled={uploading || !parsed.items.length || parsed.errors.length > 0} className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold">
                 {uploading ? 'Import ho raha…' : `${parsed.items.length} questions import karein`}
               </Button>
             )}
@@ -508,9 +559,14 @@ export const AdminQuestionBankPanel: React.FC = () => {
               {parsed.items.length > 0 && (
                 <p className="text-slate-500">Jo questions bank me pehle se hain wo import ke waqt apne aap skip ho jayenge.</p>
               )}
+              {parsed.errors.length > 0 && <p className="text-amber-300">Sabhi errors theek karein; tabhi import hoga. Galat answer ko A maan kar save nahi karenge.</p>}
               {parsed.errors.slice(0, 5).map((e, i) => <p key={i} className="text-amber-300">⚠ {e}</p>)}
               {parsed.items.slice(0, 3).map((q, i) => (
-                <p key={i} className="text-slate-400 truncate">• {q.questionText.slice(0, 80)}… [{q.examType} · {q.subject} · {q.chapter}]</p>
+                <div key={i} className="text-slate-400 border-t border-slate-800 pt-1.5 space-y-0.5">
+                  <p>• {q.questionText.slice(0, 120)} [{q.examType} · {q.subject} · {q.chapter} · {q.topic || 'topic missing'} · {q.year || 'year missing'}]</p>
+                  <p>Paper: {q.shiftOrSet || 'unspecified'} · Answer: {String.fromCharCode(65 + q.correctOptionIndex)} ({q.options[q.correctOptionIndex]})</p>
+                  <p>Solution: {q.explanation?.trim().slice(0, 140) || '⚠ Not provided'}</p>
+                </div>
               ))}
             </div>
           )}
@@ -519,6 +575,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
 
       {/* Filters: dropdowns built from the bank itself, every field sent to the
           server — so search and filters cover the full bank, not just this page. */}
+      <label htmlFor="question-filter-exam" className="sr-only">Filter bank by exam</label>
       <QuestionFilterBar
         filters={f.filters}
         options={f.options}
@@ -534,17 +591,19 @@ export const AdminQuestionBankPanel: React.FC = () => {
         facetsLoading={f.facetsLoading}
         truncated={f.facetsTruncated}
       />
+      {f.filters.exam === 'NEET UG' && (
+        <select value={filterPaper} aria-label="Filter bank by NEET paper" onChange={(e) => { setFilterPaper(e.target.value); setPage(0); }} className={`${inputCls} max-w-md text-xs`}>
+          <option value="">Sab NEET papers & practice</option>
+          {neetPaperReferences.map((paper) => <option key={paper.shiftOrSet} value={paper.shiftOrSet}>{paper.shiftOrSet}</option>)}
+        </select>
+      )}
 
       {/* List */}
       {loading ? (
         <div className="space-y-2">{[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-xl bg-slate-900 border border-slate-800 animate-pulse" />)}</div>
-      ) : visible.length === 0 ? (
+      ) : loadError ? null : questions.length === 0 && total === 0 ? (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
-          <p className="text-slate-200 font-semibold text-sm">
-            {f.activeCount > 0
-              ? 'In filters pe koi question nahi mila'
-              : f.onlyMine ? 'Aapne abhi koi question upload nahi kiya' : 'Bank me abhi questions nahi hain'}
-          </p>
+          <p className="text-slate-200 font-semibold text-sm">Is filter mein abhi questions nahi hain.</p>
           <p className="text-xs text-slate-500 mt-1">
             {f.activeCount > 0
               ? 'Filters thode dheele karein ya Clear dabayein — dropdown me sirf wahi values aati hain jo bank me hain.'
@@ -563,9 +622,14 @@ export const AdminQuestionBankPanel: React.FC = () => {
                   <p className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
                     <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{q.examType}</span>
                     <span>{q.subject}</span><span>· {q.chapter}</span>
+                    {q.topic ? <span>· {q.topic}</span> : null}
                     {q.year ? <span>· {q.year}</span> : null}
+                    {q.shiftOrSet ? <span>· {q.shiftOrSet}</span> : null}
                     {q.difficulty ? <span>· {q.difficulty}</span> : null}
-                    <span className="text-emerald-500/70">✓ {String.fromCharCode(65 + q.correctOptionIndex)}</span>
+                    {q.correctOptionIndex >= 0 && q.correctOptionIndex < q.options.length
+                      ? <span className="text-emerald-300">✓ {String.fromCharCode(65 + q.correctOptionIndex)}: {q.options[q.correctOptionIndex]}</span>
+                      : <span className="text-rose-300">⚠ Correct key missing</span>}
+                    <span>{q.explanation?.trim() ? 'Detailed solution added' : '⚠ Solution missing'}</span>
                     {q.authorId === currentUser.id
                       ? <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px]">MY UPLOAD</span>
                       : <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px]" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>}
@@ -579,7 +643,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     </>
                   ) : (
                     <>
-                      <Button variant="ghost" onClick={() => openEdit(q)} title="Edit — saare tags badal sakte hain" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
+                      <Button variant="ghost" onClick={() => openEdit(q)} title="Edit" aria-label="Edit question" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
                         <Pencil className="w-3.5 h-3.5" />
                       </Button>
                       <Button variant="ghost"
@@ -606,22 +670,28 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     onEdit={(i, value) => setEditDraft((d) => { const options = [...d.options]; options[i] = value; return { ...d, options }; })}
                     onPickCorrect={(i) => setEditDraft((d) => ({ ...d, correctOptionIndex: i }))}
                   />
+                  <p className="text-xs text-emerald-300">
+                    Correct answer: {editDraft.correctOptionIndex >= 0
+                      ? `${String.fromCharCode(65 + editDraft.correctOptionIndex)} — ${editDraft.options[editDraft.correctOptionIndex] || ''}`
+                      : 'not selected'}
+                  </p>
                   <div className="grid sm:grid-cols-3 gap-2">
                     <select value={editDraft.examType} onChange={(e) => setEditDraft((d) => ({ ...d, examType: e.target.value }))} className={inputCls}>
                       {editExamChoices.map((x) => <option key={x}>{x}</option>)}
                     </select>
                     <input list="qb-subjects" value={editDraft.subject} onChange={(e) => setEditDraft((d) => ({ ...d, subject: e.target.value }))} placeholder="Subject *" className={inputCls} />
                     <input list="qb-chapters" value={editDraft.chapter} onChange={(e) => setEditDraft((d) => ({ ...d, chapter: e.target.value }))} placeholder="Chapter *" className={inputCls} />
-                    <input list="qb-topics" value={editDraft.topic} onChange={(e) => setEditDraft((d) => ({ ...d, topic: e.target.value }))} placeholder="Topic" className={inputCls} />
+                    <input list="qb-topics" value={editDraft.topic} onChange={(e) => setEditDraft((d) => ({ ...d, topic: e.target.value }))} aria-label="Edit topic" placeholder="Topic" className={inputCls} />
                     <select value={editDraft.year ?? ''} onChange={(e) => setEditDraft((d) => ({ ...d, year: Number(e.target.value) || undefined }))} className={inputCls}>
                       <option value="">Year (optional)</option>
                       {yearChoices.map((y) => <option key={y} value={y}>{y}</option>)}
                     </select>
+                    <input value={editDraft.shiftOrSet || ''} onChange={(e) => setEditDraft((d) => ({ ...d, shiftOrSet: e.target.value }))} maxLength={120} placeholder="Paper / sitting" className={inputCls} />
                     <select value={editDraft.difficulty} onChange={(e) => setEditDraft((d) => ({ ...d, difficulty: e.target.value }))} className={inputCls}>
                       {QUESTION_DIFFICULTIES.map((x) => <option key={x}>{x}</option>)}
                     </select>
                   </div>
-                  <textarea value={editDraft.explanation} onChange={(e) => setEditDraft((d) => ({ ...d, explanation: e.target.value }))} rows={2} placeholder="Solution / explanation" className={inputCls} />
+                  <textarea value={editDraft.explanation} onChange={(e) => setEditDraft((d) => ({ ...d, explanation: e.target.value }))} rows={8} maxLength={10000} aria-label="Edit detailed explanation" placeholder="Detailed step-by-step solution" className={inputCls} />
                 </div>
               )}
             </div>
@@ -635,9 +705,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
             {page * pageSize + 1}–{Math.min((page + 1) * pageSize, total)} of {total} questions
           </p>
           <div className="flex items-center gap-2">
-            <Button size="sm" variant="secondary" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Previous</Button>
+            <Button size="sm" variant="secondary" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Previous 100</Button>
             <span className="text-xs text-slate-400">Page {page + 1} / {totalPages}</span>
-            <Button size="sm" variant="secondary" disabled={page + 1 >= totalPages} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>Next</Button>
+            <Button size="sm" variant="secondary" disabled={page + 1 >= totalPages} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>Next 100</Button>
           </div>
         </div>
       )}

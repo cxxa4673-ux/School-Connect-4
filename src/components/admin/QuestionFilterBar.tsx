@@ -99,6 +99,7 @@ export const QuestionFilterBar: React.FC<Props> = ({
               {!empty && <span className="text-slate-600 font-semibold normal-case tracking-normal"> · {shown.length}</span>}
             </span>
             <select
+              id={`question-filter-${key}`}
               value={selected}
               disabled={empty}
               aria-label={`${LABELS[key].label} filter`}

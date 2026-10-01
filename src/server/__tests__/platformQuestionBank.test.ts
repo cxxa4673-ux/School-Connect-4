@@ -46,16 +46,16 @@ function fakeRes() {
  * can assert on the ladder.
  */
 function fakeDb(columns: string[], rows: Record<string, unknown>[]) {
-  const attempts: { select: string; order: string }[] = [];
+  const attempts: { select: string; order: string; filters: Array<[string, unknown]> }[] = [];
   const has = (c: string) => c === '*' || columns.includes(c);
   const from = () => {
-    const state = { select: '', order: '' };
+    const state: { select: string; order: string; filters: Array<[string, unknown]> } = { select: '', order: '', filters: [] };
     const builder: any = {
       select: (s: string) => { state.select = s; return builder; },
       order: (c: string) => { state.order = c; return builder; },
       range: () => builder,
       is: (c: string) => { if (!has(c)) state.select += `,${c}`; return builder; },
-      eq: () => builder,
+      eq: (col: string, val: unknown) => { state.filters.push([col, val]); return builder; },
       then: (resolve: (v: unknown) => void) => {
         attempts.push({ ...state });
         const named = [...state.select.split(','), state.order].map((c) => c.trim()).filter(Boolean);
@@ -77,24 +77,24 @@ function fakeDb(columns: string[], rows: Record<string, unknown>[]) {
 }
 
 const BASE_COLUMNS = [
-  'id', 'exam_type', 'subject', 'chapter', 'topic', 'year', 'difficulty',
+  'id', 'exam_type', 'subject', 'chapter', 'topic', 'year', 'shift_or_set', 'difficulty',
   'question_text', 'question_type', 'options', 'correct_option_index',
   'explanation', 'author_id', 'deleted_at', 'updated_at',
 ];
 
 const ROW = {
-  id: 'q1', exam_type: 'JEE Main', subject: 'Physics', chapter: 'Optics',
-  question_text: 'Q?', options: ['a', 'b'], correct_option_index: 1,
+  id: 'q1', exam_type: 'NEET UG', subject: 'Physics', chapter: 'Optics',
+  shift_or_set: '2022-09-04 | NEET-UG | Re-test', question_text: 'Q?', options: ['a', 'b'], correct_option_index: 1,
   created_at: '2026-09-20T10:00:00.000Z', updated_at: '2026-09-19T10:00:00.000Z',
 };
 
-async function loadBank(columns: string[], rows = [ROW]) {
+async function loadBank(columns: string[], rows: Record<string, unknown>[] = [ROW], query: Record<string, string> = {}) {
   const { app, routes } = fakeApp();
   const { db, attempts } = fakeDb(columns, rows);
   registerPlatformContent(app, vi.fn(), vi.fn(), () => db, () => true);
   const handler = routes.get('GET /api/platform-content/questions')!;
   const { res, out } = fakeRes();
-  await handler({ user: { email: 'owner@example.com', id: 'u1' }, query: {} }, res);
+  await handler({ user: { email: 'owner@example.com', id: 'u1' }, query }, res);
   return { out, attempts };
 }
 
@@ -108,6 +108,7 @@ describe('platform question bank listing', () => {
     expect(attempts).toHaveLength(1);
     expect(attempts[0].order).toBe('created_at');
     expect(out.body.questions[0].createdAt).toBe('2026-09-20T10:00:00.000Z');
+    expect(out.body.questions[0].shiftOrSet).toBe('2022-09-04 | NEET-UG | Re-test');
   });
 
   it('still lists the bank on a deploy that has not run 037 yet', async () => {
@@ -120,6 +121,19 @@ describe('platform question bank listing', () => {
     expect(attempts.map((a) => a.order)).toEqual(['created_at', 'created_at', 'updated_at']);
     // `updated_at` stands in for the missing creation time instead of ''.
     expect(out.body.questions[0].createdAt).toBe('2026-09-19T10:00:00.000Z');
+  });
+
+  it('filters bank rows by exact NEET paper label on the server, not only the current page', async () => {
+    const { attempts } = await loadBank([...BASE_COLUMNS, 'created_at'], [ROW], {
+      exam: 'NEET UG', paper: '2022-09-04 | NEET-UG | Re-test',
+    });
+    expect(attempts[0].filters).toContainEqual(['exam_type', 'NEET UG']);
+    expect(attempts[0].filters).toContainEqual(['shift_or_set', '2022-09-04 | NEET-UG | Re-test']);
+  });
+
+  it('never presents a missing answer key as option A in the admin bank', async () => {
+    const { out } = await loadBank([...BASE_COLUMNS, 'created_at'], [{ ...ROW, correct_option_index: null }]);
+    expect(out.body.questions[0].correctOptionIndex).toBe(-1);
   });
 
   it('never orders by a column it did not also select', async () => {

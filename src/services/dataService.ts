@@ -1432,9 +1432,11 @@ export async function fetchQuestionsByTest(testId: string): Promise<Question[]> 
   }
 }
 
-export async function fetchQuestionsSafe(): Promise<Question[]> {
+export async function fetchQuestionsSafe(examType?: string): Promise<Question[]> {
   try {
-    const rows = await fetchCollection<Question>('questions');
+    // At the 5,000-row global bank cap, the NEET explorer can repeat this safe
+    // read scoped to one exam so older date-wise papers are not silently lost.
+    const rows = await fetchCollection<Question>('questions', examType ? { exam_type: examType } : undefined);
     return Array.isArray(rows) ? rows.filter((q) => q && q.id && q.questionText) : [];
   } catch (err) {
     console.warn('[dataService] fetchQuestionsSafe failed:', err);

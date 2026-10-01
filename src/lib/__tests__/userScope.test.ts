@@ -8,7 +8,7 @@ import {
   DEMO_RECORD_IDS,
   resetSyllabusProgress,
 } from '../userScope';
-import { INITIAL_SYLLABUS } from '../../data/mockData';
+import { INITIAL_SYLLABUS, SAMPLE_QUESTIONS } from '../../data/mockData';
 
 const realStudent = {
   id: 'b3f1c2d4-0000-4000-8000-000000000001',
@@ -68,6 +68,7 @@ describe('isDemoRecord', () => {
     expect(isDemoRecord({ id: 'dg_1' })).toBe(true);
     expect(isDemoRecord({ id: 'chan_stu_tch_phy' })).toBe(true);
     expect(isDemoRecord({ id: 'inst_apex_1' })).toBe(true);
+    expect(isDemoRecord({ id: 'q_bio_1' })).toBe(true); // fake 2024 paper card
   });
 
   it('does NOT flag shared curriculum content', () => {
@@ -90,6 +91,13 @@ describe('isDemoRecord', () => {
 });
 
 describe('stripDemoRecords', () => {
+  it('drops the 2024 NEET sample from real accounts, without hiding their real bank rows', () => {
+    const fake2024 = SAMPLE_QUESTIONS.find((q) => q.id === 'q_bio_1')!;
+    const real2024 = { ...fake2024, id: 'q_pf_verified_admin_2024', shiftOrSet: '2024-05-05 | NEET-UG | Main' };
+    expect(stripDemoRecords([fake2024, real2024], realStudent)).toEqual([real2024]);
+    expect(stripDemoRecords([fake2024, real2024], demoStudent)).toHaveLength(2);
+  });
+
   const mixed = [
     { id: 'test_jee_full_mock_1' }, // demo, no ownership field
     { id: 'attempt_1', userId: 'user_stu_1' }, // demo, owned

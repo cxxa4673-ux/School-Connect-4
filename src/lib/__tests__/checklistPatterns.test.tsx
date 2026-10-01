@@ -42,9 +42,11 @@ describe('PYQ home directory', () => {
     // the redundant home filter panel + stream are gone
     expect(screen.queryByLabelText('Search questions')).toBeNull();
     expect(screen.queryByRole('button',{name:'Clear all filters'})).toBeNull();
-    // real subject + labelled demo subject both explorable
+    // Only the bank's real Physics subject is shown to a real account.
+    // Demo seed subjects belong to demo accounts, not this admin.
     const explorers = screen.getAllByRole('button',{name:'Explore chapters'});
-    expect(explorers.length).toBeGreaterThanOrEqual(2);
+    expect(explorers).toHaveLength(1);
+    expect(screen.queryByText('Computer Science')).toBeNull();
     fireEvent.click(explorers[0]);
     expect(screen.getByLabelText('Search Physics chapters')).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:/Laws of Motion/}));

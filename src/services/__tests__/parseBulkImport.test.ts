@@ -22,6 +22,7 @@ describe('parseBulkImport — JSON mode', () => {
         subject: 'Physics',
         chapter: 'Laws of Motion',
         year: 2023,
+        shiftOrSet: '2023-05-07 | NEET-UG | Main',
         difficulty: 'Easy',
         explanation: 'N = kg·m/s²',
       },
@@ -35,6 +36,7 @@ describe('parseBulkImport — JSON mode', () => {
       examType: 'JEE Main',
       chapter: 'Laws of Motion',
       year: 2023,
+      shiftOrSet: '2023-05-07 | NEET-UG | Main',
     });
   });
 
@@ -57,7 +59,21 @@ describe('parseBulkImport — JSON mode', () => {
     expect(items).toHaveLength(1);
     expect(items[0].questionText).toBe('fine?');
     expect(errors.some((e) => e.includes('#1') && e.includes('questionText khali'))).toBe(true);
-    expect(errors.some((e) => e.includes('#2') && e.includes('2 options'))).toBe(true);
+    expect(errors.some((e) => e.includes('#2') && e.includes('2–5 nonempty options'))).toBe(true);
+  });
+
+  it('rejects missing/invalid answer keys in JSON rather than silently making them A', () => {
+    const raw = JSON.stringify([
+      { questionText: 'Missing?', options: ['a', 'b'] },
+      { questionText: 'Bad?', options: ['a', 'b'], correctOptionIndex: 5 },
+      { questionText: 'Null key?', options: ['a', 'b'], correctOptionIndex: null },
+      { questionText: 'Empty key?', options: ['a', 'b'], correctOptionIndex: '' },
+      { questionText: 'Good?', options: ['a', 'b'], correctOptionIndex: 0 },
+    ]);
+    const { items, errors } = parseBulkImport(raw);
+    expect(items).toHaveLength(1);
+    expect(items[0].questionText).toBe('Good?');
+    expect(errors).toHaveLength(4);
   });
 
   it('survives broken JSON and empty paste', () => {
@@ -100,18 +116,71 @@ describe('parseBulkImport — CSV mode', () => {
     expect(items[0].options).toEqual(['x', 'y']);
   });
 
-  it('flags empty-text rows and clamps out-of-range correct answers', () => {
+  it('never assumes answer A when correctOption is empty, invalid or out of range', () => {
     const raw = [
-      HEADER,
-      '"",a,b,A,JEE,Ph,Ch',
-      '"Q3?","a","b","Z,JEE,Ph,Ch', // broken quoting — extra column, answer "Z"
+      'questionText,optionA,optionB,correctOption,examType,subject,chapter',
+      ',a,b,A,NEET UG,Biology,Cell',
+      'Invalid answer,a,b,Z,NEET UG,Biology,Cell',
+      'Missing answer,a,b,,NEET UG,Biology,Cell',
+      'Out of range,a,b,D,NEET UG,Biology,Cell',
+      'Good answer,a,b,B,NEET UG,Biology,Cell',
     ].join('\n');
     const { items, errors } = parseBulkImport(raw);
-    expect(errors.some((e) => e.includes('Row 2') && e.includes('questionText khali'))).toBe(true);
-    // Unknown answer letter falls back to 0 and is clamped into range.
     expect(items).toHaveLength(1);
-    expect(items[0].correctOptionIndex).toBeGreaterThanOrEqual(0);
-    expect(items[0].correctOptionIndex).toBeLessThan(items[0].options.length);
+    expect(items[0].correctOptionIndex).toBe(1);
+    expect(errors).toHaveLength(4);
+    expect(errors[0]).toContain('Row 2: questionText khali');
+    expect(errors.slice(1).every((e) => e.includes('correctOption'))).toBe(true);
+  });
+
+  it('rejects a gap in option columns rather than changing answer alignment', () => {
+    const raw = `${HEADER}\nGap,a,,c,d,C,NEET UG,Physics,Mechanics,,2023,Moderate,`;
+    const { items, errors } = parseBulkImport(raw);
+    expect(items).toHaveLength(0);
+    expect(errors[0]).toContain('bina gap');
+  });
+
+  it('retains the same paper label in CSV with a quoted multi-line question', () => {
+    const raw = [
+      `${HEADER},shiftOrSet`,
+      '"Which statement is true?\nSee diagram, then choose.",a,b,c,d,B,NEET UG,Physics,Mechanics,Motion,2022,Moderate,"line 1\nline 2",2022-09-04 | NEET-UG | Re-test',
+    ].join('\n');
+    const { items, errors } = parseBulkImport(raw);
+    expect(errors).toEqual([]);
+    expect(items).toHaveLength(1);
+    expect(items[0].shiftOrSet).toBe('2022-09-04 | NEET-UG | Re-test');
+    expect(items[0].questionText).toContain('See diagram');
+    expect(items[0].explanation).toContain('line 2');
+  });
+
+  it('requires answer, chapter/topic and detailed solution for a dated NEET paper', () => {
+    const columns = 'questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,shiftOrSet,explanation';
+    const sitting = '2015-07-25 | AIPMT | Re-test';
+    const raw = [columns,
+      `Valid stem,a,b,c,d,B,NEET UG,Biology,Cell,Cytology,2015,${sitting},Verified step-by-step solution`,
+      `No topic,a,b,c,d,B,NEET UG,Biology,Cell,,2015,${sitting},A solution`,
+      `No solution,a,b,c,d,B,NEET UG,Biology,Cell,Cytology,2015,${sitting},`,
+      `Wrong year,a,b,c,d,B,NEET UG,Biology,Cell,Cytology,2016,${sitting},A solution`,
+    ].join('\n');
+    const { items, errors } = parseBulkImport(raw);
+    expect(items).toHaveLength(1);
+    expect(items[0]).toMatchObject({ topic: 'Cytology', chapter: 'Cell', year: 2015, explanation: 'Verified step-by-step solution', correctOptionIndex: 1 });
+    expect(errors).toHaveLength(3);
+    expect(errors[0]).toContain('topic');
+    expect(errors[1]).toContain('explanation');
+    expect(errors[2]).toContain('year');
+  });
+
+  it('rejects dated NEET JSON without a verified explanation but not ordinary practice', () => {
+    const draft = {
+      questionText: 'Verified stem?', options: ['a', 'b', 'c', 'd'], correctOptionIndex: 1,
+      examType: 'NEET UG', subject: 'Chemistry', chapter: 'Molecules', topic: 'Bonding',
+      year: 2024, shiftOrSet: '2024-06-23 | NEET-UG | Re-test',
+    };
+    const { items, errors } = parseBulkImport(JSON.stringify([draft, { ...draft, shiftOrSet: 'Practice', questionText: 'Practice?' }]));
+    expect(items).toHaveLength(1);
+    expect(items[0].questionText).toBe('Practice?');
+    expect(errors[0]).toContain('explanation');
   });
 
   it('rejects a header without the required columns and a header-only paste', () => {
