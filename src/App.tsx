@@ -451,7 +451,7 @@ const AppShell: React.FC = () => {
     // pinned in place with its own internal scrollbar, and the content column
     // scrolls independently — so a long dashboard can never drag the sidebar
     // away or leave a dead gap behind it.
-    <div className="h-screen supports-[height:100dvh]:h-[100dvh] bg-slate-950 text-slate-100 flex flex-col overflow-hidden">
+    <div className="fixed inset-0 h-screen supports-[height:100dvh]:h-[100dvh] bg-slate-950 text-slate-100 flex flex-col overflow-hidden">
       {/* ✨ Animation: navbar slides down from top on load (0.6s) */}
       <Navbar />
       {/* M16: honest backend-failure banner (never fake-empty screens) */}
