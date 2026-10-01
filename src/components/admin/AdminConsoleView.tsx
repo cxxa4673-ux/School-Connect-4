@@ -23,6 +23,7 @@
 import React from 'react';
 import { ShieldCheck, RefreshCw, Check, X, MapPin, Phone, CalendarDays, Inbox, BookOpen, FlaskConical, BookMarked, Tags, BarChart3, Info } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { Button } from '../ui/Button';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
 import { AdminQuestionBankPanel } from './AdminQuestionBankPanel';
 import { AdminTestComposerPanel } from './AdminTestComposerPanel';
@@ -273,6 +274,7 @@ const AdminApprovalsPanel: React.FC = () => {
 export const AdminConsoleView: React.FC = () => {
   const { platformAdmin } = useApp();
   const [tab, setTab] = React.useState<TabId>('approvals');
+  const [showWhy, setShowWhy] = React.useState(false);
 
   if (!platformAdmin) {
     return (
@@ -297,22 +299,26 @@ export const AdminConsoleView: React.FC = () => {
         </div>
       </div>
 
-      {/* WHY DATA SHOWS EVEN WITHOUT UPLOAD - Global explainer */}
-      <div className="rounded-2xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border border-indigo-500/30 p-4 my-4">
-        <div className="flex gap-3">
-          <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
-            <Info className="w-4 h-4 text-indigo-300" />
+      {/* "Bina upload ke data kyun?" — ONE line with a toggle, not a wall.
+          This used to be a four-paragraph gradient card pinned above the tab
+          bar on EVERY tab, so ~140px of the screen explained the console
+          before the console appeared. Its Question Bank paragraph also
+          repeated, word for word, the "ye kyun?" explainer that now lives
+          inside the Question Bank panel itself. Each tab explains itself;
+          this keeps only the part that spans tabs, and only on request. */}
+      <div className="my-3">
+        <Button variant="ghost" size="sm" onClick={() => setShowWhy((v) => !v)} className="px-0">
+          <Info className="w-3.5 h-3.5 text-indigo-400" />
+          Bina upload kiye bhi data kyun dikh raha hai?
+          <span className="text-indigo-300 underline underline-offset-2">{showWhy ? 'band karein' : 'samjhein'}</span>
+        </Button>
+        {showWhy && (
+          <div className="mt-2 rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-[11px] text-slate-400 leading-relaxed space-y-1">
+            <p><b className="text-slate-200">Approvals:</b> Institutes ne khud Go-Live request bheji hai — aapka upload nahi.</p>
+            <p><b className="text-slate-200">Bank / Tests / Notes:</b> Data platform-wide hai — sabhi admins ke uploads. Har panel me apna total aur "aapke" count alag dikhta hai.</p>
+            <p><b className="text-slate-200">Analytics:</b> Ye users ki activity ke aggregates hain, uploads ke nahi.</p>
           </div>
-          <div className="flex-1">
-            <h3 className="text-xs font-bold text-indigo-200">Maine koi data upload nahi kiya fir bhi data kyu dikh raha hai? 🤔</h3>
-            <div className="text-[11px] text-slate-300 mt-1.5 leading-relaxed space-y-1">
-              <p><b className="text-slate-100">Approvals tab:</b> Ye institutes ne khud Go-Live request bheji hai — aapka upload nahi. Isliye bina upload ke bhi yahan pending requests dikhengi.</p>
-              <p><b className="text-slate-100">Question Bank / Tests / Notes:</b> Bank me jo data hai wo <b>platform-wide</b> hai — sabhi admins ke uploads + pehle ka data. Aapne 0 upload kiya to aapka "My Uploads" 0 dikhega, lekin platform total 0 se zyada ho sakta hai.</p>
-              <p><b className="text-slate-100">Analytics:</b> Ye saare users (students, teachers) ke aggregates hain — attempts, registrations. Ye aapke upload se nahi, users ki activity se banta hai.</p>
-              <p className="text-[10px] text-slate-500 mt-2">💡 Apna data dekhne ke liye Question Bank me "My Uploads" filter use karein.</p>
-            </div>
-          </div>
-        </div>
+        )}
       </div>
 
       {/* Tab bar */}

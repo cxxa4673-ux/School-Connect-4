@@ -12,7 +12,28 @@
 import React from 'react';
 import { BarChart3, RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { fetchPlatformAnalytics, purgePlatformTables, type PlatformAnalytics } from '../../services/platformContentService';
+
+/**
+ * What the purge can delete, split by whether it can ever be recreated.
+ * CONTENT can be re-uploaded from a spreadsheet. USER_DATA cannot: it is the
+ * students' own work and history, and no backup exists in this product.
+ */
+const CONTENT_TABLES = [
+  { id: 'questions', label: 'Questions' },
+  { id: 'tests', label: 'Tests' },
+  { id: 'marketplace_items', label: 'Notes / material' },
+] as const;
+
+const USER_DATA_TABLES = [
+  { id: 'test_attempts', label: 'Students ke test attempts' },
+  { id: 'bookmarks', label: 'Bookmarks' },
+  { id: 'daily_goals', label: 'Daily goals' },
+  { id: 'chat_messages', label: 'Chat messages' },
+  { id: 'chat_channels', label: 'Chat channels' },
+] as const;
 
 export const AdminAnalyticsPanel: React.FC = () => {
   const { currentUser } = useApp();
@@ -22,6 +43,15 @@ export const AdminAnalyticsPanel: React.FC = () => {
   const [error, setError] = React.useState('');
   const [purgeMsg, setPurgeMsg] = React.useState('');
   const [purging, setPurging] = React.useState(false);
+  // The old control was a single "Purge Fake Data" button behind one
+  // confirm(). It was neither: it deleted REAL student data (attempts,
+  // bookmarks, goals, every chat message) and its dialog described a
+  // different set of tables than the one it actually sent. Now the admin
+  // picks the tables, sees which of them are irreplaceable, and types the
+  // phrase.
+  const [purgeOpen, setPurgeOpen] = React.useState(false);
+  const [picked, setPicked] = React.useState<Set<string>>(new Set(CONTENT_TABLES.map((t) => t.id)));
+  const [purgeTyped, setPurgeTyped] = React.useState('');
 
   const load = React.useCallback(async () => {
     setLoading(true);
@@ -36,13 +66,41 @@ export const AdminAnalyticsPanel: React.FC = () => {
     load();
   }, [load]);
 
+  const togglePicked = (id: string) =>
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      setPurgeTyped('');
+      return next;
+    });
+
+  const userDataPicked = USER_DATA_TABLES.filter((t) => picked.has(t.id));
+  const purgePhrase = userDataPicked.length ? 'DELETE USER DATA' : 'PURGE';
+  const purgeArmed = picked.size > 0 && purgeTyped.trim().toUpperCase() === purgePhrase;
+
+  const closePurge = () => {
+    setPurgeOpen(false);
+    setPurgeTyped('');
+    setPicked(new Set(CONTENT_TABLES.map((t) => t.id)));
+  };
+
   const handlePurge = async () => {
-    if (!confirm('SARA ka saara fake/sample data delete karna hai?\n\n• questions, tests, marketplace_items, test_attempts delete honge\n• profiles / institution_profile me sirf aapka account bachega\n• Ye action undo nahi hota\n\nConfirm ke liye OK dabao.')) return;
+    if (!purgeArmed) return;
     setPurging(true);
     setPurgeMsg('');
-    const res = await purgePlatformTables(['questions','tests','marketplace_items','test_attempts','bookmarks','daily_goals','chat_messages','chat_channels'], me);
+    const res = await purgePlatformTables(
+      Array.from(picked),
+      { confirmUserData: userDataPicked.length > 0 },
+      me,
+    );
     if (res.ok) {
-      setPurgeMsg(`✅ Purge ho gaya: ${JSON.stringify((res.data as any)?.results || res.message || {}).slice(0,300)}`);
+      const results = (res.data as any)?.results || {};
+      const summary = Object.entries(results)
+        .map(([table, r]: [string, any]) => `${table}: ${r?.error ? `error (${r.error})` : `${r?.deleted ?? 0} deleted`}`)
+        .join(' · ');
+      setPurgeMsg(`✅ ${summary || res.message || 'Purge complete.'}`);
+      closePurge();
       load();
     } else {
       setPurgeMsg(`❌ Purge fail: ${res.message}`);
@@ -80,18 +138,75 @@ export const AdminAnalyticsPanel: React.FC = () => {
           <h3 className="font-bold text-slate-100 text-sm">📊 Platform Analytics</h3>
           <p className="text-xs text-slate-400 mt-0.5">
             Kaunsa exam chal raha hai, kahan content kam hai — agla content isi se decide karo.<br/>
-            <span className="text-[10px] text-slate-500">Fresh deploy = 0. Agar 57/10/8 dikh raha hai to wo purane test rows hain — Purge se zero kar sakte ho.</span>
+            <span className="text-[10px] text-slate-500">Fresh deploy = 0. Purane test rows dikh rahe hain to Purge se hata sakte ho.</span>
           </p>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
           </button>
-          <button onClick={handlePurge} disabled={purging} className="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-200 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-red-500/30">
-            <Trash2 className="w-3.5 h-3.5" /> {purging ? 'Purging...' : 'Purge Fake Data'}
-          </button>
+          {/* Label says what it does. "Purge Fake Data" was not true: there
+              is no fake data to find, and the button deleted real student
+              work. */}
+          <Button variant="danger" size="sm" onClick={() => (purgeOpen ? closePurge() : setPurgeOpen(true))}>
+            <Trash2 className="w-3.5 h-3.5" /> Platform data purge…
+          </Button>
         </div>
       </div>
+
+      {purgeOpen && (
+        <div className="rounded-2xl bg-rose-950/40 border border-rose-500/40 p-4 space-y-3">
+          <div>
+            <h4 className="font-bold text-rose-100 text-sm">Kya delete karna hai?</h4>
+            <p className="text-[11px] text-rose-200/70 mt-0.5">Hard delete — undo nahi hota, backup nahi banta.</p>
+          </div>
+
+          <div>
+            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mb-1.5">
+              Content — dobara upload ho sakta hai
+            </p>
+            <div className="flex gap-1.5 flex-wrap">
+              {CONTENT_TABLES.map((t) => (
+                <Chip key={t.id} selected={picked.has(t.id)} onClick={() => togglePicked(t.id)}>{t.label}</Chip>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-[10px] uppercase tracking-wider font-bold text-amber-300 mb-1.5">
+              Users ka apna data — ye wapas nahi aata
+            </p>
+            <div className="flex gap-1.5 flex-wrap">
+              {USER_DATA_TABLES.map((t) => (
+                <Chip key={t.id} selected={picked.has(t.id)} onClick={() => togglePicked(t.id)}>{t.label}</Chip>
+              ))}
+            </div>
+          </div>
+
+          {userDataPicked.length > 0 && (
+            <p className="text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
+              ⚠ Aap students ka apna kaam delete kar rahe hain: {userDataPicked.map((t) => t.label).join(', ')}.
+            </p>
+          )}
+
+          <div className="flex items-center gap-2 flex-wrap">
+            <label className="text-[11px] text-rose-200/80">
+              Confirm karne ke liye <b className="text-rose-100">{purgePhrase}</b> type karein:
+            </label>
+            <input
+              value={purgeTyped}
+              onChange={(e) => setPurgeTyped(e.target.value)}
+              placeholder={purgePhrase}
+              aria-label={`Type ${purgePhrase} to confirm`}
+              className="px-3 py-1.5 rounded-lg bg-slate-900 border border-rose-500/40 text-rose-100 text-xs font-mono w-44 focus:outline-none focus:border-rose-400"
+            />
+            <Button variant="danger" size="sm" onClick={handlePurge} disabled={!purgeArmed || purging}>
+              {purging ? 'Delete ho raha…' : `${picked.size} table delete karein`}
+            </Button>
+            <Button variant="secondary" size="sm" onClick={closePurge}>Cancel</Button>
+          </div>
+        </div>
+      )}
 
       {purgeMsg && <p className="text-xs text-slate-200 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 whitespace-pre-wrap">{purgeMsg}</p>}
       {error && <p className="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/40 rounded-xl px-3 py-2">{error}</p>}
