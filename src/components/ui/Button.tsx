@@ -66,8 +66,8 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center rounded-md font-semibold leading-snug ' +
-  'whitespace-nowrap transition-colors select-none disabled:opacity-50 disabled:pointer-events-none';
+  'relative inline-flex items-center justify-center rounded-md font-semibold leading-snug ' +
+  'whitespace-nowrap transition-colors select-none disabled:opacity-50 disabled:pointer-events-none hover:z-10';
 
 export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {
   variant?: ButtonVariant;
@@ -117,8 +117,11 @@ export const Button: React.FC<ButtonProps> = ({
       ]
         .filter(Boolean)
         .join(' ')}
-      whileHover={reduceMotion || isDisabled ? undefined : { scale: 1.05 }}
-      whileTap={reduceMotion || isDisabled ? undefined : { scale: 0.95 }}
+      // A 5% spring made neighbours look as though they were jumping out of
+      // their row in dense toolbars. Keep tactile feedback, but inside the
+      // control's visual footprint so adjacent actions stay aligned.
+      whileHover={reduceMotion || isDisabled ? undefined : { scale: 1.015 }}
+      whileTap={reduceMotion || isDisabled ? undefined : { scale: 0.985 }}
       transition={buttonSpring}
       disabled={isDisabled}
       aria-busy={loading || undefined}

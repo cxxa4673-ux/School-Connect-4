@@ -467,14 +467,14 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                   ['parent', 'Parent'],
                   ['student', 'Student'],
                 ] as const).map(([role, label]) => (
-                  <button
+                  <Button
                     key={role}
-                    type="button"
+                    variant="secondary"
+                    fullWidth
                     onClick={() => app.switchRole(role)}
-                    className="rounded-lg border border-amber-300/20 bg-slate-950/60 px-3 py-2 text-[11px] font-semibold text-slate-100 transition hover:border-amber-300/50 hover:bg-slate-800"
                   >
                     Preview {label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>

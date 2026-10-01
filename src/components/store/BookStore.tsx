@@ -42,6 +42,7 @@ import {
 } from '../../types.store';
 import { buildUpiCheckoutFromNote } from '../../services/payments/adapters/upi';
 import { StaggerItem, StaggerList } from '../ui/animations';
+import { Button } from '../ui/Button';
 import {
   BookOpen,
   Search,
@@ -521,35 +522,36 @@ export const BookStore: React.FC = () => {
                         </span>
                       )}
                       {stuck && (
-                        <button
-                          type="button"
+                        <Button
+                          variant="danger"
+                          size="sm"
                           onClick={() => void expireStuckOrder(o)}
-                          className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500/50 hover:text-red-300 text-[11px] font-semibold"
                         >
                           Cancel karo, dobara try karo
-                        </button>
+                        </Button>
                       )}
                       {o.status === 'paid' && (!o.supportStatus || o.supportStatus === 'none') && (
-                        <button
-                          type="button"
+                        <Button
+                          variant="secondary"
+                          size="sm"
                           onClick={() => setIssueOpenFor(issueOpenFor === o.id ? null : o.id)}
-                          className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
                         >
                           Problem hai?
-                        </button>
+                        </Button>
                       )}
                       {listed.some((i) => i.id === o.itemId) && (
-                        <button
-                          type="button"
+                        <Button
+                          variant="secondary"
+                          size="sm"
                           onClick={() => {
                             const found = listed.find((i) => i.id === o.itemId);
                             if (found) openDetail(found);
                           }}
                           aria-label={`Kholo ${o.itemTitle}`}
-                          className="ml-auto px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
+                          className="ml-auto"
                         >
                           Kholo
-                        </button>
+                        </Button>
                       )}
                     </div>
                     {o.supportStatus === 'open' && (

@@ -462,6 +462,61 @@ html.light {
   }
 }
 
+/* Visual-density repair ---------------------------------------------------- *
+ *
+ * A full source sweep found 969 independently added neutral-slate outlines
+ * across 109 UI files. Cards, nested rows, chips and secondary buttons
+ * consequently all received the same hard outline,
+ * making the page look like a grid of boxes rather than a clear hierarchy.
+ *
+ * Keep borders for text fields, status/error states and keyboard focus; make
+ * neutral DIVIDERS quiet instead. These tokens are deliberately separate from
+ * the slate fill palette: changing `slate-800` would also change every input
+ * and inset surface. The selectors below only retune `border-*` utilities.
+ */
+:root {
+  --sc-border-subtle: rgb(148 163 184 / 0.13); /* cards + nested tiles */
+  --sc-border-divider: rgb(148 163 184 / 0.18); /* section/table rules */
+  --sc-border-control: rgb(148 163 184 / 0.28); /* inputs + secondary controls */
+}
+html.light {
+  --sc-border-subtle: rgb(71 85 105 / 0.12);
+  --sc-border-divider: rgb(71 85 105 / 0.18);
+  --sc-border-control: rgb(71 85 105 / 0.28);
+}
+
+@layer utilities {
+  /* `border-slate-800` was used as a default card outline. It now separates a
+     surface without competing with its content. `/NN` variants are included so
+     a component cannot accidentally restore the heavy edge with an opacity. */
+  [class~="border-slate-800"],
+  [class*="border-slate-800/"] {
+    border-color: var(--sc-border-subtle);
+  }
+  [class~="border-slate-700"],
+  [class*="border-slate-700/"] {
+    border-color: var(--sc-border-divider);
+  }
+  [class~="border-slate-600"],
+  [class*="border-slate-600/"] {
+    border-color: var(--sc-border-control);
+  }
+}
+
+/* Raw buttons are still present in specialised widgets (answer palettes,
+ * editors and legacy feature panels). Giving them a common touch target and a
+ * stable line box stops a 10px/11px action from sitting visibly "out of order"
+ * beside a normal 32–36px control. `data-glyph-cell` and `data-structural`
+ * remain intentional visual exceptions. */
+button:not([data-glyph-cell]):not([data-structural]) {
+  min-height: 2rem;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+button:not([data-glyph-cell]):not([data-structural])[class*="border-slate-"] {
+  border-color: var(--sc-border-control);
+}
+
 /* Smooth theme switching — colour/background only, never transforms (so the
    motion/react animations are unaffected). */
 html.theme-ready,
