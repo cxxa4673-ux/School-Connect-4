@@ -373,13 +373,23 @@ export const AdminTestComposerPanel: React.FC = () => {
         {showSelectedOnly ? (
           /* Review mode: reads from the selection map, so it shows picks from
              every page and filter combination used so far. */
-          <div className="space-y-1.5 max-h-80 overflow-y-auto custom-scrollbar">
+          <div className="space-y-2 max-h-80 overflow-y-auto custom-scrollbar">
             {selectedList.map((q, i) => (
-              <div key={q.id} className="flex items-start gap-2 p-2.5 rounded-lg border bg-indigo-500/10 border-indigo-500/40">
-                <span className="text-[10px] font-bold text-indigo-300 mt-0.5 w-5 shrink-0">{i + 1}.</span>
+              /* Same readable card as the 📚 Question Bank row — numbered,
+                 with the correct-answer marker, so the review pass does not
+                 need a second trip to the Bank tab. */
+              <div key={q.id} className="flex items-start gap-2 p-3.5 rounded-xl border bg-indigo-500/10 border-indigo-500/40">
+                <span className="text-xs font-bold text-indigo-300 mt-0.5 w-5 shrink-0">{i + 1}.</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs text-slate-200 truncate">{q.questionText.slice(0, 110)}</p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">{q.examType} · {q.subject} · {q.chapter}{q.topic ? ` · ${q.topic}` : ''}{q.year ? ` · ${q.year}` : ''}{q.difficulty ? ` · ${q.difficulty}` : ''}</p>
+                  <p className="text-sm text-slate-100">{q.questionText.slice(0, 140)}{q.questionText.length > 140 ? '…' : ''}</p>
+                  <p className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
+                    <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{q.examType}</span>
+                    <span>{q.subject}</span><span>· {q.chapter}</span>
+                    {q.topic ? <span>· {q.topic}</span> : null}
+                    {q.year ? <span>· {q.year}</span> : null}
+                    {q.difficulty ? <span>· {q.difficulty}</span> : null}
+                    <span className="text-emerald-500/70">✓ {String.fromCharCode(65 + q.correctOptionIndex)}</span>
+                  </p>
                 </div>
                 <Button
                   variant="ghost"
@@ -405,19 +415,35 @@ export const AdminTestComposerPanel: React.FC = () => {
                 : 'Bank khali hai — pehle Question Bank tab se questions import karein.'}
           </p>
         ) : (
-          <div className="space-y-1.5 max-h-80 overflow-y-auto custom-scrollbar">
+          <div className="space-y-2 max-h-80 overflow-y-auto custom-scrollbar">
             {visible.map((q) => (
+              /* Rows render EXACTLY like the 📚 Question Bank cards (same
+                 text size, 140-char preview, meta chips, ✓ answer marker) —
+                 the admin should never have to guess whether the composer
+                 picked the same question they reviewed in the Bank. */
               <Button variant="ghost"
                 key={q.id}
+                fullWidth
+                wrap
                 onClick={() => toggle(q)}
-                className={`w-full text-left p-2.5 rounded-lg border text-xs transition ${
-                  selected.has(q.id) ? 'bg-indigo-500/15 border-indigo-500/60' : 'bg-slate-800/40 border-slate-800 hover:border-slate-600'
+                className={`flex-col items-stretch text-left rounded-xl border p-3.5 transition ${
+                  selected.has(q.id) ? 'bg-indigo-500/15 border-indigo-500/60' : 'bg-slate-900 border-slate-800 hover:border-slate-600'
                 }`} stateful>
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-slate-200 truncate">{q.questionText.slice(0, 110)} {q.authorId === currentUser.id && <span className="text-emerald-400 text-[10px]">(MY)</span>}</p>
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-sm text-slate-100 min-w-0">
+                    {q.questionText.slice(0, 140)}{q.questionText.length > 140 ? '…' : ''}
+                    {q.authorId === currentUser.id && <span className="text-emerald-400 text-[10px]"> (MY)</span>}
+                  </p>
                   <span className={`shrink-0 px-2 py-1 rounded-md text-[10px] font-bold ${selected.has(q.id) ? 'bg-emerald-600 text-white' : 'bg-indigo-600/80 text-indigo-50'}`}>{selected.has(q.id) ? '✓ Added' : '+ Add'}</span>
                 </div>
-                <p className="text-[10px] text-slate-500 mt-0.5">{q.examType} · {q.subject} · {q.chapter}{q.topic ? ` · ${q.topic}` : ''}{q.year ? ` · ${q.year}` : ''}{q.difficulty ? ` · ${q.difficulty}` : ''}</p>
+                <p className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
+                  <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{q.examType}</span>
+                  <span>{q.subject}</span><span>· {q.chapter}</span>
+                  {q.topic ? <span>· {q.topic}</span> : null}
+                  {q.year ? <span>· {q.year}</span> : null}
+                  {q.difficulty ? <span>· {q.difficulty}</span> : null}
+                  <span className="text-emerald-500/70">✓ {String.fromCharCode(65 + q.correctOptionIndex)}</span>
+                </p>
               </Button>
             ))}
           </div>

@@ -165,7 +165,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${SUBJECT_TONE[k.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>{k.subject}</span>
                 <span className="text-[10px] text-slate-400">{readMinutes(k)} min read{k.weightage ? ` · ${k.weightage}` : ''}</span>
               </div>
-              <Button variant="ghost" type="button" onClick={() => setOpen(expanded ? null : k.id)} className="text-left">
+              <Button variant="ghost" type="button" fullWidth wrap onClick={() => setOpen(expanded ? null : k.id)} className="flex-col items-stretch text-left">
                 <h4 className="text-sm font-bold text-white leading-snug flex items-start justify-between gap-2">
                   <span>{k.chapter}</span>
                   {expanded ? <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" /> : <ChevronRight className="w-4 h-4 text-slate-500 shrink-0" />}
