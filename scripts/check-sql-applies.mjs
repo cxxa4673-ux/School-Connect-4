@@ -107,6 +107,24 @@ function migrationOrder() {
   return { order: [...known, ...rest], rest, ghosts };
 }
 
+/**
+ * Supabase migration history is keyed by the digits before the first `_`, not
+ * the complete filename. Files such as `20260930100000_a.sql` and
+ * `20260930100000_b.sql` therefore collide during `supabase db push`, even if
+ * the test runner can execute both SQL files in sequence.
+ */
+function duplicateMigrationVersions() {
+  const byVersion = new Map();
+  for (const file of readdirSync(MIG_DIR).filter((f) => f.endsWith('.sql')).sort()) {
+    const match = file.match(/^(\d+)_/);
+    if (!match) continue;
+    const files = byVersion.get(match[1]) ?? [];
+    files.push(file);
+    byVersion.set(match[1], files);
+  }
+  return [...byVersion.entries()].filter(([, files]) => files.length > 1);
+}
+
 /** Everything about the schema that both paths must agree on. */
 async function surface(db) {
   const q = async (sql) => (await db.query(sql)).rows.map((r) => Object.values(r).join('.'));
@@ -179,10 +197,17 @@ if (setupOk) console.log('✅ dashboard_setup.sql applies twice (fresh project +
 // ---------------------------------------------------------------------------
 const { order, rest, ghosts } = migrationOrder();
 if (ghosts.length) fail(`dashboard_setup.sql names migrations that do not exist: ${ghosts.join(', ')}`);
+const duplicateVersions = duplicateMigrationVersions();
+if (duplicateVersions.length) {
+  fail(
+    'duplicate migration version prefix(es) — Supabase keys schema_migrations by this prefix:\n' +
+      duplicateVersions.map(([version, files]) => `     - ${version}: ${files.join(', ')}`).join('\n')
+  );
+}
 
 const migDb = await fresh();
-let migOk = true;
-for (const pass of [1, 2]) {
+let migOk = duplicateVersions.length === 0;
+if (migOk) for (const pass of [1, 2]) {
   for (const file of order) {
     try {
       await migDb.exec(readFileSync(path.join(MIG_DIR, file), 'utf8'));

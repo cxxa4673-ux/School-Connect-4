@@ -1,6 +1,18 @@
 # `supabase/migrations/` — kaise chalti hain, kis order me
 
-Do rules jo har baar bhool jaate hain. Dono ki keemat production me chuki hai.
+Teen rules jo har baar bhool jaate hain. Inki keemat production me chuki hai.
+
+---
+
+## 0. Version prefix unique hona chahiye
+
+Supabase migration history sirf filename ke pehle numeric prefix ko version
+maanti hai. Isliye `20260930100000_a.sql` aur
+`20260930100000_b.sql` **do migrations nahin** hain — doosri apply par
+`schema_migrations_pkey` duplicate-key error aayega.
+
+Har migration ko unique numeric prefix do. `npm run check:sql-applies` ab is
+collision ko database par kuch apply karne se pehle fail karta hai.
 
 ---
 
