@@ -129,4 +129,68 @@ describe('platform question bank listing', () => {
       expect(a.select.split(',')).toContain(a.order);
     }
   });
+
+  it('updates all question fields via PUT /api/platform-content/questions/:id', async () => {
+    const { app, routes } = fakeApp();
+    let updatedPatch: Record<string, unknown> | null = null;
+    let targetId = '';
+    const db = {
+      from: () => ({
+        select: () => ({
+          eq: () => ({
+            maybeSingle: () => Promise.resolve({ data: { author_id: 'u1' }, error: null }),
+          }),
+        }),
+        update: (patch: Record<string, unknown>) => {
+          updatedPatch = patch;
+          return {
+            eq: (_col: string, id: string) => {
+              targetId = id;
+              return Promise.resolve({ error: null });
+            },
+          };
+        },
+      }),
+    };
+    registerPlatformContent(app, vi.fn(), vi.fn(), () => db as any, () => true);
+    const putHandler = routes.get('PUT /api/platform-content/questions/:id')!;
+    const { res, out } = fakeRes();
+    await putHandler(
+      {
+        user: { email: 'owner@example.com', id: 'u1' },
+        params: { id: 'q123' },
+        body: {
+          questionText: 'Updated question?',
+          options: ['Opt 1', 'Opt 2', 'Opt 3', 'Opt 4'],
+          correctOptionIndex: 2,
+          examType: 'NEET UG',
+          subject: 'Chemistry',
+          chapter: 'Periodic Classification',
+          topic: 'Valency',
+          year: 2026,
+          difficulty: 'Moderate',
+          explanation: 'Because sodium has 1 valence electron.',
+        },
+      },
+      res
+    );
+
+    expect(out.status).toBe(200);
+    expect(out.body.ok).toBe(true);
+    expect(targetId).toBe('q123');
+    expect(updatedPatch).toEqual({
+      question_text: 'Updated question?',
+      options: ['Opt 1', 'Opt 2', 'Opt 3', 'Opt 4'],
+      correct_option_index: 2,
+      exam_type: 'NEET UG',
+      subject: 'Chemistry',
+      chapter: 'Periodic Classification',
+      topic: 'Valency',
+      year: 2026,
+      // "Moderate" is a question-bank alias that normalizes onto the
+      // canonical Easy/Medium/Hard scale the student PYQ UI reads.
+      difficulty: 'Medium',
+      explanation: 'Because sodium has 1 valence electron.',
+    });
+  });
 });
