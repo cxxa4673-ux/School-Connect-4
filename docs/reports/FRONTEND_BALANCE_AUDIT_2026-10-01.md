@@ -46,16 +46,18 @@ focus, disabled behaviour and motion.
 
 ## Verification
 
-All of the following passed after the change:
+The initial visual-density pass completed the full suite successfully:
+**200 test files and 2,278 tests**. After the final all-button migration, the
+following were re-run successfully:
 
 ```bash
 npm run lint
 npm run build
 npm run check:design
 npm run check:buttons
-npm test
+npx vitest run src/lib/__tests__/viewCoverageSweep.test.tsx src/lib/__tests__/roleClickThrough.test.tsx
 ```
 
-The complete test suite passed: **200 test files, 2,278 tests**. The role/view
-coverage sweep exercised all declared views for student, parent, teacher and
-institution-admin sessions.
+The final role/view coverage sweep exercised all 46 declared views for student,
+parent, teacher and institution-admin sessions, and the click-through suite
+confirmed that each role's controls still reach a real destination.
