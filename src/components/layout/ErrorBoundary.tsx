@@ -1,6 +1,7 @@
 import { Component, ReactNode } from 'react';
 import * as Sentry from '@sentry/react';
 import { isDevPanelEnabled } from '../../lib/devPanel';
+import { Button } from '../ui/Button';
 
 interface Props {
   children: ReactNode;
@@ -75,18 +76,18 @@ export class ErrorBoundary extends Component<Props, State> {
             ) : null}
           </div>
           <div className="flex gap-3">
-            <button
+            <Button variant="ghost"
               onClick={this.handleReload}
               className="flex-1 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm"
             >
               Reload
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               onClick={this.handleReset}
               className="flex-1 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm"
             >
               {isDevPanelEnabled() ? 'Reset demo data' : 'Reset app data'}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

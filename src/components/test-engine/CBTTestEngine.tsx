@@ -819,7 +819,7 @@ export const CBTTestEngine: React.FC = () => {
                   return (
                     // The fill IS the state (idle / chosen / correct / wrong):
                     // a state the five colour variants cannot express, marked.
-                    <button
+                    <Button variant="ghost"
                       data-stateful=""
                       key={optIdx}
                       onClick={() => handleSelectOption(optIdx)}
@@ -839,7 +839,7 @@ export const CBTTestEngine: React.FC = () => {
                         {String.fromCharCode(65 + optIdx)}
                       </span>
                       <span className="flex-1 leading-relaxed"><RichText text={opt} /></span>
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -944,7 +944,7 @@ export const CBTTestEngine: React.FC = () => {
                     // The palette's colour IS the response status (answered,
                     // marked, not answered, not visited) — marked, like the
                     // option rows.
-                    <button
+                    <Button variant="ghost"
                       data-stateful=""
                       key={q.id}
                       onClick={() => handleJumpToQuestion(idx)}
@@ -953,7 +953,7 @@ export const CBTTestEngine: React.FC = () => {
                       }`}
                     >
                       {idx + 1}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Play, Pause, Volume2 } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 interface AudioPlayerBubbleProps {
   duration?: string;
@@ -84,7 +85,7 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
       }`}
     >
       {/* Play/Pause Button */}
-      <button
+      <Button variant="ghost"
         type="button"
         onClick={togglePlay}
         className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 shadow-md transition transform active:scale-95 ${
@@ -94,7 +95,7 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
         }`}
       >
         {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
-      </button>
+      </Button>
 
       {/* Waveform & Scrubber */}
       <div className="flex-1 space-y-1">

@@ -520,7 +520,7 @@ export const MapsWithCards: React.FC = () => {
 
               // The card IS the surface: its fill is the deck's identity and the
               // whole card is the hit area, so it keeps its own look, marked.
-              <button
+              <Button variant="ghost"
                 data-surface=""
                 onClick={() => setFlipped((f) => !f)}
                 className="w-full text-left p-6 sm:p-10 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-700 hover:border-cyan-500/50 transition min-h-[240px] flex flex-col justify-between shadow-xl"
@@ -542,7 +542,7 @@ export const MapsWithCards: React.FC = () => {
                     {current.formula}
                   </p>
                 )}
-              </button>
+              </Button>
 
               {flipped ? (
                 <div className="grid grid-cols-2 gap-2">

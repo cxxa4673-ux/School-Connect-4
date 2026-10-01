@@ -6,6 +6,7 @@ import { visibleLibraryItems } from '../../lib/libraryScope';
 import { setLibraryFocus } from '../../lib/libraryFocus';
 import { contentUrlFor } from '../../services/storeService';
 import { BookOpen, ExternalLink, Library } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 const TYPE_CHIP: Record<string, string> = {
   Book: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
@@ -82,7 +83,7 @@ export const ChapterLibraryStrip: React.FC<{
         </p>
         <div className="flex flex-wrap items-center gap-1.5">
           {forChapter.slice(0, 4).map((item: ResourceItem) => (
-            <button
+            <Button variant="ghost"
               key={item.id}
               type="button"
               // Paid/school material ka link listing me nahi hota (RLS-protected
@@ -99,16 +100,16 @@ export const ChapterLibraryStrip: React.FC<{
               {(item.url || item.contentType === 'Book') && (
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               )}
-            </button>
+            </Button>
           ))}
         </div>
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={openLibrary}
           className="ml-auto text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 transition"
         >
           Library me kholo ↗
-        </button>
+        </Button>
       </div>
     </div>
   );

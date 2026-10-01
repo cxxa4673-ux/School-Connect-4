@@ -104,7 +104,7 @@ export const MobileBottomNavigation: React.FC = () => {
       {!NO_ASSISTANT_VIEWS.has(currentView) && (
       /* A raised, circular centre action — its shape is the control, like the
          call discs in CallOverlay, so it stays a marked glyph cell. */
-      <button
+      <Button variant="ghost"
         id="mobile-nav-ai-mentor-tab"
         type="button"
         data-glyph-cell=""
@@ -120,7 +120,7 @@ export const MobileBottomNavigation: React.FC = () => {
         <span className="mt-0.5 text-xs font-bold tracking-tight text-cyan-300">
           AI Mentor
         </span>
-      </button>
+      </Button>
       )}
 
       {/* 4. CHAT TAB */}

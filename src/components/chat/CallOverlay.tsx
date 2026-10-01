@@ -37,6 +37,7 @@ const CALL_CONTROL =
   'flex items-center justify-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70';
 import { avatarSrc } from '../../lib/avatar';
 import type { RemotePeerStream } from '../../types';
+import { Button } from '../ui/Button';
 
 /** `0:07`, `1:02`, `1:02:33` — a call can legitimately run for hours. */
 function formatDuration(totalSeconds: number): string {
@@ -160,7 +161,7 @@ export const CallOverlay: React.FC = () => {
           </p>
 
           <div className="mt-8 flex items-center justify-center gap-6">
-            <button
+            <Button variant="ghost"
               type="button"
               data-glyph-cell=""
               onClick={() => void declineIncoming()}
@@ -168,8 +169,8 @@ export const CallOverlay: React.FC = () => {
               aria-label="Decline call"
             >
               <PhoneOff className="h-6 w-6" aria-hidden="true" />
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               type="button"
               data-glyph-cell=""
               onClick={() => void acceptIncoming()}
@@ -177,7 +178,7 @@ export const CallOverlay: React.FC = () => {
               aria-label="Accept call"
             >
               <Phone className="h-6 w-6" aria-hidden="true" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -286,7 +287,7 @@ export const CallOverlay: React.FC = () => {
       ) : null}
 
       <div className="flex items-center justify-center gap-5 p-6">
-        <button
+        <Button variant="ghost"
           type="button"
           data-glyph-cell=""
           onClick={toggleMute}
@@ -303,10 +304,10 @@ export const CallOverlay: React.FC = () => {
           ) : (
             <Mic className="h-5 w-5" aria-hidden="true" />
           )}
-        </button>
+        </Button>
 
         {isVideo ? (
-          <button
+          <Button variant="ghost"
             type="button"
             data-glyph-cell=""
             onClick={toggleVideo}
@@ -323,10 +324,10 @@ export const CallOverlay: React.FC = () => {
             ) : (
               <VideoOff className="h-5 w-5" aria-hidden="true" />
             )}
-          </button>
+          </Button>
         ) : null}
 
-        <button
+        <Button variant="ghost"
           type="button"
           data-glyph-cell=""
           onClick={() => void endCall()}
@@ -334,7 +335,7 @@ export const CallOverlay: React.FC = () => {
           aria-label="End call"
         >
           <PhoneOff className="h-6 w-6" aria-hidden="true" />
-        </button>
+        </Button>
       </div>
 
       <p className="pb-4 text-center text-xs text-slate-500">Press Esc to hang up</p>

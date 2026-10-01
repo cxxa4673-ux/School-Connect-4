@@ -11,6 +11,7 @@ import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { consumeStudyOpen } from '../../lib/studyHandoff';
 import { contentUrlFor } from '../../services/storeService';
 import { Network, Loader2, Maximize2, X, ImageOff, Info, GraduationCap } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 /**
  * Mind Maps — a read-only chapter mind-map viewer.
@@ -270,7 +271,7 @@ export const MindMapView: React.FC = () => {
         >
           <div className="flex items-center justify-between px-4 py-3 text-white shrink-0">
             <span className="text-sm font-semibold truncate">{zoom.title}</span>
-            <button
+            <Button variant="ghost"
               className="p-2 rounded-lg bg-white/10 hover:bg-white/20"
               onClick={(e) => {
                 e.stopPropagation();
@@ -279,7 +280,7 @@ export const MindMapView: React.FC = () => {
               aria-label="Close"
             >
               <X className="w-5 h-5" />
-            </button>
+            </Button>
           </div>
           <div className="flex-1 overflow-auto p-4 flex items-start justify-center">
             <img
@@ -322,7 +323,7 @@ const MapCard: React.FC<{
           <p className="text-xs">Is map ki file abhi available nahi hai.</p>
         </div>
       ) : mediaKind(url) === 'image' ? (
-        <button
+        <Button variant="ghost"
           type="button"
           className="block w-full bg-slate-950"
           onClick={() => onZoom({ url, title })}
@@ -338,7 +339,7 @@ const MapCard: React.FC<{
           <span className="flex items-center justify-center gap-1 py-2 text-[11px] text-slate-400">
             <Maximize2 className="w-3.5 h-3.5" /> Tap to zoom
           </span>
-        </button>
+        </Button>
       ) : (
         <iframe
           // #toolbar=0 hides the built-in PDF download/print toolbar in Chromium.

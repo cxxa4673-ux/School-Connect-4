@@ -31,6 +31,7 @@ import { takeLibraryFocus } from '../../lib/libraryFocus';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { LibraryManage } from './LibraryManage';
+import { Button } from '../ui/Button';
 
 /**
  * Class 6–10 me NCERT ke subjects alag hain ('Science' + 'Mathematics'), 11–12
@@ -108,7 +109,7 @@ export const Library: React.FC = () => {
               ['school', 'School Library'],
             ] as const
           ).map(([key, label]) => (
-            <button
+            <Button variant="ghost"
               key={key}
               type="button"
               onClick={() => setSection(key)}
@@ -119,25 +120,25 @@ export const Library: React.FC = () => {
               }`}
             >
               {label}
-            </button>
+            </Button>
           ))}
 
           {/* Base ek hi hai — isliye yahan se hi Store aur Study tak jaata hai. */}
           <span className="hidden sm:block h-5 w-px bg-slate-700 mx-1" aria-hidden="true" />
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setCurrentView('book-store' as never)}
             className="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-amber-200 hover:bg-slate-800 hover:text-amber-100 transition"
           >
             Book Store ↗
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost"
             type="button"
             onClick={() => setCurrentView('study' as never)}
             className="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-blue-200 hover:bg-slate-800 hover:text-blue-100 transition"
           >
             Study / Meri Study ↗
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -257,13 +258,13 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
     <section className="space-y-4">
       {staff && (
         <div className="flex items-center justify-between gap-2">
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setManaging((v) => !v)}
             className="px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/40 text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 transition"
           >
             {managing ? 'Band karo' : 'Upload / manage material'}
-          </button>
+          </Button>
           <span className="text-[10px] text-slate-500">
             Yahan daala gaya material Study page me bhi dikhta hai.
           </span>
@@ -276,7 +277,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] uppercase tracking-wide text-slate-400 w-16">Class</span>
           {classOptions.map((c) => (
-            <button
+            <Button variant="ghost"
               key={c.value}
               type="button"
               onClick={() => changeClass(c.value)}
@@ -287,13 +288,13 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
               }`}
             >
               {c.label}
-            </button>
+            </Button>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] uppercase tracking-wide text-slate-400 w-16">Subject</span>
           {subjectChips.map((s) => (
-            <button
+            <Button variant="ghost"
               key={s}
               type="button"
               onClick={() => {
@@ -307,7 +308,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
               }`}
             >
               {s}
-            </button>
+            </Button>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -328,13 +329,13 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2 top-2.5 pointer-events-none" />
           </div>
           {chapter && (
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={() => setChapter('')}
               className="text-[11px] text-slate-400 hover:text-white flex items-center gap-1"
             >
               <X className="w-3 h-3" /> clear
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -342,7 +343,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
       {/* Shelves: wahi categories jo Study Repository me dikhti hain */}
       <div className="flex flex-wrap gap-2">
         {shelves.map(({ shelf: s, count }) => (
-          <button
+          <Button variant="ghost"
             key={s}
             type="button"
             data-shelf={s}
@@ -367,7 +368,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
             {SHELF_ICON[s]}
             {s}
             <span className="text-[10px] opacity-70">{count}</span>
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -384,7 +385,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
       ) : (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {visible.map((item) => (
-            <button
+            <Button variant="ghost"
               key={item.id}
               type="button"
               onClick={() => setSelected(item)}
@@ -408,7 +409,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
               {item.description && (
                 <p className="text-[11px] text-slate-400 mt-2 line-clamp-2">{item.description}</p>
               )}
-            </button>
+            </Button>
           ))}
         </div>
       )}
@@ -455,14 +456,14 @@ const ItemSheet: React.FC<{
             {item.chapter ? ` · ${item.chapter}` : ''}
           </p>
         </div>
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={onClose}
           aria-label="Close"
           className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
         >
           <X className="w-4 h-4" />
-        </button>
+        </Button>
       </div>
 
       {item.description && (
@@ -503,25 +504,25 @@ const ItemSheet: React.FC<{
       )}
 
       <div className="mt-5 flex items-center gap-2">
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => void onOpenFile(item)}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 text-xs font-bold hover:bg-emerald-400 transition"
         >
           <ExternalLink className="w-3.5 h-3.5" /> Open material ↗
-        </button>
+        </Button>
         {fileNote && (
           <span role="status" className="text-[11px] text-amber-300">
             {fileNote}
           </span>
         )}
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={onClose}
           className="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition"
         >
           Band karo
-        </button>
+        </Button>
       </div>
 
       <p className="text-[10px] text-slate-500 mt-3 flex items-center gap-1">

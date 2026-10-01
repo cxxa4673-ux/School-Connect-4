@@ -143,21 +143,21 @@ const AdminApprovalsPanel: React.FC = () => {
         {section === 'pending' && (
           <div className="flex flex-col gap-2 items-stretch min-w-[220px]">
             <div className="flex gap-2">
-              <button
+              <Button variant="ghost"
                 onClick={() => decide(row, true)}
                 disabled={busyId === row.id}
                 className="flex-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center justify-center gap-1"
               >
                 <Check className="w-3.5 h-3.5" /> Approve
-              </button>
-              <button
+              </Button>
+              <Button variant="ghost"
                 onClick={() => setNoteFor(noteFor === row.id ? '' : row.id)}
                 className={`flex-1 px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 border ${
                   noteFor === row.id ? 'bg-rose-600 border-rose-500 text-white' : 'bg-slate-800 border-slate-700 text-rose-300 hover:bg-rose-500/10'
                 }`}
               >
                 <X className="w-3.5 h-3.5" /> Reject
-              </button>
+              </Button>
             </div>
             {noteFor === row.id && (
               <div>
@@ -169,13 +169,13 @@ const AdminApprovalsPanel: React.FC = () => {
                   placeholder="Reason (institute ko dikhega) — jaise 'Full address missing hai'"
                   className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 placeholder:text-slate-500 outline-none focus:border-rose-500"
                 />
-                <button
+                <Button variant="ghost"
                   onClick={() => decide(row, false)}
                   disabled={busyId === row.id}
                   className="mt-1 w-full px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-bold"
                 >
                   Reject with reason
-                </button>
+                </Button>
               </div>
             )}
           </div>
@@ -202,12 +202,12 @@ const AdminApprovalsPanel: React.FC = () => {
 
       <div className="flex items-center justify-between flex-wrap gap-2">
         <p className="text-xs text-slate-400">Institute listings review karein — approved hi public directory me jaati hain.</p>
-        <button
+        <Button variant="ghost"
           onClick={load}
           className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-3 gap-2.5 my-5">
@@ -307,7 +307,7 @@ export const AdminConsoleView: React.FC = () => {
           inside the Question Bank panel itself. Each tab explains itself;
           this keeps only the part that spans tabs, and only on request. */}
       <div className="my-3">
-        <Button variant="ghost" size="sm" onClick={() => setShowWhy((v) => !v)} className="px-0">
+        <Button variant="ghost" onClick={() => setShowWhy((v) => !v)} className="px-0">
           <Info className="w-3.5 h-3.5 text-indigo-400" />
           Bina upload kiye bhi data kyun dikh raha hai?
           <span className="text-indigo-300 underline underline-offset-2">{showWhy ? 'band karein' : 'samjhein'}</span>
@@ -324,7 +324,7 @@ export const AdminConsoleView: React.FC = () => {
       {/* Tab bar */}
       <div className="flex gap-1.5 flex-wrap my-4 p-1 rounded-2xl bg-slate-900/80 border border-slate-800">
         {TABS.map((t) => (
-          <button
+          <Button variant="ghost"
             key={t.id}
             onClick={() => setTab(t.id)}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition ${
@@ -332,7 +332,7 @@ export const AdminConsoleView: React.FC = () => {
             }`}
           >
             {t.icon} {t.label}
-          </button>
+          </Button>
         ))}
       </div>
 

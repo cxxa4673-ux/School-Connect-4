@@ -6,6 +6,7 @@ import { ArrowRight, Eye, FlaskConical } from 'lucide-react';
 import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
 // ✨ Animation: page fade, spring buttons, lift cards, stagger list
 import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
+import { Button } from '../ui/Button';
 
 export const TestHistoryView: React.FC = () => {
   const { tests, testAttempts, viewAttemptResult, setCurrentView, currentUser } = useApp();
@@ -59,7 +60,7 @@ export const TestHistoryView: React.FC = () => {
       </div>
 
       {!isParent && <section className="space-y-3 rounded-xl border border-slate-700 bg-slate-900 p-4 text-slate-200">
-        <div className="flex flex-wrap gap-2">{['All','PYQ','Mock','Custom','Other'].map(k => <button key={k} aria-pressed={kind===k} className={secondary + (kind===k?' ring-2 ring-blue-500':'')} onClick={()=>{setKind(k);setPage(1);}}>{k}</button>)}</div>
+        <div className="flex flex-wrap gap-2">{['All','PYQ','Mock','Custom','Other'].map(k => <Button variant="ghost" key={k} aria-pressed={kind===k} className={secondary + (kind===k?' ring-2 ring-blue-500':'')} onClick={()=>{setKind(k);setPage(1);}}>{k}</Button>)}</div>
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
           <label className="text-xs">Search history<input className={field} value={search} onChange={e=>{setSearch(e.target.value);setPage(1);}}/></label>
           <label className="text-xs">Exam<select className={field} value={exam} onChange={e=>{setExam(e.target.value);setPage(1);}}><option value="All">All exams</option>{[...new Set(own.map(a=>a.targetExam))].map(e=><option key={e}>{e}</option>)}</select></label>
@@ -172,7 +173,7 @@ export const TestHistoryView: React.FC = () => {
           ))}
         </StaggerList>
       )}
-      {!isParent && filtered.length > 0 && <nav aria-label="History pages" className="flex items-center justify-between gap-3 text-sm text-slate-300"><button className={secondary} disabled={safePage<=1} onClick={()=>setPage(safePage-1)}>Previous</button><span>Page {safePage} of {pages}</span><button className={secondary} disabled={safePage>=pages} onClick={()=>setPage(safePage+1)}>Next</button></nav>}
+      {!isParent && filtered.length > 0 && <nav aria-label="History pages" className="flex items-center justify-between gap-3 text-sm text-slate-300"><Button variant="ghost" className={secondary} disabled={safePage<=1} onClick={()=>setPage(safePage-1)}>Previous</Button><span>Page {safePage} of {pages}</span><Button variant="ghost" className={secondary} disabled={safePage>=pages} onClick={()=>setPage(safePage+1)}>Next</Button></nav>}
     </div>
     </PageLoadFade>
   );

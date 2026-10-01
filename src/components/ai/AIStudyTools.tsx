@@ -52,6 +52,7 @@ import type { SubjectName } from '../../types';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_TOPIC_MAX_CHARS } from '../../lib/aiTimeBudget';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../../lib/userFacingError';
+import { Button } from '../ui/Button';
 
 /**
  * AI Study Tools — the main AI surface of the AI Tools page.
@@ -219,9 +220,9 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
       })}
 
       {attempted > 0 && (
-        <button type="button" className={btnGhost} onClick={() => setPicked({})}>
+        <Button variant="ghost" type="button" className={btnGhost} onClick={() => setPicked({})}>
           <RotateCcw className="w-3.5 h-3.5" /> Retry quiz
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -310,13 +311,13 @@ function FlashcardsView({
             >
               {saved} cards saved{autoSavedDeck ? ` to “${autoSavedDeck}”` : ''} — available in Revision Hub.
               {onOpenDeck && (
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={onOpenDeck}
                   className="rounded-full border border-emerald-500/40 bg-emerald-600/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-100 hover:bg-emerald-600/30"
                 >
                   Open in Revision Hub
-                </button>
+                </Button>
               )}
             </motion.span>
           )}
@@ -910,7 +911,7 @@ export const AIStudyTools: React.FC = () => {
                   <AnimatedButton type="button" className={btnPrimary} onClick={commitSubject}>
                     Add
                   </AnimatedButton>
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     className={btnGhost}
                     onClick={() => {
@@ -919,7 +920,7 @@ export const AIStudyTools: React.FC = () => {
                     }}
                   >
                     <X className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </motion.div>
               ) : (
                 <motion.select
@@ -980,7 +981,7 @@ export const AIStudyTools: React.FC = () => {
                   <AnimatedButton type="button" className={btnPrimary} onClick={commitLevel}>
                     Add
                   </AnimatedButton>
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     className={btnGhost}
                     onClick={() => {
@@ -989,7 +990,7 @@ export const AIStudyTools: React.FC = () => {
                     }}
                   >
                     <X className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </motion.div>
               ) : (
                 <motion.select

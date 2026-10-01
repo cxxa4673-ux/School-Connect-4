@@ -4,6 +4,7 @@ import { freeaiTts, freeaiImage, freeaiTranslate } from '../../services/freeaiSe
 import { AIStudyTools } from './AIStudyTools';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { AI_UNAVAILABLE, displayError } from '../../lib/userFacingError';
+import { Button } from '../ui/Button';
 
 // AI Tools — thin client UI over the server's free.ai proxies (/api/freeai/*).
 // The API key lives only on the server (.env); these call same-origin endpoints.
@@ -110,9 +111,9 @@ export const AITools: React.FC = () => {
             <AudioLines className="text-cyan-400" /> Text-to-Speech
           </h2>
           <textarea className={`${input} mt-3`} rows={3} value={ttsText} onChange={(e) => setTtsText(e.target.value)} />
-          <button className={`${btn} mt-3`} onClick={runTts} disabled={busyTts || !ttsText.trim()}>
+          <Button variant="ghost" className={`${btn} mt-3`} onClick={runTts} disabled={busyTts || !ttsText.trim()}>
             {busyTts ? <Loader2 className="animate-spin" /> : <AudioLines />} Sunen
-          </button>
+          </Button>
           {ttsUrl && <audio ref={ttsAudioRef} controls src={ttsUrl} className="w-full mt-3" />}
         </div>
 
@@ -122,9 +123,9 @@ export const AITools: React.FC = () => {
             <ImageIcon className="text-emerald-400" /> Image Generator
           </h2>
           <textarea className={`${input} mt-3`} rows={3} value={imgPrompt} onChange={(e) => setImgPrompt(e.target.value)} />
-          <button className={`${btn} mt-3`} onClick={runImg} disabled={busyImg || !imgPrompt.trim()}>
+          <Button variant="ghost" className={`${btn} mt-3`} onClick={runImg} disabled={busyImg || !imgPrompt.trim()}>
             {busyImg ? <Loader2 className="animate-spin" /> : <ImageIcon />} Generate
-          </button>
+          </Button>
           {imgUrl && <img src={imgUrl} alt="Generated" className="rounded-xl mt-3 w-full object-cover" />}
         </div>
 
@@ -141,9 +142,9 @@ export const AITools: React.FC = () => {
               <option value="es">Spanish</option>
               <option value="fr">French</option>
             </select>
-            <button className={btn} onClick={runTr} disabled={busyTr || !trText.trim()}>
+            <Button variant="ghost" className={btn} onClick={runTr} disabled={busyTr || !trText.trim()}>
               {busyTr ? <Loader2 className="animate-spin" /> : <Languages />} Translate
-            </button>
+            </Button>
           </div>
           {trOut && <p className="mt-3 text-sm text-slate-200 bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2">{trOut}</p>}
         </div>

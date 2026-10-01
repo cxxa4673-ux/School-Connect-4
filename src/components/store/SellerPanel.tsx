@@ -318,13 +318,13 @@ export const SellerPanel: React.FC = () => {
               </p>
             </div>
           </div>
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setCurrentView('ncert' as never)}
             className="ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
           >
             Nayi book publish karo
-          </button>
+          </Button>
         </div>
 
         {/* Stats */}
@@ -509,22 +509,22 @@ export const SellerPanel: React.FC = () => {
                     placeholder="Apna jawab likho…"
                     className="min-w-[180px] flex-1 rounded-lg border border-slate-700 bg-slate-950/60 px-2 py-1 text-[11px] text-slate-100 placeholder:text-slate-500"
                   />
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => void resolveIssue(o)}
                     className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
                   >
                     Resolve
-                  </button>
+                  </Button>
                   {o.status === 'paid' && (
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => void refundOrder(o)}
                       disabled={refundBusyId === o.id}
                       className="px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-[11px] font-semibold disabled:opacity-60"
                     >
                       Refund
-                    </button>
+                    </Button>
                   )}
                 </div>
               </li>
@@ -552,14 +552,14 @@ export const SellerPanel: React.FC = () => {
                 <span className="text-[11px] text-slate-400">
                   {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} · {o.gateway}
                 </span>
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => void refundOrder(o)}
                   disabled={refundBusyId === o.id}
                   className="ml-auto px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-[11px] font-semibold disabled:opacity-60"
                 >
                   {refundBusyId === o.id ? 'Refund ho raha…' : 'Refund'}
-                </button>
+                </Button>
               </li>
             ))}
           </ul>

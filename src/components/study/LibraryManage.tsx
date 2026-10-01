@@ -22,6 +22,7 @@ import {
   Loader2,
   Link2,
 } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 /**
  * Subject list class se aati hai (ncertScope.ncertSubjectsForClass): Class 6–10
@@ -278,13 +279,13 @@ export const LibraryManage: React.FC = () => {
           {draft.id ? 'Material edit karo' : 'Naya material daalo'}
         </h3>
         {draft.id && (
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setDraft(emptyDraft(draft.classLevel))}
             className="text-[11px] text-slate-300 hover:text-white flex items-center gap-1"
           >
             <X className="w-3 h-3" /> cancel edit
-          </button>
+          </Button>
         )}
       </div>
 
@@ -394,13 +395,13 @@ export const LibraryManage: React.FC = () => {
               onChange={(e) => void pickFile(e.target.files?.[0])}
             />
           </label>
-          <button
+          <Button variant="ghost"
           type="button"
           onClick={() => setCurrentView('seller-panel' as never)}
           className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
         >
           Meri bikri / earning ↗
-        </button>
+        </Button>
         <span className="text-[10px] text-slate-500">
             {isMap ? 'Image ya PDF' : 'PDF'}, max {Math.round(MAX_BOOK_BYTES / (1024 * 1024))}MB
             {isMap ? ' · mind map ek-page image sabse achhi dikhti hai' : ''}
@@ -486,13 +487,13 @@ export const LibraryManage: React.FC = () => {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={save}
           className="px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 text-xs font-bold hover:bg-emerald-400 transition"
         >
           {draft.id ? 'Save changes' : 'Publish to Library'}
-        </button>
+        </Button>
         <span className="text-[10px] text-slate-500">
           {isAdmin
             ? 'Admin: global material independent students ko bhi dikhega.'
@@ -536,22 +537,22 @@ export const LibraryManage: React.FC = () => {
                   </p>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     aria-label={`Edit ${item.title}`}
                     onClick={() => edit(item)}
                     className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
                   >
                     <Pencil className="w-3.5 h-3.5" />
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="ghost"
                     type="button"
                     aria-label={`Delete ${item.title}`}
                     onClick={() => removeMarketplaceItem(item.id)}
                     className="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </div>
               </li>
             ))}

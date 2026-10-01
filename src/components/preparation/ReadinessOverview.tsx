@@ -11,6 +11,7 @@ import {
   TileGroup,
 } from '../analytics/AnalyticsUI';
 import { BarChart3, ArrowRight, AlertTriangle, CircleCheck as CheckCircle2 } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 /**
  * Exam readiness — Study Analytics ka hissa, alag page nahi.
@@ -155,12 +156,12 @@ export const ReadinessDetails: React.FC<{ days: number; className?: string }> = 
       <AnalyticsCard className="border-indigo-500/30 bg-indigo-950/20">
         <h3 className="text-sm font-bold text-white">Your next action</h3>
         <p className="text-sm my-3 text-slate-300">{r.nextAction.text}</p>
-        <button
+        <Button variant="ghost"
           onClick={() => setCurrentView(r.nextAction.view)}
           className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 active:scale-95 transition disabled:opacity-40"
         >
           {r.nextAction.label}
-        </button>
+        </Button>
       </AnalyticsCard>
       </div>
       {/* Honesty footnote — dono jagah (page par bhi, akela use par bhi) same. */}

@@ -3,6 +3,7 @@ import { useApp } from "../../context/AppContext";
 import { usePreparation } from "../../context/PreparationContext";
 import { type Collection } from "../../lib/preparation";
 import { Panel, button, secondary, field } from "./PrepUI";
+import { Button } from '../ui/Button';
 export function BookmarkCollections({
   active,
   onSelect,
@@ -88,17 +89,17 @@ export function BookmarkCollections({
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <button className={button}>Create collection</button>
+        <Button variant="ghost" className={button}>Create collection</Button>
       </form>
       <div className="flex flex-wrap gap-2">
-        <button
+        <Button variant="ghost"
           className={active ? secondary : button}
           onClick={() => onSelect("")}
         >
           All bookmarks
-        </button>
+        </Button>
         {groups.map((g) => (
-          <button
+          <Button variant="ghost"
             key={g.id}
             className={active === g.id ? button : secondary}
             onClick={() => onSelect(g.id)}
@@ -109,12 +110,12 @@ export function BookmarkCollections({
                 (g.data.questionIds as string[]).includes(b.questionId),
               ).length
             }
-          </button>
+          </Button>
         ))}
       </div>
       {selected && (
         <div className="flex gap-3 text-sm">
-          <button
+          <Button variant="ghost"
             className="text-blue-300"
             onClick={() => {
               const value = window
@@ -136,8 +137,8 @@ export function BookmarkCollections({
             }}
           >
             Rename collection
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost"
             className="text-rose-300"
             onClick={() => {
               if (
@@ -154,7 +155,7 @@ export function BookmarkCollections({
             }}
           >
             Delete collection
-          </button>
+          </Button>
         </div>
       )}
       <div className="flex flex-wrap gap-2 items-center">
@@ -173,14 +174,14 @@ export function BookmarkCollections({
             ))}
           </select>
         </label>
-        <button
+        <Button variant="ghost"
           className={secondary}
           disabled={!selectedQuestions.length || !destination}
           onClick={() => transfer(false)}
         >
           Copy selected
-        </button>
-        <button
+        </Button>
+        <Button variant="ghost"
           className={secondary}
           disabled={
             !selectedQuestions.length ||
@@ -191,7 +192,7 @@ export function BookmarkCollections({
           onClick={() => transfer(true)}
         >
           Move selected
-        </button>
+        </Button>
       </div>
       {message && (
         <p role="status" className="text-sm text-blue-300">

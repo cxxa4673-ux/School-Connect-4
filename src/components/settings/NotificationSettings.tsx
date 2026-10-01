@@ -99,7 +99,7 @@ export const NotificationSettings: React.FC = () => {
               <span>{t.emoji}</span>
               {t.label}
             </span>
-            <button
+            <Button variant="ghost"
               type="button"
               role="switch"
               aria-checked={prefs[t.key]}
@@ -115,7 +115,7 @@ export const NotificationSettings: React.FC = () => {
                   prefs[t.key] ? 'left-[20px]' : 'left-0.5'
                 }`}
               />
-            </button>
+            </Button>
           </label>
         ))}
       </div>

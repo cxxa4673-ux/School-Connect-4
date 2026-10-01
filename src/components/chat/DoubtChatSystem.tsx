@@ -2123,7 +2123,7 @@ export const DoubtChatSystem: React.FC = () => {
                             {/* Structural control: a full-screen click-catcher with no
                                 surface of its own, so it is not part of the button
                                 vocabulary (the audit script counts it separately). */}
-                            <button
+                            <Button variant="ghost"
                               type="button"
                               aria-label="Close message actions"
                               tabIndex={-1}
@@ -2139,7 +2139,7 @@ export const DoubtChatSystem: React.FC = () => {
                             >
                               <div className="flex items-center justify-between gap-0.5 pb-1.5">
                                 {QUICK_REACTIONS.map((emoji) => (
-                                  <button
+                                  <Button variant="ghost"
                                     key={emoji}
                                     type="button"
                                     role="menuitem"
@@ -2152,7 +2152,7 @@ export const DoubtChatSystem: React.FC = () => {
                                     className={GLYPH_CELL}
                                   >
                                     <span aria-hidden="true">{emoji}</span>
-                                  </button>
+                                  </Button>
                                 ))}
                               </div>
                               <div className="my-1 h-px bg-slate-800" />
@@ -2211,7 +2211,7 @@ export const DoubtChatSystem: React.FC = () => {
                             }`}
                           >
                             {reactions.map((r) => (
-                              <button
+                              <Button variant="ghost"
                                 key={r.emoji}
                                 type="button"
                                 onClick={() => handleAddReaction(msg.id, r.emoji)}
@@ -2229,7 +2229,7 @@ export const DoubtChatSystem: React.FC = () => {
                               >
                                 <span aria-hidden="true">{r.emoji}</span>
                                 {r.count > 1 && <span className="text-xs" aria-hidden="true">{r.count}</span>}
-                              </button>
+                              </Button>
                             ))}
                           </div>
                         )}
@@ -2362,7 +2362,7 @@ export const DoubtChatSystem: React.FC = () => {
                             overflowed a narrow phone and never closed itself. */}
                         {showEmojiPicker && (
                           <>
-                            <button
+                            <Button variant="ghost"
                               type="button"
                               aria-label="Close emoji picker"
                               tabIndex={-1}
@@ -2373,7 +2373,7 @@ export const DoubtChatSystem: React.FC = () => {
                             <div className="chat-pop absolute bottom-full left-0 z-40 mb-2 w-[15.5rem] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl">
                               <div className="grid grid-cols-6 gap-1">
                                 {EMOJI_CHOICES.map((emoji) => (
-                                  <button
+                                  <Button variant="ghost"
                                     key={emoji}
                                     type="button"
                                     onClick={() => handleAddEmoji(emoji)}
@@ -2382,7 +2382,7 @@ export const DoubtChatSystem: React.FC = () => {
                                     className={GLYPH_CELL}
                                   >
                                     <span aria-hidden="true">{emoji}</span>
-                                  </button>
+                                  </Button>
                                 ))}
                               </div>
                             </div>

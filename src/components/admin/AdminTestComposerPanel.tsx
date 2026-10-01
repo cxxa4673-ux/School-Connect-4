@@ -211,9 +211,9 @@ export const AdminTestComposerPanel: React.FC = () => {
           <p className="text-[11px] text-slate-400 mt-0.5">
             Bank se questions chuno — test sab students ko <span className="text-indigo-300 font-semibold">School-Connect Official</span> ke naam se dikhega.
             {' '}<span className="text-slate-500">{total} total · {myTotal} aapke</span>
-            <button onClick={() => setShowWhy((v) => !v)} className="ml-1.5 text-indigo-300 hover:text-indigo-200 underline underline-offset-2">
+            <Button variant="ghost" onClick={() => setShowWhy((v) => !v)} className="ml-1.5 text-indigo-300 hover:text-indigo-200 underline underline-offset-2">
               {showWhy ? 'band karein' : 'ye kyun?'}
-            </button>
+            </Button>
           </p>
         </div>
       </div>
@@ -287,15 +287,15 @@ export const AdminTestComposerPanel: React.FC = () => {
             <br />
             <span className="text-slate-600">Students ko yahi line instructions me dikhegi.</span>
             {markingTouched && (
-              <Button variant="ghost" size="sm" onClick={() => setMarkingTouched(false)} className="ml-1 text-indigo-300 underline underline-offset-2">
+              <Button variant="ghost" onClick={() => setMarkingTouched(false)} className="ml-1 text-indigo-300 underline underline-offset-2">
                 {exam} ka default wapas lein
               </Button>
             )}
           </p>
         </div>
-        <button onClick={() => publish()} disabled={publishing} className="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5">
+        <Button variant="ghost" onClick={() => publish()} disabled={publishing} className="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5">
           <Play className="w-3.5 h-3.5" /> {publishing ? 'Publish ho raha…' : 'Publish karein'}
-        </button>
+        </Button>
         {/* A picked question can be withdrawn by another admin before you
             press Publish. The paper used to just get smaller without saying
             so — now it is a choice. */}
@@ -407,7 +407,7 @@ export const AdminTestComposerPanel: React.FC = () => {
         ) : (
           <div className="space-y-1.5 max-h-80 overflow-y-auto custom-scrollbar">
             {visible.map((q) => (
-              <button
+              <Button variant="ghost"
                 key={q.id}
                 onClick={() => toggle(q)}
                 className={`w-full text-left p-2.5 rounded-lg border text-xs transition ${
@@ -419,7 +419,7 @@ export const AdminTestComposerPanel: React.FC = () => {
                   <span className={`shrink-0 px-2 py-1 rounded-md text-[10px] font-bold ${selected.has(q.id) ? 'bg-emerald-600 text-white' : 'bg-indigo-600/80 text-indigo-50'}`}>{selected.has(q.id) ? '✓ Added' : '+ Add'}</span>
                 </div>
                 <p className="text-[10px] text-slate-500 mt-0.5">{q.examType} · {q.subject} · {q.chapter}{q.topic ? ` · ${q.topic}` : ''}{q.year ? ` · ${q.year}` : ''}{q.difficulty ? ` · ${q.difficulty}` : ''}</p>
-              </button>
+              </Button>
             ))}
           </div>
         )}

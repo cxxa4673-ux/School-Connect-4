@@ -481,7 +481,7 @@ export const PYQExplorer: React.FC = () => {
                             <AnimatePresence>
                               {menuOpen === card.subject && (
                                 <>
-                                  <button
+                                  <Button variant="ghost"
                                     data-structural=""
                                     tabIndex={-1}
                                     aria-label="Close menu"
@@ -659,7 +659,7 @@ export const PYQExplorer: React.FC = () => {
             aria-modal="true"
             aria-label={`${statsData.subject} statistics`}
           >
-            <button
+            <Button variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close statistics"
@@ -782,7 +782,7 @@ export const PYQExplorer: React.FC = () => {
             aria-modal="true"
             aria-label="Create your perfect test"
           >
-            <button
+            <Button variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close test builder"

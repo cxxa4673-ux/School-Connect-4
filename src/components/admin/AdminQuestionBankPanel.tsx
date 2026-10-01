@@ -341,25 +341,25 @@ export const AdminQuestionBankPanel: React.FC = () => {
           <h3 className="font-bold text-slate-100 text-sm">📚 Question Bank (PYQ + Practice)</h3>
           <p className="text-[11px] text-slate-400 mt-0.5">
             Bank: <b className="text-indigo-300">{total}</b> · Aapke uploads: <b className="text-emerald-300">{myTotal}</b> · fresh deploy = 0
-            <button onClick={() => setShowWhy((v) => !v)} className="ml-1.5 text-indigo-300 hover:text-indigo-200 underline underline-offset-2">
+            <Button variant="ghost" onClick={() => setShowWhy((v) => !v)} className="ml-1.5 text-indigo-300 hover:text-indigo-200 underline underline-offset-2">
               {showWhy ? 'band karein' : 'ye kyun?'}
-            </button>
+            </Button>
           </p>
         </div>
         <div className="flex gap-1.5 flex-wrap">
-          <button onClick={() => { setShowBulk(true); setParsed(null); }} className="h-8 px-3 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-bold inline-flex items-center gap-1.5">
+          <Button variant="ghost" onClick={() => { setShowBulk(true); setParsed(null); }} className="h-8 px-3 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-bold inline-flex items-center gap-1.5">
             <FileUp className="w-3.5 h-3.5" /> Bulk Import
-          </button>
-          <button onClick={() => setShowAdd(!showAdd)} className="h-8 px-3 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold inline-flex items-center gap-1.5">
+          </Button>
+          <Button variant="ghost" onClick={() => setShowAdd(!showAdd)} className="h-8 px-3 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold inline-flex items-center gap-1.5">
             <Plus className="w-3.5 h-3.5" /> Single Add
-          </button>
-          <button onClick={refresh} title="Refresh" className="h-8 px-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center">
+          </Button>
+          <Button variant="ghost" onClick={refresh} title="Refresh" className="h-8 px-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-          </button>
+          </Button>
           {total > 0 && (
-            <button onClick={() => (purgeOpen ? closePurge() : setPurgeOpen(true))} className="h-8 px-3 rounded-lg bg-red-500/20 border border-red-500/40 text-red-200 text-xs font-bold inline-flex items-center gap-1.5">
+            <Button variant="ghost" onClick={() => (purgeOpen ? closePurge() : setPurgeOpen(true))} className="h-8 px-3 rounded-lg bg-red-500/20 border border-red-500/40 text-red-200 text-xs font-bold inline-flex items-center gap-1.5">
               <Trash className="w-3.5 h-3.5" /> Purge…
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -469,9 +469,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
             </select>
           </div>
           <textarea value={draft.explanation} onChange={(e) => setDraft((d) => ({ ...d, explanation: e.target.value }))} rows={2} placeholder="Solution / explanation (students ko yahi dikhega)" className={inputCls} />
-          <button onClick={submitSingle} disabled={uploading} className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold">
+          <Button variant="ghost" onClick={submitSingle} disabled={uploading} className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold">
             {uploading ? 'Save ho raha…' : 'Bank me add karein'}
-          </button>
+          </Button>
         </div>
       )}
 
@@ -482,9 +482,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
             <h4 className="font-bold text-slate-100 text-sm inline-flex items-center gap-1.5">
               <Upload className="w-4 h-4 text-indigo-400" /> Bulk Import — CSV ya JSON paste karein
             </h4>
-            <button onClick={() => setRawPaste(SAMPLE_CSV)} className="text-[11px] text-indigo-300 hover:text-indigo-200 underline">
+            <Button variant="ghost" onClick={() => setRawPaste(SAMPLE_CSV)} className="text-[11px] text-indigo-300 hover:text-indigo-200 underline">
               Sample CSV format dikhein
-            </button>
+            </Button>
           </div>
           <p className="text-[11px] text-slate-400">
             Excel me banao → rows copy → yahan paste → Parse. Header row zaroori:
@@ -492,11 +492,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
           </p>
           <textarea value={rawPaste} onChange={(e) => setRawPaste(e.target.value)} rows={6} placeholder="Ya JSON array paste karein: [{ questionText, options:[…], correctOptionIndex, examType, subject, chapter, … }]" className={`${inputCls} font-mono text-xs`} />
           <div className="flex gap-2">
-            <button onClick={runParse} className="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">Parse karein</button>
+            <Button variant="ghost" onClick={runParse} className="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">Parse karein</Button>
             {parsed && (
-              <button onClick={submitBulk} disabled={uploading || !parsed.items.length} className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold">
+              <Button variant="ghost" onClick={submitBulk} disabled={uploading || !parsed.items.length} className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold">
                 {uploading ? 'Import ho raha…' : `${parsed.items.length} questions import karein`}
-              </button>
+              </Button>
             )}
           </div>
           {parsed && (
@@ -574,21 +574,21 @@ export const AdminQuestionBankPanel: React.FC = () => {
                 <div className="flex gap-1.5">
                   {editId === q.id ? (
                     <>
-                      <button onClick={() => saveEdit(q)} disabled={savingEdit} className="px-2.5 py-1 rounded-lg bg-emerald-600 disabled:opacity-50 text-white text-[11px] font-bold">{savingEdit ? 'Save…' : 'Save'}</button>
-                      <button onClick={() => setEditId('')} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-[11px]">Cancel</button>
+                      <Button variant="ghost" onClick={() => saveEdit(q)} disabled={savingEdit} className="px-2.5 py-1 rounded-lg bg-emerald-600 disabled:opacity-50 text-white text-[11px] font-bold">{savingEdit ? 'Save…' : 'Save'}</Button>
+                      <Button variant="ghost" onClick={() => setEditId('')} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-[11px]">Cancel</Button>
                     </>
                   ) : (
                     <>
-                      <button onClick={() => openEdit(q)} title="Edit — saare tags badal sakte hain" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
+                      <Button variant="ghost" onClick={() => openEdit(q)} title="Edit — saare tags badal sakte hain" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
                         <Pencil className="w-3.5 h-3.5" />
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="ghost"
                         onClick={() => withdraw(q)}
                         title={confirmWithdrawId === q.id ? 'Pakka? Dobara dabayein' : 'Withdraw'}
                         className={`p-1.5 rounded-lg border ${confirmWithdrawId === q.id ? 'bg-rose-500/20 border-rose-400 text-rose-100' : 'bg-slate-800 border-slate-700 text-rose-300 hover:bg-rose-500/10'}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      </Button>
                     </>
                   )}
                 </div>

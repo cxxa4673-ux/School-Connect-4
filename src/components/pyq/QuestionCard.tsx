@@ -293,7 +293,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               // The option's fill is its answer state (idle / chosen / correct /
               // wrong) — a semantic state the five colour variants cannot
               // express, so it stays a marked stateful control.
-              <button
+              <Button variant="ghost"
                 data-stateful=""
                 key={optIdx}
                 disabled={checking || (hasAnswered && !check?.error)}
@@ -314,7 +314,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                   optIdx !== effectiveCorrectIdx && (
                     <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
                   )}
-              </button>
+              </Button>
             );
           },
         )}
