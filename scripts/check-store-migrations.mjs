@@ -117,6 +117,10 @@ for (let pass = 0; pass < 2; pass++)
   await db.exec(sqlFile('20260930120000_store_order_seller_identity_locked.sql'));
 for (let pass = 0; pass < 2; pass++)
   await db.exec(sqlFile('20260930130000_store_payout_insert_status_locked.sql'));
+// Reassertion migration covers projects whose migration history recorded the
+// colliding NEET catalog under the original payout-guard version.
+for (let pass = 0; pass < 2; pass++)
+  await db.exec(sqlFile('20261001110000_reassert_store_payout_double_claim_guard.sql'));
 console.log('PASS: store migrations apply twice (idempotent), real PostgreSQL engine');
 
 // Every column the app writes (WRITABLE_COLUMNS in src/services/dataService.ts).
@@ -525,6 +529,6 @@ assert.equal((await db.query(`SELECT 1 FROM exam_options WHERE id='JEE Main'`)).
 console.log('PASS: only institution_admin may write exam_options/class_options');
 
 console.log(
-  '\nPASS: supabase/migrations/034,035,036,038,040,041,20260930100000,20260930110000,20260930120000,20260930130000 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
+  '\nPASS: supabase/migrations/034,035,036,038,040,041,20260930100000,20261001110000,20260930110000,20260930120000,20260930130000 are deployment-safe — schema + RLS verified on a real PostgreSQL engine.'
 );
 await db.close();
