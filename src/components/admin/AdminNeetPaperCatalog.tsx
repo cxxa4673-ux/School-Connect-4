@@ -59,7 +59,7 @@ export const AdminNeetPaperCatalog: React.FC<{
       </div>
       {open && (
         <div className="max-h-80 overflow-y-auto space-y-1.5 pr-1">
-          <p className="text-amber-200">Metadata CSV ko Bulk Import mein paste NA karein: wahan sirf verified question + options + sahi answer wali rows chalti hain. Is list mein se shiftOrSet ko har relevant question row mein same rakhein.</p>
+          <p className="text-amber-200">Metadata CSV ko Bulk Import mein paste NA karein: wahan sirf verified question + options + sahi answer wali rows chalti hain. “Is paper ke liye Q add karein” sirf exam, year aur paper/sitting tag ko form mein bharta hai — question, options aur answer aapko verified source se khud add karne honge.</p>
           {papers.map((paper) => (
             <div key={paper.paperId} className="rounded-lg bg-slate-900 border border-slate-800 p-2.5 flex items-start justify-between gap-3 flex-wrap">
               <div className="space-y-1 min-w-0">
@@ -74,8 +74,14 @@ export const AdminNeetPaperCatalog: React.FC<{
                 </a>
                 {paper.officialNoticeUrl && <>{' · '}<a href={paper.officialNoticeUrl} target="_blank" rel="noopener noreferrer" className="text-indigo-300 hover:underline">Official notice</a></>}
               </div>
-              <Button size="sm" variant="primary" onClick={() => onSelectPaper(paper)} className="shrink-0">
-                Q form mein chunein
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() => onSelectPaper(paper)}
+                className="shrink-0"
+                title="Exam, year aur paper/sitting tag ke saath question form kholein"
+              >
+                Is paper ke liye Q add karein
               </Button>
             </div>
           ))}
