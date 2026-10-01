@@ -9,6 +9,7 @@
  */
 
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
+import { normalizeQuestionDifficulty, questionFingerprint, sanitizeQuestionYear } from '../lib/questionTaxonomy';
 
 export interface PlatformQuestion {
   id: string;
@@ -108,11 +109,14 @@ export function listPlatformQuestions(
     difficulty?: string;
     search?: string;
     authorId?: string;
+    /** Ask for "…and how many of these are this author's?" in the SAME request.
+     *  Two HTTP calls per filter change used to produce that one badge. */
+    mineOf?: string;
     limit?: number;
     offset?: number;
   } = {},
   profile?: Record<string, unknown> | null
-): Promise<ContentResult<{ total: number; questions: PlatformQuestion[] }>> {
+): Promise<ContentResult<{ total: number; mineTotal?: number; questions: PlatformQuestion[] }>> {
   const params = new URLSearchParams();
   if (opts.exam) params.set('exam', opts.exam);
   if (opts.subject) params.set('subject', opts.subject);
@@ -122,6 +126,7 @@ export function listPlatformQuestions(
   if (opts.difficulty) params.set('difficulty', opts.difficulty);
   if (opts.search) params.set('search', opts.search);
   if (opts.authorId) params.set('authorId', opts.authorId);
+  if (opts.mineOf) params.set('mineOf', opts.mineOf);
   params.set('limit', String(opts.limit ?? 100));
   params.set('offset', String(opts.offset ?? 0));
   return send('GET', `/api/platform-content/questions?${params.toString()}`, undefined, profile);
@@ -156,7 +161,7 @@ export function fetchQuestionFacets(
 export function uploadPlatformQuestions(
   items: QuestionDraft[] | QuestionDraft,
   profile?: Record<string, unknown> | null
-): Promise<ContentResult<{ inserted: number; skipped: string[] }>> {
+): Promise<ContentResult<{ inserted: number; duplicates?: number; skipped: string[] }>> {
   const payload = Array.isArray(items) ? { items } : (items as unknown as Record<string, unknown>);
   return send('POST', '/api/platform-content/questions', payload, profile);
 }
@@ -186,6 +191,8 @@ export function publishPlatformTest(
     subject?: string;
     durationMinutes?: number;
     difficulty?: string;
+    marksPerQuestion?: number;
+    negativeMarks?: number;
     questionIds: string[];
   },
   profile?: Record<string, unknown> | null
@@ -260,10 +267,17 @@ export function purgePlatformTables(
   return send('POST', '/api/platform-admin/purge', { confirm: 'PURGE_ALL_FAKE', tables }, profile);
 }
 
+/**
+ * Hard delete. `scope` is explicit on purpose — the bank is platform-wide, so
+ * 'all' wipes other admins' work too and the server demands the longer
+ * confirmation phrase for it.
+ */
 export function purgeQuestionBank(
+  opts: { scope: 'mine' | 'all'; confirm: string },
   profile?: Record<string, unknown> | null
-): Promise<ContentResult<{ deleted: number }>> {
-  return send('DELETE', '/api/platform-content/questions?confirm=PURGE', undefined, profile);
+): Promise<ContentResult<{ deleted: number; scope: string }>> {
+  const params = new URLSearchParams({ scope: opts.scope, confirm: opts.confirm });
+  return send('DELETE', `/api/platform-content/questions?${params.toString()}`, undefined, profile);
 }
 
 /* ── Featured (directory pinning) ───────────────────────────────────────── */
@@ -281,6 +295,32 @@ export function toggleInstituteFeatured(
 export interface ParsedImport {
   items: QuestionDraft[];
   errors: string[];
+  /** Rows dropped because the same question appeared earlier in this paste. */
+  duplicates: number;
+}
+
+/**
+ * Collapses repeats WITHIN one paste before it ever reaches the server.
+ * Re-pasting a sheet, or a sheet that itself repeats a question, used to
+ * import the question as many times as it appeared — and nothing in the
+ * console could then tell the copies apart. The server runs the same
+ * fingerprint against rows already banked; this half is what lets the preview
+ * say "40 valid, 6 duplicate" before the admin commits.
+ */
+function dedupeDrafts(items: QuestionDraft[]): { items: QuestionDraft[]; duplicates: number; notes: string[] } {
+  const seen = new Set<string>();
+  const out: QuestionDraft[] = [];
+  const notes: string[] = [];
+  items.forEach((item, i) => {
+    const key = questionFingerprint(item.examType, item.questionText);
+    if (seen.has(key)) {
+      if (notes.length < 5) notes.push(`#${i + 1}: paste me pehle se hai — skip kiya`);
+      return;
+    }
+    seen.add(key);
+    out.push({ ...item, difficulty: item.difficulty ? normalizeQuestionDifficulty(item.difficulty) : undefined });
+  });
+  return { items: out, duplicates: items.length - out.length, notes };
 }
 
 /**
@@ -291,14 +331,14 @@ export interface ParsedImport {
 export function parseBulkImport(raw: string): ParsedImport {
   const errors: string[] = [];
   const text = raw.trim();
-  if (!text) return { items: [], errors: ['Kuch paste nahi kiya.'] };
+  if (!text) return { items: [], errors: ['Kuch paste nahi kiya.'], duplicates: 0 };
 
   // JSON first — an array of drafts, or {items:[…]}.
   if (text.startsWith('[') || text.startsWith('{')) {
     try {
       const parsed = JSON.parse(text) as unknown;
       const arr = Array.isArray(parsed) ? parsed : (parsed as { items?: unknown[] }).items;
-      if (!Array.isArray(arr) || !arr.length) return { items: [], errors: ['JSON me questions ki array nahi mili.'] };
+      if (!Array.isArray(arr) || !arr.length) return { items: [], errors: ['JSON me questions ki array nahi mili.'], duplicates: 0 };
       const items: QuestionDraft[] = [];
       (arr as unknown[]).forEach((it, i) => {
         const b = it as Record<string, unknown>;
@@ -313,14 +353,15 @@ export function parseBulkImport(raw: string): ParsedImport {
           subject: String(b.subject || ''),
           chapter: String(b.chapter || ''),
           topic: b.topic ? String(b.topic) : undefined,
-          year: b.year ? Number(b.year) : undefined,
+          year: sanitizeQuestionYear(b.year) ?? undefined,
           difficulty: b.difficulty ? String(b.difficulty) : undefined,
           explanation: b.explanation ? String(b.explanation) : undefined,
         });
       });
-      return { items, errors };
+      const deduped = dedupeDrafts(items);
+      return { items: deduped.items, errors: [...errors, ...deduped.notes], duplicates: deduped.duplicates };
     } catch {
-      return { items: [], errors: ['JSON parse nahi hua — format check karein.'] };
+      return { items: [], errors: ['JSON parse nahi hua — format check karein.'], duplicates: 0 };
     }
   }
 
@@ -343,7 +384,7 @@ export function parseBulkImport(raw: string): ParsedImport {
     return out.map((s) => s.trim());
   };
   const lines = text.split(/\r?\n/).filter((l) => l.trim());
-  if (lines.length < 2) return { items: [], errors: ['CSV me header + kam se kam 1 question chahiye.'] };
+  if (lines.length < 2) return { items: [], errors: ['CSV me header + kam se kam 1 question chahiye.'], duplicates: 0 };
   // Keep digits too — the option1..option5 aliases must be able to match a
   // header literally written "option1" (digits stripped → 'option' → never
   // matched, and the whole numeric-alias format silently broke).
@@ -366,7 +407,7 @@ export function parseBulkImport(raw: string): ParsedImport {
   const iDiff = idxOf('difficulty');
   const iExp = idxOf('explanation', 'solution');
   if (iTxt < 0 || iOptStart < 0 || iCorrect < 0) {
-    return { items: [], errors: ['Header me questionText, optionA..D aur correctOption chahiye.'] };
+    return { items: [], errors: ['Header me questionText, optionA..D aur correctOption chahiye.'], duplicates: 0 };
   }
   const items: QuestionDraft[] = [];
   for (let l = 1; l < lines.length; l++) {
@@ -390,10 +431,11 @@ export function parseBulkImport(raw: string): ParsedImport {
       subject: grab(iSub),
       chapter: grab(iChap),
       topic: grab(iTopic) || undefined,
-      year: grab(iYear) ? Number(grab(iYear)) : undefined,
+      year: sanitizeQuestionYear(grab(iYear)) ?? undefined,
       difficulty: grab(iDiff) || undefined,
       explanation: grab(iExp) || undefined,
     });
   }
-  return { items, errors };
+  const deduped = dedupeDrafts(items);
+  return { items: deduped.items, errors: [...errors, ...deduped.notes], duplicates: deduped.duplicates };
 }

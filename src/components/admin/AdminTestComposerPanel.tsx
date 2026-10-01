@@ -16,9 +16,10 @@
  *   chapter → topic → year. Free-text filter boxes are gone.
  */
 import React from 'react';
-import { Play, RefreshCw, CheckCircle2, AlertCircle, Info, ListChecks } from 'lucide-react';
+import { Play, RefreshCw, CheckCircle2, AlertCircle, Info, ListChecks, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { QuestionFilterBar } from './QuestionFilterBar';
 import { useQuestionFilters } from './questionFilters';
 import {
@@ -26,11 +27,15 @@ import {
   publishPlatformTest,
   type PlatformQuestion,
 } from '../../services/platformContentService';
+import {
+  TEST_DIFFICULTIES,
+  markingFor,
+  markingSchemeLine,
+  mergeExamChoices,
+} from '../../lib/questionTaxonomy';
 
 const inputCls =
   'w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500';
-
-const EXAM_CHOICES = ['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12', 'CBSE Class 11', 'CBSE Class 10', 'SSC CGL', 'UPSC CSE'];
 
 const chipCls = 'px-1.5 py-0.5 rounded-md text-[10px] font-bold';
 
@@ -42,7 +47,11 @@ export const AdminTestComposerPanel: React.FC = () => {
   const [total, setTotal] = React.useState(0);
   const [myTotal, setMyTotal] = React.useState(0);
   const [loading, setLoading] = React.useState(true);
-  const [selected, setSelected] = React.useState<Set<string>>(new Set());
+  // The full ROW is kept, not just the id: selections have to survive paging
+  // and filtering, and a selected question from page 1 is otherwise
+  // unreviewable (and unremovable) once you move to page 2.
+  const [selected, setSelected] = React.useState<Map<string, PlatformQuestion>>(new Map());
+  const [showSelectedOnly, setShowSelectedOnly] = React.useState(false);
   const [page, setPage] = React.useState(0);
   const pageSize = 25;
   const loadRequestRef = React.useRef(0);
@@ -59,6 +68,21 @@ export const AdminTestComposerPanel: React.FC = () => {
   const [subject, setSubject] = React.useState('All');
   const [duration, setDuration] = React.useState('180');
   const [difficulty, setDifficulty] = React.useState('Moderate');
+  // Marking was hardcoded to +4/-1 for every exam. Defaults now follow the
+  // chosen exam's real paper (SSC CGL +2/-0.5, CBSE +1/none, …) and stay
+  // editable, because a chapter test rarely uses the full-paper scheme.
+  const [marksPerQuestion, setMarksPerQuestion] = React.useState('4');
+  const [negativeMarks, setNegativeMarks] = React.useState('1');
+  const [markingTouched, setMarkingTouched] = React.useState(false);
+
+  // Switching exam re-applies that exam's defaults until the admin overrides
+  // them by hand — after that their numbers are never silently replaced.
+  React.useEffect(() => {
+    if (markingTouched) return;
+    const scheme = markingFor(exam);
+    setMarksPerQuestion(String(scheme.marksPerQuestion));
+    setNegativeMarks(String(scheme.negativeMarks));
+  }, [exam, markingTouched]);
 
   const flash = (ok: boolean, text: string) => {
     setMsg({ ok, text });
@@ -76,8 +100,9 @@ export const AdminTestComposerPanel: React.FC = () => {
       limit: pageSize,
       offset: page * pageSize,
     };
-    const res = await listPlatformQuestions(filters, me);
-    const mineRes = onlyMine ? res : await listPlatformQuestions({ ...filters, authorId: currentUser.id, limit: 1, offset: 0 }, me);
+    // One request: the server returns the filtered page AND this admin's
+    // count under the same filters (`mineOf`).
+    const res = await listPlatformQuestions({ ...filters, mineOf: currentUser.id }, me);
     if (requestId !== loadRequestRef.current) return;
     if (res.ok && res.data) {
       const lastPage = Math.max(0, Math.ceil(res.data.total / pageSize) - 1);
@@ -88,7 +113,7 @@ export const AdminTestComposerPanel: React.FC = () => {
       }
       setBank(res.data.questions);
       setTotal(res.data.total);
-      setMyTotal(mineRes.ok && mineRes.data ? mineRes.data.total : 0);
+      setMyTotal(res.data.mineTotal ?? (onlyMine ? res.data.total : 0));
       ingestQuestions(res.data.questions);
     } else {
       const errorText = (res.message || '').toLowerCase();
@@ -107,11 +132,18 @@ export const AdminTestComposerPanel: React.FC = () => {
     reloadFacets();
   }, [load, reloadFacets]);
 
-  const toggle = (id: string) =>
+  const toggle = (q: PlatformQuestion) =>
     setSelected((s) => {
-      const next = new Set(s);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      const next = new Map(s);
+      if (next.has(q.id)) next.delete(q.id);
+      else next.set(q.id, q);
+      return next;
+    });
+
+  const deselect = (id: string) =>
+    setSelected((s) => {
+      const next = new Map(s);
+      next.delete(id);
       return next;
     });
 
@@ -127,7 +159,9 @@ export const AdminTestComposerPanel: React.FC = () => {
         subject,
         durationMinutes: Number(duration) || 180,
         difficulty,
-        questionIds: Array.from(selected),
+        marksPerQuestion: marking.marksPerQuestion,
+        negativeMarks: marking.negativeMarks,
+        questionIds: Array.from(selected.keys()),
       },
       me
     );
@@ -135,13 +169,24 @@ export const AdminTestComposerPanel: React.FC = () => {
     if (res.ok) {
       flash(true, res.message || 'Test publish ho gaya!');
       setTitle('');
-      setSelected(new Set());
+      setSelected(new Map());
+      setShowSelectedOnly(false);
     } else flash(false, res.message || 'Publish fail hua.');
   };
 
-  const visible = bank;
+  const selectedList = React.useMemo(() => Array.from(selected.values()), [selected]);
+  const visible = showSelectedOnly ? selectedList : bank;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const allVisibleAdded = visible.length > 0 && visible.every((q) => selected.has(q.id));
+  const examChoices = React.useMemo(() => mergeExamChoices(f.knownValues.exam, exam), [f.knownValues.exam, exam]);
+  const marking = React.useMemo(
+    () => ({
+      marksPerQuestion: Math.min(100, Math.max(1, Number(marksPerQuestion) || 1)),
+      negativeMarks: Math.max(0, Number(negativeMarks) || 0),
+    }),
+    [marksPerQuestion, negativeMarks],
+  );
+  const totalMarks = Math.round(selected.size * marking.marksPerQuestion * 100) / 100;
 
   return (
     <div className="space-y-3">
@@ -179,7 +224,7 @@ export const AdminTestComposerPanel: React.FC = () => {
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Test title — jaise 'JEE Main 2026 Full Mock — 01'" className={inputCls} />
         <div className="grid sm:grid-cols-3 gap-2">
           <select value={exam} onChange={(e) => setExam(e.target.value)} className={inputCls}>
-            {EXAM_CHOICES.map((x) => <option key={x}>{x}</option>)}
+            {examChoices.map((x) => <option key={x}>{x}</option>)}
           </select>
           <select value={testType} onChange={(e) => setTestType(e.target.value)} className={inputCls}>
             {['Full Mock', 'Chapter Test', 'PYQ Paper', 'Sectional Test', 'Booster Drill'].map((x) => <option key={x}>{x}</option>)}
@@ -191,12 +236,47 @@ export const AdminTestComposerPanel: React.FC = () => {
             {f.knownValues.subject.map((v) => <option key={v} value={v} />)}
           </datalist>
           <input value={duration} onChange={(e) => setDuration(e.target.value.replace(/\D/g, ''))} placeholder="Duration (minutes)" inputMode="numeric" className={inputCls} />
+          {/* Test scale is Easy/Moderate/Challenging — "Tough" belonged to
+              neither this nor the question scale. */}
           <select value={difficulty} onChange={(e) => setDifficulty(e.target.value)} className={inputCls}>
-            {['Easy', 'Moderate', 'Tough'].map((x) => <option key={x}>{x}</option>)}
+            {TEST_DIFFICULTIES.map((x) => <option key={x}>{x}</option>)}
           </select>
           <div className="flex items-center justify-center rounded-lg bg-indigo-500/10 border border-indigo-500/40 text-xs text-indigo-200 font-bold">
-            {selected.size} chune · {selected.size * 4} marks
+            {selected.size} chune · {totalMarks} marks
           </div>
+        </div>
+        {/* Marking scheme — the number students are actually scored on. */}
+        <div className="grid sm:grid-cols-3 gap-2 items-center">
+          <label className="text-[11px] text-slate-400">
+            Sahi jawab pe
+            <input
+              value={marksPerQuestion}
+              onChange={(e) => { setMarkingTouched(true); setMarksPerQuestion(e.target.value.replace(/[^\d.]/g, '')); }}
+              inputMode="decimal"
+              aria-label="Marks per correct answer"
+              className={`${inputCls} mt-1`}
+            />
+          </label>
+          <label className="text-[11px] text-slate-400">
+            Galat jawab pe minus
+            <input
+              value={negativeMarks}
+              onChange={(e) => { setMarkingTouched(true); setNegativeMarks(e.target.value.replace(/[^\d.]/g, '')); }}
+              inputMode="decimal"
+              aria-label="Negative marks per wrong answer"
+              className={`${inputCls} mt-1`}
+            />
+          </label>
+          <p className="text-[10px] text-slate-500 leading-relaxed">
+            {markingSchemeLine(marking)}
+            <br />
+            <span className="text-slate-600">Students ko yahi line instructions me dikhegi.</span>
+            {markingTouched && (
+              <Button variant="ghost" size="sm" onClick={() => setMarkingTouched(false)} className="ml-1 text-indigo-300 underline underline-offset-2">
+                {exam} ka default wapas lein
+              </Button>
+            )}
+          </p>
         </div>
         <button onClick={publish} disabled={publishing} className="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5">
           <Play className="w-3.5 h-3.5" /> {publishing ? 'Publish ho raha…' : 'Publish karein'}
@@ -210,15 +290,25 @@ export const AdminTestComposerPanel: React.FC = () => {
           <h4 className="text-xs font-bold text-slate-200 inline-flex items-center gap-1.5">
             <ListChecks className="w-3.5 h-3.5 text-indigo-400" /> Bank se questions chuno
           </h4>
-          <span className={`${chipCls} bg-indigo-500/15 text-indigo-200`}>{selected.size} selected</span>
+          {/* The selected count is a BUTTON: it opens the review list, so a
+              paper built across five pages of filters can be checked before
+              publishing instead of being a number you have to trust. */}
+          <Chip
+            selected={showSelectedOnly}
+            disabled={!selected.size}
+            onClick={() => setShowSelectedOnly((v) => !v)}
+            title={selected.size ? 'Chune hue questions dekhein' : 'Abhi kuch select nahi kiya'}
+          >
+            {selected.size} selected{selected.size > 0 && (showSelectedOnly ? ' · wapas bank' : ' · dekhein')}
+          </Chip>
           <span className={`${chipCls} bg-slate-800 text-slate-400`}>{visible.length} visible</span>
-          {visible.length > 0 && (
+          {visible.length > 0 && !showSelectedOnly && (
             <Button
               size="sm"
               variant="secondary"
               onClick={() => setSelected((s) => {
-                const next = new Set(s);
-                visible.forEach((q) => (allVisibleAdded ? next.delete(q.id) : next.add(q.id)));
+                const next = new Map(s);
+                visible.forEach((q) => (allVisibleAdded ? next.delete(q.id) : next.set(q.id, q)));
                 return next;
               })}
             >
@@ -226,14 +316,14 @@ export const AdminTestComposerPanel: React.FC = () => {
             </Button>
           )}
           {selected.size > 0 && (
-            <Button size="sm" variant="secondary" onClick={() => setSelected(new Set())}>Selection clear</Button>
+            <Button size="sm" variant="secondary" onClick={() => { setSelected(new Map()); setShowSelectedOnly(false); }}>Selection clear</Button>
           )}
           <Button size="sm" variant="secondary" onClick={refresh} aria-label="Refresh question bank" title="Refresh question bank" className="ml-auto">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </Button>
         </div>
 
-        <QuestionFilterBar
+        {!showSelectedOnly && <QuestionFilterBar
           filters={f.filters}
           options={f.options}
           onFilterChange={f.setFilter}
@@ -247,9 +337,33 @@ export const AdminTestComposerPanel: React.FC = () => {
           myTotal={myTotal}
           facetsLoading={f.facetsLoading}
           truncated={f.facetsTruncated}
-        />
+        />}
 
-        {loading ? (
+        {showSelectedOnly ? (
+          /* Review mode: reads from the selection map, so it shows picks from
+             every page and filter combination used so far. */
+          <div className="space-y-1.5 max-h-80 overflow-y-auto custom-scrollbar">
+            {selectedList.map((q, i) => (
+              <div key={q.id} className="flex items-start gap-2 p-2.5 rounded-lg border bg-indigo-500/10 border-indigo-500/40">
+                <span className="text-[10px] font-bold text-indigo-300 mt-0.5 w-5 shrink-0">{i + 1}.</span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs text-slate-200 truncate">{q.questionText.slice(0, 110)}</p>
+                  <p className="text-[10px] text-slate-500 mt-0.5">{q.examType} · {q.subject} · {q.chapter}{q.topic ? ` · ${q.topic}` : ''}{q.year ? ` · ${q.year}` : ''}{q.difficulty ? ` · ${q.difficulty}` : ''}</p>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => deselect(q.id)}
+                  title="Is test se hatao"
+                  aria-label={`Remove question ${i + 1} from the test`}
+                  className="shrink-0 text-rose-300"
+                >
+                  <X className="w-3 h-3" />
+                </Button>
+              </div>
+            ))}
+          </div>
+        ) : loading ? (
           <div className="space-y-2">{[0, 1].map((i) => <div key={i} className="h-12 rounded-xl bg-slate-800/60 animate-pulse" />)}</div>
         ) : visible.length === 0 ? (
           <p className="text-xs text-slate-500 py-4 text-center">
@@ -264,7 +378,7 @@ export const AdminTestComposerPanel: React.FC = () => {
             {visible.map((q) => (
               <button
                 key={q.id}
-                onClick={() => toggle(q.id)}
+                onClick={() => toggle(q)}
                 className={`w-full text-left p-2.5 rounded-lg border text-xs transition ${
                   selected.has(q.id) ? 'bg-indigo-500/15 border-indigo-500/60' : 'bg-slate-800/40 border-slate-800 hover:border-slate-600'
                 }`}
@@ -278,7 +392,7 @@ export const AdminTestComposerPanel: React.FC = () => {
             ))}
           </div>
         )}
-        {total > 0 && (
+        {total > 0 && !showSelectedOnly && (
           <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
             <span className="text-[10px] text-slate-500">{page * pageSize + 1}–{Math.min((page + 1) * pageSize, total)} of {total}</span>
             <div className="flex items-center gap-2">

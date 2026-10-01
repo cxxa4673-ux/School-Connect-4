@@ -15,6 +15,14 @@
  */
 import type { Express, Request } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import {
+  clampMarking,
+  markingSchemeLine,
+  normalizeQuestionDifficulty,
+  normalizeTestDifficulty,
+  questionFingerprint,
+  sanitizeQuestionYear,
+} from '../lib/questionTaxonomy';
 
 /** Same trim/length rule server.ts uses — kept local so this module stays
  * dependency-free and the pattern cannot drift apart. */
@@ -57,6 +65,11 @@ export function registerPlatformContent(
     const difficulty = sanitizeString(req.query?.difficulty, 20).trim();
     const search = sanitizeString(req.query?.search, 120).trim();
     const authorId = sanitizeString(req.query?.authorId, 120).trim();
+    // `mineOf` folds the console's second request ("…and how many of these are
+    // MINE?") into this one. The panels used to fire two HTTP calls per filter
+    // change — the list, then an identical count-only call — which doubled the
+    // latency of every keystroke for a number shown in a badge.
+    const mineOf = sanitizeString(req.query?.mineOf, 120).trim();
     const year = Number(req.query?.year) || 0;
     const limit = Math.min(200, Math.max(1, Number(req.query?.limit) || 100));
     const offset = Math.max(0, Number(req.query?.offset) || 0);
@@ -68,8 +81,10 @@ export function registerPlatformContent(
     // `42703: column questions.created_at does not exist` and the owner's bank
     // answered "Bank load nahi hua". A deploy that is behind 037 still has
     // `updated_at` (migration 010), and the oldest deploys still have `id`.
-    const buildQuery = (selectStr: string, withDeletedFilter: boolean, orderBy: string) => {
-      let q = db.from('questions').select(selectStr, { count: 'exact' }).order(orderBy, { ascending: false }).range(offset, offset + limit - 1);
+    const buildQuery = (selectStr: string, withDeletedFilter: boolean, orderBy: string, countOnly = false, forAuthor = authorId) => {
+      let q = countOnly
+        ? db.from('questions').select(selectStr, { count: 'exact', head: true })
+        : db.from('questions').select(selectStr, { count: 'exact' }).order(orderBy, { ascending: false }).range(offset, offset + limit - 1);
       if (withDeletedFilter) q = (q as any).is('deleted_at', null);
       if (exam) q = q.eq('exam_type', exam);
       if (subject) q = q.eq('subject', subject);
@@ -77,7 +92,7 @@ export function registerPlatformContent(
       if (topic) q = q.ilike('topic', `%${topic}%`);
       if (difficulty) q = q.eq('difficulty', difficulty);
       if (year) q = q.eq('year', year);
-      if (authorId) q = q.eq('author_id', authorId);
+      if (forAuthor) q = q.eq('author_id', forAuthor);
       // Search is deliberately applied server-side so it covers the full bank,
       // not only the current page. Keep the filter value free of PostgREST
       // expression delimiters before using the OR expression.
@@ -100,9 +115,10 @@ export function registerPlatformContent(
       { sel: '*', del: false, order: 'id' },
     ];
 
+    let usedAttempt = attempts[0];
     for (const at of attempts) {
       const { data: d, error, count: c } = await buildQuery(at.sel, at.del, at.order);
-      if (!error) { data = d as any[]; count = c; break; }
+      if (!error) { data = d as any[]; count = c; usedAttempt = at; break; }
       lastErr = error;
       // only retry if column missing
       const msg = String((error as any)?.message || '').toLowerCase();
@@ -114,9 +130,21 @@ export function registerPlatformContent(
       return bad(res, 'DB_ERROR', `Bank load nahi hua: ${String(lastErr?.message || '').slice(0,120)}`, 500);
     }
 
+    // Same filters, same column ladder, counted head-only — so the badge can
+    // never disagree with the list it sits next to.
+    let mineTotal: number | null = null;
+    if (mineOf) {
+      if (mineOf === authorId) mineTotal = count || 0;
+      else {
+        const { error: mErr, count: mCount } = await buildQuery('id', usedAttempt.del, usedAttempt.order, true, mineOf);
+        if (!mErr) mineTotal = mCount || 0;
+      }
+    }
+
     res.json({
       ok: true,
       total: count || (data as unknown[])?.length || 0,
+      ...(mineTotal === null ? {} : { mineTotal }),
       questions: ((data as unknown[]) || []).map((r) => {
         const row = r as Record<string, unknown>;
         return {
@@ -219,18 +247,41 @@ export function registerPlatformContent(
     });
   });
 
-  // DELETE ALL — bulk purge bank (platform admin only, confirm required)
+  // DELETE ALL — bulk purge (platform admin only, confirm + scope required).
+  //
+  // This is the most destructive button in the product: it HARD deletes, so
+  // nothing is recoverable, and the bank is platform-wide — "Purge All" wipes
+  // every other admin's work too. Two guards, both server-side:
+  //   scope=mine  (default) → only the caller's own uploads
+  //   scope=all             → the whole bank, and only with confirm=PURGE ALL
+  // A missing scope can therefore never mean "everything".
   app.delete('/api/platform-content/questions', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);
     if (!uid) return nope(res);
     const db = getDb();
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
     const confirm = String((req.query?.confirm || (req.body as any)?.confirm || '')).trim();
-    if (confirm !== 'PURGE') return bad(res, 'CONFIRM_REQUIRED', 'confirm=PURGE bhejo bulk delete ke liye.');
-    // hard delete all (including soft-deleted)
-    const { error, count } = await (db as any).from('questions').delete({ count: 'exact' }).neq('id', '__never__');
+    const scope = String((req.query?.scope || (req.body as any)?.scope || 'mine')).trim().toLowerCase();
+    if (scope !== 'mine' && scope !== 'all') return bad(res, 'BAD_REQUEST', "scope 'mine' ya 'all' hona chahiye.");
+    if (scope === 'all' && confirm !== 'PURGE ALL') {
+      return bad(res, 'CONFIRM_REQUIRED', 'Poora bank delete karne ke liye "PURGE ALL" likhna zaroori hai.');
+    }
+    if (scope === 'mine' && confirm !== 'PURGE' && confirm !== 'PURGE ALL') {
+      return bad(res, 'CONFIRM_REQUIRED', 'Apne uploads delete karne ke liye "PURGE" likhna zaroori hai.');
+    }
+    // hard delete (including soft-deleted rows)
+    let q = (db as any).from('questions').delete({ count: 'exact' });
+    q = scope === 'mine' ? q.eq('author_id', uid) : q.neq('id', '__never__');
+    const { error, count } = await q;
     if (error) return bad(res, 'DB_ERROR', `Purge fail: ${error.message}`.slice(0,200), 500);
-    res.json({ ok: true, deleted: count || 0, message: `${count || 0} questions delete ho gaye.` });
+    res.json({
+      ok: true,
+      deleted: count || 0,
+      scope,
+      message: scope === 'mine'
+        ? `Aapke ${count || 0} questions delete ho gaye. Dusre admins ka data chhua nahi gaya.`
+        : `${count || 0} questions delete ho gaye — poora bank zero se start hoga.`,
+    });
   });
 
   // POST — one question or a BULK {items:[…]} import (CSV/JSON paste parsi ho
@@ -244,6 +295,9 @@ export function registerPlatformContent(
     if (!rawItems.length) return bad(res, 'BAD_REQUEST', 'Koi question nahi mila.');
     const rows: Record<string, unknown>[] = [];
     const errors: string[] = [];
+    /** fingerprint → first row index, so a paste cannot import itself twice. */
+    const seenInBatch = new Map<string, number>();
+    const duplicatesInBatch: string[] = [];
     rawItems.forEach((it, i) => {
       const b = it as Record<string, unknown>;
       const text = sanitizeString(b.questionText ?? b.question_text, 2000).trim();
@@ -256,15 +310,25 @@ export function registerPlatformContent(
       if (options.length < 2 || options.length > 5) { errors.push(`#${i + 1}: 2–5 options chahiye`); return; }
       if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) { errors.push(`#${i + 1}: correctOptionIndex galat`); return; }
       if (!examType || !subject || !chapter) { errors.push(`#${i + 1}: exam/subject/chapter zaroori`); return; }
+      // Re-pasting the same sheet used to double the bank silently. Identity
+      // ignores case/whitespace/punctuation drift between exports.
+      const fingerprint = questionFingerprint(examType, text);
+      const firstAt = seenInBatch.get(fingerprint);
+      if (firstAt !== undefined) {
+        duplicatesInBatch.push(`#${i + 1}: #${firstAt + 1} ka duplicate — skip kiya`);
+        return;
+      }
+      seenInBatch.set(fingerprint, i);
       rows.push({
         id: `q_pf_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 7)}`,
         exam_type: examType,
         subject,
         chapter,
         topic: sanitizeString(b.topic, 120).trim(),
-        year: Number(b.year) || null,
+        year: sanitizeQuestionYear(b.year),
         question_type: 'mcq',
-        difficulty: sanitizeString(b.difficulty, 20).trim() || 'Moderate',
+        // One scale for the whole product: the student UI reads Easy/Medium/Hard.
+        difficulty: normalizeQuestionDifficulty(b.difficulty),
         question_text: text,
         options,
         correct_option_index: correct,
@@ -275,10 +339,51 @@ export function registerPlatformContent(
         tags: Array.isArray(b.tags) ? (b.tags as unknown[]).map((t) => sanitizeString(t, 40)) : [],
       });
     });
-    if (!rows.length) return bad(res, 'ALL_INVALID', `Koi row valid nahi: ${errors.slice(0, 5).join('; ')}`);
-    const { error } = await db.from('questions').insert(rows);
+    errors.push(...duplicatesInBatch);
+    if (!rows.length) {
+      return duplicatesInBatch.length && !errors.some((e) => !e.includes('duplicate'))
+        ? bad(res, 'ALL_DUPLICATE', 'Saare questions pehle se bank me hain — kuch add nahi hua.')
+        : bad(res, 'ALL_INVALID', `Koi row valid nahi: ${errors.slice(0, 5).join('; ')}`);
+    }
+
+    // …and against what is ALREADY banked. Matching on the raw text in SQL
+    // would miss the drift the fingerprint is built to absorb, so the candidate
+    // texts are fetched for this exam set and compared the same way.
+    const examsInBatch = Array.from(new Set(rows.map((r) => String(r.exam_type))));
+    const { data: existing } = await db
+      .from('questions')
+      .select('exam_type,question_text')
+      .in('exam_type', examsInBatch)
+      .limit(10000);
+    const banked = new Set(
+      ((existing as unknown[]) || []).map((r) => {
+        const row = r as Record<string, unknown>;
+        return questionFingerprint(row.exam_type, row.question_text);
+      })
+    );
+    const fresh = rows.filter((r) => !banked.has(questionFingerprint(r.exam_type, r.question_text)));
+    const alreadyBanked = rows.length - fresh.length;
+    if (alreadyBanked) errors.push(`${alreadyBanked} question bank me pehle se the — skip kiye.`);
+    if (!fresh.length) {
+      return res.json({
+        ok: true,
+        inserted: 0,
+        duplicates: alreadyBanked + duplicatesInBatch.length,
+        skipped: errors,
+        message: 'Sab questions bank me pehle se hain — kuch naya add nahi hua.',
+      });
+    }
+
+    const { error } = await db.from('questions').insert(fresh);
     if (error) return bad(res, 'DB_ERROR', `Insert fail hua: ${error.message}`.slice(0, 200), 500);
-    res.json({ ok: true, inserted: rows.length, skipped: errors, message: `${rows.length} question bank me add ho gaye.` });
+    const dupTotal = alreadyBanked + duplicatesInBatch.length;
+    res.json({
+      ok: true,
+      inserted: fresh.length,
+      duplicates: dupTotal,
+      skipped: errors,
+      message: `${fresh.length} question bank me add ho gaye.${dupTotal ? ` ${dupTotal} duplicate skip kiye.` : ''}`,
+    });
   });
 
   // PUT — fix one question (edit-in-place).
@@ -294,10 +399,29 @@ export function registerPlatformContent(
     if (Array.isArray(req.body?.options)) patch.options = (req.body.options as unknown[]).map((o) => sanitizeString(o, 500));
     if (req.body?.correctOptionIndex !== undefined) patch.correct_option_index = Number(req.body.correctOptionIndex);
     if (req.body?.explanation !== undefined) patch.explanation = sanitizeString(req.body.explanation, 4000);
+    // exam_type and subject were missing here, which made a mis-tagged row
+    // permanently mis-filed: the console could edit the words of a question
+    // but not the two tags every filter and every test composer runs on.
+    if (req.body?.examType !== undefined) patch.exam_type = sanitizeString(req.body.examType, 60).trim();
+    if (req.body?.subject !== undefined) patch.subject = sanitizeString(req.body.subject, 60).trim();
     if (req.body?.chapter !== undefined) patch.chapter = sanitizeString(req.body.chapter, 120);
     if (req.body?.topic !== undefined) patch.topic = sanitizeString(req.body.topic, 120);
-    if (req.body?.difficulty !== undefined) patch.difficulty = sanitizeString(req.body.difficulty, 20);
-    if (req.body?.year !== undefined) patch.year = Number(req.body.year) || null;
+    if (req.body?.difficulty !== undefined) patch.difficulty = normalizeQuestionDifficulty(req.body.difficulty);
+    if (req.body?.year !== undefined) patch.year = sanitizeQuestionYear(req.body.year);
+    if (patch.exam_type === '') return bad(res, 'BAD_REQUEST', 'Exam khali nahi ho sakta.');
+    if (patch.subject === '') return bad(res, 'BAD_REQUEST', 'Subject khali nahi ho sakta.');
+    if (patch.chapter !== undefined && !String(patch.chapter).trim()) return bad(res, 'BAD_REQUEST', 'Chapter khali nahi ho sakta.');
+    if (patch.question_text !== undefined && !String(patch.question_text).trim()) return bad(res, 'BAD_REQUEST', 'Question text khali nahi ho sakta.');
+    if (Array.isArray(patch.options)) {
+      const filled = (patch.options as string[]).filter((o) => o.trim());
+      if (filled.length < 2) return bad(res, 'BAD_REQUEST', 'Kam se kam 2 options chahiye.');
+      patch.options = filled;
+      const correct = Number(patch.correct_option_index ?? req.body?.correctOptionIndex ?? 0);
+      if (!Number.isInteger(correct) || correct < 0 || correct >= filled.length) {
+        return bad(res, 'BAD_REQUEST', 'Sahi option ka number galat hai.');
+      }
+      patch.correct_option_index = correct;
+    }
     if (!Object.keys(patch).length) return bad(res, 'BAD_REQUEST', 'Kuch badalne ko nahi mila.');
     const { error } = await db.from('questions').update(patch).eq('id', id);
     if (error) return bad(res, 'DB_ERROR', 'Update fail hua.', 500);
@@ -330,7 +454,16 @@ export function registerPlatformContent(
     const testType = sanitizeString(req.body?.testType, 60).trim() || 'Full Mock';
     const subject = sanitizeString(req.body?.subject, 60).trim() || 'All';
     const duration = Math.min(360, Math.max(5, Number(req.body?.durationMinutes) || 180));
-    const difficulty = sanitizeString(req.body?.difficulty, 20).trim() || 'Moderate';
+    // A test uses the Test scale (Easy/Moderate/Challenging), not the question
+    // one — the console used to send "Tough", which is in neither.
+    const difficulty = normalizeTestDifficulty(req.body?.difficulty);
+    // Marking was hardcoded +4/-1 for every paper, so an SSC (+2/-0.5) or a
+    // CBSE (+1/no negative) mock scored students on the JEE pattern and the
+    // instructions card stated a scheme the paper did not use.
+    const marking = clampMarking({
+      marksPerQuestion: req.body?.marksPerQuestion,
+      negativeMarks: req.body?.negativeMarks,
+    });
     const ids: string[] = Array.isArray(req.body?.questionIds) ? (req.body.questionIds as unknown[]).map((x) => sanitizeString(x, 120)).filter(Boolean) : [];
     if (!title || !targetExam) return bad(res, 'BAD_REQUEST', 'Title aur target exam zaroori hai.');
     if (ids.length < 1) return bad(res, 'BAD_REQUEST', 'Kam se kam 1 question chuno.');
@@ -371,7 +504,7 @@ export function registerPlatformContent(
       id: `test_pf_${Date.now()}`,
       title,
       duration_minutes: duration,
-      total_marks: questions.length * 4,
+      total_marks: Math.round(questions.length * marking.marksPerQuestion * 100) / 100,
       target_exam: targetExam,
       test_type: testType,
       subject,
@@ -379,13 +512,13 @@ export function registerPlatformContent(
       questions,
       instructions: [
         `Total duration is ${duration} minutes.`,
-        'Marking Scheme: +4 for Correct, -1 for Incorrect, 0 for Unattempted.',
+        markingSchemeLine(marking),
       ],
       author_name: OFFICIAL_AUTHOR,
       author_id: uid,
       is_public: true,
-      marks_per_question: 4,
-      negative_marks: 1,
+      marks_per_question: marking.marksPerQuestion,
+      negative_marks: marking.negativeMarks,
       created_at: new Date().toISOString(),
     };
     const { error: tErr } = await db.from('tests').insert(test);

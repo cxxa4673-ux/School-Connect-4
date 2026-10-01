@@ -183,7 +183,7 @@ export interface UseQuestionFiltersResult {
     search?: string;
   };
   /** Every subject/chapter/topic the bank knows — powers the add-form datalists. */
-  knownValues: Record<'subject' | 'chapter' | 'topic', string[]>;
+  knownValues: Record<'exam' | 'subject' | 'chapter' | 'topic', string[]>;
 }
 
 /**
@@ -301,6 +301,9 @@ export function useQuestionFilters(
 
   const knownValues = React.useMemo(
     () => ({
+      // `exam` is here so the ADD/EDIT forms can offer every exam the bank
+      // really contains — a CSV-imported exam used to be invisible to them.
+      exam: Array.from(new Set(combos.map((c) => c.exam).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
       subject: Array.from(new Set(combos.map((c) => c.subject).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
       chapter: Array.from(new Set(combos.map((c) => c.chapter).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
       topic: Array.from(new Set(combos.map((c) => c.topic).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
