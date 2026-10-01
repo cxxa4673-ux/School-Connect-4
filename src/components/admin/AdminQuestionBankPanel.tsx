@@ -41,8 +41,17 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const [loading, setLoading] = React.useState(false);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
   const [filterExam, setFilterExam] = React.useState('');
+  const [filterSubject, setFilterSubject] = React.useState('');
+  const [filterChapter, setFilterChapter] = React.useState('');
+  const [filterTopic, setFilterTopic] = React.useState('');
+  const [filterYear, setFilterYear] = React.useState('');
+  const [filterDifficulty, setFilterDifficulty] = React.useState('');
   const [search, setSearch] = React.useState('');
+  const [debouncedSearch, setDebouncedSearch] = React.useState('');
   const [showOnlyMine, setShowOnlyMine] = React.useState(false);
+  const [page, setPage] = React.useState(0);
+  const pageSize = 25;
+  const [myTotal, setMyTotal] = React.useState(0);
 
   // Single-add form
   const [showAdd, setShowAdd] = React.useState(false);
@@ -67,24 +76,46 @@ export const AdminQuestionBankPanel: React.FC = () => {
     setTimeout(() => setMsg(null), 6000);
   };
 
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedSearch(search), 300);
+    return () => window.clearTimeout(timer);
+  }, [search]);
+
   const load = React.useCallback(async () => {
     setLoading(true);
-    const res = await listPlatformQuestions({ exam: filterExam || undefined, limit: 100 }, me);
+    const commonFilters = {
+      exam: filterExam || undefined,
+      subject: filterSubject || undefined,
+      chapter: filterChapter || undefined,
+      topic: filterTopic || undefined,
+      year: filterYear ? Number(filterYear) : undefined,
+      difficulty: filterDifficulty || undefined,
+      search: debouncedSearch.trim() || undefined,
+      limit: pageSize,
+      offset: page * pageSize,
+    };
+    const res = await listPlatformQuestions(
+      { ...commonFilters, authorId: showOnlyMine ? currentUser.id : undefined },
+      me,
+    );
+    // Keep the small badge accurate even while browsing All (the visible page
+    // is intentionally only 25 rows, so counting the page would be wrong).
+    const mineRes = showOnlyMine
+      ? res
+      : await listPlatformQuestions({ ...commonFilters, authorId: currentUser.id, limit: 1, offset: 0 }, me);
     if (res.ok && res.data) {
       setQuestions(res.data.questions);
       setTotal(res.data.total);
+      setMyTotal(mineRes.ok && mineRes.data ? mineRes.data.total : 0);
     } else {
-      // Resilient: if backend returns 0 rows or column missing fallback already handled server side,
-      // but if it still fails, show 0 instead of blocking UI
       const isEmptyError = (res.message || '').toLowerCase().includes('bank load');
       if (!isEmptyError) flash(false, res.message || 'Bank load nahi hua.');
-      else {
-        setQuestions([]);
-        setTotal(0);
-      }
+      setQuestions([]);
+      setTotal(0);
+      setMyTotal(0);
     }
     setLoading(false);
-  }, [filterExam, me]);
+  }, [filterExam, filterSubject, filterChapter, filterTopic, filterYear, filterDifficulty, debouncedSearch, page, showOnlyMine, currentUser.id, me]);
 
   const handlePurgeAll = async () => {
     if (!confirm('Saare questions delete karne hain? Ye action undo nahi hota. OK dabao.')) return;
@@ -153,14 +184,8 @@ export const AdminQuestionBankPanel: React.FC = () => {
     } else flash(false, res.message || 'Withdraw fail hua.');
   };
 
-  const myQuestions = questions.filter(q => q.authorId === currentUser.id);
-  const filteredByMine = showOnlyMine ? myQuestions : questions;
-
-  const visible = filteredByMine.filter((q) => {
-    if (!search.trim()) return true;
-    const hay = `${q.questionText} ${q.chapter} ${q.topic || ''} ${q.subject}`.toLowerCase();
-    return hay.includes(search.trim().toLowerCase());
-  });
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const visible = questions;
 
   return (
     <div className="space-y-4">
@@ -171,8 +196,8 @@ export const AdminQuestionBankPanel: React.FC = () => {
           <b className="text-slate-200">Zero fake data policy:</b> Naye deploy pe bank 0 se start hota hai. Demo seed kabhi Supabase me nahi jata.
           {total > 0 ? (
             <>
-              {' '}Abhi bank me <b className="text-slate-200">{total}</b> questions hain — ye purane test rows hain. Aapke uploads: <b className="text-emerald-300">{myQuestions.length}</b>.
-              {myQuestions.length === 0 && total > 0 && <span className="text-amber-300"> Isliye bina upload ke data dikh raha hai — Purge se zero kar sakte ho.</span>}
+              {' '}Abhi bank me <b className="text-slate-200">{total}</b> questions hain — ye purane test rows hain. Aapke uploads: <b className="text-emerald-300">{myTotal}</b>.
+              {myTotal === 0 && total > 0 && <span className="text-amber-300"> Isliye bina upload ke data dikh raha hai — Purge se zero kar sakte ho.</span>}
             </>
           ) : (
             <span className="text-emerald-300"> Abhi bank khali hai — sahi hai, koi fake data nahi.</span>
@@ -185,7 +210,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
         <div>
           <h3 className="font-bold text-slate-100 text-sm">📚 Question Bank (PYQ + Practice)</h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            Bank me <b className="text-indigo-300">{total}</b> questions hain · Aapke uploads: <b className="text-emerald-300">{myQuestions.length}</b> · fresh deploy = 0.
+            Bank me <b className="text-indigo-300">{total}</b> questions hain · Aapke uploads: <b className="text-emerald-300">{myTotal}</b> · fresh deploy = 0.
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -292,28 +317,35 @@ export const AdminQuestionBankPanel: React.FC = () => {
         </div>
       )}
 
-      {/* Filters */}
-      <div className="flex gap-2 flex-wrap items-center">
-        <div className="relative flex-1 min-w-[180px]">
-          <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Bank me search…" className={`${inputCls} pl-8 text-xs`} />
+      {/* Filters: every field is sent to the server, so search and filters cover the full bank. */}
+      <div className="rounded-xl bg-slate-900/70 border border-slate-800 p-3 space-y-2">
+        <div className="flex gap-2 flex-wrap items-center">
+          <div className="relative flex-1 min-w-[220px]">
+            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} placeholder="Question, subject, chapter ya topic search…" className={`${inputCls} pl-8 text-xs`} />
+          </div>
+          <select value={filterExam} onChange={(e) => { setFilterExam(e.target.value); setPage(0); }} className={`${inputCls} w-auto text-xs`}>
+            <option value="">Sab exams</option>
+            {['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12', 'CBSE Class 11', 'CBSE Class 10', 'SSC CGL', 'UPSC CSE'].map((x) => <option key={x}>{x}</option>)}
+          </select>
+          <select value={filterDifficulty} onChange={(e) => { setFilterDifficulty(e.target.value); setPage(0); }} className={`${inputCls} w-auto text-xs`}>
+            <option value="">All difficulty</option><option>Easy</option><option>Moderate</option><option>Tough</option>
+          </select>
+          <button onClick={() => { setShowOnlyMine(!showOnlyMine); setPage(0); }} className={`px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 border transition ${showOnlyMine ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}`}>
+            <User className="w-3.5 h-3.5" /> {showOnlyMine ? `My Uploads (${myTotal})` : `All (${total})`}
+          </button>
         </div>
-        <select value={filterExam} onChange={(e) => setFilterExam(e.target.value)} className={`${inputCls} w-auto text-xs`}>
-          <option value="">Sab exams</option>
-          {['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12', 'CBSE Class 11', 'CBSE Class 10', 'SSC CGL', 'UPSC CSE'].map((x) => <option key={x}>{x}</option>)}
-        </select>
-        <button
-          onClick={() => setShowOnlyMine(!showOnlyMine)}
-          className={`px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 border transition ${
-            showOnlyMine ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
-          }`}
-        >
-          <User className="w-3.5 h-3.5" /> {showOnlyMine ? `My Uploads (${myQuestions.length})` : `All (${total})`}
-        </button>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+          <input value={filterSubject} onChange={(e) => { setFilterSubject(e.target.value); setPage(0); }} placeholder="Subject" className={`${inputCls} text-xs`} />
+          <input value={filterChapter} onChange={(e) => { setFilterChapter(e.target.value); setPage(0); }} placeholder="Chapter" className={`${inputCls} text-xs`} />
+          <input value={filterTopic} onChange={(e) => { setFilterTopic(e.target.value); setPage(0); }} placeholder="Topic" className={`${inputCls} text-xs`} />
+          <input value={filterYear} onChange={(e) => { setFilterYear(e.target.value.replace(/\D/g, '').slice(0, 4)); setPage(0); }} placeholder="Year" inputMode="numeric" className={`${inputCls} text-xs`} />
+          <button onClick={() => { setFilterExam(''); setFilterSubject(''); setFilterChapter(''); setFilterTopic(''); setFilterYear(''); setFilterDifficulty(''); setSearch(''); setShowOnlyMine(false); setPage(0); }} className="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-700">Clear filters</button>
+        </div>
       </div>
 
       {/* My uploads zero but total >0 banner */}
-      {myQuestions.length === 0 && total > 0 && !showOnlyMine && (
+      {myTotal === 0 && total > 0 && !showOnlyMine && (
         <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 flex gap-2">
           <Info className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
           <p className="text-[11px] text-amber-200">
@@ -378,6 +410,19 @@ export const AdminQuestionBankPanel: React.FC = () => {
               )}
             </div>
           ))}
+        </div>
+      )}
+
+      {total > 0 && (
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-900 border border-slate-800 px-3 py-2">
+          <p className="text-[11px] text-slate-400">
+            {page * pageSize + 1}–{Math.min((page + 1) * pageSize, total)} of {total} questions
+          </p>
+          <div className="flex items-center gap-2">
+            <button disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs disabled:opacity-40">Previous</button>
+            <span className="text-xs text-slate-400">Page {page + 1} / {totalPages}</span>
+            <button disabled={page + 1 >= totalPages} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs disabled:opacity-40">Next</button>
+          </div>
         </div>
       )}
     </div>
