@@ -99,12 +99,29 @@ async function send<T>(
 /* ── Question bank ──────────────────────────────────────────────────────── */
 
 export function listPlatformQuestions(
-  opts: { exam?: string; subject?: string; limit?: number; offset?: number } = {},
+  opts: {
+    exam?: string;
+    subject?: string;
+    chapter?: string;
+    topic?: string;
+    year?: number;
+    difficulty?: string;
+    search?: string;
+    authorId?: string;
+    limit?: number;
+    offset?: number;
+  } = {},
   profile?: Record<string, unknown> | null
 ): Promise<ContentResult<{ total: number; questions: PlatformQuestion[] }>> {
   const params = new URLSearchParams();
   if (opts.exam) params.set('exam', opts.exam);
   if (opts.subject) params.set('subject', opts.subject);
+  if (opts.chapter) params.set('chapter', opts.chapter);
+  if (opts.topic) params.set('topic', opts.topic);
+  if (opts.year) params.set('year', String(opts.year));
+  if (opts.difficulty) params.set('difficulty', opts.difficulty);
+  if (opts.search) params.set('search', opts.search);
+  if (opts.authorId) params.set('authorId', opts.authorId);
   params.set('limit', String(opts.limit ?? 100));
   params.set('offset', String(opts.offset ?? 0));
   return send('GET', `/api/platform-content/questions?${params.toString()}`, undefined, profile);

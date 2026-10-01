@@ -13,6 +13,7 @@
 import React from 'react';
 import { Play, RefreshCw, CheckCircle2, AlertCircle, Search, Info, User } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { Button } from '../ui/Button';
 import {
   listPlatformQuestions,
   publishPlatformTest,
@@ -27,11 +28,22 @@ export const AdminTestComposerPanel: React.FC = () => {
   const me = React.useMemo(() => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }), [currentUser.id, currentUser.email, currentUser.role]);
 
   const [bank, setBank] = React.useState<PlatformQuestion[]>([]);
+  const [total, setTotal] = React.useState(0);
+  const [myTotal, setMyTotal] = React.useState(0);
   const [loading, setLoading] = React.useState(true);
   const [selected, setSelected] = React.useState<Set<string>>(new Set());
   const [qSearch, setQSearch] = React.useState('');
+  const [debouncedSearch, setDebouncedSearch] = React.useState('');
   const [qExam, setQExam] = React.useState('');
+  const [qSubject, setQSubject] = React.useState('');
+  const [qChapter, setQChapter] = React.useState('');
+  const [qTopic, setQTopic] = React.useState('');
+  const [qYear, setQYear] = React.useState('');
+  const [qDifficulty, setQDifficulty] = React.useState('');
   const [showOnlyMine, setShowOnlyMine] = React.useState(false);
+  const [page, setPage] = React.useState(0);
+  const pageSize = 25;
+  const loadRequestRef = React.useRef(0);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
   const [publishing, setPublishing] = React.useState(false);
 
@@ -47,26 +59,50 @@ export const AdminTestComposerPanel: React.FC = () => {
     setTimeout(() => setMsg(null), 6000);
   };
 
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedSearch(qSearch), 300);
+    return () => window.clearTimeout(timer);
+  }, [qSearch]);
+
   const load = React.useCallback(async () => {
+    const requestId = ++loadRequestRef.current;
     setLoading(true);
-    const res = await listPlatformQuestions({ exam: qExam || undefined, limit: 200 }, me);
+    const filters = {
+      exam: qExam || undefined,
+      subject: qSubject || undefined,
+      chapter: qChapter || undefined,
+      topic: qTopic || undefined,
+      year: qYear ? Number(qYear) : undefined,
+      difficulty: qDifficulty || undefined,
+      search: debouncedSearch.trim() || undefined,
+      authorId: showOnlyMine ? currentUser.id : undefined,
+      limit: pageSize,
+      offset: page * pageSize,
+    };
+    const res = await listPlatformQuestions(filters, me);
+    const mineRes = showOnlyMine ? res : await listPlatformQuestions({ ...filters, authorId: currentUser.id, limit: 1, offset: 0 }, me);
+    if (requestId !== loadRequestRef.current) return;
     if (res.ok && res.data) {
-      setBank(res.data.questions);
-    } else {
-      // If bank is truly empty, don't flash error — show empty state (zero-fake policy)
-      const msg = (res.message || '').toLowerCase();
-      if (msg.includes('bank load') || msg.includes('load nahi')) {
-        setBank([]);
-      } else {
-        flash(false, res.message || 'Bank load nahi hua.');
+      const lastPage = Math.max(0, Math.ceil(res.data.total / pageSize) - 1);
+      if (page > lastPage) {
+        setPage(lastPage);
+        setLoading(false);
+        return;
       }
+      setBank(res.data.questions);
+      setTotal(res.data.total);
+      setMyTotal(mineRes.ok && mineRes.data ? mineRes.data.total : 0);
+    } else {
+      const errorText = (res.message || '').toLowerCase();
+      if (!errorText.includes('bank load') && !errorText.includes('load nahi')) flash(false, res.message || 'Bank load nahi hua.');
+      setBank([]);
+      setTotal(0);
+      setMyTotal(0);
     }
     setLoading(false);
-  }, [qExam, me]);
+  }, [qExam, qSubject, qChapter, qTopic, qYear, qDifficulty, debouncedSearch, showOnlyMine, page, currentUser.id, me]);
 
-  React.useEffect(() => {
-    load();
-  }, [load]);
+  React.useEffect(() => { load(); }, [load]);
 
   const toggle = (id: string) =>
     setSelected((s) => {
@@ -100,21 +136,15 @@ export const AdminTestComposerPanel: React.FC = () => {
     } else flash(false, res.message || 'Publish fail hua.');
   };
 
-  const myBank = bank.filter(q => q.authorId === currentUser.id);
-  const filteredBank = showOnlyMine ? myBank : bank;
-
-  const visible = filteredBank.filter((q) => {
-    if (!qSearch.trim()) return true;
-    const hay = `${q.questionText} ${q.chapter} ${q.subject} ${q.topic || ''}`.toLowerCase();
-    return hay.includes(qSearch.trim().toLowerCase());
-  });
+  const visible = bank;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   return (
     <div className="space-y-4">
       <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
         <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
         <div className="text-[11px] text-slate-400 leading-relaxed">
-          <b className="text-slate-200">Zero fake policy:</b> Fresh deploy pe bank 0 hota hai. {bank.length === 0 ? <span className="text-emerald-300">Abhi khali hai — sahi hai.</span> : <>Yahan {bank.length} questions me se {myBank.length} aapke hain. Test banane ke liye kisi bhi question ko select kar sakte ho.</>}
+          <b className="text-slate-200">Zero fake policy:</b> Fresh deploy pe bank 0 hota hai. {total === 0 ? <span className="text-emerald-300">Abhi khali hai — sahi hai.</span> : <>Yahan {total} questions me se {myTotal} aapke hain. Test banane ke liye kisi bhi question ko add kar sakte ho.</>}
         </div>
       </div>
 
@@ -123,7 +153,7 @@ export const AdminTestComposerPanel: React.FC = () => {
         <p className="text-xs text-slate-400 mt-0.5">
           Bank se questions chuno — test sab students ko Test Series me{" "}
           <span className="text-indigo-300 font-semibold">School-Connect Official</span> ke naam se dikhega.
-          <span className="text-[10px] text-slate-500 ml-1">({bank.length} total · {myBank.length} aapke)</span>
+          <span className="text-[10px] text-slate-500 ml-1">({total} total · {myTotal} aapke)</span>
         </p>
       </div>
 
@@ -160,26 +190,36 @@ export const AdminTestComposerPanel: React.FC = () => {
       {/* Question picker */}
       <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-          <h4 className="text-xs font-bold text-slate-300">Bank se questions chuno ({selected.size} selected · {visible.length} visible)</h4>
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
+            <h4 className="text-xs font-bold text-slate-300">Bank se questions add karo ({selected.size} selected · {visible.length} visible)</h4>
+            {visible.length > 0 && <Button size="sm" variant="secondary" onClick={() => setSelected((s) => { const next = new Set(s); const allAdded = visible.every((q) => next.has(q.id)); visible.forEach((q) => allAdded ? next.delete(q.id) : next.add(q.id)); return next; })}>{visible.every((q) => selected.has(q.id)) ? 'Remove visible' : 'Add visible'}</Button>}
+          </div>
+          <div className="flex gap-2 flex-wrap">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input value={qSearch} onChange={(e) => setQSearch(e.target.value)} placeholder="Search…" className={`${inputCls} pl-8 py-1.5 text-xs w-44`} />
+              <input value={qSearch} onChange={(e) => { setQSearch(e.target.value); setPage(0); }} placeholder="Question search…" className={`${inputCls} pl-8 py-1.5 text-xs w-44`} />
             </div>
-            <select value={qExam} onChange={(e) => setQExam(e.target.value)} className={`${inputCls} w-auto py-1.5 text-xs`}>
+            <select value={qExam} onChange={(e) => { setQExam(e.target.value); setPage(0); }} className={`${inputCls} w-auto py-1.5 text-xs`}>
               <option value="">Sab exams</option>
               {['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12', 'CBSE Class 11', 'CBSE Class 10', 'SSC CGL', 'UPSC CSE'].map((x) => <option key={x}>{x}</option>)}
             </select>
-            <button
-              onClick={() => setShowOnlyMine(!showOnlyMine)}
-              className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 border ${showOnlyMine ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300'}`}
-            >
-              <User className="w-3 h-3" /> {showOnlyMine ? `Mine (${myBank.length})` : `All (${bank.length})`}
+            <button onClick={() => { setShowOnlyMine(!showOnlyMine); setPage(0); }} className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 border ${showOnlyMine ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300'}`}>
+              <User className="w-3 h-3" /> {showOnlyMine ? `Mine (${myTotal})` : `All (${total})`}
             </button>
-            <button onClick={load} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
+            <Button size="sm" variant="secondary" onClick={() => { setQExam(''); setQSubject(''); setQChapter(''); setQTopic(''); setQYear(''); setQDifficulty(''); setQSearch(''); setShowOnlyMine(false); setPage(0); }}>Clear filters</Button>
+            <button onClick={load} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white" title="Refresh question bank">
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             </button>
           </div>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2 mb-3">
+          <input value={qSubject} onChange={(e) => { setQSubject(e.target.value); setPage(0); }} placeholder="Subject" className={`${inputCls} text-xs`} />
+          <input value={qChapter} onChange={(e) => { setQChapter(e.target.value); setPage(0); }} placeholder="Chapter" className={`${inputCls} text-xs`} />
+          <input value={qTopic} onChange={(e) => { setQTopic(e.target.value); setPage(0); }} placeholder="Topic" className={`${inputCls} text-xs`} />
+          <input value={qYear} onChange={(e) => { setQYear(e.target.value.replace(/\D/g, '').slice(0, 4)); setPage(0); }} placeholder="Year" inputMode="numeric" className={`${inputCls} text-xs`} />
+          <select value={qDifficulty} onChange={(e) => { setQDifficulty(e.target.value); setPage(0); }} className={`${inputCls} text-xs`}>
+            <option value="">All difficulty</option><option>Easy</option><option>Moderate</option><option>Tough</option>
+          </select>
         </div>
         {loading ? (
           <div className="space-y-2">{[0, 1].map((i) => <div key={i} className="h-12 rounded-xl bg-slate-800/60 animate-pulse" />)}</div>
@@ -197,10 +237,23 @@ export const AdminTestComposerPanel: React.FC = () => {
                   selected.has(q.id) ? 'bg-indigo-500/15 border-indigo-500/60' : 'bg-slate-800/40 border-slate-800 hover:border-slate-600'
                 }`}
               >
-                <p className="text-slate-200 truncate">{q.questionText.slice(0, 110)} {q.authorId === currentUser.id && <span className="text-emerald-400 text-[10px]">(MY)</span>}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-slate-200 truncate">{q.questionText.slice(0, 110)} {q.authorId === currentUser.id && <span className="text-emerald-400 text-[10px]">(MY)</span>}</p>
+                  <span className={`shrink-0 px-2 py-1 rounded-md text-[10px] font-bold ${selected.has(q.id) ? 'bg-emerald-600 text-white' : 'bg-indigo-600/80 text-indigo-50'}`}>{selected.has(q.id) ? '✓ Added' : '+ Add'}</span>
+                </div>
                 <p className="text-[10px] text-slate-500 mt-0.5">{q.examType} · {q.subject} · {q.chapter}{q.year ? ` · ${q.year}` : ''}</p>
               </button>
             ))}
+          </div>
+        )}
+        {total > 0 && (
+          <div className="flex items-center justify-between gap-2 mt-3 pt-2 border-t border-slate-800">
+            <span className="text-[10px] text-slate-500">{page * pageSize + 1}–{Math.min((page + 1) * pageSize, total)} of {total}</span>
+            <div className="flex items-center gap-2">
+              <Button size="sm" variant="secondary" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Previous</Button>
+              <span className="text-[10px] text-slate-500">Page {page + 1} / {totalPages}</span>
+              <Button size="sm" variant="secondary" disabled={page + 1 >= totalPages} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>Next</Button>
+            </div>
           </div>
         )}
       </div>

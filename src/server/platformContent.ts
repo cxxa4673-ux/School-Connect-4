@@ -50,8 +50,14 @@ export function registerPlatformContent(
     if (!uid) return nope(res);
     const db = getDb();
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Question bank backend available nahi hai. Thodi der baad try karein.', 503);
-    const exam = sanitizeString(req.query?.exam, 60);
-    const subject = sanitizeString(req.query?.subject, 60);
+    const exam = sanitizeString(req.query?.exam, 60).trim();
+    const subject = sanitizeString(req.query?.subject, 60).trim();
+    const chapter = sanitizeString(req.query?.chapter, 120).trim();
+    const topic = sanitizeString(req.query?.topic, 120).trim();
+    const difficulty = sanitizeString(req.query?.difficulty, 20).trim();
+    const search = sanitizeString(req.query?.search, 120).trim();
+    const authorId = sanitizeString(req.query?.authorId, 120).trim();
+    const year = Number(req.query?.year) || 0;
     const limit = Math.min(200, Math.max(1, Number(req.query?.limit) || 100));
     const offset = Math.max(0, Number(req.query?.offset) || 0);
 
@@ -67,6 +73,18 @@ export function registerPlatformContent(
       if (withDeletedFilter) q = (q as any).is('deleted_at', null);
       if (exam) q = q.eq('exam_type', exam);
       if (subject) q = q.eq('subject', subject);
+      if (chapter) q = q.ilike('chapter', `%${chapter}%`);
+      if (topic) q = q.ilike('topic', `%${topic}%`);
+      if (difficulty) q = q.eq('difficulty', difficulty);
+      if (year) q = q.eq('year', year);
+      if (authorId) q = q.eq('author_id', authorId);
+      // Search is deliberately applied server-side so it covers the full bank,
+      // not only the current page. Keep the filter value free of PostgREST
+      // expression delimiters before using the OR expression.
+      if (search) {
+        const term = search.replace(/[%,()]/g, ' ').trim();
+        if (term) q = q.or(`question_text.ilike.%${term}%,chapter.ilike.%${term}%,topic.ilike.%${term}%,subject.ilike.%${term}%`);
+      }
       return q;
     };
 
