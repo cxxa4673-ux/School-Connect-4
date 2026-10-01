@@ -327,7 +327,7 @@ export const StudentDashboard: React.FC = () => {
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
-    <div className="space-y-6 max-w-7xl mx-auto pb-10">
+    <div className="space-y-5 max-w-7xl mx-auto pb-10">
       {/* Aaj ka test — the student's next classroom test, top of dashboard */}
       {currentUser.role === 'student' && currentUser.institutionId && (() => {
         const mine = tests.filter(
@@ -427,7 +427,7 @@ export const StudentDashboard: React.FC = () => {
       )}
 
       {/* Top Banner / Student Greeting */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700/80 shadow-lg text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 shadow-sm text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
@@ -554,7 +554,7 @@ export const StudentDashboard: React.FC = () => {
       {/* My people — the role-to-role links a student actually needs.
           Every button here resolves to a real conversation (or says exactly why
           it cannot yet); none of them is decorative. */}
-      <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-md">
+      <div className="p-4 rounded-2xl bg-slate-900/80 shadow-sm">
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2 text-sm font-bold text-white">
             <MessageCircle className="w-4 h-4 text-cyan-400" />
@@ -665,7 +665,7 @@ export const StudentDashboard: React.FC = () => {
         <StaggerItem>
         <AnimatedCard
           onClick={() => setCurrentView('syllabus')}
-          className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md flex flex-col justify-between cursor-pointer hover:border-slate-700"
+          className="p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-semibold text-slate-300">Syllabus Completion</span>
@@ -690,7 +690,7 @@ export const StudentDashboard: React.FC = () => {
         <StaggerItem>
         <AnimatedCard
           onClick={() => setCurrentView('test-series')}
-          className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md flex flex-col justify-between cursor-pointer hover:border-slate-700"
+          className="p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-semibold text-slate-300">Recent CBT Accuracy</span>
@@ -723,7 +723,7 @@ export const StudentDashboard: React.FC = () => {
         <StaggerItem>
         <AnimatedCard
           onClick={() => setCurrentView('daily-goals')}
-          className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md flex flex-col justify-between cursor-pointer hover:border-slate-700"
+          className="p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-semibold text-slate-300">Daily Prep Streak</span>
@@ -757,7 +757,7 @@ export const StudentDashboard: React.FC = () => {
         <StaggerItem>
         <AnimatedCard
           onClick={() => setCurrentView('pyq')}
-          className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md flex flex-col justify-between cursor-pointer hover:border-slate-700"
+          className="p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-semibold text-slate-300">Solved PYQs Bank</span>
@@ -822,7 +822,7 @@ export const StudentDashboard: React.FC = () => {
           <LibraryQuickCard />
 
           {/* Quick PYQ Launcher Box */}
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-blue-400" />
@@ -846,7 +846,7 @@ export const StudentDashboard: React.FC = () => {
                     <AnimatedCard
                       onClick={() => openPyqSubject(card.subj, card.topChapter)}
                       lift={-5}
-                      className="p-3 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 cursor-pointer group"
+                      className="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 shadow-sm cursor-pointer group"
                     >
                       <div className={`flex items-center justify-between text-xs font-semibold ${tone.text}`}>
                         <span>{card.subj}</span>
@@ -864,7 +864,7 @@ export const StudentDashboard: React.FC = () => {
           </div>
 
           {/* Daily Goals Checklist Section */}
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -917,7 +917,7 @@ export const StudentDashboard: React.FC = () => {
                     </div>
                   </div>
 
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400">
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">
                     {goal.category}
                   </span>
                   </Button>
@@ -936,7 +936,7 @@ export const StudentDashboard: React.FC = () => {
           <DailyChallenges />
 
           {/* Syllabus Progress Snapshot */}
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-indigo-400" />
@@ -987,7 +987,7 @@ export const StudentDashboard: React.FC = () => {
           </div>
 
           {/* 7-Day Spaced Repetition Card */}
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
             <div className="flex items-center gap-2 mb-3">
               <Calendar className="w-4 h-4 text-purple-400" />
               <h2 className="text-sm font-bold text-white">
