@@ -4,7 +4,7 @@ import { useApp } from '../../context/AppContext';
 import type { ResourceItem, SubjectName } from '../../types';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { contentUrlFor } from '../../services/storeService';
-import { itemMatchesShelf, LIBRARY_SHELVES, visibleLibraryItems } from '../../lib/libraryScope';
+import { itemMatchesShelf, LIBRARY_SHELVES, visibleLibraryItems, type LibraryShelf } from '../../lib/libraryScope';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { buildAllChapterResources } from '../../lib/chapterContent';
 import { consumeStudyOpen } from '../../lib/studyHandoff';
@@ -14,18 +14,25 @@ import { loadOrders } from '../../services/storeService';
 import { entitledItemIds } from '../../services/storeService';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import {
   BookOpen,
   Search,
   X,
   Sparkles,
+  FileText,
+  Network,
+  GraduationCap,
   ExternalLink,
   Star,
   ArrowRight,
   CheckCircle2,
   Store,
-  SlidersHorizontal,
+  Layers,
+  Sigma,
+  ListChecks,
+  RotateCcw,
 } from 'lucide-react';
 
 /**
@@ -42,8 +49,40 @@ import {
 
 type StudyItem = ResourceItem & { readTime?: string; badgeText?: string };
 
-const filterControlCls =
-  'h-10 w-full appearance-none rounded-xl bg-slate-950/50 px-3 text-xs font-medium text-slate-200 outline-none transition focus:ring-2 focus:ring-blue-500/60';
+const MATERIAL_CARDS: Record<LibraryShelf, { description: string; icon: React.ReactNode }> = {
+  All: {
+    description: 'Har type ka study material',
+    icon: <Layers className="h-4 w-4" aria-hidden="true" />,
+  },
+  Books: {
+    description: 'Books aur courses',
+    icon: <BookOpen className="h-4 w-4" aria-hidden="true" />,
+  },
+  Guides: {
+    description: 'Step-by-step study guides',
+    icon: <GraduationCap className="h-4 w-4" aria-hidden="true" />,
+  },
+  Notes: {
+    description: 'Quick revision notes',
+    icon: <FileText className="h-4 w-4" aria-hidden="true" />,
+  },
+  'Concept Maps': {
+    description: 'Visual concept connections',
+    icon: <Network className="h-4 w-4" aria-hidden="true" />,
+  },
+  'Formula Sheets': {
+    description: 'Formulae and unit checks',
+    icon: <Sigma className="h-4 w-4" aria-hidden="true" />,
+  },
+  Practice: {
+    description: 'Practice sets and tests',
+    icon: <ListChecks className="h-4 w-4" aria-hidden="true" />,
+  },
+  'Revision Papers': {
+    description: 'Final revision papers',
+    icon: <RotateCcw className="h-4 w-4" aria-hidden="true" />,
+  },
+};
 
 const readTimeFor = (item: StudyItem): string => {
   const points = (item.sections || []).reduce((n, s) => n + (s.points?.length || 0), 0);
@@ -188,7 +227,7 @@ export const StudyHub: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto pb-10">
+    <div className="mx-auto max-w-7xl space-y-3 pb-8">
       {/* Focused Study home: one clear purpose, two deliberate actions, then a compact finder. */}
       <header className="rounded-2xl bg-slate-900/70 p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -218,10 +257,11 @@ export const StudyHub: React.FC = () => {
         </div>
       </header>
 
-      {/* One compact control bar replaces the old stack of tabs, shelf chips and subject chips. */}
+      {/* Browse controls: centred mode switch, then material cards and familiar subject chips. */}
       <section className="rounded-2xl bg-slate-900/70 p-3 shadow-sm sm:p-4" aria-label="Study material finder">
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-3">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <span aria-hidden="true" />
             <div aria-label="Study sections" className="flex items-center gap-1 rounded-xl bg-slate-950/40 p-1">
               {(
                 [
@@ -232,12 +272,11 @@ export const StudyHub: React.FC = () => {
                 <Button
                   stateful
                   variant={tab === key ? 'primary' : 'ghost'}
-                  size="sm"
                   type="button"
                   aria-pressed={tab === key}
                   key={key}
                   onClick={() => setTab(key)}
-                  className={`rounded-lg px-3 ${
+                  className={`min-w-32 rounded-lg px-5 ${
                     tab === key
                       ? 'shadow-sm shadow-blue-900/20'
                       : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
@@ -247,15 +286,15 @@ export const StudyHub: React.FC = () => {
                 </Button>
               ))}
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="justify-self-end text-right text-[11px] text-slate-400">
               {tab === 'explore'
                 ? `${visible.length} of ${allItems.length} resources`
-                : 'Saved and purchased material'}
+                : 'Saved material'}
             </p>
           </div>
 
           {tab === 'explore' && (
-            <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_12rem_11rem_auto]">
+            <>
               <label className="relative block">
                 <span className="sr-only">Study material me dhoondo</span>
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
@@ -269,79 +308,84 @@ export const StudyHub: React.FC = () => {
                 />
               </label>
 
-              <label className="relative block">
-                <span className="sr-only">Material type</span>
-                <select
-                  aria-label="Material type"
-                  value={shelf}
-                  onChange={(e) => {
-                    const nextShelf = e.target.value;
-                    setShelf(nextShelf);
-                    if (nextShelf !== 'All') {
-                      recordShelfUse(currentUser?.id, nextShelf);
-                      setUsageTick((n) => n + 1);
-                    }
-                  }}
-                  className={filterControlCls}
-                >
-                  {shelves.map((s) => {
-                    const count = allItems.filter((item) => itemMatchesShelf(item, s)).length;
-                    return (
-                      <option key={s} value={s} data-shelf={s}>
-                        {s === 'All' ? `All material (${count})` : `${s} (${count})`}
-                      </option>
-                    );
-                  })}
-                </select>
-              </label>
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Material type">
+                {shelves.map((s) => {
+                  const selected = shelf === s;
+                  const count = allItems.filter((item) => itemMatchesShelf(item, s)).length;
+                  const material = MATERIAL_CARDS[s];
+                  return (
+                    <Button
+                      stateful
+                      variant={selected ? 'primary' : 'secondary'}
+                      type="button"
+                      data-shelf={s}
+                      aria-pressed={selected}
+                      key={s}
+                      onClick={() => {
+                        setShelf(s);
+                        if (s !== 'All') {
+                          recordShelfUse(currentUser?.id, s);
+                          setUsageTick((n) => n + 1);
+                        }
+                      }}
+                      className="h-full min-h-24 w-full flex-col items-start justify-start rounded-xl p-3 text-left"
+                    >
+                      <span className={selected ? 'text-blue-100' : 'text-blue-400'}>{material.icon}</span>
+                      <span className="mt-2 text-sm font-bold">
+                        {s === 'All' ? 'All material' : s}
+                      </span>
+                      <span className={selected ? 'mt-0.5 text-[11px] text-blue-100/80' : 'mt-0.5 text-[11px] text-slate-400'}>
+                        {material.description} · {count}
+                      </span>
+                    </Button>
+                  );
+                })}
+              </div>
 
-              <label className="relative block">
-                <span className="sr-only">Subject</span>
-                <select
-                  aria-label="Subject"
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value as SubjectName | 'All')}
-                  className={filterControlCls}
-                >
-                  <option value="All">All subjects</option>
-                  {subjects.map((sub) => (
-                    <option key={sub} value={sub}>
+              {subjects.length > 0 && (
+                <div className="flex items-center gap-1.5 overflow-x-auto rounded-lg bg-slate-800/60 p-1 custom-scrollbar" aria-label="Subject filters">
+                  {(['All', ...subjects] as const).map((sub) => (
+                    <Chip
+                      selected={subject === sub}
+                      key={sub}
+                      onClick={() => setSubject(sub as SubjectName | 'All')}
+                      aria-pressed={subject === sub}
+                    >
                       {sub}
-                    </option>
+                    </Chip>
                   ))}
-                </select>
-              </label>
+                </div>
+              )}
 
               {(query || shelf !== 'All' || subject !== 'All') && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  type="button"
-                  onClick={() => {
-                    setQuery('');
-                    setShelf('All');
-                    setSubject('All');
-                  }}
-                  className="self-center text-slate-400 hover:text-slate-100"
-                >
-                  Clear
-                </Button>
+                <div className="flex justify-end">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    type="button"
+                    onClick={() => {
+                      setQuery('');
+                      setShelf('All');
+                      setSubject('All');
+                    }}
+                    className="text-slate-400 hover:text-slate-100"
+                  >
+                    Clear filters
+                  </Button>
+                </div>
               )}
-            </div>
+            </>
           )}
         </div>
       </section>
 
-      <div className="flex flex-wrap items-end justify-between gap-3 pt-1">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-400">
-            {tab === 'explore' ? 'Browse resources' : 'Your collection'}
-          </p>
-          <h2 className="mt-1 text-lg font-bold text-white">
-            {tab === 'explore' ? 'Find the right material and get started.' : 'Continue from where you left off.'}
-          </h2>
-        </div>
-        {tab === 'explore' && <SlidersHorizontal className="h-4 w-4 text-slate-500" aria-hidden="true" />}
+      <div>
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-400">
+          {tab === 'explore' ? 'Browse resources' : 'Your collection'}
+        </p>
+        <h2 className="mt-1 text-lg font-bold text-white">
+          {tab === 'explore' ? 'Find the right material and get started.' : 'Continue from where you left off.'}
+        </h2>
       </div>
 
       {/* ------------------------------------------------------- grid */}

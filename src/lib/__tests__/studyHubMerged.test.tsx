@@ -86,62 +86,62 @@ describe('merged Study page', () => {
     expect(within(dialog).getByText(/Critical angle is defined only/i)).toBeTruthy();
   });
 
-  it('keeps navigation, search and filters inside one compact finder', () => {
+  it('centres the Study switcher and keeps search, material cards and subject chips in one finder', () => {
     const { container } = render(<StudyHub />);
     const explore = screen.getByRole('button', { name: 'Explore' });
     const finder = screen.getByLabelText('Study material finder');
     const search = screen.getByLabelText('Study material me dhoondo');
-    const materialType = screen.getByLabelText('Material type');
-    const subject = screen.getByLabelText('Subject');
+    const materialCards = Array.from(container.querySelectorAll<HTMLButtonElement>('button[data-shelf]'));
+    const biology = screen.getByRole('button', { name: 'Biology' });
 
     expect(finder.contains(explore)).toBe(true);
     expect(finder.contains(search)).toBe(true);
-    expect(finder.contains(materialType)).toBe(true);
-    expect(finder.contains(subject)).toBe(true);
-    // The old page put eight category buttons plus subject buttons in stacked
-    // rows. The redesign keeps those filters as two clear selects instead.
-    expect(container.querySelectorAll('button[data-shelf]')).toHaveLength(0);
+    expect(materialCards).toHaveLength(8);
+    expect(finder.contains(biology)).toBe(true);
+    // Both tabs deliberately get the same wider geometry and sit in their own
+    // centred selector, rather than looking like two tiny filter chips.
+    expect(explore.className).toContain('min-w-32');
+    expect(screen.getByRole('button', { name: /Meri Study/ }).className).toContain('min-w-32');
   });
 
-  it('remembers the most-used material type without returning a row of filter buttons', () => {
+  it('remembers the most-used material card while keeping All first', () => {
     localStorage.clear();
-    const { unmount } = render(<StudyHub />);
-    const materialType = screen.getByLabelText('Material type') as HTMLSelectElement;
-    const optionValues = () => Array.from(materialType.options).map((option) => option.value);
+    const { container, unmount } = render(<StudyHub />);
+    const materialOrder = () =>
+      Array.from(container.querySelectorAll('button[data-shelf]')).map((button) =>
+        button.getAttribute('data-shelf'),
+      );
 
-    expect(optionValues().slice(0, 3)).toEqual(['All', 'Books', 'Guides']);
+    expect(materialOrder().slice(0, 3)).toEqual(['All', 'Books', 'Guides']);
 
-    fireEvent.change(materialType, { target: { value: 'Revision Papers' } });
-    fireEvent.change(materialType, { target: { value: 'Notes' } });
-    fireEvent.change(materialType, { target: { value: 'Revision Papers' } });
-    fireEvent.change(materialType, { target: { value: 'Revision Papers' } });
-    expect(optionValues().slice(0, 3)).toEqual(['All', 'Revision Papers', 'Notes']);
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Notes/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    expect(materialOrder().slice(0, 3)).toEqual(['All', 'Revision Papers', 'Notes']);
 
     unmount();
-    render(<StudyHub />);
-    const remembered = screen.getByLabelText('Material type') as HTMLSelectElement;
-    expect(Array.from(remembered.options).map((option) => option.value).slice(0, 3)).toEqual([
-      'All',
-      'Revision Papers',
-      'Notes',
-    ]);
+    const again = render(<StudyHub />);
+    expect(
+      Array.from(again.container.querySelectorAll('button[data-shelf]'))
+        .map((button) => button.getAttribute('data-shelf'))
+        .slice(0, 3),
+    ).toEqual(['All', 'Revision Papers', 'Notes']);
   });
 
-  it('material type and subject filters still work', () => {
+  it('material cards and familiar subject chips still filter the library', () => {
     render(<StudyHub />);
-    const materialType = screen.getByLabelText('Material type');
-    const subject = screen.getByLabelText('Subject');
 
-    fireEvent.change(materialType, { target: { value: 'Concept Maps' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Concept Maps/ }));
     expect(screen.getByText('Organic Chemistry Functional-Group Concept Map')).toBeTruthy();
     expect(screen.getByText('Human Physiology Systems Concept Map')).toBeTruthy();
     expect(screen.queryByText('Ray Optics: NCERT-to-JEE Study Guide')).toBeNull();
 
-    fireEvent.change(materialType, { target: { value: 'Guides' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Guides/ }));
     expect(screen.getByText('Ray Optics: NCERT-to-JEE Study Guide')).toBeTruthy();
 
-    fireEvent.change(materialType, { target: { value: 'Notes' } });
-    fireEvent.change(subject, { target: { value: 'Biology' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Notes/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Biology' }));
     expect(screen.getByText('Molecular Basis of Inheritance — NCERT Notes')).toBeTruthy();
     expect(screen.queryByText('Electrostatics Core Notes and Formula Links')).toBeNull();
   });
@@ -274,7 +274,7 @@ describe('Library aur Book Store se live link', () => {
     render(<StudyHub />);
     expect(screen.getByText('Teacher ka Notes: Thermodynamics')).toBeTruthy();
 
-    fireEvent.change(screen.getByLabelText('Material type'), { target: { value: 'Notes' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Notes/ }));
     expect(screen.getByText('Teacher ka Notes: Thermodynamics')).toBeTruthy();
   });
 
