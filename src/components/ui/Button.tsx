@@ -70,6 +70,17 @@ const BASE_CLASSES =
   'whitespace-nowrap transition-colors select-none disabled:opacity-50 disabled:pointer-events-none hover:z-10';
 
 /**
+ * A glyph cell supplies its own deliberate geometry, palette and hit target
+ * (a circular launcher, call disc, emoji cell, etc.). It still gets the same
+ * semantic button behaviour, but never inherits the rectangular default's
+ * radius or padding — otherwise `rounded-md` wins in Tailwind's stylesheet and
+ * turns a requested circle back into a box.
+ */
+const GLYPH_BASE_CLASSES =
+  'relative inline-flex items-center justify-center font-semibold leading-snug ' +
+  'whitespace-nowrap transition-colors select-none disabled:opacity-50 disabled:pointer-events-none hover:z-10';
+
+/**
  * Legacy views used to pass complete hand-written button recipes through
  * `className` (background, border, padding, radius, type and hover colour).
  * Once those views render the shared Button, allowing those tokens through
@@ -124,6 +135,11 @@ export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {
    */
   stateful?: boolean;
   /**
+   * Marks a deliberately shaped, icon-only glyph cell. It preserves that
+   * control's circular/icon visual recipe while retaining Button semantics.
+   */
+  'data-glyph-cell'?: string;
+  /**
    * LAYOUT ONLY (margins, widths, grid/flex placement, `flex-col`). Never pass
    * colour, radius, padding or type-size utilities here — that is exactly the
    * drift this component exists to remove.
@@ -148,17 +164,22 @@ export const Button: React.FC<ButtonProps> = ({
   const isDisabled = disabled || loading;
   const resolvedVariant = inferLegacyVariant(variant, className);
   // Stateful answer/tab/palette controls deliberately own a fill that conveys
-  // state. They opt out of class filtering while retaining the shared Button's
-  // semantic, focus and motion behaviour.
-  const layoutClassName = stateful ? className : layoutOnlyClassName(className);
+  // state. Glyph cells are the other intentional exception: these are compact,
+  // icon-only controls (for example, the circular AI mentor launcher) whose
+  // shape itself communicates their purpose. Both retain the shared Button's
+  // semantic, focus and motion behaviour; only their deliberately bespoke
+  // visual recipe is left intact.
+  const isGlyphCell = Boolean(rest['data-glyph-cell']);
+  const layoutClassName =
+    stateful || isGlyphCell ? className : layoutOnlyClassName(className);
 
   return (
     <motion.button
       type="button"
       className={[
-        BASE_CLASSES,
-        VARIANT_CLASSES[resolvedVariant],
-        SIZE_CLASSES[size],
+        isGlyphCell ? GLYPH_BASE_CLASSES : BASE_CLASSES,
+        isGlyphCell ? '' : VARIANT_CLASSES[resolvedVariant],
+        isGlyphCell ? '' : SIZE_CLASSES[size],
         fullWidth ? 'w-full' : '',
         align === 'left' ? 'justify-start text-left' : '',
         wrap ? 'whitespace-normal break-words' : '',
