@@ -10,6 +10,7 @@ import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { exportTestResults } from '../../utils/pdfExport';
 import { RichText } from '../../utils/mathRenderer';
 import { requestRevisionOpen } from '../../lib/studyHandoff';
+import { Button } from '../ui/Button';
 
 export const TestResultView: React.FC = () => {
   const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, viewAttemptResult, triggerAIQuickPrompt, openChatWithTeacher, openDirectChat, currentUser } = useApp();
@@ -46,12 +47,12 @@ export const TestResultView: React.FC = () => {
     return (
       <div className="p-8 text-center space-y-4 max-w-md mx-auto">
         <h2 className="text-lg font-bold text-white">No Test Results Found</h2>
-        <button
+        <Button variant="ghost"
           onClick={() => setCurrentView(isParentViewer ? 'parent-mirror' : 'test-series')}
           className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
         >
           {isParentViewer ? 'Back to Dashboard' : 'Take a CBT Mock Test'}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -71,7 +72,7 @@ export const TestResultView: React.FC = () => {
         </div>
         <div className="space-y-2.5">
           {testAttempts.map((att) => (
-            <button
+            <Button variant="ghost"
               key={att.id}
               onClick={() => viewAttemptResult(att)}
               className="w-full text-left p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500/60 transition flex items-center justify-between gap-3"
@@ -88,7 +89,7 @@ export const TestResultView: React.FC = () => {
                 </span>
                 <span className="block text-[11px] font-bold text-emerald-400">{att.accuracy}%</span>
               </span>
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -156,7 +157,7 @@ export const TestResultView: React.FC = () => {
       {doubtErr && (
         <div className="mb-3 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs flex items-start justify-between gap-3">
           <span>{doubtErr}</span>
-          <button onClick={() => setDoubtErr(null)} className="text-rose-300 hover:text-white font-bold shrink-0">Dismiss</button>
+          <Button variant="ghost" onClick={() => setDoubtErr(null)} className="text-rose-300 hover:text-white font-bold shrink-0">Dismiss</Button>
         </div>
       )}
       {latestAttempt.isSample && (
@@ -187,16 +188,16 @@ export const TestResultView: React.FC = () => {
 
           <div className="flex items-center gap-3">
             {testConfig && !isParentViewer && (
-              <button
+              <Button variant="ghost"
                 onClick={() => startCBTTest(testConfig)}
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Retake Test</span>
-              </button>
+              </Button>
             )}
             {/* Share result on WhatsApp */}
-            <button
+            <Button variant="ghost"
               onClick={() =>
                 shareToWhatsApp({
                   type: 'test_result',
@@ -215,22 +216,22 @@ export const TestResultView: React.FC = () => {
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Share</span>
-            </button>
+            </Button>
             {/* Download PDF scorecard */}
-            <button
+            <Button variant="ghost"
               onClick={() => exportTestResults(latestAttempt, latestAttempt.userName || currentUser?.name || 'Student')}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>PDF</span>
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               onClick={() => setCurrentView(isParentViewer ? 'parent-mirror' : 'test-series')}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition"
             >
               <span>{isParentViewer ? 'Back to Dashboard' : 'Back to Tests'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -289,14 +290,14 @@ export const TestResultView: React.FC = () => {
             <p className="mt-1 text-xs text-slate-300">{insights.summary}</p>
           </div>
           {!isParentViewer && targetedPractice && (
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={launchTargetedPractice}
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-md"
             >
               <Play className="w-4 h-4 fill-current" />
               Start Targeted Practice ({targetedPractice.questions.length} Q{targetedPractice.questions.length === 1 ? '' : 's'})
-            </button>
+            </Button>
           )}
         </div>
         <div className="grid sm:grid-cols-3 gap-3 text-xs">
@@ -391,16 +392,16 @@ export const TestResultView: React.FC = () => {
           {/* Quick AI Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 pt-2">
             {!isParentViewer && targetedPractice && (
-              <button
+              <Button variant="ghost"
                 onClick={launchTargetedPractice}
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Start Targeted Practice on Mistakes</span>
-              </button>
+              </Button>
             )}
             {!isParentViewer && !latestAttempt.isSample && (
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => {
                   requestRevisionOpen({ tab: 'weak', autoBuild: true });
@@ -412,14 +413,14 @@ export const TestResultView: React.FC = () => {
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Build Weak-Topic AI Pack</span>
-              </button>
+              </Button>
             )}
-            <button
+            <Button variant="ghost"
               onClick={() => triggerAIQuickPrompt(`Give me a 1-page formula and trick revision sheet for ${latestAttempt.aiAnalysis?.weakTopics?.[0] || 'the topics I missed in this test'}`)}
               className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition"
             >
               Get Formula Sheet for Weak Topics
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -633,17 +634,17 @@ export const TestResultView: React.FC = () => {
 
                 {/* Action footer */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
-                  <button
+                  <Button variant="ghost"
                     onClick={() => toggleSolution(q.id)}
                     className="text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>{isExp ? 'Hide Step-by-Step Solution' : 'View Step-by-Step Solution'}</span>
-                  </button>
+                  </Button>
 
                   <div className="flex items-center gap-3">
                     {isParentViewer ? (
-                      <button
+                      <Button variant="ghost"
                         onClick={async () => {
                           setDoubtErr(null);
                           const code = (latestAttempt.userSchoolConnectId || '').trim();
@@ -662,9 +663,9 @@ export const TestResultView: React.FC = () => {
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>Discuss with Child</span>
-                      </button>
+                      </Button>
                     ) : (
-                      <button
+                      <Button variant="ghost"
                         onClick={async () => {
                           setDoubtErr('');
                           const res = await openChatWithTeacher(
@@ -678,16 +679,16 @@ export const TestResultView: React.FC = () => {
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>Ask Faculty Doubt</span>
-                      </button>
+                      </Button>
                     )}
 
-                    <button
+                    <Button variant="ghost"
                       onClick={() => triggerAIQuickPrompt(`Explain the solution and intuition for this question: "${q.questionText}"`)}
                       className="text-purple-400 hover:text-purple-300 font-semibold flex items-center gap-1"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>AI Tutor</span>
-                    </button>
+                    </Button>
                   </div>
                 </div>
 

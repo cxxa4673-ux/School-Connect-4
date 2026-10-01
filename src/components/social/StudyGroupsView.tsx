@@ -18,6 +18,7 @@ import {
   ClipboardList,
   Sparkles,
 } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 /**
  * Study Groups — create, join by code, announce, and chat.
@@ -87,13 +88,13 @@ export const StudyGroupsView: React.FC = () => {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <button className={btnGhost} onClick={() => setTab(tab === 'mine' ? 'browse' : 'mine')}>
+          <Button variant="ghost" className={btnGhost} onClick={() => setTab(tab === 'mine' ? 'browse' : 'mine')}>
             <Users className="w-3.5 h-3.5" />
             {tab === 'mine' ? 'Browse public' : 'My groups'}
-          </button>
-          <button className={btnPrimary} onClick={() => setIsCreating((v) => !v)}>
+          </Button>
+          <Button variant="ghost" className={btnPrimary} onClick={() => setIsCreating((v) => !v)}>
             <Plus className="w-4 h-4" /> New group
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -136,8 +137,8 @@ export const StudyGroupsView: React.FC = () => {
             Private — join only with the code
           </label>
           <div className="flex justify-end gap-2">
-            <button className={btnGhost} onClick={() => setIsCreating(false)}>Cancel</button>
-            <button
+            <Button variant="ghost" className={btnGhost} onClick={() => setIsCreating(false)}>Cancel</Button>
+            <Button variant="ghost"
               className={btnPrimary}
               onClick={() => {
                 if (!draft.name.trim()) {
@@ -156,7 +157,7 @@ export const StudyGroupsView: React.FC = () => {
               }}
             >
               Create group
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -201,7 +202,7 @@ export const StudyGroupsView: React.FC = () => {
                         {g.description && <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">{g.description}</p>}
                         <p className="text-[10px] text-slate-500 mt-1">
                           {g.members.length} member{g.members.length === 1 ? '' : 's'} • created {timeAgo(g.createdAt)} • code{' '}
-                          <button
+                          <Button variant="ghost"
                             className="font-mono text-cyan-300 hover:underline"
                             onClick={async () => {
                               const ok = await copyText(g.joinCode);
@@ -209,7 +210,7 @@ export const StudyGroupsView: React.FC = () => {
                             }}
                           >
                             {g.joinCode} <Copy className="inline w-2.5 h-2.5" />
-                          </button>
+                          </Button>
                         </p>
                       </div>
                     </div>
@@ -252,7 +253,7 @@ export const StudyGroupsView: React.FC = () => {
                           }
                         }}
                       />
-                      <button
+                      <Button variant="ghost"
                         className={btnGhost}
                         onClick={() => {
                           if (!(announce[g.id] || '').trim()) {
@@ -265,12 +266,12 @@ export const StudyGroupsView: React.FC = () => {
                         }}
                       >
                         <Megaphone className="w-3.5 h-3.5" /> Post
-                      </button>
+                      </Button>
                     </div>
                   )}
 
                   <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
-                    <button
+                    <Button variant="ghost"
                       className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg px-3 py-2 text-[11px] font-bold transition"
                       onClick={() => {
                         if (!isMember) {
@@ -282,20 +283,20 @@ export const StudyGroupsView: React.FC = () => {
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       {g.channel ? `Open chat (${(g.channel.unreadCount || 0) > 0 ? `${g.channel.unreadCount} new` : 'live'})` : 'Create chat channel'}
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost"
                       className={btnGhost}
                       onClick={() => triggerAIQuickPrompt(`Make a 7-day group study plan for "${g.name}" (${g.subject}) with one 45-minute block a day and a Sunday test.`)}
                     >
                       <Sparkles className="w-3.5 h-3.5" /> AI plan
-                    </button>
+                    </Button>
                     {isMember && !isOwner && (
-                      <button className={btnGhost} onClick={() => { leaveGroup(g.id); say('ok', `Left “${g.name}”.`); }}>
+                      <Button variant="ghost" className={btnGhost} onClick={() => { leaveGroup(g.id); say('ok', `Left “${g.name}”.`); }}>
                         <LogOut className="w-3.5 h-3.5" /> Leave
-                      </button>
+                      </Button>
                     )}
                     {isOwner && (
-                      <button
+                      <Button variant="ghost"
                         className="inline-flex items-center gap-1.5 text-rose-300 hover:text-white hover:bg-rose-600 border border-rose-500/40 rounded-lg px-3 py-2 text-[11px] font-bold transition ml-auto"
                         onClick={() => {
                           if (window.confirm(`Delete “${g.name}”? Members will lose access and the chat channel stays in history.`)) {
@@ -305,12 +306,12 @@ export const StudyGroupsView: React.FC = () => {
                         }}
                       >
                         <Trash2 className="w-3.5 h-3.5" /> Delete
-                      </button>
+                      </Button>
                     )}
                     {!isMember && (
-                      <button className="inline-flex items-center gap-1.5 ml-auto bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-2 text-[11px] font-bold transition" onClick={async () => { const r = await joinGroupByCode(g.joinCode); say(r.ok ? 'ok' : 'err', r.message); }}>
+                      <Button variant="ghost" className="inline-flex items-center gap-1.5 ml-auto bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-2 text-[11px] font-bold transition" onClick={async () => { const r = await joinGroupByCode(g.joinCode); say(r.ok ? 'ok' : 'err', r.message); }}>
                         <Plus className="w-3.5 h-3.5" /> Join group
-                      </button>
+                      </Button>
                     )}
                   </div>
                 </div>
@@ -340,7 +341,7 @@ export const StudyGroupsView: React.FC = () => {
                   }
                 }}
               />
-              <button
+              <Button variant="ghost"
                 className={btnPrimary}
                 onClick={async () => {
                   const r = await joinGroupByCode(joinCode);
@@ -349,7 +350,7 @@ export const StudyGroupsView: React.FC = () => {
                 }}
               >
                 Join
-              </button>
+              </Button>
             </div>
           </div>
 

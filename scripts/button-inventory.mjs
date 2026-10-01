@@ -1,5 +1,5 @@
 /**
- * Raw-`<button>` inventory + ratchet.
+ * Frontend button inventory + ratchet.
  *
  * Why this exists
  * ---------------
@@ -15,6 +15,12 @@
  *
  *   node scripts/button-inventory.mjs --write
  *
+ * The raw-button ratchet is complemented by a direct-control guard: production
+ * screens may not mount `motion.button` or the legacy `AnimatedButton` wrapper
+ * directly. The only allowed hosts are the three shared primitives themselves
+ * (`Button`, `Chip`, and the transitional `AnimatedButton` implementation).
+ * This prevents a future screen from bypassing the closed button vocabulary.
+ *
  * The scan uses the TypeScript compiler's own JSX parser rather than a regex: a
  * regex desyncs on an attribute containing `=>`, a template literal or a regex
  * (a `<button>` in this repo has all three), and a desynced scan silently
@@ -29,6 +35,11 @@ const ts = require('typescript');
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
 export const BUDGET_FILE = path.join(ROOT, 'scripts', 'button-budget.json');
+const SHARED_BUTTON_HOSTS = new Set([
+  'src/components/ui/Button.tsx',
+  'src/components/ui/Chip.tsx',
+  'src/components/ui/animations.tsx',
+]);
 
 /** Every non-test .tsx file under src/. */
 export function walk(dir, out = []) {
@@ -71,6 +82,50 @@ export function countRawButtons(absPath) {
   return rawButtons(absPath).map((b) => b.line);
 }
 
+/**
+ * Production controls that bypass the shared Button/Chip vocabulary. The three
+ * shared hosts are the only place a real `motion.button` may be implemented.
+ */
+export function directButtonControls(absPath) {
+  const relative = path.relative(ROOT, absPath).split(path.sep).join('/');
+  if (SHARED_BUTTON_HOSTS.has(relative)) return [];
+
+  const source = readFileSync(absPath, 'utf8');
+  const file = ts.createSourceFile(absPath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const out = [];
+  const visit = (node) => {
+    if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const opening = node.openingElement ?? node;
+      const name = opening.tagName;
+      const isNative = ts.isIdentifier(name) && name.text === 'button';
+      const isAnimated = ts.isIdentifier(name) && name.text === 'AnimatedButton';
+      const isMotionButton =
+        ts.isPropertyAccessExpression(name) &&
+        ts.isIdentifier(name.expression) &&
+        name.expression.text === 'motion' &&
+        name.name.text === 'button';
+      if (isNative || isAnimated || isMotionButton) {
+        out.push({
+          line: file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1,
+          control: isNative ? 'button' : isAnimated ? 'AnimatedButton' : 'motion.button',
+        });
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return out;
+}
+
+export function directControlInventory() {
+  return walk(path.join(ROOT, 'src')).flatMap((absPath) =>
+    directButtonControls(absPath).map((control) => ({
+      file: path.relative(ROOT, absPath).split(path.sep).join('/'),
+      ...control,
+    })),
+  );
+}
+
 /** { 'src/components/x.tsx': count } for the whole tree. */
 export function inventory() {
   const out = {};
@@ -103,9 +158,16 @@ if (process.argv[1] && process.argv[1].endsWith('button-inventory.mjs')) {
   }
   if (args.includes('--check')) {
     const grew = regressions(current);
-    if (grew.length) {
-      console.error('Raw <button> count grew — use the shared Button/Chip vocabulary instead:');
-      for (const r of grew) console.error(`  ${r.file}: ${r.was} -> ${r.now}`);
+    const direct = directControlInventory();
+    if (grew.length || direct.length) {
+      if (grew.length) {
+        console.error('Raw <button> count grew — use the shared Button/Chip vocabulary instead:');
+        for (const r of grew) console.error(`  ${r.file}: ${r.was} -> ${r.now}`);
+      }
+      if (direct.length) {
+        console.error('Direct button controls found outside shared primitives:');
+        for (const control of direct) console.error(`  ${control.file}:${control.line}  <${control.control}>`);
+      }
       process.exit(1);
     }
     const budget = readBudget();
@@ -113,6 +175,7 @@ if (process.argv[1] && process.argv[1].endsWith('button-inventory.mjs')) {
       .filter(([file, was]) => (current[file] ?? 0) < was)
       .map(([file, was]) => `${file}: ${was} -> ${current[file] ?? 0}`);
     console.log(`raw <button> inventory: ${Object.keys(current).length} files, ${total} tags — no file grew`);
+    console.log('direct non-primitive control inventory: 0 controls');
     if (improved.length) {
       console.log(`under budget in ${improved.length} file(s) (run --write to lock the progress in):`);
       for (const line of improved.slice(0, 8)) console.log(`  ${line}`);

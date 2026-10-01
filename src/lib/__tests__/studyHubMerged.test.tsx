@@ -86,57 +86,50 @@ describe('merged Study page', () => {
     expect(within(dialog).getByText(/Critical angle is defined only/i)).toBeTruthy();
   });
 
-  it('tabs left-aligned, aur search un filters ke saath ek hi group me (audit #11)', () => {
+  it('centres the Study switcher and keeps search, material cards and subject chips in one finder', () => {
     const { container } = render(<StudyHub />);
     const explore = screen.getByRole('button', { name: 'Explore' });
-    const tabsRow = explore.parentElement as HTMLElement;
-    const search = container.querySelector('input[aria-label="Study material me dhoondo"]')!;
-    const firstShelf = container.querySelector('button[data-shelf]')!;
+    const finder = screen.getByLabelText('Study material finder');
+    const search = screen.getByLabelText('Study material me dhoondo');
+    const materialCards = Array.from(container.querySelectorAll<HTMLButtonElement>('button[data-shelf]'));
+    const biology = screen.getByRole('button', { name: 'Biology' });
 
-    // Tabs apne hi row me, left se shuru — pehle ye centred grid me the aur
-    // search ko panel ke doosre kinare par dhakel dete the.
-    expect(tabsRow.className).toContain('self-start');
-    expect(tabsRow.className).not.toContain('mx-auto');
-
-    // Search aur category shelves EK group hain: "kis shelf me" + "kya dhoondo"
-    // ek hi decision hai, isliye dono ek wrapper ke andar rehte hain.
-    const group = search.closest('div.flex') as HTMLElement;
-    expect(group).toBeTruthy();
-    expect(group.className).toContain('lg:flex-row');
-    expect(group.contains(firstShelf)).toBe(true);
+    expect(finder.contains(explore)).toBe(true);
+    expect(finder.contains(search)).toBe(true);
+    expect(materialCards).toHaveLength(8);
+    expect(finder.contains(biology)).toBe(true);
+    // Both tabs deliberately get the same wider geometry and sit in their own
+    // centred selector, rather than looking like two tiny filter chips.
+    expect(explore.className).toContain('min-w-32');
+    expect(screen.getByRole('button', { name: /Meri Study/ }).className).toContain('min-w-32');
   });
 
-  it('jo shelf zyada use hui wo `All` ke turant baad dikhti hai', () => {
+  it('remembers the most-used material card while keeping All first', () => {
     localStorage.clear();
-    const { container } = render(<StudyHub />);
-    const row = container.querySelector('.custom-scrollbar')!;
-    const order = () =>
-      Array.from(row.querySelectorAll('button[data-shelf]')).map((b) =>
-        b.getAttribute('data-shelf'),
+    const { container, unmount } = render(<StudyHub />);
+    const materialOrder = () =>
+      Array.from(container.querySelectorAll('button[data-shelf]')).map((button) =>
+        button.getAttribute('data-shelf'),
       );
 
-    // Shuruaat me default (canonical) order.
-    expect(order().slice(0, 3)).toEqual(['All', 'Books', 'Guides']);
+    expect(materialOrder().slice(0, 3)).toEqual(['All', 'Books', 'Guides']);
 
-    // 3 tap Revision Papers par, 1 tap Notes par -> yaaddasht ban gayi.
-    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
-    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
     fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
     fireEvent.click(screen.getByRole('button', { name: /^Notes/ }));
-    expect(order().slice(0, 3)).toEqual(['All', 'Revision Papers', 'Notes']);
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Revision Papers/ }));
+    expect(materialOrder().slice(0, 3)).toEqual(['All', 'Revision Papers', 'Notes']);
 
-    // Dobara mount (naya page open) par bhi wahi order — yaaddasht rehti hai.
-    cleanup();
+    unmount();
     const again = render(<StudyHub />);
-    const rowAgain = again.container.querySelector('.custom-scrollbar')!;
     expect(
-      Array.from(rowAgain.querySelectorAll('button[data-shelf]')).map((b) =>
-        b.getAttribute('data-shelf'),
-      ).slice(0, 3),
+      Array.from(again.container.querySelectorAll('button[data-shelf]'))
+        .map((button) => button.getAttribute('data-shelf'))
+        .slice(0, 3),
     ).toEqual(['All', 'Revision Papers', 'Notes']);
   });
 
-  it('shelves aur subject filter chalte hain (Concept Maps → Guides → Notes + Biology)', () => {
+  it('material cards and familiar subject chips still filter the library', () => {
     render(<StudyHub />);
 
     fireEvent.click(screen.getByRole('button', { name: /^Concept Maps/ }));

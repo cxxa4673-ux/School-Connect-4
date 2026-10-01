@@ -8,6 +8,7 @@ import { usePyqIndex } from './usePyqIndex';
 import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
 import type { SubjectName } from '../../types';
+import { Button } from '../ui/Button';
 
 interface FormulaBrowserProps {
   focusKnowledgeId?: string | null;
@@ -126,9 +127,9 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
                     <div className="text-slate-200"><span className="font-semibold">{f.name}:</span> <span className="font-mono text-cyan-200">{f.expr}</span></div>
                     <div className="text-[11px] text-slate-400 mt-0.5">{f.note}</div>
                   </div>
-                  <button type="button" onClick={() => { setSelectedId(k.id); setQuery(''); }} className={`text-[11px] font-semibold ${SUBJECT_TONE[k.subject]} hover:underline whitespace-nowrap`}>
+                  <Button variant="ghost" type="button" onClick={() => { setSelectedId(k.id); setQuery(''); }} className={`text-[11px] font-semibold ${SUBJECT_TONE[k.subject]} hover:underline whitespace-nowrap`} stateful>
                     {k.chapter} <ChevronRight className="w-3 h-3 inline" />
-                  </button>
+                  </Button>
                 </li>
               );
             })}
@@ -144,16 +145,15 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
               <ul className="space-y-0.5">
                 {list.map((k) => (
                   <li key={k.id}>
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => setSelectedId(k.id)}
                       className={`w-full text-left px-2 py-1.5 rounded-lg text-xs transition flex items-center justify-between gap-2 ${
                         selectedId === k.id ? 'bg-cyan-600/20 text-cyan-100 border border-cyan-500/40' : 'text-slate-300 hover:bg-slate-800 border border-transparent'
-                      }`}
-                    >
+                      }`} stateful>
                       <span className="truncate">{k.chapter}</span>
                       <span className="text-[10px] font-mono text-slate-500 shrink-0">{k.formulas.length}</span>
-                    </button>
+                    </Button>
                   </li>
                 ))}
               </ul>
@@ -172,20 +172,20 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
                 <p className="text-xs text-slate-400 mt-1 leading-relaxed">{selected.summary}</p>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => addFormulaCards(selected)}
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold"
                 >
                   <Brain className="w-3 h-3" /> Add as flashcards
-                </button>
-                <button
+                </Button>
+                <Button variant="ghost"
                   type="button"
                   onClick={() => onOpenDeck(selected.id)}
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold"
                 >
                   <Brain className="w-3 h-3 text-cyan-300" /> Chapter deck
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -218,27 +218,27 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
 
             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800 text-[11px]">
               <span className="text-slate-500">Go deeper:</span>
-              <button type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'guide' }); setCurrentView('study'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+              <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'guide' }); setCurrentView('study'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
                 <BookOpen className="w-3.5 h-3.5 text-emerald-300" /> Study guide
-              </button>
-              <button type="button" onClick={() => (onOpenNotes ? onOpenNotes(selected.id) : (requestStudyOpen({ knowledgeId: selected.id, kind: 'notes' }), setCurrentView('study')))} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+              </Button>
+              <Button variant="ghost" type="button" onClick={() => (onOpenNotes ? onOpenNotes(selected.id) : (requestStudyOpen({ knowledgeId: selected.id, kind: 'notes' }), setCurrentView('study')))} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Short notes
-              </button>
-              <button type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+              </Button>
+              <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
                 <Network className="w-3.5 h-3.5 text-purple-300" /> Mind map
-              </button>
+              </Button>
               {(pyqIndex.get(selected.id)?.count || 0) > 0 && (
-                <button type="button" onClick={() => { requestPyqOpen({ subject: selected.subject, chapter: pyqIndex.get(selected.id)?.bankChapters[0] }); setCurrentView('pyq'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+                <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: selected.subject, chapter: pyqIndex.get(selected.id)?.bankChapters[0] }); setCurrentView('pyq'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
                   <Target className="w-3.5 h-3.5 text-rose-300" /> Solve {pyqIndex.get(selected.id)?.count} PYQs
-                </button>
+                </Button>
               )}
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => triggerAIQuickPrompt(`Extend this ${currentExam} formula sheet for "${selected.chapter}" (${selected.subject}). Base list: ${selected.formulas.map((f) => `${f.name}: ${f.expr}`).join('; ')}. Add the derived/special-case relations I am missing, one memory trick per formula, and the units/sign conventions students confuse.`)}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold"
               >
                 <Sparkles className="w-3.5 h-3.5 text-cyan-300" /> Ask AI to extend
-              </button>
+              </Button>
             </div>
           </section>
         ) : (

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { ArrowLeft, ShieldCheck, FileText } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 interface LegalProps {
   kind: 'terms' | 'privacy';
@@ -78,12 +79,12 @@ export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-10">
-      <button
+      <Button variant="ghost"
         onClick={back}
         className="flex items-center gap-2 text-xs text-slate-400 hover:text-white transition"
       >
         <ArrowLeft className="w-4 h-4" /> {isAuthenticated ? 'Back to dashboard' : 'Back to sign in'}
-      </button>
+      </Button>
 
       <div className="flex items-center gap-3">
         <div className="w-11 h-11 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center">

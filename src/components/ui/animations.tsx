@@ -70,8 +70,8 @@ interface AnimatedButtonProps extends HTMLMotionProps<'button'> {
 export const AnimatedButton: React.FC<AnimatedButtonProps> = ({ children, className, ...rest }) => (
   <motion.button
     className={className}
-    whileHover={{ scale: 1.05 }} // ✨ Animation: hover grow
-    whileTap={{ scale: 0.95 }} // ✨ Animation: press shrink
+    whileHover={{ scale: 1.015 }} // ✨ Animation: hover grow
+    whileTap={{ scale: 0.985 }} // ✨ Animation: press shrink
     transition={buttonSpring} // ✨ Animation: spring stiffness 400
     {...rest}
   >

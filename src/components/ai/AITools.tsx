@@ -4,6 +4,7 @@ import { freeaiTts, freeaiImage, freeaiTranslate } from '../../services/freeaiSe
 import { AIStudyTools } from './AIStudyTools';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { AI_UNAVAILABLE, displayError } from '../../lib/userFacingError';
+import { Button } from '../ui/Button';
 
 // AI Tools — thin client UI over the server's free.ai proxies (/api/freeai/*).
 // The API key lives only on the server (.env); these call same-origin endpoints.
@@ -15,8 +16,6 @@ import { AI_UNAVAILABLE, displayError } from '../../lib/userFacingError';
 const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 const input =
   'w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent';
-const btn =
-  'inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/30 active:scale-95 disabled:opacity-50';
 
 export const AITools: React.FC = () => {
   const [ttsText, setTtsText] = useState('Namaste! Main aapka AI study assistant hoon.');
@@ -110,9 +109,9 @@ export const AITools: React.FC = () => {
             <AudioLines className="text-cyan-400" /> Text-to-Speech
           </h2>
           <textarea className={`${input} mt-3`} rows={3} value={ttsText} onChange={(e) => setTtsText(e.target.value)} />
-          <button className={`${btn} mt-3`} onClick={runTts} disabled={busyTts || !ttsText.trim()}>
+          <Button variant="primary" className="mt-3" onClick={runTts} disabled={busyTts || !ttsText.trim()}>
             {busyTts ? <Loader2 className="animate-spin" /> : <AudioLines />} Sunen
-          </button>
+          </Button>
           {ttsUrl && <audio ref={ttsAudioRef} controls src={ttsUrl} className="w-full mt-3" />}
         </div>
 
@@ -122,9 +121,9 @@ export const AITools: React.FC = () => {
             <ImageIcon className="text-emerald-400" /> Image Generator
           </h2>
           <textarea className={`${input} mt-3`} rows={3} value={imgPrompt} onChange={(e) => setImgPrompt(e.target.value)} />
-          <button className={`${btn} mt-3`} onClick={runImg} disabled={busyImg || !imgPrompt.trim()}>
+          <Button variant="primary" className="mt-3" onClick={runImg} disabled={busyImg || !imgPrompt.trim()}>
             {busyImg ? <Loader2 className="animate-spin" /> : <ImageIcon />} Generate
-          </button>
+          </Button>
           {imgUrl && <img src={imgUrl} alt="Generated" className="rounded-xl mt-3 w-full object-cover" />}
         </div>
 
@@ -141,9 +140,9 @@ export const AITools: React.FC = () => {
               <option value="es">Spanish</option>
               <option value="fr">French</option>
             </select>
-            <button className={btn} onClick={runTr} disabled={busyTr || !trText.trim()}>
+            <Button variant="primary" onClick={runTr} disabled={busyTr || !trText.trim()}>
               {busyTr ? <Loader2 className="animate-spin" /> : <Languages />} Translate
-            </button>
+            </Button>
           </div>
           {trOut && <p className="mt-3 text-sm text-slate-200 bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2">{trOut}</p>}
         </div>

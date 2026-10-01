@@ -8,6 +8,7 @@ import {
   installQuestionBank,
   type QuestionBankSummary,
 } from '../../services/questionBankService';
+import { Button } from '../ui/Button';
 
 /**
  * Staff panel: install the question banks that ship with School-Connect
@@ -130,7 +131,7 @@ export const QuestionBankManager: React.FC = () => {
   return (
     <>
     <section className="rounded-xl border border-slate-800 bg-slate-900/70" aria-label="Question banks">
-      <button
+      <Button variant="ghost"
         type="button"
         onClick={toggle}
         aria-expanded={open}
@@ -144,7 +145,7 @@ export const QuestionBankManager: React.FC = () => {
           </span>
         </span>
         <span className="text-[11px] font-semibold text-cyan-300">{open ? 'Hide' : 'Install / update'}</span>
-      </button>
+      </Button>
 
       {open && (
         <div className="px-4 pb-4 space-y-3 border-t border-slate-800 pt-3">
@@ -180,7 +181,7 @@ export const QuestionBankManager: React.FC = () => {
                   ? 'Every bundled bank is installed.'
                   : `${pendingBanks.length} of ${banks.length} banks still to install — one click sets up everything students need.`}
               </span>
-              <button
+              <Button variant="ghost"
                 type="button"
                 disabled={!isStaff || installingAll || installing !== null || pendingBanks.length === 0}
                 onClick={() => void installAll()}
@@ -189,7 +190,7 @@ export const QuestionBankManager: React.FC = () => {
               >
                 {installingAll ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                 {installingAll ? 'Installing…' : pendingBanks.length === 0 ? 'All installed' : `Install all (${pendingBanks.reduce((n, b) => n + b.questionCount, 0)} questions)`}
-              </button>
+              </Button>
             </div>
           )}
 
@@ -242,7 +243,7 @@ export const QuestionBankManager: React.FC = () => {
                       </ul>
                       <p className="text-[10px] text-slate-500 mt-1.5">Licence: {bank.licence}</p>
                     </div>
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       disabled={!isStaff || busy || installing !== null}
                       onClick={() => install(bank)}
@@ -250,7 +251,7 @@ export const QuestionBankManager: React.FC = () => {
                     >
                       {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                       {busy ? 'Installing…' : installedAll ? 'Reinstall / update' : 'Install'}
-                    </button>
+                    </Button>
                   </div>
                 </li>
               );
@@ -258,9 +259,9 @@ export const QuestionBankManager: React.FC = () => {
           </ul>
 
           {banks && (
-            <button type="button" onClick={() => void load()} disabled={loading} className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
+            <Button variant="ghost" type="button" onClick={() => void load()} disabled={loading} className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
               <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} /> Refresh status
-            </button>
+            </Button>
           )}
         </div>
       )}

@@ -42,6 +42,7 @@ import {
 } from '../../types.store';
 import { buildUpiCheckoutFromNote } from '../../services/payments/adapters/upi';
 import { StaggerItem, StaggerList } from '../ui/animations';
+import { Button } from '../ui/Button';
 import {
   BookOpen,
   Search,
@@ -390,13 +391,13 @@ export const BookStore: React.FC = () => {
               </p>
             </div>
           </div>
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setCurrentView('study' as never)}
             className="ml-auto text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 transition"
           >
             Meri Study me jao ↗
-          </button>
+          </Button>
         </div>
 
         {/* Filters: class → subject → search */}
@@ -478,7 +479,7 @@ export const BookStore: React.FC = () => {
       {/* Mere orders — status ek jagah (pending / paid / cancel) */}
       {myOrders.length > 0 && (
         <section className="rounded-2xl border border-slate-800 bg-slate-900/40">
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setShowOrders((v) => !v)}
             aria-expanded={showOrders}
@@ -496,7 +497,7 @@ export const BookStore: React.FC = () => {
             <span className="ml-auto text-[11px] text-slate-500">
               {showOrders ? 'Band karo' : 'Dekho'}
             </span>
-          </button>
+          </Button>
           {showOrders && (
             <ul className="px-4 pb-3 space-y-1.5">
               {myOrders.map((o) => {
@@ -521,35 +522,36 @@ export const BookStore: React.FC = () => {
                         </span>
                       )}
                       {stuck && (
-                        <button
-                          type="button"
+                        <Button
+                          variant="danger"
+                          size="sm"
                           onClick={() => void expireStuckOrder(o)}
-                          className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500/50 hover:text-red-300 text-[11px] font-semibold"
                         >
                           Cancel karo, dobara try karo
-                        </button>
+                        </Button>
                       )}
                       {o.status === 'paid' && (!o.supportStatus || o.supportStatus === 'none') && (
-                        <button
-                          type="button"
+                        <Button
+                          variant="secondary"
+                          size="sm"
                           onClick={() => setIssueOpenFor(issueOpenFor === o.id ? null : o.id)}
-                          className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
                         >
                           Problem hai?
-                        </button>
+                        </Button>
                       )}
                       {listed.some((i) => i.id === o.itemId) && (
-                        <button
-                          type="button"
+                        <Button
+                          variant="secondary"
+                          size="sm"
                           onClick={() => {
                             const found = listed.find((i) => i.id === o.itemId);
                             if (found) openDetail(found);
                           }}
                           aria-label={`Kholo ${o.itemTitle}`}
-                          className="ml-auto px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
+                          className="ml-auto"
                         >
                           Kholo
-                        </button>
+                        </Button>
                       )}
                     </div>
                     {o.supportStatus === 'open' && (
@@ -571,14 +573,14 @@ export const BookStore: React.FC = () => {
                           placeholder="Kya problem hai? (jaise: access nahi mila)"
                           className="min-w-[200px] flex-1 rounded-lg border border-slate-700 bg-slate-950/60 px-2 py-1 text-[11px] text-slate-100 placeholder:text-slate-500"
                         />
-                        <button
+                        <Button variant="ghost"
                           type="button"
                           onClick={() => void raiseIssue(o)}
                           disabled={issueBusyId === o.id}
                           className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold disabled:opacity-60"
                         >
                           Bhejo
-                        </button>
+                        </Button>
                       </div>
                     )}
                   </li>
@@ -653,14 +655,14 @@ export const BookStore: React.FC = () => {
                           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                           Aapke paas hai
                         </span>
-                        <button
+                        <Button variant="ghost"
                           type="button"
                           onClick={() => setCurrentView('study' as never)}
                           className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
                         >
                           <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                           Padho
-                        </button>
+                        </Button>
                       </>
                     ) : pending ? (
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300">
@@ -668,7 +670,7 @@ export const BookStore: React.FC = () => {
                         Payment pending
                       </span>
                     ) : (
-                      <button
+                      <Button variant="ghost"
                         type="button"
                         onClick={() => void handleGet(item)}
                         disabled={busyItemId === item.id}
@@ -676,23 +678,22 @@ export const BookStore: React.FC = () => {
                           badge.kind === 'free'
                             ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
                             : 'bg-amber-600 hover:bg-amber-500 text-white'
-                        }`}
-                      >
+                        }`} stateful>
                         {busyItemId === item.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
                         ) : (
                           <ShoppingCart className="w-3.5 h-3.5" aria-hidden="true" />
                         )}
                         {badge.kind === 'free' ? 'Free me lo' : `Kharido ${formatPrice(item.price)}`}
-                      </button>
+                      </Button>
                     )}
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => openDetail(item)}
                       className="ml-auto text-[11px] font-semibold text-slate-300 hover:text-white transition"
                     >
                       Dekho
-                    </button>
+                    </Button>
                   </div>
                 </motion.article>
               </StaggerItem>
@@ -737,14 +738,14 @@ export const BookStore: React.FC = () => {
                     {openItem.classLevel ? ` · ${openItem.classLevel}` : ''} · {openItem.contentType}
                   </p>
                 </div>
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => setOpenItem(null)}
                   aria-label="Band karo"
                   className="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </Button>
               </div>
 
               {openItem.description && (
@@ -760,7 +761,7 @@ export const BookStore: React.FC = () => {
                   <div className="mt-2 space-y-2">
                     <div className="flex items-center gap-1">
                       {[1, 2, 3, 4, 5].map((n) => (
-                        <button
+                        <Button variant="ghost"
                           key={n}
                           type="button"
                           onClick={() => setStars(n)}
@@ -774,7 +775,7 @@ export const BookStore: React.FC = () => {
                             }`}
                             aria-hidden="true"
                           />
-                        </button>
+                        </Button>
                       ))}
                     </div>
                     <input
@@ -784,14 +785,14 @@ export const BookStore: React.FC = () => {
                       aria-label="Review likho"
                       className="w-full px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
                     />
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => submitReview(openItem)}
                       disabled={stars < 1}
                       className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold disabled:opacity-50"
                     >
                       Rating bhejo
-                    </button>
+                    </Button>
                   </div>
                 ) : (
                   <p className="mt-1.5 text-[11px] text-slate-400">
@@ -844,7 +845,7 @@ export const BookStore: React.FC = () => {
               <div className="mt-4 flex items-center gap-2">
                 {isOwned(openItem) ? (
                   <>
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => void openFile(openItem)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold disabled:opacity-60"
@@ -852,8 +853,8 @@ export const BookStore: React.FC = () => {
                     >
                       {openingFile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                       File kholo ↗
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => {
                         setOpenItem(null);
@@ -862,7 +863,7 @@ export const BookStore: React.FC = () => {
                       className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-[11px] font-bold"
                     >
                       Meri Study me padho
-                    </button>
+                    </Button>
                   </>
                 ) : activeOrderFor(openItem) ? (
                   // Dobara order na ho — pehle wala pending hi rehne do.
@@ -918,7 +919,7 @@ export const BookStore: React.FC = () => {
                         dobara kharid sakte ho.
                       </p>
                     )}
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => void handleGet(openItem)}
                       className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold"
@@ -926,16 +927,16 @@ export const BookStore: React.FC = () => {
                       {storeBadge(openItem).kind === 'free'
                         ? 'Free me lo'
                         : `Kharido ${formatPrice(openItem.price)}`}
-                    </button>
+                    </Button>
                   </>
                 )}
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => setOpenItem(null)}
                   className="px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
                 >
                   Band karo
-                </button>
+                </Button>
               </div>
             </motion.div>
           </motion.div>
@@ -980,7 +981,7 @@ const Chip: React.FC<{ active: boolean; onClick: () => void; children: React.Rea
   onClick,
   children,
 }) => (
-  <button
+  <Button variant="ghost"
     type="button"
     onClick={onClick}
     aria-pressed={active}
@@ -988,10 +989,9 @@ const Chip: React.FC<{ active: boolean; onClick: () => void; children: React.Rea
       active
         ? 'bg-blue-600 border-blue-500 text-white'
         : 'bg-slate-800/70 border-slate-700 text-slate-300 hover:text-white'
-    }`}
-  >
+    }`} stateful>
     {children}
-  </button>
+  </Button>
 );
 
 /**

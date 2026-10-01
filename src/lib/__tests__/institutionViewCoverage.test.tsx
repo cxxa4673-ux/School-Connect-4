@@ -104,6 +104,10 @@ async function acceptEnrollmentInvite(studentCode: string) {
   await boot();
   await completeOnboarding('student');
   await goToView('dashboard');
+  // Affiliation status was deliberately removed from the dashboard surface so
+  // a prep screen does not turn into an institution-link card. The same
+  // consent flow remains available from the student's profile.
+  fireEvent.click(await screen.findByRole('button', { name: /Edit profile .*\(top bar\)/i }, { timeout: 15000 }));
   fireEvent.click(await screen.findByRole('button', { name: /View Institution \/ Respond/ }, { timeout: 15000 }));
   fireEvent.click(await screen.findByRole('button', { name: /Approve/ }));
   await waitFor(() => expect(document.body.textContent).toMatch(/now enrolled at/));

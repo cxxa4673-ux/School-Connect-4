@@ -51,7 +51,7 @@ export const NotificationSettings: React.FC = () => {
   };
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md space-y-4">
+    <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 shadow-sm space-y-4">
       <div className="flex items-center gap-2">
         <div className="w-7 h-7 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400">
           <Bell className="w-4 h-4" />
@@ -99,15 +99,14 @@ export const NotificationSettings: React.FC = () => {
               <span>{t.emoji}</span>
               {t.label}
             </span>
-            <button
+            <Button variant="ghost"
               type="button"
               role="switch"
               aria-checked={prefs[t.key]}
               onClick={() => update({ [t.key]: !prefs[t.key] } as Partial<NotificationPreferences>)}
               className={`relative w-10 h-[22px] rounded-full transition-colors shrink-0 ${
                 prefs[t.key] ? 'bg-rose-500' : 'bg-slate-700'
-              }`}
-            >
+              }`} stateful>
               <motion.span
                 layout
                 transition={{ type: 'spring', stiffness: 500, damping: 30 }}
@@ -115,7 +114,7 @@ export const NotificationSettings: React.FC = () => {
                   prefs[t.key] ? 'left-[20px]' : 'left-0.5'
                 }`}
               />
-            </button>
+            </Button>
           </label>
         ))}
       </div>

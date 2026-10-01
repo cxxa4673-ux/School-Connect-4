@@ -1,5 +1,6 @@
 import React from 'react';
 import { Inbox } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 interface EmptyStateProps {
   title?: string;
@@ -28,12 +29,9 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       <h3 className="text-sm font-bold text-white">{title}</h3>
       <p className="text-xs text-slate-400 mt-1 max-w-xs">{description}</p>
       {actionLabel && onAction && (
-        <button
-          onClick={onAction}
-          className="mt-4 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition"
-        >
+        <Button variant="primary" className="mt-4" onClick={onAction}>
           {actionLabel}
-        </button>
+        </Button>
       )}
     </div>
   );

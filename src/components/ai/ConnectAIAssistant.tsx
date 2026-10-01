@@ -865,12 +865,12 @@ export const ConnectAIAssistant: React.FC = () => {
           onClick={() => setSelectedPreviewImage(null)}
         >
           <div className="relative max-w-4xl max-h-[90vh] bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
-            <button type="button" data-glyph-cell="" onClick={() => setSelectedPreviewImage(null)} title="Close image"
+            <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setSelectedPreviewImage(null)} title="Close image"
                           aria-label="Close image"
                           className={AI_IMAGE_CLOSE}
                         >
               <X className="w-5 h-5" />
-            </button>
+            </Button>
             <img
               src={selectedPreviewImage}
               alt="Expanded view"
@@ -886,7 +886,7 @@ export const ConnectAIAssistant: React.FC = () => {
       {/* 1. PERSISTENT FLOATING TRIGGER BUTTON (VISIBLE IN ALL NON-CHAT MODES) */}
       {showFloatingButton && (
         <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-3 select-none pointer-events-auto">
-          <button type="button" data-glyph-cell="" id="floating-gemini-ai-button" onClick={() => setIsAIAssistantOpen(true)} title="Open AI Mentor" aria-label="Open AI Mentor" className={AI_LAUNCHER}>
+          <Button variant="ghost" type="button" data-glyph-cell="" id="floating-gemini-ai-button" onClick={() => setIsAIAssistantOpen(true)} title="Open AI Mentor" aria-label="Open AI Mentor" className={AI_LAUNCHER}>
             {/* Glowing Pulse Ring */}
             <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-teal-400 via-cyan-500 to-blue-500 opacity-60 blur-md group-hover:opacity-100 animate-pulse" />
 
@@ -901,7 +901,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 {currentExam}
               </span>
             </div>
-          </button>
+          </Button>
         </div>
       )}
 
@@ -936,9 +936,9 @@ export const ConnectAIAssistant: React.FC = () => {
                 className="absolute top-3 left-1/2 -translate-x-1/2 z-[70] max-w-[90%] px-3.5 py-2 rounded-xl bg-slate-900/95 border border-amber-500/40 text-amber-300 text-xs font-medium shadow-2xl flex items-center gap-2 animate-fadeIn"
               >
                 <span>{notice}</span>
-                <button type="button" data-glyph-cell="" onClick={() => setNotice(null)} aria-label="Dismiss notice" className={AI_GLASS_ICON}>
+                <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setNotice(null)} aria-label="Dismiss notice" className={AI_GLASS_ICON}>
                   <X className="w-3.5 h-3.5" />
-                </button>
+                </Button>
               </div>
             )}
             {/* 1. TOP HEADER REGION */}
@@ -1116,12 +1116,12 @@ export const ConnectAIAssistant: React.FC = () => {
 
                   {/* Right: Search + Calendar with Red Dot + Close */}
                   <div className="flex items-center gap-1.5">
-                    <button type="button" data-glyph-cell="" onClick={() => setIsSearchOpen(!isSearchOpen)} title="Search doubts" aria-label="Search doubts" className={AI_GLASS_ICON}>
+                    <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setIsSearchOpen(!isSearchOpen)} title="Search doubts" aria-label="Search doubts" className={AI_GLASS_ICON}>
                       <Search className="w-4 h-4" />
-                    </button>
+                    </Button>
 
                     <div className="relative">
-                      <button type="button" data-glyph-cell="" onClick={() => {
+                      <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => {
                           if (currentUser?.role === 'parent') {
                             // M1: there is no calendar/schedule data source, so the old prompt
                             // ("what is the calendar") could only invite invention — ask for
@@ -1144,13 +1144,13 @@ export const ConnectAIAssistant: React.FC = () => {
                         className={AI_GLASS_ICON}
                       >
                         <Calendar className="w-4 h-4" />
-                      </button>
+                      </Button>
                       {/* M1: the old always-on red dot faked an unread notification — there
                           is no calendar event source, so no dot is shown. */}
                     </div>
 
                     {/* Expand / Minimize Width Toggle (desktop) */}
-                    <button type="button" data-glyph-cell="" onClick={() => setIsExpandedWidth(!isExpandedWidth)} title={
+                    <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setIsExpandedWidth(!isExpandedWidth)} title={
                         isExpandedWidth ? 'Standard width' : 'Expand width'
                       } aria-label={isExpandedWidth ? 'Standard width' : 'Expand width'} className={AI_GLASS_ICON}>
                       {isExpandedWidth ? (
@@ -1158,11 +1158,11 @@ export const ConnectAIAssistant: React.FC = () => {
                       ) : (
                         <Maximize2 className="w-4 h-4" />
                       )}
-                    </button>
+                    </Button>
 
-                    <button type="button" data-glyph-cell="" onClick={() => setIsAIAssistantOpen(false)} title="Close" aria-label="Close" className={AI_GLASS_ICON}>
+                    <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setIsAIAssistantOpen(false)} title="Close" aria-label="Close" className={AI_GLASS_ICON}>
                       <X className="w-4 h-4" />
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
@@ -1474,20 +1474,20 @@ export const ConnectAIAssistant: React.FC = () => {
 
                 <div className="flex items-center gap-1.5">
                   {/* Expand / Minimize Width Toggle (desktop) */}
-                  <button type="button" data-glyph-cell="" onClick={() => setIsExpandedWidth(!isExpandedWidth)} title={isExpandedWidth ? 'Standard width' : 'Expand width'} aria-label={isExpandedWidth ? 'Standard width' : 'Expand width'} className={AI_GLASS_ICON}>
+                  <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setIsExpandedWidth(!isExpandedWidth)} title={isExpandedWidth ? 'Standard width' : 'Expand width'} aria-label={isExpandedWidth ? 'Standard width' : 'Expand width'} className={AI_GLASS_ICON}>
                     {isExpandedWidth ? (
                       <Minimize2 className="w-3.5 h-3.5" />
                     ) : (
                       <Maximize2 className="w-3.5 h-3.5" />
                     )}
-                  </button>
+                  </Button>
 
-                  <button type="button" data-glyph-cell="" onClick={startNewTopic} title="New topic (hide earlier turns, keep them in memory)" aria-label="New topic" className={AI_GLASS_ICON}>
+                  <Button variant="ghost" type="button" data-glyph-cell="" onClick={startNewTopic} title="New topic (hide earlier turns, keep them in memory)" aria-label="New topic" className={AI_GLASS_ICON}>
                     <RotateCcw className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
 
                   {/* Real "clear history": deletes the stored AI conversation. */}
-                  <button type="button" data-glyph-cell="" onClick={handleClearHistory} disabled={aiMessages.length <= 1} title={
+                  <Button variant="ghost" type="button" data-glyph-cell="" onClick={handleClearHistory} disabled={aiMessages.length <= 1} title={
                       confirmClear
                         ? 'Click again to permanently erase the stored AI history'
                         : 'Clear stored AI history'
@@ -1498,14 +1498,13 @@ export const ConnectAIAssistant: React.FC = () => {
                     }
                     className={`${AI_GLASS_ICON_STATE} ${
                       confirmClear ? 'bg-rose-500' : 'bg-white/20 hover:bg-rose-500/60'
-                    }`}
-                  >
+                    }`} stateful>
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
+                  </Button>
 
-                  <button type="button" data-glyph-cell="" onClick={() => setIsAIAssistantOpen(false)} title="Close" aria-label="Close" className={AI_GLASS_ICON}>
+                  <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setIsAIAssistantOpen(false)} title="Close" aria-label="Close" className={AI_GLASS_ICON}>
                     <X className="w-4 h-4" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -1985,25 +1984,25 @@ export const ConnectAIAssistant: React.FC = () => {
                       Multimodal Vision analysis ready
                     </p>
                   </div>
-                  <button type="button" data-glyph-cell="" onClick={() => setAttachedImage(null)} title="Remove image"
+                  <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setAttachedImage(null)} title="Remove image"
                     aria-label="Remove image"
                     className={AI_COMPOSER_ICON}
                   >
                     <X className="w-4 h-4" />
-                  </button>
+                  </Button>
                 </div>
               )}
 
               <div className="bg-white dark:bg-slate-900 rounded-3xl p-1.5 sm:p-2 px-2.5 sm:px-3 shadow-xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-1.5 sm:gap-2">
                 {/* Photo Upload from Gallery / Files */}
-                <button type="button" data-glyph-cell="" onClick={() => fileInputRef.current?.click()} title="Upload Question Photo (Gallery/Files)" aria-label="Upload a question photo" className={AI_COMPOSER_ICON}>
+                <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => fileInputRef.current?.click()} title="Upload Question Photo (Gallery/Files)" aria-label="Upload a question photo" className={AI_COMPOSER_ICON}>
                   <ImageIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-cyan-300" />
-                </button>
+                </Button>
 
                 {/* Camera Snap directly on mobile / tablet */}
-                <button type="button" data-glyph-cell="" onClick={() => cameraInputRef.current?.click()} title="Snap Question with Camera" aria-label="Snap a question photo" className={AI_COMPOSER_ICON}>
+                <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => cameraInputRef.current?.click()} title="Snap Question with Camera" aria-label="Snap a question photo" className={AI_COMPOSER_ICON}>
                   <Camera className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-300" />
-                </button>
+                </Button>
 
                 {/* Text Input Field */}
                 <input
@@ -2034,7 +2033,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 />
 
                 {/* Voice Mic Button */}
-                <button
+                <Button variant="ghost"
                   type="button"
                   data-glyph-cell=""
                   onClick={toggleVoiceInput}
@@ -2042,21 +2041,20 @@ export const ConnectAIAssistant: React.FC = () => {
                   aria-label={isListening ? 'Stop listening' : 'Start voice input'}
                   className={`${AI_VOICE_ICON} ${
                     isListening ? 'bg-rose-500 text-white animate-pulse motion-reduce:animate-none' : ''
-                  }`}
-                >
+                  }`} stateful>
                   {isListening ? (
                     <MicOff className="w-4 h-4" />
                   ) : (
                     <Mic className="w-4 h-4" />
                   )}
-                </button>
+                </Button>
 
                 {/* Circular Up Arrow Send Button (↑) */}
-                <button type="button" data-glyph-cell="" onClick={() => handleSendMessage()} disabled={
+                <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => handleSendMessage()} disabled={
                     (!inputMessage.trim() && !attachedImage) || isLoading
                   } title="Send" aria-label="Send message" className={AI_SEND_ICON}>
                   <ArrowUp className="w-4 h-4 stroke-[2.5]" />
-                </button>
+                </Button>
               </div>
 
               {/* Fast Response Indicator */}

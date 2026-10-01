@@ -10,7 +10,8 @@ import {
   isTestEmbargoed,
 } from '../../lib/testEmbargo';
 // ✨ Animation: page fade, spring buttons, lift cards, stagger list
-import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
+import { PageLoadFade, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
+import { Button } from '../ui/Button';
 
 export const TestSeriesList: React.FC<{
   /** 'classroom' = school-side scheduled tests; 'prep' = independent exam prep. */
@@ -62,16 +63,14 @@ export const TestSeriesList: React.FC<{
         </div>
 
         <div className="flex items-center gap-2">
-          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
+          {/* ✨ Animation: spring CTA button (shared restrained hover/press feedback) */}
           {isParent ? (
-            <AnimatedButton
-              onClick={() => setCurrentView('parent-mirror')}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-600/30"
-            >
+            <Button variant="success" onClick={() => setCurrentView('parent-mirror')}>
               <span>View Child's Results</span>
-            </AnimatedButton>
+            </Button>
           ) : (
-            <AnimatedButton
+            <Button
+              variant="primary"
               disabled={!tests.some(t => t.targetExam === currentExam && !t.id.startsWith('practice_'))}
               title={tests.some(t => t.targetExam === currentExam && !t.id.startsWith('practice_')) ? 'Start an available mock' : 'No published tests for this exam yet. Use the custom-test builder below.'}
               onClick={() => {
@@ -83,7 +82,7 @@ export const TestSeriesList: React.FC<{
             >
               <Play className="w-4 h-4 fill-white" />
               <span>Launch Quick Mock Test</span>
-            </AnimatedButton>
+            </Button>
           )}
         </div>
       </div>
@@ -93,24 +92,27 @@ export const TestSeriesList: React.FC<{
         <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-100 leading-relaxed">
           You’re signed in as a parent — mock tests are taken from your child’s login, so there’s nothing to start
           here. Review their scorecards and AI diagnostics on the{' '}
-          <button
+          <Button variant="ghost"
             onClick={() => setCurrentView('parent-mirror')}
             className="font-bold underline underline-offset-2 hover:text-emerald-50"
           >
             Parent Mirror dashboard
-          </button>.
+          </Button>.
         </div>
       )}
 
-      {affiliated && <div className="flex gap-2" role="group" aria-label="Test visibility">{['All', 'My Institution', 'Public'].map(v => <button type="button" key={v} aria-pressed={visibility === v} onClick={() => setVisibility(v)} className={`rounded-full px-4 py-2 text-xs border ${visibility === v ? 'bg-amber-950 border-amber-400 text-amber-200' : 'border-slate-700 text-slate-300'}`}>{v}</button>)}</div>}
+      {affiliated && <div className="flex gap-2" role="group" aria-label="Test visibility">{['All', 'My Institution', 'Public'].map(v => <Button variant="ghost" type="button" key={v} aria-pressed={visibility === v} onClick={() => setVisibility(v)} className={`rounded-full px-4 py-2 text-xs border ${visibility === v ? 'bg-amber-950 border-amber-400 text-amber-200' : 'border-slate-700 text-slate-300'}`} stateful>{v}</Button>)}</div>}
       {context === 'prep' && <CustomTestBuilder />}
       <StructuredSeries />
       {/* Filter & Search Bar */}
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          {/* ✨ Animation: spring filter chips (hover 1.05 / tap 0.95) */}
+          {/* ✨ Animation: spring filter chips (shared restrained hover/press feedback) */}
           {(['All', 'Full Mock', 'Chapter Test', 'Topic Test', 'Part Test', 'PYQ Paper', 'AI Booster'] as const).map((type) => (
-            <AnimatedButton
+            <Button
+              variant="ghost"
+              size="sm"
+              stateful
               key={type}
               onClick={() => setSelectedType(type)}
               className={`px-3 py-1.5 rounded-lg font-medium ${
@@ -120,7 +122,7 @@ export const TestSeriesList: React.FC<{
               }`}
             >
               {type}
-            </AnimatedButton>
+            </Button>
           ))}
         </div>
 
@@ -142,9 +144,9 @@ export const TestSeriesList: React.FC<{
           className="flex items-start justify-between gap-3 p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-200 text-xs"
         >
           <span>{testPaperNotice}</span>
-          <button type="button" onClick={clearTestPaperNotice} className="font-bold text-amber-300">
+          <Button variant="ghost" type="button" onClick={clearTestPaperNotice} className="font-bold text-amber-300">
             Dismiss
-          </button>
+          </Button>
         </div>
       )}
 
@@ -209,9 +211,9 @@ export const TestSeriesList: React.FC<{
                   </div>
                 </div>
 
-                {/* ✨ Animation: spring start button (hover 1.05 / tap 0.95) */}
+                {/* ✨ Animation: spring start button (shared restrained hover/press feedback) */}
                 {locked && opensAt !== null ? (
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     disabled
                     title={`This paper opens ${formatEmbargoTime(opensAt)}`}
@@ -221,26 +223,16 @@ export const TestSeriesList: React.FC<{
                     <span>
                       Locked · {formatEmbargoTime(opensAt)} ({embargoCountdown(opensAt)})
                     </span>
-                  </button>
+                  </Button>
                 ) : isParent ? (
-                  <AnimatedButton
-                    onClick={() => setCurrentView('parent-mirror')}
-                    className="w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 shadow-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300"
-                  >
+                  <Button variant="success" fullWidth onClick={() => setCurrentView('parent-mirror')}>
                     <span>View Child's Results</span>
-                  </AnimatedButton>
+                  </Button>
                 ) : (
-                  <AnimatedButton
-                    onClick={() => startCBTTest(test)}
-                    className={`w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 shadow-md ${
-                      isAIBooster
-                        ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20'
-                        : 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/30'
-                    }`}
-                  >
+                  <Button variant="primary" fullWidth onClick={() => startCBTTest(test)}>
                     <Play className={`w-3.5 h-3.5 ${isAIBooster ? 'fill-slate-950' : 'fill-white'}`} />
                     <span>Start CBT Test</span>
-                  </AnimatedButton>
+                  </Button>
                 )}
               </div>
             </AnimatedCard>

@@ -19,6 +19,7 @@ import { fetchPublicInstitutionDetail, sendJoinRequest, postInstitutionReview } 
 import type { InstitutionReview, PublicInstitutionListing } from '../../types';
 import { useSEOMeta } from '../../lib/seo';
 import { openInstitutesDirectory, readInstituteParam, locationLine, feesLine, waEnquiryLink, starsOf, averageRating } from './discoveryHelpers';
+import { Button } from '../ui/Button';
 
 type TabKey = 'about' | 'faculty' | 'batches' | 'reviews';
 
@@ -147,12 +148,12 @@ export const PublicInstituteProfileView: React.FC = () => {
         <XCircle className="w-10 h-10 text-rose-400 mx-auto mb-3" />
         <h2 className="text-lg font-bold text-slate-100">Profile nahi khul saki</h2>
         <p className="text-sm text-slate-400 mt-1">{error}</p>
-        <button
+        <Button variant="ghost"
           onClick={() => openInstitutesDirectory(setCurrentView as never)}
           className="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold inline-flex items-center gap-1.5"
         >
           <ArrowLeft className="w-4 h-4" /> Directory par wapas
-        </button>
+        </Button>
       </div>
     );
   }
@@ -162,12 +163,12 @@ export const PublicInstituteProfileView: React.FC = () => {
 
   return (
     <div className="max-w-5xl mx-auto w-full">
-      <button
+      <Button variant="ghost"
         onClick={() => openInstitutesDirectory(setCurrentView as never)}
         className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-slate-200 mb-3"
       >
         <ArrowLeft className="w-3.5 h-3.5" /> Directory
-      </button>
+      </Button>
 
       {/* Cover */}
       <div className="relative h-36 sm:h-44 rounded-2xl overflow-hidden border border-slate-800 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900">
@@ -206,12 +207,12 @@ export const PublicInstituteProfileView: React.FC = () => {
         </div>
         <div className="flex flex-wrap gap-2">
           {canJoin && !alreadyHere && (
-            <button
+            <Button variant="ghost"
               onClick={() => { setJoinOpen(true); setJoinState({ kind: 'idle' }); }}
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-sm font-bold inline-flex items-center gap-1.5"
             >
               <Hand className="w-4 h-4" /> Join Request
-            </button>
+            </Button>
           )}
           {inst.contactPhone && (
             <a
@@ -223,12 +224,12 @@ export const PublicInstituteProfileView: React.FC = () => {
               <MessageCircle className="w-4 h-4" /> WhatsApp enquiry
             </a>
           )}
-          <button
+          <Button variant="ghost"
             onClick={shareProfile}
             className="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-sm font-semibold inline-flex items-center gap-1.5"
           >
             <Share2 className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -279,15 +280,14 @@ export const PublicInstituteProfileView: React.FC = () => {
           ['batches', 'Batches & Fees'],
           ['reviews', `Reviews (${reviews.length})`],
         ] as Array<[TabKey, string]>).map(([key, label]) => (
-          <button
+          <Button variant="ghost"
             key={key}
             onClick={() => setTab(key)}
             className={`px-3.5 py-2 text-sm font-semibold border-b-2 whitespace-nowrap ${
               tab === key ? 'text-white border-indigo-500' : 'text-slate-400 border-transparent hover:text-slate-200'
-            }`}
-          >
+            }`} stateful>
             {label}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -397,9 +397,9 @@ export const PublicInstituteProfileView: React.FC = () => {
               <h4 className="text-sm font-bold text-slate-200 mb-2">Apna review dein (verified student/parent)</h4>
               <div className="flex gap-1 mb-2">
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <button key={n} onClick={() => setMyRating(n)} title={`${n} star`}>
+                  <Button variant="ghost" key={n} onClick={() => setMyRating(n)} title={`${n} star`}>
                     <Star className={`w-6 h-6 ${n <= myRating ? 'text-amber-400 fill-amber-400' : 'text-slate-600'}`} />
-                  </button>
+                  </Button>
                 ))}
               </div>
               <textarea
@@ -410,13 +410,13 @@ export const PublicInstituteProfileView: React.FC = () => {
                 className="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-indigo-500"
               />
               <div className="flex items-center gap-3 mt-2">
-                <button
+                <Button variant="ghost"
                   onClick={submitReview}
                   disabled={reviewState.kind === 'busy'}
                   className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold"
                 >
                   {reviewState.kind === 'busy' ? 'Save ho raha…' : 'Review save karein'}
-                </button>
+                </Button>
                 {reviewState.msg && (
                   <span className={`text-xs ${reviewState.kind === 'error' ? 'text-rose-300' : 'text-emerald-300'}`}>{reviewState.msg}</span>
                 )}
@@ -450,12 +450,12 @@ export const PublicInstituteProfileView: React.FC = () => {
             ))
           )}
           {!isAuthenticated && (
-            <button
+            <Button variant="ghost"
               onClick={() => setCurrentView('dashboard' as never)}
               className="mt-2 text-xs text-indigo-300 hover:text-indigo-200 inline-flex items-center gap-1"
             >
               <GraduationCap className="w-3.5 h-3.5" /> Review dene ke liye sign in karein
-            </button>
+            </Button>
           )}
         </div>
       )}
@@ -477,19 +477,19 @@ export const PublicInstituteProfileView: React.FC = () => {
               className="w-full mt-3 bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-indigo-500"
             />
             <div className="flex gap-2 mt-3">
-              <button
+              <Button variant="ghost"
                 onClick={submitJoin}
                 disabled={joinState.kind === 'busy'}
                 className="flex-1 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-sm font-bold disabled:opacity-50"
               >
                 {joinState.kind === 'busy' ? 'Bhej rahe hain…' : 'Request bhejein'}
-              </button>
-              <button
+              </Button>
+              <Button variant="ghost"
                 onClick={() => setJoinOpen(false)}
                 className="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-sm font-semibold"
               >
                 Cancel
-              </button>
+              </Button>
             </div>
             {joinState.kind === 'error' && <p className="text-xs text-rose-300 mt-2">{joinState.msg}</p>}
           </div>

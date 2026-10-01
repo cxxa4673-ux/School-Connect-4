@@ -7,6 +7,7 @@ import { PrepSyncNotice } from './PrepUI';
 import { getStorageMode } from '../../lib/config';
 import { Zap, Save, CircleCheck as CheckCircle2 } from 'lucide-react';
 import { GoalRow, Pill } from '../goals/GoalUI';
+import { Button } from '../ui/Button';
 
 /**
  * "Automatic daily targets" — questions/day + tests/day, jinke progress app
@@ -147,13 +148,13 @@ export function AutomaticGoals() {
         })}
 
         <div className="flex flex-wrap items-center gap-3">
-          <button
+          <Button variant="ghost"
             type="submit"
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition active:scale-95"
           >
             <Save className="w-3.5 h-3.5" aria-hidden="true" />
             Save automatic targets
-          </button>
+          </Button>
           {targetFor('questions') > 0 && progress.questions >= targetFor('questions') && (
             <span
               role="status"

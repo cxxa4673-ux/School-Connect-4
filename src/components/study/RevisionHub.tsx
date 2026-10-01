@@ -14,6 +14,7 @@ import { consumeRevisionOpen, LAST_DECK_KEY, type RevisionTab } from '../../lib/
 import { subjectScope } from '../../lib/subjectScope';
 import { RotateCcw, Zap, Bookmark, TriangleAlert as AlertTriangle, Sparkles, Flame, FileText, Target } from 'lucide-react';
 import type { SubjectName } from '../../types';
+import { Button } from '../ui/Button';
 
 const SEEDED_FLAG = (uid: string) => `sc_revision_seeded_${uid}`;
 
@@ -175,20 +176,20 @@ export const RevisionHub: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
+            <Button variant="ghost"
               onClick={() => triggerAIQuickPrompt(`Generate a 10-point high-yield formula revision sheet with tricks for ${currentExam} ${scopedSubjects.join(', ')}.`)}
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-cyan-900 font-bold text-xs shadow-lg hover:bg-cyan-50 transition active:scale-95 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-cyan-600" />
               <span>AI Formula Sheet</span>
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               onClick={() => setCurrentView('bookmarks')}
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs border border-white/30 backdrop-blur-md transition active:scale-95"
             >
               <Bookmark className="w-3.5 h-3.5 text-amber-300" />
               <span>Saved Doubts ({bookmarks.length})</span>
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -205,26 +206,26 @@ export const RevisionHub: React.FC = () => {
 
       {/* 2. REVISION MODES TABS BAR */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none border-b border-slate-800">
-        <button onClick={() => openTab('weak')} className={tabCls('weak')} data-testid="revision-tab-weak">
+        <Button variant="ghost" onClick={() => openTab('weak')} className={tabCls('weak')} data-testid="revision-tab-weak">
           <Target className="w-4 h-4" />
           Weak Topics · AI Pack
-        </button>
-        <button onClick={() => openTab('formulas')} className={tabCls('formulas')}>
+        </Button>
+        <Button variant="ghost" onClick={() => openTab('formulas')} className={tabCls('formulas')}>
           <Zap className="w-4 h-4" />
           <span>Formula Sheets ({formulaCount})</span>
-        </button>
-        <button onClick={() => openTab('mistakes')} className={tabCls('mistakes')}>
+        </Button>
+        <Button variant="ghost" onClick={() => openTab('mistakes')} className={tabCls('mistakes')}>
           <AlertTriangle className="w-4 h-4 text-amber-400" />
           <span>Mistake Notebook{wrongCount > 0 ? ` (${wrongCount})` : ''}</span>
-        </button>
-        <button onClick={() => openTab('quick-quiz')} className={tabCls('quick-quiz')}>
+        </Button>
+        <Button variant="ghost" onClick={() => openTab('quick-quiz')} className={tabCls('quick-quiz')}>
           <Flame className="w-4 h-4 text-rose-400" />
           <span>5-Min Rapid Drill</span>
-        </button>
-        <button onClick={() => openTab('shortnotes')} className={tabCls('shortnotes')}>
+        </Button>
+        <Button variant="ghost" onClick={() => openTab('shortnotes')} className={tabCls('shortnotes')}>
           <FileText className="w-4 h-4" />
           <span>Short Notes ({scopedChapters.length})</span>
-        </button>
+        </Button>
       </div>
 
       {/* 3. TAB CONTENT VIEWS */}

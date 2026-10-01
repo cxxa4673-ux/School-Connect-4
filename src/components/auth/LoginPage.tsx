@@ -456,7 +456,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
               <div className="mb-2.5 flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-amber-300" />
                 <div>
-                  <p className="text-xs font-bold text-amber-100">Development mock school</p>
+                  <p className="text-xs font-bold text-amber-200">Development mock school</p>
                   <p className="text-[10px] text-amber-200/70">Choose a connected profile to preview. Production me ye panel nahi aata.</p>
                 </div>
               </div>
@@ -467,14 +467,14 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                   ['parent', 'Parent'],
                   ['student', 'Student'],
                 ] as const).map(([role, label]) => (
-                  <button
+                  <Button
                     key={role}
-                    type="button"
+                    variant="secondary"
+                    fullWidth
                     onClick={() => app.switchRole(role)}
-                    className="rounded-lg border border-amber-300/20 bg-slate-950/60 px-3 py-2 text-[11px] font-semibold text-slate-100 transition hover:border-amber-300/50 hover:bg-slate-800"
                   >
                     Preview {label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>

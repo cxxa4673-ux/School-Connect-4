@@ -1,6 +1,8 @@
 import { ReadinessDetails, ReadinessTiles } from '../preparation/ReadinessOverview';
 import { Pill, TileGroup, StatTile, analyticsCardClass } from './AnalyticsUI';
 import { PrepSyncNotice } from '../preparation/PrepUI';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { SubjectName } from '../../types';
 import { useStudy } from '../../context/StudyContext';
@@ -52,13 +54,6 @@ type Tab = 'overview' | 'time' | 'patterns' | 'performance';
 const card = analyticsCardClass;
 const inputCls =
   'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
-const btnPrimary =
-  'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/30 active:scale-95 disabled:opacity-50 transition';
-const btnDanger =
-  // Same vertical metric as btnPrimary (py-2.5) so the Pause / Stop / Discard
-  // row is one even height — the discard button used to sit visibly shorter.
-  'inline-flex items-center justify-center gap-2 bg-rose-600/90 hover:bg-rose-500 text-white rounded-xl px-3 py-2.5 text-xs font-bold active:scale-95 transition';
-
 const HOUR_LABELS = ['00', '03', '06', '09', '12', '15', '18', '21'];
 
 export const StudyAnalyticsView: React.FC = () => {
@@ -178,11 +173,12 @@ export const StudyAnalyticsView: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button className={btnPrimary} onClick={() => setTab('time')}>
+          <Button variant="primary" onClick={() => setTab('time')}>
             <Play className="w-4 h-4" /> Start focus block
-          </button>
-          <button
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-500/40 text-purple-100 text-xs font-bold transition"
+          </Button>
+          <Button
+            variant="ghost"
+            className="text-violet-300"
             onClick={() =>
               triggerAIQuickPrompt(
                 `Analyse my study pattern: ${formatMinutes(patterns.totalMinutes)} logged, ${patterns.consistency}% consistency, best hour ${
@@ -192,7 +188,7 @@ export const StudyAnalyticsView: React.FC = () => {
             }
           >
             <Sparkles className="w-4 h-4" /> Ask AI to coach me
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -246,16 +242,15 @@ export const StudyAnalyticsView: React.FC = () => {
           const Icon = t.icon;
           const isActive = tab === t.id;
           return (
-            <button
+            <Chip
               key={t.id}
+              selected={isActive}
               onClick={() => setTab(t.id)}
-              className={`px-3.5 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 font-semibold ${
-                isActive ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-              }`}
+              className="shrink-0"
             >
               <Icon className="w-3.5 h-3.5" />
               {t.label}
-            </button>
+            </Chip>
           );
         })}
       </div>
@@ -321,8 +316,9 @@ export const StudyAnalyticsView: React.FC = () => {
                   value={manual.topic}
                   onChange={(e) => setManual({ ...manual, topic: e.target.value })}
                 />
-                <button
-                  className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-2 text-xs font-bold"
+                <Button
+                  variant="success"
+                  size="sm"
                   onClick={() => {
                     const minutes = parseInt(manual.minutes, 10);
                     if (!minutes || minutes < 1) return;
@@ -337,7 +333,7 @@ export const StudyAnalyticsView: React.FC = () => {
                   }}
                 >
                   <Plus className="w-3.5 h-3.5" /> Log block
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -441,15 +437,15 @@ export const StudyAnalyticsView: React.FC = () => {
                 <div className="flex gap-2">
                   <div className="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2">
                     {[15, 25, 45, 60].map((m) => (
-                      <button
+                      <Button
                         key={m}
+                        size="sm"
+                        variant={timerForm.minutes === m ? 'primary' : 'ghost'}
                         onClick={() => setTimerForm({ ...timerForm, minutes: m })}
-                        className={`px-2 py-1.5 text-[11px] font-bold rounded ${
-                          timerForm.minutes === m ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-                        }`}
+                        className="px-2"
                       >
                         {m}m
-                      </button>
+                      </Button>
                     ))}
                   </div>
                   <select className={inputCls} aria-label="Subject to time" value={timerForm.subject} onChange={(e) => setTimerForm({ ...timerForm, subject: e.target.value as SubjectName | 'General' })}>
@@ -457,12 +453,14 @@ export const StudyAnalyticsView: React.FC = () => {
                       <option key={s} value={s}>{s}</option>
                     ))}
                   </select>
-                  <button
-                    className={`${btnPrimary} flex-1`}
+                  <Button
+                    variant="primary"
+                    fullWidth
+                    className="flex-1"
                     onClick={() => startFocus({ minutes: timerForm.minutes, topic: timerForm.topic, subject: timerForm.subject })}
                   >
                     <Play className="w-4 h-4" /> Start
-                  </button>
+                  </Button>
                 </div>
               </div>
             ) : (
@@ -475,16 +473,18 @@ export const StudyAnalyticsView: React.FC = () => {
                 </div>
                 <div className="flex gap-2">
                   {focus.status === 'running' ? (
-                    <button className={`${btnPrimary} flex-1`} onClick={pauseFocus}>
+                    <Button variant="primary" fullWidth className="flex-1" onClick={pauseFocus}>
                       <Pause className="w-4 h-4" /> Pause
-                    </button>
+                    </Button>
                   ) : (
-                    <button className={`${btnPrimary} flex-1`} onClick={resumeFocus}>
+                    <Button variant="primary" fullWidth className="flex-1" onClick={resumeFocus}>
                       <Play className="w-4 h-4" /> Resume
-                    </button>
+                    </Button>
                   )}
-                  <button
-                    className="inline-flex items-center gap-2 flex-1 justify-center bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold active:scale-95 transition"
+                  <Button
+                    variant="success"
+                    fullWidth
+                    className="flex-1"
                     onClick={() => {
                       const mins = stopFocus();
                       if (mins > 0) {
@@ -497,10 +497,10 @@ export const StudyAnalyticsView: React.FC = () => {
                     }}
                   >
                     <Square className="w-4 h-4" /> Stop &amp; log
-                  </button>
-                  <button className={btnDanger} title="Discard without logging" onClick={() => stopFocus({ discard: true })}>
+                  </Button>
+                  <Button variant="danger" title="Discard without logging" aria-label="Discard without logging" onClick={() => stopFocus({ discard: true })}>
                     <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -554,13 +554,16 @@ export const StudyAnalyticsView: React.FC = () => {
                     </div>
                     <span className="text-xs font-mono text-emerald-300 shrink-0">{formatMinutes(s.minutes)}</span>
                     {own && (
-                      <button
-                        className="text-slate-500 hover:text-rose-400 transition shrink-0"
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="shrink-0"
                         title="Delete this block"
+                        aria-label="Delete this block"
                         onClick={() => deleteSession(s.id)}
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                        <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+                      </Button>
                     )}
                   </div>
                 );

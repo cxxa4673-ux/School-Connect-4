@@ -66,8 +66,45 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center rounded-md font-semibold leading-snug ' +
-  'whitespace-nowrap transition-colors select-none disabled:opacity-50 disabled:pointer-events-none';
+  'relative inline-flex items-center justify-center rounded-md font-semibold leading-snug ' +
+  'whitespace-nowrap transition-colors select-none disabled:opacity-50 disabled:pointer-events-none hover:z-10';
+
+/**
+ * Legacy views used to pass complete hand-written button recipes through
+ * `className` (background, border, padding, radius, type and hover colour).
+ * Once those views render the shared Button, allowing those tokens through
+ * would silently recreate the very visual drift this primitive removes.
+ *
+ * Keep only placement/layout tokens here. The Button itself owns all visual
+ * geometry and colour. This is intentionally runtime enforcement rather than a
+ * documentation rule: every migrated legacy control is normalised immediately.
+ */
+const layoutOnlyClassName = (className: string): string =>
+  className
+    .split(/\s+/)
+    .filter(Boolean)
+    .filter((token) => {
+      const utility = token.split(':').at(-1) || token;
+      if (/^(bg|text-(?!left$|right$|center$)|border|rounded|p[trblxy]?|font|leading|tracking|shadow|ring|outline|opacity|transition|duration|ease|animate)-/.test(utility)) return false;
+      if (/^(hover|focus|active|disabled|group-hover|dark):/.test(token) && /(bg|text|border|shadow|ring|opacity|scale|translate)/.test(token)) return false;
+      return true;
+    })
+    .join(' ');
+
+/**
+ * A migration-safe hierarchy bridge. A legacy button that used a solid success,
+ * danger or accent background gets the equivalent closed-vocabulary variant;
+ * text-only actions remain ghost. New code should always set `variant`
+ * explicitly — this only exists for historic controls now routed through Button.
+ */
+const inferLegacyVariant = (variant: ButtonVariant, className: string): ButtonVariant => {
+  if (variant !== 'ghost') return variant;
+  if (/bg-(?:emerald|green|teal)-/.test(className)) return 'success';
+  if (/bg-(?:rose|red)-/.test(className)) return 'danger';
+  if (/bg-(?:blue|cyan|sky|indigo|violet|purple|amber|yellow|orange)-/.test(className)) return 'primary';
+  if (/bg-slate-|border-slate-/.test(className)) return 'secondary';
+  return 'ghost';
+};
 
 export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {
   variant?: ButtonVariant;
@@ -80,6 +117,12 @@ export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {
   wrap?: boolean;
   /** In-flight state: disables the button and exposes `aria-busy`. */
   loading?: boolean;
+  /**
+   * Allows a selected/answered/palette control to retain its state-dependent
+   * fill and border. Use only when colour itself conveys the control's current
+   * state; ordinary actions must use a shared variant instead.
+   */
+  stateful?: boolean;
   /**
    * LAYOUT ONLY (margins, widths, grid/flex placement, `flex-col`). Never pass
    * colour, radius, padding or type-size utilities here — that is exactly the
@@ -95,6 +138,7 @@ export const Button: React.FC<ButtonProps> = ({
   align = 'center',
   wrap = false,
   loading = false,
+  stateful = false,
   disabled,
   className = '',
   children,
@@ -102,23 +146,31 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const reduceMotion = useReducedMotion();
   const isDisabled = disabled || loading;
+  const resolvedVariant = inferLegacyVariant(variant, className);
+  // Stateful answer/tab/palette controls deliberately own a fill that conveys
+  // state. They opt out of class filtering while retaining the shared Button's
+  // semantic, focus and motion behaviour.
+  const layoutClassName = stateful ? className : layoutOnlyClassName(className);
 
   return (
     <motion.button
       type="button"
       className={[
         BASE_CLASSES,
-        VARIANT_CLASSES[variant],
+        VARIANT_CLASSES[resolvedVariant],
         SIZE_CLASSES[size],
         fullWidth ? 'w-full' : '',
         align === 'left' ? 'justify-start text-left' : '',
         wrap ? 'whitespace-normal break-words' : '',
-        className,
+        layoutClassName,
       ]
         .filter(Boolean)
         .join(' ')}
-      whileHover={reduceMotion || isDisabled ? undefined : { scale: 1.05 }}
-      whileTap={reduceMotion || isDisabled ? undefined : { scale: 0.95 }}
+      // A 5% spring made neighbours look as though they were jumping out of
+      // their row in dense toolbars. Keep tactile feedback, but inside the
+      // control's visual footprint so adjacent actions stay aligned.
+      whileHover={reduceMotion || isDisabled ? undefined : { scale: 1.015 }}
+      whileTap={reduceMotion || isDisabled ? undefined : { scale: 0.985 }}
       transition={buttonSpring}
       disabled={isDisabled}
       aria-busy={loading || undefined}

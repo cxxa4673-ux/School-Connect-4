@@ -9,6 +9,7 @@ import {
   type TestTemplate,
 } from "../../lib/preparation";
 import { Panel, button, field, secondary, PrepSyncNotice } from "./PrepUI";
+import { Button } from '../ui/Button';
 export function CustomTestBuilder() {
   const { currentExam } = useApp();
   return <Builder key={currentExam} />;
@@ -72,13 +73,13 @@ function Builder() {
         title="Build your own practice test"
         description="Choose chapters, question types and timing. Save a setup and draw a fresh random set whenever you return."
       >
-        <button
+        <Button variant="ghost"
           className={secondary}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
           {open ? "Close builder" : "Open custom-test builder"}
-        </button>
+        </Button>
         {open && (
           <div className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-3">
@@ -214,14 +215,14 @@ function Builder() {
               Not an official exam-pattern simulation.
             </p>
             <div className="flex flex-wrap gap-2">
-              <button
+              <Button variant="ghost"
                 className={button}
                 disabled={!matches.length}
                 onClick={run}
               >
                 Start custom test
-              </button>
-              <button
+              </Button>
+              <Button variant="ghost"
                 className={secondary}
                 onClick={() => {
                   const problem = validateTemplate(config, matches.length);
@@ -234,7 +235,7 @@ function Builder() {
                 }}
               >
                 Save setup
-              </button>
+              </Button>
             </div>
             {templates.length > 0 && (
               <details>
@@ -247,7 +248,7 @@ function Builder() {
                     className="flex justify-between gap-3 mt-2 text-sm"
                   >
                     <span>{String(t.data.name)}</span>
-                    <button
+                    <Button variant="ghost"
                       className="text-rose-300"
                       onClick={() => {
                         if (window.confirm("Delete this saved setup?"))
@@ -258,7 +259,7 @@ function Builder() {
                       }}
                     >
                       Delete setup
-                    </button>
+                    </Button>
                   </div>
                 ))}
               </details>

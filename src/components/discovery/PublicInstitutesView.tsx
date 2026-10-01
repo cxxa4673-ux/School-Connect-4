@@ -22,6 +22,7 @@ import {
   feesLine,
   collectExams,
 } from './discoveryHelpers';
+import { Button } from '../ui/Button';
 
 export const PublicInstitutesView: React.FC = () => {
   const { setCurrentView, isAuthenticated } = useApp();
@@ -79,12 +80,12 @@ export const PublicInstitutesView: React.FC = () => {
             <GraduationCap className="w-5 h-5 text-indigo-400" />
             School-Connect
           </div>
-          <button
+          <Button variant="ghost"
             onClick={() => setCurrentView('dashboard' as never)}
             className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold"
           >
             Sign in / Register
-          </button>
+          </Button>
         </div>
       )}
 
@@ -108,34 +109,32 @@ export const PublicInstitutesView: React.FC = () => {
               className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-indigo-500"
             />
           </div>
-          <button
+          <Button variant="ghost"
             onClick={load}
             className="px-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white"
             title="Refresh"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-          </button>
+          </Button>
         </div>
         {exams.length > 0 && (
           <div className="flex flex-wrap gap-2 justify-center mt-4">
-            <button
+            <Button variant="ghost"
               onClick={() => setExamFilter('')}
               className={`px-3 py-1 rounded-full text-xs font-medium border ${
                 !examFilter ? 'bg-indigo-500/20 border-indigo-500/60 text-indigo-200' : 'bg-slate-900 border-slate-700 text-slate-400'
-              }`}
-            >
+              }`} stateful>
               Sab exams
-            </button>
+            </Button>
             {exams.map((ex) => (
-              <button
+              <Button variant="ghost"
                 key={ex}
                 onClick={() => setExamFilter(ex)}
                 className={`px-3 py-1 rounded-full text-xs font-medium border ${
                   examFilter === ex ? 'bg-indigo-500/20 border-indigo-500/60 text-indigo-200' : 'bg-slate-900 border-slate-700 text-slate-400'
-                }`}
-              >
+                }`} stateful>
                 {ex}
-              </button>
+              </Button>
             ))}
           </div>
         )}
@@ -172,7 +171,7 @@ export const PublicInstitutesView: React.FC = () => {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {visible.map((l) => (
-              <button
+              <Button variant="ghost"
                 key={l.id}
                 onClick={() => openInstituteProfile(l.id, setCurrentView as never)}
                 className="text-left rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/70 p-4 transition group"
@@ -225,7 +224,7 @@ export const PublicInstitutesView: React.FC = () => {
                       Profile <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
-                </button>
+                </Button>
             ))}
           </div>
         </>

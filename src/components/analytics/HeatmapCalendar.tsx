@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { buildHeatmapDays, dayKey, formatMinutes } from '../../lib/studyKit';
+import { Button } from '../ui/Button';
 
 /**
  * Heatmap Calendar — a GitHub-style contribution grid of study minutes.
@@ -112,7 +113,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
                   const isToday = cell.day === todayKey;
                   const isSelected = selectedDay === cell.day;
                   return (
-                    <button
+                    <Button variant="ghost"
                       key={cell.day}
                       type="button"
                       disabled={cell.inFuture}
@@ -134,8 +135,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
                       }`}
                       className={`w-[13px] h-[13px] rounded-xs transition ${LEVEL_BG[cell.level]} ${
                         cell.inFuture ? 'opacity-25 cursor-not-allowed' : 'hover:ring-2 hover:ring-blue-400/70'
-                      } ${isToday ? 'ring-1 ring-cyan-300' : ''} ${isSelected ? 'ring-2 ring-white' : ''}`}
-                    />
+                      } ${isToday ? 'ring-1 ring-cyan-300' : ''} ${isSelected ? 'ring-2 ring-white' : ''}`} stateful />
                   );
                 })}
               </div>

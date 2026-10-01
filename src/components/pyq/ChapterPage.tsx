@@ -342,7 +342,7 @@ export const ChapterPage: React.FC<{
       <AnimatePresence>
         {openDrop === id && (
           <>
-            <button
+            <Button variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close filter"
@@ -1293,7 +1293,7 @@ export const ChapterPage: React.FC<{
             aria-modal="true"
             aria-label="All filters"
           >
-            <button
+            <Button variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close filters"
@@ -1434,7 +1434,7 @@ export const ChapterPage: React.FC<{
             aria-modal="true"
             aria-label="Configure your session"
           >
-            <button
+            <Button variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close session configure"

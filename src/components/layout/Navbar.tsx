@@ -10,13 +10,11 @@ import {
   Sparkles,
   Copy,
   Check,
-  Clock,
   BookOpen,
   ChevronDown,
   Building2,
   Users,
   ShieldCheck,
-  Flame,
   Menu,
   LogOut,
   Sun,
@@ -24,10 +22,9 @@ import {
 } from 'lucide-react';
 import { NO_ASSISTANT_VIEWS } from '../../lib/assistantVisibility';
 import { avatarSrc } from '../../lib/avatar';
-import { localDayKey } from '../../lib/dailyGoals';
 // ✨ Animation: motion/react + navbar slide-down + spring buttons (spec #2 & #7)
 import { motion, AnimatePresence } from 'motion/react';
-import { navbarSlideDuration, StreakCounter } from '../ui/animations';
+import { navbarSlideDuration } from '../ui/animations';
 import { Button } from '../ui/Button';
 import { useTheme } from '../../context/ThemeContext';
 
@@ -52,7 +49,6 @@ export const Navbar: React.FC = () => {
     isAuthenticated,
     logoutAccount,
     childDisplayName,
-    dailyGoals,
     institution,
     platformAdmin,
   } = useApp();
@@ -105,44 +101,10 @@ export const Navbar: React.FC = () => {
     };
   }, [isExamDropdownOpen, isRoleDropdownOpen]);
 
-  // Live streak (consecutive days with a completed goal) — never hardcoded.
-  const streakDays = (() => {
-    const done = new Set(
-      dailyGoals
-        .filter((g) => g.isDone && g.date)
-        .map((g) => String(g.date).slice(0, 10)),
-    );
-    if (done.size === 0) return 0;
-    let s = 0;
-    const c = new Date();
-    // Local day keys (goals are stamped local) — a UTC key rolled over hours
-    // before local midnight and skewed the streak in the evening.
-    if (!done.has(localDayKey(c))) c.setDate(c.getDate() - 1);
-    while (done.has(localDayKey(c))) {
-      s += 1;
-      c.setDate(c.getDate() - 1);
-    }
-    return s;
-  })();
-
-  // M13: exam countdown from RECURRING annual windows (month/day), rolled
-  // forward to the next occurrence (see lib/examSchedule.ts — shared with the
-  // Revision Hub and Syllabus Tracker so every screen shows the same year).
+  // Keep the selected exam's year in the selector without reintroducing the
+  // removed countdown/status pill.
   const examDate = nextExamDate(currentExam);
-  const daysLeft = examDate
-    ? Math.max(0, Math.ceil((examDate.getTime() - Date.now()) / 86400000))
-    : null;
-  const examLabel = examDate
-    ? examDate.toLocaleDateString(undefined, {
-        month: 'short',
-        year: 'numeric',
-      })
-    : '';
-  // "JEE Main 2027" — target year derived from the real next window, never a
-  // hardcoded string that goes stale.
-  const examYearLabel = examDate
-    ? `${currentExam} ${examDate.getFullYear()}`
-    : currentExam;
+  const examYearLabel = examDate ? `${currentExam} ${examDate.getFullYear()}` : currentExam;
 
   // Navigate to current role's respective home dashboard
   const handleLogoClick = () => {
@@ -424,34 +386,6 @@ export const Navbar: React.FC = () => {
             </div>
           )}
         </div>
-
-        {/* Center: Exam Countdown & Daily Streak (STUDENT ONLY) */}
-        {currentUser.role === 'student' && (
-          <div className="hidden lg:flex items-center gap-4 text-xs">
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/70 text-slate-300">
-              <Clock className="w-3.5 h-3.5 text-amber-400" />
-              <span>
-                Target: <strong>{examLabel || '—'}</strong>
-              </span>
-              <span className="text-slate-500">|</span>
-              <span className="text-emerald-400 font-mono font-medium">
-                {daysLeft !== null ? `${daysLeft} Days Left` : '—'}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300">
-              {/* ✨ Animation: 🔥 + streak number pop (scale+spin, spring 200) when the streak changes */}
-              <StreakCounter value={streakDays}>
-                <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-              </StreakCounter>
-              <span className="font-semibold">
-                <StreakCounter value={streakDays}>
-                  {streakDays}-Day Streak
-                </StreakCounter>
-              </span>
-            </div>
-          </div>
-        )}
 
         {/* Right: Unique School-Connect ID, AI Assistant, Role Switcher, Profile.
             Audit #13: five controls sat in one row with 8px between them, so a

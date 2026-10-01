@@ -15,6 +15,7 @@ import { BookOpen, Plus, Trash2, CheckCircle2, AlertCircle, Info } from 'lucide-
 import { useApp } from '../../context/AppContext';
 import { publishPlatformNotes, fetchQuestionFacets } from '../../services/platformContentService';
 import { mergeExamChoices } from '../../lib/questionTaxonomy';
+import { Button } from '../ui/Button';
 
 const inputCls =
   'w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500';
@@ -136,12 +137,12 @@ export const AdminNotesPublisherPanel: React.FC = () => {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-400 font-semibold">Sections (asli notes content)</span>
-            <button
+            <Button variant="ghost"
               onClick={() => setSections((s) => [...s, { heading: '', body: '', points: '' }])}
               className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-indigo-300 font-bold inline-flex items-center gap-1"
             >
               <Plus className="w-3 h-3" /> Section
-            </button>
+            </Button>
           </div>
           {sections.map((s, i) => (
             <div key={i} className="rounded-xl bg-slate-800/40 border border-slate-800 p-2.5 space-y-1.5">
@@ -152,9 +153,9 @@ export const AdminNotesPublisherPanel: React.FC = () => {
                   placeholder={`Section ${i + 1} heading`}
                   className={`${inputCls} text-xs`}
                 />
-                <button onClick={() => setSections((arr) => arr.filter((_, k) => k !== i))} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-rose-300">
+                <Button variant="ghost" onClick={() => setSections((arr) => arr.filter((_, k) => k !== i))} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-rose-300">
                   <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                </Button>
               </div>
               <textarea
                 value={s.body}
@@ -174,9 +175,9 @@ export const AdminNotesPublisherPanel: React.FC = () => {
           ))}
         </div>
 
-        <button onClick={publish} disabled={busy} className="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5">
+        <Button variant="ghost" onClick={publish} disabled={busy} className="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5">
           <BookOpen className="w-3.5 h-3.5" /> {busy ? 'Publish ho raha…' : 'Publish karein'}
-        </button>
+        </Button>
       </div>
     </div>
   );

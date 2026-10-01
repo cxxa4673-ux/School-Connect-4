@@ -7,6 +7,7 @@ import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, C
 import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { primarySubject } from '../../lib/teacherSubject';
 import { ChapterLinks } from '../study/ChapterLinks';
+import { Button } from '../ui/Button';
 
 export const SyllabusTracker: React.FC = () => {
   const {
@@ -94,13 +95,13 @@ export const SyllabusTracker: React.FC = () => {
           </div>
 
           <div className="pt-2">
-            <button
+            <Button variant="ghost"
               onClick={() => setCurrentView('institution-portal')}
               className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition shadow-lg shadow-indigo-600/30 inline-flex items-center gap-2"
             >
               <span>Go to Institution Portal</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -225,12 +226,12 @@ export const SyllabusTracker: React.FC = () => {
         {roster.length === 0 && (
           <div className="flex flex-wrap items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs rounded-xl px-4 py-3">
             <span className="font-semibold">No child linked yet —</span>
-            <button
+            <Button variant="ghost"
               onClick={() => setCurrentView('parent-link')}
               className="font-bold underline underline-offset-2 hover:text-amber-100"
             >
               Link your child
-            </button>
+            </Button>
             <span>to start monitoring their syllabus progress.</span>
           </div>
         )}
@@ -241,34 +242,33 @@ export const SyllabusTracker: React.FC = () => {
             <span className="text-xs font-bold text-slate-400">Monitoring Student:</span>
             <div className="flex items-center gap-2">
               {roster.length === 0 ? (
-                <button
+                <Button variant="ghost"
                   onClick={() => setCurrentView('parent-link')}
                   className="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition bg-emerald-600 text-white shadow-sm hover:bg-emerald-500"
                 >
                   <User className="w-3.5 h-3.5" />
                   <span>Link a child</span>
-                </button>
+                </Button>
               ) : (
                 roster.map((child) => (
-                  <button
+                  <Button variant="ghost"
                     key={child.code}
                     onClick={() => setSelectedChildId(child.code)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition ${
                       activeCode === child.code
                         ? 'bg-emerald-600 text-white shadow-sm'
                         : 'bg-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
+                    }`} stateful>
                     <User className="w-3.5 h-3.5" />
                     <span>{child.name} ({child.code})</span>
-                  </button>
+                  </Button>
                 ))
               )}
             </div>
           </div>
 
           <div className="flex flex-col items-end gap-1">
-            <button
+            <Button variant="ghost"
               onClick={async () => {
                 setChatError(null);
                 if (!activeCode) {
@@ -285,7 +285,7 @@ export const SyllabusTracker: React.FC = () => {
             >
               <MessageSquare className="w-4 h-4" />
               <span>Chat with {displayChildFirst}</span>
-            </button>
+            </Button>
             {chatError && <span className="text-[11px] text-rose-300">{chatError}</span>}
           </div>
         </div>
@@ -324,15 +324,14 @@ export const SyllabusTracker: React.FC = () => {
         {/* Subject Filter Tabs */}
         <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold">
           {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
-            <button
+            <Button variant="ghost"
               key={sub}
               onClick={() => setSelectedSubject(sub)}
               className={`px-3.5 py-1.5 rounded-lg transition ${
                 selectedSubject === sub ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+              }`} stateful>
               {sub}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -581,7 +580,7 @@ export const SyllabusTracker: React.FC = () => {
                 ))}
               </select>
             </label>
-            <button
+            <Button variant="ghost"
               onClick={async () => {
                 // FIX(C5): awaited — the helper now creates the faculty channel
                 // when there is none instead of telling a teacher/student to ask
@@ -594,7 +593,7 @@ export const SyllabusTracker: React.FC = () => {
             >
               <MessageSquare className="w-4 h-4" />
               <span>Open 1-on-1 Doubt Clearing</span>
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -679,7 +678,7 @@ export const SyllabusTracker: React.FC = () => {
               </div>
 
               <div className="flex flex-col items-end gap-1">
-                <button
+                <Button variant="ghost"
                   onClick={async () => {
                     setChatError(null);
                     if (!activeStudent) {
@@ -697,7 +696,7 @@ export const SyllabusTracker: React.FC = () => {
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Message Student</span>
-                </button>
+                </Button>
                 {chatError && <span className="text-[11px] text-rose-300">{chatError}</span>}
               </div>
             </div>
@@ -863,17 +862,16 @@ export const SyllabusTracker: React.FC = () => {
       {/* Filter Tabs - Horizontal Scrolling Carousel on Mobile */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 pt-1 border-b border-slate-800 text-xs font-semibold">
         {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
-          <button
+          <Button variant="ghost"
             key={sub}
             onClick={() => setSelectedSubject(sub)}
             className={`px-4 py-2 rounded-xl whitespace-nowrap transition-all active:scale-95 min-h-[38px] shrink-0 ${
               selectedSubject === sub
                 ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/30'
                 : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
-            }`}
-          >
+            }`} stateful>
             {sub === 'All' ? '✨ All Subjects' : sub === 'Physics' ? '⚡ Physics' : sub === 'Chemistry' ? '🧪 Chemistry' : '📐 Mathematics'}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -957,7 +955,7 @@ export const SyllabusTracker: React.FC = () => {
                       Chapter status:
                     </span>
                     {(['Not Started', 'In Progress', 'Completed', 'Needs Revision'] as const).map((st) => (
-                      <button
+                      <Button variant="ghost"
                         key={st}
                         onClick={() => updateChapterStatus(ch.id, st)}
                         aria-pressed={ch.status === st}
@@ -971,10 +969,9 @@ export const SyllabusTracker: React.FC = () => {
                               ? 'bg-blue-500/20 text-blue-200 border-blue-400/60'
                               : 'bg-slate-700/60 text-slate-200 border-slate-500/60'
                             : 'bg-slate-900 text-slate-500 border-slate-800 hover:text-slate-300 hover:border-slate-700'
-                        }`}
-                      >
+                        }`} stateful>
                         {st}
-                      </button>
+                      </Button>
                     ))}
                   </div>
 
@@ -1019,7 +1016,7 @@ export const SyllabusTracker: React.FC = () => {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-                    <button
+                    <Button variant="ghost"
                       onClick={async () => {
                         setChatError(null);
                         const res = await openChatWithTeacher(
@@ -1033,15 +1030,15 @@ export const SyllabusTracker: React.FC = () => {
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Ask Faculty Doubt on {ch.name}</span>
-                    </button>
+                    </Button>
 
-                    <button
+                    <Button variant="ghost"
                       onClick={() => triggerAIQuickPrompt(`Generate a 5-question diagnostic test on chapter: ${ch.name}`)}
                       className="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 bg-indigo-500/10 px-2.5 py-1 rounded-lg border border-indigo-500/20"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Take Chapter AI Diagnostic</span>
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}

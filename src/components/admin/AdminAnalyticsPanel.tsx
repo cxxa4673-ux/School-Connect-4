@@ -142,9 +142,9 @@ export const AdminAnalyticsPanel: React.FC = () => {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
+          <Button variant="ghost" onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
-          </button>
+          </Button>
           {/* Label says what it does. "Purge Fake Data" was not true: there
               is no fake data to find, and the button deleted real student
               work. */}

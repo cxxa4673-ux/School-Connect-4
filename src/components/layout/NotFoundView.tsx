@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { SearchX, House, ArrowLeft } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 /**
  * 404-style empty-state for unknown views / not-found routes.
@@ -46,20 +47,20 @@ export const NotFoundView: React.FC = () => {
           </p>
         </div>
         <div className="flex gap-3 justify-center">
-          <button
+          <Button variant="ghost"
             onClick={handleHome}
             className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm"
           >
             <House className="w-4 h-4" />
             Go Home
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost"
             onClick={handleBack}
             className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             Go Back
-          </button>
+          </Button>
         </div>
       </div>
     </div>

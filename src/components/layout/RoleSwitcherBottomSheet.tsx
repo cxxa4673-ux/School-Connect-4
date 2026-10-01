@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   ChevronRight,
 } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 export const RoleSwitcherBottomSheet: React.FC = () => {
   const {
@@ -188,13 +189,13 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
             </div>
           </div>
 
-          <button
+          <Button variant="ghost"
             onClick={() => setIsRoleSheetOpen(false)}
             className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition active:scale-95"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
 
         {/* Role Cards List */}
@@ -332,25 +333,25 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
               password to return to it.
             </p>
             <div className="flex items-center gap-2">
-              <button
+              <Button variant="ghost"
                 onClick={confirmSwitch}
                 className="flex-1 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition min-h-[40px]"
               >
                 Yes, preview it
-              </button>
-              <button
+              </Button>
+              <Button variant="ghost"
                 onClick={() => setPendingRole(null)}
                 className="flex-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition min-h-[40px]"
               >
                 Cancel
-              </button>
+              </Button>
             </div>
           </div>
         )}
 
         {/* Bottom Actions */}
         <div className="p-4 bg-slate-950/80 border-t border-slate-800 flex items-center justify-between gap-3 safe-area-pb">
-          <button
+          <Button variant="ghost"
             onClick={() => {
               setIsRoleSheetOpen(false);
               setIsAuthModalOpen(true);
@@ -359,14 +360,14 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
           >
             <ShieldCheck className="w-4 h-4 text-blue-400" />
             <span>Create Custom Account</span>
-          </button>
+          </Button>
 
-          <button
+          <Button variant="ghost"
             onClick={() => setIsRoleSheetOpen(false)}
             className="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition active:scale-95 min-h-[44px]"
           >
             Done
-          </button>
+          </Button>
         </div>
       </div>
     </div>

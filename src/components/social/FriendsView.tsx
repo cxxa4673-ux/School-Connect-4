@@ -22,6 +22,7 @@ import {
   UserCheck,
   Sparkles,
 } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 /**
  * Friends — a real social graph, not just a chat list.
@@ -37,8 +38,6 @@ import {
 const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 const inputCls =
   'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
-const btnPrimary =
-  'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/30 active:scale-95 disabled:opacity-50 transition';
 
 type Tab = 'friends' | 'requests' | 'find';
 
@@ -198,9 +197,9 @@ export const FriendsView: React.FC = () => {
             account data — no separate social profile to maintain.
           </p>
         </div>
-        <button className={btnPrimary} onClick={() => setTab('find')}>
+        <Button variant="primary" onClick={() => setTab('find')}>
           <UserPlus className="w-4 h-4" /> Add friend
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -225,9 +224,9 @@ export const FriendsView: React.FC = () => {
           }`}
         >
           <span>{feedback.text}</span>
-          <button onClick={() => setFeedback(null)} className="text-current/70 hover:text-white">
+          <Button variant="ghost" onClick={() => setFeedback(null)} className="text-current/70 hover:text-white">
             <X className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
       )}
 
@@ -241,16 +240,15 @@ export const FriendsView: React.FC = () => {
         ).map((t) => {
           const Icon = t.icon;
           return (
-            <button
+            <Button variant="ghost"
               key={t.id}
               onClick={() => setTab(t.id)}
               className={`px-3.5 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 font-semibold ${
                 tab === t.id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+              }`} stateful>
               <Icon className="w-3.5 h-3.5" />
               {t.label}
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -281,9 +279,9 @@ export const FriendsView: React.FC = () => {
                     : 'Try a different name or ID.'}
                 </p>
                 {friends.length === 0 && (
-                  <button className={`${btnPrimary} mt-3`} onClick={() => setTab('find')}>
+                  <Button variant="primary" className="mt-3" onClick={() => setTab('find')}>
                     <UserPlus className="w-4 h-4" /> Add your first friend
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -317,27 +315,27 @@ export const FriendsView: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-2 pt-1">
-                      <button
+                      <Button variant="ghost"
                         className="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg px-3 py-2 text-[11px] font-bold text-slate-200 transition"
                         onClick={() => messageFriend(f.id)}
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                         {channel ? 'Open chat' : 'Message'}
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="ghost"
                         className="flex-1 inline-flex items-center justify-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-500/30 rounded-lg px-3 py-2 text-[11px] font-bold text-cyan-200 transition"
                         onClick={() => startPact(f.id)}
                         title="Send a 7-day study pact into the chat"
                       >
                         <Swords className="w-3.5 h-3.5" /> Study pact
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="ghost"
                         className="p-2 rounded-lg text-slate-500 hover:text-rose-300 hover:bg-rose-500/10 transition"
                         title="Remove friend"
                         onClick={() => removeFriend(f.id)}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 );
@@ -363,7 +361,7 @@ export const FriendsView: React.FC = () => {
                       <p className="text-xs font-bold text-white truncate">{r.friendName}</p>
                       <p className="text-[10px] text-slate-500">{r.friendSchoolConnectId} • {timeAgo(r.requestedAt)}</p>
                     </div>
-                    <button
+                    <Button variant="ghost"
                       className="p-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white"
                       title="Accept"
                       onClick={() => {
@@ -372,10 +370,10 @@ export const FriendsView: React.FC = () => {
                       }}
                     >
                       <Check className="w-3.5 h-3.5" />
-                    </button>
-                    <button className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Decline" onClick={() => declineFriendRequest(r.id)}>
+                    </Button>
+                    <Button variant="ghost" className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Decline" onClick={() => declineFriendRequest(r.id)}>
                       <X className="w-3.5 h-3.5" />
-                    </button>
+                    </Button>
                   </div>
                 ))}
               </div>
@@ -395,9 +393,9 @@ export const FriendsView: React.FC = () => {
                       <p className="text-xs font-bold text-white truncate">{r.friendName}</p>
                       <p className="text-[10px] text-slate-500">waiting • sent {timeAgo(r.requestedAt)}</p>
                     </div>
-                    <button className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Cancel request" onClick={() => removeFriend(r.id)}>
+                    <Button variant="ghost" className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Cancel request" onClick={() => removeFriend(r.id)}>
                       <X className="w-3.5 h-3.5" />
-                    </button>
+                    </Button>
                   </div>
                 ))}
               </div>
@@ -433,17 +431,17 @@ export const FriendsView: React.FC = () => {
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
               />
-              <button className={`${btnPrimary} w-full`} onClick={() => void submitRequest()} disabled={busy || !idInput.trim()}>
+              <Button variant="primary" fullWidth onClick={() => void submitRequest()} disabled={busy || !idInput.trim()}>
                 {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserPlus className="w-4 h-4" />}
                 {busy ? 'Checking…' : 'Send request'}
-              </button>
+              </Button>
             </div>
 
             <div className="mt-4 p-3 rounded-lg bg-slate-950 border border-slate-800">
               <p className="text-[10px] uppercase tracking-wide text-slate-500 font-bold mb-1">Your ID to share</p>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-sm text-cyan-300">{currentUser.schoolConnectId || 'not set'}</span>
-                <button
+                <Button variant="ghost"
                   className="text-[11px] text-slate-400 hover:text-white font-semibold"
                   onClick={async () => {
                     const ok = await copyText(currentUser.schoolConnectId || '');
@@ -451,7 +449,7 @@ export const FriendsView: React.FC = () => {
                   }}
                 >
                   Copy
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -489,7 +487,7 @@ export const FriendsView: React.FC = () => {
                       {cm.schoolConnectId} • {cm.batchName}
                     </p>
                   </div>
-                  <button
+                  <Button variant="ghost"
                     className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition"
                     onClick={async () => {
                       try {
@@ -501,8 +499,8 @@ export const FriendsView: React.FC = () => {
                     }}
                   >
                     Add
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="ghost"
                     className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition disabled:opacity-50"
                     disabled={busy}
                     onClick={async () => {
@@ -525,7 +523,7 @@ export const FriendsView: React.FC = () => {
                     title={`Open a chat with ${cm.name}`}
                   >
                     Chat
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>

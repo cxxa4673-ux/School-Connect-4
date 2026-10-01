@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useApp } from "../../context/AppContext";
 import { ownAttempts } from "../../lib/preparation";
 import { Panel, button, field, secondary } from "./PrepUI";
+import { Button } from '../ui/Button';
 export function StructuredSeries() {
   const {
     tests,
@@ -57,12 +58,11 @@ export function StructuredSeries() {
                 attempts.some((a) => a.testId === t.id),
               ).length;
               return (
-                <button
+                <Button variant="ghost"
                   key={type}
                   aria-pressed={active === type}
                   className={`text-left rounded-xl border p-4 ${active === type ? "border-blue-500 bg-blue-950/30" : "border-slate-700 bg-slate-800"}`}
-                  onClick={() => setSelected(active === type ? "" : type)}
-                >
+                  onClick={() => setSelected(active === type ? "" : type)} stateful>
                   <h3 className="font-semibold">
                     {currentExam} · {groupName(type)}
                   </h3>
@@ -80,7 +80,7 @@ export function StructuredSeries() {
                   <p className="text-xs text-slate-400">
                     {completed}/{group.length} completed · Explore collection →
                   </p>
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -145,7 +145,7 @@ export function StructuredSeries() {
                       {done.length} attempt(s)
                     </p>
                   )}
-                  <button
+                  <Button variant="ghost"
                     className={button}
                     onClick={() =>
                       currentUser.role === "parent"
@@ -158,7 +158,7 @@ export function StructuredSeries() {
                       : done.length
                         ? "Retake test"
                         : "Start test"}
-                  </button>
+                  </Button>
                 </details>
               );
             })}
@@ -169,9 +169,9 @@ export function StructuredSeries() {
             )}
           </div>
           {active && (
-            <button className={secondary} onClick={() => setSelected("")}>
+            <Button variant="ghost" className={secondary} onClick={() => setSelected("")}>
               Show all collections
-            </button>
+            </Button>
           )}
         </>
       )}

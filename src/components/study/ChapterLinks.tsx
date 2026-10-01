@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge } from '../../lib/chapterContent';
 import { requestDeckOpen, requestPyqOpen, requestRevisionOpen, requestStudyOpen } from '../../lib/studyHandoff';
+import { Button } from '../ui/Button';
 
 interface ChapterLinksProps {
   subject?: string;
@@ -50,17 +51,17 @@ export const ChapterLinks: React.FC<ChapterLinksProps> = ({ subject, chapter, co
       {!compact && <span className="text-[10px] uppercase tracking-wide font-bold text-slate-500 mr-0.5">Revise:</span>}
       {knowledge && (
         <>
-          <button type="button" className={btn} onClick={() => go('guide')} title="Study guide"><BookOpen className="w-3.5 h-3.5 text-emerald-300" />{!compact && 'Guide'}</button>
-          <button type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'shortnotes', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Short notes"><Sparkles className="w-3.5 h-3.5 text-amber-300" />{!compact && 'Notes'}</button>
-          <button type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'formulas', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Formula sheet"><Sigma className="w-3.5 h-3.5 text-cyan-300" />{!compact && 'Formulas'}</button>
-          <button type="button" className={btn} onClick={() => go('map')} title="Mind map"><Network className="w-3.5 h-3.5 text-purple-300" />{!compact && 'Mind map'}</button>
-          <button type="button" className={btn} onClick={() => { requestDeckOpen(knowledge.chapter); setCurrentView('mind-maps'); }} title="Flashcard deck"><Brain className="w-3.5 h-3.5 text-rose-300" />{!compact && 'Flashcards'}</button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => go('guide')} title="Study guide"><BookOpen className="w-3.5 h-3.5 text-emerald-300" />{!compact && 'Guide'}</Button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'shortnotes', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Short notes"><Sparkles className="w-3.5 h-3.5 text-amber-300" />{!compact && 'Notes'}</Button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'formulas', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Formula sheet"><Sigma className="w-3.5 h-3.5 text-cyan-300" />{!compact && 'Formulas'}</Button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => go('map')} title="Mind map"><Network className="w-3.5 h-3.5 text-purple-300" />{!compact && 'Mind map'}</Button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => { requestDeckOpen(knowledge.chapter); setCurrentView('mind-maps'); }} title="Flashcard deck"><Brain className="w-3.5 h-3.5 text-rose-300" />{!compact && 'Flashcards'}</Button>
         </>
       )}
       {pyq.count > 0 && (
-        <button type="button" className={btn} onClick={() => { requestPyqOpen({ subject, chapter: pyq.bankChapter }); setCurrentView('pyq'); }} title={`${pyq.count} previous-year questions`}>
+        <Button variant="ghost" type="button" className={btn} onClick={() => { requestPyqOpen({ subject, chapter: pyq.bankChapter }); setCurrentView('pyq'); }} title={`${pyq.count} previous-year questions`}>
           <Target className="w-3.5 h-3.5 text-orange-300" />{compact ? pyq.count : `${pyq.count} PYQs`}
-        </button>
+        </Button>
       )}
     </div>
   );

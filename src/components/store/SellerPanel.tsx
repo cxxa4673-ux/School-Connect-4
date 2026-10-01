@@ -25,6 +25,7 @@ import {
 import { storeBadge, listedStoreItems } from '../../lib/storeScope';
 import { formatPaise, formatPrice, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
+import { Button } from '../ui/Button';
 import {
   BadgeIndianRupee,
   BookOpen,
@@ -317,13 +318,13 @@ export const SellerPanel: React.FC = () => {
               </p>
             </div>
           </div>
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setCurrentView('ncert' as never)}
             className="ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
           >
             Nayi book publish karo
-          </button>
+          </Button>
         </div>
 
         {/* Stats */}
@@ -362,16 +363,17 @@ export const SellerPanel: React.FC = () => {
           <span className="px-2 py-0.5 rounded-md border border-slate-700 bg-slate-800/60 text-slate-300 font-semibold">
             {formatPaise(payouts_summary.paidPaise)} bheja gaya
           </span>
-          <button
-            type="button"
+          <Button
+            variant="success"
+            size="sm"
+            className="ml-auto"
             onClick={requestPayout}
             disabled={claimablePaise <= 0}
-            className="ml-auto px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {claimablePaise > 0
               ? `Payout maango (${formatPaise(claimablePaise)})`
               : 'Payout ke liye kuch pending nahi'}
-          </button>
+          </Button>
         </p>
 
         {refreshed && (
@@ -459,23 +461,23 @@ export const SellerPanel: React.FC = () => {
                   {String(o.createdAt || '').slice(0, 10)}
                 </span>
                 <span className="ml-auto flex items-center gap-1.5">
-                  <button
-                    type="button"
+                  <Button
+                    variant="success"
+                    size="sm"
                     onClick={() => void markPaid(o)}
                     disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
-                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {markPaidBusyId === o.id ? 'Mark ho raha…' : 'Payment received'}
-                  </button>
-                  <button
-                    type="button"
+                  </Button>
+                  <Button
+                    variant="danger"
+                    size="sm"
                     onClick={() => void cancelPending(o)}
                     disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
                     aria-label={`Cancel ${o.itemTitle}`}
-                    className="px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500/50 hover:text-red-300 text-[11px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {cancelBusyId === o.id ? 'Cancel ho raha…' : 'Cancel'}
-                  </button>
+                  </Button>
                 </span>
               </li>
             ))}
@@ -507,22 +509,22 @@ export const SellerPanel: React.FC = () => {
                     placeholder="Apna jawab likho…"
                     className="min-w-[180px] flex-1 rounded-lg border border-slate-700 bg-slate-950/60 px-2 py-1 text-[11px] text-slate-100 placeholder:text-slate-500"
                   />
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => void resolveIssue(o)}
                     className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
                   >
                     Resolve
-                  </button>
+                  </Button>
                   {o.status === 'paid' && (
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => void refundOrder(o)}
                       disabled={refundBusyId === o.id}
                       className="px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-[11px] font-semibold disabled:opacity-60"
                     >
                       Refund
-                    </button>
+                    </Button>
                   )}
                 </div>
               </li>
@@ -550,14 +552,14 @@ export const SellerPanel: React.FC = () => {
                 <span className="text-[11px] text-slate-400">
                   {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} · {o.gateway}
                 </span>
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => void refundOrder(o)}
                   disabled={refundBusyId === o.id}
                   className="ml-auto px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-[11px] font-semibold disabled:opacity-60"
                 >
                   {refundBusyId === o.id ? 'Refund ho raha…' : 'Refund'}
-                </button>
+                </Button>
               </li>
             ))}
           </ul>

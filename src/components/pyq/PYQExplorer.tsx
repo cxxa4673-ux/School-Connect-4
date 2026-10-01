@@ -481,7 +481,7 @@ export const PYQExplorer: React.FC = () => {
                             <AnimatePresence>
                               {menuOpen === card.subject && (
                                 <>
-                                  <button
+                                  <Button variant="ghost"
                                     data-structural=""
                                     tabIndex={-1}
                                     aria-label="Close menu"
@@ -549,39 +549,37 @@ export const PYQExplorer: React.FC = () => {
               aria-label="Create your perfect test"
               className="p-3.5 rounded-xl border border-blue-500/30 bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950 shadow-lg"
             >
-              <div className="flex flex-col lg:flex-row gap-3 lg:items-center">
-                <div className="flex-1 space-y-3">
-                  <h2 className="text-base font-bold text-white">
-                    Create your perfect test
-                  </h2>
-                  <p className="text-xs text-slate-300">
-                    Build a personalized practice session, exactly the way you
-                    want.
-                  </p>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                    {builderFeatures.map((f) => (
-                      <div
-                        key={f.title}
-                        className="flex items-start gap-2 rounded-lg border border-slate-700/70 bg-slate-900/60 p-2"
-                      >
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-blue-500/30 bg-blue-500/10 text-blue-300">
-                          {f.icon}
-                        </span>
-                        <div>
-                          <p className="text-xs font-semibold text-slate-100">
-                            {f.title}
-                          </p>
-                          <p className="text-[11px] text-slate-400">{f.text}</p>
-                        </div>
+              <div className="space-y-3">
+                <h2 className="text-base font-bold text-white">
+                  Create your perfect test
+                </h2>
+                <p className="text-xs text-slate-300">
+                  Build a personalized practice session, exactly the way you
+                  want.
+                </p>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                  {builderFeatures.map((f) => (
+                    <div
+                      key={f.title}
+                      className="flex items-start gap-2 rounded-lg border border-slate-700/70 bg-slate-900/60 p-2"
+                    >
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-blue-500/30 bg-blue-500/10 text-blue-300">
+                        {f.icon}
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold text-slate-100">
+                          {f.title}
+                        </p>
+                        <p className="text-[11px] text-slate-400">{f.text}</p>
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="shrink-0 flex lg:flex-col items-center gap-2">
+                <div className="flex flex-col items-center gap-1.5 pt-1 text-center">
                   <Button variant="primary" onClick={() => setBuilderOpen(true)}>
                     Start Creating
                   </Button>
-                  <p className="text-[11px] text-slate-400 lg:text-center">
+                  <p className="text-[11px] text-slate-400">
                     Uses your PYQ bank · saved setups reuse anytime
                   </p>
                 </div>
@@ -659,7 +657,7 @@ export const PYQExplorer: React.FC = () => {
             aria-modal="true"
             aria-label={`${statsData.subject} statistics`}
           >
-            <button
+            <Button variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close statistics"
@@ -782,7 +780,7 @@ export const PYQExplorer: React.FC = () => {
             aria-modal="true"
             aria-label="Create your perfect test"
           >
-            <button
+            <Button variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close test builder"

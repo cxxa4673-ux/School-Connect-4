@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Plus, Trash2, BookOpen, Layers } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 /**
  * Admin manager for Exams & Classes.
@@ -124,20 +125,20 @@ export const ExamClassManager: React.FC = () => {
             Every account’s dropdown loses it.
           </p>
           <div className="flex gap-2 shrink-0">
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={confirmRemove}
               className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
             >
               Yes, remove
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               type="button"
               onClick={() => setPending(null)}
               className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition border border-slate-700"
             >
               Cancel
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -166,13 +167,13 @@ export const ExamClassManager: React.FC = () => {
             aria-label="New exam name"
             className="flex-1 py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500"
           />
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={submitExam}
             className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" /> Add
-          </button>
+          </Button>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -182,7 +183,7 @@ export const ExamClassManager: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-200 text-xs"
             >
               {ex}
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setPending({ kind: 'exam', value: ex })}
                 className="text-slate-500 hover:text-rose-400 transition"
@@ -190,7 +191,7 @@ export const ExamClassManager: React.FC = () => {
                 aria-label={`Remove exam ${ex}`}
               >
                 <Trash2 className="w-3 h-3" />
-              </button>
+              </Button>
             </span>
           ))}
         </div>
@@ -220,13 +221,13 @@ export const ExamClassManager: React.FC = () => {
             aria-label="New class name"
             className="flex-1 py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500"
           />
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={submitClass}
             className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" /> Add
-          </button>
+          </Button>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -236,7 +237,7 @@ export const ExamClassManager: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-200 text-xs"
             >
               {c}
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setPending({ kind: 'class', value: c })}
                 className="text-slate-500 hover:text-rose-400 transition"
@@ -244,7 +245,7 @@ export const ExamClassManager: React.FC = () => {
                 aria-label={`Remove class ${c}`}
               >
                 <Trash2 className="w-3 h-3" />
-              </button>
+              </Button>
             </span>
           ))}
         </div>

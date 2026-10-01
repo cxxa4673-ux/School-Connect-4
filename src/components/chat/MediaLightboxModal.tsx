@@ -97,7 +97,7 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
             {/* Play/Pause Centre Button — a 64px circular media control: its
                 geometry IS the control, so it stays a marked glyph cell rather
                 than being crushed into the rectangular Button grid. */}
-            <button
+            <Button variant="ghost"
               type="button"
               data-glyph-cell=""
               onClick={() => setIsPlaying(!isPlaying)}
@@ -109,7 +109,7 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
               ) : (
                 <Play className="w-8 h-8 fill-current ml-1" aria-hidden="true" />
               )}
-            </button>
+            </Button>
 
             {/* Video Controls Bar */}
             <div className="absolute bottom-0 inset-x-0 p-3 bg-slate-950/80 flex items-center justify-between text-xs text-white">

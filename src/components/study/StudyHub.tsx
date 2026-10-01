@@ -4,7 +4,7 @@ import { useApp } from '../../context/AppContext';
 import type { ResourceItem, SubjectName } from '../../types';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { contentUrlFor } from '../../services/storeService';
-import { itemMatchesShelf, LIBRARY_SHELVES, visibleLibraryItems } from '../../lib/libraryScope';
+import { itemMatchesShelf, LIBRARY_SHELVES, visibleLibraryItems, type LibraryShelf } from '../../lib/libraryScope';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { buildAllChapterResources } from '../../lib/chapterContent';
 import { consumeStudyOpen } from '../../lib/studyHandoff';
@@ -28,8 +28,11 @@ import {
   Star,
   ArrowRight,
   CheckCircle2,
-  Layers,
   Store,
+  Layers,
+  Sigma,
+  ListChecks,
+  RotateCcw,
 } from 'lucide-react';
 
 /**
@@ -46,12 +49,39 @@ import {
 
 type StudyItem = ResourceItem & { readTime?: string; badgeText?: string };
 
-const ICON_FOR: Record<string, React.ReactNode> = {
-  Guides: <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />,
-  Notes: <FileText className="w-3.5 h-3.5" aria-hidden="true" />,
-  'Concept Maps': <Network className="w-3.5 h-3.5" aria-hidden="true" />,
-  'Formula Sheets': <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />,
-  'Lecture Notes': <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />,
+const MATERIAL_CARDS: Record<LibraryShelf, { description: string; icon: React.ReactNode }> = {
+  All: {
+    description: 'Har type ka study material',
+    icon: <Layers className="h-4 w-4" aria-hidden="true" />,
+  },
+  Books: {
+    description: 'Books aur courses',
+    icon: <BookOpen className="h-4 w-4" aria-hidden="true" />,
+  },
+  Guides: {
+    description: 'Step-by-step study guides',
+    icon: <GraduationCap className="h-4 w-4" aria-hidden="true" />,
+  },
+  Notes: {
+    description: 'Quick revision notes',
+    icon: <FileText className="h-4 w-4" aria-hidden="true" />,
+  },
+  'Concept Maps': {
+    description: 'Visual concept connections',
+    icon: <Network className="h-4 w-4" aria-hidden="true" />,
+  },
+  'Formula Sheets': {
+    description: 'Formulae and unit checks',
+    icon: <Sigma className="h-4 w-4" aria-hidden="true" />,
+  },
+  Practice: {
+    description: 'Practice sets and tests',
+    icon: <ListChecks className="h-4 w-4" aria-hidden="true" />,
+  },
+  'Revision Papers': {
+    description: 'Final revision papers',
+    icon: <RotateCcw className="h-4 w-4" aria-hidden="true" />,
+  },
 };
 
 const readTimeFor = (item: StudyItem): string => {
@@ -197,155 +227,170 @@ export const StudyHub: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto pb-10">
-      {/* ---------------------------------------------------------- header */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-950/70 via-slate-900 to-indigo-950 border border-blue-500/30 text-white shadow-lg">
-        <div className="flex flex-col md:flex-row md:items-center gap-4">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                Study
-              </span>
-              <span className="text-xs text-slate-400 font-mono">
-                {currentExam || 'Aapka exam'} • {allItems.length} material
-              </span>
+    <div className="mx-auto max-w-7xl space-y-3 pb-8">
+      {/* Focused Study home: one clear purpose, two deliberate actions, then a compact finder. */}
+      <header className="rounded-2xl bg-slate-900/70 p-5 shadow-sm sm:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
+              <span className="text-blue-300">Study library</span>
+              <span className="h-1 w-1 rounded-full bg-slate-500" aria-hidden="true" />
+              <span className="text-slate-400">{currentExam || 'Aapka exam'}</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
-              Padho, revise karo, practice karo — sab ek jagah
+            <h1 className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
+              Padhai, bina clutter ke.
             </h1>
-            <p className="text-xs text-slate-300">
-              Guides, notes, formula sheets, concept maps aur practice — Library aur Book Store se
-              seedha yahan.
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              Guides, notes, formula sheets aur concept maps — jo chahiye, use dhoondo aur seedha padhna shuru karo.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 md:ml-auto">
-            <Button
-              variant="primary"
-             
-              onClick={() => launchAIFormulaSheet(currentExam)}
-            >
-              <Sparkles className="w-4 h-4 text-blue-200" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+            <Button variant="primary" onClick={() => launchAIFormulaSheet(currentExam)}>
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
               AI Formula Sheet
             </Button>
-            <Button
-              variant="secondary"
-             
-              onClick={() => setCurrentView('book-store' as never)}
-            >
-              <Store className="w-4 h-4 text-amber-300" aria-hidden="true" />
+            <Button variant="secondary" onClick={() => setCurrentView('book-store' as never)}>
+              <Store className="h-4 w-4 text-amber-300" aria-hidden="true" />
               Book Store
             </Button>
-            {/* Audit #14: the header used to repeat "Library" as a button,
-                while the sidebar already has Library as a primary destination —
-                two "primary" ways to the same place, which is a wayfinding
-                smell rather than a shortcut. The sidebar owns it now, and the
-                library's own empty state is the only second entry point. */}
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* ------------------------------------------------- tabs + filters */}
-      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm">
-        {/* Tabs first, left-aligned: the centred 3-column grid that used to
-            hold them pushed the search to the far edge of the panel, away from
-            the filters it belongs with (audit #11). */}
-        <div className="flex items-center gap-1 self-start bg-slate-800/80 p-1 rounded-xl border border-slate-700">
-            {(
-              [
-                ['explore', 'Explore'],
-                ['mine', `Meri Study (${myItems.length})`],
-              ] as const
-            ).map(([key, label]) => (
-              <Chip
-                selected={tab === key}
-                key={key}
-               
-                onClick={() => setTab(key)}
-                aria-pressed={tab === key}
-              >
-                {label}
-              </Chip>
-            ))}
-        </div>
+      {/* Browse controls: centred mode switch, then material cards and familiar subject chips. */}
+      <section className="rounded-2xl bg-slate-900/70 p-3 shadow-sm sm:p-4" aria-label="Study material finder">
+        <div className="space-y-3">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <span aria-hidden="true" />
+            <div aria-label="Study sections" className="flex items-center gap-1 rounded-xl bg-slate-950/40 p-1">
+              {(
+                [
+                  ['explore', 'Explore'],
+                  ['mine', `Meri Study (${myItems.length})`],
+                ] as const
+              ).map(([key, label]) => (
+                <Button
+                  stateful
+                  variant={tab === key ? 'primary' : 'ghost'}
+                  type="button"
+                  aria-pressed={tab === key}
+                  key={key}
+                  onClick={() => setTab(key)}
+                  className={`min-w-32 rounded-lg px-5 ${
+                    tab === key
+                      ? 'shadow-sm shadow-blue-900/20'
+                      : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
+                  }`}
+                >
+                  {label}
+                </Button>
+              ))}
+            </div>
+            <p className="justify-self-end text-right text-[11px] text-slate-400">
+              {tab === 'explore'
+                ? `${visible.length} of ${allItems.length} resources`
+                : 'Saved material'}
+            </p>
+          </div>
 
-        {tab === 'explore' && (
-          <>
-            {/* Find + filter as ONE group (audit #11): the category shelves and
-                the search sit in the same row on desktop, so "kis shelf me" and
-                "kya dhoondna hai" read as the same decision — and the search
-                stays visible on the "Meri Study" tab below. */}
-            <div className="flex flex-col lg:flex-row lg:items-center gap-2">
-              <div className="relative order-1 lg:order-2 w-full lg:w-72 lg:shrink-0 lg:ml-auto">
-              <Search
-                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
-                aria-hidden="true"
-              />
-              <input
-                type="text"
-                placeholder="Topic, chapter ya teacher dhoondo…"
-                aria-label="Study material me dhoondo"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
-              />
-            </div>
-            {/* Shelves — wahi jo Library me hain */}
-            <div className="order-2 lg:order-1 flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 lg:flex-1">
-              {shelves.map((s) => {
-                const count = allItems.filter((i) => itemMatchesShelf(i, s)).length;
-                return (
-                  <Chip
-                    selected={shelf === s}
-                    key={s}
-                   
-                    data-shelf={s}
-                    title={
-                      s === 'All' || !shelfUsage[s]
-                        ? s
-                        : `${s} — tumne ${shelfUsage[s]} baar khola, isliye aage hai`
-                    }
-                    onClick={() => {
-                      setShelf(s);
-                      // Jo chip chala wo aage aa jaye — agli baar pehle wahi.
-                      if (s !== 'All') {
-                        recordShelfUse(currentUser?.id, s);
-                        setUsageTick((n) => n + 1);
-                      }
-                    }}
-                    aria-pressed={shelf === s}
-                  >
-                    {ICON_FOR[s] || <Layers className="w-3.5 h-3.5" aria-hidden="true" />}
-                    {s}
-                    {count > 0 && <span className="text-xs text-slate-400">{count}</span>}
-                  </Chip>
-                );
-              })}
-            </div>
-            </div>
+          {tab === 'explore' && (
+            <>
+              <label className="relative block">
+                <span className="sr-only">Study material me dhoondo</span>
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+                <input
+                  type="text"
+                  placeholder="Topic, chapter ya teacher dhoondo…"
+                  aria-label="Study material me dhoondo"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="h-10 w-full rounded-xl bg-slate-950/50 py-2 pl-10 pr-3 text-xs text-white outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500/60"
+                />
+              </label>
 
-            {subjects.length > 0 && (
-              <div className="flex items-center gap-1.5 bg-slate-800/60 p-1 rounded-lg border border-slate-700 overflow-x-auto custom-scrollbar">
-                {(['All', ...subjects] as const).map((sub) => (
-                  <Chip
-                    selected={subject === sub}
-                    key={sub}
-                   
-                    onClick={() => setSubject(sub as SubjectName | 'All')}
-                    aria-pressed={subject === sub}
-                  >
-                    {sub}
-                  </Chip>
-                ))}
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Material type">
+                {shelves.map((s) => {
+                  const selected = shelf === s;
+                  const count = allItems.filter((item) => itemMatchesShelf(item, s)).length;
+                  const material = MATERIAL_CARDS[s];
+                  return (
+                    <Button
+                      stateful
+                      variant={selected ? 'primary' : 'secondary'}
+                      type="button"
+                      data-shelf={s}
+                      aria-pressed={selected}
+                      key={s}
+                      onClick={() => {
+                        setShelf(s);
+                        if (s !== 'All') {
+                          recordShelfUse(currentUser?.id, s);
+                          setUsageTick((n) => n + 1);
+                        }
+                      }}
+                      className="h-full min-h-24 w-full flex-col items-start justify-start rounded-xl p-3 text-left"
+                    >
+                      <span className={selected ? 'text-blue-100' : 'text-blue-400'}>{material.icon}</span>
+                      <span className="mt-2 text-sm font-bold">
+                        {s === 'All' ? 'All material' : s}
+                      </span>
+                      <span className={selected ? 'mt-0.5 text-[11px] text-blue-100/80' : 'mt-0.5 text-[11px] text-slate-400'}>
+                        {material.description} · {count}
+                      </span>
+                    </Button>
+                  );
+                })}
               </div>
-            )}
-          </>
-        )}
+
+              {subjects.length > 0 && (
+                <div className="flex items-center gap-1.5 overflow-x-auto rounded-lg bg-slate-800/60 p-1 custom-scrollbar" aria-label="Subject filters">
+                  {(['All', ...subjects] as const).map((sub) => (
+                    <Chip
+                      selected={subject === sub}
+                      key={sub}
+                      onClick={() => setSubject(sub as SubjectName | 'All')}
+                      aria-pressed={subject === sub}
+                    >
+                      {sub}
+                    </Chip>
+                  ))}
+                </div>
+              )}
+
+              {(query || shelf !== 'All' || subject !== 'All') && (
+                <div className="flex justify-end">
+                  <Button
+                    variant="ghost"
+                    type="button"
+                    onClick={() => {
+                      setQuery('');
+                      setShelf('All');
+                      setSubject('All');
+                    }}
+                    className="text-slate-400 hover:text-slate-100"
+                  >
+                    Clear filters
+                  </Button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+
+      <div>
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-400">
+          {tab === 'explore' ? 'Browse resources' : 'Your collection'}
+        </p>
+        <h2 className="mt-1 text-lg font-bold text-white">
+          {tab === 'explore' ? 'Find the right material and get started.' : 'Continue from where you left off.'}
+        </h2>
       </div>
 
       {/* ------------------------------------------------------- grid */}
       {visible.length === 0 ? (
-        <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
-          <BookOpen className="w-8 h-8 text-slate-600 mx-auto" aria-hidden="true" />
+        <div className="space-y-2 rounded-2xl bg-slate-900/70 p-8 text-center shadow-sm">
+          <BookOpen className="mx-auto h-8 w-8 text-slate-600" aria-hidden="true" />
           <p className="text-slate-300 text-sm font-semibold">
             {tab === 'mine'
               ? 'Meri Study abhi khali hai.'
@@ -354,7 +399,7 @@ export const StudyHub: React.FC = () => {
           <p className="text-slate-500 text-xs">
             {tab === 'mine'
               ? 'Book Store se koi book lo ya Library kholo — wo yahan apne aap aa jayegi.'
-              : 'Dusra shelf, subject ya search try karo.'}
+              : 'Dusra material type, subject ya search try karo.'}
           </p>
           <Button
             variant="primary"
@@ -379,13 +424,13 @@ export const StudyHub: React.FC = () => {
               <StaggerItem key={item.id} className="h-full">
                 <motion.article
                   whileHover={{ y: -3 }}
-                  className="relative h-full p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/40 transition flex flex-col gap-3 shadow-sm"
+                  className="relative flex h-full flex-col gap-3 rounded-2xl bg-slate-900/75 p-5 shadow-sm transition-[background-color,box-shadow] hover:bg-slate-900 hover:shadow-md"
                 >
                   <div className="flex items-start gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                      {item.subject || 'General'} • {item.contentType}
+                    <span className="rounded-full bg-blue-500/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-blue-300">
+                      {item.subject || 'General'} · {item.contentType}
                     </span>
-                    <span className="ml-auto text-xs font-mono text-slate-400 whitespace-nowrap">
+                    <span className="ml-auto whitespace-nowrap text-[11px] font-medium text-slate-400">
                       {readTimeFor(item)}
                     </span>
                   </div>
@@ -395,9 +440,9 @@ export const StudyHub: React.FC = () => {
                       so without this the "AI" and "Padho" buttons sit at
                       different heights across a row (audit #10). */}
                   <div className="flex-1">
-                    <h2 className="text-sm font-bold text-white leading-snug">{item.title}</h2>
+                    <h2 className="text-[15px] font-bold leading-snug text-white">{item.title}</h2>
                     {item.description && (
-                      <p className="mt-1 text-xs text-slate-300 leading-relaxed line-clamp-3">
+                      <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-300">
                         {item.description}
                       </p>
                     )}
@@ -419,20 +464,19 @@ export const StudyHub: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="mt-auto flex items-center gap-2 pt-3 border-t border-slate-800">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
                     <span
-                      className={`px-2 py-0.5 rounded-md text-xs font-bold border ${
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
                         owned || badge.kind === 'free'
-                          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                          : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                          ? 'bg-emerald-500/15 text-emerald-300'
+                          : 'bg-amber-500/15 text-amber-300'
                       }`}
                     >
                       {owned ? 'MERI STUDY' : badge.label}
                     </span>
-                    <div className="ml-auto flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5">
                       <Button
-                        variant="secondary"
-                       
+                        variant="ghost"
                         onClick={() =>
                           triggerAIQuickPrompt(
                             `Give me an interactive quiz and study guide on: ${item.title}`,
@@ -441,15 +485,15 @@ export const StudyHub: React.FC = () => {
                         title="AI Study Guide"
                         aria-label={`AI se padho: ${item.title}`}
                       >
-                        <Sparkles className="w-4 h-4" aria-hidden="true" />
+                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                        Ask AI
                       </Button>
                       <Button
                         variant="primary"
-                       
                         onClick={() => openGuide(item)}
                         aria-label={`Open ${item.title}`}
                       >
-                        <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                         Padho
                       </Button>
                     </div>

@@ -11,6 +11,7 @@ import { usePyqIndex } from './usePyqIndex';
 import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
 import type { SubjectName } from '../../types';
+import { Button } from '../ui/Button';
 
 interface ShortNotesGridProps {
   focusKnowledgeId?: string | null;
@@ -95,9 +96,9 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
         </div>
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
           {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
-            <button key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+            <Button variant="ghost" key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
               {s}
-            </button>
+            </Button>
           ))}
         </div>
         <div className="relative min-w-[180px]">
@@ -133,9 +134,9 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
                           {it.topics.length ? ` · ${it.topics.join(', ')}` : ''}
                         </div>
                       </div>
-                      <button type="button" onClick={() => setOpenPackNote(expanded ? null : it.key)} className="text-[11px] font-bold text-cyan-300 hover:underline">
+                      <Button variant="ghost" type="button" onClick={() => setOpenPackNote(expanded ? null : it.key)} className="text-[11px] font-bold text-cyan-300 hover:underline">
                         {expanded ? 'Hide' : 'Read'}
-                      </button>
+                      </Button>
                     </div>
                     {expanded && (
                       <div className="mt-3 pt-3 border-t border-slate-800 text-[13px] leading-relaxed">
@@ -164,13 +165,13 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${SUBJECT_TONE[k.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>{k.subject}</span>
                 <span className="text-[10px] text-slate-400">{readMinutes(k)} min read{k.weightage ? ` · ${k.weightage}` : ''}</span>
               </div>
-              <button type="button" onClick={() => setOpen(expanded ? null : k.id)} className="text-left">
+              <Button variant="ghost" type="button" onClick={() => setOpen(expanded ? null : k.id)} className="text-left">
                 <h4 className="text-sm font-bold text-white leading-snug flex items-start justify-between gap-2">
                   <span>{k.chapter}</span>
                   {expanded ? <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" /> : <ChevronRight className="w-4 h-4 text-slate-500 shrink-0" />}
                 </h4>
                 {!expanded && <p className="text-[11px] text-slate-400 mt-1 leading-relaxed line-clamp-3">{k.summary}</p>}
-              </button>
+              </Button>
 
               {!expanded && k.notes[0] && (
                 <ul className="space-y-1 text-[11px] text-slate-300">
@@ -216,28 +217,28 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
               )}
 
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2 border-t border-slate-800 text-[11px] mt-auto">
-                <button type="button" onClick={() => setOpen(expanded ? null : k.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">
+                <Button variant="ghost" type="button" onClick={() => setOpen(expanded ? null : k.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">
                   {expanded ? 'Collapse' : 'Read notes'} <ChevronRight className="w-3 h-3" />
-                </button>
-                <button type="button" onClick={() => addNoteCards(k)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Brain className="w-3 h-3" /> Add to flashcards</button>
-                <button type="button" onClick={() => onOpenDeck(k.id)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Brain className="w-3 h-3" /> Deck</button>
-                <button type="button" onClick={() => onOpenFormulas(k.id)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Sigma className="w-3 h-3" /> Formulas</button>
-                <button type="button" onClick={() => { requestStudyOpen({ knowledgeId: k.id, kind: 'guide' }); setCurrentView('study'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><BookOpen className="w-3 h-3" /> Full guide</button>
-                <button type="button" onClick={() => { requestStudyOpen({ knowledgeId: k.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Network className="w-3 h-3" /> Mind map</button>
+                </Button>
+                <Button variant="ghost" type="button" onClick={() => addNoteCards(k)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Brain className="w-3 h-3" /> Add to flashcards</Button>
+                <Button variant="ghost" type="button" onClick={() => onOpenDeck(k.id)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Brain className="w-3 h-3" /> Deck</Button>
+                <Button variant="ghost" type="button" onClick={() => onOpenFormulas(k.id)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Sigma className="w-3 h-3" /> Formulas</Button>
+                <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: k.id, kind: 'guide' }); setCurrentView('study'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><BookOpen className="w-3 h-3" /> Full guide</Button>
+                <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: k.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Network className="w-3 h-3" /> Mind map</Button>
                 {pyqs > 0 && (
-                  <button type="button" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: pyqInfo?.bankChapters[0] }); setCurrentView('pyq'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Target className="w-3 h-3" /> {pyqs} PYQs</button>
+                  <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: pyqInfo?.bankChapters[0] }); setCurrentView('pyq'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Target className="w-3 h-3" /> {pyqs} PYQs</Button>
                 )}
                 {pyqs > 0 && onOpenDrill && (
-                  <button type="button" onClick={() => onOpenDrill(k.id)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Flame className="w-3 h-3" /> Drill</button>
+                  <Button variant="ghost" type="button" onClick={() => onOpenDrill(k.id)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Flame className="w-3 h-3" /> Drill</Button>
                 )}
                 {expanded && (
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => triggerAIQuickPrompt(`Using these ${currentExam} short notes on "${k.chapter}" (${k.subject}) as the base — ${k.notes.map((n) => `${n.heading}: ${n.points.slice(0, 3).join('; ')}`).join(' | ').slice(0, 1500)} — write a deeper revision summary with 3 solved examples and the traps students fall into.`)}
                     className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"
                   >
                     <Sparkles className="w-3 h-3" /> Deeper with AI
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
