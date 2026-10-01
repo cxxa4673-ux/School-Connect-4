@@ -30,6 +30,19 @@ import {
 const inputCls =
   'w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500';
 
+const EXAM_OPTIONS = [
+  'JEE Main',
+  'JEE Advanced',
+  'NEET UG',
+  'CBSE Class 12',
+  'CBSE Class 11',
+  'CBSE Class 10',
+  'SSC CGL',
+  'UPSC CSE',
+];
+
+const DIFFICULTY_OPTIONS = ['Easy', 'Moderate', 'Medium', 'Tough', 'Hard'];
+
 const SAMPLE_CSV = `questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,difficulty,explanation
 "A body is projected with speed u at angle 45°. Max height?","u²/2g","u²/4g","u²/8g","u²/g",B,JEE Main,Physics,Kinematics,Projectile Motion,2023,Moderate,"H = u²sin²θ/2g = u²/4g at 45°"`;
 
@@ -70,7 +83,17 @@ export const AdminQuestionBankPanel: React.FC = () => {
 
   // Edit
   const [editId, setEditId] = React.useState('');
-  const [editDraft, setEditDraft] = React.useState<{ questionText: string; explanation: string }>({ questionText: '', explanation: '' });
+  const [editDraft, setEditDraft] = React.useState<QuestionDraft>({
+    questionText: '',
+    options: ['', '', '', ''],
+    correctOptionIndex: 0,
+    examType: 'JEE Main',
+    subject: 'Physics',
+    chapter: '',
+    topic: '',
+    difficulty: 'Moderate',
+    explanation: '',
+  });
   const [purging, setPurging] = React.useState(false);
 
   const flash = (ok: boolean, text: string) => {
@@ -179,13 +202,77 @@ export const AdminQuestionBankPanel: React.FC = () => {
     } else flash(false, res.message || 'Import fail hua.');
   };
 
+  const startEdit = (q: PlatformQuestion) => {
+    setEditId(q.id);
+    const opts = Array.isArray(q.options) && q.options.length > 0 ? [...q.options] : ['', '', '', ''];
+    while (opts.length < 4) {
+      opts.push('');
+    }
+    setEditDraft({
+      questionText: q.questionText || '',
+      options: opts,
+      correctOptionIndex: typeof q.correctOptionIndex === 'number' ? q.correctOptionIndex : 0,
+      examType: q.examType || 'JEE Main',
+      subject: q.subject || '',
+      chapter: q.chapter || '',
+      topic: q.topic || '',
+      year: q.year || undefined,
+      difficulty: q.difficulty || 'Moderate',
+      explanation: q.explanation || '',
+    });
+  };
+
   const saveEdit = async (q: PlatformQuestion) => {
-    const res = await updatePlatformQuestion(q.id, editDraft, me);
+    const trimmedText = editDraft.questionText.trim();
+    if (!trimmedText) {
+      flash(false, 'Question ka text zaroori hai.');
+      return;
+    }
+    const filteredOptions = editDraft.options.map((o) => o.trim()).filter(Boolean);
+    if (filteredOptions.length < 2) {
+      flash(false, 'Kam se kam 2 options zaroori hain.');
+      return;
+    }
+    if (!editDraft.chapter.trim()) {
+      flash(false, 'Chapter zaroori hai.');
+      return;
+    }
+    if (!editDraft.subject.trim()) {
+      flash(false, 'Subject zaroori hai.');
+      return;
+    }
+
+    const chosenOptionText = editDraft.options[editDraft.correctOptionIndex]?.trim();
+    let finalCorrectIndex = filteredOptions.indexOf(chosenOptionText);
+    if (finalCorrectIndex === -1) {
+      finalCorrectIndex = Math.min(Math.max(0, editDraft.correctOptionIndex), filteredOptions.length - 1);
+    }
+
+    setUploading(true);
+    const res = await updatePlatformQuestion(
+      q.id,
+      {
+        questionText: trimmedText,
+        options: filteredOptions,
+        correctOptionIndex: finalCorrectIndex,
+        examType: editDraft.examType.trim() || 'JEE Main',
+        subject: editDraft.subject.trim(),
+        chapter: editDraft.chapter.trim(),
+        topic: editDraft.topic?.trim() || '',
+        year: editDraft.year || undefined,
+        difficulty: editDraft.difficulty?.trim() || 'Moderate',
+        explanation: editDraft.explanation?.trim() || '',
+      },
+      me
+    );
+    setUploading(false);
     if (res.ok) {
-      flash(true, 'Update ho gaya.');
+      flash(true, 'Question update ho gaya.');
       setEditId('');
       load();
-    } else flash(false, res.message || 'Update fail hua.');
+    } else {
+      flash(false, res.message || 'Update fail hua.');
+    }
   };
 
   const withdraw = async (q: PlatformQuestion) => {
@@ -257,9 +344,10 @@ export const AdminQuestionBankPanel: React.FC = () => {
             {draft.options.map((o, i) => (
               <div key={i} className="flex items-center gap-1.5">
                 <button
+                  type="button"
                   onClick={() => setDraft((d) => ({ ...d, correctOptionIndex: i }))}
                   title="Sahi option chuno"
-                  className={`w-7 h-7 rounded-full border text-[11px] font-bold flex-shrink-0 ${draft.correctOptionIndex === i ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-slate-800 border-slate-600 text-slate-400'}`}
+                  className={`w-7 h-7 rounded-full border text-[11px] font-bold flex-shrink-0 transition ${draft.correctOptionIndex === i ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-slate-800 border-slate-600 text-slate-400 hover:border-slate-500'}`}
                 >
                   {String.fromCharCode(65 + i)}
                 </button>
@@ -274,14 +362,14 @@ export const AdminQuestionBankPanel: React.FC = () => {
           </div>
           <div className="grid sm:grid-cols-3 gap-2">
             <select value={draft.examType} onChange={(e) => setDraft((d) => ({ ...d, examType: e.target.value }))} className={inputCls}>
-              {['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12', 'CBSE Class 11', 'CBSE Class 10', 'SSC CGL', 'UPSC CSE'].map((x) => <option key={x}>{x}</option>)}
+              {EXAM_OPTIONS.map((x) => <option key={x}>{x}</option>)}
             </select>
             <input value={draft.subject} onChange={(e) => setDraft((d) => ({ ...d, subject: e.target.value }))} placeholder="Subject" className={inputCls} />
             <input value={draft.chapter} onChange={(e) => setDraft((d) => ({ ...d, chapter: e.target.value }))} placeholder="Chapter *" className={inputCls} />
             <input value={draft.topic} onChange={(e) => setDraft((d) => ({ ...d, topic: e.target.value }))} placeholder="Topic" className={inputCls} />
             <input value={draft.year ?? ''} onChange={(e) => setDraft((d) => ({ ...d, year: Number(e.target.value.replace(/\D/g, '')) || undefined }))} placeholder="Year (jaise 2023)" inputMode="numeric" className={inputCls} />
             <select value={draft.difficulty} onChange={(e) => setDraft((d) => ({ ...d, difficulty: e.target.value }))} className={inputCls}>
-              {['Easy', 'Moderate', 'Tough'].map((x) => <option key={x}>{x}</option>)}
+              {DIFFICULTY_OPTIONS.map((x) => <option key={x}>{x}</option>)}
             </select>
           </div>
           <textarea value={draft.explanation} onChange={(e) => setDraft((d) => ({ ...d, explanation: e.target.value }))} rows={2} placeholder="Solution / explanation (students ko yahi dikhega)" className={inputCls} />
@@ -338,10 +426,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
           </div>
           <select value={filterExam} onChange={(e) => { setFilterExam(e.target.value); setPage(0); }} className={`${inputCls} w-auto text-xs`}>
             <option value="">Sab exams</option>
-            {['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12', 'CBSE Class 11', 'CBSE Class 10', 'SSC CGL', 'UPSC CSE'].map((x) => <option key={x}>{x}</option>)}
+            {EXAM_OPTIONS.map((x) => <option key={x}>{x}</option>)}
           </select>
           <select value={filterDifficulty} onChange={(e) => { setFilterDifficulty(e.target.value); setPage(0); }} className={`${inputCls} w-auto text-xs`}>
-            <option value="">All difficulty</option><option>Easy</option><option>Moderate</option><option>Tough</option>
+            <option value="">All difficulty</option>
+            {DIFFICULTY_OPTIONS.map((x) => <option key={x}>{x}</option>)}
           </select>
           <button onClick={() => { setShowOnlyMine(!showOnlyMine); setPage(0); }} className={`px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 border transition ${showOnlyMine ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}`}>
             <User className="w-3.5 h-3.5" /> {showOnlyMine ? `My Uploads (${myTotal})` : `All (${total})`}
@@ -399,12 +488,16 @@ export const AdminQuestionBankPanel: React.FC = () => {
                 <div className="flex gap-1.5">
                   {editId === q.id ? (
                     <>
-                      <button onClick={() => saveEdit(q)} className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Save</button>
-                      <button onClick={() => setEditId('')} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-[11px]">Cancel</button>
+                      <button onClick={() => saveEdit(q)} disabled={uploading} className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-[11px] font-bold">
+                        {uploading ? 'Saving…' : 'Save'}
+                      </button>
+                      <button onClick={() => setEditId('')} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 text-[11px]">
+                        Cancel
+                      </button>
                     </>
                   ) : (
                     <>
-                      <button onClick={() => { setEditId(q.id); setEditDraft({ questionText: q.questionText, explanation: q.explanation || '' }); }} title="Edit" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
+                      <button onClick={() => startEdit(q)} title="Edit" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
                       <button onClick={() => withdraw(q)} title="Withdraw" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-rose-300 hover:bg-rose-500/10">
@@ -415,9 +508,126 @@ export const AdminQuestionBankPanel: React.FC = () => {
                 </div>
               </div>
               {editId === q.id && (
-                <div className="mt-2.5 space-y-2">
-                  <textarea value={editDraft.questionText} onChange={(e) => setEditDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} className={inputCls} />
-                  <textarea value={editDraft.explanation} onChange={(e) => setEditDraft((d) => ({ ...d, explanation: e.target.value }))} rows={2} placeholder="Solution" className={inputCls} />
+                <div className="mt-3 pt-3 border-t border-slate-800 space-y-2.5">
+                  <textarea
+                    value={editDraft.questionText}
+                    onChange={(e) => setEditDraft((d) => ({ ...d, questionText: e.target.value }))}
+                    rows={2}
+                    placeholder="Question ka text…"
+                    className={inputCls}
+                  />
+                  <div className="grid sm:grid-cols-2 gap-2">
+                    {editDraft.options.map((o, i) => (
+                      <div key={i} className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setEditDraft((d) => ({ ...d, correctOptionIndex: i }))}
+                          title="Sahi option chuno"
+                          className={`w-7 h-7 rounded-full border text-[11px] font-bold flex-shrink-0 transition ${
+                            editDraft.correctOptionIndex === i
+                              ? 'bg-emerald-600 border-emerald-500 text-white'
+                              : 'bg-slate-800 border-slate-600 text-slate-400 hover:border-slate-500'
+                          }`}
+                        >
+                          {String.fromCharCode(65 + i)}
+                        </button>
+                        <input
+                          value={o}
+                          onChange={(e) =>
+                            setEditDraft((d) => {
+                              const options = [...d.options];
+                              options[i] = e.target.value;
+                              return { ...d, options };
+                            })
+                          }
+                          placeholder={`Option ${String.fromCharCode(65 + i)}`}
+                          className={inputCls}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="grid sm:grid-cols-3 gap-2">
+                    <select
+                      value={editDraft.examType}
+                      onChange={(e) => setEditDraft((d) => ({ ...d, examType: e.target.value }))}
+                      className={inputCls}
+                    >
+                      {EXAM_OPTIONS.includes(editDraft.examType) ? null : (
+                        <option value={editDraft.examType}>{editDraft.examType}</option>
+                      )}
+                      {EXAM_OPTIONS.map((x) => (
+                        <option key={x} value={x}>
+                          {x}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      value={editDraft.subject}
+                      onChange={(e) => setEditDraft((d) => ({ ...d, subject: e.target.value }))}
+                      placeholder="Subject"
+                      className={inputCls}
+                    />
+                    <input
+                      value={editDraft.chapter}
+                      onChange={(e) => setEditDraft((d) => ({ ...d, chapter: e.target.value }))}
+                      placeholder="Chapter *"
+                      className={inputCls}
+                    />
+                    <input
+                      value={editDraft.topic}
+                      onChange={(e) => setEditDraft((d) => ({ ...d, topic: e.target.value }))}
+                      placeholder="Topic"
+                      className={inputCls}
+                    />
+                    <input
+                      value={editDraft.year ?? ''}
+                      onChange={(e) =>
+                        setEditDraft((d) => ({
+                          ...d,
+                          year: Number(e.target.value.replace(/\D/g, '')) || undefined,
+                        }))
+                      }
+                      placeholder="Year (jaise 2023)"
+                      inputMode="numeric"
+                      className={inputCls}
+                    />
+                    <select
+                      value={editDraft.difficulty}
+                      onChange={(e) => setEditDraft((d) => ({ ...d, difficulty: e.target.value }))}
+                      className={inputCls}
+                    >
+                      {DIFFICULTY_OPTIONS.includes(editDraft.difficulty || '') ? null : (
+                        <option value={editDraft.difficulty}>{editDraft.difficulty}</option>
+                      )}
+                      {DIFFICULTY_OPTIONS.map((x) => (
+                        <option key={x} value={x}>
+                          {x}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <textarea
+                    value={editDraft.explanation}
+                    onChange={(e) => setEditDraft((d) => ({ ...d, explanation: e.target.value }))}
+                    rows={2}
+                    placeholder="Solution / explanation (students ko yahi dikhega)"
+                    className={inputCls}
+                  />
+                  <div className="flex items-center gap-2 pt-1">
+                    <button
+                      onClick={() => saveEdit(q)}
+                      disabled={uploading}
+                      className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold"
+                    >
+                      {uploading ? 'Save ho raha…' : 'Save changes'}
+                    </button>
+                    <button
+                      onClick={() => setEditId('')}
+                      className="px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+                    >
+                      Cancel
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

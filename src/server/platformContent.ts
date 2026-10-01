@@ -212,14 +212,36 @@ export function registerPlatformContent(
     const id = sanitizeString(req.params?.id, 120);
     if (!id) return bad(res, 'BAD_REQUEST', 'id chahiye.');
     const patch: Record<string, unknown> = {};
-    if (req.body?.questionText !== undefined) patch.question_text = sanitizeString(req.body.questionText, 2000);
-    if (Array.isArray(req.body?.options)) patch.options = (req.body.options as unknown[]).map((o) => sanitizeString(o, 500));
-    if (req.body?.correctOptionIndex !== undefined) patch.correct_option_index = Number(req.body.correctOptionIndex);
-    if (req.body?.explanation !== undefined) patch.explanation = sanitizeString(req.body.explanation, 4000);
-    if (req.body?.chapter !== undefined) patch.chapter = sanitizeString(req.body.chapter, 120);
-    if (req.body?.topic !== undefined) patch.topic = sanitizeString(req.body.topic, 120);
-    if (req.body?.difficulty !== undefined) patch.difficulty = sanitizeString(req.body.difficulty, 20);
-    if (req.body?.year !== undefined) patch.year = Number(req.body.year) || null;
+    if (req.body?.questionText !== undefined || req.body?.question_text !== undefined) {
+      patch.question_text = sanitizeString(req.body.questionText ?? req.body.question_text, 2000).trim();
+    }
+    if (Array.isArray(req.body?.options)) {
+      patch.options = (req.body.options as unknown[]).map((o) => sanitizeString(o, 500).trim());
+    }
+    if (req.body?.correctOptionIndex !== undefined || req.body?.correct_option_index !== undefined) {
+      patch.correct_option_index = Number(req.body.correctOptionIndex ?? req.body.correct_option_index);
+    }
+    if (req.body?.examType !== undefined || req.body?.exam_type !== undefined) {
+      patch.exam_type = sanitizeString(req.body.examType ?? req.body.exam_type, 60).trim();
+    }
+    if (req.body?.subject !== undefined) {
+      patch.subject = sanitizeString(req.body.subject, 60).trim();
+    }
+    if (req.body?.chapter !== undefined) {
+      patch.chapter = sanitizeString(req.body.chapter, 120).trim();
+    }
+    if (req.body?.topic !== undefined) {
+      patch.topic = sanitizeString(req.body.topic, 120).trim();
+    }
+    if (req.body?.difficulty !== undefined) {
+      patch.difficulty = sanitizeString(req.body.difficulty, 20).trim();
+    }
+    if (req.body?.year !== undefined) {
+      patch.year = Number(req.body.year) || null;
+    }
+    if (req.body?.explanation !== undefined) {
+      patch.explanation = sanitizeString(req.body.explanation, 4000).trim();
+    }
     if (!Object.keys(patch).length) return bad(res, 'BAD_REQUEST', 'Kuch badalne ko nahi mila.');
     const { error } = await db.from('questions').update(patch).eq('id', id);
     if (error) return bad(res, 'DB_ERROR', 'Update fail hua.', 500);
