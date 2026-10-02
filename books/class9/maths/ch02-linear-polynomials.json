@@ -24,6 +24,229 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Bahupad aur uski ghaat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek char (variable) ke aise vyajak (expression) jisme char ki sirf purnank ghaatein hon aur gunaank (coefficients) nishchit hon, use bahupad (polynomial) kehte hain - jaise 3x + 5, x^2 - 4x + 7. Sabse badi ghaat bahupad ki ghaat (degree) kehlati hai. Ghaat 1 wale bahupad ko raikhiya bahupad (linear polynomial) kehte hain: ax + b, jahan a = 0. Jo maan bahupad ko shunya bana de use shunyak (zero of the polynomial) kehte hain; raikhiya bahupad ka thik ek shunyak hota hai - x = -b/a.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghaat",
+    "Naam",
+    "Udaharan",
+    "Shunyak ki ginti"
+   ],
+   "rows": [
+    [
+     "0",
+     "Sthir (constant)",
+     "7",
+     "koi nahi (ya sab)"
+    ],
+    [
+     "1",
+     "Raikhiya (linear)",
+     "2x + 3",
+     "1"
+    ],
+    [
+     "2",
+     "Dvighat (quadratic)",
+     "x^2 - 5x + 6",
+     "2 tak"
+    ],
+    [
+     "3",
+     "Trighat (cubic)",
+     "x^3 - 2x + 1",
+     "3 tak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Raikhiya samikaran aur graaf",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Raikhiya samikaran (linear equation) ax + b = 0 ko hal karne ke liye char ko ek taraf aur sankhyaon ko doosri taraf le jaate hain. Agar do char (do variables) hon - jaise 2x + y = 7 - to samikaran ke anant (infinitely many) hal hote hain, aur unka graaf ek seedhi rekha (straight line) hota hai. Graaf banane ke liye char ke do-teen maan lo, har maan ke liye doosre char ki value nikaalo aur points plot karke line jodo. Rekha ka dhalan (slope) batata hai ki x ek badhne par y kitna badalta hai; aayatan-antar (intercept) woh bindu hai jahan rekha aksh ko kaatti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Samikaran 4x + 8 = 0 hal karo aur batao - yeh kis prakar ka bahupad hai?",
+     ""
+    ],
+    [
+     "(1) 4x + 8 = 0 se 4x = -8.",
+     ""
+    ],
+    [
+     "(2) Dono taraf 4 se bhaag do: x = -2.",
+     ""
+    ],
+    [
+     "(3) Bahupad 4x + 8 me char x ki sabse badi ghaat 1 hai, isliye yeh raikhiya bahupad hai.",
+     ""
+    ],
+    [
+     "(4) Jaanch: x = -2 rakho - 4(-2) + 8 = -8 + 8 = 0. Sahi hai.",
+     ""
+    ],
+    [
+     "(5) Graaf ek seedhi rekha hoga jo x-aksh ko (-2, 0) par kaatta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Roz ke sawaal - umra, kharcha aur chaal",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Raikhiya samikaran se umra, paisa, chaal aur kaam ke sawaal aasani se hal hote hain. Tarika ek hi hai: jo nahi pata uske liye char maano (jaise x), di gayi jaankari ko samikaran me likho, hal karo aur jaanch lagao. Do chaaron wale samikaran se ek hi sawaal ka jawab nahi milta, par graaf se pata chalta hai ki kaunse jode (x, y) sahi hain - isi liye graaf ko \"saare halon ka chitr\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek taxi ka kiraya 30 rupee fixed hai aur har kilometre ka 12 rupee. 5 km ke safar ka kiraya nikaalo aur graaf ke liye do bindu likho.",
+     ""
+    ],
+    [
+     "(1) Kiraya = 30 + 12x, jahan x = kilometre.",
+     ""
+    ],
+    [
+     "(2) x = 5 rakho: 30 + 12 x 5 = 30 + 60 = 90 rupee.",
+     ""
+    ],
+    [
+     "(3) Graaf ke liye do bindu: x = 0 par y = 30 (bindu (0, 30)) aur x = 5 par y = 90 (bindu (5, 90)).",
+     ""
+    ],
+    [
+     "(4) Dono binduon ko jodo - seedhi rekha banti hai jiska jhukav 12 hai (har km par 12 rupee).",
+     ""
+    ],
+    [
+     "(5) x = 10 par kiraya 30 + 120 = 150 rupee - line aage badhti jaati hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Do sankhyaon ka jod 25 hai aur ek sankhya doosri se 5 zyada hai. Sankhya nikaalo.",
+     ""
+    ],
+    [
+     "(1) Chhoti sankhya x maano, to badi sankhya x + 5.",
+     ""
+    ],
+    [
+     "(2) Jod ka samikaran: x + (x + 5) = 25.",
+     ""
+    ],
+    [
+     "(3) 2x + 5 = 25, isliye 2x = 20 aur x = 10.",
+     ""
+    ],
+    [
+     "(4) Doosri sankhya = 10 + 5 = 15.",
+     ""
+    ],
+    [
+     "(5) Jaanch: 10 + 15 = 25 aur 15 - 10 = 5 - dono shart poori hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: samikaran hal karte samay chinh (sign) badalna bhoolna - 3x - 7 = 8 me -7 doosri taraf jaate hi +7 ho jaata hai. Aur yeh maan lena ki do chaaron wale samikaran ka ek hi hal hota hai: 2x + y = 7 ke anant hal hain - (0, 7), (1, 5), (3, 1) sab sahi hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: ghaat 1 wale bahupad ka thik ek shunyak hota hai; shunyak aur mool (root) ek hi cheez hai. Samikaran me \"=\" ke dono taraf barabari banaye rakho - jo karo, dono taraf karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "5x - 15 = 0 ka hal?   (Uttar: x = 3 - dono taraf 15 jod kar 5 se bhaag do.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "2x + y = 7 ke kitne hal hain?   (Uttar: Anant hal - do char hain, isliye ek fixed jawab nahi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera kharcha graaf",
+   "text": "Apne ghar ka ek din ka auto-rickshaw kharcha ekattha karo. Maan lo pehla kiraya 25 rupee aur har km 10 rupee - samikaran banao (y = 25 + 10x) aur 0, 2, 5, 10 km ke liye table banao. Graph paper par yeh rekha khincho aur likho - line kis aksh ko kaati?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Raikhiya bahupad (linear polynomial) ka roop: ax + b (a != 0) - ghaat 1.",
+    "Shunyak (zero) wo maan hai jahan bahupad 0 ho jaata hai: x = -b/a.",
+    "Graaf hamesha seedhi rekha hoti hai - dhalan (slope) a se aata hai.",
+    "Do raikhiya bahupad barabar rakhne par raikhiya samikaran (linear equation) banta hai.",
+    "Ek chalar wale samikaran ka ek hal; do chalar wale (ax + by = c) ke anant hal hote hain.",
+    "Hal nikaalne ke tarike: ek chalar alag karo, ya dono samikaran ko vilopan se hatao.",
+    "Upyog: taxi ka kiraya, mobile plan, bijli ka bill - sab raikhiya sambandh hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +267,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Raikhiya bahupad (linear polynomial) ka roop: ax + b (a != 0) - ghaat 1."
-  },
-  {
-   "type": "p",
-   "text": "Shunyak (zero) wo maan hai jahan bahupad 0 ho jaata hai: x = -b/a."
-  },
-  {
-   "type": "p",
-   "text": "Graaf hamesha seedhi rekha hoti hai - dhalan (slope) a se aata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +281,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Do raikhiya bahupad barabar rakhne par raikhiya samikaran (linear equation) banta hai."
-  },
-  {
-   "type": "p",
-   "text": "Ek chalar wale samikaran ka ek hal; do chalar wale (ax + by = c) ke anant hal hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Hal nikaalne ke tarike: ek chalar alag karo, ya dono samikaran ko vilopan se hatao."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: taxi ka kiraya, mobile plan, bijli ka bill - sab raikhiya sambandh hain."
   },
   {
    "type": "h2",
@@ -334,6 +529,60 @@
        "a": "Kyunki barabar antar par barabar badlav hota hai (constant slope)."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Raikhiya bahupad ka roop aur ghaat likho.",
+       "a": "ax + b (a = 0); ghaat 1."
+      },
+      {
+       "q": "3x + 9 = 0 ka shunyak nikaalo.",
+       "a": "3x = -9 se x = -3."
+      },
+      {
+       "q": "Bahupad ka shunyak kya hota hai?",
+       "a": "Woh maan jispar bahupad ki value 0 ho jaati hai."
+      },
+      {
+       "q": "Ghaat 2 wale bahupad ka naam?",
+       "a": "Dvighat (quadratic) bahupad."
+      },
+      {
+       "q": "x + y = 10 ke do hal likho.",
+       "a": "(0, 10) aur (10, 0) - koi bhi do jode jo jod 10 de."
+      },
+      {
+       "q": "Graaf banane ke liye kam se kam kitne bindu chahiye aur kyun?",
+       "a": "Do bindu - kyunki do binduon se ek hi seedhi rekha khinchti hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Agar kiraya y = 40 + 8x ho to 6 km ka kiraya?",
+       "a": "40 + 48 = 88 rupee."
+      },
+      {
+       "q": "7 - 2x = 1 ka hal?",
+       "a": "x = 3 (7 - 1 = 6, 6/2 = 3)."
+      },
+      {
+       "q": "x = 4 par 2x + 5 ki value?",
+       "a": "13."
+      },
+      {
+       "q": "Raikhiya bahupad ka graaf kaisa hota hai?",
+       "a": "Seedhi rekha - isliye \"linear\" naam."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -344,5 +593,16 @@
    "title": "Yaad rakho",
    "text": "Linear ka graaf seedha - shunyak wahin jahan rekha x-aksh kaatte."
   }
- ]
+ ],
+ "deep_points": [
+  "Raikhiya bahupad (linear polynomial) ka roop: ax + b (a != 0) - ghaat 1.",
+  "Shunyak (zero) wo maan hai jahan bahupad 0 ho jaata hai: x = -b/a.",
+  "Graaf hamesha seedhi rekha hoti hai - dhalan (slope) a se aata hai.",
+  "Do raikhiya bahupad barabar rakhne par raikhiya samikaran (linear equation) banta hai.",
+  "Ek chalar wale samikaran ka ek hal; do chalar wale (ax + by = c) ke anant hal hote hain.",
+  "Hal nikaalne ke tarike: ek chalar alag karo, ya dono samikaran ko vilopan se hatao.",
+  "Upyog: taxi ka kiraya, mobile plan, bijli ka bill - sab raikhiya sambandh hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

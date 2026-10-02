@@ -24,6 +24,253 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Chaturbhuj aur uske prakar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chaturbhuj (quadrilateral) ek band aakar hai jisme chaar bhujaayein, chaar shirsh (vertices) aur chaar kon (angles) hote hain. Iske chaaron kono ka jod hamesha 360 degree hota hai - isliye agar teen kon pata hon to chautha aasani se nikal aata hai. Chaturbhuj ke khaas prakar: trapejaaium (trapezium) me sirf ek jodi samantar bhujaayein hoti hai; samantar chaturbhuj (parallelogram) me dono jodiyan samantar hoti hain; aayat (rectangle) samkon kono wala samantar chaturbhuj hai; varg (square) sab bhujaayein barabar aur kon samkon; samchat (rhombus) sab bhujaayein barabar; aur kite (patang) me do jodi najdiki bhujaayein barabar hoti hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chaturbhuj",
+    "Bhujaayein",
+    "Kon",
+    "Samantar bhujaayein"
+   ],
+   "rows": [
+    [
+     "Trapejaaium",
+     "Kam se kam ek jodi barabar",
+     "Aam",
+     "Sirf ek jodi"
+    ],
+    [
+     "Samantar chaturbhuj",
+     "Samne wali barabar",
+     "Samne wale barabar",
+     "Dono jodiyan"
+    ],
+    [
+     "Aayat",
+     "Samne wali barabar",
+     "Char samkon",
+     "Dono jodiyan"
+    ],
+    [
+     "Varg",
+     "Chaaron barabar",
+     "Char samkon",
+     "Dono jodiyan"
+    ],
+    [
+     "Samchat (rhombus)",
+     "Chaaron barabar",
+     "Samne wale barabar",
+     "Dono jodiyan"
+    ],
+    [
+     "Kite",
+     "Do jodi najdiki barabar",
+     "Ek jodi samne wale barabar",
+     "Koi nahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Samantar chaturbhuj ke gun",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samantar chaturbhuj (parallelogram) ke paanch bade gun hain: (1) samne wali bhujaayein barabar aur samantar; (2) samne wale kon barabar; (3) aas-paas wale (kramagat) kon sampurak (supplementary) - unka jod 180 degree; (4) vikarn (diagonal) samantar chaturbhuj ko do sankat tribhujon me baant deta hai; (5) dono vikarn ek doosre ko samvi-bhaajit (bisect) karte hain. Aayat ke vikarn barabar hote hain; samchat ke vikarn lamb (perpendicular) hote hain; varg me dono gun hote hain. Inhi gunon se siddh (prove) karna aur sawaal hal karna aasan ho jaata hai - isliye pehle aakar pehchaano, phir gun lagao.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Samantar chaturbhuj",
+    "Aayat",
+    "Samchat",
+    "Varg"
+   ],
+   "rows": [
+    [
+     "Samne bhujaayein barabar",
+     "Haan",
+     "Haan",
+     "Haan",
+     "Haan"
+    ],
+    [
+     "Char kon samkon",
+     "Nahi",
+     "Haan",
+     "Nahi",
+     "Haan"
+    ],
+    [
+     "Vikarn barabar",
+     "Nahi (aam taur par)",
+     "Haan",
+     "Nahi",
+     "Haan"
+    ],
+    [
+     "Vikarn lamb",
+     "Nahi",
+     "Nahi",
+     "Haan",
+     "Haan"
+    ],
+    [
+     "Vikarn bisect karte hain",
+     "Haan",
+     "Haan",
+     "Haan",
+     "Haan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Madhya-bindu pramey (mid-point theorem)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Madhya-bindu pramey: kisi tribhuj ki do bhujaon ke madhya-binduon ko jodne wali rekha teesri bhuja ke samantar hoti hai aur uski aadhi hoti hai. Iska ulta (converse) bhi sahi hai - agar ek bhuja ke madhya-bindu se teesri bhuja ke samantar rekha khincho, to woh doosri bhuja ko bhi samvi-bhaajit karti hai. Is pramey se samantar chaturbhuj ke gun siddh hote hain aur sawaalon me aadhi lambaiyan aasani se milti hain - jaise base 10 cm ho to madhya-rekha 5 cm.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Samantar chaturbhuj ABCD me kon A = 70 degree hai. Baaki teen kon nikaalo.",
+     ""
+    ],
+    [
+     "(1) Samne wale kon barabar: kon C = kon A = 70 degree.",
+     ""
+    ],
+    [
+     "(2) Kramagat kon sampurak hote hain: kon A + kon B = 180 degree, isliye kon B = 180 - 70 = 110 degree.",
+     ""
+    ],
+    [
+     "(3) kon D = kon B = 110 degree.",
+     ""
+    ],
+    [
+     "(4) Jaanch: 70 + 110 + 70 + 110 = 360 degree - chaturbhuj ke kono ka jod sahi hai.",
+     ""
+    ],
+    [
+     "(5) Isi tarah agar kramagat kono ka anupat 1:2 ho to kon 60 aur 120 degree honge.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek tribhuj ki bhujaayein 12 cm, 10 cm aur 8 cm hain. Iski do bhujaon ke madhya-binduon ko jodne wali rekha ki lambai nikaalo (dono taraf ke liye).",
+     ""
+    ],
+    [
+     "(1) Madhya-bindu pramey kehta hai - madhya-rekha teesri bhuja ki aadhi hoti hai.",
+     ""
+    ],
+    [
+     "(2) Agar rekha 12 cm wali bhuja ke madhya-binduon se jodi gayi hai to woh 8 cm wali bhuja ke samantar hogi: lambai = 8/2 = 4 cm.",
+     ""
+    ],
+    [
+     "(3) Isi tarah 10 cm wali bhuja ke liye rekha 6 cm (12 ka aadha) aur 8 cm wali ke liye rekha 5 cm (10 ka aadha) hogi.",
+     ""
+    ],
+    [
+     "(4) Nishkarsh: teen madhya-rekhaayein 5 cm, 6 cm aur 4 cm hain - yeh milkar chhota tribhuj banati hain jiska parimap bade tribhuj ke parimap ka aadha (15 cm) hota hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: varg aur samchat ko mila dena. Samchat ke vikarn lamb hote hain par barabar nahi; varg me vikarn barabar bhi hain aur lamb bhi. Trapejaaium me sirf ek jodi samantar hoti hai - agar dono jodiyan samantar hon to woh samantar chaturbhuj ban jaata hai. Aur madhya-bindu pramey me \"samantar\" aur \"aadhi\" dono likhna zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: kisi bhi bahubhuj (polygon) ke kono ka jod = (n - 2) x 180 degree - chaturbhuj ke liye (4 - 2) x 180 = 360, panchbhuj ke liye 540. Samantar chaturbhuj ke aas-paas wale kono ka jod hamesha 180 degree hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chaturbhuj ke chaaron kono ka jod?   (Uttar: 360 degree.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Samchat ke vikarn kaisi hote hain?   (Uttar: Ek doosre ko lamb (90 degree par) kaatti hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chaturbhuj ka chart",
+   "text": "Chart paper par trapejaaium, samantar chaturbhuj, aayat, varg, samchat aur kite banao. Har aakar me uske kono ke naap likho aur jod karke dikhao ki 360 degree aata hai. Neeche likho - kis aakar me vikarn barabar hain aur kis me lamb.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree.",
+    "Samantar chaturbhuj (parallelogram): sammukh bhujayein barabar aur samantar.",
+    "Aayat (rectangle): char samkon; varg (square): char samkon + char barabar bhujayein.",
+    "Samasan chaturbhuj (rhombus): char barabar bhujayein; samantar bhujaon ka jod 180 degree.",
+    "Trapiziyam: ek jodi samantar bhujayein; samdwandwa (kite) me do jodi barabar bhujayein.",
+    "Diagonal ke gun: samantar chaturbhuj ke diagonal ek doosre ko samdvibhajit karte hain.",
+    "Upyog: tiling, frame banana, nakshe me khet ka area nikaalna."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +291,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree."
-  },
-  {
-   "type": "p",
-   "text": "Samantar chaturbhuj (parallelogram): sammukh bhujayein barabar aur samantar."
-  },
-  {
-   "type": "p",
-   "text": "Aayat (rectangle): char samkon; varg (square): char samkon + char barabar bhujayein."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +305,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Samasan chaturbhuj (rhombus): char barabar bhujayein; samantar bhujaon ka jod 180 degree."
-  },
-  {
-   "type": "p",
-   "text": "Trapiziyam: ek jodi samantar bhujayein; samdwandwa (kite) me do jodi barabar bhujayein."
-  },
-  {
-   "type": "p",
-   "text": "Diagonal ke gun: samantar chaturbhuj ke diagonal ek doosre ko samdvibhajit karte hain."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: tiling, frame banana, nakshe me khet ka area nikaalna."
   },
   {
    "type": "h2",
@@ -299,6 +518,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Samantar chaturbhuj ke teen gun likho.",
+       "a": "Samne bhujaayein barabar-samantar; samne kon barabar; vikarn bisect karte hain."
+      },
+      {
+       "q": "Ek chaturbhuj ke teen kon 80, 95 aur 100 degree - chautha?",
+       "a": "360 - 275 = 85 degree."
+      },
+      {
+       "q": "Aayat aur varg me do farak likho.",
+       "a": "Varg ki chaaron bhujaayein barabar; aayat me sirf samne wali barabar."
+      },
+      {
+       "q": "Madhya-bindu pramey likho.",
+       "a": "Do bhujaon ke madhya-binduon ko jodne wali rekha teesri bhuja ke samantar aur aadhi hoti hai."
+      },
+      {
+       "q": "Samantar chaturbhuj me ek kon 65 degree - baaki teen?",
+       "a": "115, 65, 115 degree."
+      },
+      {
+       "q": "Kite me kitni jodi bhujaayein barabar hoti hain?",
+       "a": "Do jodi najdiki bhujaayein barabar hoti hain."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Panchbhuj ke kono ka jod?",
+       "a": "540 degree - (5 - 2) x 180."
+      },
+      {
+       "q": "Samantar chaturbhuj me kramagat kono ka jod?",
+       "a": "180 degree - sampurak hote hain."
+      },
+      {
+       "q": "Tribhuj ki bhujaayein 6, 8, 10 - madhya-rekhaayein?",
+       "a": "5, 4 aur 3 cm (har teesri bhuja ka aadha)."
+      },
+      {
+       "q": "Kya har aayat ek samantar chaturbhuj hai?",
+       "a": "Haan - dono jodiyan samantar aur samne wale kon barabar hote hain."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -309,5 +582,16 @@
    "title": "Yaad rakho",
    "text": "Aakriti ka naam dekh kar gun yaad karo - formula khud ban jayega."
   }
- ]
+ ],
+ "deep_points": [
+  "Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree.",
+  "Samantar chaturbhuj (parallelogram): sammukh bhujayein barabar aur samantar.",
+  "Aayat (rectangle): char samkon; varg (square): char samkon + char barabar bhujayein.",
+  "Samasan chaturbhuj (rhombus): char barabar bhujayein; samantar bhujaon ka jod 180 degree.",
+  "Trapiziyam: ek jodi samantar bhujayein; samdwandwa (kite) me do jodi barabar bhujayein.",
+  "Diagonal ke gun: samantar chaturbhuj ke diagonal ek doosre ko samdvibhajit karte hain.",
+  "Upyog: tiling, frame banana, nakshe me khet ka area nikaalna."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

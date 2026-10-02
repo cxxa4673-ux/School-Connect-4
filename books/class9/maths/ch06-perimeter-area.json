@@ -24,6 +24,242 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Parimap aur kshetrafal - mool baatein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Parimap (perimeter) kisi aakar ke kinare ki kul lambai hoti hai - yani aakar ke chaaron or ek chakkar lagane me kitni doori chali. Kshetrafal (area) aakar ke andar ki jagah hoti hai, isliye uska unit varg (square) hota hai - cm2, m2. Dono ka unit alag hai, isliye inhe milana nahi chahiye. Aayat (rectangle) ka parimap = 2(l + b) aur kshetrafal = l x b; varg (square) ka parimap = 4a aur kshetrafal = a^2. Tribhuj ka kshetrafal = (1/2) x aadhar x unchai hota hai, aur jab unchai na di ho to Heron ka sutra lagta hai: s = (a + b + c)/2 aur area = sqrt(s(s-a)(s-b)(s-c)).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Parimap",
+    "Kshetrafal"
+   ],
+   "rows": [
+    [
+     "Aayat",
+     "2(l + b)",
+     "l x b"
+    ],
+    [
+     "Varg",
+     "4a",
+     "a^2"
+    ],
+    [
+     "Samantar chaturbhuj",
+     "2(a + b)",
+     "aadhar x unchai"
+    ],
+    [
+     "Trapejaaium",
+     "chaaron bhujaon ka jod",
+     "(1/2)(a + b) x h"
+    ],
+    [
+     "Tribhuj",
+     "a + b + c",
+     "(1/2) x aadhar x unchai ya Heron"
+    ],
+    [
+     "Vritt",
+     "2 pi r",
+     "pi r^2"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Heron ka sutra aur mishrit aakar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Heron ka sutra wahan kaam aata hai jahan teen bhujaayein pata hon par unchai nahi - jaise khet ya plot ka naap. Pehle ardh-parimap s nikaalo, phir formula me rakho. Mishrit (composite) aakar ko aasan tukdon me tod kar jodna-ghatana karo - jaise L-aakar ko do aayat me, ya ring (annulus) ka kshetrafal = pi(R^2 - r^2). Roz ke kaam me aayat-tribhuj ka mel bahut aata hai: ghar ka farsh, deewar par paint, khet me beej aur plot ka daam - sab isi hisaab se tay hote hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek tribhuj ki bhujaayein 13 cm, 14 cm aur 15 cm hain. Heron ke sutra se kshetrafal nikaalo.",
+     ""
+    ],
+    [
+     "(1) s = (13 + 14 + 15)/2 = 42/2 = 21 cm.",
+     ""
+    ],
+    [
+     "(2) area = sqrt(21 x (21 - 13) x (21 - 14) x (21 - 15)) = sqrt(21 x 8 x 7 x 6).",
+     ""
+    ],
+    [
+     "(3) Andar ka guna: 21 x 8 x 7 x 6 = 7056.",
+     ""
+    ],
+    [
+     "(4) sqrt",
+     ""
+    ],
+    [
+     "(5) = 84, isliye kshetrafal = 84 cm2.",
+     ""
+    ],
+    [
+     "(6) Jaanch: 84 = (1/2) x 14 x 12 bhi hota hai - is tribhuj ki unchai 12 cm hai; dono tarike se jawab ek hi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vritt, ring aur kharcha",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vritt ka kshetrafal = pi r^2 aur paridhi = 2 pi r; ring (annulus) ka kshetrafal do vritton ke kshetrafal ka antar hota hai: pi(R^2 - r^2). Paisa lagne wale kaam me do hisaab hamesha alag likho - lambai (parimap) se fencing ya border ka kharcha aur kshetrafal se paint, tiles, beej ya carpet ka kharcha. Isi tarah pipe, tanke ya baalti ka naap tay karte samay paridhi aur kshetrafal dono ka istemal hota hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek vargakar bagiche ki bhuja 25 m hai. Uske chaaron or 2 m chaudi rasta hai. Raste ka kshetrafal nikaalo.",
+     ""
+    ],
+    [
+     "(1) Bagiche ka kshetrafal = 25 x 25 = 625 m2.",
+     ""
+    ],
+    [
+     "(2) Rasta milane par bahari varg ki bhuja = 25 + 2 + 2 = 29 m.",
+     ""
+    ],
+    [
+     "(3) Bahari varg ka kshetrafal = 29 x 29 = 841 m2.",
+     ""
+    ],
+    [
+     "(4) Raste ka kshetrafal = 841 - 625 = 216 m2.",
+     ""
+    ],
+    [
+     "(5) Jaanch: rasta chaaron or 2 m chaudi hai, isliye 216 m2 sahi lagta hai; isi tarah har 1 m2 par laga ki keemat se kul kharcha nikal sakte hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek tribhuj ki teen bhujaayein 9 cm, 12 cm aur 15 cm hain. Kya yeh samkon tribhuj hai? Kshetrafal nikaalo.",
+     ""
+    ],
+    [
+     "(1) Sabse badi bhuja 15 cm hai - dekho 9^2 + 12^2 = 81 + 144 = 225 = 15^2.",
+     ""
+    ],
+    [
+     "(2) Pythagoras ka ulta niyam lagta hai, isliye yeh samkon tribhuj hai (samkon 9 aur 12 ke beech hai).",
+     ""
+    ],
+    [
+     "(3) Isliye kshetrafal = (1/2) x 9 x 12 = 54 cm2.",
+     ""
+    ],
+    [
+     "(4) Heron se jaanch: s = 18, area = sqrt(18 x 9 x 6 x 3) = sqrt",
+     ""
+    ],
+    [
+     "(5) = 54 cm2.",
+     ""
+    ],
+    [
+     "(6) Sambhavit: samkon tribhuj me Heron se pehle Pythagoras se pehchaan lo - kaam aasan ho jaata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: parimap se kshetrafal nikaalna ya unit mila dena - parimap ka unit cm (lambai) hota hai aur kshetrafal ka cm2 (varg). Aur Heron ke sutra me s ki value galat lena - s hamesha aadha parimap hota hai, poora nahi. Samkon tribhuj me aadhar-unchai ko samkon banane wali bhujaayein samajhna zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: ek hi parimap wale aakar ka kshetrafal alag ho sakta hai - isliye fencing aur tiles ka kharcha alag-alag nikalta hai. Heron ka sutra kisan ke khet aur naksha banaane wale (surveyor) - dono ka hathiyaar hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Samantar chaturbhuj ka kshetrafal ka formula?   (Uttar: Aadhar x unchai (base x height).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "7 cm trijya wale vritt ka kshetrafal (pi = 22/7)?   (Uttar: 154 cm2 - 22/7 x 7 x 7.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera kamra napaao",
+   "text": "Apne kamre ki lambai-chaudai naapo (tape se) aur farsh ka kshetrafal nikaalo. Deewar ki unchai naap kar 1 deewar ka kshetrafal nikaalo. Ab farsh par tiles (har tile 1 m2) ki ginti aur deewar par paint ka kharcha (har m2 ke rate se) likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Parimap (perimeter) matlab kisi aakar ke kinare ki kul lambai.",
+    "Kshetrafal (area) matlab aakar ke andar ki jagah - square unit me.",
+    "Aayat ka area = l x b; parimap = 2(l + b). Varg = bhuja^2, 4 x bhuja.",
+    "Triangle ka area = (1/2) x aadhar x unchai; Heron ka sutra teen bhujaon se: s = (a+b+c)/2, area = sqrt(s(s-a)(s-b)(s-c)).",
+    "Samantar chaturbhuj = aadhar x unchai; trapejaaium = (1/2)(a+b)h.",
+    "Vritt ka area = pi r^2; ring (annulus) ka area = pi (R^2 - r^2).",
+    "Upyog: farsh par tiles, khet me beej, deewar par paint, aur plot ka daam."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +280,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Parimap (perimeter) matlab kisi aakar ke kinare ki kul lambai."
-  },
-  {
-   "type": "p",
-   "text": "Kshetrafal (area) matlab aakar ke andar ki jagah - square unit me."
-  },
-  {
-   "type": "p",
-   "text": "Aayat ka area = l x b; parimap = 2(l + b). Varg = bhuja^2, 4 x bhuja."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +294,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Triangle ka area = (1/2) x aadhar x unchai; Heron ka sutra teen bhujaon se: s = (a+b+c)/2, area = sqrt(s(s-a)(s-b)(s-c))."
-  },
-  {
-   "type": "p",
-   "text": "Samantar chaturbhuj = aadhar x unchai; trapejaaium = (1/2)(a+b)h."
-  },
-  {
-   "type": "p",
-   "text": "Vritt ka area = pi r^2; ring (annulus) ka area = pi (R^2 - r^2)."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: farsh par tiles, khet me beej, deewar par paint, aur plot ka daam."
   },
   {
    "type": "h2",
@@ -343,6 +551,60 @@
        "a": "Beej har square meter me nishchit matra me boya jaata hai."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aayat ka parimap aur kshetrafal ka formula likho.",
+       "a": "Parimap = 2(l + b); kshetrafal = l x b."
+      },
+      {
+       "q": "Heron ke sutra me s kya hota hai?",
+       "a": "Ardh-parimap = (a + b + c)/2."
+      },
+      {
+       "q": "5, 12, 13 samkon tribhuj hai? Kshetrafal?",
+       "a": "Haan - 25 + 144 = 169; area = 30 cm2."
+      },
+      {
+       "q": "Ring ka kshetrafal ka formula?",
+       "a": "pi(R^2 - r^2) - bahari aur andar ke vritton ka antar."
+      },
+      {
+       "q": "16 m x 10 m ke aayat ka parimap?",
+       "a": "2(16 + 10) = 52 m."
+      },
+      {
+       "q": "Tribhuj ki bhujaayein 6, 8, 10 - area?",
+       "a": "Samkon tribhuj; area = 24 cm2."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek varg ka kshetrafal 81 cm2 - bhuja aur parimap?",
+       "a": "Bhuja 9 cm; parimap 36 cm."
+      },
+      {
+       "q": "Ek trapezium ka area (a = 8, b = 6, h = 5)?",
+       "a": "(1/2)(8 + 6) x 5 = 35 cm2."
+      },
+      {
+       "q": "Parimap aur kshetrafal ka unit kya hota hai?",
+       "a": "Parimap ka cm/m (lambai); kshetrafal ka cm2/m2 (varg)."
+      },
+      {
+       "q": "Ek samkon tribhuj ki samkon bhujaayein 7 aur 24 - hypotenuse?",
+       "a": "25 - kyunki 625 = 49 + 576."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -353,5 +615,16 @@
    "title": "Yaad rakho",
    "text": "Perimeter = bahar ka ghera; Area = andar ki jagah."
   }
- ]
+ ],
+ "deep_points": [
+  "Parimap (perimeter) matlab kisi aakar ke kinare ki kul lambai.",
+  "Kshetrafal (area) matlab aakar ke andar ki jagah - square unit me.",
+  "Aayat ka area = l x b; parimap = 2(l + b). Varg = bhuja^2, 4 x bhuja.",
+  "Triangle ka area = (1/2) x aadhar x unchai; Heron ka sutra teen bhujaon se: s = (a+b+c)/2, area = sqrt(s(s-a)(s-b)(s-c)).",
+  "Samantar chaturbhuj = aadhar x unchai; trapejaaium = (1/2)(a+b)h.",
+  "Vritt ka area = pi r^2; ring (annulus) ka area = pi (R^2 - r^2).",
+  "Upyog: farsh par tiles, khet me beej, deewar par paint, aur plot ka daam."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

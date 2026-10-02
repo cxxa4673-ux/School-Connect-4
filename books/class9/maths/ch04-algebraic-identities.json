@@ -24,8 +24,232 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Sarvalikaran (identities) kya hain",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai."
+   "text": "Sarvalikaran woh samikaran hai jo char ke sab maanon ke liye sahi hota hai - isliye yeh ek \"hamesha sach\" ka niyam hai. Panch sarvalikaran sabse zyada kaam aate hain: (a + b)^2 = a^2 + 2ab + b^2, (a - b)^2 = a^2 - 2ab + b^2, a^2 - b^2 = (a + b)(a - b), (x + a)(x + b) = x^2 + (a + b)x + ab aur (a + b + c)^2 = a^2 + b^2 + c^2 + 2ab + 2bc + 2ca. Inhe yaad rakhne se bade guna, varg aur gunankhand (factorisation) sab aasan ho jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sarvalikaran",
+    "Phaila hua roop",
+    "Kahan kaam aata hai"
+   ],
+   "rows": [
+    [
+     "(a + b)^2",
+     "a^2 + 2ab + b^2",
+     "Jod ka varg - (101)^2"
+    ],
+    [
+     "(a - b)^2",
+     "a^2 - 2ab + b^2",
+     "Antar ka varg - (99)^2"
+    ],
+    [
+     "a^2 - b^2",
+     "(a + b)(a - b)",
+     "Sankhyaon ka guna - 103 x 97"
+    ],
+    [
+     "(x + a)(x + b)",
+     "x^2 + (a + b)x + ab",
+     "Gunankhand - x^2 + 5x + 6"
+    ],
+    [
+     "(a + b + c)^2",
+     "a^2 + b^2 + c^2 + 2ab + 2bc + 2ca",
+     "Teen pada wala varg"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bade hisaab ko aasan banana",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sarvalikaran se 98 x 102, 101^2, 99^2 jaise bade hisaab mundh me ho jaate hain. Tarika: sankhya ko apne nazdiki \"gol\" number (100, 50, 10) ke aas-paas likho, phir sarvalikaran lagao. Jaise 98 x 102 = (100 - 2)(100 + 2) = 100^2 - 2^2 = 10000 - 4 = 9996. Aur 99^2 = (100 - 1)^2 = 10000 - 200 + 1 = 9801. Jitne bade number, utna hi yeh tarika calculator se tez chalega.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Sarvalikaran se 103 x 97 nikaalo.",
+     ""
+    ],
+    [
+     "(1) 103 = 100 + 3 aur 97 = 100 - 3 likho.",
+     ""
+    ],
+    [
+     "(2) Ab (a + b)(a - b) = a^2 - b^2 lagao, jahan a = 100 aur b = 3.",
+     ""
+    ],
+    [
+     "(3) 100^2 - 3^2 = 10000 - 9.",
+     ""
+    ],
+    [
+     "(4) Jawab = 9991.",
+     ""
+    ],
+    [
+     "(5) Jaanch: 103 x 97 = 103 x (100 - 3) = 10300 - 309 = 9991 - sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Gunankhand aur char ke chhote kathan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gunankhand (factorisation) me hum vyajak ko gunaank ke roop me todte hain - jaise x^2 + 10x + 21 = (x + 7)(x + 3) kyunki 7 + 3 = 10 aur 7 x 3 = 21. Sarvalikaran se chhote kathan bhi hal hote hain: agar x + 1/x = 5 ho to (x + 1/x)^2 = x^2 + 2 + 1/x^2, isliye x^2 + 1/x^2 = 25 - 2 = 23. Isi tarah (a + b)^2 + (a - b)^2 = 2(a^2 + b^2) aur (a + b)^2 - (a - b)^2 = 4ab.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Agar x + 1/x = 5 ho to x^2 + 1/x^2 nikaalo.",
+     ""
+    ],
+    [
+     "(1) Sarvalikaran lagao: (x + 1/x)^2 = x^2 + 2(x)(1/x) + 1/x^2.",
+     ""
+    ],
+    [
+     "(2) Beech ka pad 2(x)(1/x) = 2.",
+     ""
+    ],
+    [
+     "(3) Isliye 25 = x^2 + 1/x^2 + 2.",
+     ""
+    ],
+    [
+     "(4) x^2 + 1/x^2 = 25 - 2 = 23.",
+     ""
+    ],
+    [
+     "(5) Ek kadam aur: (x - 1/x)^2 = x^2 + 1/x^2 - 2 = 23 - 2 = 21, isliye x - 1/x = sqrt",
+     ""
+    ],
+    [
+     "(6) .",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Do sankhyaon ka jod 7 aur guna 12 hai. Unka varg jod (a^2 + b^2) nikaalo.",
+     ""
+    ],
+    [
+     "(1) Diya hua: a + b = 7, ab = 12.",
+     ""
+    ],
+    [
+     "(2) Sarvalikaran: (a + b)^2 = a^2 + b^2 + 2ab.",
+     ""
+    ],
+    [
+     "(3) 7^2 = a^2 + b^2 + 2 x 12, isliye 49 = a^2 + b^2 + 24.",
+     ""
+    ],
+    [
+     "(4) a^2 + b^2 = 49 - 24 = 25.",
+     ""
+    ],
+    [
+     "(5) Jaanch: sankhyayein 3 aur 4 hain; 3^2 + 4^2 = 9 + 16 = 25 aur 3 + 4 = 7, 3 x 4 = 12 - sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: (a + b)^2 ko a^2 + b^2 likh dena - beech ka 2ab chhoot jaata hai. (a - b)^2 me -2ab likhna aur a^2 - b^2 me guna ke do jode likhna bhoolna bhi aam galti hai. Gunankhand ke baad hamesha wapas guna karke jaanch karo - (x + 7)(x + 3) = x^2 + 10x + 21."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: sarvalikaran har maan ke liye sahi hota hai, samikaran sirf kuchh khaas maanon ke liye; isliye identity ki jaanch kisi bhi maan (jaise a = 1, b = 2) rakh kar ki ja sakti hai. 100 ke aas-paas ke number ka varg-guna yaad rakho - 101^2 = 10201, 99^2 = 9801, 98 x 102 = 9996."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "(a - b)^2 ka phaila roop likho.   (Uttar: a^2 - 2ab + b^2.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "98 x 102 ka jawab sarvalikaran se?   (Uttar: 9996 = 100^2 - 2^2.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sarvalikaran se hisaab",
+   "text": "Sarvalikaran se paanch hisaab karo: 51 x 49, 105 x 95, 99^2, 101^2 aur 98^2. Har ek me likho - kis sarvalikaran ne kaam aasaana kiya. Ant me saadhaaran (normal) tarike se ek hisaab mila kar jaanch karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai.",
+    "(a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2.",
+    "(a + b)(a - b) = a^2 - b^2.",
+    "(x + a)(x + b) = x^2 + (a + b)x + ab.",
+    "(a + b)^3 = a^3 + b^3 + 3ab(a + b); (a - b)^3 = a^3 - b^3 - 3ab(a - b).",
+    "a^3 + b^3 = (a + b)(a^2 - ab + b^2); a^3 - b^3 = (a - b)(a^2 + ab + b^2).",
+    "Upyog: bade guna aasani se - 99 x 101 = (100 - 1)(100 + 1) = 10000 - 1 = 9999.",
+    "Gunankhandan (factorisation) me yeh identities reversed use hoti hain."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +272,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "(a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2."
-  },
-  {
-   "type": "p",
-   "text": "(a + b)(a - b) = a^2 - b^2."
-  },
-  {
-   "type": "p",
-   "text": "(x + a)(x + b) = x^2 + (a + b)x + ab."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +286,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "(a + b)^3 = a^3 + b^3 + 3ab(a + b); (a - b)^3 = a^3 - b^3 - 3ab(a - b)."
-  },
-  {
-   "type": "p",
-   "text": "a^3 + b^3 = (a + b)(a^2 - ab + b^2); a^3 - b^3 = (a - b)(a^2 + ab + b^2)."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: bade guna aasani se - 99 x 101 = (100 - 1)(100 + 1) = 10000 - 1 = 9999."
-  },
-  {
-   "type": "p",
-   "text": "Gunankhandan (factorisation) me yeh identities reversed use hoti hain."
   },
   {
    "type": "h2",
@@ -330,6 +526,60 @@
        "a": "1.0404."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paanch sarvalikaran likho.",
+       "a": "(a+b)^2, (a-b)^2, a^2-b^2, (x+a)(x+b), (a+b+c)^2 - inke roop."
+      },
+      {
+       "q": "Gunankhand karo: x^2 + 12x + 35.",
+       "a": "(x + 7)(x + 5) - kyunki 7+5 = 12, 7x5 = 35."
+      },
+      {
+       "q": "Gunankhand karo: 4a^2 - 9b^2.",
+       "a": "(2a + 3b)(2a - 3b) - a^2 - b^2 ka roop."
+      },
+      {
+       "q": "x + 1/x = 4 to x^2 + 1/x^2?",
+       "a": "16 - 2 = 14."
+      },
+      {
+       "q": "a + b = 10, ab = 21 to a^2 + b^2?",
+       "a": "100 - 42 = 58."
+      },
+      {
+       "q": "Sarvalikaran se 104 x 96 nikaalo.",
+       "a": "100^2 - 4^2 = 9984."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "(a + b)^2 + (a - b)^2 ka saadhaaran roop?",
+       "a": "2(a^2 + b^2)."
+      },
+      {
+       "q": "(a + b)^2 - (a - b)^2 ka roop?",
+       "a": "4ab."
+      },
+      {
+       "q": "x^2 - 6x + 9 ka gunankhand?",
+       "a": "(x - 3)^2 - kyunki 9 = 3^2 aur 6 = 2 x 3."
+      },
+      {
+       "q": "Kya 15 x 15 sarvalikaran se nikaal sakte hain?",
+       "a": "Haan - (10 + 5)^2 = 100 + 100 + 25 = 225."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -340,5 +590,17 @@
    "title": "Yaad rakho",
    "text": "Identities yaad rakho - ganit aadha aasan ho jaata hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai.",
+  "(a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2.",
+  "(a + b)(a - b) = a^2 - b^2.",
+  "(x + a)(x + b) = x^2 + (a + b)x + ab.",
+  "(a + b)^3 = a^3 + b^3 + 3ab(a + b); (a - b)^3 = a^3 - b^3 - 3ab(a - b).",
+  "a^3 + b^3 = (a + b)(a^2 - ab + b^2); a^3 - b^3 = (a - b)(a^2 + ab + b^2).",
+  "Upyog: bade guna aasani se - 99 x 101 = (100 - 1)(100 + 1) = 10000 - 1 = 9999.",
+  "Gunankhandan (factorisation) me yeh identities reversed use hoti hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

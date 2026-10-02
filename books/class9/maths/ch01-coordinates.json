@@ -24,6 +24,245 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Disha-suchi (coordinate) system",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek plane par kisi bindu ki jagah batane ke liye do lambavat rekhaayen lete hain - horizontal ko x-aksh aur vertical ko y-aksh kehte hain. Dono ke milne wale bindu ko mool bindu (origin) kehte hain aur uske nirdesh (0, 0) hote hain. Kisi bindu ka pata kramit yugm (x, y) se likha jaata hai - pehli sankhya x-nirdesh (abscissa, y-aksh se doori) aur doosri y-nirdesh (ordinate, x-aksh se doori) hoti hai. Dono aksh plane ko chaar chatushth (quadrants) me baantte hain - I me dono dhan, II me x rinaatm y dhan, III me dono rinaatm aur IV me x dhan y rinaatm.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chatushth",
+    "x ka chinh",
+    "y ka chinh",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "I",
+     "dhanatm (+)",
+     "dhanatm (+)",
+     "(3, 4)"
+    ],
+    [
+     "II",
+     "rinaatm (-)",
+     "dhanatm (+)",
+     "(-2, 5)"
+    ],
+    [
+     "III",
+     "rinaatm (-)",
+     "rinaatm (-)",
+     "(-4, -1)"
+    ],
+    [
+     "IV",
+     "dhanatm (+)",
+     "rinaatm (-)",
+     "(6, -3)"
+    ],
+    [
+     "x-aksh par",
+     "x koi bhi, y = 0",
+     "bindu (x, 0)",
+     "(5, 0)"
+    ],
+    [
+     "y-aksh par",
+     "y koi bhi, x = 0",
+     "bindu (0, y)",
+     "(0, -7)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bindu lagana aur doori nikaalna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Graph paper par pehle x-nirdesh ke saath chalkar khadi rekha aur phir y-nirdesh ke saath chalkar samantar rekha khincho - dono ke milne wale bindu par nishaan lagao. Kisi bindu (x, y) ki khaas baatein yaad rakho: x-aksh se uski doori |y| hoti hai aur y-aksh se doori |x| (|x| ka matlab x ki rin-rekhit value). Agar x-aksh par bindu ho to y = 0, aur y-aksh par ho to x = 0. Ek hi seedhi line par pade binduon ko sanrekh (collinear) kehte hain. Jab aakar ki bhujaayen akshon ke samantar hon to doori seedhe nirdeshon ke antar se milti hai - jaise x same ho to doori y ke antar ke barabar.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Bindu (3, 4) ke baare me teen baatein likho - chatushth, x-aksh se doori, y-aksh se doori.",
+     ""
+    ],
+    [
+     "(1) Dono nirdesh dhan hain, isliye bindu chatushth I me hai.",
+     ""
+    ],
+    [
+     "(2) x-aksh se doori = |y| = |4| = 4 unit.",
+     ""
+    ],
+    [
+     "(3) y-aksh se doori = |x| = |3| = 3 unit.",
+     ""
+    ],
+    [
+     "(4) Dhyaan do: doori hamesha dhan (ya shunya) hoti hai, isliye (-3, 4) ki bhi x-aksh se doori 4 aur y-aksh se 3 hi hoti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Coordinate geometry ke upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Coordinate system sirf ganit ki kitaab tak nahi - Google Maps ka har location (latitude, longitude), GPS, cricket ka field chart, aur computer ki screen par har point isi ke aadhaar par bataya jaata hai. Ganit me iska upyog aakar banana, unka kshetrafal-parimap nikaalna aur samikaranon ke graaf khinchne me hota hai. Jab kisi aayat ki bhujaayen akshon ke samantar hon, to uski lambai-chaudai nirdeshon ke antar se nikal jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Binduon A(-2, 1), B(2, 1), C(2, -3) aur D(-2, -3) se bane chaturbhuj ka kshetrafal nikaalo.",
+     ""
+    ],
+    [
+     "(1) A se B tak y same hai",
+     ""
+    ],
+    [
+     "(2) , isliye lambai = 2 - (-2) = 4 unit.",
+     ""
+    ],
+    [
+     "(3) B se C tak x same hai",
+     ""
+    ],
+    [
+     "(4) , isliye chaudai = 1 - (-3) = 4 unit.",
+     ""
+    ],
+    [
+     "(5) Char bhujaayen barabar aur kone samkon hain - yeh varg (square) hai.",
+     ""
+    ],
+    [
+     "(6) Kshetrafal = bhuja x bhuja = 4 x 4 = 16 square unit.",
+     ""
+    ],
+    [
+     "(7) Jaanch: parimap = 4 x 4 = 16 unit - dono alag cheez hai, isliye unit likhna mat bhoolna.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Bindu A(2, 3) aur B(2, 7) ke beech doori nikaalo aur batao - rekha AB kis aksh ke samantar hai?",
+     ""
+    ],
+    [
+     "(1) Dono binduon ka x-nirdesh same hai",
+     ""
+    ],
+    [
+     "(2) , isliye rekha AB y-aksh ke samantar hai.",
+     ""
+    ],
+    [
+     "(3) Isliye doori sirf y ke antar se milegi: 7 - 3 = 4 unit.",
+     ""
+    ],
+    [
+     "(4) Agar bindu A(2, 3) aur B(6, 3) hote to y same hone se rekha x-aksh ke samantar hoti aur doori = 6 - 2 = 4 unit.",
+     ""
+    ],
+    [
+     "(5) Nishkarsh: samantar rekha ki doori hamesha badle hue nirdesh ka antar hoti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: (x, y) ka kram ulat dena. (3, 4) aur (4, 3) do alag bindu hain - pehla chatushth I me aur doosra bhi I me, par jagah alag hai. Isi tarah chatushth ke chinh bhoolna: (-2, -5) chatushth III me hai, II me nahi. Aur doori ke jawab me \"unit\" likhna mat bhoolo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: is paddhati ka naam Rene Descartes ke naam par Cartesian system hai; origin (0, 0) kisi bhi chatushth me nahi hota - woh dono akshon ka sangam bindu hai. x-aksh par har bindu ka roop (x, 0) aur y-aksh par (0, y) hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bindu (-5, 2) kaunsa chatushth?   (Uttar: Chatushth II - x rinaatm, y dhanatm.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bindu (0, -3) kahan hai?   (Uttar: y-aksh par - kyunki x = 0.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri class ka naksha",
+   "text": "Graph paper lo aur apni class ki seating plot karo - row ko x-aksh aur column ko y-aksh maano. Apne teen dost ke bindu likho aur batao kaunsa dost origin ke sabse paas hai. Ant me likho: agar teacher ka table (0, 0) par ho to tumhara bindu kya hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Coordinate system me do akhsh (axes) hote hain - x-aksh (horizontal) aur y-aksh (vertical).",
+    "Har bindu do sankhyaon se likha jaata hai: (x, y) - pehle x (abscissa), phir y (ordinate).",
+    "Origin (0, 0) wahan hai jahan dono aksh milte hain; isse char quadrant bante hain.",
+    "Quadrant I (+, +), II (-, +), III (-, -), IV (+, -).",
+    "Do binduon ke beech ki doori: d = sqrt((x2-x1)^2 + (y2-y1)^2).",
+    "Bindu x-aksh par ho to y = 0; y-aksh par ho to x = 0.",
+    "Upyog: nakshe, GPS, cricket ka field, aur computer graph - sab coordinate par chalte hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +283,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Coordinate system me do akhsh (axes) hote hain - x-aksh (horizontal) aur y-aksh (vertical)."
-  },
-  {
-   "type": "p",
-   "text": "Har bindu do sankhyaon se likha jaata hai: (x, y) - pehle x (abscissa), phir y (ordinate)."
-  },
-  {
-   "type": "p",
-   "text": "Origin (0, 0) wahan hai jahan dono aksh milte hain; isse char quadrant bante hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +297,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Quadrant I (+, +), II (-, +), III (-, -), IV (+, -)."
-  },
-  {
-   "type": "p",
-   "text": "Do binduon ke beech ki doori: d = sqrt((x2-x1)^2 + (y2-y1)^2)."
-  },
-  {
-   "type": "p",
-   "text": "Bindu x-aksh par ho to y = 0; y-aksh par ho to x = 0."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: nakshe, GPS, cricket ka field, aur computer graph - sab coordinate par chalte hain."
   },
   {
    "type": "h2",
@@ -345,6 +556,60 @@
        "a": "Har jagah ka nishchit pata dene ke liye - nakshe aur raaste batane me madad."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Origin ke nirdesh likho aur woh kis chatushth me hai?",
+       "a": "(0, 0) - kisi chatushth me nahi, akshon ka sangam bindu."
+      },
+      {
+       "q": "Bindu (-3, -6) ke liye chatushth aur dono doori likho.",
+       "a": "Chatushth III; x-aksh se 6, y-aksh se 3."
+      },
+      {
+       "q": "x-aksh aur y-aksh par bindu ka roop kya?",
+       "a": "x-aksh par (x, 0); y-aksh par (0, y)."
+      },
+      {
+       "q": "Sanrekh bindu kise kehte hain?",
+       "a": "Ek hi seedhi line par pade bindu - jaise (1,1), (2,2), (3,3)."
+      },
+      {
+       "q": "A(4, 2) aur B(4, 9) ke beech doori?",
+       "a": "7 unit - x same hai, isliye 9 - 2 = 7."
+      },
+      {
+       "q": "A(-1, 3), B(5, 3), C(5, -1), D(-1, -1) ka kshetrafal?",
+       "a": "6 x 4 = 24 square unit (aayat)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bindu (7, 0) kahan hai aur uska y kya hai?",
+       "a": "x-aksh par; y = 0."
+      },
+      {
+       "q": "(-2, 4) aur (2, 4) ko jodne wali rekha kis aksh ke samantar?",
+       "a": "x-aksh ke samantar (y same)."
+      },
+      {
+       "q": "Bindu (a, b) ki origin se seedhi doori ka formula?",
+       "a": "sqrt(a^2 + b^2) - Pythagoras se."
+      },
+      {
+       "q": "Chatushth II me ek bindu likho aur uski dono dooriyan batao.",
+       "a": "Jaise (-6, 2); dooriyan 6 aur 2."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -355,5 +620,16 @@
    "title": "Yaad rakho",
    "text": "Coordinate = jagah ka pata (x, y)."
   }
- ]
+ ],
+ "deep_points": [
+  "Coordinate system me do akhsh (axes) hote hain - x-aksh (horizontal) aur y-aksh (vertical).",
+  "Har bindu do sankhyaon se likha jaata hai: (x, y) - pehle x (abscissa), phir y (ordinate).",
+  "Origin (0, 0) wahan hai jahan dono aksh milte hain; isse char quadrant bante hain.",
+  "Quadrant I (+, +), II (-, +), III (-, -), IV (+, -).",
+  "Do binduon ke beech ki doori: d = sqrt((x2-x1)^2 + (y2-y1)^2).",
+  "Bindu x-aksh par ho to y = 0; y-aksh par ho to x = 0.",
+  "Upyog: nakshe, GPS, cricket ka field, aur computer graph - sab coordinate par chalte hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

@@ -24,8 +24,237 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Anukram aur pattern",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Anukram (sequence) sankhyaon ki suchi hai jisme kram (order) ka matlab hota hai."
+   "text": "Anukram (sequence) sankhyaon ki aisi suchi hai jisme kram (order) ka matlab hota hai - 2, 4, 6, 8, ... me har agla pad pichhle se 2 zyada hai. Anukram me koi bhi pad (term) nikalna ho to pehle niyam (pattern) dhoondho; niyam ek hi tarah ka ho to anukram ka agla pad bina ginti nikala ja sakta hai. Samaantar shreni (arithmetic progression, AP) woh anukram hai jisme koi bhi pad aur uske agle pad ka antar (difference) hamesha ek jaisa hota hai - is sthir antar ko saarv antar (common difference, d) kehte hain. Jaise 3, 7, 11, 15 me d = 4 hai; samaan anukram 5, 10, 15 me d = 5.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anukram",
+    "Pattern",
+    "Saarv antar (d)"
+   ],
+   "rows": [
+    [
+     "2, 4, 6, 8, ...",
+     "Har pad me 2 jodna",
+     "2"
+    ],
+    [
+     "3, 7, 11, 15, ...",
+     "Har pad me 4 jodna",
+     "4"
+    ],
+    [
+     "20, 15, 10, 5, ...",
+     "Har pad me 5 ghatana",
+     "-5"
+    ],
+    [
+     "1, 1, 2, 3, 5, ...",
+     "Pichhle do ka jod",
+     "AP nahi hai"
+    ],
+    [
+     "1, 4, 9, 16, ...",
+     "Varg - antar badalta hai",
+     "AP nahi hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. AP ka n-th pad aur padon ka jod",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Agar AP ka pehla pad a aur saarv antar d ho, to n-th pad (an) ka formula hai: an = a + (n - 1)d. Jaise AP 3, 7, 11 me a = 3, d = 4, isliye 10th pad = 3 + 9 x 4 = 39. Pehle n padon ka jod (Sn) nikaalne ke do formula hain: Sn = n/2 [2a + (n - 1)d], aur jab aantim pad (l) pata ho to Sn = n/2 (a + l). Guna-antar shreni (geometric progression, GP) me har pad pichhle pad ko ek hi sankhya se guna karke milta hai - jaise 2, 6, 18, 54 (guna anupat r = 3). AP ko jodna-ghatana se pehchaan sakte hain, GP ko guna-bhaag se.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Formula",
+    "Udaharan (3, 7, 11, ...)"
+   ],
+   "rows": [
+    [
+     "Pehla pad (a)",
+     "suchi ka pehla pad",
+     "a = 3"
+    ],
+    [
+     "Saarv antar (d)",
+     "doosra - pehla",
+     "d = 7 - 3 = 4"
+    ],
+    [
+     "n-th pad (an)",
+     "a + (n - 1)d",
+     "a10 = 3 + 9 x 4 = 39"
+    ],
+    [
+     "n padon ka jod (Sn)",
+     "n/2 [2a + (n - 1)d]",
+     "S10 = 10/2 (6 + 36) = 210"
+    ],
+    [
+     "Aantim pad se jod",
+     "n/2 (a + l)",
+     "S10 = 5(3 + 39) = 210"
+    ],
+    [
+     "GP ka guna anupat",
+     "har pad / pichhla pad",
+     "2, 6, 18 me r = 3"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. AP ke upyog aur varg-sankhyaon ka pattern",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "AP roz ke kai hisaab me chhupi hoti hai - taxi ka kiraya (fixed + har km), bachat yojana me har mahine barabar jama, seedhi ke podon ki ginti aur population ki sadharan vruddhi. Varg sankhyaon ka anukram 1, 4, 9, 16, ... AP nahi hai, kyunki unka antar 1, 3, 5, 7 badalta rehta hai; par yeh antar khud AP banati hai - isliye iske aage ke pad bina mushkil nikal aate hain. Anukram ki asli taakat yahi hai - antar ka pattern pakadte hi agla pad, padon ka jod aur poora niyam saamne aa jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: AP 7, 11, 15, ... ka 15th pad aur pehle 15 padon ka jod nikaalo.",
+     ""
+    ],
+    [
+     "(1) a = 7, d = 11 - 7 = 4, n = 15.",
+     ""
+    ],
+    [
+     "(2) a15 = a + (n - 1)d = 7 + 14 x 4 = 7 + 56 = 63.",
+     ""
+    ],
+    [
+     "(3) S15 = n/2 [2a + (n - 1)d] = 15/2 [14 + 14 x 4] = 15/2 x 70 = 15 x 35 = 525.",
+     ""
+    ],
+    [
+     "(4) Jaanch (aantim pad wala formula): S15 = 15/2 (a + l) = 15/2 (7 + 63) = 15/2 x 70 = 525.",
+     ""
+    ],
+    [
+     "(5) Dono tarike se ek hi jawab - 63 aur 525.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek bachat yojana me Ramesh pehle mahine 500 rupee jama karta hai aur har mahine 100 rupee badha deta hai. 12 mahine me uski kul bachat kitni hogi?",
+     ""
+    ],
+    [
+     "(1) Yeh AP hai: a = 500, d = 100, n = 12.",
+     ""
+    ],
+    [
+     "(2) S12 = n/2 [2a + (n - 1)d] = 12/2 [1000 + 11 x 100].",
+     ""
+    ],
+    [
+     "(3) Andar: 1000 + 1100 = 2100.",
+     ""
+    ],
+    [
+     "(4) S12 = 6 x 2100 = 12600 rupee.",
+     ""
+    ],
+    [
+     "(5) Jaanch: 12th mahine ki jama = 500 + 11 x 100 = 1600; ausat jama = (500 + 1600)/2 = 1050 aur 12 x 1050 = 12600 - sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: AP me n-th pad ka formula me (n - 1) ki jagah n lagana. a10 ke liye 9 baar d jodna hota hai, 10 baar nahi - kyunki pehla pad khud a hai. GP ke sawaal me antar (d) lagana bhi aam galti hai: GP me guna hota hai. Aur yeh maan lena ki har anukram AP hai - 1, 4, 9, 16 AP nahi, kyunki antar badalta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: AP me antar sthir aur GP me anupat sthir hota hai. Sn ka formula n/2 me \"n/2\" hi aata hai - kyunki pehla aur aantim pad ka ausat lekar n se guna kiya jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "AP 5, 9, 13 me d kya hai?   (Uttar: d = 4 - doosre aur pehle pad ka antar.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "AP ka n-th pad ka formula likho.   (Uttar: an = a + (n - 1)d.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mere padon ka AP",
+   "text": "Apni class ki seat number ya ghar ke darwaze ke number se ek AP banao - jaise 2, 5, 8, 11, ... Iska saarv antar likho, 20th pad nikaalo aur pehle 20 padon ka jod nikaalo. Ant me likho - kya yeh jod tumhare school ke kisi number se milta hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Anukram (sequence) sankhyaon ki suchi hai jisme kram (order) ka matlab hota hai.",
+    "Samaan antar wali shreni = AP (arithmetic progression); jaise 3, 7, 11, 15 (d = 4).",
+    "AP ka nth pad: an = a + (n - 1)d.",
+    "n pado ka jod: Sn = n/2 [2a + (n - 1)d] ya n/2 (a + l).",
+    "Guna-antar (geometric progression, GP): har pad pichhle ko ek hi sankhya se guna karta hai - 2, 6, 18 (r = 3).",
+    "Varg sankhyaon ka anukram: 1, 4, 9, 16 - antar badalta hai (1, 3, 5, 7) - yeh AP nahi.",
+    "Pattern dhoondhna ganit ki asli taakat hai - agla pad, padon ka jod aur niyam nikaalna.",
+    "Upyog: bachat yojana, seedhi ke podon ka ghera, aur population growth."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +277,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Samaan antar wali shreni = AP (arithmetic progression); jaise 3, 7, 11, 15 (d = 4)."
-  },
-  {
-   "type": "p",
-   "text": "AP ka nth pad: an = a + (n - 1)d."
-  },
-  {
-   "type": "p",
-   "text": "n pado ka jod: Sn = n/2 [2a + (n - 1)d] ya n/2 (a + l)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +291,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Guna-antar (geometric progression, GP): har pad pichhle ko ek hi sankhya se guna karta hai - 2, 6, 18 (r = 3)."
-  },
-  {
-   "type": "p",
-   "text": "Varg sankhyaon ka anukram: 1, 4, 9, 16 - antar badalta hai (1, 3, 5, 7) - yeh AP nahi."
-  },
-  {
-   "type": "p",
-   "text": "Pattern dhoondhna ganit ki asli taakat hai - agla pad, padon ka jod aur niyam nikaalna."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: bachat yojana, seedhi ke podon ka ghera, aur population growth."
   },
   {
    "type": "h2",
@@ -337,6 +538,60 @@
        "a": "Bhavishyavani ke liye - bachat, fasal, aur population ka andaza."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "AP 2, 7, 12, ... ka 10th pad?",
+       "a": "a = 2, d = 5; a10 = 2 + 9 x 5 = 47."
+      },
+      {
+       "q": "AP 8, 5, 2, ... ka saarv antar?",
+       "a": "d = -3 (ghat raha hai)."
+      },
+      {
+       "q": "AP ke n padon ka jod ka formula likho.",
+       "a": "Sn = n/2 [2a + (n - 1)d] ya n/2 (a + l)."
+      },
+      {
+       "q": "GP 3, 9, 27 ka guna anupat?",
+       "a": "r = 3."
+      },
+      {
+       "q": "AP 1, 3, 5, ... ke pehle 10 padon ka jod?",
+       "a": "n/2 (a + l) = 5(1 + 19) = 100."
+      },
+      {
+       "q": "Kya 1, 4, 9, 16 AP hai? Karan batao.",
+       "a": "Nahi - antar 3, 5, 7 badalta rehta hai, isliye AP nahi."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "AP ka 5th pad 20 aur a = 4 ho to d?",
+       "a": "20 = 4 + 4d se d = 4."
+      },
+      {
+       "q": "AP 10, 20, 30, ... ka 50th pad?",
+       "a": "10 + 49 x 10 = 500."
+      },
+      {
+       "q": "AP ke pehle n padon ka jod ka ausat kaise nikaaloge?",
+       "a": "Sn/n - jod ko padon ki ginti se bhaag do."
+      },
+      {
+       "q": "GP 2, 8, 32 ka agla pad?",
+       "a": "128 - har pad pichhle ka 4 guna."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -347,5 +602,17 @@
    "title": "Yaad rakho",
    "text": "Pattern pehchaano - ganit khud jawaab de dega."
   }
- ]
+ ],
+ "deep_points": [
+  "Anukram (sequence) sankhyaon ki suchi hai jisme kram (order) ka matlab hota hai.",
+  "Samaan antar wali shreni = AP (arithmetic progression); jaise 3, 7, 11, 15 (d = 4).",
+  "AP ka nth pad: an = a + (n - 1)d.",
+  "n pado ka jod: Sn = n/2 [2a + (n - 1)d] ya n/2 (a + l).",
+  "Guna-antar (geometric progression, GP): har pad pichhle ko ek hi sankhya se guna karta hai - 2, 6, 18 (r = 3).",
+  "Varg sankhyaon ka anukram: 1, 4, 9, 16 - antar badalta hai (1, 3, 5, 7) - yeh AP nahi.",
+  "Pattern dhoondhna ganit ki asli taakat hai - agla pad, padon ka jod aur niyam nikaalna.",
+  "Upyog: bachat yojana, seedhi ke podon ka ghera, aur population growth."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

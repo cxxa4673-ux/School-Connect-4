@@ -24,8 +24,268 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Gati (transformation) ke teen prakar",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai."
+   "text": "Gati (transformation) se aakar ki jagah ya disha badalti hai, par aakar (shape) aur aakar ka naap (size) wahi rehta hai. Teen bade prakar hain: sarakna (translation) - cheez ko bina ghumaye ek hi disha me ek hi doori tak khiska dena; palatna (reflection) - darpan rekha (mirror line) ke aar-paar cheez ka ulta prativaas; aur mudna (rotation) - kisi kendra bindu ke chaaron or ek nishchit kone tak ghumana. In teenon me aakar sankat (congruent) rehta hai - yani naya aakar purane ke barabar hota hai. Translation me har bindu ek hi doori aur disha me khisakta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gati",
+    "Kya hota hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Sarakna (translation)",
+     "Ek hi disha me ek hi doori",
+     "Kitab ko mez par khisakna"
+    ],
+    [
+     "Palatna (reflection)",
+     "Darpan rekha ke aar-paar ulta",
+     "Darpan me chehra"
+    ],
+    [
+     "Mudna (rotation)",
+     "Kendra ke chaaron or ghumna",
+     "Pankha, ghadi ki sui"
+    ],
+    [
+     "Sankat (congruence)",
+     "Aakar aur naap same",
+     "Do same size ke sikkay"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Samiti (symmetry) aur farsh ki tepai (tessellation)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab koi aakar kisi rekha ke aar-paar palatne par bilkul waisa hi dikhe, to us rekha ko samiti rekha (line of symmetry) kehte hain - jaise titli ke pankh, ashok chakra, aur varg ki chaar samiti rekhaayein. Kuchh aakar ghumane par bhi waisa hi dikhte hain - ise ghumav samiti (rotational symmetry) kehte hain; pankha 90 degree ghumane par bhi waisa hi lagta hai. Farsh ki tepai (tessellation) me ek hi aakar ke tukde bina khaali jagah chhode poore tal ko bhar dete hain - chhat ke tiles, madhumakhi ke chhatte (hexagon) aur farsh ke patthar isi ke udaharan hain; varg, samchatbhuj aur shadbahu (hexagon) se tepai aasani se banti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Samiti rekhaayein",
+    "Ghumav samiti"
+   ],
+   "rows": [
+    [
+     "Samchatbhuj (equilateral triangle)",
+     "3",
+     "3 (120 degree)"
+    ],
+    [
+     "Varg (square)",
+     "4",
+     "4 (90 degree)"
+    ],
+    [
+     "Aayat (rectangle)",
+     "2",
+     "2 (180 degree)"
+    ],
+    [
+     "Vritt (circle)",
+     "Anant (har vyas)",
+     "Anant"
+    ],
+    [
+     "Samshadbahu (regular hexagon)",
+     "6",
+     "6 (60 degree)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vritt (circle) ke mool tatva",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vritt ek aise binduon ka path hai jo ek sthir bindu (kendra) se saman doori par hote hain; is sthir doori ko trijya (radius, r) kehte hain aur kendra se hokar jaane wali do trijya ko jodne wali doori ko vyas (diameter = 2r) kehte hain. Vritt ke do binduon ko jodne wali rekha jya (chord) hoti hai; vyas sabse badi jya hai. Vritt ki paridhi (circumference) = 2 pi r aur kshetrafal (area) = pi r^2. Sparsh rekha (tangent) woh rekha hai jo vritt ko sirf ek bindu (sparsh bindu) par chhooti hai, aur sparsh bindu par trijya uspar lamb (perpendicular) hoti hai. Barabar jyaayein kendra se barabar doori par hoti hain - isi gun se bridge aur pahiyon ke design bante hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pad",
+    "Paribhasha",
+    "Formula"
+   ],
+   "rows": [
+    [
+     "Trijya (r)",
+     "Kendra se doori",
+     "-"
+    ],
+    [
+     "Vyas (d)",
+     "Kendra se hokar doori",
+     "d = 2r"
+    ],
+    [
+     "Jya (chord)",
+     "Do binduon ko jodne wali rekha",
+     "sabse badi jya = vyas"
+    ],
+    [
+     "Paridhi",
+     "Vritt ki kinari ki lambai",
+     "C = 2 pi r"
+    ],
+    [
+     "Kshetrafal",
+     "Vritt ke andar ki jagah",
+     "A = pi r^2"
+    ],
+    [
+     "Sparsh rekha",
+     "Ek hi bindu par chhooti rekha",
+     "sparsh bindu par trijya lamb"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek pahiya ki trijya 35 cm hai. Uski paridhi aur kshetrafal nikaalo (pi = 22/7).",
+     ""
+    ],
+    [
+     "(1) Paridhi C = 2 pi r = 2 x 22/7 x 35 = 2 x 22 x 5 = 220 cm.",
+     ""
+    ],
+    [
+     "(2) Kshetrafal A = pi r^2 = 22/7 x 35 x 35 = 22 x 5 x 35 = 3850 cm2.",
+     ""
+    ],
+    [
+     "(3) Dhyaan do: 35 aur 7 ka katna aasan banata hai.",
+     ""
+    ],
+    [
+     "(4) Ek chakkar me pahiya 220 cm chalta hai, isliye 1 km (100000 cm) jaane me lagbhag 455 chakkar lagenge.",
+     ""
+    ],
+    [
+     "(5) Yahi hisaab cycle ke odometer me kaam aata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek vritt ki jya 16 cm hai aur kendra se uski doori 6 cm hai. Trijya nikaalo.",
+     ""
+    ],
+    [
+     "(1) Sparsh bindu par trijya jya ki lamb-vibhajak hoti hai, isliye jya ka aadha = 8 cm.",
+     ""
+    ],
+    [
+     "(2) Kendra, jya ka madhya bindu aur jya ka sira milkar ek samkon tribhuj banate hain.",
+     ""
+    ],
+    [
+     "(3) Pythagoras se r^2 = 6^2 + 8^2 = 36 + 64 = 100.",
+     ""
+    ],
+    [
+     "(4) Isliye trijya r = 10 cm.",
+     ""
+    ],
+    [
+     "(5) Jaanch: vyas = 20 cm aur jya 16 cm - jya vyas se chhoti hai, sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: samiti rekha aur ghumav kendra ko mila dena. Varg ki chaar samiti rekhaayein hoti hain par uske chaar ghumav samiti 90 degree par hoti hain. Aur reflection me aakar ulta (mirror image) hota hai par naap same rehta hai - isliye use \"badal gaya\" nahi kehna chahiye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: pi ek aparimey sankhya hai (lagbhag 3.14 ya 22/7 sirf nazdiki value). Sparsh rekha vritt ko ek hi bindu par chhooti hai, isliye vritt ki paridhi ke saath uska sirf ek hi aam bindu hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Translation me aakar ka naap badalta hai?   (Uttar: Nahi - sirf jagah badalti hai, naap aur aakar same rehte hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Vritt ki kshetrafal ka formula?   (Uttar: A = pi r^2.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mere naam ki samiti",
+   "text": "Kagaz par bade akshar me apna naam likho. Uske samiti rekhaayein dhoondho (naam ke aksharon me kaun se akshar samiti rakhte hain?). Ek aakar banao jiski 4 samiti rekhaayein hon aur ek jiski sirf 1 - dono chitr class me dikhao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai.",
+    "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna).",
+    "Rotation ke kendra aur kona (angle) nikaalna - 90, 180, 270, 360 degrees.",
+    "Symmetric (symmetry) - jal rekha (mirror line) par aakar ek jaisa dikhta hai.",
+    "Vritt (circle): kendra, trijya (r), vyas (2r), jya (chord) aur sparsh rekha (tangent).",
+    "Vritt ke gun: barabar jya barabar kendra se doori rakhti hain; tangent sparsh bindu par trijya ke lambavat.",
+    "Vritt ka paridhi = 2 x pi x r; kshetrafal = pi x r x r.",
+    "Rozana: jhoola (up-down), pankha (round-round), pahiye (rotation) - sab yahi hai."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +308,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna)."
-  },
-  {
-   "type": "p",
-   "text": "Rotation ke kendra aur kona (angle) nikaalna - 90, 180, 270, 360 degrees."
-  },
-  {
-   "type": "p",
-   "text": "Symmetric (symmetry) - jal rekha (mirror line) par aakar ek jaisa dikhta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +322,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Vritt (circle): kendra, trijya (r), vyas (2r), jya (chord) aur sparsh rekha (tangent)."
-  },
-  {
-   "type": "p",
-   "text": "Vritt ke gun: barabar jya barabar kendra se doori rakhti hain; tangent sparsh bindu par trijya ke lambavat."
-  },
-  {
-   "type": "p",
-   "text": "Vritt ka paridhi = 2 x pi x r; kshetrafal = pi x r x r."
-  },
-  {
-   "type": "p",
-   "text": "Rozana: jhoola (up-down), pankha (round-round), pahiye (rotation) - sab yahi hai."
   },
   {
    "type": "diagram",
@@ -325,6 +557,60 @@
        "a": "Reflection me bayen aur daayen badal jaate hain."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Translation aur rotation me do farak likho.",
+       "a": "Translation me aakar khisakta hai bina ghumne; rotation me kendra ke chaaron or ghumta hai."
+      },
+      {
+       "q": "Varg ki samiti rekhaayein kitni?",
+       "a": "4."
+      },
+      {
+       "q": "Trijya 7 cm ho to paridhi aur kshetrafal (pi = 22/7).",
+       "a": "C = 44 cm; A = 154 cm2."
+      },
+      {
+       "q": "Sparsh rekha aur sparsh bindu kya hai?",
+       "a": "Woh rekha jo vritt ko ek hi bindu par chhue; chhootne ka bindu sparsh bindu."
+      },
+      {
+       "q": "Vritt ki sabse badi jya kaunsi?",
+       "a": "Vyas (diameter)."
+      },
+      {
+       "q": "Tessellation ke do udaharan?",
+       "a": "Farsh ke tiles aur madhumakhi ka chhatta (hexagon)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sarakna, palatna, mudna - teenon me kya same rehta hai?",
+       "a": "Aakar aur naap (congruent rehte hain)."
+      },
+      {
+       "q": "Pankha kis gati ka udaharan hai?",
+       "a": "Ghumav (rotation) - 90 degree par bhi waisa hi dikhta hai."
+      },
+      {
+       "q": "Vyas 20 cm ho to trijya?",
+       "a": "10 cm."
+      },
+      {
+       "q": "Barabar jyaayein kendra se kaisi doori par?",
+       "a": "Barabar doori par - varna woh barabar nahi hoti."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -335,5 +621,17 @@
    "title": "Yaad rakho",
    "text": "Har hilna, mudna aur palatna - geometry hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Gati (transformation) se aakar badalta hai - par aakar (shape) wahi rehta hai.",
+  "Translations (sarakna), reflections (darpan me palatna) aur rotations (mudna).",
+  "Rotation ke kendra aur kona (angle) nikaalna - 90, 180, 270, 360 degrees.",
+  "Symmetric (symmetry) - jal rekha (mirror line) par aakar ek jaisa dikhta hai.",
+  "Vritt (circle): kendra, trijya (r), vyas (2r), jya (chord) aur sparsh rekha (tangent).",
+  "Vritt ke gun: barabar jya barabar kendra se doori rakhti hain; tangent sparsh bindu par trijya ke lambavat.",
+  "Vritt ka paridhi = 2 x pi x r; kshetrafal = pi x r x r.",
+  "Rozana: jhoola (up-down), pankha (round-round), pahiye (rotation) - sab yahi hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

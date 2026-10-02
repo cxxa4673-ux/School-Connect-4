@@ -24,6 +24,246 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Sambhavna (probability) kya hai",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Probability (sambhavna) kisi ghatna ke hone ki sambhavna (chance) ko number me batati hai. Jis prayog ka parinaam pehle se pata na ho, use yadrichchha prayog (random experiment) kehte hain - jaise sikka uchhalna, paasa phenkna, tash ka patta khinchana. Har sambhavit parinaam ko parinaam (outcome) kehte hain; ek ghatna ke anukool parinaam (favourable outcomes) aur kul parinaam (total outcomes) ka anupat hi sambhavna hai: P(E) = anukool parinaam / kul parinaam. Yaad rakho - P(E) hamesha 0 aur 1 ke beech hoti hai; 0 matlab asambhav (namumkin) aur 1 matlab nishchit (pukka) ghatna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pad",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Yadrichchha prayog",
+     "Parinaam pehle se pata nahi",
+     "Sikka uchhalna"
+    ],
+    [
+     "Parinaam (outcome)",
+     "Ek sambhavit natija",
+     "Head ya tail"
+    ],
+    [
+     "Ghatna (event)",
+     "Ek ya zyada parinaam ka samooh",
+     "\"Head aana\""
+    ],
+    [
+     "Anukool parinaam",
+     "Ghatna wale parinaam",
+     "Head - 1 parinaam"
+    ],
+    [
+     "P(E)",
+     "Chance ka naap",
+     "P(head) = 1/2"
+    ],
+    [
+     "P(not E)",
+     "Ulta hone ki sambhavna",
+     "P(tail) = 1/2"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Sikka, paasa aur tash ke patte",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek sikka (coin) uchhalne par do parinaam hote hain - head aur tail, isliye P(head) = P(tail) = 1/2. Ek paasa (dice) phenkne par 6 parinaam hote hain (1 se 6), isliye kisi bhi number ki sambhavna 1/6 hoti hai; P(even number) = 3/6 = 1/2 aur P(7 aana) = 0 (asambhav). Tash ke 52 patton me 4 suit hote hain (patte, chidiya, panja, hurf) - har suit me 13 patte; P(ek patta ikka) = 4/52 = 1/13. Do sikke uchhalne par 4 parinaam bante hain (HH, HT, TH, TT), isliye P(dono head) = 1/4. Sambhavna ke do prakar hote hain: siddhantik (theoretical) jo formula se nikalta hai, aur prayogik (experimental) jo asli prayog ki ginti se nikalta hai - P(E) = kitni baar ghati / kitni baar prayog kiya.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prayog",
+    "Kul parinaam",
+    "Ek sambhavna"
+   ],
+   "rows": [
+    [
+     "Ek sikka",
+     "2 (H, T)",
+     "P(H) = 1/2"
+    ],
+    [
+     "Ek paasa",
+     "6 (1-6)",
+     "P(3) = 1/6"
+    ],
+    [
+     "Do sikke",
+     "4 (HH, HT, TH, TT)",
+     "P(dono H) = 1/4"
+    ],
+    [
+     "Tash ke patte",
+     "52",
+     "P(ikka) = 4/52 = 1/13"
+    ],
+    [
+     "Ek se 10 tak ginti",
+     "10",
+     "P(sam) = 5/10 = 1/2"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Poorak ghatna aur sambhavna ka upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kisi ghatna ke na hone ki ghatna ko poorak ghatna (complementary event) kehte hain aur in dono ki sambhavna ka jod hamesha 1 hota hai: P(E) + P(not E) = 1. Isliye P(not E) = 1 - P(E) - kai sawaal isi se aasan ho jaate hain; jaise P(kam se kam ek head) = 1 - P(dono tail) = 1 - 1/4 = 3/4. Sambhavna ka upyog mausam ki bhavishyavani, bima (insurance) ke premium, dawa ke test aur cricket me run-rate ke andaaze me hota hai. Rozana ki bhasha me \"100% pakka\" ka matlab P = 1 aur \"mushkil hai\" ka matlab P chhoti hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek paasa phenka gaya. (a) 4 aane ki sambhavna (b) sam sankhya aane ki sambhavna (c) 7 aane ki sambhavna nikaalo.",
+     ""
+    ],
+    [
+     "(1) Kul parinaam = 6 (1, 2, 3, 4, 5, 6).",
+     ""
+    ],
+    [
+     "(2) 4 sirf ek baar aata hai, isliye P",
+     ""
+    ],
+    [
+     "(3) = 1/6.",
+     ""
+    ],
+    [
+     "(4) Sam sankhyaayein 2, 4, 6 - teen parinaam, isliye P(sam) = 3/6 = 1/2.",
+     ""
+    ],
+    [
+     "(5) Paase par 7 kabhi nahi aata, isliye P",
+     ""
+    ],
+    [
+     "(6) = 0/6 = 0 (asambhav ghatna).",
+     ""
+    ],
+    [
+     "(7) Jaanch: 1/6 + 1/2 + 1/3 (3 ya 5 aane ki) = 1 - saare sambhavit parinaam mil kar 1 bante hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek thaili me 3 laal, 5 neeli aur 2 hari goliyaan hain. Ek goli bina dekhe nikali gayi. (a) neeli (b) laal nahi hone ki sambhavna nikaalo.",
+     ""
+    ],
+    [
+     "(1) Kul goliyaan = 3 + 5 + 2 = 10.",
+     ""
+    ],
+    [
+     "(2) Neeli goliyaan 5 hain, isliye P(neeli) = 5/10 = 1/2.",
+     ""
+    ],
+    [
+     "(3) Laal goliyaan 3 hain, isliye P(laal) = 3/10.",
+     ""
+    ],
+    [
+     "(4) Poorak ghatna se P(laal nahi) = 1 - 3/10 = 7/10.",
+     ""
+    ],
+    [
+     "(5) Jaanch: laal ke alawa 7 goliyaan (5 neeli + 2 hari) hain, isliye 7/10 sahi hai - dono tarike ek hi jawab dete hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kul parinaam ginta bhoolna. Do sikke uchhalne par log aksar 3 parinaam (do head, do tail, ek head ek tail) likh dete hain, par sahi 4 hain - HT aur TH alag parinaam hain. Aur probability ko 1 se zyada ya 0 se kam likhna - aisa jawab galat hai, kyunki P hamesha 0 aur 1 ke beech hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: P(E) + P(not E) = 1 hamesha. Experimental probability bahut baar prayog karne par theoretical ke paas pahunchti jaati hai - isi liye 1000 baar sikka uchhalne par head ka anupat 1/2 ke karib aa jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "P(E) ki range kya hai?   (Uttar: 0 se 1 ke beech (0 <= P(E) <= 1).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ek paasa phenka - P(3 ya 5)?   (Uttar: 2/6 = 1/3.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera sikka prayog",
+   "text": "Ek sikka 50 baar uchhalo aur head ki ginti likho. Prayogik sambhavna = head / 50 nikaalo. Ab use siddhantik 1/2 se compare karo - dono me kitna antar hai? 100 baar karne par antar ghat-ta hai ya badhta hai, likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai.",
+    "Roop: P(E) = anukool parinaam / kul parinaam.",
+    "Range: 0 <= P(E) <= 1. P(E) = 0 matlab asambhav, P(E) = 1 matlab nishchit.",
+    "P(E) + P(not E) = 1.",
+    "Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit.",
+    "Experimental probability = kitni baar ghati / kitni baar prayog (yeh theoretical se thoda alag ho sakti hai).",
+    "Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +284,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai."
-  },
-  {
-   "type": "p",
-   "text": "Roop: P(E) = anukool parinaam / kul parinaam."
-  },
-  {
-   "type": "p",
-   "text": "Range: 0 <= P(E) <= 1. P(E) = 0 matlab asambhav, P(E) = 1 matlab nishchit."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +298,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "P(E) + P(not E) = 1."
-  },
-  {
-   "type": "p",
-   "text": "Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit."
-  },
-  {
-   "type": "p",
-   "text": "Experimental probability = kitni baar ghati / kitni baar prayog (yeh theoretical se thoda alag ho sakti hai)."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test."
   },
   {
    "type": "table",
@@ -322,6 +534,60 @@
        "a": "70% chance barish hone ka (ya 100 me 70 baar aisa hua)."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sambhavna ka formula likho.",
+       "a": "P(E) = anukool parinaam / kul parinaam."
+      },
+      {
+       "q": "Asambhav aur nishchit ghatna ki P kya hoti hai?",
+       "a": "Asambhav P = 0; nishchit P = 1."
+      },
+      {
+       "q": "Ek paasa phenka - P(sam) aur P(visham)?",
+       "a": "Dono 1/2."
+      },
+      {
+       "q": "Tash ke patton me se P(panja)?",
+       "a": "13/52 = 1/4 - panja ka suit."
+      },
+      {
+       "q": "P(E) = 0.35 to P(not E)?",
+       "a": "1 - 0.35 = 0.65."
+      },
+      {
+       "q": "Do sikke uchhale - P(kam se kam ek head)?",
+       "a": "1 - P(TT) = 1 - 1/4 = 3/4."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek paasa phenka - P(2 se bada)?",
+       "a": "4/6 = 2/3 (3, 4, 5, 6)."
+      },
+      {
+       "q": "Thaili me 4 laal, 6 hari - P(hari)?",
+       "a": "6/10 = 3/5."
+      },
+      {
+       "q": "Kya P(E) = 1.2 ho sakta hai?",
+       "a": "Nahi - sambhavna 1 se zyada nahi hoti."
+      },
+      {
+       "q": "Siddhantik aur prayogik sambhavna me farak?",
+       "a": "Siddhantik formula se; prayogik asli prayog ki ginti se."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -332,5 +598,16 @@
    "title": "Yaad rakho",
    "text": "Probability 0 se 1 ke beech - chance ki bhasha."
   }
- ]
+ ],
+ "deep_points": [
+  "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai.",
+  "Roop: P(E) = anukool parinaam / kul parinaam.",
+  "Range: 0 <= P(E) <= 1. P(E) = 0 matlab asambhav, P(E) = 1 matlab nishchit.",
+  "P(E) + P(not E) = 1.",
+  "Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit.",
+  "Experimental probability = kitni baar ghati / kitni baar prayog (yeh theoretical se thoda alag ho sakti hai).",
+  "Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }
