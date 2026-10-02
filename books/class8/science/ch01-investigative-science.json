@@ -15,6 +15,201 @@
    "text": "Sawaal poochho, test karo, seekho - science ka asli tarika!"
   },
   {
+   "type": "h2",
+   "text": "1. Science kaise kaam karti hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo aur natija samjho. Isi ko \"scientific method\" kehte hain. Jaise subah khet me patte peele dikhein - sawaal bana: kyun peele hain? Andaaza lagaya: paani ki kami se. Phir ek chhota prayog - kuchh paudhon ko paani diya, kuchh ko nahi. Natija dekha aur samjha. Yahi science hai - shak (doubt) se shuru, saboot (evidence) par ant.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kadam",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Nirikshan",
+     "Dhyan se dekhna aur likhna",
+     "Patte peele dikhe"
+    ],
+    [
+     "Prashna",
+     "Sawaal banana",
+     "Patte peele kyun hue?"
+    ],
+    [
+     "Anumaan (hypothesis)",
+     "Test ho sakne wala andaaza",
+     "Paani ki kami se"
+    ],
+    [
+     "Prayog",
+     "Test karna - sirf ek cheez badlo",
+     "Paani wale vs bina paani wale paudhe"
+    ],
+    [
+     "Natija",
+     "Data dekh kar nishkarsh",
+     "Paani wale hare rahe"
+    ],
+    [
+     "Punravritti",
+     "Dohra kar jaanch",
+     "Kai baar, kai paudhon par"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Fair test aur variable",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Fair test me sirf ek cheez badli jaati hai (independent variable) aur baaki sab same (controlled) rakha jaata hai. Phir jo naapa jaata hai (dependent variable) uska faisla hota hai. Agar do cheezein saath badal den (paani aur khaad) to pata nahi chalega ki asar kisne dikhaya. Isliye \"ek baar me ek\" ka niyam yaad rakho. Aur jahan possible ho, \"central (control) group\" bhi rakho - jise kuchh nahi diya.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Variable",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Independent",
+     "Jo hum jaanbujhkar badalte hain",
+     "Paani diya ya nahi"
+    ],
+    [
+     "Dependent",
+     "Jo naapte hain (natija)",
+     "Paudhe ki unchai, patte ka rang"
+    ],
+    [
+     "Controlled",
+     "Jo same rakhte hain",
+     "Mitti, dhoop, patra (pot), samay"
+    ],
+    [
+     "Control group",
+     "Bina badlav wala samuh",
+     "Bina paani wale paudhe"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Maap, safai aur scientific soch",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Science me maap (measurement) ka bada role hai - lambai metre se, ganit litre se, samay second se, taapman degree se, dar (mass) kilogram se. Maap ke bina natija sirf \"laga\" rehta hai - number me likhne se saaf hota hai. Scientific soch ke gun: jigyasa (curiosity), imandaari - jo mila wahi likho, dohra kar jaanch, aur doosron ke vichaar sunna. \"Mujhe lagta hai\" se \"mere data se pata chalta hai\" tak ka safar hi science hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Kya khaad se paudhe tez badhte hain?\" - is sawaal ka fair test kaise karoge?",
+     ""
+    ],
+    [
+     "(1) Anumaan: khaad wale paudhe tez badhenge.",
+     ""
+    ],
+    [
+     "(2) Do samuh lo - ek me khaad, doosre me nahi.",
+     ""
+    ],
+    [
+     "(3) Baaki sab same rakho: mitti, paani ki matra, dhoop, patra, paudhe ki shuruaati unchai.",
+     ""
+    ],
+    [
+     "(4) Har hafte 4 hafton tak unchai naapo aur likho.",
+     ""
+    ],
+    [
+     "(5) Natija: agar khaad wala samuh zyada badha to anumaan sahi; warna galat - dono natija science hai. Aakhir me likho: dohra kar jaanch karna zaroori hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ek hi prayog ke ek hi paudhe se nishkarsh nikalna. Ek paudha ka natija ittefaq ho sakta hai - kam se kam 5-10 paudhe har samuh me lo, aur kai baar dohrao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"hypothesis\" galat hone se science fail nahi hoti - galat hypothesis bhi gyaan deta hai ki \"yeh raasta nahi hai\". Thomas Edison ne bulb ke liye 1000 se zyada tarike try kiye; usne kaha - main fail nahi hua, 1000 tarike dhoondh liye jo kaam nahi karte."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Scientific method ka doosra kadam kya hai?   (Uttar: Prashna (sawaal) banana - nirikshan ke baad.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Fair test me kitne variable badalte hain?   (Uttar: Sirf ek (independent variable).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera chhota prayog",
+   "text": "Ghar par ek fair test karo - do gilas me same paani, ek me cheeni ki chammach, doosre me nahi. Kis me zyada der tak kuchh dikhta hai? Data likho aur nishkarsh banao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo.",
+    "Scientific method ke step: nirikshan (observation) -> sawaal -> anumaan (hypothesis) -> prayog -> data -> nateeja.",
+    "Anumaan wo aage ka andaaza hai jo test kiya ja sakta hai - \"paani garam karne se cheeni jaldi ghulti hai\".",
+    "Fair test me sirf ek cheez badalte hain (variable) aur baaki sab same rakhte hain.",
+    "Measurement ke liye SI units: lambai meter, dravyaman kilogram, samay second, taapman kelvin.",
+    "Data ko table aur graph me likhna chahiye - tab pattern dikhta hai.",
+    "Galat nateeje se ghabrana nahi - wo bhi gyaan dete hain; phir anumaan sudhaaro."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +230,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo."
-  },
-  {
-   "type": "p",
-   "text": "Scientific method ke step: nirikshan (observation) -> sawaal -> anumaan (hypothesis) -> prayog -> data -> nateeja."
-  },
-  {
-   "type": "p",
-   "text": "Anumaan wo aage ka andaaza hai jo test kiya ja sakta hai - \"paani garam karne se cheeni jaldi ghulti hai\"."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +244,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Fair test me sirf ek cheez badalte hain (variable) aur baaki sab same rakhte hain."
-  },
-  {
-   "type": "p",
-   "text": "Measurement ke liye SI units: lambai meter, dravyaman kilogram, samay second, taapman kelvin."
-  },
-  {
-   "type": "p",
-   "text": "Data ko table aur graph me likhna chahiye - tab pattern dikhta hai."
-  },
-  {
-   "type": "p",
-   "text": "Galat nateeje se ghabrana nahi - wo bhi gyaan dete hain; phir anumaan sudhaaro."
   },
   {
    "type": "table",
@@ -198,6 +365,68 @@
        "a": "Apne shabdon me likho: Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo. Scientific method ke step: nirikshan (observation) -> sawaal -> anumaan (hypothesis) -> prayog -> data -> nateeja."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Scientific method ke chaar kadam likho.",
+       "a": "Nirikshan, prashna, anumaan, prayog - phir natija aur punravritti."
+      },
+      {
+       "q": "Anumaan aur nishkarsh me antar likho.",
+       "a": "Anumaan = pehle ka testable andaaza; nishkarsh = data ke baad ka faisla."
+      },
+      {
+       "q": "Controlled variable ka matlab batao.",
+       "a": "Jo cheezein same rakhi jaati hain, taaki natija saaf ho."
+      },
+      {
+       "q": "Maap ke teen udaharan aur unki ikai likho.",
+       "a": "Lambai (metre), dar (kg), samay (second)."
+      },
+      {
+       "q": "Fair test kyun zaroori hai?",
+       "a": "Taaki pata chale ki asar kis cheez ne dikhaya - saaf natija."
+      },
+      {
+       "q": "Ek line: science ka asli hathiyar kya hai?",
+       "a": "Saboot (evidence) aur jaanch (test)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Agar hypothesis galat nikle to kya karein?",
+       "a": "Naya hypothesis banao aur dobara test karo - yeh science ka normal hissa hai."
+      },
+      {
+       "q": "Control group kyun rakhte hain?",
+       "a": "Tulna ke liye - kuchh nahi hua to bhi kya hota, yeh dekhne ke liye."
+      },
+      {
+       "q": "Ek \"laga\" bhaav wala sa waqt likho jab data ne kuchh aur bataya.",
+       "a": "Apne anubhav se likho."
+      },
+      {
+       "q": "Safai se kya matlab?",
+       "a": "Prayog saaf-suthra karna, auzaar saaf, natija imandaari se likhna."
+      },
+      {
+       "q": "Do scientific attitude likho.",
+       "a": "Jigyasa aur imandaari (doubt karna, jaanch karna)."
+      },
+      {
+       "q": "Ek aisa sawaal likho jo test ho sake.",
+       "a": "Jaise: \"gehun paani ki kitni matra me sabse tez ugta hai?\""
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -207,5 +436,16 @@
    "title": "Yaad rakho",
    "text": "Science ka tareeka: dekho - poochho - test karo - seekho."
   }
- ]
+ ],
+ "deep_points": [
+  "Science sirf kitaab ka gyaan nahi - ek tarika hai sochne ka: dekho, poochho, test karo.",
+  "Scientific method ke step: nirikshan (observation) -> sawaal -> anumaan (hypothesis) -> prayog -> data -> nateeja.",
+  "Anumaan wo aage ka andaaza hai jo test kiya ja sakta hai - \"paani garam karne se cheeni jaldi ghulti hai\".",
+  "Fair test me sirf ek cheez badalte hain (variable) aur baaki sab same rakhte hain.",
+  "Measurement ke liye SI units: lambai meter, dravyaman kilogram, samay second, taapman kelvin.",
+  "Data ko table aur graph me likhna chahiye - tab pattern dikhta hai.",
+  "Galat nateeje se ghabrana nahi - wo bhi gyaan dete hain; phir anumaan sudhaaro."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

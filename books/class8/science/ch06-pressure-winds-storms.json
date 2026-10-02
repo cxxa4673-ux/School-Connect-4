@@ -15,6 +15,212 @@
    "text": "Hawa ka daba, toofan ka janm aur bachav ke niyam!"
   },
   {
+   "type": "h2",
+   "text": "1. Dabaav (pressure) kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pressure = bal / kshetrafal. Matlab jitna kam kshetrafal par utna bal, utna zyada dabaav. Isi liye kasai sandal (chappal) ka patla strap zyada dabaav deta hai aur nok wali sui aasani se chubh jaati hai; motor-cycle ka tyre chaura rakha jaata hai taaki zameen par kam dabaav pade aur tyre dhans na jaaye. Dabaav ki ikai pascal (Pa) hai - 1 Pa = 1 N/m2.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Kshetrafal",
+    "Dabaav"
+   ],
+   "rows": [
+    [
+     "Sui ki nok",
+     "Bahut kam",
+     "Bahut zyada - chubh jaati hai"
+    ],
+    [
+     "Kasai chappal",
+     "Patla strap",
+     "Zyada - aaram"
+    ],
+    [
+     "Tractor ka tyre",
+     "Chaura",
+     "Kam - zameen me nahi dhanta"
+    ],
+    [
+     "Building ki neev",
+     "Chaudi",
+     "Kam - zameen sah leti hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Vayumandal ka dabaav aur hawa",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hawa ka wazan hota hai - isliye woh sab taraf se dabaav deti hai; ise atmospheric pressure kehte hain. Samundar tal par yeh dabaav sabse zyada hota hai (pahad par kam). Isliye straw se paani peete hain - moonh se hawa kheenchte hain, andar ka dabaav kam hota hai aur bahar ka zyada dabaav paani ko upar dhakelta hai. Garam hawa halki hoti hai aur upar jaati hai - wahan kam dabaav banta hai; thandi hawa wahan daud kar jaati hai - yahi \"hawa ka bahav (wind)\" hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Straw se paani",
+     "Moonh me kam dabaav - bahar ka zyada dabaav paani upar"
+    ],
+    [
+     "Garmi me hawa upar",
+     "Garam hawa halki - upar uthti hai"
+    ],
+    [
+     "Monsoon barish",
+     "Samundar se zameen ki taraf nami wali hawa"
+    ],
+    [
+     "Raat ka \"sea breeze\" ulta",
+     "Raat me zameen jaldi thandi - hawa samundar ki taraf"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Toofan (storm) aur chakravat (cyclone)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Toofan tab aata hai jab hawa ka dabaav bahut tez badalta hai - hawa tez chalti hai, baadal ghirte hain, bijli-tadit saath hoti hai. Cyclone ek bada dhabba (spiral) aakaar me ghoomta hai; uska beech \"aankh\" (eye) khaali aur shaant hota hai, par uske aas-paas hawa 100 km/h se zyada. Samudra ke garam paani (27 degreeC se zyada) se energy milti hai, isliye cyclone samudri kinaron par aata hai. Bharat me Bay of Bengal aur Arabian Sea dono se, par Bay of Bengal se zyada.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Baat"
+   ],
+   "rows": [
+    [
+     "Cyclone ka aankh (eye)",
+     "Shaant khaali hissa - khatarnak samajh kar wahan na jayein"
+    ],
+    [
+     "Aankh ki deewar (eyewall)",
+     "Sabse tez hawa-barish"
+    ],
+    [
+     "Cyclone ke naam",
+     "Alag-alag desh ke naam se - jaise Amphan, Fani, Tauktae"
+    ],
+    [
+     "Warning",
+     "IMD radar aur satellite se pehle alert deta hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Cyclone aane se pehle kya-kya savdhaniyan leni chahiye? Paanch baat likho.",
+     ""
+    ],
+    [
+     "(1) Radio/TV/mobile par IMD ki warning sunte raho.",
+     ""
+    ],
+    [
+     "(2) Ghoshan (announcement) aaye to turant surakshit jagah - pakka ghar, school ya shelter - chale jao.",
+     ""
+    ],
+    [
+     "(3) Dastavej, dawa, torch, paani aur khana ka ek bag taiyaar rakho.",
+     ""
+    ],
+    [
+     "(4) Khidki-darwaze band karo, taar aur puraane ped se door raho.",
+     ""
+    ],
+    [
+     "(5) Cyclone ke \"aankh\" (eye) me shaanti dekh kar bahar na niklo - doosri taraf hawa phir aati hai. Aakhir me likho: alert pehle, jaan baad me - mausam kharab hone se pehle nikalna.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: samudra ke paas tufan ke samay nikalna ya samundar ki lehron ko dekhne jaana. Lehar (storm surge) 10-15 metre tak aati hai - bahut door tak bhaag kar aati hai aur jaan le leti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: bijli (thunderstorm) me ped ke neeche ya khule maidan me khade na raho; ghar me bhi bijli ke upkaran unplug karo. IMD (India Meteorological Department) cyclone ko name deta hai - is se warning aasan hoti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Pressure ka formula kya hai?   (Uttar: Pressure = bal / kshetrafal (force / area).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Cyclone samudra se kyun banta hai?   (Uttar: Garam samudri paani se energy milti hai - bhaap upar jaati hai aur ghoomte hue spiral banta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dabaav ka prayog",
+   "text": "Ek plastic bottle me paani bharo aur usme straw duba kar straw se phef (blow) karo - paani me bulbule bante hain. Ab straw se paani piyo. Dono me kya antar laga? Likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Pressure = bal / kshetrafal; kasai sandal (chappal) ka patla strap zyada pressure deta hai.",
+    "Hawa ka daba (atmospheric pressure) sab taraf se lagta hai - isi se straw se paani peete hain.",
+    "Garam hawa halki hoti hai aur upar jaati hai - wahan kam daba banta hai; thandi hawa wahan daudti hai = hawa (wind).",
+    "Monsoon: samundar ki hawa zameen ki taraf - barish laati hai.",
+    "Cyclone: garam samudra ke upar bana kam daba ka kendra; hawa chakkar me ghoomti hai. Kendra me shant \"aankh\" hoti hai.",
+    "Warning: Doppler radar, satellite, INSAT; NDRF aur sarkar pehle se khabardar karti hai.",
+    "Bachav: pakke ghar me raho, khidki band karo, bijli ke taar se door, purane ped ke neeche mat khade ho, radio suno."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +241,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Pressure = bal / kshetrafal; kasai sandal (chappal) ka patla strap zyada pressure deta hai."
-  },
-  {
-   "type": "p",
-   "text": "Hawa ka daba (atmospheric pressure) sab taraf se lagta hai - isi se straw se paani peete hain."
-  },
-  {
-   "type": "p",
-   "text": "Garam hawa halki hoti hai aur upar jaati hai - wahan kam daba banta hai; thandi hawa wahan daudti hai = hawa (wind)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +255,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Monsoon: samundar ki hawa zameen ki taraf - barish laati hai."
-  },
-  {
-   "type": "p",
-   "text": "Cyclone: garam samudra ke upar bana kam daba ka kendra; hawa chakkar me ghoomti hai. Kendra me shant \"aankh\" hoti hai."
-  },
-  {
-   "type": "p",
-   "text": "Warning: Doppler radar, satellite, INSAT; NDRF aur sarkar pehle se khabardar karti hai."
-  },
-  {
-   "type": "p",
-   "text": "Bachav: pakke ghar me raho, khidki band karo, bijli ke taar se door, purane ped ke neeche mat khade ho, radio suno."
   },
   {
    "type": "table",
@@ -189,6 +367,68 @@
        "a": "Khidki band, bijli ke taar se door, radio suno, paani aur torch rakho, sarkar ki khabar maano."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Pressure ki paribhasha aur ikai likho.",
+       "a": "Bal / kshetrafal; ikai pascal (Pa)."
+      },
+      {
+       "q": "Sui ki nok se kyun chubhta hai?",
+       "a": "Kam kshetrafal par zyada dabaav banta hai."
+      },
+      {
+       "q": "Atmospheric pressure sabse zyada kahan hota hai?",
+       "a": "Samundar tal par - unchai badhne par kam hota hai."
+      },
+      {
+       "q": "Garam hawa upar kyun jaati hai?",
+       "a": "Garam hone par phailti hai, halki hoti hai - upar uthti hai."
+      },
+      {
+       "q": "Cyclone ka \"aankh\" kya hota hai?",
+       "a": "Beech ka shaant khaali hissa - par uske baad hawa phir tez aati hai."
+      },
+      {
+       "q": "Toofan me bijli ke upkaran kyun unplug karein?",
+       "a": "Bijli girne par taar se jhatka aur upkaran kharab hone se bachaav."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Straw se paani peene me kya lagta hai?",
+       "a": "Atmospheric pressure - bahar ka dabaav paani ko upar dhakelta hai."
+      },
+      {
+       "q": "Monsoon kis disha se aata hai?",
+       "a": "Samundar se zameen ki taraf - dakshin-paschim se."
+      },
+      {
+       "q": "Cyclone ka naam kaun rakhta hai?",
+       "a": "Kshetriya mausam kendr - alag-alag deshon ke naam se."
+      },
+      {
+       "q": "IMD ka kaam kya hai?",
+       "a": "Mausam ki bhavishyavani aur warning - cyclone/barish ka alert."
+      },
+      {
+       "q": "Ek prakar ka toofan aur uska ek nuksan likho.",
+       "a": "Cyclone - ghar tootna, ped ukhadna, baadh."
+      },
+      {
+       "q": "Ek line: dabaav ka rozana udaharan?",
+       "a": "Chappal-dhansi: patla strap zyada dabaav, dabaav kam karne ke liye chaura."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -198,5 +438,16 @@
    "title": "Yaad rakho",
    "text": "Hawa ka daba samjho - toofan se bachav karo."
   }
- ]
+ ],
+ "deep_points": [
+  "Pressure = bal / kshetrafal; kasai sandal (chappal) ka patla strap zyada pressure deta hai.",
+  "Hawa ka daba (atmospheric pressure) sab taraf se lagta hai - isi se straw se paani peete hain.",
+  "Garam hawa halki hoti hai aur upar jaati hai - wahan kam daba banta hai; thandi hawa wahan daudti hai = hawa (wind).",
+  "Monsoon: samundar ki hawa zameen ki taraf - barish laati hai.",
+  "Cyclone: garam samudra ke upar bana kam daba ka kendra; hawa chakkar me ghoomti hai. Kendra me shant \"aankh\" hoti hai.",
+  "Warning: Doppler radar, satellite, INSAT; NDRF aur sarkar pehle se khabardar karti hai.",
+  "Bachav: pakke ghar me raho, khidki band karo, bijli ke taar se door, purane ped ke neeche mat khade ho, radio suno."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

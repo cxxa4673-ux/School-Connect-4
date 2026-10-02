@@ -15,6 +15,201 @@
    "text": "Shudh padarth aur mishran - alag karne ke tarike!"
   },
   {
+   "type": "h2",
+   "text": "1. Element - sabse shudh padarth",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Element ek hi tarah ke parmaanu (atoms) se bana padarth hai - jaise loha (Fe), taamba (Cu), oxygen (O), hydrogen (H), gold (Au). Ab tak 118 element jaane gaye hain; unme se lagbhag 94 prithvi par paye jaate hain. Element ko aur tod (split) nahi kiya ja sakta sadharan rasayanik tarikon se. Element ke chinh (symbol) se hi poori duniya me ek hi boli chalti hai - H, O, C, N, Na, Cl.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Element",
+    "Chinh",
+    "Kahan"
+   ],
+   "rows": [
+    [
+     "Hydrogen",
+     "H",
+     "Paani, gas"
+    ],
+    [
+     "Oxygen",
+     "O",
+     "Hawa, paani - saans"
+    ],
+    [
+     "Loha (Iron)",
+     "Fe",
+     "Dhaatu kaam, khoon"
+    ],
+    [
+     "Taamba (Copper)",
+     "Cu",
+     "Taar, bartan"
+    ],
+    [
+     "Sona",
+     "Au",
+     "Gehne"
+    ],
+    [
+     "Namak ka sodium",
+     "Na",
+     "Namak (NaCl)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Compound aur mixture",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Compound do ya zyada element ek nishchit anupat me rasayanik milap se milkar banta hai - paani H2O (hydrogen:oxygen = 2:1), namak NaCl (1:1), cheeni, chuna. Compound ke gun apne elements se alag hote hain - hydrogen jalti hai aur oxygen khud jalne me madad karta hai, par paani jalne me madad karta hai. Mixture me cheezein kisi bhi anupat me mili hoti hain aur unhe aasani se alag kiya ja sakta hai - jaise hawa (gas mixture), namak-paani, cheeni-mitti, salad.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pehchaan",
+    "Compound",
+    "Mixture"
+   ],
+   "rows": [
+    [
+     "Milne ka anupat",
+     "Nishchit",
+     "Koi bhi"
+    ],
+    [
+     "Gun",
+     "Naye gun - alag",
+     "Apne gun milkar"
+    ],
+    [
+     "Alag karna",
+     "Rasayanik tarike",
+     "Aasani se (chhaan, wachhan)"
+    ],
+    [
+     "Udaharan",
+     "Paani, namak, CO2",
+     "Hawa, namak-paani, salad"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Rasayanik badlav aur symbol-formula",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik badlav (chemical change) me naya padarth banta hai - usme warna, gas, garmi ya avadhi (precipitate) badalti dikhti hai, aur wapas purana nahi milta (jaise kagaz jala, doodh se dahi, loha me zang). Rahi (formula) me element ke chinh aur unki sankhya likhi jaati hai - H2O, CO2, NaCl, CaCO3. Neeche ki sankhya (subscript) parmaanu ki ginti batati hai. Isi tarah reaction likhna aasan hota hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Paani compound hai ya mixture? Karan batao.",
+     ""
+    ],
+    [
+     "(1) Paani me hydrogen aur oxygen nishchit anupat 2:1 me rasayanik roop se jude hain.",
+     ""
+    ],
+    [
+     "(2) Paani ke gun hydrogen-oxygen se bilkul alag hain.",
+     ""
+    ],
+    [
+     "(3) Paani ko simple chhaan ya wachhan se alag nahi kar sakte - rasayanik tarike (vidyut apghatan) chahiye.",
+     ""
+    ],
+    [
+     "(4) Isliye paani compound hai.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: namak-paani mixture hai (koi bhi anupat, aasani se khau se alag), paani khud compound hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: hawa ko ek \"element\" samajhna. Hawa kai gas ka mixture hai - nitrogen, oxygen, CO2, argon. Element sirf ek hi tarah ke atom se banta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: element ke naam se symbol aksar pehle ek-do akshar se banta hai (Hindi naam se bhi kabhi) - Fe = Ferrum (loha), Cu = Cuprum (taamba), Au = Aurum (sona), Na = Natrium. Yahi Latin naam hain. Aur \"dravya (alloy)\" - jaise peetal (Cu+Zn) aur kansa (Cu+Sn) - mixture hote hain, compound nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Element ki paribhasha likho.   (Uttar: Ek hi tarah ke atom se bana shudh padarth - jaise Fe, O.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mixture ko compound se alag kaise karenge?   (Uttar: Mixture ko bina rasayanik badlav ke alag kar sakte hain; compound nahi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ke padarth chhaanto",
+   "text": "Apne ghar ke paanch padarth chuno aur likho - element, compound ya mixture? Jaise namak (compound), namak-paani (mixture), taar (element/alloy).",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Element ek hi tarah ke parmaanu (atoms) se bana padarth - jaise loha, taamba, oxygen.",
+    "Element ke chinh (symbol): H (hydrogen), O (oxygen), Fe (loha), Cu (taamba), Au (sona).",
+    "Compound do ya zyada element ek nishchit anupat me milkar banta hai - paani H2O, namak NaCl, chuna CaCO3.",
+    "Mixture me cheezein kisi bhi anupat me mili hoti hain - hawa, samundar paani, chai.",
+    "Mixture ko alag karne ke tarike: chhaanta (filtration), evaporation, distillation, chromatography, magnet se.",
+    "Compound ke gun uske element se alag hote hain - hydrogen jalta hai aur oxygen jalaati hai, par paani aag bujhaata hai!",
+    "Alloy (mishradhatu) bhi mixture hai - steel, brass, bronze."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +230,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Element ek hi tarah ke parmaanu (atoms) se bana padarth - jaise loha, taamba, oxygen."
-  },
-  {
-   "type": "p",
-   "text": "Element ke chinh (symbol): H (hydrogen), O (oxygen), Fe (loha), Cu (taamba), Au (sona)."
-  },
-  {
-   "type": "p",
-   "text": "Compound do ya zyada element ek nishchit anupat me milkar banta hai - paani H2O, namak NaCl, chuna CaCO3."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -65,22 +248,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Mixture me cheezein kisi bhi anupat me mili hoti hain - hawa, samundar paani, chai."
-  },
-  {
-   "type": "p",
-   "text": "Mixture ko alag karne ke tarike: chhaanta (filtration), evaporation, distillation, chromatography, magnet se."
-  },
-  {
-   "type": "p",
-   "text": "Compound ke gun uske element se alag hote hain - hydrogen jalta hai aur oxygen jalaati hai, par paani aag bujhaata hai!"
-  },
-  {
-   "type": "p",
-   "text": "Alloy (mishradhatu) bhi mixture hai - steel, brass, bronze."
   },
   {
    "type": "table",
@@ -203,6 +370,68 @@
        "a": "Evaporation: paani bhaap ban kar udd jata hai, namak bacha rehta hai."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Element ke do udaharan aur unke chinh likho.",
+       "a": "Oxygen - O, taamba - Cu."
+      },
+      {
+       "q": "Compound ke do udaharan do.",
+       "a": "Paani (H2O), namak (NaCl)."
+      },
+      {
+       "q": "Rasayanik badlav ke do saakshya likho.",
+       "a": "Naya padarth, gas/ushma/rang badalna - wapas na milna."
+      },
+      {
+       "q": "H2O me parmaanu ki ginti batao.",
+       "a": "Do hydrogen + ek oxygen."
+      },
+      {
+       "q": "Kya loha me zang ek physical badlav hai?",
+       "a": "Nahi - rasayanik badlav hai, naya padarth banta hai (iron oxide)."
+      },
+      {
+       "q": "Alloy kya hai? Ek udaharan do.",
+       "a": "Dhaatuon ka mixture - peetal, kansa, steel."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Hawa kya hai?",
+       "a": "Kai gas ka mixture - N2, O2, CO2, argon."
+      },
+      {
+       "q": "Namak-paani se namak kaise alag karoge?",
+       "a": "Khau (evaporation) karne se - namak bacha rehta hai."
+      },
+      {
+       "q": "Kabhi chumaas se loha alag kiya? Kaunsa gun?",
+       "a": "Haan - chumbakiya gun (magnetic property)."
+      },
+      {
+       "q": "Doodh se dahi kaunsa badlav?",
+       "a": "Rasayanik - naya padarth, swad-gun badla."
+      },
+      {
+       "q": "CO2 ka chinh kya hai?",
+       "a": "Ek carbon + do oxygen."
+      },
+      {
+       "q": "Ek line: element aur compound me pakka antar?",
+       "a": "Element ek tarah ka atom; compound nishchit anupat me jude alag elements."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -212,5 +441,16 @@
    "title": "Yaad rakho",
    "text": "Element, compound, mixture - teenon ki pehchaan clear rakho."
   }
- ]
+ ],
+ "deep_points": [
+  "Element ek hi tarah ke parmaanu (atoms) se bana padarth - jaise loha, taamba, oxygen.",
+  "Element ke chinh (symbol): H (hydrogen), O (oxygen), Fe (loha), Cu (taamba), Au (sona).",
+  "Compound do ya zyada element ek nishchit anupat me milkar banta hai - paani H2O, namak NaCl, chuna CaCO3.",
+  "Mixture me cheezein kisi bhi anupat me mili hoti hain - hawa, samundar paani, chai.",
+  "Mixture ko alag karne ke tarike: chhaanta (filtration), evaporation, distillation, chromatography, magnet se.",
+  "Compound ke gun uske element se alag hote hain - hydrogen jalta hai aur oxygen jalaati hai, par paani aag bujhaata hai!",
+  "Alloy (mishradhatu) bhi mixture hai - steel, brass, bronze."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

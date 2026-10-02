@@ -15,6 +15,206 @@
    "text": "Aankh se na dikhne wale jeev - hamare dost aur kabhi dushman!"
   },
   {
+   "type": "h2",
+   "text": "1. Sukshm jeev (microorganisms) kya hain?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Microorganisms wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain. Ye har jagah hain - hawa, paani, mitti, sharir ke andar aur bahar. Sabse chhote virus hote hain, naak ke chhote bacteria, usse bade fungi aur protozoa. Kuchh laabh dete hain, kuchh bimaari - isliye unhe dushman nahi, do tarah ke doston-jaisa samajhna chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Bacteria",
+     "Lactobacillus, Rhizobium",
+     "Dahi, daalein, nitrogen pakadna"
+    ],
+    [
+     "Virus",
+     "Corona, polio, influenza",
+     "Zinda-koshika ke andar hi badhta hai"
+    ],
+    [
+     "Fungi",
+     "Yeast, mushroom, kavak",
+     "Bread, idli, kai bimariyan"
+    ],
+    [
+     "Algae",
+     "Spirogyra, kelp",
+     "Paani me - oxygen banate hain"
+    ],
+    [
+     "Protozoa",
+     "Amoeba, Plasmodium",
+     "Malaria jaise rog"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Laabhdayak microorganisms",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Useful microorganisms: (1) Dahi, chaas, paneer - Lactobacillus (bacteria). (2) Bread, idli, dosa, bhature - yeast (fungi) se achai (fermentation) - woh aata (dough) me badhkar CO2 chhodta hai. (3) Achaar-bhang - bhi bacteria se. (4) Antibiotic - Penicillin (Penicillium fungus se) - bacteria ke rog ka ilaaj. (5) Vaccine - kamzor keetanu se sharir me immunity. (6) Khadir me Rhizobium aur blue-green algae hawa ka nitrogen pakad kar mitti upjau banate hain. (7) Safai - kachre paani ko saaf karne me bacteria kaam karte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kaunsa jeev",
+    "Natija"
+   ],
+   "rows": [
+    [
+     "Dahi-jaman",
+     "Lactobacillus",
+     "Dahi, chaas, paneer"
+    ],
+    [
+     "Achai (fermentation)",
+     "Yeast",
+     "Bread, idli, alcohol"
+    ],
+    [
+     "Antibiotic",
+     "Penicillium",
+     "Penicillin - rog ka ilaaj"
+    ],
+    [
+     "Vaccine",
+     "Kamzor keetanu",
+     "Immunity - bimaari se bachaav"
+    ],
+    [
+     "Nitrogen pakadna",
+     "Rhizobium",
+     "Mitti upjau - daalein"
+    ],
+    [
+     "Kachra saaf karna",
+     "Bacteria",
+     "Saaf paani (sewage treatment)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Hanikarak microorganisms aur bachaav",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kuchh microorganisms bimaari dete hain: typhoid, TB, cholera, food poisoning (bacteria), sardi-khansi, corona, polio (virus), malaria-dengue (protozoa/machhar), daad-khajli (fungi). Spread: hawa, paani, khana, chhu-ne aur machhar se. Bachaav: saaf paani, haath dhona, khana dhak kar khana, tike (vaccine) lagwana, machhardani aur paani rukne na dena. Aur antibiotic sirf doctor ke kehne par - bina zaroorat khane se bacteria \"dawa-tike\" ban jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Dahi jamne me microorganisms ka kya role hai? Kram me likho.",
+     ""
+    ],
+    [
+     "(1) Doodh ko halka garam karke usme thoda dahi (starter) milate hain.",
+     ""
+    ],
+    [
+     "(2) Starter me Lactobacillus bacteria hote hain.",
+     ""
+    ],
+    [
+     "(3) Woh doodh ki cheeni (lactose) ko kha kar lactic acid banate hain.",
+     ""
+    ],
+    [
+     "(4) Acid se doodh ka protein jam kar dahi ban jaata hai - swad khatta.",
+     ""
+    ],
+    [
+     "(5) Garmi me yeh jaldi hota hai, thandi me dheere - isliye dahi jamaane ka samay badalta hai. Aakhir me likho: isliye dahi ek \"jeeta hua\" khana hai - usme achhe bacteria hote hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: antibiotic ko sardi-khansi me khud le lena. Sardi-khansi zyadatar virus se hoti hai - antibiotic virus par asar nahi karta; bina zaroorat lene se harm hi hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Alexander Fleming ne 1928 me Penicillin khoja tha - kai zindagi bachane wali pehli antibiotic. Aur \"pasteurization\" (Louis Pasteur) me doodh ko garam karke thanda karte hain - isse hanikarak bacteria mar jaate hain, swad-khaas khoob rehti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Dahi me kaunsa microorganism hota hai?   (Uttar: Lactobacillus - bacteria.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Yeast se kya banta hai?   (Uttar: Bread, idli, dosa - achai (fermentation) se.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chhota prayog",
+   "text": "Do glass doodh lein - ek me chamach bhar dahi, doosre me kuchh nahi. Donon ko same jagah rakho, 6-8 ghante baad dekho. Data likho aur nishkarsh banao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Microorganisms wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain.",
+    "Prakaar: bacteria, virus, fungi (kavak), algae (shaiwal), protozoa.",
+    "Upyogi microorganisms: dahi aur achaar ke liye bacteria, bread aur idli ke liye yeast, antibiotic penicillin se, sewage saaf karne me.",
+    "Hanikarak: kuch bacteria aur virus bimari dete hain - jaise typhoid, malaria (plasmodium), dengue.",
+    "Bachav: safai, ublaa hua paani, dhang se pakaya khaana, vaccination.",
+    "Vaccination se sharir me antibody bante hain - Edward Jenner ne pehla vaccine (smallpox) banaya.",
+    "Food preservation: pasteurisation, drying, salting, sugar, oil, canning aur refrigerator."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +235,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Microorganisms wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain."
-  },
-  {
-   "type": "p",
-   "text": "Prakaar: bacteria, virus, fungi (kavak), algae (shaiwal), protozoa."
-  },
-  {
-   "type": "p",
-   "text": "Upyogi microorganisms: dahi aur achaar ke liye bacteria, bread aur idli ke liye yeast, antibiotic penicillin se, sewage saaf karne me."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +249,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Hanikarak: kuch bacteria aur virus bimari dete hain - jaise typhoid, malaria (plasmodium), dengue."
-  },
-  {
-   "type": "p",
-   "text": "Bachav: safai, ublaa hua paani, dhang se pakaya khaana, vaccination."
-  },
-  {
-   "type": "p",
-   "text": "Vaccination se sharir me antibody bante hain - Edward Jenner ne pehla vaccine (smallpox) banaya."
-  },
-  {
-   "type": "p",
-   "text": "Food preservation: pasteurisation, drying, salting, sugar, oil, canning aur refrigerator."
   },
   {
    "type": "table",
@@ -199,6 +371,68 @@
        "a": "Safai, ubla paani, vaccination, dhang se pakaya khaana, makkhi se bachav."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Microorganisms ke paanch prakar likho.",
+       "a": "Bacteria, virus, fungi, algae, protozoa."
+      },
+      {
+       "q": "Antibiotic kahan se milta hai?",
+       "a": "Microorganisms (fungi/bacteria) se - jaise Penicillium se Penicillin."
+      },
+      {
+       "q": "Vaccine kaise kaam karti hai?",
+       "a": "Kamzor/mare hue keetanu se sharir me immunity banti hai."
+      },
+      {
+       "q": "Rhizobium ka kya faayda hai?",
+       "a": "Daalein ki jadon me rehkar hawa ka nitrogen pakadta hai - mitti upjau."
+      },
+      {
+       "q": "Malaria kaise failta hai?",
+       "a": "Plasmodium protozoa machhar (female Anopheles) ke katne se."
+      },
+      {
+       "q": "Khaana kharab hone se bachne ke do tarike?",
+       "a": "Dhak kar rakhna, thanda/fridge me rakhna, ubal kar khana."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Fermentation kya hai?",
+       "a": "Microorganisms se cheeni ko alcohol/acid me badalna - CO2 bhi banta hai."
+      },
+      {
+       "q": "Pasteurization kaise karte hain?",
+       "a": "Doodh ko ek nishchit taapman tak garam karke jaldi thanda karna."
+      },
+      {
+       "q": "Virus aur bacteria me ek antar?",
+       "a": "Virus bahut chhota hai aur zinda koshika ke andar hi badhta hai."
+      },
+      {
+       "q": "Khaane ko preserva kaise karte hain?",
+       "a": "Namak, cheeni, tel, sirka (vinegar), fridge - microbes ki vriddhi rokna."
+      },
+      {
+       "q": "Haath dhone se kaun-kaun se rog rukte hain?",
+       "a": "Pet ke rog, typhoid, sardi-khansi, corona."
+      },
+      {
+       "q": "Ek line: microorganisms dushman hain ya dost?",
+       "a": "Dono - kuchh laabh, kuchh nuksan; safai se hanikarak wale rokte hain."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -208,5 +442,16 @@
    "title": "Yaad rakho",
    "text": "Microorganisms chhote hain par unse badi cheezein hoti hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Microorganisms wo jeev hain jo aankh se nahi dikhte - unhe microscope se dekhte hain.",
+  "Prakaar: bacteria, virus, fungi (kavak), algae (shaiwal), protozoa.",
+  "Upyogi microorganisms: dahi aur achaar ke liye bacteria, bread aur idli ke liye yeast, antibiotic penicillin se, sewage saaf karne me.",
+  "Hanikarak: kuch bacteria aur virus bimari dete hain - jaise typhoid, malaria (plasmodium), dengue.",
+  "Bachav: safai, ublaa hua paani, dhang se pakaya khaana, vaccination.",
+  "Vaccination se sharir me antibody bante hain - Edward Jenner ne pehla vaccine (smallpox) banaya.",
+  "Food preservation: pasteurisation, drying, salting, sugar, oil, canning aur refrigerator."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

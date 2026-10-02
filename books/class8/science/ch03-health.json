@@ -15,6 +15,196 @@
    "text": "Achhi sehat - sabse badi daulat!"
   },
   {
+   "type": "h2",
+   "text": "1. Swasthya kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona. Swasth vyakti ka sharir theek se badhta hai, wazan-mana theek hota hai, woh kaam me tez aur khush rehta hai. Swasthya ke chaar stambh hain: santulit aahar, vyayam, aaraam-neend, aur safai (hygiene). Inme se ek bhi kamzor pade to swasthya bigadta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Stambh",
+    "Kya karna"
+   ],
+   "rows": [
+    [
+     "Santulit aahar",
+     "Har paudh-tatv sahi matra me - anaj, dal, doodh, sabzi, phal"
+    ],
+    [
+     "Vyayam",
+     "Roz 60 minute khel-daud-yoga"
+    ],
+    [
+     "Aaraam",
+     "7-9 ghante neend, din me aaram"
+    ],
+    [
+     "Safai",
+     "Roz nahana, haath dhona, saaf paani, safai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Nutrients aur kami se hone wale rog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aahar se hume carbohydrate (urja), protein (badhna-marammat), fat (bhandar), vitamins aur minerals (suraksha aur kaam) aur paani milta hai. Kisi ek ki lambi kami se \"deficiency disease\" hoti hai - jaise vitamin A ki kami se raat me kam dikhna (night blindness), vitamin C se sarkari (scurvy - maasoode se khoon), vitamin D se reket (hadii kamzor), loha ki kami se khun ki kami (anaemia), aur iodine ki kami se ghetar (goitre). Isliye khana rang-barangi lo - ek hi cheez par nahi rehna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kami kiski",
+    "Rog",
+    "Kahan se milta hai"
+   ],
+   "rows": [
+    [
+     "Vitamin A",
+     "Raat me kam dikhna",
+     "Gajar, papita, doodh, hari sabzi"
+    ],
+    [
+     "Vitamin C",
+     "Scurvy - maasoode se khoon",
+     "Nimbu, santra, amla"
+    ],
+    [
+     "Vitamin D",
+     "Rickets - hadii kamzor",
+     "Dhoop, doodh, andaa"
+    ],
+    [
+     "Iron (loha)",
+     "Anaemia - khoon ki kami",
+     "Palak, gud, chana"
+    ],
+    [
+     "Iodine",
+     "Goitre - ghetar",
+     "Iodine wala namak"
+    ],
+    [
+     "Calcium",
+     "Hadii-daant kamzor",
+     "Doodh, dahi, til"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Safai, tike aur jeevan-shaili",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Safai: roz nahana, sabun se haath dhona (khane se pehle aur shauch ke baad), naakhun kaatna, saaf kapde, saaf paani, khana dhak kar rakhna. Tike (vaccination): bachpan me BCG, polio, DPT, khasra; bade hone par bhi zaroorat ke hisaab se. Aur jeevan-shaili: junk food kam, screen time seemit, mitha-salt-cheeni kam, dhoompan-sharab se door (bigdon me unki zaroorat nahi). Mann ki sehat bhi utni hi zaroori - udaasi/krodh ko pehchaan kar baat karna.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Santulit aahar ke paanch hisse likho aur har ek ka ek udaharan do.",
+     ""
+    ],
+    [
+     "(1) Carbohydrate (urja) - chawal, roti, aalu.",
+     ""
+    ],
+    [
+     "(2) Protein (badhna-marammat) - dal, doodh, andaa.",
+     ""
+    ],
+    [
+     "(3) Fat (bhandar-urja) - ghee, tel (thoda).",
+     ""
+    ],
+    [
+     "(4) Vitamins-minerals (suraksha aur kaam) - sabzi, phal, doodh.",
+     ""
+    ],
+    [
+     "(5) Paani-fibre (paachan) - 8-10 glass paani, salat-chhilka anaaj. Aakhir me likho: thali me rang jitne zyada, poshan utna pura.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sirf \"pet bhar gaya\" ko sehat samajhna. Bazaar ke chips aur cold drink se pet bhar jaata hai par poshan nahi milta - aise \"khaali kaalo\" (empty calories) se mota-pan aur kamzori dono aate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Swasthya hi sabse bada dhan hai\" - aur ise bachane ke liye \"swasthya check-up\" bhi zaroori hai. Vaccination ki wajah se chechak (smallpox) duniya se khatam ho gayi aur polio Bharat se lagbhag khatam hai - science ka sabse bada tohfa."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Swasthya ke chaar stambh likho.   (Uttar: Santulit aahar, vyayam, aaraam-neend, safai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Vitamin C ki kami se kaunsa rog?   (Uttar: Scurvy (sarkari).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera swasthya audit",
+   "text": "Ek hafta apni aadatein likho - kitne ghante neend, kitne minute khel, kitna junk food, kitna paani. Neeche likho: kya ek cheez badloge aur kaise?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona.",
+    "Santulit aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye.",
+    "Nutrients: carbohydrate (oorja), protein (badhna), fat (bhandar), vitamins aur minerals (suraksha), paani aur fibre.",
+    "Defficiency bimariyan: vitamin A ki kami se raat me nahi dikhta, C se sarkari, D se haddi kamzor, iron se khoon ki kami, iodine se ghengha.",
+    "Healthy rehne ke liye: roz khelo, 8 ghante sowo, safai rakho, hare sabzi-phal khao.",
+    "Mann ki sehat bhi zaroori - doston se baat karo, khush raho, tension share karo.",
+    "Tamaku, gutkha, nasha - in se door raho; ye sehat ki dushman hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +225,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona."
-  },
-  {
-   "type": "p",
-   "text": "Santulit aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye."
-  },
-  {
-   "type": "p",
-   "text": "Nutrients: carbohydrate (oorja), protein (badhna), fat (bhandar), vitamins aur minerals (suraksha), paani aur fibre."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +239,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Defficiency bimariyan: vitamin A ki kami se raat me nahi dikhta, C se sarkari, D se haddi kamzor, iron se khoon ki kami, iodine se ghengha."
-  },
-  {
-   "type": "p",
-   "text": "Healthy rehne ke liye: roz khelo, 8 ghante sowo, safai rakho, hare sabzi-phal khao."
-  },
-  {
-   "type": "p",
-   "text": "Mann ki sehat bhi zaroori - doston se baat karo, khush raho, tension share karo."
-  },
-  {
-   "type": "p",
-   "text": "Tamaku, gutkha, nasha - in se door raho; ye sehat ki dushman hain."
   },
   {
    "type": "table",
@@ -198,6 +360,68 @@
        "a": "Apne shabdon me likho: Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona. Santulit aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Swasthya aur bimari me antar likho.",
+       "a": "Swasthya = sharir-mann ki achhi sthiti; bimari = uska bigadna."
+      },
+      {
+       "q": "Protein aur carbohydrate ka kaam batao.",
+       "a": "Protein - badhna-marammat; carbohydrate - urja."
+      },
+      {
+       "q": "Anaemia kya hai aur kyun hota hai?",
+       "a": "Khoon ki kami - loha (iron) ki kami se."
+      },
+      {
+       "q": "Goitre kis kami se hota hai?",
+       "a": "Iodine ki kami se - ghetar."
+      },
+      {
+       "q": "Vaccination kyun zaroori hai?",
+       "a": "Rog se pehle bachav - immunity banati hai."
+      },
+      {
+       "q": "Safai ke teen niyam likho.",
+       "a": "Roz nahana, sabun se haath dhona, saaf paani-khana."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Raat me kam dikhna kis kami se?",
+       "a": "Vitamin A ki kami se."
+      },
+      {
+       "q": "Doodh se kaunse do nutrients milte hain?",
+       "a": "Calcium aur protein (vitamin D bhi)."
+      },
+      {
+       "q": "Vyayam ke do faayde likho.",
+       "a": "Muscles-bal aur dhyan; neend achhi; bimaari kam."
+      },
+      {
+       "q": "Junk food se kya nuksan?",
+       "a": "Mota-pan, daant kharab, poshan ki kami."
+      },
+      {
+       "q": "Mann ki sehat kaise rakhein?",
+       "a": "Baat karo, aaram karo, khelo, screen time seemit rakho."
+      },
+      {
+       "q": "Ek line: sabse sasta aur bada dhan?",
+       "a": "Swasthya - ise roz banao, ek din me nahi."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -207,5 +431,16 @@
    "title": "Yaad rakho",
    "text": "Sehat sabse badi daulat hai - aaj se dhyan do."
   }
- ]
+ ],
+ "deep_points": [
+  "Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona.",
+  "Santulit aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye.",
+  "Nutrients: carbohydrate (oorja), protein (badhna), fat (bhandar), vitamins aur minerals (suraksha), paani aur fibre.",
+  "Defficiency bimariyan: vitamin A ki kami se raat me nahi dikhta, C se sarkari, D se haddi kamzor, iron se khoon ki kami, iodine se ghengha.",
+  "Healthy rehne ke liye: roz khelo, 8 ghante sowo, safai rakho, hare sabzi-phal khao.",
+  "Mann ki sehat bhi zaroori - doston se baat karo, khush raho, tension share karo.",
+  "Tamaku, gutkha, nasha - in se door raho; ye sehat ki dushman hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
