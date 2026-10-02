@@ -19,6 +19,341 @@
    "text": "Grammar - sangya, sarvanam, kriya aur samay."
   },
   {
+   "type": "h2",
+   "text": "1. Sentences and their parts",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "A sentence is a group of words that gives a complete idea: \"The kite flies in the sky.\" Every sentence has a subject (who or what) and a predicate (what is said about it). The verb is the engine of the sentence - it tells us what happens.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sentence",
+    "Subject",
+    "Predicate"
+   ],
+   "rows": [
+    [
+     "The kite flies in the sky.",
+     "The kite",
+     "flies in the sky"
+    ],
+    [
+     "Asha helped her brother.",
+     "Asha",
+     "helped her brother"
+    ],
+    [
+     "The spices healed the wound.",
+     "The spices",
+     "healed the wound"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "There are four kinds of sentences: statement (The sky is blue.), question (Is the sky blue?), command (Look at the sky.), and exclamation (What a blue sky!). Each ends with its own mark: full stop, question mark, full stop, exclamation mark.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Parts of speech: the eight boxes",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Part of speech",
+    "Work",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Noun",
+     "naam",
+     "Rama, school, courage, milk"
+    ],
+    [
+     "Pronoun",
+     "naam ki jagah",
+     "he, she, it, they, we"
+    ],
+    [
+     "Verb",
+     "kaam",
+     "run, write, is, seems"
+    ],
+    [
+     "Adjective",
+     "gun",
+     "bright, kind, three, heavy"
+    ],
+    [
+     "Adverb",
+     "kaam kaise hota hai",
+     "quickly, softly, yesterday"
+    ],
+    [
+     "Preposition",
+     "rishta/sthaan",
+     "in, on, under, with, between"
+    ],
+    [
+     "Conjunction",
+     "jodne wala",
+     "and, but, or, because"
+    ],
+    [
+     "Interjection",
+     "bhav",
+     "Oh!, Alas!, Hurrah!"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Nouns, number and gender",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nouns are of two kinds: common nouns (boy, city) and proper nouns (Rama, Jaipur - capital letters!). Number tells us one or many: kite - kites, leaf - leaves, child - children. Gender tells us masculine, feminine or neuter: king - queen; boy - girl; table - it.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Word",
+    "Plural",
+    "Rule"
+   ],
+   "rows": [
+    [
+     "book",
+     "books",
+     "add -s"
+    ],
+    [
+     "bus",
+     "buses",
+     "add -es after s, sh, ch, x"
+    ],
+    [
+     "baby",
+     "babies",
+     "y after a consonant changes to -ies"
+    ],
+    [
+     "knife",
+     "knives",
+     "f/-fe changes to -ves"
+    ],
+    [
+     "man",
+     "men",
+     "irregular - yaad karo"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Verbs, tense and agreement",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Tense tells us the time of an action: simple present (I play every day), present continuous (I am playing now), simple past (I played yesterday), past continuous (I was playing), and future (I shall play tomorrow).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tense",
+    "Form",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Simple present",
+     "play / plays",
+     "He plays daily."
+    ],
+    [
+     "Present continuous",
+     "am/is/are + -ing",
+     "She is reading."
+    ],
+    [
+     "Simple past",
+     "played / went",
+     "They went home."
+    ],
+    [
+     "Past continuous",
+     "was/were + -ing",
+     "I was drawing."
+    ],
+    [
+     "Future",
+     "will / shall + verb",
+     "We will meet tomorrow."
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Subject-verb agreement: a singular subject takes a singular verb, and a plural subject takes a plural verb. He writes. They write. The bag is heavy. The bags are heavy. Never write \"he don't\" - it is \"he doesn't\".",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Exercise: Put the verb in the right form - (1) She ___ (read) a book now. (2) They ___ (play) yesterday. (3) He ___ (go) to school every day. (4) I ___ (be) hungry.",
+     ""
+    ],
+    [
+     "(1) is reading - present continuous.",
+     ""
+    ],
+    [
+     "(2) played - simple past.",
+     ""
+    ],
+    [
+     "(3) goes - simple present with \"he\".",
+     ""
+    ],
+    [
+     "(4) am - \"I\" takes \"am\". Check each sentence for time words: now, yesterday, every day, and match the tense.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Punctuation and capital letters",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mark",
+    "Use",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Capital letter",
+     "sentence ka pehla shabd; naam; \"I\"",
+     "Rama lives in Jaipur."
+    ],
+    [
+     "Full stop (.)",
+     "statement ke ant me",
+     "The sky is blue."
+    ],
+    [
+     "Question mark (?)",
+     "prashn ke ant me",
+     "Where is my kite?"
+    ],
+    [
+     "Exclamation mark (!)",
+     "bhav ke saath",
+     "What a lovely day!"
+    ],
+    [
+     "Comma (,)",
+     "list, rukne ke liye",
+     "We bought mangoes, bananas and grapes."
+    ],
+    [
+     "Apostrophe (')",
+     "possession, contraction",
+     "Rama's bag; don't"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Also remember quotation marks for direct speech, and the colon for lists. Read the sentence aloud after writing it - where you pause, put a comma; where you stop, put a full stop.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Five common mistakes: (1) \"i\" instead of \"I\"; (2) \"he don't\" for \"he doesn't\"; (3) missing full stop; (4) \"Ramas bag\" instead of \"Rama's bag\"; (5) writing every word with a capital letter."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Remember: learn grammar with examples, not only rules. For each rule in this chapter, copy one example and write one example of your own."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Which part of speech is \"quickly\"?   (Uttar: An adverb - it tells how an action is done.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "What is the plural of \"child\"?   (Uttar: Children.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Grammar hunt",
+   "text": "Take any paragraph from your English book. Find and write: 3 nouns, 2 verbs, 2 adjectives, 1 adverb and 1 proper noun. Then rewrite one sentence in the past tense.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Noun (sangya): naam - jaise Rama, jaipur, kitaab, himmat.",
+    "Pronoun (sarvanam): naam ki jagah - he, she, it, they, we.",
+    "Verb (kriya): kaam - jaise run, study, is, has.",
+    "Adjective (visheshan): gun batata hai - brave, green, three.",
+    "Tense (samay): present (vah padhta hai), past (usne padha), future (woh padhega).",
+    "Punctuation: capital letter, full stop, comma, question mark aur apostrophe - inhe sahi lagao.",
+    "Sentence banana: Subject + Verb + Object (Mohan playing cricket is a bat).",
+    "Practise se hi grammar aata hai - roz 5 line likho."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -39,18 +374,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Noun (sangya): naam - jaise Rama, jaipur, kitaab, himmat."
-  },
-  {
-   "type": "p",
-   "text": "Pronoun (sarvanam): naam ki jagah - he, she, it, they, we."
-  },
-  {
-   "type": "p",
-   "text": "Verb (kriya): kaam - jaise run, study, is, has."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,26 +384,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Adjective (visheshan): gun batata hai - brave, green, three."
-  },
-  {
-   "type": "p",
-   "text": "Tense (samay): present (vah padhta hai), past (usne padha), future (woh padhega)."
-  },
-  {
-   "type": "p",
-   "text": "Punctuation: capital letter, full stop, comma, question mark aur apostrophe - inhe sahi lagao."
-  },
-  {
-   "type": "p",
-   "text": "Sentence banana: Subject + Verb + Object (Mohan playing cricket is a bat)."
-  },
-  {
-   "type": "p",
-   "text": "Practise se hi grammar aata hai - roz 5 line likho."
   },
   {
    "type": "table",
@@ -227,6 +530,68 @@
        "a": "Apne shabdon me likho: Noun (sangya): naam - jaise Rama, jaipur, kitaab, himmat. Pronoun (sarvanam): naam ki jagah - he, she, it, they, we."
       }
      ]
+    },
+    {
+     "name": "Practice set A: parts of speech and nouns (answers)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Name the part of speech: honesty, under, we, beautiful.",
+       "a": "Noun, preposition, pronoun, adjective."
+      },
+      {
+       "q": "Give the plural of: city, box, wife, mouse.",
+       "a": "cities, boxes, wives, mice."
+      },
+      {
+       "q": "Pick the proper noun: river, Ganga, water, flow.",
+       "a": "Ganga."
+      },
+      {
+       "q": "Change to feminine: king, brother, hero.",
+       "a": "queen, sister, heroine."
+      },
+      {
+       "q": "Make an abstract noun from: kind, child, friend.",
+       "a": "kindness, childhood, friendship."
+      },
+      {
+       "q": "Which is a common noun: Delhi, book, India, Aman?",
+       "a": "book."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Practice set B: verbs, tenses and punctuation (answers)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Fill the blank: She ___ (sing) every morning.",
+       "a": "sings."
+      },
+      {
+       "q": "Change to past: They walk to school.",
+       "a": "They walked to school."
+      },
+      {
+       "q": "Change to future: I write a letter.",
+       "a": "I will (shall) write a letter."
+      },
+      {
+       "q": "Correct the sentence: he dont like milk",
+       "a": "He doesn't like milk."
+      },
+      {
+       "q": "Punctuate: what a beautiful garden",
+       "a": "What a beautiful garden!"
+      },
+      {
+       "q": "Punctuate: rama lives in jaipur",
+       "a": "Rama lives in Jaipur."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -236,5 +601,17 @@
    "title": "Yaad rakho",
    "text": "Grammar practice se aata hai - roz likho."
   }
- ]
+ ],
+ "deep_points": [
+  "Noun (sangya): naam - jaise Rama, jaipur, kitaab, himmat.",
+  "Pronoun (sarvanam): naam ki jagah - he, she, it, they, we.",
+  "Verb (kriya): kaam - jaise run, study, is, has.",
+  "Adjective (visheshan): gun batata hai - brave, green, three.",
+  "Tense (samay): present (vah padhta hai), past (usne padha), future (woh padhega).",
+  "Punctuation: capital letter, full stop, comma, question mark aur apostrophe - inhe sahi lagao.",
+  "Sentence banana: Subject + Verb + Object (Mohan playing cricket is a bat).",
+  "Practise se hi grammar aata hai - roz 5 line likho."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }
