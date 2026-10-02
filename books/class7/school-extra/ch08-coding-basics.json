@@ -15,24 +15,193 @@
    "text": "Python / Block Coding Basics (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Program - ek ke baad ek nirdesh (instructions)."
+   "type": "h2",
+   "text": "1. Coding kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Algorithm - kaam karne ka kram."
+   "text": "Computer ko kaam karne ke liye jo step-by-step aadesh (instructions) diye jaate hain, unhe \"code\" ya \"program\" kehte hain. Code likhne se pehle kaam ki soch likhi jaati hai - ise \"algorithm\" kehte hain: pehle kya, phir kya, kab tak. Algorithm ko chitra me dikhane wala tarika \"flowchart\" hai (oval = shuru, rectangle = kaam, rhombus = shart, arrow = kadam). Block coding (Scratch) me blocks jod kar program banate hain - jaise puzzle.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Algorithm",
+     "Kaam ke steps ki suchi"
+    ],
+    [
+     "Flowchart",
+     "Steps ka chitra"
+    ],
+    [
+     "Program / Code",
+     "Computer ki bhasha me likhe aadesh"
+    ],
+    [
+     "Block coding",
+     "Scratch - blocks jod kar program"
+    ],
+    [
+     "Python",
+     "Asaan text wali programming bhasha"
+    ],
+    [
+     "Bug / Debug",
+     "Galti / galti hatana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Python ke buniyadi shabd",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Variable - dabba jisme value rakhi jaati hai."
+   "text": "Python me sabse pehle: print(\"Namaste\") - screen par Namaste likhna. input() se sawaal poochna: naam = input(\"Tumhara naam? \"). Variable me value rakhna: age = 13. Shart: if age >= 13: print(\"Teen!\"). Loop se baar-baar kaam: for i in range(5): print(i). List me kai cheezein: fruits = [\"aam\", \"seb\", \"kela\"]. Dhyan do: Python me indentation (shuru me chhoda hua space) bahut zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Code",
+    "Kya karta hai"
+   ],
+   "rows": [
+    [
+     "print(\"Namaste\")",
+     "Screen par Namaste likhta hai"
+    ],
+    [
+     "name = \"Rita\"",
+     "Variable me naam rakhta hai"
+    ],
+    [
+     "input(\"Naam? \")",
+     "User se jaankari leta hai"
+    ],
+    [
+     "if marks >= 40:",
+     "Shart jaanchta hai"
+    ],
+    [
+     "for i in range(3):",
+     "Teen baar dohraata hai"
+    ],
+    [
+     "# comment",
+     "Code me note - computer nahi padhta"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Program banane ka tarika",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Loop - kaam dohrana; condition - faisla."
+   "text": "Bade program ek saath nahi likhe jaate. Kadam: (1) kaam samjho - \"kya banana hai?\"; (2) algorithm likho; (3) chhota program banao; (4) chalao aur galti dhoondho; (5) sudharo (debug); (6) dobara chalakar jaanch karo. Galti se darna nahi - duniya ke acche programmers ka pehla program bhi galtiyon se bhara hota tha.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Coding se problem-solving seekhti hai."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Do number ka jod karne wala Python program likho.",
+     ""
+    ],
+    [
+     "(1) a = int(input(\"Pehla number: \")) - input string hota hai, isliye int() se number banaya.",
+     ""
+    ],
+    [
+     "(2) b = int(input(\"Doosra number: \")) - doosra number liya.",
+     ""
+    ],
+    [
+     "(3) total = a + b - jod kiya.",
+     ""
+    ],
+    [
+     "(4) print(\"Total =\", total) - natija dikhaya.",
+     ""
+    ],
+    [
+     "(5) Chalane par: 5 aur 7 daalo to Total = 12. Aakhir me likho: pehle algorithm - input, jod, output - phir code.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: input() se aaya jawab hamesha \"string\" hota hai. Usse seedha jod do to \"5\" aur \"7\" ka jod \"57\" aayega, 12 nahi! Isliye int(input(...)) likhna zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Python ka naam \"Monty Python\" ke naatak-mandal se aaya, saap se nahi. Aur Python me indent (shuru ki khaali jagah) hi batata hai ki kaunsa line \"if\" ke andar hai - 4 space ka niyam yaad rakho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Algorithm aur program me antar likho.   (Uttar: Algorithm soch ke steps; program woh steps computer ki bhasha me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Python me screen par likhne ka aadesh kya hai?   (Uttar: print(\"...\"))"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Scratch/Python se ek program",
+   "text": "Ek program banao jo apna naam poochhe aur \"Namaste <naam>, aaj ka mausam kaisa hai?\" likhe. (Block coding me \"ask\" aur \"say\" blocks se bhi kar sakte hain.)",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Program - ek ke baad ek nirdesh (instructions).",
+    "Algorithm - kaam karne ka kram.",
+    "Variable - dabba jisme value rakhi jaati hai.",
+    "Loop - kaam dohrana; condition - faisla.",
+    "Coding se problem-solving seekhti hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +321,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Flowchart me rhombus kya dikhata hai?",
+       "a": "Shart (condition) - haan/nahi ka faisla."
+      },
+      {
+       "q": "Variable kya hai?",
+       "a": "Naam wala dabba jisme value rakhi jaati hai - jaise age = 13."
+      },
+      {
+       "q": "Comment kyun likhte hain?",
+       "a": "Taaki code samajhne me aasan ho - computer use nahi padhta."
+      },
+      {
+       "q": "Loop ka kaam batao.",
+       "a": "Ek hi kaam baar-baar karana - bina code dohraaye."
+      },
+      {
+       "q": "Bug aur debug ka matlab likho.",
+       "a": "Bug = galti; debug = galti dhoondh kar hatana."
+      },
+      {
+       "q": "Python ka code chalane se pehle kya likhna chahiye?",
+       "a": "Algorithm - kaam ke steps."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "int() kyun lagate hain?",
+       "a": "String ko number banane ke liye - warna jod nahi hoga."
+      },
+      {
+       "q": "range(5) kitni baar chalega?",
+       "a": "5 baar - 0,1,2,3,4."
+      },
+      {
+       "q": "List ka ek udaharan likho.",
+       "a": "fruits = [\"aam\", \"seb\", \"kela\"]"
+      },
+      {
+       "q": "if ke baad kya dhyan rakhen?",
+       "a": "Colon (:) aur agli line me indent (4 space)."
+      },
+      {
+       "q": "Ek program: 1 se 5 tak ginti likhna?",
+       "a": "for i in range(1,6): print(i)"
+      },
+      {
+       "q": "Ek line: coding ka sabse aasan tarika?",
+       "a": "Chhote program se shuru - chalate raho, galti sudhaaro."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +392,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Program - ek ke baad ek nirdesh (instructions).",
+  "Algorithm - kaam karne ka kram.",
+  "Variable - dabba jisme value rakhi jaati hai.",
+  "Loop - kaam dohrana; condition - faisla.",
+  "Coding se problem-solving seekhti hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,24 +15,191 @@
    "text": "Safety, Discipline and Teamwork (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Khel me safety gear - shoes, guards."
+   "type": "h2",
+   "text": "1. Suraksha ke niyam - ghar, school aur bahar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Anushasan (discipline) se jeet aasan."
+   "text": "Suraksha ka matlab hai - soch kar kaam karna, taaki chot na ho. Sadak par: left-right dekh kar chalo, zebra-crossing use karo, bus me latak kar safar na karo, helmet/patti zaroori. Ghar me: geele haath se switch na chhuo, gas badhne par turant band karo, sharab ke keede khane se pehle maa-papa ko batao. School me: seedhi par daudna nahi, pyala-bottle se dhakke nahi. Paani me: bade ke saath hi, gehri jagah nahi. Aag lage to paani ke bajaye - ruk kar \"fire brigade 101\" aur bado ko batao.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jagah",
+    "Khatra",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Sadak",
+     "Gaadiyan",
+     "Left-right dekh kar, zebra-crossing, helmet"
+    ],
+    [
+     "Ghar",
+     "Bijli, gas, garam bartan",
+     "Geele haath nahi, gas band, handle pakad kar uthana"
+    ],
+    [
+     "School",
+     "Seedhi, khel, dhaak",
+     "Daurna nahi, niyam manna"
+    ],
+    [
+     "Paani",
+     "Doobna",
+     "Bade ke saath, ekel mein nahi"
+    ],
+    [
+     "Aag",
+     "Bhaagne me khatra",
+     "Ruk kar - 101, bado ko batao, lift se nahi - seedhi se"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Anushasan (discipline) kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Teamwork - ek saath kaam karne ki shakti."
+   "text": "Anushasan ka matlab hai - niyam manna apne aap ki marzi se, kyunki woh sahi hai. Subah samay par uthna, school time par pahunchana, homework waqt par karna, apni cheezein sambhal ke rakhna - yeh sab anushasan hai. Anushasan se samay aur urja bachti hai; bade aadmi banne ka pehla kadam yahi hai. Iska ulta hai aalas aur laaparwahi - dono apni aur doosron ki taklif ka kaaran bante hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anushasan",
+    "Kaisa farak"
+   ],
+   "rows": [
+    [
+     "Samay par uthna-sona",
+     "Din theek chalta hai, taza raho"
+    ],
+    [
+     "Homework waqt par",
+     "Padhai me aage, tension kam"
+    ],
+    [
+     "Safai rakhna",
+     "Bimaari kam, khushbu"
+    ],
+    [
+     "Baat karne ka tarika",
+     "Rishte achhe, jhagda kam"
+    ],
+    [
+     "Niyam manna",
+     "Suraksha aur bharosa"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Teamwork - mil kar kaam karna",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Captain ko sahyog dena aur sahana (support)."
+   "text": "Teamwork ka matlab hai - ek lakshya ke liye sab milkar kaam karna, har kisi ka kaam baanta hua. Achhe team ke lakshan: ek-doosre ki baat sunna, apna kaam theek se karna, zaroorat par saathi ki madad, jhagda hote hi shaant karna, aur jeet ka shrey team ko dena. Achha leader sirf saamne nahi daudta - woh saathi ki shakti pehchaan kar sahi kaam deta hai aur galti apni maanta hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Haar ko samman se lena."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek achhe team ki paanch khaas baat likho.",
+     ""
+    ],
+    [
+     "(1) Lakshya saaf hota hai - sab ek disha me chalte hain.",
+     ""
+    ],
+    [
+     "(2) Kaam baanta jaata hai - har vyakti ki shakti ke hisaab se.",
+     ""
+    ],
+    [
+     "(3) Baat-cheet khuli hoti hai - sunte hain, dosh nahi dete.",
+     ""
+    ],
+    [
+     "(4) Saathi ki madad aur badhai dono milti hai.",
+     ""
+    ],
+    [
+     "(5) Galti par sulah - \"humari galti\" kehte hain, \"teri galti\" nahi. Aakhir me likho: team mil kar wo kar sakti hai jo akela nahi kar sakta.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: woh sochna ki \"jaan par khatra hai to veerta dikhana hai\". Aag-ho ya paani, turant nikalna aur bado ko batana hi samajhdari hai - ladne ka dikhawa nahi. Aur khuli chhat-roof ya khade paani me akela jana bilkul mana."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: aapaatkaal (emergency) ke number - Police 100, Fire 101, Ambulance 102 (ya 108), Aapda prabandhan 108/112. Inhe zubani yaad rakho aur bade ke saath ek baar practice karo - kis call me kya bolna hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Aag lagne par kaunsa number?   (Uttar: 101 - fire brigade (aur bado ko bhi turant batao).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Anushasan ka matlab kya hai?   (Uttar: Niyam manna apni marzi se kyunki woh sahi hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Team project",
+   "text": "Apne 3 doston ke saath milkar ek chhota project karo - school ka safai abhiyan ya paudhe lagana. Kaam baanto (ek kaagaz, ek paani, ek likhne wala). Neeche likho: kaun kya karta hai aur kaise kaam aasan laga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Khel me safety gear - shoes, guards.",
+    "Anushasan (discipline) se jeet aasan.",
+    "Teamwork - ek saath kaam karne ki shakti.",
+    "Captain ko sahyog dena aur sahana (support).",
+    "Haar ko samman se lena."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +319,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sadak par suraksha ke do niyam likho.",
+       "a": "Left-right dekh kar chalo; zebra-crossing aur helmet use karo."
+      },
+      {
+       "q": "Ghar me bijli ki suraksha ka ek niyam?",
+       "a": "Geele haath se switch/plug na chhuo."
+      },
+      {
+       "q": "Aag, bijli ya paani ki aapda me kya karna?",
+       "a": "Ruk kar bado ko batana aur 101/108 par call - bina soch samajhe koodna nahi."
+      },
+      {
+       "q": "Anushasan se kya-kya faayde?",
+       "a": "Samay bachta hai, padhai aage, bimaari kam, rishte achhe."
+      },
+      {
+       "q": "Achhe team ke do lakshan likho.",
+       "a": "Ek-doosre ki baat sunna; kaam baant kar karna."
+      },
+      {
+       "q": "Aapda ka number likho - police, fire, ambulance.",
+       "a": "100, 101, 108/102 (emergency 112)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek kaam jisme teamwork zaroori?",
+       "a": "Cricket match, school drama, safai abhiyan."
+      },
+      {
+       "q": "Leader ka ek khaas gun likho.",
+       "a": "Saathi ki shakti pehchaan kar kaam dena; galti apni maanna."
+      },
+      {
+       "q": "School me suraksha ka ek niyam?",
+       "a": "Seedhi par daudna nahi - ek line me."
+      },
+      {
+       "q": "Kya khade paani me akela jaana theek?",
+       "a": "Nahi - bade ke saath, safety ke saath."
+      },
+      {
+       "q": "Kisi se jhagda ho jaaye to kya?",
+       "a": "Shaant ho kar baat karo aur zaroorat par teacher/bado ko batao."
+      },
+      {
+       "q": "Ek line: suraksha, anushasan aur teamwork ka jod?",
+       "a": "Teenon mil kar achha vidyarthi aur achha samaj banate hain."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +390,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Khel me safety gear - shoes, guards.",
+  "Anushasan (discipline) se jeet aasan.",
+  "Teamwork - ek saath kaam karne ki shakti.",
+  "Captain ko sahyog dena aur sahana (support).",
+  "Haar ko samman se lena."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

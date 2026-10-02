@@ -15,24 +15,196 @@
    "text": "Number System: Binary and Decimal (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Computer sirf 0 aur 1 samajhta hai - binary."
+   "type": "h2",
+   "text": "1. Number system kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Decimal me 0-9, binary me 0-1."
+   "text": "Ginti likhne ke tarike ko \"number system\" kehte hain. Har system ek \"base\" par chalta hai - matlab kitne alag chinh (digits) use hote hain. Hum roz jo 0 se 9 tak likhte hain, woh decimal system hai - base 10. Computer sirf \"ON\" aur \"OFF\" samajhta hai, isliye woh binary system (base 2) use karta hai - sirf 0 aur 1. Har 0 ya 1 ko \"bit\" kehte hain aur 8 bit ka samuh \"byte\" hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "System",
+    "Base",
+    "Digits"
+   ],
+   "rows": [
+    [
+     "Decimal",
+     "10",
+     "0 1 2 3 4 5 6 7 8 9"
+    ],
+    [
+     "Binary",
+     "2",
+     "0 1"
+    ],
+    [
+     "Octal",
+     "8",
+     "0 se 7"
+    ],
+    [
+     "Hexadecimal",
+     "16",
+     "0-9 aur A-F (A=10 ... F=15)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Binary se decimal",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Binary 1010 = decimal 10."
+   "text": "Binary me har jagah ki keemat (place value) 2 ki ghat (power) hoti hai - dayein se baayein: 1, 2, 4, 8, 16, 32... Jaise 1011 = (1×8) + (0×4) + (1×2) + (1×1) = 8 + 0 + 2 + 1 = 11. Decimal se binary jaane ke liye 2 se baar-baar bhaag (divide) do aur shesh (remainder) neeche se upar likho.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Decimal",
+    "Binary",
+    "Kaise"
+   ],
+   "rows": [
+    [
+     "5",
+     "101",
+     "4 + 0 + 1"
+    ],
+    [
+     "9",
+     "1001",
+     "8 + 0 + 0 + 1"
+    ],
+    [
+     "13",
+     "1101",
+     "8 + 4 + 0 + 1"
+    ],
+    [
+     "20",
+     "10100",
+     "16 + 0 + 4 + 0 + 0"
+    ],
+    [
+     "255",
+     "11111111",
+     "8 bit ka sabse bada number"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Computer me number kahan kaam aate hain",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "1 byte = 8 bit; 1 KB = 1024 byte."
+   "text": "Computer ke andar har cheez - number, akshar, photo, gaana - binary (0 aur 1) me hi hoti hai. Akshar ke liye unke code hote hain - ASCII aur Unicode. Jaise \"A\" ka ASCII code 65 hai, jo binary me 1000001 banta hai. Isliye jab tum keyboard se \"A\" dabate ho, computer ko 1000001 hi milta hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "ASCII code akshar ka number hai - A = 65."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 45 ko binary me badlo aur jaanch (verify) karo.",
+     ""
+    ],
+    [
+     "(1) 45 ÷ 2 = 22, shesh 1 (last bit).",
+     ""
+    ],
+    [
+     "(2) 22 ÷ 2 = 11, shesh 0.",
+     ""
+    ],
+    [
+     "(3) 11 ÷ 2 = 5, shesh 1.",
+     ""
+    ],
+    [
+     "(4) 5 ÷ 2 = 2, shesh 1.",
+     ""
+    ],
+    [
+     "(5) 2 ÷ 2 = 1, shesh 0.",
+     ""
+    ],
+    [
+     "(6) 1 ÷ 2 = 0, shesh 1. Shesh ko neeche se upar likho: 101101. Jaanch: 32 + 0 + 8 + 4 + 0 + 1 = 45 - sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: shesh ko upar se neeche likh dena. Shesh hamesha \"neeche se upar\" padh kar likho, warna jawab ulta aa jaayega (jaise 45 ka 101101 hi sahi hai, 110101 galat)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 8 bit = 1 byte; 1024 byte = 1 kilobyte (KB); 1024 KB = 1 megabyte (MB); 1024 MB = 1 GB; 1024 GB = 1 TB. Computer me 1024 isliye, kyunki 1024 = 2^10 - binary ka \"round figure\"."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Decimal system ka base kya hai?   (Uttar: 10 - kyunki usme 0 se 9 tak das digits hote hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Binary me 1011 ka decimal kya banta hai?   (Uttar: 11 (8 + 2 + 1 = 11).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Binary likho",
+   "text": "Apne janmdin (dd, mm) ke dono number ko binary me badlo, phir 2 se divide karke khud jaanch karo. Neeche likho: kitne bit lage.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Computer sirf 0 aur 1 samajhta hai - binary.",
+    "Decimal me 0-9, binary me 0-1.",
+    "Binary 1010 = decimal 10.",
+    "1 byte = 8 bit; 1 KB = 1024 byte.",
+    "ASCII code akshar ka number hai - A = 65."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -156,6 +328,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bit aur byte me antar likho.",
+       "a": "Bit = ek 0 ya 1; byte = 8 bit ka samuh."
+      },
+      {
+       "q": "Computer binary kyun use karta hai?",
+       "a": "Kyunki uske circuit sirf ON (1) aur OFF (0) samajhte hain - simple aur bharosemand."
+      },
+      {
+       "q": "Decimal 7 ko binary me likho.",
+       "a": "111 (4 + 2 + 1)."
+      },
+      {
+       "q": "Binary 10000 ka decimal kya hai?",
+       "a": "16."
+      },
+      {
+       "q": "Hexadecimal system ka base kya hai?",
+       "a": "16 - 0-9 aur A-F."
+      },
+      {
+       "q": "ASCII kya hai?",
+       "a": "Akshar-number ke liye code - \"A\" = 65, \"a\" = 97."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "8 bit me kitne alag number ban sakte hain?",
+       "a": "256 (0 se 255)."
+      },
+      {
+       "q": "1 GB me kitne MB hote hain?",
+       "a": "1024 MB."
+      },
+      {
+       "q": "Octal system ke digits likho.",
+       "a": "0 se 7 tak - base 8."
+      },
+      {
+       "q": "Decimal 25 ko binary me badlo.",
+       "a": "11001 (16 + 8 + 1)."
+      },
+      {
+       "q": "Binary 1 1 1 1 ka decimal kya?",
+       "a": "15."
+      },
+      {
+       "q": "Ek line me likho: computer ke liye \"A\" kya hai?",
+       "a": "Ek binary code - ASCII 65 = 1000001."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -165,5 +399,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Computer sirf 0 aur 1 samajhta hai - binary.",
+  "Decimal me 0-9, binary me 0-1.",
+  "Binary 1010 = decimal 10.",
+  "1 byte = 8 bit; 1 KB = 1024 byte.",
+  "ASCII code akshar ka number hai - A = 65."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

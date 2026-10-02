@@ -15,24 +15,196 @@
    "text": "Nutrition and Healthy Eating (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Santulit thali - anaj, dal, sabzi, fal, dudh."
+   "type": "h2",
+   "text": "1. Santulit bhojan kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Junk food me cheeni aur tel zyada - kam karo."
+   "text": "Sharir ko badhne, kaam karne aur rog se ladne ke liye alag-alag paudh-tatv (nutrients) chahiye - carbohydrate (urja), protein (badhna-marammat), vitamin aur mineral (suraksha), chikna (fats - energy-khazana) aur paani. Jab hum har hisse se sahi matra me khana khaate hain, use \"santulit bhojan\" kehte hain. Sirf pet bhar lena kaafi nahi - sahi cheez, sahi matra me zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Paudh-tatv",
+    "Kaam",
+    "Kahan milta hai"
+   ],
+   "rows": [
+    [
+     "Carbohydrate",
+     "Turant urja",
+     "Chawal, roti, aalu, gud"
+    ],
+    [
+     "Protein",
+     "Badhna aur marammat",
+     "Dal, doodh, andaa, soya, chana"
+    ],
+    [
+     "Vitamin",
+     "Bimaari se bachaav",
+     "Phal-sabzi, gajar, nimbu, doodh"
+    ],
+    [
+     "Mineral",
+     "Hadii-khoon sahi",
+     "Loha (palak), calcium (doodh), namak"
+    ],
+    [
+     "Fats",
+     "Urja-khazana",
+     "Tel, ghee, badam - thoda"
+    ],
+    [
+     "Paani",
+     "Har kaam chalana",
+     "8-10 glass roz"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Achhi aadat aur junk food",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Fermented food (dahi) se pet sahi."
+   "text": "Achhi khane ki aadat: subah ka nashta kabhi skip na karo (dimag ko ghumne ke liye urja chahiye), har thali me rang-barangi sabziyan, mausam ke phal, dudh-dahi, aur thoda-thoda paani. Junk food (chips, cold drink, samosa-barfi zyada) me namak-teel-cheeni zyada aur nutrients kam hote hain - isse mota-pan, daant kharab aur thakan bhari lagti hai. Chakhna kabhi-kabhi theek hai, roz nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Achha vikalp",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Bhuna chana / mung",
+     "Protein zyada, sasta"
+    ],
+    [
+     "Dahi-chaas",
+     "Calcium - dant aur haddi"
+    ],
+    [
+     "Seasonal phal",
+     "Vitamin-fibre, sasti"
+    ],
+    [
+     "Gud-moongfali (thoda)",
+     "Loha-urja - thanda mausam"
+    ],
+    [
+     "Paani / nimbu-shikanji",
+     "Cheeni wale drink se behtar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Safai aur khaana",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Iron aur calcium - palak, dudh, gud."
+   "text": "Khana banane se pehle haath dhona, sabzi-phal paani se dho kar khana, khule/sade khane se bachna aur pakka hua khana dhak kar rakhna - yeh chhoti aadatein rog rok leti hain. Kachra khane se pet kharab, ulti-dast aur zyada bimaari hoti hai. Aur garmi me khane ko 2 ghante se zyada bahar na rakho - khaas kar dudh aur bana hua khana.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Bimari se bachav ke liye poshan zaroori."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek din ka santulit bhojan kaise plan karoge? Chaar baat likho.",
+     ""
+    ],
+    [
+     "(1) Subah nashta: dudh, andaa/chana aur roti ya poha - protein aur urja.",
+     ""
+    ],
+    [
+     "(2) Dopahar: roti/chawal, dal, sabzi aur dahi - poora bhookh aur nutrients.",
+     ""
+    ],
+    [
+     "(3) Shaam ka halka nashta: phal ya bhuna chana - chips nahi.",
+     ""
+    ],
+    [
+     "(4) Raat: halki sabzi-roti, softe (dheeme) khane ke baad 2 ghante ante sona.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: 8-10 glass paani bhi plan me jodna.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"mota hote hain isliye khana chhod du\". Khana kam karna ya bhookhe rehna sabse badi galti hai - kamzor aur bimaar kar deta hai. Sahi kaam: junk kam, harkat zyada - khana chhodo nahi, badlo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"santulit thali\" me sabse zyada hissa sabzi-anaaj ka, thoda dal-dudh ka aur kam tel-cheeni ka hota hai. Aur protein ke liye har thali me koi ek cheez (dal, chana, andaa, soya) zaroor rakho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Protein ka kaam kya hai?   (Uttar: Sharir ka badhna aur marammat - muscles aur haddi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Nashta skip karne se kya hota hai?   (Uttar: Din-bhar thakan aur dhyan bhatakta hai - dimag ko urja nahi milti.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thali ka chitra",
+   "text": "Ek kaagaz par apni thali ka chitra banao - anaaj, dal, sabzi, dahi, phal. Neeche likho: kaunsa paudh-tatv kahan se mila aur kya badal sakte ho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Santulit thali - anaj, dal, sabzi, fal, dudh.",
+    "Junk food me cheeni aur tel zyada - kam karo.",
+    "Fermented food (dahi) se pet sahi.",
+    "Iron aur calcium - palak, dudh, gud.",
+    "Bimari se bachav ke liye poshan zaroori."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +324,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Santulit bhojan kise kehte hain?",
+       "a": "Har paudh-tatv sahi matra me milne wala bhojan."
+      },
+      {
+       "q": "Vitamin ka kaam kya hai?",
+       "a": "Rog se bachav - immuni badhana."
+      },
+      {
+       "q": "Calcium kahan milta hai?",
+       "a": "Doodh, dahi, chaas, til - haddi aur daant ke liye."
+      },
+      {
+       "q": "Iron (loha) kahan milta hai?",
+       "a": "Palak, gud, chana, - khoon ke liye."
+      },
+      {
+       "q": "Junk food zyada khane se kya nuksan?",
+       "a": "Mota-pan, daant kharab, thakan aur kamzori."
+      },
+      {
+       "q": "Khane se pehle haath dhona kyun?",
+       "a": "Keetanu haath se pet me chale jaate hain - isse rog."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Din me kitna paani peena chahiye?",
+       "a": "8-10 glass - garmi me thoda zyada."
+      },
+      {
+       "q": "Fibre kahan milta hai?",
+       "a": "Sabzi, phal, chhilka-daar anaaj - paachan ke liye."
+      },
+      {
+       "q": "Thali me sabse zyada kya hona chahiye?",
+       "a": "Sabzi-anaaj; tel-cheeni-MITHAI kam."
+      },
+      {
+       "q": "Ek shabd: urja ka turant srot?",
+       "a": "Carbohydrate (chawal-roti-gud)."
+      },
+      {
+       "q": "Mausami phal kyun achha?",
+       "a": "Sasta, taaza aur us mausam ki zaroorat ke hisaab se vitamin."
+      },
+      {
+       "q": "Ek line: achhi khane ki aadat ka faayda?",
+       "a": "Din-bhar urja, achhi neend aur kam bimaari."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +395,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Santulit thali - anaj, dal, sabzi, fal, dudh.",
+  "Junk food me cheeni aur tel zyada - kam karo.",
+  "Fermented food (dahi) se pet sahi.",
+  "Iron aur calcium - palak, dudh, gud.",
+  "Bimari se bachav ke liye poshan zaroori."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

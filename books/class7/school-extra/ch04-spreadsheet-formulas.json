@@ -15,24 +15,159 @@
    "text": "Spreadsheet: Formulas and Charts (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Formula \"=\" se shuru hota hai."
+   "type": "h2",
+   "text": "1. Spreadsheet kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "SUM, AVERAGE, MAX, MIN, COUNT aam functions."
+   "text": "Spreadsheet (jaise MS Excel / LibreOffice Calc) ek electronic register hai jisme rows aur columns ke box (cell) hote hain. Row ke naam 1, 2, 3... aur column ke naam A, B, C... Hote hain, isliye har cell ka naam banta hai - A1, B3, C7. Numbers aate hi hum unka jod, ausat (average), sabse bada-chhota - sab nikal sakte hain, aur unhe chart me dikha sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Cell",
+     "Ek box - jaise A1"
+    ],
+    [
+     "Row / Column",
+     "Lines (1,2,3) aur khadi lines (A,B,C)"
+    ],
+    [
+     "Range",
+     "Cells ka samuh - jaise A1:A10"
+    ],
+    [
+     "Formula",
+     "\"=\" se shuru - jaise =A1+B1"
+    ],
+    [
+     "Function",
+     "Ready-made formula - SUM, AVERAGE"
+    ],
+    [
+     "Chart",
+     "Numbers ka chitra - bar, line, pie"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Formula aur function",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Cell reference (A1, B2) se formula chalta hai."
+   "text": "Formula hamesha \"=\" se shuru hota hai. =A1+A2+A3 se teen cell ka jod aata hai. Lambi hisab ke liye function ready hote hain: =SUM(A1:A10) jodta hai; =AVERAGE(B1:B10) ausat nikalta hai; =MAX / =MIN sabse bada-chhota dikhata hai; =IF(C2>=40,\"Pass\",\"Fail\") shart ke hisaab se Pass/Fail likhta hai. Formula likhne ke baad Enter dabane par cell me natija aata hai aur upar \"formula bar\" me asli formula dikhta hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Chart aur uske prakar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Sort se data kram me lagta hai."
+   "text": "Chart numbers ko jaldi samajhne me madad karta hai. Bar chart comparison ke liye (kitni barish kis mahine), line chart badlav ke liye (saal-bhar ka tapan), pie chart hisse ke liye (kharch ka baant). Chart me title, axis ke naam aur labels rakho. Numbers badalte hi chart apne aap badal jaata hai - yahi spreadsheet ka jaadu hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Chart se data ka chitr - bar, pie, line."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 5 students ke marks (45, 60, 38, 72, 55) ka total, average aur highest nikaalo.",
+     ""
+    ],
+    [
+     "(1) Marks A2:A6 me likho.",
+     ""
+    ],
+    [
+     "(2) Total ke liye =SUM(A2:A6) → 270.",
+     ""
+    ],
+    [
+     "(3) Average ke liye =AVERAGE(A2:A6) → 54.",
+     ""
+    ],
+    [
+     "(4) Highest ke liye =MAX(A2:A6) → 72; lowest =MIN(A2:A6) → 38.",
+     ""
+    ],
+    [
+     "(5) Pass/Fail ke liye =IF(A2>=40,\"Pass\",\"Fail\") - B2 me likho aur neeche tak kheencho. Aakhir me likho: isliye formula lagane ke baad numbers badlo, natija turant badlega.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: cell me number ke aage \"=\" nahi lagana. Agar aise hi likh diya \"5+3\", to spreadsheet us sadme ko shabd samajhega - natija nahi aayega. Yaad rakho: formula hamesha \"=\" se shuru."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: $A$1 likhne ka matlab hai - cell fix! Isse formula neeche kheencho to bhi A1 nahi badlega. Absolute reference ($) tab kaam aata hai jab ek hi number (jaise tax rate) har jod me use karna ho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Formula kya likhkar shuru hota hai?   (Uttar: \"=\" chinh se - jaise =A1+B1.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Pie chart kab use karte hain?   (Uttar: Jab kisi cheez ke hisse (percentage) dikhane ho - jaise ghar ka kharch.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna marksheet",
+   "text": "Ek notebook me 5 subject ke numbers ka table banao aur spreadsheet me bharke total, average, maximum nikaalo. Phir usi data ka bar chart banao aur title likho \"Mere Marks\".",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Formula \"=\" se shuru hota hai.",
+    "SUM, AVERAGE, MAX, MIN, COUNT aam functions.",
+    "Cell reference (A1, B2) se formula chalta hai.",
+    "Sort se data kram me lagta hai.",
+    "Chart se data ka chitr - bar, pie, line."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +287,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Cell A1 aur B2 me kya antar hai?",
+       "a": "Dono alag cell hain - A pehla column, 1 pehli row; B doosra column, 2 doosri row."
+      },
+      {
+       "q": "SUM aur AVERAGE me antar likho.",
+       "a": "SUM jodta hai; AVERAGE ausat (total ÷ count) nikalti hai."
+      },
+      {
+       "q": "=IF ka kaam batao.",
+       "a": "Shart lagata hai - sahi to ek baat, galat to doosri likhta hai."
+      },
+      {
+       "q": "Chart ke kitne prakar likho.",
+       "a": "Bar, line, pie - aur area/scatter."
+      },
+      {
+       "q": "Range A1:A5 ka matlab kya?",
+       "a": "A1 se A5 tak paanch cells."
+      },
+      {
+       "q": "Spreadsheet ka ek real use likho.",
+       "a": "Marksheet, kharcha, moniter, shop ka hisaab."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kya spreadsheet me shabd likh sakte hain?",
+       "a": "Haan - heading/labels ke liye."
+      },
+      {
+       "q": "Total 270 aur average 54 hain - kitne student the?",
+       "a": "5 (270 ÷ 5 = 54)."
+      },
+      {
+       "q": "=MAX(A1:A9) kya deta hai?",
+       "a": "A1 se A9 tak ka sabse bada number."
+      },
+      {
+       "q": "$A$1 kyun likhte hain?",
+       "a": "Cell ko fix rakhne ke liye - copy karne par na badle."
+      },
+      {
+       "q": "Row aur column me kya antar hai?",
+       "a": "Row khadi, column khadi - row 1,2,3 aur column A,B,C."
+      },
+      {
+       "q": "Ek line: chart ka faayda?",
+       "a": "Numbers ka silsila aankhon se turant samajh aata hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +358,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Formula \"=\" se shuru hota hai.",
+  "SUM, AVERAGE, MAX, MIN, COUNT aam functions.",
+  "Cell reference (A1, B2) se formula chalta hai.",
+  "Sort se data kram me lagta hai.",
+  "Chart se data ka chitr - bar, pie, line."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

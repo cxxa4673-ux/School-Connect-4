@@ -15,24 +15,202 @@
    "text": "Computer Generations and Types (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Pehli peedhi (generation) me vacuum tube the - bade aur garam."
+   "type": "h2",
+   "text": "1. Peedhi (generation) kya hoti hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Doosri - transistor, teesri - IC, chothi - microprocessor."
+   "text": "Jab computer ki buniyadi (basic) technology badalti hai, to us naye daur ko computer ki \"peedhi\" kehte hain. Har peedhi me machine chhoti, sasti, tez aur zyada bharosemand (reliable) hoti gayi. Ab tak paanch peedhiyan maani jaati hain. Isi tarah computer ko aakar (size) ke hisaab se bhi baantte hain - micro, mini, mainframe aur super computer.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Peedhi",
+    "Samay",
+    "Technology",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Pehli",
+     "1940-56",
+     "Vacuum tube",
+     "Bade kamre jitna, bahut garam, ENIAC"
+    ],
+    [
+     "Doosri",
+     "1956-63",
+     "Transistor",
+     "Chhota, kam garam, tez"
+    ],
+    [
+     "Teesri",
+     "1964-71",
+     "Integrated Circuit (IC)",
+     "Keyboard-monitor, sasta"
+    ],
+    [
+     "Chauthi",
+     "1971 se",
+     "Microprocessor",
+     "Personal computer, GUI, internet"
+    ],
+    [
+     "Paanchvi",
+     "Aaj",
+     "AI, cloud, parallel processing",
+     "Bolne-pehchanne wale, smart"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aakar ke hisaab se computer",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Paanchvi peedhi - AI aur parallel processing."
+   "text": "Micro computer (laptop, desktop, tablet) ek aadmi ke kaam ka; mini computer (server) office ke; mainframe bade bank-railway ke lakhon record ke; aur super computer sabse tez - mausam ki bhavishyavani, space research aur genome study ke liye. Super computer ki speed \"petaflops\" me naapi jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Kahan use",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Micro",
+     "Ghar, school, office",
+     "Laptop, tablet, smartphone"
+    ],
+    [
+     "Mini",
+     "Office ka server, college lab",
+     "Server rack"
+    ],
+    [
+     "Mainframe",
+     "Bank, railway, LIC ke bade record",
+     "IBM Z series"
+    ],
+    [
+     "Super",
+     "Mausam, space, dawa-khoj",
+     "PARAM, AIRAWAT"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. AI aur aaj ka computer",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Aakar ke hisaab se - micro, mini, mainframe, super."
+   "text": "Aaj ke computer sirf hisaab nahi karte - bol kar sawaal poochho to jawab dete hain, tasveer me chehra pehchaan lete hain, bhasha ka anuvad karte hain. Isme Artificial Intelligence (AI) ka haath hai - machine ko itna data de kar sikhaya jaata hai ki woh khud pattern pehchaane. Par yaad rakho: computer sochta nahi, woh sirf diye gaye nirdeshon par kaam karta hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Super computer sabse tez - mausam aur space research."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Paanch peedhiyon ke naam aur unki technology likho.",
+     ""
+    ],
+    [
+     "(1) Pehli peedhi - vacuum tube; bade aur garam.",
+     ""
+    ],
+    [
+     "(2) Doosri - transistor; chhote aur tez.",
+     ""
+    ],
+    [
+     "(3) Teesri - IC; ek chip me hazaron transistor.",
+     ""
+    ],
+    [
+     "(4) Chauthi - microprocessor; PC aur internet ka daur.",
+     ""
+    ],
+    [
+     "(5) Paanchvi - AI, cloud aur parallel processing.",
+     ""
+    ],
+    [
+     "(6) Aakhir me likho: har peedhi me size ghata aur speed badhi - yahi computer ka safar hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"peedhi\" ko saal ginaa kar samajhna - hamare samay me bhi purani peedhi ke computer chal rahe hain (jaise bank ka mainframe). Peedhi technology batati hai, ginti nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: ENIAC pehla electronic general-purpose computer tha (1946, USA) - 18,000 vacuum tube, 30 ton. Bharat ka pehla computer HEC-2 (1956, Kolkata) tha, aur pehla desi super computer PARAM 8000 (1991, C-DAC) - isliye Bharat ko \"super computer banane wale deshon\" me joda jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chauthi peedhi ki khaas technology kya thi?   (Uttar: Microprocessor - isi se PC ka daur shuru hua.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Super computer kis kaam aata hai?   (Uttar: Mausam, space research, bade scientific hisaab - jaise PARAM.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Timeline banao",
+   "text": "Ek kagaz par 1940 se aaj tak ki timeline kheencho aur paanch peedhiyon ke naam-sample likho (ENIAC, IBM PC, smartphone). Neeche likho: agla computer kaisa hoga - tumhari kalpana.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Pehli peedhi (generation) me vacuum tube the - bade aur garam.",
+    "Doosri - transistor, teesri - IC, chothi - microprocessor.",
+    "Paanchvi peedhi - AI aur parallel processing.",
+    "Aakar ke hisaab se - micro, mini, mainframe, super.",
+    "Super computer sabse tez - mausam aur space research."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -156,6 +334,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Pehli peedhi me kya use hota tha?",
+       "a": "Vacuum tube - bade, garam aur kamzor."
+      },
+      {
+       "q": "Transistor ne kya badla?",
+       "a": "Machine chhoti, sasti aur kam garam ho gayi."
+      },
+      {
+       "q": "IC ka poora naam kya hai?",
+       "a": "Integrated Circuit - ek chhote chip me hazaron transistor."
+      },
+      {
+       "q": "Microprocessor ka pehla bada udaharan?",
+       "a": "Intel 4004 (1971) - isse PC ka daur shuru."
+      },
+      {
+       "q": "Mainframe computer ka udaharan do.",
+       "a": "Bank-railway ke bade record ka system (IBM Z)."
+      },
+      {
+       "q": "AI ka matlab kya hai?",
+       "a": "Artificial Intelligence - machine ka insaan jaisa seekhna-pehchaan-na."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paanchvi peedhi me kya-2 nayi cheez?",
+       "a": "AI, cloud computing, parallel processing, natural language samajhna."
+      },
+      {
+       "q": "Bharat ka pehla super computer kaun sa tha?",
+       "a": "PARAM 8000 (1991, C-DAC Pune)."
+      },
+      {
+       "q": "Ek shabd me: computer ki speed naapne ki ikai?",
+       "a": "Hertz (GHz) / FLOPS - super computer me petaflops."
+      },
+      {
+       "q": "Laptop kis prakar ka computer hai?",
+       "a": "Micro computer."
+      },
+      {
+       "q": "Tablet aur desktop me kya antar hai?",
+       "a": "Tablet touch-screen mobile, desktop bade screen-par kaam."
+      },
+      {
+       "q": "Ek line me likho: computer ka sabse bada faayda kya?",
+       "a": "Tez hisaab aur bade data ka sahi record."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -165,5 +405,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Pehli peedhi (generation) me vacuum tube the - bade aur garam.",
+  "Doosri - transistor, teesri - IC, chothi - microprocessor.",
+  "Paanchvi peedhi - AI aur parallel processing.",
+  "Aakar ke hisaab se - micro, mini, mainframe, super.",
+  "Super computer sabse tez - mausam aur space research."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

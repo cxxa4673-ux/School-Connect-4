@@ -15,24 +15,192 @@
    "text": "India: Climate, Natural Vegetation and Wildlife (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Bharat ka mausam monsoon par nirbhar hai."
+   "type": "h2",
+   "text": "1. Mausam aur jalvayu (climate)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Monsoon ki hawayein samudra se barish laati hain."
+   "text": "Mausam (weather) roz badalta hai - aaj dhoop, kal barish. Climate kai saalon ka ausat mausam hota hai - \"Bharat garam-gilaa mulk hai\" yeh climate ki baat hai. Bharat ka climate monsoon se chalta hai - garmi me zameen garam hoti hai, samudra se hawa paani lekar aati hai aur barish hoti hai. Himalaya hawa ko rokta hai, isliye mausam me farak aata hai - Rajasthan me kam, Meghalaya me sabse zyada barish.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ritu",
+    "Samay",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Garmi",
+     "March-May",
+     "Garam hawa, loo, sabse zyada tap"
+    ],
+    [
+     "Monsoon",
+     "June-September",
+     "Dakshin-paschim monsoon se barish"
+    ],
+    [
+     "Retreating monsoon",
+     "October-November",
+     "Barish kam, cyclone ka khatra"
+    ],
+    [
+     "Sardi",
+     "December-February",
+     "Thanda, kuchh jagah barish-shirti"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Prakritik vanaspati (natural vegetation)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Van ke prakar - sada-bahar,patjhad, mangrove."
+   "text": "Jahan barish zyada, wahan ghane sada-bahar hare (evergreen) jungle - jinke patte saal-bhar hare rehte hain (sandalwood, rosewood). Jahan barish kam, wahan patjhadi (deciduous) jungle - jaise saal, sagwan - jo sardi me patte jhaad dete hain. Bahut kam barish wale ilaake me kantile paudhe (cactus) aur jhaadiyan hoti hain. Pahadi ilaake me unchai ke saath badlav - sabse neeche patjhadi, upar cheed-deodar (coniferous), phir alpine ghaas.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vanaspati",
+    "Barish",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Sada-bahar hare",
+     "200 cm se zyada",
+     "Sandal, rosewood, rubber"
+    ],
+    [
+     "Patjhadi",
+     "70-200 cm",
+     "Saal, sagwan, aam, peepal"
+    ],
+    [
+     "Kantile/jhaadi",
+     "70 cm se kam",
+     "Cactus, khejri, babool"
+    ],
+    [
+     "Mangrove",
+     "Samudri kinara",
+     "Sundari (Sunderban)"
+    ],
+    [
+     "Alpine",
+     "Pahad ki unchai",
+     "Cheed, deodar, ghaas"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vanyajeev aur unki suraksha",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Vanya jeevan - bagh, hathi, hiran, mor."
+   "text": "Bharat me sher, bagh, hathi, gaur, rhino, nilgai aur kai pakshi-paude milte hain. Jungle katne se jaanwaro ke ghar kam ho rahe hain - isliye suraksha zaroori hai: rashtriya udyan (national park) jaise Jim Corbett, ran-bhoomi (sanctuary), aur Project Tiger/Project Elephant jaise kaaryakram. Bharatiya samvidhan me Article 48A aur 51A(g) se jungle aur vanyajeev ki raksha ka farz sabhi nagarikon ka hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Van katne se mausam aur jeev prabhavit hote hain."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Bharat ke climate par monsoon ka kya asar padta hai? Chaar baat likho.",
+     ""
+    ],
+    [
+     "(1) Monsoon se hi zyadatar barish aati hai - kheti isi par nirbhar hai.",
+     ""
+    ],
+    [
+     "(2) Barish se nadiyan, talaab aur bhu-jal bharte hain.",
+     ""
+    ],
+    [
+     "(3) Barish ke hisaab se jungle - ghane ya patjhadi - bante hain.",
+     ""
+    ],
+    [
+     "(4) Monsoon ruk jaaye to sookha, zyada aaye to baadh - dono ka khatra.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: isliye Bharat ki arthvyavastha ko \"monsoon ka jua\" kaha jaata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: mausam aur climate ko mila dena. Mausam aaj-kal ka hai (kal barish), climate saalon ka ausat (Bharat garam-gila). Sawaal me \"climate\" likha ho to 30 saal ka pattern likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Mawsynram-Cherrapunji (Meghalaya) duniya me sabse zyada barish wale ilaake me aata hai; Rajasthan ke Jaisalmer me sabse kam. \"Sundarbans\" mangrove jungle hai - Royal Bengal tiger aur Sundari ped ke liye mashhoor; yeh UNESCO site bhi hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat me barish ka sabse bada kaaran kya hai?   (Uttar: Monsoon hawayein - khaas kar dakshin-paschim monsoon.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Patjhadi jungle ki pahchaan kya hai?   (Uttar: Ped sardi me patte jhaad dete hain - jaise saal, sagwan.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera mausam chart",
+   "text": "Ek hafta roz mausam likho - tap, badal, barish. Phir bolo: yeh \"mausam\" tha ya \"climate\" ka hissa? Neeche apne ilaake ka ek line ka climate likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bharat ka mausam monsoon par nirbhar hai.",
+    "Monsoon ki hawayein samudra se barish laati hain.",
+    "Van ke prakar - sada-bahar,patjhad, mangrove.",
+    "Vanya jeevan - bagh, hathi, hiran, mor.",
+    "Van katne se mausam aur jeev prabhavit hote hain."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +320,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mausam aur climate me antar likho.",
+       "a": "Mausam roz badalta hai; climate saalon ka ausat."
+      },
+      {
+       "q": "Bharat me kitni ritu maani jaati hain?",
+       "a": "Chaar main - garmi, monsoon, retreating monsoon, sardi."
+      },
+      {
+       "q": "Sada-bahar hare jungle kahan milte hain?",
+       "a": "Zyada barish wale ilaake - paschim ghats, uttar-poorv."
+      },
+      {
+       "q": "National park ka ek udaharan do.",
+       "a": "Jim Corbett (Uttarakhand), Kaziranga (Assam)."
+      },
+      {
+       "q": "Project Tiger ka maksad kya hai?",
+       "a": "Bagh ki sankhya aur unke ghar (jungle) bachana."
+      },
+      {
+       "q": "Mangrove jungle ka mashhoor udaharan?",
+       "a": "Sundarbans - Sundari ped aur Royal Bengal tiger."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Alpine vanaspati kahan hoti hai?",
+       "a": "Pahadon ki zyada unchai par - cheed, deodar, ghaas."
+      },
+      {
+       "q": "Vanyajeev kam kyun ho rahe hain?",
+       "a": "Jungle katne, shikaar aur pradushan se."
+      },
+      {
+       "q": "Samvidhan me jungle ki raksha ka article?",
+       "a": "Article 48A aur 51A(g)."
+      },
+      {
+       "q": "Ek pakshi ka naam jo Bharat me milta hai.",
+       "a": "Mor (rashtriya pakshi), hornbill, saras."
+      },
+      {
+       "q": "Kantile paudhe kam barish kahan hote hain?",
+       "a": "Rajasthan, Kachchh aur Deccan ke sookhe ilaake."
+      },
+      {
+       "q": "Ek line: monsoon ruk jaaye to?",
+       "a": "Sookha (drought) - fasal sookh jaaye, paani ki kami."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +391,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Bharat ka mausam monsoon par nirbhar hai.",
+  "Monsoon ki hawayein samudra se barish laati hain.",
+  "Van ke prakar - sada-bahar,patjhad, mangrove.",
+  "Vanya jeevan - bagh, hathi, hiran, mor.",
+  "Van katne se mausam aur jeev prabhavit hote hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

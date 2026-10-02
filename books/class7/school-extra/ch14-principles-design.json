@@ -15,24 +15,197 @@
    "text": "Principles of Design (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Santulan (balance) - chitr me bhaar barabar."
+   "type": "h2",
+   "text": "1. Banao (design) ke saat siddhant",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Ekta (unity) - sab hisse milte hain."
+   "text": "Design banana sirf sundar cheez banane ka naam nahi - usme soch hoti hai ki aankh kahan jaaye, kya pehle dikhe, kya aaram-dene wala lage. Is soch ko saat siddhant me baantte hain: santulan (balance), tal (rhythm), antar (contrast), jor (emphasis), ekta (unity), anupat (proportion) aur gati (movement). Artist aur designer inhi siddhanton ke sahare tasveer, rang-oli, poster aur silai sab banate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Siddhant",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Santulan (Balance)",
+     "Do traf barabar bhaari - ya jaanbujhkar ek traf zyada (asymmetric)"
+    ],
+    [
+     "Tal (Rhythm)",
+     "Baar-baar koi cheez - jaise panno par chhote phool"
+    ],
+    [
+     "Antar (Contrast)",
+     "Rang/roop ka farak - kaala par safed"
+    ],
+    [
+     "Jor (Emphasis)",
+     "Ek hissa ujagara - \"yahan dekho\""
+    ],
+    [
+     "Ekta (Unity)",
+     "Sab hisse mile hue ek lag rahe hain"
+    ],
+    [
+     "Anupat (Proportion)",
+     "Chhote-bade ka sahi naap"
+    ],
+    [
+     "Gati (Movement)",
+     "Aankh ka safar - left se right, patthar par"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Rang, rekha aur space ke buniyadi sansaar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Lay (rhythm) - doharave se gati."
+   "text": "Rang ke teen gun hote hain - hue (rang ka prakar - laal-nila), value (halka-gadha) aur saturation (chamak-bhara). Rekha (line) se cheezein banti hain - seedhi line sthirta, tirchhi line chal, gol line komalta. Space bharne ke liye \"positive space\" me cheez hoti hai aur \"negative space\" khaali rehta hai - dono mil kar chitra ko saans dete hain. 3-2-1 ke niyam se dhanwan design banta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rekha",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "Seedhi",
+     "Shaant aur mazboot - jaise imli (tree) ka tana"
+    ],
+    [
+     "Tirchhi",
+     "Chal aur sab chalta hua"
+    ],
+    [
+     "Gol",
+     "Naram aur jaandaar"
+    ],
+    [
+     "Zig-zag",
+     "Tez aur utaar-chadhaav"
+    ],
+    [
+     "Patli",
+     "Nazuk aur door"
+    ],
+    [
+     "Moti",
+     "Paas, bhari aur balwaan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Design ka rozana jeevan me istemal",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Zor (emphasis) - ek bindu par dhyan."
+   "text": "Tumhare school ka taiyar-ho raha noticeboard, timetables, notebook cover, rangoli aur kapde ke panno - sab me yahi siddhant lagte hain. Jaise timetable me same size boxes = ekta; heading ka bada akshar = jor; kuchh line rangin = antar. Achha design kaam aasan karta hai - pehchano, pasand karo aur likho.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Vipreetata (contrast) - farak se sundarta."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek sundar poster ke liye design ke siddhanton ka istemal kaise karoge?",
+     ""
+    ],
+    [
+     "(1) Pehle jor tai karo - main cheez/chitra bada aur beech me.",
+     ""
+    ],
+    [
+     "(2) Uske aas-paas balance rakho - dono traf barabar bhari.",
+     ""
+    ],
+    [
+     "(3) Ant  ar ke liye gehre base par halka akshar.",
+     ""
+    ],
+    [
+     "(4) Tal ke liye saman dhaan chaal wale panno ka pattern.",
+     ""
+    ],
+    [
+     "(5) Ekta ke liye sab me ek hi 2-3 rang aur ek hi picture style. Aakhir me likho: jo poster pehli nazar me samajh aa jaaye, woh sahi design hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ek hi poster me saat prakar ke rang, teen font aur aath chitra - aankh ka satyanaash. 2-3 rang aur 2 font hi rakho - kam se kam hi sundar hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"1+1=2\" ke bajaye design me 1+1=3 hota hai - matlab do cheezein mil kar teesra naya asar paida karti hain (jaise laal aur peela paas aayein to \"garam\" asar banta hai)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Santulan ka matlab kya hai?   (Uttar: Design me do traf ka bhaari barabar lagna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Jor (emphasis) kab lagate hain?   (Uttar: Jab kisi ek hisse par dhyan khinchana ho.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Design notebook",
+   "text": "Ek page me 4 chhote chitra banao - sirf rang le ke: (1) balance (2) contrast (3) rhythm (4) unity. Har chitra ke neeche ek line likho: kyun aisa laga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Santulan (balance) - chitr me bhaar barabar.",
+    "Ekta (unity) - sab hisse milte hain.",
+    "Lay (rhythm) - doharave se gati.",
+    "Zor (emphasis) - ek bindu par dhyan.",
+    "Vipreetata (contrast) - farak se sundarta."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +325,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Design ke saat siddhant likho.",
+       "a": "Balance, rhythm, contrast, emphasis, unity, proportion, movement."
+      },
+      {
+       "q": "Positive aur negative space me antar?",
+       "a": "Positive me cheez hoti hai; negative khaali rehkar us cheez ko ujagara deta hai."
+      },
+      {
+       "q": "Rang ke teen gun likho.",
+       "a": "Hue (rang), value (halka-gadha), saturation (chamak)."
+      },
+      {
+       "q": "Seedhi aur tirchhi rekha ka asar?",
+       "a": "Seedhi - shaanti aur mazbooti; tirchhi - chal aur harkat."
+      },
+      {
+       "q": "Ek jaisa pattern bar-bar kyun lagate hain?",
+       "a": "Tal (rhythm) banane ke liye - aankh ko aaram milta hai."
+      },
+      {
+       "q": "Ek udaharan: ghar me design ka ek istemal?",
+       "a": "Rangoli, kapde ke panno, kamre ka rang, notebook cover."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kaunsa siddhant khaali jagah se juda?",
+       "a": "Negative space - santulan aur ekta me madad."
+      },
+      {
+       "q": "Warm rang ke do naam likho.",
+       "a": "Laal, peela/naarangi."
+      },
+      {
+       "q": "Thanda rang ke do naam likho.",
+       "a": "Nila, hara/bangani."
+      },
+      {
+       "q": "Anupat ka ek udaharan likho.",
+       "a": "Insaan ke sharir me sir ka naap - poore sharir se tulna."
+      },
+      {
+       "q": "Movement kaise laate hain?",
+       "a": "Repeat lines/chitra, chhote-se-bade aakaar aur tirchhi rekhaon se."
+      },
+      {
+       "q": "Ek line: achha design kya hai?",
+       "a": "Jo kaam aasan kare aur dekhne me sukoon de."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +396,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Santulan (balance) - chitr me bhaar barabar.",
+  "Ekta (unity) - sab hisse milte hain.",
+  "Lay (rhythm) - doharave se gati.",
+  "Zor (emphasis) - ek bindu par dhyan.",
+  "Vipreetata (contrast) - farak se sundarta."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
