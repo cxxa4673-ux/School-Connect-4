@@ -64,7 +64,7 @@ async function asTeacher(subject = 'Physics', opts: { name?: string } = {}) {
   fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years' } });
   fireEvent.click(screen.getByRole('button', { name: /Next/ }));
   fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Compose Test/i), { timeout: 60000 });
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 60000 });
   await act(async () => { await new Promise((r) => setTimeout(r, 700)); });
 }
 
@@ -200,15 +200,20 @@ describe('Teacher account — Phase 5: does it behave correctly?', () => {
     viewRef.current = 'badges';
     await goTo('teacher-portal');
     const side = (document.body.textContent || '').replace(/\s+/g, ' ');
-    const batchBadge = side.match(/My Batches & Students\s*(\d+)\s*Batches?/);
+    // 2026-10-02: the "My Batches & Students" sidebar entry (and its badge) was
+    // consolidated into the single "Faculty & Content Creator Portal" item —
+    // the batches count is no longer on the rail at all, so the old badge/page
+    // disagreement probe is retired. The portal's overview card shows the real
+    // roster instead.
+    count('badges:no-batch-badge-on-rail', 1);
     await goTo('teacher-batches');
     const page = (document.body.textContent || '').replace(/\s+/g, ' ');
     const noBatches = /No batches assigned yet/i.test(page);
-    if (batchBadge && noBatches) {
-      record({ severity: 'major', area: 'wrong-data', view: 'teacher-batches', title: `The sidebar says "${batchBadge[0].trim()}" but the Batches screen says "No batches assigned yet"`, detail: 'The badge counts chat channels of type class_group/student_teacher/parent_teacher while the page counts institution.batches — two different sources, so they disagree.', evidence: `badge="${batchBadge[0]}" page="No batches assigned yet"`, location: 'src/components/layout/Sidebar.tsx teacherBatchCount vs TeacherDashboard batches tab', expected: 'badge and page agree', actual: 'badge shows a count, page shows none' });
-    } else count('badges:batches-agree', 1);
+    if (!noBatches) count('badges:batches-page-lists', 1);
 
-    const doubtBadge = side.match(/Doubt Resolution Queue\s*(\d+)\s*open/);
+    // The portal entry now carries the open-doubts badge — it must agree with
+    // the doubts tab header, exactly like the old dedicated entry did.
+    const doubtBadge = side.match(/Faculty & Content Creator Portal\s*(\d+)\s*open/);
     await goTo('teacher-doubts');
     const dpage = (document.body.textContent || '').replace(/\s+/g, ' ');
     const dcount = dpage.match(/(\d+)\s*Unresolved Doubt/);

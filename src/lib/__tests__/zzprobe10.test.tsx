@@ -56,7 +56,7 @@ describe('Probe 10 — Change Password validation, rule by rule', () => {
     fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '5 yrs' } });
     fireEvent.click(screen.getByRole('button', { name: /Next/ }));
     fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), { timeout: 60000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal/i), { timeout: 60000 });
     await act(async () => { await new Promise((r) => setTimeout(r, 800)); });
 
     out.formOpened = await openPwForm();
@@ -78,7 +78,7 @@ describe('Probe 10 — Change Password validation, rule by rule', () => {
     out.rule1_formStillOpen = !!submit();
 
     // RULE 2 — new and confirm differ
-    cleanup(); await boot(); await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), { timeout: 60000 });
+    cleanup(); await boot(); await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal/i), { timeout: 60000 });
     await act(async () => { await new Promise((r) => setTimeout(r, 600)); });
     out.formReopened2 = await openPwForm();
     b = boxes();
@@ -96,7 +96,7 @@ describe('Probe 10 — Change Password validation, rule by rule', () => {
     }
 
     // RULE 3 — wrong CURRENT password, matching new ones (the Phase 7 result)
-    cleanup(); await boot(); await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), { timeout: 60000 });
+    cleanup(); await boot(); await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal/i), { timeout: 60000 });
     await act(async () => { await new Promise((r) => setTimeout(r, 600)); });
     out.formReopened3 = await openPwForm();
     b = boxes();

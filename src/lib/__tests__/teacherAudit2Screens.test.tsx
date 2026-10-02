@@ -83,7 +83,7 @@ async function asTeacher() {
   await signupConfirmed('teacher', EMAIL, NAME);
   await boot();
   await completeOnboarding('teacher');
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Compose Test/i), { timeout: 60000 });
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 60000 });
   await act(async () => { await new Promise((r) => setTimeout(r, 600)); });
 }
 
@@ -461,9 +461,14 @@ describe('Teacher account — Phase 2: every reachable screen', () => {
 describe('Teacher account — Phase 2b: navigation itself', () => {
   it('2.5 every teacher sidebar entry actually navigates (and the URL follows)', async () => {
     await asTeacher();
+    // 2026-10-02: the six same-page entries (Faculty Overview, My Batches,
+    // Doubt Resolution Queue, + Add Question / PYQ, + Compose Test, Content
+    // Marketplace) were consolidated into ONE "Faculty & Content Creator
+    // Portal" item — they are tabs of that page now. The tour covers the rail
+    // as it exists.
     const items = [
-      'Faculty Overview', 'Chat', 'Student Syllabus Mastery Matrix', 'My Batches & Students',
-      'Doubt Resolution Queue', '+ Add Question / PYQ', '+ Compose Test', 'Content Marketplace',
+      'Faculty & Content Creator Portal', 'Chat', 'Student Syllabus Mastery Matrix',
+      'Classroom Tests', 'Library', 'Meri Books / Bikri',
       'Study Groups', 'Discussion Forum', 'AI Tools',
     ];
     for (const label of items) {
@@ -471,7 +476,7 @@ describe('Teacher account — Phase 2b: navigation itself', () => {
       actionRef.current = `sidebar-click:${label}`;
       // Start from a DIFFERENT screen, otherwise "Faculty Overview" clicked while
       // already on teacher-portal is a legitimate no-op and would be misreported.
-      await goTo(label.startsWith('Faculty Overview') ? 'ai-tools' : 'teacher-portal');
+      await goTo(label.startsWith('Faculty &') ? 'ai-tools' : 'teacher-portal');
       errors.length = 0;
       const before = domFingerprint();
       const el = Array.from(document.querySelectorAll('button,a')).find(

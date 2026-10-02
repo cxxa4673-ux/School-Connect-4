@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { SubjectName, ChatChannelType, ChatAttachment, ChatMessage } from '../../types';
-import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, History, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare, MoreHorizontal, Reply, Copy, Pin } from 'lucide-react';
+import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, History, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare, MoreHorizontal, Reply, Copy, Pin } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
@@ -281,6 +281,39 @@ export const DoubtChatSystem: React.FC = () => {
     setTeacherTab('parents');
     setIsAddParentOpen(true);
   };
+
+  // ONE Add control in the top bar (see its markup below): the actions the
+  // role actually has, in the order the role's filter tabs present them.
+  // Students add classmates and teachers; teachers add students and parents;
+  // a parent reaches their child's teachers. Institution admins get none —
+  // their chat scope is observation, not creation.
+  const [isAddMenuOpen, setIsAddMenuOpen] = useState(false);
+  const addOptions =
+    currentUser.role === 'student'
+      ? [
+          { icon: Users, label: 'Add Classmate', title: 'Add a classmate by Unique ID', open: openClassmatePicker },
+          { icon: GraduationCap, label: 'Add Teacher', title: 'Add a teacher by their School-Connect ID', open: openTeacherPicker },
+        ]
+      : currentUser.role === 'teacher'
+      ? [
+          { icon: User, label: 'Add Student', title: 'Add a student by their School-Connect ID', open: openStudentPicker },
+          { icon: Heart, label: 'Add Parent', title: "Message a student's parent", open: openParentPicker },
+        ]
+      : currentUser.role === 'parent'
+      ? [{ icon: GraduationCap, label: 'Add Teacher', title: "Contact Child's Subject Teachers", open: openTeacherPicker }]
+      : [];
+
+  // The Add menu is the only dropdown in the messenger's top bar — Escape
+  // closes it, exactly like the modals its items open.
+  useEffect(() => {
+    if (!isAddMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsAddMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isAddMenuOpen]);
+
   
   // Shown when calling is unavailable (demo/local mode or no peer to ring).
   const [callNotice, setCallNotice] = useState<string | null>(null);
@@ -1062,11 +1095,12 @@ export const DoubtChatSystem: React.FC = () => {
           crawlers, invisible in the design. */}
       <h1 className="sr-only">Chat — messages, doubts and class groups</h1>
       {/* Sleek WhatsApp/Instagram Style Messenger Container.
-          Flush (no radius/border/shadow) on phones — a messenger there is the
-          whole screen, not a card floating in a page — and an inset card from
-          md: up. `min-h-0` is what lets the two inner scroll areas shrink
+          Flush everywhere: no radius, border or shadow on any screen size —
+          a messenger owns the whole content column (edge to edge against the
+          sidebar divider and the viewport bottom), it is not a card floating
+          in a page. `min-h-0` is what lets the two inner scroll areas shrink
           instead of pushing the composer off-screen. */}
-      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-slate-900 shadow-none md:grid md:grid-cols-12 md:grid-rows-1 md:rounded-3xl md:border md:border-slate-800/80 md:shadow-2xl">
+      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-slate-900 md:grid md:grid-cols-12 md:grid-rows-1">
         
         {/* ================= LEFT COLUMN: Chat List Sidebar ================= */}
         <div
@@ -1097,87 +1131,83 @@ export const DoubtChatSystem: React.FC = () => {
               </div>
             </div>
 
-            {/* Role-Specific Action Buttons.
-                Audit #13: these used to be solid, saturated fills that out-shouted
-                the conversation list. The chat column exists for READING, so every
-                Add action here is the muted shared `secondary` Button and the
-                view's one saturated action is the composer's Send. Below `sm` the
-                labels would not fit, so they go icon-only and keep their name for
-                assistive tech through `aria-label`. */}
-            {currentUser.role === 'student' && (
-              <div className="flex shrink-0 items-center gap-1.5">
-                {/* FIX(N-2): this opens the ADD CLASSMATE modal but was labelled
-                    "Add Student" — the copy a teacher sees. A student adding a
-                    peer is adding a classmate. */}
-                {/* Audit #13: this used to be a solid, saturated fill that
-                    out-shouted the conversation list — the sidebar is for
-                    READING messages, so its two Add actions are quiet
-                    secondaries and the page's one primary action is the
-                    composer's Send. Audit #12 removed the duplicate copies of
-                    these two from the filter row below. */}
-                <Button
-                  id="add-student-btn"
-                  variant="secondary"
-                  onClick={() => openClassmatePicker()}
-                  aria-label="Add Classmate"
-                  title="Add a classmate by Unique ID"
-                >
-                  <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Add Classmate</span>
-                </Button>
-                {/* FIX(N-1): the student's filter tabs include "Teachers", so a
-                    student must be able to add one by ID. */}
-                <Button
-                  id="add-teacher-for-student-btn"
-                  variant="secondary"
-                  onClick={() => openTeacherPicker()}
-                  aria-label="Add Teacher"
-                  title="Add a teacher by their School-Connect ID"
-                >
-                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Add Teacher</span>
-                </Button>
-              </div>
-            )}
-
-            {currentUser.role === 'parent' && (
+            {/* ONE Add control, not one button per relationship. The old pairs
+                ("Add Classmate" + "Add Teacher" for students, "Add Student" +
+                "Add Parent" for teachers) read as duplicates of the same action
+                and fought the profile block for width; one Add button with a
+                small menu of the role's options says the same thing once. A
+                role with a single option (parent) skips the menu and opens its
+                picker directly. Audit #13 still holds: quiet `secondary`, never
+                a saturated fill — the view's one saturated action is the
+                composer's Send. Below `sm` the label collapses to the icon and
+                the role-specific `aria-label` keeps the name for assistive
+                tech (and for the teacher audit, which looks for "Add Student"
+                in the accessible name of this control). */}
+            {addOptions.length === 1 ? (
               <Button
-                id="add-teacher-btn"
+                id="chat-add-btn"
                 variant="secondary"
-                onClick={() => openTeacherPicker()}
-                aria-label="Add Teacher"
-                title="Contact Child's Subject Teachers"
+                onClick={addOptions[0].open}
+                aria-label={addOptions[0].label}
+                title={addOptions[0].title}
               >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">Add Teacher</span>
+                <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">{addOptions[0].label}</span>
               </Button>
-            )}
-
-            {currentUser.role === 'teacher' && (
-              <div className="flex shrink-0 items-center gap-1.5">
-                {/* FIX(M15): the missing action — reach a student directly. */}
+            ) : addOptions.length > 1 ? (
+              <div className="relative shrink-0">
                 <Button
-                  id="add-student-for-teacher-btn"
+                  id="chat-add-btn"
                   variant="secondary"
-                  onClick={() => openStudentPicker()}
-                  aria-label="Add Student"
-                  title="Add a student by their School-Connect ID"
+                  onClick={() => setIsAddMenuOpen((prev) => !prev)}
+                  aria-haspopup="menu"
+                  aria-expanded={isAddMenuOpen}
+                  aria-label={`Add ${addOptions
+                    .map((o) => o.label.replace(/^Add /, '').toLowerCase())
+                    .join(' or ')} to your chats`}
+                  title={addOptions.map((o) => o.title).join(' · ')}
                 >
                   <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Add Student</span>
+                  <span className="hidden sm:inline">Add</span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform ${isAddMenuOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
                 </Button>
-                <Button
-                  id="add-parent-btn"
-                  variant="secondary"
-                  onClick={() => openParentPicker()}
-                  aria-label="Add Parent"
-                  title="Message Student's Parent"
-                >
-                  <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Add Parent</span>
-                </Button>
+                {isAddMenuOpen && (
+                  <>
+                    {/* Structural control: the same tap-anywhere-to-close layer
+                        the message action sheet uses. */}
+                    <Button
+                      variant="ghost"
+                      type="button"
+                      aria-label="Close add menu"
+                      tabIndex={-1}
+                      data-structural=""
+                      className="fixed inset-0 z-40 cursor-default"
+                      onClick={() => setIsAddMenuOpen(false)}
+                    />
+                    <div
+                      role="menu"
+                      aria-label="Add to your chats"
+                      className="chat-pop absolute right-0 top-full z-50 mt-1.5 w-60 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl"
+                    >
+                      {addOptions.map((opt) => (
+                        <MenuAction
+                          key={opt.label}
+                          icon={opt.icon}
+                          label={opt.label}
+                          onClick={() => {
+                            setIsAddMenuOpen(false);
+                            opt.open();
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
-            )}
+            ) : null}
           </div>
 
           {/* Teacher-Only: Class Switcher Button (Same size, directly beneath the add button / top bar) */}

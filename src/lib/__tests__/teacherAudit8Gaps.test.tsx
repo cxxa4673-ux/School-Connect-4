@@ -95,7 +95,7 @@ async function asTeacher(subject = 'Physics', email = T_EMAIL, name = T_NAME) {
   fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years' } });
   fireEvent.click(screen.getByRole('button', { name: /Next/ }));
   fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), {
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal/i), {
     timeout: 60000,
   });
   await act(async () => {
@@ -436,7 +436,7 @@ describe('Phase 8 — the gaps phases 1–7 never covered', () => {
     cleanup();
     await signIn(T_EMAIL);
     await boot();
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), {
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal/i), {
       timeout: 60000,
     });
     const tId = live()?.id;
@@ -710,7 +710,7 @@ describe('Phase 8 — the gaps phases 1–7 never covered', () => {
     // A real reload = tear the React tree down and boot again from storage only.
     cleanup();
     await boot();
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), { timeout: 60000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal/i), { timeout: 60000 });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 1200));
     });

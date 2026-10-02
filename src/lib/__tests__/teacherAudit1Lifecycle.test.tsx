@@ -354,7 +354,7 @@ describe('Teacher account — Phase 1: create profile end to end', () => {
     fireEvent.click(done);
     let ok = true;
     try {
-      await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|Compose Test|My Batches/i), { timeout: 40000 });
+      await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 40000 });
     } catch { ok = false; }
     if (!ok) {
       record({ severity: 'critical', area: 'onboarding', title: 'After onboarding the teacher did NOT land on the Faculty portal', detail: (document.body.textContent || '').replace(/\s+/g, ' ').slice(0, 400) });
@@ -414,13 +414,13 @@ describe('Teacher account — Phase 1: create profile end to end', () => {
     fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years' } });
     fireEvent.click(screen.getByRole('button', { name: /Next/ }));
     fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Compose Test/i), { timeout: 40000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 40000 });
 
     cleanup();
     await boot(); // same storage = a page reload
     let stayed = true;
     try {
-      await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Compose Test/i), { timeout: 40000 });
+      await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 40000 });
     } catch { stayed = false; }
     if (!stayed) {
       record({ severity: 'critical', area: 'session', title: 'Teacher is logged OUT after a page reload', detail: `Screen after reload: ${(document.body.textContent || '').replace(/\s+/g, ' ').slice(0, 300)}`, expected: 'still on Faculty portal', actual: 'login/onboarding shown' });

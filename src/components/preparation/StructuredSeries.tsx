@@ -61,9 +61,12 @@ export function StructuredSeries() {
                 <Button variant="ghost"
                   key={type}
                   aria-pressed={active === type}
-                  className={`text-left rounded-xl border p-4 ${active === type ? "border-blue-500 bg-blue-950/30" : "border-slate-700 bg-slate-800"}`}
+                  wrap
+                  className={`text-left rounded-xl border p-4 overflow-hidden ${active === type ? "border-blue-500 bg-blue-950/30" : "border-slate-700 bg-slate-800"}`}
                   onClick={() => setSelected(active === type ? "" : type)} stateful>
-                  <h3 className="font-semibold">
+                  {/* FIX: lamba series/exam naam card se bahar nikal jata tha —
+                      wrap hone do, clip mat karo (title attribute poora naam dikhata hai). */}
+                  <h3 className="font-semibold break-words" title={`${currentExam} · ${groupName(type)}`}>
                     {currentExam} · {groupName(type)}
                   </h3>
                   <p className="text-sm my-2">
@@ -84,48 +87,73 @@ export function StructuredSeries() {
               );
             })}
           </div>
-          <label className="block max-w-xs text-sm">
-            Test category
-            <select
-              className={field}
-              value={testType}
-              onChange={(e) => setTestType(e.target.value)}
-            >
-              {["All", ...new Set(papers.map((t) => t.testType))].map((v) => (
-                <option key={v}>{v}</option>
-              ))}
-            </select>
-          </label>
-          <label className="block max-w-xs text-sm">
-            Attempt status
-            <select
-              className={field}
-              value={status}
-              onChange={(e) => setStatus(e.target.value)}
-            >
-              {["All", "Unattempted", "Completed"].map((v) => (
-                <option key={v}>{v}</option>
-              ))}
-            </select>
-          </label>
+          {/* FIX: dono filters alag-alag poori row lete the aur aage ka hissa
+              khaali reh jata tha — ab dono ek hi row ke 2 boxes hain. */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="block text-sm">
+              Test category
+              <select
+                className={field}
+                value={testType}
+                onChange={(e) => setTestType(e.target.value)}
+              >
+                {["All", ...new Set(papers.map((t) => t.testType))].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-sm">
+              Attempt status
+              <select
+                className={field}
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+              >
+                {["All", "Unattempted", "Completed"].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+          </div>
           <div className="max-h-96 overflow-auto space-y-3">
             {list.map((test) => {
               const done = attempts.filter((a) => a.testId === test.id);
               return (
                 <details
                   key={test.id}
-                  className="border border-slate-700 rounded-xl p-4"
+                  className="border border-slate-700 bg-slate-800/40 rounded-xl p-4"
                 >
-                  <summary className="cursor-pointer font-semibold">
-                    {test.title}{" "}
-                    <span className="text-xs text-blue-400">
+                  {/* FIX: lamba title + status ek line se nikal jate the — flex
+                      row me title truncate/2-line, status chip apni jagah. */}
+                  <summary className="cursor-pointer font-semibold flex items-center justify-between gap-3">
+                    <span className="min-w-0 break-words">{test.title}</span>
+                    <span className="shrink-0 text-xs text-blue-400">
                       {done.length ? "Completed" : "Not attempted"}
                     </span>
                   </summary>
-                  <p className="text-sm text-slate-400 my-3">
-                    {test.testType} · {test.subject || "Mixed subjects"} ·{" "}
-                    {test.chapter || "Full syllabus"} · {test.durationMinutes}{" "}
-                    minutes · {test.totalMarks} marks
+                  {/* 4 rect stat boxes — chhoti screen par 2 rows × 2 columns,
+                      badi par ek row me 4. Pehle ye sab ek lambi dot-line tha. */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 my-3">
+                    <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
+                      <span className="text-[10px] text-slate-400 block truncate" title={test.testType}>Category</span>
+                      <span className="font-bold text-white font-mono text-xs truncate" title={test.testType}>{test.testType}</span>
+                    </div>
+                    <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
+                      <span className="text-[10px] text-slate-400 block">Time</span>
+                      <span className="font-bold text-emerald-400 font-mono text-xs">{test.durationMinutes}m</span>
+                    </div>
+                    <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
+                      <span className="text-[10px] text-slate-400 block">Marks</span>
+                      <span className="font-bold text-blue-400 font-mono text-xs">{test.totalMarks}</span>
+                    </div>
+                    <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
+                      <span className="text-[10px] text-slate-400 block">Questions</span>
+                      <span className="font-bold text-white font-mono text-xs">{test.questions?.length || 0}</span>
+                    </div>
+                  </div>
+                  <p className="text-sm text-slate-400 my-3 break-words">
+                    {test.subject || "Mixed subjects"} ·{" "}
+                    {test.chapter || "Full syllabus"}
                   </p>
                   {test.scheduledAt && (
                     <p className="text-xs text-blue-300 mb-3">

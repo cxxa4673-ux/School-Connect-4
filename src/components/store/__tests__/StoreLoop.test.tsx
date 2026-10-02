@@ -88,7 +88,9 @@ describe('Book Store loop: le lo → bika → padho', () => {
       await waitFor(() => expect(screen.getByText(/Abhi koi order nahi aaya/)).toBeTruthy());
       fireEvent.click(screen.getByRole('button', { name: 'Nayi book publish karo' }));
       expect(state.setCurrentView).toHaveBeenCalledWith('ncert');
-      expect(sessionStorage.getItem('sc:libraryManage')).toBe('1');
+      expect(sessionStorage.getItem('sc:libraryManageIntent')).toBe(
+        JSON.stringify({ contentType: 'Book', publishToStore: true }),
+      );
     } finally {
       fetchSpy.mockRestore();
     }
