@@ -68,11 +68,24 @@ afterEach(() => {
 });
 
 describe('PhoneOtpForm', () => {
-  it('renders the reCAPTCHA container Firebase needs before it can send', () => {
+  it('renders an accessible reCAPTCHA host Firebase can reveal if Google asks for a challenge', () => {
     renderForm();
-    expect(document.getElementById('recaptcha-container')).toBeTruthy();
+    const host = document.getElementById('recaptcha-container');
+    expect(host).toBeTruthy();
+    expect(host?.classList.contains('hidden')).toBe(false);
+    expect(host?.getAttribute('aria-hidden')).toBeNull();
     // The verifier is constructed on mount for the Firebase provider.
     expect(phone.init).toHaveBeenCalled();
+  });
+
+  it('sends to the selected country instead of always assuming +91', async () => {
+    phone.send.mockResolvedValue({ ok: true, message: 'Sent.', sentTo: '+6581234567' });
+    const { container } = renderForm();
+    fireEvent.change(screen.getByLabelText('Country code'), { target: { value: '+65' } });
+    fireEvent.change(screen.getByLabelText('Mobile number'), { target: { value: '81234567' } });
+    fireEvent.submit(container.querySelector('form')!);
+
+    await waitFor(() => expect(phone.send).toHaveBeenCalledWith('+6581234567'));
   });
 
   it('shows which provider is delivering codes', () => {
@@ -96,7 +109,7 @@ describe('PhoneOtpForm', () => {
     await waitFor(() => expect(screen.getByText('Verify & sign in')).toBeTruthy());
     expect(screen.getByText(/Code sent to/)).toBeTruthy();
     expect(screen.getByText('+919876543210')).toBeTruthy();
-    expect(phone.send).toHaveBeenCalledWith('98765 43210');
+    expect(phone.send).toHaveBeenCalledWith('+919876543210');
   });
 
   it('surfaces a provider error in an alert', async () => {

@@ -12,7 +12,11 @@ import {
   googleRedirectUriChecklist,
   googleOriginChecklist,
 } from '../../lib/oauthErrors';
-import { rememberBrokenGoogleRoute } from '../../lib/googleLoginCheck';
+import {
+  clearRememberedBrokenRoute,
+  prefetchGoogleLoginCheck,
+  rememberBrokenGoogleRoute,
+} from '../../lib/googleLoginCheck';
 import { signInWithGoogleViaFirebase, clearGoogleRoute } from '../../services/authService';
 import { GOOGLE_UNAVAILABLE, userFacingMessage } from '../../lib/userFacingError';
 import { isDevPanelEnabled } from '../../lib/devPanel';
@@ -121,6 +125,25 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
   const [copied, setCopied] = useState('');
 
   const app = useContext(AppContext);
+
+  // Google route diagnosis must finish BEFORE the button is clicked. A fetch
+  // inside the click handler can outlive the browser's popup activation, so
+  // warm the public routing-only verdict for both auth layouts (dark + legacy
+  // standalone) as soon as this page mounts. The full diagnostics panel remains
+  // developer-only.
+  useEffect(() => {
+    let alive = true;
+    void prefetchGoogleLoginCheck().then((report) => {
+      if (!alive || !report) return;
+      const stillBad = report.routes?.some(
+        (route) => route.verdict === 'mismatch' || route.verdict === 'provider_disabled'
+      );
+      if (!stillBad) clearRememberedBrokenRoute();
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   /**
    * Finish the sign-in through Firebase after Supabase failed.

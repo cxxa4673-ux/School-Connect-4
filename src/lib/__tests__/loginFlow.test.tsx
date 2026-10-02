@@ -70,6 +70,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
 });
 
 const PHONE_PROFILE = {
@@ -82,7 +83,7 @@ const PHONE_PROFILE = {
   avatar: '',
   targetExam: 'JEE Main',
   createdAt: new Date().toISOString(),
-};
+} as const;
 
 describe('login card — design & auto-detect', () => {
   it('renders the card: Google-only social row, toggles, auto-detect field', async () => {
@@ -176,6 +177,36 @@ describe('login card — design & auto-detect', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Sign In$/ }));
     await waitFor(() => expect(document.body.textContent).not.toMatch(/Continue with Google/i), { timeout: 15000 });
   }, 60000);
+
+  it('can sign in with a six-digit code sent to a Gmail address', async () => {
+    const auth = await import('../../services/authService');
+    const sendCode = vi.spyOn(auth, 'requestLoginOtp').mockResolvedValue({
+      ok: true,
+      message: 'A 6-digit login code has been sent to your email.',
+      devOtp: '654321',
+      delivery: 'server',
+    });
+    const verifyCode = vi.spyOn(auth, 'verifyLoginOtp').mockResolvedValue({
+      ok: true,
+      user: { ...PHONE_PROFILE, id: 'user_email_otp', email: 'riya@gmail.com', name: 'Riya Nair' },
+    });
+
+    await bootApp();
+    await waitFor(() => expect(document.body.textContent).toMatch(/Continue with Google/i), { timeout: 15000 });
+    fireEvent.click(screen.getByRole('tab', { name: 'Sign In' }));
+    fireEvent.change(screen.getByLabelText('Email or mobile number'), {
+      target: { value: 'Riya@Gmail.com' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Sign in with an email code instead/i }));
+
+    await waitFor(() => expect(sendCode).toHaveBeenCalledWith('riya@gmail.com', 'email'));
+    const codeInput = await screen.findByLabelText('6-digit email sign-in code');
+    fireEvent.change(codeInput, { target: { value: '654321' } });
+    fireEvent.click(screen.getByRole('button', { name: /Verify code & sign in/i }));
+
+    await waitFor(() => expect(verifyCode).toHaveBeenCalledWith('riya@gmail.com', '654321', 'email'));
+    await waitFor(() => expect(document.body.textContent).not.toMatch(/Continue with Google/i), { timeout: 15000 });
+  }, 40000);
 });
 
 describe('login card — mobile number auto-detect path', () => {
