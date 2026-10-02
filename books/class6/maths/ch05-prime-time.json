@@ -35,12 +35,252 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Prime number wo hai jiske sirf 2 gunankhand hote hain - 1 aur khud. Jaise 2, 3, 5, 7, 11, 13..."
+   "type": "h2",
+   "text": "1. Guna-khand (factors) aur gunaj (multiples)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Composite number ke 2 se zyada gunankhand hote hain - jaise 4, 6, 8, 9, 10."
+   "text": "Jab koi sankhya doosri sankhya se poori tarah bhaajit ho jaaye (shesh 0 bache), to bhaajak us sankhya ka guna-khand kehlata hai. Jaise 12 ko 1, 2, 3, 4, 6 aur 12 se bhaag diya ja sakta hai - isliye 12 ke guna-khand ye chhah sankhyaayein hain. Kisi sankhya ke guna-khand uske barabar ya usse chhote hote hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gunaj ulta hota hai: kisi sankhya ka table likhne par jo aaye, wo uske gunaj hain. 4 ke gunaj: 4, 8, 12, 16, 20, ... Gunaj sankhya ke barabar ya usse bade hote hain, aur unki ginti be-intiha hoti hai. 1 har sankhya ka guna-khand hota hai, aur har sankhya khud apna guna-khand hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Abhajya (prime) aur sanyukt (composite) sankhyaayein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jis sankhya ke sirf do guna-khand hon - 1 aur wo khud - use abhajya sankhya kehte hain: 2, 3, 5, 7, 11, 13, ... Jis sankhya ke do se zyada guna-khand hon use sanyukt sankhya kehte hain: 4, 6, 8, 9, 10, 12, ... Dhyan do: 1 na abhajya hai na sanyukt, kyunki uske paas sirf ek hi guna-khand (khud 1) hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "2 ekmatra sam (even) abhajya sankhya hai - baaki saare abhajya visham (odd) hote hain. 100 tak ke abhajya: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97 - kul 25.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Bhaajakta ke niyam (divisibility rules)",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Se bhaajit",
+    "Niyam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "2",
+     "Aakhir ka ank sam (0, 2, 4, 6, 8)",
+     "4,678 - haan"
+    ],
+    [
+     "3",
+     "Ankon ka jod 3 se bhaajit",
+     "4,782: 4+7+8+2 = 21 - haan"
+    ],
+    [
+     "4",
+     "Aakhir ke do ank 4 se bhaajit (ya 00)",
+     "7,316: 16 - haan"
+    ],
+    [
+     "5",
+     "Aakhir ka ank 0 ya 5",
+     "4,305 - haan"
+    ],
+    [
+     "6",
+     "2 aur 3 dono se bhaajit",
+     "4,782 - haan"
+    ],
+    [
+     "8",
+     "Aakhir ke teen ank 8 se bhaajit",
+     "5,120: 120 - haan"
+    ],
+    [
+     "9",
+     "Ankon ka jod 9 se bhaajit",
+     "4,581: 4+5+8+1 = 18 - haan"
+    ],
+    [
+     "10",
+     "Aakhir ka ank 0",
+     "4,530 - haan"
+    ],
+    [
+     "11",
+     "Visham sthaan ke ankon ka jod - sam sthaan ka jod, 0 ya 11 ka gunaj",
+     "2,728: (2+2) - (7+8) = -11 - haan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Batao ki 4,782 kis-kis se bhaajit hai: 2, 3, 4, 5, 6, 9?",
+     ""
+    ],
+    [
+     "(1) 2: aakhir ka ank 2 (sam) - haan.",
+     ""
+    ],
+    [
+     "(2) 3: ankon ka jod 21, 21/3 = 7 - haan.",
+     ""
+    ],
+    [
+     "(3) 4: aakhir ke do ank 82, 82/4 = 20.5 - nahi.",
+     ""
+    ],
+    [
+     "(4) 5: aakhir ka ank 2 - nahi.",
+     ""
+    ],
+    [
+     "(5) 6: 2 aur 3 dono se bhaajit - haan.",
+     ""
+    ],
+    [
+     "(6) 9: jod 21, 21/9 = 2.33 - nahi.",
+     ""
+    ],
+    [
+     "(7) Natija: 4,782 sirf 2, 3 aur 6 se bhaajit hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Abhajya gunankhandan (prime factorisation)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kisi bhi sanyukt sankhya ko abhajya sankhyaon ke guna-phal ke roop me likha ja sakta hai - ise abhajya gunankhandan kehte hain. Jaise 72 = 2 x 2 x 2 x 3 x 3. Do tarike hain: (1) kadam-wriksh (factor tree) - sankhya ko do guna-khand me todte jao jab tak sab abhajya na ho jaayein; (2) bhaag vidhi - chhote abhajya se bhaag dete jao.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Abhajya gunankhandan kaam aata hai HCF aur LCM nikalne me, aur ye bhi batata hai ki koi sankhya kis-kis se ban sakti hai. Jaise 72 ke gunankhand 2^3 x 3^2 hain - matlab 72 me do ke teen aur teen ke do guna hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. M.S.G. (HCF) aur L.S.G. (LCM)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Mahan samapvartak (HCF) sabse badi sankhya hai jo dono diye gaye numbers ko poori tarah bhaag de. Laghu samapvartya (LCM) sabse chhoti sankhya hai jo dono numbers ke table me aati hai. Do tarike: (1) guna-khand/gunaj likh kar, (2) abhajya gunankhandan se.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do numbers ke liye ek sundar rishta: HCF x LCM = dono numbers ka guna-phal. Jaise 12 aur 18: HCF = 6, LCM = 36, aur 6 x 36 = 216 = 12 x 18 - sahi hai!",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "12 aur 18 ka HCF aur LCM nikalo aur formula se jaanch karo.",
+     ""
+    ],
+    [
+     "(1) 12 = 2 x 2 x 3, 18 = 2 x 3 x 3.",
+     ""
+    ],
+    [
+     "(2) HCF me sirf aam (common) guna-khand: 2 x 3 = 6.",
+     ""
+    ],
+    [
+     "(3) LCM me har guna-khand ki sabse badi ghaat (power): 2^2 x 3^2 = 4 x 9 = 36.",
+     ""
+    ],
+    [
+     "(4) Jaanch: 6 x 36 = 216 aur 12 x 18 = 216 - formula sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Do galtiyan aam hain: (1) 1 ko abhajya sankhya maan lena - 1 na abhajya hai na sanyukt; (2) HCF aur LCM ke shabd wale sawaalon me ulat-pulat karna. \"Dono ghantiyaan saath-saath kab bajengi?\" -> LCM. \"Sabse badi barabar tokriyan\" -> HCF."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Shabd wale sawaal ka pakka niyam: (1) \"phir se saath aana / saath-saath bajna / milna\" = LCM. (2) \"sabse bada / barabar baantna / sabse lambi paimaaish\" = HCF."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kya 91 abhajya sankhya hai?   (Uttar: Nahi - 91 = 7 x 13, isliye ye sanyukt hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "8 aur 12 ka LCM kya hai?   (Uttar: 24 - kyunki 8 ke gunaj: 8, 16, 24 aur 12 ke gunaj: 12, 24.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bhaajakta ka jaadu",
+   "text": "Apni copy me 1 se 100 tak ke numbers likho aur chhanni (sieve) se abhajya chhaano: pehle 2 ke baad ke sab 2 ke gunaj kaat do, phir 3, 5, 7 ke gunaj. Ant me jo bache - 25 abhajya sankhyaayein - unhe gino.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prime number wo hai jiske sirf 2 gunankhand hote hain - 1 aur khud. Jaise 2, 3, 5, 7, 11, 13...",
+    "Composite number ke 2 se zyada gunankhand hote hain - jaise 4, 6, 8, 9, 10.",
+    "1 na prime hai na composite. 2 sabse chhota prime aur ekmatra jode (even) prime hai.",
+    "Gunankhand (factor) nikalein: 24 = 1, 2, 3, 4, 6, 8, 12, 24.",
+    "HCF sabse bada saanjha gunankhand hota hai; LCM sabse chhota saanjha gune hota hai."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -57,18 +297,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "1 na prime hai na composite. 2 sabse chhota prime aur ekmatra jode (even) prime hai."
-  },
-  {
-   "type": "p",
-   "text": "Gunankhand (factor) nikalein: 24 = 1, 2, 3, 4, 6, 8, 12, 24."
-  },
-  {
-   "type": "p",
-   "text": "HCF sabse bada saanjha gunankhand hota hai; LCM sabse chhota saanjha gune hota hai."
   },
   {
    "type": "table",
@@ -191,6 +419,68 @@
        "a": "HCF = 12, LCM = 72."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "24 ke saare guna-khand likho.",
+       "a": "1, 2, 3, 4, 6, 8, 12, 24."
+      },
+      {
+       "q": "Kya 2 sabse chhoti abhajya sankhya hai?",
+       "a": "Haan - aur ye ekmatra sam abhajya sankhya bhi hai."
+      },
+      {
+       "q": "72 ka abhajya gunankhandan likho.",
+       "a": "72 = 2 x 2 x 2 x 3 x 3 = 2^3 x 3^2."
+      },
+      {
+       "q": "15 aur 25 ka HCF nikalo.",
+       "a": "15 = 3 x 5, 25 = 5 x 5; HCF = 5."
+      },
+      {
+       "q": "6 aur 8 ka LCM nikalo.",
+       "a": "6 ke gunaj 6, 12, 18, 24; 8 ke 8, 16, 24; LCM = 24."
+      },
+      {
+       "q": "Ek sankhya 3 aur 5 dono se bhaajit hai - kya wo 15 se bhi bhaajit hogi?",
+       "a": "Haan - kyunki 3 aur 5 abhajya hain, unka LCM 15 hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: HCF, LCM aur Gunankhand",
+     "type": "extra",
+     "items": [
+      {
+       "q": "16 aur 40 ka HCF nikalo.",
+       "a": "16 = 2^4, 40 = 2^3 x 5; HCF = 8."
+      },
+      {
+       "q": "9 aur 12 ka LCM nikalo.",
+       "a": "36 (9 ke 9, 18, 27, 36; 12 ke 12, 24, 36)."
+      },
+      {
+       "q": "HCF x LCM ka formula likho aur 10 aur 15 par jaancho.",
+       "a": "HCF x LCM = dono ka guna-phal; 5 x 30 = 150 = 10 x 15 - sahi."
+      },
+      {
+       "q": "Ek dukaandaar 18 laddoo aur 24 barfi barabar tokriyon me baantna chahta hai. Kitni tokriyan?",
+       "a": "HCF nikalna: 18 = 2 x 3^2, 24 = 2^3 x 3; HCF = 6 tokriyan."
+      },
+      {
+       "q": "Do ghantiyaan 8 aur 12 minute ke antraal par bajti hain. Saath-saath kitne minute baad bajengi?",
+       "a": "LCM = 24 minute baad."
+      },
+      {
+       "q": "Kya 1 ko abhajya kaha ja sakta hai? Kaaran likho.",
+       "a": "Nahi - abhajya ke liye do guna-khand (1 aur khud) chahiye; 1 ke paas sirf ek hi hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -200,5 +490,13 @@
    "title": "Yaad rakho",
    "text": "Prime = 2 gunankhand (1 aur khud); baaki sab composite."
   }
- ]
+ ],
+ "deep_points": [
+  "Prime number wo hai jiske sirf 2 gunankhand hote hain - 1 aur khud. Jaise 2, 3, 5, 7, 11, 13...",
+  "Composite number ke 2 se zyada gunankhand hote hain - jaise 4, 6, 8, 9, 10.",
+  "1 na prime hai na composite. 2 sabse chhota prime aur ekmatra jode (even) prime hai.",
+  "Gunankhand (factor) nikalein: 24 = 1, 2, 3, 4, 6, 8, 12, 24.",
+  "HCF sabse bada saanjha gunankhand hota hai; LCM sabse chhota saanjha gune hota hai."
+ ],
+ "deepened": true
 }

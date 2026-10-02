@@ -15,20 +15,171 @@
    "text": "Aina, patte aur titli - symmetry ka jaadu!"
   },
   {
-   "type": "p",
-   "text": "Jab koi aakar beech se baantne par dono taraf ek jaisa dikhe, to usme rekhik symmetry hoti hai."
+   "type": "h2",
+   "text": "1. Sam-miti (symmetry) kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Symmetry ki lakeer (axis) wo lakeer hoti hai jis par aakar ko modne par dono hisse ek jaise ho jaate hain."
+   "text": "Sam-miti ka matlab hai \"barabar naap wale do hisse\". Agar kisi aakaar ko ek rekha par mod karne se dono hisse bilkul ek jaise aa jaayein, to us rekha ko sam-miti rekha (line of symmetry) kehte hain. Titanli ke pankh, insaan ka chehra - inme sam-miti rekha ek hi hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakaar",
+    "Sam-miti rekhaayein",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Varg (square)",
+     "4",
+     "Do tirchhi, ek khadi, ek aadi"
+    ],
+    [
+     "Aayt (rectangle)",
+     "2",
+     "Sirf khadi aur aadi (tirchhi nahi)"
+    ],
+    [
+     "Sam-bahu tribhuj",
+     "3",
+     "Har shirsh se ek"
+    ],
+    [
+     "Samdvibahu tribhuj",
+     "1",
+     "Sirf beech wali rekha"
+    ],
+    [
+     "Circle",
+     "Anant (infinite)",
+     "Har vyaas ke aar-paar"
+    ],
+    [
+     "Samaantar chaturbhuj",
+     "2",
+     "Khadi aur aadi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Mod kar dekho (fold test)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kuch aakar me ek se zyada symmetry lakeerein hoti hain - jaise circle me ank! (infinite) aur square me 4."
+   "text": "Kisi aakaar me sam-miti rekha dhoondhne ka sabse aasan tarika hai kaagaz par aakaar kaato aur mod kar dekho: agar dono hisse ek jaise aa jaayein to wahi sam-miti rekha hai. Isi tarah akshar bhi jaancho: A, H, I, M, O, T, U, V, W, X, Y me khadi sam-miti rekha hai; B, C, D, E, H, I, K, O, X me aadi sam-miti hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Ghumane par bhi symmetry dikh sakti hai - jaise fan ki pankh (rotational symmetry)."
+   "text": "Dhyan do: har sam-miti rekha \"tirchhi\" wali bhi ho sakti hai. Varg ki do tirchhi rekhaayein bhi sam-miti deti hain, par aayt (rectangle) ki tirchhi rekha sam-miti nahi deti - mod kar dekho, dono hisse ek jaise nahi aate.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Darpan-pratibimb (mirror reflection)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Darpan (mirror) ke saamne cheez rakhne par uski tasveer ulti (left-right badalkar) dikhti hai. Darpan rekha se har bindu ki doori barabar hoti hai - agar tum darpan se 30 cm door ho, to pratibimb bhi 30 cm door dikhta hai. Isi liye darpan me likha \"AMBULANCE\" ulta likha hota hai, taaki saamne wali gaadi ke darpan me sahi padha jaaye.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sam-miti aur darpan me ek hi baat chhupi hai: sam-miti rekha ek darpan ki tarah kaam karti hai. Isliye aadha chitr de kar doosra aadha banane ko kaha jaata hai - darpan ki doori barabar rakh kar har bindu ka pratibimb lagao.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek sam-bahu tribhuj ke kitne sam-miti rekha hote hain? Naam se likho.",
+     ""
+    ],
+    [
+     "(1) Teenon shirsh (vertex) se saamne wali bhuja ke beech tak ek-ek rekha - kul 3.",
+     ""
+    ],
+    [
+     "(2) Har rekha tribhuj ko do barabar hisson me baantti hai.",
+     ""
+    ],
+    [
+     "(3) Isliye jawaab: 3 sam-miti rekhaayein.",
+     ""
+    ],
+    [
+     "(4) Tulna karo: samdvibahu tribhuj me sirf 1, aur visham-bahu tribhuj me 0 hoti hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Sabse aam galti: sam-miti rekha ki ginti me \"tirchhi\" rekhaayein bhool jaana (varg me 4 hoti hain, 2 nahi), aur ye maan lena ki har aakaar ki koi na koi sam-miti rekha hoti hai - visham-bahu tribhuj aur ek-tarfa tirchhe aakaar ki koi sam-miti rekha nahi hoti."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Sam-miti ke udaharan roz dikhte hain: titanli, madhumakkhi, mandir ka kalash, Taj Mahal ka gumbad, rangoli, patang, aur humare dono haath - sab me sam-miti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Aayt me kitni sam-miti rekhaayein hoti hain?   (Uttar: 2 - ek khadi aur ek aadi (tirchhi nahi).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kaunsa akshar khadi sam-miti nahi dikhata: T, H, X, P?   (Uttar: P - uski khadi rekha se dono hisse ek jaise nahi aate.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dabav kar titanli banao",
+   "text": "Ek kaagaz ko mod kar poora kholo. Uske ek aadhe hisse par rang lagao aur kaagaz ko wapas mod kar dabav do. Kholne par dono taraf ek jaisa chitr banega - yahi sam-miti hai. Ab ek nayi sheet par aadha mandala banao aur mod kar poora karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Jab koi aakar beech se baantne par dono taraf ek jaisa dikhe, to usme rekhik symmetry hoti hai.",
+    "Symmetry ki lakeer (axis) wo lakeer hoti hai jis par aakar ko modne par dono hisse ek jaise ho jaate hain.",
+    "Kuch aakar me ek se zyada symmetry lakeerein hoti hain - jaise circle me ank! (infinite) aur square me 4.",
+    "Ghumane par bhi symmetry dikh sakti hai - jaise fan ki pankh (rotational symmetry)."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -148,6 +299,64 @@
        "a": "Apne shabdon me likho: Jab koi aakar beech se baantne par dono taraf ek jaisa dikhe, to usme rekhik symmetry hoti hai. Symmetry ki lakeer (axis) wo lakeer hoti hai jis par aakar ko modne par dono hisse ek jaise ho jaate hain."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sam-miti rekha kya hoti hai?",
+       "a": "Wo rekha jispar modne se aakaar ke dono hisse bilkul ek jaise ho jaayein."
+      },
+      {
+       "q": "Varg aur aayt me sam-miti rekhaon ka farak likho.",
+       "a": "Varg me 4 (2 tirchhi + 2 seedhi), aayt me sirf 2 (tirchhi nahi chalti)."
+      },
+      {
+       "q": "Ek visham-bahu tribhuj me kitni sam-miti rekha hoti hai?",
+       "a": "0 - koi rekha dono hisse barabar nahi kar sakti."
+      },
+      {
+       "q": "Darpan me doori ka kya niyam hai?",
+       "a": "Cheez ki darpan se doori = pratibimb ki darpan se doori."
+      },
+      {
+       "q": "Circle me kitni sam-miti rekhaayein hoti hain?",
+       "a": "Anant (infinite) - har vyaas ek sam-miti rekha hai."
+      },
+      {
+       "q": "Kya \"M\" ki aadi (horizontal) sam-miti rekha hai?",
+       "a": "Nahi - aadi rekha se modne par M nahi milta; usme khadi sam-miti hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: sam-miti",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Apne naam ke aksharon me se do likho jinme khadi sam-miti ho.",
+       "a": "A, H, I, M, O, T, U, V, W, X, Y me se koi bhi do."
+      },
+      {
+       "q": "Ek aisa aakaar banao jisme sam-miti rekha na ho.",
+       "a": "Ek tirchha visham chaturbhuj (kite jaisa nahi) - ya koi bhi ek-tarfa aakaar."
+      },
+      {
+       "q": "Kya har sam-miti rekha mod kar check kar sakte hain?",
+       "a": "Haan - kaagaz par aakaar kaat kar fold test sabse pakka tarika hai."
+      },
+      {
+       "q": "Sam-miti ka ek udaharan bharat ke ek smarak se do.",
+       "a": "Taj Mahal (aadi sam-miti), India Gate, Qutub Minar ka aadha hissa."
+      },
+      {
+       "q": "Kitne akshar hain jo aadi (horizontal) sam-miti dikhate hain? Do likho.",
+       "a": "B, C, D, E, H, I, K, O, X me se koi do."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -157,5 +366,12 @@
    "title": "Yaad rakho",
    "text": "Symmetry dekhne ka test: modne par dono hisse ek jaise hone chahiye."
   }
- ]
+ ],
+ "deep_points": [
+  "Jab koi aakar beech se baantne par dono taraf ek jaisa dikhe, to usme rekhik symmetry hoti hai.",
+  "Symmetry ki lakeer (axis) wo lakeer hoti hai jis par aakar ko modne par dono hisse ek jaise ho jaate hain.",
+  "Kuch aakar me ek se zyada symmetry lakeerein hoti hain - jaise circle me ank! (infinite) aur square me 4.",
+  "Ghumane par bhi symmetry dikh sakti hai - jaise fan ki pankh (rotational symmetry)."
+ ],
+ "deepened": true
 }

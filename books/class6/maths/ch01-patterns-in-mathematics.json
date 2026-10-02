@@ -15,16 +15,235 @@
    "text": "Sankhyaon me chhupe pattern dhoondhna - maths ka sabse mazedaar kaam!"
   },
   {
-   "type": "p",
-   "text": "Pattern ka matlab: ek niyam jo baar-baar dohraata hai. Jaise 1, 3, 5, 7 me har baar 2 judta hai."
+   "type": "h2",
+   "text": "1. Pattern kya hota hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kuch patterns shakal me hote hain - tiles, rangoli, jaali. Kuch sankhya me - triangular numbers, square numbers."
+   "text": "Pattern ek aisa kram hota hai jo ek hi niyam (rule) se badhta chalta hai. Jaise 2, 4, 6, 8, ... me har baar 2 jodte hain. Pattern dhoondhne ke liye pehle ek cheez dekho: do lagatar numbers me kya badla? Agar har baar ek hi badlav dikhe, to wahi rule hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Vedic maths aur Fibonacci jaisi series bhi pattern hi hain: 1, 1, 2, 3, 5, 8, 13..."
+   "text": "Pattern sirf numbers me nahi hote - aakaar, rang, chaal aur aawaz me bhi hote hain. Ghar ki farsh ki tile, rangoli, pankhe ki pankhadiyan aur machhli ke chheente - inme bhi koi na koi niyam chhupa hota hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Number patterns ke kuch khaas parivaar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Counting numbers: 1, 2, 3, 4, ... - har baar 1 jodte hain. Even numbers: 2, 4, 6, 8, ... - har number 2 se bhaajit hote hain. Odd numbers: 1, 3, 5, 7, ... Square numbers: 1, 4, 9, 16, 25, ... - ye 1x1, 2x2, 3x3, 4x4, 5x5 se bante hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Triangular numbers: 1, 3, 6, 10, 15, ... - inhe gendon ki teen kono wali dher ki tarah sajaa sakte hain. Har baar 2, 3, 4, 5 jodte jaate hain. Formula: n(n+1)/2. Jaise 6th triangular number = 6 x 7 / 2 = 21.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Fibonacci pattern: 1, 1, 2, 3, 5, 8, 13, ... - isme har number pichhle do numbers ka jod hota hai (1+1=2, 1+2=3, 2+3=5). Isi pattern se soorajmukhi ke beej, ananas ke chhilke aur shankh ki ghoomti lines banti hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pattern",
+    "Pehle 6 pad",
+    "Rule",
+    "Formula"
+   ],
+   "rows": [
+    [
+     "Counting",
+     "1, 2, 3, 4, 5, 6",
+     "har baar +1",
+     "n"
+    ],
+    [
+     "Even",
+     "2, 4, 6, 8, 10, 12",
+     "har baar +2",
+     "2n"
+    ],
+    [
+     "Odd",
+     "1, 3, 5, 7, 9, 11",
+     "har baar +2",
+     "2n - 1"
+    ],
+    [
+     "Square",
+     "1, 4, 9, 16, 25, 36",
+     "1x1, 2x2, 3x3...",
+     "n x n"
+    ],
+    [
+     "Triangular",
+     "1, 3, 6, 10, 15, 21",
+     "+2, +3, +4, +5...",
+     "n(n+1)/2"
+    ],
+    [
+     "Fibonacci",
+     "1, 1, 2, 3, 5, 8",
+     "pichhle do ka jod",
+     "a(n) = a(n-1) + a(n-2)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Multiplication aur addition ke patterns",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kuch patterns ginne me bachaate hain. Jaise 9 ka table: 9, 18, 27, 36, 45, ... - har sankhya ke ankshetr (digits) ka jod 9 hota hai (1+8=9, 2+7=9, 3+6=9). Dusra: 5 ke guna me aakhir me 0 ya 5 hi aata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Guna ke doosre patterns: kisi bhi number ko 10 se guna karne par uske aage 0 lag jaata hai; 100 se guna karne par do 0; 1000 se guna karne par teen 0. Aur 11 se guna karna aasan hai - 23 x 11 = 253 (2 aur 3 ke beech unka jod 2+3=5 baith jaata hai).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Palindrom bhi ek mazedaar pattern hai: 121, 1331, 12321 - ulta padhne par bhi wahi number. 11 x 11 = 121, 111 x 111 = 12321, 1111 x 1111 = 1234321 - yahi pattern badhta jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Aakaar aur chaal ke patterns",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Tiling (farsh ki tile) me aakaar bina gap ke dohrate hain - square, rectangle, chhata (hexagon) aur tribhuj se farsh bhar sakte hain. Chhata (hexagon) se bina gap tiling banti hai, isliye madhumakkhi ke chhatte chhataakaar kosh banaate hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghoomne ke patterns bhi hote hain: 1/4 ghoom (90 degree) karne par square ki taraf waise hi dikhti hai; 1/2 ghoom me \"h\" ulta ban jaata hai aur \"s\" waise hi. Isi ko ghoorniy symmetry kehte hain, jo aage class me aur gehrai se padhenge.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Pattern poora karo: 2, 6, 12, 20, 30, __, __. Rule kya hai?",
+     ""
+    ],
+    [
+     "(1) Farak dekho: 6-2 = 4, 12-6 = 6, 20-12 = 8, 30-20 = 10 - farak har baar 2 badh raha hai.",
+     ""
+    ],
+    [
+     "(2) Agla farak 12 hoga: 30 + 12 = 42.",
+     ""
+    ],
+    [
+     "(3) Uske baad 14: 42 + 14 = 56.",
+     ""
+    ],
+    [
+     "(4) Rule asaan roop me: n x (n+1) - jaise 1x2=2, 2x3=6, 3x4=12, 4x5=20, 5x6=30, 6x7=42, 7x8=56. Jawaab: 42, 56.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "6th triangular number nikalo aur batao ki 10th triangular number 55 kyun hai?",
+     ""
+    ],
+    [
+     "(1) Formula: n(n+1)/2.",
+     ""
+    ],
+    [
+     "(2) n = 6 rakho: 6 x 7 / 2 = 42/2 = 21.",
+     ""
+    ],
+    [
+     "(3) n = 10: 10 x 11 / 2 = 110/2 = 55 - sahi hai.",
+     ""
+    ],
+    [
+     "(4) Check bhi karo: 11th number = 11 x 12/2 = 66, aur 55 + 11 = 66 - pattern me har baar n jodte hain, isliye sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Pattern me sirf ek farak dekh kar rule maan lena galti hai. Hamesha kam se kam teen padon par rule jaancho: jaise 1, 2, 4, 8 ka rule \"+1, +2, +4\" bhi likha ja sakta hai aur \"x2\" bhi - agle pad se faisla hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Square numbers ka ek sundar pattern: 1 = 1, 1+3 = 4, 1+3+5 = 9, 1+3+5+7 = 16. Matlab pehle n odd numbers ka jod n ka square hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "2, 4, 8, 16, ... ka agla number kya hoga?   (Uttar: 32 - har baar 2 se guna hota hai (doubling).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Fibonacci pattern me 8 ke baad kya aata hai?   (Uttar: 13 - kyunki 5 + 8 = 13.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna pattern banao",
+   "text": "Apni copy par 5 panktiyon ka pattern banao - pehli pankti me 1 bindu, doosri me 3, teesri me 6... (triangular pattern). 6th pankti me kitne bindu honge? Ginti kar ke likho aur formula se check karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Pattern ka matlab: ek niyam jo baar-baar dohraata hai. Jaise 1, 3, 5, 7 me har baar 2 judta hai.",
+    "Kuch patterns shakal me hote hain - tiles, rangoli, jaali. Kuch sankhya me - triangular numbers, square numbers.",
+    "Vedic maths aur Fibonacci jaisi series bhi pattern hi hain: 1, 1, 2, 3, 5, 8, 13..."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -147,6 +366,64 @@
        "a": "Apne shabdon me likho: Pattern ka matlab: ek niyam jo baar-baar dohraata hai. Jaise 1, 3, 5, 7 me har baar 2 judta hai. Kuch patterns shakal me hote hain - tiles, rangoli, jaali. Kuch sankhya me - triangular numbers, square numbers."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "3, 6, 9, 12, ... ka 10th pad kya hoga?",
+       "a": "30 - kyunki ye 3 ka table hai (3 x 10 = 30)."
+      },
+      {
+       "q": "Triangular numbers ka formula likho aur 8th number nikalo.",
+       "a": "n(n+1)/2; 8 x 9 / 2 = 36."
+      },
+      {
+       "q": "Fibonacci pattern ke pehle 8 pad likho.",
+       "a": "1, 1, 2, 3, 5, 8, 13, 21."
+      },
+      {
+       "q": "11 x 111 kitna hota hai?",
+       "a": "1221 (111 x 11 = 1110 + 111 = 1221)."
+      },
+      {
+       "q": "Madhumakkhi ke chhatte me kaunsa aakaar hota hai aur kyun?",
+       "a": "Chhataakaar (hexagon) - isse bina gap jaal banta hai aur shahad kam jagah me zyada bachta hai."
+      },
+      {
+       "q": "Ek pattern likho jisme farak har baar 3 badhta ho.",
+       "a": "2, 5, 11, 20, 32, ... (farak 3, 6, 9, 12 - har baar 3 badhta hai)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: pattern pehchaano",
+     "type": "extra",
+     "items": [
+      {
+       "q": "1, 4, 9, 16, 25, ... agla pad?",
+       "a": "36 (6 x 6)."
+      },
+      {
+       "q": "1, 2, 4, 7, 11, 16, ... agla pad?",
+       "a": "22 - farak 1, 2, 3, 4, 5, 6 badhta hai."
+      },
+      {
+       "q": "121, 1331, 14641 - ye kis pattern ke hain?",
+       "a": "11 ki ghaat (11^2 = 121, 11^3 = 1331, 11^4 = 14641)."
+      },
+      {
+       "q": "Har even number ko 2n likh sakte hain; 50th even number kya hai?",
+       "a": "2 x 50 = 100."
+      },
+      {
+       "q": "Square numbers aur odd numbers ka rishta likho.",
+       "a": "Pehle n odd numbers ka jod n x n (n ka square) hota hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -156,5 +433,11 @@
    "title": "Yaad rakho",
    "text": "Pattern pakadne ka tarika: do padosi numbers ka farak dekho."
   }
- ]
+ ],
+ "deep_points": [
+  "Pattern ka matlab: ek niyam jo baar-baar dohraata hai. Jaise 1, 3, 5, 7 me har baar 2 judta hai.",
+  "Kuch patterns shakal me hote hain - tiles, rangoli, jaali. Kuch sankhya me - triangular numbers, square numbers.",
+  "Vedic maths aur Fibonacci jaisi series bhi pattern hi hain: 1, 1, 2, 3, 5, 8, 13..."
+ ],
+ "deepened": true
 }

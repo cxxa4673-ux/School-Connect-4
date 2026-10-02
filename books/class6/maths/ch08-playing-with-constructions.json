@@ -35,8 +35,161 @@
    "text": "Scale aur compass se aakar banana - construction ka kamaal!"
   },
   {
+   "type": "h2",
+   "text": "1. Rachna ke auzaar (construction tools)",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Geometry me aakar banane ko construction kehte hain. Iske auzaar: scale (ruler), compass, protractor, pencil."
+   "text": "Rachna (construction) ka matlab hai auzaar se saaf aakaar banana - naap kar, dravya se. Auzaar: (1) paimana (ruler/scale) - rekha aur lambai ke liye; (2) parikar (compass) - circle aur barabar doori ke liye; (3) vakradarshak (protractor) - kon naapne ke liye; (4) samkon kona (set squares) - 90 aur 45/60 degree ke liye; (5) pencil - hamesha tez aur patli nok wali.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rachna ke teen sunehre niyam: (1) shuruaat me patli (halki) rekhaayein banao - aakhir me gehri karo; (2) nishaan saaf-saaf rakho (cross ke nishaan zyada acche); (3) har kadam ka jawaab likho - jaise \"chakra 1: kendra A, trijya 4 cm\".",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Rekha-khand aur circle banana",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rekha-khand (line segment) 6 cm ka banana: scale par 0 par pencil ka nishaan aur 6 par doosra nishaan lagao, dono ko jodo, aur likho AB = 6 cm. Lambai likhna kabhi mat bhoolo.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Circle banana: parikar ki suiyaan (needle) ko kendra (centre) rakho aur doosri taraf pencil ki nok se doori trijya (radius) jitni set karo. Aage-peeche safai se ghumao - circle ban jaata hai. Circle ke hisse: kendra, trijya (radius - kendra se kinare tak), vyaas (diameter - kinare se kinare kendra ke aar-paar), jya (chord - do kinaron ko jodne wali rekha), chhota-tedha dhanush (arc).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Matlab",
+    "Formula ya pehchaan"
+   ],
+   "rows": [
+    [
+     "Trijya (radius)",
+     "Kendra se kinare tak",
+     "trijya"
+    ],
+    [
+     "Vyaas (diameter)",
+     "Kendra ke aar-paar",
+     "vyaas = 2 x trijya"
+    ],
+    [
+     "Jya (chord)",
+     "Circle ke do binduon ko jodne wali rekha",
+     "Sabse badi jya = vyaas"
+    ],
+    [
+     "Dhanush (arc)",
+     "Circle ka chhota hissa",
+     "Do binduon ke beech ki mudi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kon banana: 60 aur 90 degree",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "60 degree ke kon banane ke kadam: (1) kiran (ray) AB banao; (2) parikar ka kendra A par rakh kar koi bhi chhota chakra lagao, jo kiran ko C par kaate; (3) parikar ki wahi doori rakh kar kendra C se chakra lagao, jo pehle chakra ko D par kaate; (4) A se D tak kiran kheencho - kon DAB = 60 degree. Isi tarah 60 ke chakra ko kaat kar 120, 60 ke badle 30 (adhha) bhi bana sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "90 degree ke liye samkon kona (set square) seedha kaam aata hai. Parikar se bhi 90 banta hai: 60 degree ke kon ke baad 120 banao, phir 120 ko aadha karne wali (bisect) kiran kheencho - wahi 90 degree ki kiran hogi.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Rekha-khand AB = 5 cm banao aur uske ek sira par 60 degree ka kon banao. Kadam likho.",
+     ""
+    ],
+    [
+     "(1) Scale se 5 cm ka AB banao.",
+     ""
+    ],
+    [
+     "(2) Parikar ka kendra A rakh kar chakra lagao - wo kiran AB ko C par kaatega.",
+     ""
+    ],
+    [
+     "(3) Wahi doori rakh kar kendra C se chakra lagao, jo pehla chakra D par kaatega.",
+     ""
+    ],
+    [
+     "(4) A se D tak kiran kheencho - kon DAB = 60 degree.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: AB = 5 cm aur kon DAB = 60 degree - check kar liya.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Rachna me chaar galtiyaan: (1) parikar ki doori banate samay kaante (khulne) lagna - isse circle bigad jaata hai; (2) patli rekha na banana, jisse crossing points gum ho jaate hain; (3) chakra lagate samay parikar ko tirchha rakhna; (4) ant me maap (lambai aur kon) na likhna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Trijya aur vyaas ka rishta: vyaas = 2 x trijya. Agar trijya 3.5 cm hai to vyaas 7 cm - circle ka sabse lamba jod 7 cm se bada nahi ho sakta."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Circle ki sabse badi jya kaunsa hota hai?   (Uttar: Vyaas (diameter) - jo kendra se hokar jaata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna mandala banao",
+   "text": "Parikar se ek circle banao. Trijya badal-badal kar usi kendra par aur circles banao. Ab circle ke kinaron par chhote-chhote dono ki rekhaayein (radii) kheencho aur unke beech 60 degree ke kon banao. Phir rangeen karo - tumne apna mandala (rangoli) bana liya.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Geometry me aakar banane ko construction kehte hain. Iske auzaar: scale (ruler), compass, protractor, pencil.",
+    "Compass se hum barabar doori wale bindu banate hain aur circle kheenchte hain.",
+    "Circle ka kendra (centre) wo bindu hota hai jahan compass ki sui gadi. Kendra se kinare tak ki doori \"trijya\" (radius) kehlati hai.",
+    "Circle ke aar-paar kendra se jaane wali doori \"vyaas\" (diameter) hoti hai = 2 x trijya."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -53,18 +206,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Compass se hum barabar doori wale bindu banate hain aur circle kheenchte hain."
-  },
-  {
-   "type": "p",
-   "text": "Circle ka kendra (centre) wo bindu hota hai jahan compass ki sui gadi. Kendra se kinare tak ki doori \"trijya\" (radius) kehlati hai."
-  },
-  {
-   "type": "p",
-   "text": "Circle ke aar-paar kendra se jaane wali doori \"vyaas\" (diameter) hoti hai = 2 x trijya."
   },
   {
    "type": "table",
@@ -181,6 +322,64 @@
        "a": "Vyaas = 12 cm."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Rachna ke do zaroori auzaar ke naam likho.",
+       "a": "Paimana (scale) aur parikar (compass)."
+      },
+      {
+       "q": "3 cm trijya wale circle ka vyaas kitna hoga?",
+       "a": "6 cm (2 x 3)."
+      },
+      {
+       "q": "60 degree ke kon banane me parikar kahan-kahan lagate hain?",
+       "a": "Kendra A par (pehla chakra) aur phir kendra C par (doosra chakra) - dono chakraon ka mel D deta hai."
+      },
+      {
+       "q": "90 degree ka kon banane ka ek aasan tarika batao.",
+       "a": "Set square (samkon kona) se, ya 60 aur 120 banakar 120 ko aadha karke."
+      },
+      {
+       "q": "Jya aur vyaas me kya farak hai?",
+       "a": "Jya circle ke koi do bindu jodti hai; vyaas wahi jya hai jo kendra se hokar jaati hai (sabse lambi)."
+      },
+      {
+       "q": "Rachna ke ant me kya likhna chahiye?",
+       "a": "Banaye aakaar ke naap - jaise AB = 5 cm, kon = 60 degree."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: rachna",
+     "type": "extra",
+     "items": [
+      {
+       "q": "7 cm ka rekha-khand kheencho aur uske dono siro ke naam likho.",
+       "a": "AB = 7 cm (naam A aur B)."
+      },
+      {
+       "q": "Ek circle banao jiski trijya 4.5 cm ho. Vyaas kitna hoga?",
+       "a": "Vyaas = 9 cm."
+      },
+      {
+       "q": "Kya parikar se circle ke bina kendra banaya ja sakta hai?",
+       "a": "Nahi - kendra ke bina circle ki trijya set nahi hoti, isliye kendra pehle maan kar nishaan lagate hain."
+      },
+      {
+       "q": "1/4 ghoom wala kon kitne degree ka hota hai?",
+       "a": "90 degree."
+      },
+      {
+       "q": "Do circle banao jo ek doosre ko do binduon par kaatein - kaise pata karein?",
+       "a": "Dono ke kendra ki doori unki trijyaon ke jod se kam rakho, tab ve do binduon par kaatenge."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -190,5 +389,12 @@
    "title": "Yaad rakho",
    "text": "Construction me scale se naapna aur compass se ghumana - dono zaroori hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Geometry me aakar banane ko construction kehte hain. Iske auzaar: scale (ruler), compass, protractor, pencil.",
+  "Compass se hum barabar doori wale bindu banate hain aur circle kheenchte hain.",
+  "Circle ka kendra (centre) wo bindu hota hai jahan compass ki sui gadi. Kendra se kinare tak ki doori \"trijya\" (radius) kehlati hai.",
+  "Circle ke aar-paar kendra se jaane wali doori \"vyaas\" (diameter) hoti hai = 2 x trijya."
+ ],
+ "deepened": true
 }

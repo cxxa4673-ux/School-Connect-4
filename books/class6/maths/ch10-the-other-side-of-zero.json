@@ -35,8 +35,184 @@
    "text": "Zero ke us paar bhi sankhyayein hain - negative numbers!"
   },
   {
+   "type": "h2",
+   "text": "1. Zero ke do taraf: dhan aur rini sankhyaayein",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Seetak (temperature) -5°C, jaamin par -20, ya karz (loan) -500 rupaye. Ye sab negative sankhyayein hain."
+   "text": "Sardi me taapman -5 degree C ho sakta hai - matlab 0 se 5 degree neeche. Bank me udhaar 300 rupaye ho to tumhare paas -300 rupaye hain. Lift zameen se 2 floor neeche jaaye to -2. Aisi zarooraton se sankhyaon ka naya parivar bana: dhan (positive) sankhyaayein (0 se badi, jaise +3) aur rini (negative) sankhyaayein (0 se chhoti, jaise -3). Dono milkar poornaank (integers) banate hain: ..., -3, -2, -1, 0, 1, 2, 3, ...",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sankhya-rekha (number line) par 0 ke daayein dhan sankhyaayein aur baayein rini sankhyaayein hoti hain. Baayein jaate hi sankhya chhoti hoti jaati hai: -5 < -2 < 0 < 3. Yaad rakho: -10, -2 se chhota hai, kyunki wo 0 se zyada door hai (jaise -10 degree zyada thanda hai).",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Rini sankhyaon ka jod aur ghatav",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jod ke do aasan niyam: (1) dono same taraf (dono dhan ya dono rini) ho to maan (value) jod do aur chinh wahi rahe: (+5) + (+3) = +8, aur (-5) + (-3) = -8. (2) alag-alag chinh ho to bade maan me se chhota ghato aur bade wale ka chinh lagao: (+7) + (-4) = +3 aur (-7) + (+4) = -3.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghatav ka ek hi aasan niyam hai: ghatana ka matlab hai \"ulta jod\" - minus ke baad wale number ka chinh badal do aur jod do. Jaise 6 - (+2) = 6 - 2 = 4; aur 6 - (-2) = 6 + 2 = 8. Isliye do rini sankhyaon ka ghatav bada dhan de sakta hai: 3 - (-4) = 7.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sawaal",
+    "Kaisa jod/ghatav",
+    "Jawaab"
+   ],
+   "rows": [
+    [
+     "(+5) + (+3)",
+     "Sama chinh - jod, chinh +",
+     "+8"
+    ],
+    [
+     "(-5) + (-3)",
+     "Sama chinh - jod, chinh -",
+     "-8"
+    ],
+    [
+     "(+7) + (-4)",
+     "Alag chinh - ghatav, bade ka chinh",
+     "+3"
+    ],
+    [
+     "6 - (-2)",
+     "Ghatav ka ulta jod",
+     "+8"
+    ],
+    [
+     "(-4) - (-6)",
+     "Dono rini ka ghatav",
+     "+2"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sardi ki raat taapman -4 degree C tha. Subah 9 degree C badh gaya. Subah ka taapman kitna tha? Phir agle din -3 degree C badla to kitna?",
+     ""
+    ],
+    [
+     "(1) Subah: -4 + 9 = +5 degree C (alag chinh, bade ka chinh +).",
+     ""
+    ],
+    [
+     "(2) Agli subah: 5 + (-3) = 2 degree C.",
+     ""
+    ],
+    [
+     "(3) Check: -4 se 5 tak jaana 9 degree ka badlav hai - sahi.",
+     ""
+    ],
+    [
+     "(4) Yaad rakho: \"badhna\" ka matlab jod aur \"ghatna\" ka matlab ghatav.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek bank khaate me 200 rupaye hain. Customer 350 rupaye nikaalta hai. Khaate me kitna bacha?",
+     ""
+    ],
+    [
+     "(1) 200 - 350 = -150.",
+     ""
+    ],
+    [
+     "(2) Matlab khaata rini (overdraft) me chala gaya - 150 rupaye ka udhaar.",
+     ""
+    ],
+    [
+     "(3) Agli baar 400 rupaye jama karne par: -150 + 400 = +250 rupaye.",
+     ""
+    ],
+    [
+     "(4) Isliye rini sankhyaayein hisaab kitab me bahut kaam aati hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Teen sabse aam galtiyaan: (1) (-7) + 3 = -10 likh dena - sahi jawaab -4 hai (alag chinh me ghatav hota hai); (2) 5 - (-3) = 2 maan lena - sahi jawaab 8 hai (ghatav ulta jod banta hai); (3) sankhya-rekha par -8 ko -3 se chhota nahi maanna - 0 se zyada door ka rini sankhya chhota hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Rini sankhyaon ke asli udaharan: thandi (taapman), samundar ke neeche gehrai, lift ke floor number, bank ka udhaar, khel me target se peeche (goal difference), aur purane samay (BC) ki tareekhein."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "-6 aur -2 me kaun bada hai?   (Uttar: -2 bada hai, kyunki wo 0 ke zyada nazdeek hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "(-3) + (+8) kitna?   (Uttar: 5 - bade maan 8 me se 3 ghataya, chinh + laga.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Lift ka safar",
+   "text": "Apne ghar ke ghar ka lift ya seedhi socho: zameen floor = 0. Aap -2 par ho aur +4 par jaana hai - kitne floor chadhoge? (-2 se 0 tak 2, 0 se 4 tak 4, kul 6 floor). Isi ko number line par likho aur ginti se jaancho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Seetak (temperature) -5°C, jaamin par -20, ya karz (loan) -500 rupaye. Ye sab negative sankhyayein hain.",
+    "Number line par zero ke daayein positive aur baayein negative sankhyayein hoti hain.",
+    "Negative sankhya aage - ka matlab hai ulti disha. Lift me -1 ka matlab hai ek manzil neeche.",
+    "Do negative numbers me jo zero se door hai wo chhota hota hai: -7 < -3."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -53,18 +229,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Number line par zero ke daayein positive aur baayein negative sankhyayein hoti hain."
-  },
-  {
-   "type": "p",
-   "text": "Negative sankhya aage - ka matlab hai ulti disha. Lift me -1 ka matlab hai ek manzil neeche."
-  },
-  {
-   "type": "p",
-   "text": "Do negative numbers me jo zero se door hai wo chhota hota hai: -7 < -3."
   },
   {
    "type": "numberline",
@@ -187,6 +351,68 @@
        "a": "-500; naya balance -200 rupaye."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "(-8) + (+3) kitna hoga?",
+       "a": "-5 (alag chinh; 8 - 3 = 5, chinh -)."
+      },
+      {
+       "q": "7 - (-5) kitna?",
+       "a": "12 (ghatav ulta jod: 7 + 5)."
+      },
+      {
+       "q": "Sankhya-rekha par kya -4 aur -1 ke beech me aata hai?",
+       "a": "-3 aur -2."
+      },
+      {
+       "q": "Ek purani bimaari me taapman -12 degree tha. Dawa se 7 degree badha - ab kitna?",
+       "a": "-12 + 7 = -5 degree C."
+      },
+      {
+       "q": "Kya 0 dhan hai ya rini?",
+       "a": "Dono nahi - 0 apne aap me ek sankhya hai, na dhan na rini."
+      },
+      {
+       "q": "Samundar ki satah se 40 m neeche aur 25 m upar - kul badlav kitna?",
+       "a": "(-40) + (+25) = -15 m (15 m neeche)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: zero ke aage",
+     "type": "extra",
+     "items": [
+      {
+       "q": "15 - 22 kitna hoga?",
+       "a": "-7."
+      },
+      {
+       "q": "(-9) + (-4) kitna?",
+       "a": "-13 (sama chinh - jod, chinh -)."
+      },
+      {
+       "q": "Ek goal-keeper ne 3 goal khaye aur 5 kiye - score ka farak?",
+       "a": "+5 aur -3 ka jod = +2."
+      },
+      {
+       "q": "Sankhya-rekha par -5 se 3 tak kitne kadam?",
+       "a": "8 kadam (-5 se 0 tak 5, phir 0 se 3 tak 3)."
+      },
+      {
+       "q": "Kya -100, -20 se bada hai?",
+       "a": "Nahi - -100 chhota hai kyunki wo 0 se bahut door hai."
+      },
+      {
+       "q": "+6 - (+9) + (+2) kitna?",
+       "a": "6 - 9 = -3; -3 + 2 = -1."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -196,5 +422,12 @@
    "title": "Yaad rakho",
    "text": "Negative sankhya ulti disha batati hai - zero se door = chhoti."
   }
- ]
+ ],
+ "deep_points": [
+  "Seetak (temperature) -5°C, jaamin par -20, ya karz (loan) -500 rupaye. Ye sab negative sankhyayein hain.",
+  "Number line par zero ke daayein positive aur baayein negative sankhyayein hoti hain.",
+  "Negative sankhya aage - ka matlab hai ulti disha. Lift me -1 ka matlab hai ek manzil neeche.",
+  "Do negative numbers me jo zero se door hai wo chhota hota hai: -7 < -3."
+ ],
+ "deepened": true
 }

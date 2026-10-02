@@ -35,8 +35,194 @@
    "text": "Ghera aur jagah - dono naapne ke tarike!"
   },
   {
+   "type": "h2",
+   "text": "1. Parimap (perimeter): chaaron taraf ka ghera",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Kisi aakar ke chaaron taraf ka ghera uski perimeter (parimap) kehlata hai."
+   "text": "Kisi bhi aakaar ke chaaron taraf ki seema (boundary) ki kul lambai ko parimap kehte hain. Jaise agar tum apne kamre ki deewar ke saath ek chakkar lagao, to tumne parimap jitni doori tay ki. Parimap ka maapak wahi hota hai jo lambai ka hota hai - cm, m ya km.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aayt (rectangle) me do lambai aur do chaudai hoti hain, isliye parimap = 2 x (lambai + chaudai). Varg (square) ki chaaron bhujaayein barabar hoti hain, isliye parimap = 4 x bhuja. Tribhuj (triangle) ka parimap = teenon bhujaon ka jod. Kisi bhi sam-bhuj (regular) aakaar ka parimap = ek bhuja ki lambai x bhujaon ki ginti.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakaar",
+    "Parimap ka sutra",
+    "Udaharan (lambai, chaudai)"
+   ],
+   "rows": [
+    [
+     "Varg (square)",
+     "4 x bhuja",
+     "Bhuja 5 cm -> 20 cm"
+    ],
+    [
+     "Aayt (rectangle)",
+     "2 x (l + b)",
+     "l = 8, b = 3 -> 22 cm"
+    ],
+    [
+     "Tribhuj (triangle)",
+     "a + b + c",
+     "3 + 4 + 5 -> 12 cm"
+    ],
+    [
+     "Sam-bhuj bhuj",
+     "bhuja x bhujaon ki ginti",
+     "Chhata (6 bhuja), 4 cm -> 24 cm"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kshetrafal (area): dhhaki hui jagah",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kshetrafal batata hai ki koi aakaar kitni jagah ghera hua hai (dhhak leta hai). Iska maapak varg ikayi me hota hai - varg centimetre (cm^2), varg metre (m^2). 1 cm^2 ka matlab ek 1 cm x 1 cm ka chhota square.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aayt ka kshetrafal = lambai x chaudai. Varg ka kshetrafal = bhuja x bhuja. Isliye 8 cm x 3 cm ka aayt 24 cm^2 jagah gherta hai, aur 5 cm wale varg ka kshetrafal 25 cm^2 hai. Chhote-tedhe (gair-niyamit) aakaar ka kshetrafal varg kaagaz (graph paper) par ginti se nikalte hain - poore varg gino, aadhe varg gino aur jod do.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Parimap aur kshetrafal ka rishta",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ye do alag cheezein hain, par rishta bada mazedaar hai: same parimap wale aakaaron ka kshetrafal alag-alag ho sakta hai. Jaise 12 cm lamba taar le kar 3 x 3 ka varg banao (parimap 12 cm, kshetrafal 9 cm^2) ya 5 x 1 ka aayt banao (parimap 12 cm, kshetrafal 5 cm^2). Varg me kshetrafal sabse zyada milta hai!",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Isi tarah same kshetrafal wale aakaaron ka parimap alag ho sakta hai. Isliye kisaan ko khet majbooti se gherna hai to parimap chahiye (taar), aur khet me beej bona hai to kshetrafal chahiye (kitni mitti dhakegi). Sawaal dhyan se padho: \"gherna/fence\" likha ho to parimap, \"dhakna/bichana\" likha ho to kshetrafal.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek aaytakar bagiche ki lambai 15 m aur chaudai 10 m hai. Iske chaaron taraf 2 baar taar lagana hai. Kitna taar chahiye? Aur bagiche ka kshetrafal kitna hai?",
+     ""
+    ],
+    [
+     "(1) Parimap = 2 x (15 + 10) = 2 x 25 = 50 m.",
+     ""
+    ],
+    [
+     "(2) 2 baar taar = 2 x 50 = 100 m taar chahiye.",
+     ""
+    ],
+    [
+     "(3) Kshetrafal = 15 x 10 = 150 m^2.",
+     ""
+    ],
+    [
+     "(4) Dhyan do: taar ka jawaab \"m\" me hai aur jagah ka jawaab \"m^2\" me - dono maapak alag hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek vargakar kamre ki bhuja 6 m hai. Uske farsh par 50 cm x 50 cm ki kitni tile lagegi?",
+     ""
+    ],
+    [
+     "(1) Farsh ka kshetrafal = 6 x 6 = 36 m^2.",
+     ""
+    ],
+    [
+     "(2) Ek tile ka kshetrafal = 0.5 x 0.5 = 0.25 m^2 (50 cm = 0.5 m).",
+     ""
+    ],
+    [
+     "(3) Tile = 36 / 0.25 = 144.",
+     ""
+    ],
+    [
+     "(4) Jaanch: 144 tile x 2 = 288 aadhe-square tile, jo 36 m^2 me 288 x 0.125 = 36 - sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Sabse aam galti: parimap aur kshetrafal me confuse ho jaana, ya maapak bhool jaana. Parimap ka jawaab cm/m me hota hai aur kshetrafal ka jawaab cm^2/m^2 me. Aur ek hi sawaal me cm aur m milana mat - pehle dono ko same maapak me lao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Ek hi parimap ke saare aakaaron me varg ka kshetrafal sabse zyada hota hai. Isliye dhaaga (ya taar) se badi se badi jagah gherni ho to varg banao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "5 cm bhuja wale varg ka parimap aur kshetrafal batao.   (Uttar: Parimap 20 cm, kshetrafal 25 cm^2.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Aayt ka kshetrafal nikalo: lambai 9 cm, chaudai 4 cm.   (Uttar: 9 x 4 = 36 cm^2.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Taar se aakaar banao",
+   "text": "Ek 24 cm ka dhaaga (ya moti taar) lo aur usse alag-alag aakaar banao - varg, lamba aayt, tribhuj jaisa. Har baar parimap same (24 cm) rahega, par kshetrafal badlega. Varg ka kshetrafal sabse zyada kyun hai - socho aur likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kisi aakar ke chaaron taraf ka ghera uski perimeter (parimap) kehlata hai.",
+    "Andar ghere hue sthaan ko area (kshetrafal) kehte hain.",
+    "Rectangle: perimeter = 2 x (lambai + chaurai), area = lambai x chaurai.",
+    "Square: perimeter = 4 x bhuja, area = bhuja x bhuja."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -53,18 +239,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Andar ghere hue sthaan ko area (kshetrafal) kehte hain."
-  },
-  {
-   "type": "p",
-   "text": "Rectangle: perimeter = 2 x (lambai + chaurai), area = lambai x chaurai."
-  },
-  {
-   "type": "p",
-   "text": "Square: perimeter = 4 x bhuja, area = bhuja x bhuja."
   },
   {
    "type": "table",
@@ -181,6 +355,64 @@
        "a": "Perimeter 50 m; 100 m taar; area 150 sq m."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aayt ka parimap ka sutra likho.",
+       "a": "Parimap = 2 x (lambai + chaudai)."
+      },
+      {
+       "q": "12 cm lambai aur 5 cm chaudai wale aayt ka kshetrafal nikalo.",
+       "a": "12 x 5 = 60 cm^2."
+      },
+      {
+       "q": "Ek varg ka parimap 36 cm hai - uski bhuja kitni hai?",
+       "a": "36 / 4 = 9 cm."
+      },
+      {
+       "q": "Khet me beej bona hai - parimap ya kshetrafal chahiye?",
+       "a": "Kshetrafal, kyunki poori jagah naapni hai."
+      },
+      {
+       "q": "1 m^2 me kitne cm^2 hote hain?",
+       "a": "10,000 cm^2 (1 m = 100 cm, isliye 100 x 100)."
+      },
+      {
+       "q": "20 m ka taar 4 m x 6 m ke aayt ke liye poora hai?",
+       "a": "Parimap = 2 x (4+6) = 20 m - theek exactly poora hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: naap aur gher",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek vargakar bagiche ki bhuja 9 m hai - taar 3 baar lagana hai, kitna taar chahiye?",
+       "a": "Parimap = 4 x 9 = 36 m; 3 baar = 108 m."
+      },
+      {
+       "q": "Aayt ka kshetrafal 48 cm^2 hai aur lambai 8 cm - chaudai kitni hai?",
+       "a": "48 / 8 = 6 cm."
+      },
+      {
+       "q": "Kya same kshetrafal wale aakaaron ka parimap same hota hai?",
+       "a": "Nahi - 4 x 6 aayt aur 24 x 1 aayt ka kshetrafal same (24) par parimap alag (20 cm aur 50 cm)."
+      },
+      {
+       "q": "Ek kamre ke farsh ki lambai 5 m aur chaudai 4 m - chaaron taraf jhaalar (skirting) ki lambai?",
+       "a": "Parimap = 2 x (5+4) = 18 m."
+      },
+      {
+       "q": "Varg ka kshetrafal 49 cm^2 hai - bhuja aur parimap nikalo.",
+       "a": "Bhuja = 7 cm (7 x 7 = 49); parimap = 4 x 7 = 28 cm."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -190,5 +422,12 @@
    "title": "Yaad rakho",
    "text": "Perimeter = ghere ki lambai, Area = andar ki jagah."
   }
- ]
+ ],
+ "deep_points": [
+  "Kisi aakar ke chaaron taraf ka ghera uski perimeter (parimap) kehlata hai.",
+  "Andar ghere hue sthaan ko area (kshetrafal) kehte hain.",
+  "Rectangle: perimeter = 2 x (lambai + chaurai), area = lambai x chaurai.",
+  "Square: perimeter = 4 x bhuja, area = bhuja x bhuja."
+ ],
+ "deepened": true
 }
