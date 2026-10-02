@@ -1095,11 +1095,12 @@ export const DoubtChatSystem: React.FC = () => {
           crawlers, invisible in the design. */}
       <h1 className="sr-only">Chat — messages, doubts and class groups</h1>
       {/* Sleek WhatsApp/Instagram Style Messenger Container.
-          Flush (no radius/border/shadow) on phones — a messenger there is the
-          whole screen, not a card floating in a page — and an inset card from
-          md: up. `min-h-0` is what lets the two inner scroll areas shrink
+          Flush everywhere: no radius, border or shadow on any screen size —
+          a messenger owns the whole content column (edge to edge against the
+          sidebar divider and the viewport bottom), it is not a card floating
+          in a page. `min-h-0` is what lets the two inner scroll areas shrink
           instead of pushing the composer off-screen. */}
-      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-slate-900 shadow-none md:grid md:grid-cols-12 md:grid-rows-1 md:rounded-3xl md:border md:border-slate-800/80 md:shadow-2xl">
+      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-slate-900 md:grid md:grid-cols-12 md:grid-rows-1">
         
         {/* ================= LEFT COLUMN: Chat List Sidebar ================= */}
         <div
