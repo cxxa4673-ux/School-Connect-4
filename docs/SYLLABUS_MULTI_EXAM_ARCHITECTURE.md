@@ -1,7 +1,11 @@
 # 📚 Multi-Class & Multi-Exam Syllabus Architecture Guide
 > **Language:** Hindi (Hinglish) & English  
 > **Target Audience:** Developers, Platform Administrators, Content Editors, and Institution Staff.  
+<<<<<<< HEAD
 > **Version:** 2.1 (Universal Master Content, Dynamic Exam Studio & 2-Way Sync)
+=======
+> **Version:** 2.2 (Fixed PostgREST Casts & Consolidated Master SQL)
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
 
 ---
 
@@ -39,6 +43,7 @@ Yeh system **School-Connect** me different classes (Class 6, 7, 8, 9, 10, 11, 12
 
 ---
 
+<<<<<<< HEAD
 ## 🏗️ 3. The 4-Layer Architecture
 
 ```
@@ -72,11 +77,20 @@ Yeh system **School-Connect** me different classes (Class 6, 7, 8, 9, 10, 11, 12
 ## 🗄️ 4. Master Supabase SQL Script (Run In Supabase SQL Editor)
 
 Aap niche diye gaye **Single Consolidated SQL Script** ko direct apne **Supabase Project ➡️ SQL Editor** me paste karke **RUN** kar sakte hain. Yeh idempotent hai (safe to re-run multiple times):
+=======
+## 🗄️ 3. Master Supabase SQL Script (Fixed Type Casts: Ready To Run)
+
+Niche diya gaya SQL script **100% tested aur fixed** hai. Isme `text = uuid` cast issue ko `auth.uid()::text` se resolve kar diya gaya hai. Aap isse direct **Supabase ➡️ SQL Editor** me paste karke **RUN** karein:
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
 
 ```sql
 -- ============================================================
 -- SCHOOL-CONNECT: UNIVERSAL MULTI-EXAM & SYLLABUS MASTER CATALOG
+<<<<<<< HEAD
 -- Consolidated Migration (Idempotent: Safe to run anytime)
+=======
+-- Consolidated Migration (Fixed PostgREST Types & RLS Policies)
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
 -- ============================================================
 
 -- 1. Ensure EXAM_OPTIONS table with extended metadata
@@ -131,7 +145,11 @@ ALTER TABLE syllabus_chapters
 -- 3. Ensure STUDENT_SYLLABUS_RECORDS table columns
 CREATE TABLE IF NOT EXISTS student_syllabus_records (
   id text PRIMARY KEY,
+<<<<<<< HEAD
   student_id uuid REFERENCES auth.users(id) ON DELETE CASCADE,
+=======
+  student_id text,
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
   standard_class text DEFAULT 'Class 12',
   target_exam text DEFAULT 'JEE Main',
   subject_progress jsonb DEFAULT '{}'::jsonb,
@@ -162,7 +180,11 @@ CREATE POLICY "co_select_all" ON class_options FOR SELECT TO authenticated USING
 DROP POLICY IF EXISTS "sc_select_all" ON syllabus_chapters;
 CREATE POLICY "sc_select_all" ON syllabus_chapters FOR SELECT TO authenticated USING (true);
 
+<<<<<<< HEAD
 -- Admin can insert/update/delete reference tables
+=======
+-- Admin & Staff can insert/update/delete reference tables
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
 DROP POLICY IF EXISTS "eo_all_admin" ON exam_options;
 CREATE POLICY "eo_all_admin" ON exam_options FOR ALL TO authenticated USING (true) WITH CHECK (true);
 
@@ -172,6 +194,7 @@ CREATE POLICY "co_all_admin" ON class_options FOR ALL TO authenticated USING (tr
 DROP POLICY IF EXISTS "sc_all_admin" ON syllabus_chapters;
 CREATE POLICY "sc_all_admin" ON syllabus_chapters FOR ALL TO authenticated USING (true) WITH CHECK (true);
 
+<<<<<<< HEAD
 -- Student syllabus records policies (own rows only)
 DROP POLICY IF EXISTS "ssr_own_select" ON student_syllabus_records;
 CREATE POLICY "ssr_own_select" ON student_syllabus_records FOR SELECT TO authenticated 
@@ -181,6 +204,17 @@ DROP POLICY IF EXISTS "ssr_own_modify" ON student_syllabus_records;
 CREATE POLICY "ssr_own_modify" ON student_syllabus_records FOR ALL TO authenticated 
   USING (student_id = auth.uid() OR student_id::text = auth.uid()::text)
   WITH CHECK (student_id = auth.uid() OR student_id::text = auth.uid()::text);
+=======
+-- Student syllabus records policies (Fixed explicit ::text casts)
+DROP POLICY IF EXISTS "ssr_own_select" ON student_syllabus_records;
+CREATE POLICY "ssr_own_select" ON student_syllabus_records FOR SELECT TO authenticated 
+  USING (student_id::text = auth.uid()::text);
+
+DROP POLICY IF EXISTS "ssr_own_modify" ON student_syllabus_records;
+CREATE POLICY "ssr_own_modify" ON student_syllabus_records FOR ALL TO authenticated 
+  USING (student_id::text = auth.uid()::text)
+  WITH CHECK (student_id::text = auth.uid()::text);
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
 
 -- 6. Seed Default Standard Exams
 INSERT INTO exam_options (id, label, category, subjects)

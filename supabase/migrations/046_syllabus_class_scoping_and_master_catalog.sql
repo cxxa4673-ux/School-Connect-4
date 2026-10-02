@@ -51,7 +51,11 @@ SET
   standard_class = COALESCE(NULLIF(p.standard_class, ''), 'Class 12'),
   target_exam = COALESCE(NULLIF(p.target_exam, ''), s.target_exam, 'JEE Main')
 FROM profiles p
+<<<<<<< HEAD
 WHERE s.student_id = p.id
+=======
+WHERE s.student_id::text = p.id::text
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
   AND (s.standard_class IS NULL OR s.standard_class = '');
 
 -- 5. Seed / Upsert Master Catalog Chapters for Class 11 and Class 12
@@ -61,43 +65,71 @@ VALUES
 (
   'ch_phy_optics', 'Physics', 'Ray Optics & Optical Instruments', 'Class 12', 'JEE Main', 8, true, true, 2,
   '[
+<<<<<<< HEAD
     {"id": "top_opt_1", "name": "Reflection & Spherical Mirrors", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium"},
     {"id": "top_opt_2", "name": "Refraction at Plane Surfaces & TIR", "completed": false, "difficulty": "Medium", "weightageLevel": "High"},
     {"id": "top_opt_3", "name": "Lens Maker Formula & Combination of Lenses", "completed": false, "difficulty": "Medium", "weightageLevel": "High"},
     {"id": "top_opt_4", "name": "Prism Dispersion & Angle of Minimum Deviation", "completed": false, "difficulty": "Medium", "weightageLevel": "High"},
     {"id": "top_opt_5", "name": "Compound Microscope & Astronomical Telescope", "completed": false, "difficulty": "Hard", "weightageLevel": "High"}
+=======
+    {"id": "top_opt_1", "name": "Reflection & Spherical Mirrors", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium", "syllabusStatus": "in"},
+    {"id": "top_opt_2", "name": "Refraction at Plane Surfaces & TIR", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_opt_3", "name": "Lens Maker Formula & Combination of Lenses", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_opt_4", "name": "Prism Dispersion & Angle of Minimum Deviation", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_opt_5", "name": "Compound Microscope & Astronomical Telescope", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"}
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
   ]'::jsonb
 ),
 (
   'ch_phy_electro', 'Physics', 'Electrostatics & Electric Potential', 'Class 12', 'JEE Main', 9, true, true, 3,
   '[
+<<<<<<< HEAD
     {"id": "top_ele_1", "name": "Coulomb Law & Superposition", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium"},
     {"id": "top_ele_2", "name": "Gauss Law Applications", "completed": false, "difficulty": "Hard", "weightageLevel": "High"},
     {"id": "top_ele_3", "name": "Electric Potential & Equipotential Surfaces", "completed": false, "difficulty": "Medium", "weightageLevel": "High"},
     {"id": "top_ele_4", "name": "Capacitance & Dielectric Insertion", "completed": false, "difficulty": "Hard", "weightageLevel": "High"}
+=======
+    {"id": "top_ele_1", "name": "Coulomb Law & Superposition", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium", "syllabusStatus": "in"},
+    {"id": "top_ele_2", "name": "Gauss Law Applications", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_ele_3", "name": "Electric Potential & Equipotential Surfaces", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_ele_4", "name": "Capacitance & Dielectric Insertion", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"}
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
   ]'::jsonb
 ),
 -- Physics Class 11
 (
   'ch_phy_thermo', 'Physics', 'Thermodynamics & KTG', 'Class 11', 'JEE Main', 7, true, true, 2,
   '[
+<<<<<<< HEAD
     {"id": "top_thm_1", "name": "First Law of Thermodynamics & Work in PV", "completed": false, "difficulty": "Medium", "weightageLevel": "High"},
     {"id": "top_thm_2", "name": "Adiabatic and Isothermal Processes", "completed": false, "difficulty": "Hard", "weightageLevel": "High"},
     {"id": "top_thm_3", "name": "Carnot Engine Efficiency & Second Law", "completed": false, "difficulty": "Medium", "weightageLevel": "High"}
+=======
+    {"id": "top_thm_1", "name": "First Law of Thermodynamics & Work in PV", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_thm_2", "name": "Adiabatic and Isothermal Processes", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_thm_3", "name": "Carnot Engine Efficiency & Second Law", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "reduced"}
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
   ]'::jsonb
 ),
 (
   'ch_phy_kinematics', 'Physics', 'Units, Dimensions & Kinematics', 'Class 11', 'JEE Main', 8, true, true, 2,
   '[
+<<<<<<< HEAD
     {"id": "top_kin_1", "name": "Dimensional Analysis & Error Propagation", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium"},
     {"id": "top_kin_2", "name": "Motion in a Straight Line & Graphs", "completed": false, "difficulty": "Medium", "weightageLevel": "High"},
     {"id": "top_kin_3", "name": "Projectile & Relative Motion in 2D", "completed": false, "difficulty": "Hard", "weightageLevel": "High"}
+=======
+    {"id": "top_kin_1", "name": "Dimensional Analysis & Error Propagation", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium", "syllabusStatus": "in"},
+    {"id": "top_kin_2", "name": "Motion in a Straight Line & Graphs", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_kin_3", "name": "Projectile & Relative Motion in 2D", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"}
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
   ]'::jsonb
 ),
 -- Chemistry Class 12
 (
   'ch_chem_organic_ald', 'Chemistry', 'Aldehydes, Ketones & Carboxylic Acids', 'Class 12', 'JEE Main', 8, true, true, 2,
   '[
+<<<<<<< HEAD
     {"id": "top_ald_1", "name": "Nomenclature & Preparation Methods", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium"},
     {"id": "top_ald_2", "name": "Nucleophilic Addition Reactions", "completed": false, "difficulty": "Medium", "weightageLevel": "High"},
     {"id": "top_ald_3", "name": "Aldol Condensation & Cannizzaro Reaction", "completed": false, "difficulty": "Hard", "weightageLevel": "High"},
@@ -120,10 +152,17 @@ VALUES
     {"id": "top_bnd_1", "name": "VSEPR Theory & Molecular Geometry", "completed": false, "difficulty": "Medium", "weightageLevel": "High"},
     {"id": "top_bnd_2", "name": "Hybridisation & Bond Order (MOT)", "completed": false, "difficulty": "Hard", "weightageLevel": "High"},
     {"id": "top_bnd_3", "name": "Hydrogen Bonding & Dipole Moment", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium"}
+=======
+    {"id": "top_ald_1", "name": "Nomenclature and Structure of Carbonyl Group", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium", "syllabusStatus": "in"},
+    {"id": "top_ald_2", "name": "Nucleophilic Addition Reactions Mechanism", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_ald_3", "name": "Aldol and Cannizzaro Named Reactions", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_ald_4", "name": "Carboxylic Acids Acidity & HVZ Reaction", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"}
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
   ]'::jsonb
 ),
 -- Mathematics Class 12
 (
+<<<<<<< HEAD
   'ch_math_integrals', 'Mathematics', 'Definite Integrals & Differential Equations', 'Class 12', 'JEE Main', 12, true, true, 3,
   '[
     {"id": "top_int_1", "name": "Fundamental Theorem of Calculus & Standard Forms", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium"},
@@ -147,12 +186,20 @@ VALUES
     {"id": "top_quad_1", "name": "Location of Roots & Common Roots", "completed": false, "difficulty": "Hard", "weightageLevel": "High"},
     {"id": "top_quad_2", "name": "Arithmetic & Geometric Progressions (AP/GP)", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium"},
     {"id": "top_quad_3", "name": "AM-GM Inequality & Telescoping Series", "completed": false, "difficulty": "Medium", "weightageLevel": "High"}
+=======
+  'ch_math_calculus_int', 'Mathematics', 'Definite Integrals & Area Under Curves', 'Class 12', 'JEE Main', 9, true, true, 3,
+  '[
+    {"id": "top_int_1", "name": "King & Queen Properties of Definite Integrals", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_int_2", "name": "Leibnitz Rule of Differentiation Under Integral", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_int_3", "name": "Area Bounded by Parabolas and Lines", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"}
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
   ]'::jsonb
 ),
 -- Biology Class 12
 (
   'ch_bio_genetics', 'Biology', 'Principles of Inheritance & Variation', 'Class 12', 'NEET UG', 10, true, true, 4,
   '[
+<<<<<<< HEAD
     {"id": "top_gen_1", "name": "Mendelian Inheritance & Monohybrid/Dihybrid Cross", "completed": false, "difficulty": "Easy", "weightageLevel": "High"},
     {"id": "top_gen_2", "name": "Linkage, Recombination & Chromosomal Theory", "completed": false, "difficulty": "Hard", "weightageLevel": "High"},
     {"id": "top_gen_3", "name": "Sex Determination & Genetic Disorders (Pedigree)", "completed": false, "difficulty": "Medium", "weightageLevel": "High"}
@@ -181,3 +228,19 @@ ON CONFLICT (id) DO UPDATE SET
 -- 6. Indexes for fast class & subject lookups
 CREATE INDEX IF NOT EXISTS idx_syllabus_chapters_class_subj ON syllabus_chapters (standard_class, subject);
 CREATE INDEX IF NOT EXISTS idx_student_syllabus_records_student_class ON student_syllabus_records (student_id, standard_class);
+=======
+    {"id": "top_gen_1", "name": "Mendelian Genetics & Monohybrid/Dihybrid Cross", "completed": false, "difficulty": "Easy", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_gen_2", "name": "Incomplete Dominance & Co-dominance (ABO Blood)", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_gen_3", "name": "Chromosomal Theory of Inheritance & Linkage", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_gen_4", "name": "Pedigree Analysis & Genetic Disorders (Sickle Cell, Thalassemia)", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"}
+  ]'::jsonb
+)
+ON CONFLICT (id) DO UPDATE SET
+  subject = EXCLUDED.subject,
+  name = EXCLUDED.name,
+  standard_class = EXCLUDED.standard_class,
+  target_exam = EXCLUDED.target_exam,
+  weightage_percent = EXCLUDED.weightage_percent,
+  is_high_yield = EXCLUDED.is_high_yield,
+  topics = EXCLUDED.topics;
+>>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
