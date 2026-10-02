@@ -15,8 +15,199 @@
    "text": "Sainikon ke liye ek geet jaisa patra!"
   },
   {
+   "type": "h2",
+   "text": "1. Kavita ka bhav",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "My dear soldiers, far away,"
+   "text": "Ye kavita ek chitthi jaisi hai jo sainikon ko likhi gayi hai - \"mere pyaare sainik\". Isme unki himmat, unki thand-baarish me khadi duty aur unke pyaar ki baat hai. Kavita unko kehti hai: tum humare rakshak ho, hum tumhare liye aabhari hain. Bhav hai - prem, samman aur shukriya.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhav",
+    "Kavita ki lines se matlab"
+   ],
+   "rows": [
+    [
+     "Pyaar",
+     "\"My dear soldiers\" - apnapan"
+    ],
+    [
+     "Samman",
+     "unka shauriya aur tyaag"
+    ],
+    [
+     "Duty",
+     "seema par khade rehna - din-raat"
+    ],
+    [
+     "Shukriya",
+     "humare sukoon ka karz"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "dear",
+     "priya - pyaare"
+    ],
+    [
+     "guardian",
+     "rakshak"
+    ],
+    [
+     "frontier",
+     "seema"
+    ],
+    [
+     "faithful",
+     "wafadar"
+    ],
+    [
+     "storm",
+     "toofan"
+    ],
+    [
+     "shelter",
+     "aashray - chhaya"
+    ],
+    [
+     "proud",
+     "garv"
+    ],
+    [
+     "duty",
+     "kartavya"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kavita ke rang",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kavita me do cheezein dhyan do: (1) address - wo sainikon ko seedha address karti hai (\"Dear soldiers\"), isse apnapan badhta hai; (2) repetition - kuch lines dobara likhi jaati hain jaise \"we salute you\". Poem likhne ke liye feeling, rhythm aur chhote vaakya kaam aate hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Sainikon ke liye 6 line ki apni kavita likho (ya chitthi), taaki unka samman dikhe.",
+     ""
+    ],
+    [
+     "(1) \"Dear soldiers, you stand so tall,\"",
+     ""
+    ],
+    [
+     "(2) \"In sun and rain, you guard us all.\"",
+     ""
+    ],
+    [
+     "(3) \"The hills are cold, the nights are long,\"",
+     ""
+    ],
+    [
+     "(4) \"But you stay strong - that is your song.\"",
+     ""
+    ],
+    [
+     "(5) \"We thank you for our peaceful day,\"",
+     ""
+    ],
+    [
+     "(6) \"We salute you, always, come what may.\"",
+     ""
+    ],
+    [
+     "(7) Ant me likho: aisi kavita bhav se likhi jaati hai, sirf shabdon se nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kavita ka matlab samajhne ke liye har line ko shabd-ba-shabd translate karna. Kavita ka \"mood\" aur \"message\" likhna zaroori hai - jaise prem, samman aur shukriya."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: kavita me panktiyon (lines) ka aakhir milta-julta hota hai - isse lay (rhythm) banti hai. Aakhir me rhyme - din/win, tall/all - yahi kavita ki khaas pehchaan hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kavita kinhe address karti hai?   (Uttar: Sainikon ko - \"My Dear Soldiers\".)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kavita ka mood kya hai?   (Uttar: Pyaar, samman aur shukrguzari.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chitthi sainik ko",
+   "text": "Ek sainik ko 8 line ki chitthi likho - unki mehnat ka shukriya, apni padhai ki khabar aur ek vaada. Ant me likho: chitthi me kaunse shabd dil se aaye.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "My dear soldiers, far away,",
+    "who guard the hills and hold the bay,",
+    "the wind is cold, the night is long,",
+    "yet you stand steady, brave and strong.",
+    "We sit at home and sleep in peace -",
+    "you bought that peace, you did not lease.",
+    "So here is what my heart will say:",
+    "thank you, soldier, every day."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -35,18 +226,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "who guard the hills and hold the bay,"
-  },
-  {
-   "type": "p",
-   "text": "the wind is cold, the night is long,"
-  },
-  {
-   "type": "p",
-   "text": "yet you stand steady, brave and strong."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +240,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "We sit at home and sleep in peace -"
-  },
-  {
-   "type": "p",
-   "text": "you bought that peace, you did not lease."
-  },
-  {
-   "type": "p",
-   "text": "So here is what my heart will say:"
-  },
-  {
-   "type": "p",
-   "text": "thank you, soldier, every day."
   },
   {
    "type": "bullets",
@@ -172,6 +335,68 @@
        "a": "Apne shabdon me likho: My dear soldiers, far away, who guard the hills and hold the bay,"
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kavita ka rachna (poet) kin bhaavnaon se bhari hai?",
+       "a": "Prem, samman aur shukriya se."
+      },
+      {
+       "q": "\"Guardian\" ka matlab kya hai?",
+       "a": "Rakshak - jo suraksha deta hai."
+      },
+      {
+       "q": "Frontier kya hota hai?",
+       "a": "Seema - desh ki hadd."
+      },
+      {
+       "q": "Sainik kis mausam me duty karte hain?",
+       "a": "Har mausam me - dhoop, barish, barf, toofan."
+      },
+      {
+       "q": "Hum unke liye kya kar sakte hain?",
+       "a": "Samman, shukriya, yaad aur madad."
+      },
+      {
+       "q": "Poem me rhyme ka kya kaam hai?",
+       "a": "Lay aur mithaas - padhne me aasan-sundar banata hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur grammar - bhasha ke rang",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"We salute you\" - pronoun kaunse?",
+       "a": "We (first person), you (second person)."
+      },
+      {
+       "q": "\"Dear\" ka use letter me kahan?",
+       "a": "Salutation me - Dear Sir/Madam."
+      },
+      {
+       "q": "Do opposite words likho.",
+       "a": "Brave/coward, strong/weak."
+      },
+      {
+       "q": "\"Faithful\" ka synonym?",
+       "a": "Loyal."
+      },
+      {
+       "q": "Ek vaakya \"proud of\" se banao.",
+       "a": "We are proud of our soldiers."
+      },
+      {
+       "q": "Kavita ka title kaisa hai - line se ya bhaav se?",
+       "a": "Bhaav se - apnapan dikhata hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -181,5 +406,17 @@
    "title": "Yaad rakho",
    "text": "Jin raksha karte hain unhe dhanyavaad bolo."
   }
- ]
+ ],
+ "deep_points": [
+  "My dear soldiers, far away,",
+  "who guard the hills and hold the bay,",
+  "the wind is cold, the night is long,",
+  "yet you stand steady, brave and strong.",
+  "We sit at home and sleep in peace -",
+  "you bought that peace, you did not lease.",
+  "So here is what my heart will say:",
+  "thank you, soldier, every day."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

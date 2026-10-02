@@ -15,6 +15,191 @@
    "text": "Ek aadmi jo har baat me hasi dhoondh leta tha!"
   },
   {
+   "type": "h2",
+   "text": "1. Paath ka saar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ye ek aise aadmi ki kahani hai jo duniya ko hasi ke chashme se dekhta hai. Chhoti-chhoti baaton me bhi wo kuch aisa dhoondh leta hai jis par muskuraya ja sake. Uska humour kisi ka mazak nahi udata - wo apni hi baaton par hansta hai. Isi liye log usse pyaar karte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Paath ke hisse",
+    "Kya dikhate hain"
+   ],
+   "rows": [
+    [
+     "Uska subah uthte hi hasna",
+     "khushmizaji apni aadat"
+    ],
+    [
+     "Uska galat khaana banana",
+     "galti par khud hasna"
+    ],
+    [
+     "Doston ka uske ghar aana",
+     "uska samaj - log usse pasand karte hain"
+    ],
+    [
+     "Ant me uska message",
+     "hasi se zindagi asaan ban jati hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "funny",
+     "mazedar, hasane wala"
+    ],
+    [
+     "humour",
+     "hasi-mazaak"
+    ],
+    [
+     "laugh",
+     "hasna"
+    ],
+    [
+     "joke",
+     "chutkula"
+    ],
+    [
+     "cheerful",
+     "khushmizaj"
+    ],
+    [
+     "serious",
+     "sanjeeda"
+    ],
+    [
+     "trick",
+     "shararat"
+    ],
+    [
+     "amused",
+     "khush, maza aaya"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Humour kisne kaise banoi?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Humour ke do tarike hote hain: (1) shabd ka khel (pun, ulta seedha jawab) aur (2) harkat/situations (uska girna, samaan ulta rakhna). Is paath ka funny man dono use karta hai. Par zikr rakho: achhe humour me kisi ka dil nahi dukhta - \"funny at no one's cost\".",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Funny man ka humour \"achha humour\" kyun kehalta hai?",
+     ""
+    ],
+    [
+     "(1) Wo kisi ka mazak nahi udata - apne aap par hansta hai.",
+     ""
+    ],
+    [
+     "(2) Uski baatein sabko hilaati hain, kisi ko neecha nahi dikhati.",
+     ""
+    ],
+    [
+     "(3) Mushkil me bhi wo halaki-phulaki baat se shaant karta hai.",
+     ""
+    ],
+    [
+     "(4) Isi liye log usse pyaar karte hain.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: achha humour dosto ko jodta hai, todta nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kisi ke kapde, rang, ya bolne ke tarike ka mazak banana - wo humour nahi, \"bullying\" hai. Is paath me Sikhaya gaya hai ki hasna apne aap par, taaki sab khush rahein."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Laughter is the best medicine\" - hasi stress kam karti hai aur dil ko aaram deti hai. Doctor bhi kehte hain khush rehne wale jaldi theek hote hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Funny man kisi ka mazak kyun nahi udata?   (Uttar: Kyunki achha humour kisi ka dil nahi dukhata.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Humour ka ek fayda likho.   (Uttar: Stress kam hota hai aur log khush rehte hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chhota chutkula",
+   "text": "Apne school ki ek mazedar ghatna 5 line me likho - bina kisi ka naam liye. Ant me likho: is ghatna me kaunsi baat hasi laayi.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "In a village lived Hari, a funny man. He laughed at small things - a duck walking, a donkey braying, a child learning to whistle.",
+    "When the flour spilled, he said, \"Today the floor is eating like a king!\"",
+    "When rain spoiled his clothes, he said, \"The sky has washed them for free!\"",
+    "Some people got angry with his jokes. But when the village had troubles, Hari's laughter made everyone brave.",
+    "During the flood, he carried children on his back and kept a funny story going all the way to the hill.",
+    "The headman said, \"Laughter is also a big help.\""
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +216,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "In a village lived Hari, a funny man. He laughed at small things - a duck walking, a donkey braying, a child learning to whistle."
-  },
-  {
-   "type": "p",
-   "text": "When the flour spilled, he said, \"Today the floor is eating like a king!\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +230,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "When rain spoiled his clothes, he said, \"The sky has washed them for free!\""
-  },
-  {
-   "type": "p",
-   "text": "Some people got angry with his jokes. But when the village had troubles, Hari's laughter made everyone brave."
-  },
-  {
-   "type": "p",
-   "text": "During the flood, he carried children on his back and kept a funny story going all the way to the hill."
-  },
-  {
-   "type": "p",
-   "text": "The headman said, \"Laughter is also a big help.\""
   },
   {
    "type": "qbox",
@@ -155,6 +316,68 @@
        "a": "Apne shabdon me likho: In a village lived Hari, a funny man. He laughed at small things - a duck walking, a donkey braying, a child learning to whistle. When the flour spilled, he said, \"Today the floor is eating like a king!\""
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Funny man ki sabse badi khaas baat kya thi?",
+       "a": "Wo har baat me hasi dhoondh leta tha."
+      },
+      {
+       "q": "Humour kise kehte hain?",
+       "a": "Hasi-mazaak karne ka tarika."
+      },
+      {
+       "q": "Cheerful ka matlab kya hai?",
+       "a": "Khushmizaj - hamesha khush rehne wala."
+      },
+      {
+       "q": "Use kaunsi cheezein hasaati hain?",
+       "a": "Apni galtiyan aur roj ki chhoti-moti ghatnayein."
+      },
+      {
+       "q": "Log usse pyaar kyun karte hain?",
+       "a": "Kyunki wo sabko khush rakhta hai aur kisi ka dil nahi dukhata."
+      },
+      {
+       "q": "Serious aur funny me farak likho.",
+       "a": "Serious me sanjeeda rehte hain; funny me hasi-mazaak."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur grammar - bhasha ke rang",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"He laughed loudly\" me adverb kaunsa?",
+       "a": "Loudly - kaise hansa, wahi batata hai."
+      },
+      {
+       "q": "\"Funny\" ka noun banao.",
+       "a": "Fun."
+      },
+      {
+       "q": "\"Amuse\" ka past tense?",
+       "a": "Amused."
+      },
+      {
+       "q": "Ek mazedar sawaal banao \"why\" se.",
+       "a": "Jaise: \"Why did the man run?\" "
+      },
+      {
+       "q": "Humour ke do prakar likho.",
+       "a": "Shabdon ka khel (pun) aur harkat (situation)."
+      },
+      {
+       "q": "\"Cheerful\" ka opposite likho.",
+       "a": "Sad / gloomy."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -164,5 +387,15 @@
    "title": "Yaad rakho",
    "text": "Hansi dil ki dawa hai - use baantte raho."
   }
- ]
+ ],
+ "deep_points": [
+  "In a village lived Hari, a funny man. He laughed at small things - a duck walking, a donkey braying, a child learning to whistle.",
+  "When the flour spilled, he said, \"Today the floor is eating like a king!\"",
+  "When rain spoiled his clothes, he said, \"The sky has washed them for free!\"",
+  "Some people got angry with his jokes. But when the village had troubles, Hari's laughter made everyone brave.",
+  "During the flood, he carried children on his back and kept a funny story going all the way to the hill.",
+  "The headman said, \"Laughter is also a big help.\""
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

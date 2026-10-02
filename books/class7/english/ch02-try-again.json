@@ -15,28 +15,193 @@
    "text": "Girne se bura kuch nahi - na uthna hi sabse bura hai!"
   },
   {
-   "type": "p",
-   "text": "If at first you do not win,"
+   "type": "h2",
+   "text": "1. Kavita ka bhav",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "take a breath and try again."
+   "text": "\"Try Again\" ek chhoti si kavita hai jo himmat deti hai: agar pehli baar me kaam nahi bana to haar nahi maanni - dobara koshish karni hai. Kavita kehti hai ki asli haar girna nahi, gir kar uth kar na uthna hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Line (bhav)",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Try again",
+     "phir koshish karo"
+    ],
+    [
+     "If at first you don't succeed",
+     "pehli koshish me na bane to"
+    ],
+    [
+     "Persevere",
+     "lagatar mehnat karte raho"
+    ],
+    [
+     "You will conquer",
+     "tum jeet jaoge"
+    ],
+    [
+     "Patience and courage",
+     "sabr aur himmat"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "try",
+     "koshish karna"
+    ],
+    [
+     "succeed",
+     "kaamyaab hona"
+    ],
+    [
+     "persevere",
+     "lagatar mehnat karna"
+    ],
+    [
+     "conquer",
+     "jeetna"
+    ],
+    [
+     "patience",
+     "sabr, dhairya"
+    ],
+    [
+     "courage",
+     "himmat"
+    ],
+    [
+     "defeat",
+     "haar"
+    ],
+    [
+     "steady",
+     "tikau, thirak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Ram kya sikhata hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Every fall is not a wall,"
+   "text": "Kavita ka \"ram\" se matlab zabardasti kaam karna nahi - matlab \"thokar khane par rukna nahi\". Jaise cricket me batsman baar-baar gend chookta hai, par practice se hi sixer maarta hai. Isi tarah padhai me pehla attempt galat hona normal hai - dobara likho, dobara koshish karo.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "every stumble not a fall."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Try again\" ka sandesh apne jeevan ke ek udaharan se samjhao.",
+     ""
+    ],
+    [
+     "(1) Udaharan: pehla maths sawaal galat aa gaya.",
+     ""
+    ],
+    [
+     "(2) Main udaas hua, par koshish nahi chhodi - rule dobara padha.",
+     ""
+    ],
+    [
+     "(3) Doosri baar phir bhi galat, teesri baar sahi aaya.",
+     ""
+    ],
+    [
+     "(4) Isi ko \"try again\" kehte hain - thoda-thoda sudhaar kar.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: koshish karne walon ka hi jeet hoti hai.",
+     ""
+    ]
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Little steps will take you far,"
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"persevere\" ko \"zor-zabardasti ek hi tarika dohrana\" samajhna. Asal me thodi soch-sudhaar ke saath dobara koshish karni hai - warna wahi galti dohrayi jaati hai."
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "keep on trying - that is how you are."
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: kavita ki riming aur rhythm (lay) sunne me maza deti hai. Kavita ko zor se padho - jahan rukna hai wahan ruko (punctuation)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kavita ka mukhya sandesh ek line me likho.   (Uttar: Na milne par bhi koshish chhodo mat - try again.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Persevere\" ka matlab kya hai?   (Uttar: Lagatar mehnat karte rehna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri try-again diary",
+   "text": "Ek hafta tak roz ek cheez likho jo pehle nahi hui par tumne dobara koshish ki - aur uska natija. Ant me likho: kaunsi koshish sabse mushkil thi.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "If at first you do not win,",
+    "take a breath and try again.",
+    "Every fall is not a wall,",
+    "every stumble not a fall.",
+    "Little steps will take you far,",
+    "keep on trying - that is how you are."
+   ],
+   "deep": true
   },
   {
    "type": "bullets",
@@ -132,6 +297,68 @@
        "a": "Apne shabdon me likho: If at first you do not win, take a breath and try again."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Succeed ka matlab kya hai?",
+       "a": "Kaamyaab hona."
+      },
+      {
+       "q": "Courage ka matlab kya hai?",
+       "a": "Himmat - dar ke bawajood aage badhna."
+      },
+      {
+       "q": "Kavita ka sandesh kis umar ke liye kaam ka hai?",
+       "a": "Sab ke liye, khaas kar students ke liye - practice aur mehnat."
+      },
+      {
+       "q": "Haar kis waqt milti hai (kavita ke hisaab se)?",
+       "a": "Jab hum koshish chhod dete hain."
+      },
+      {
+       "q": "\"Steady\" ka matlab kya hai?",
+       "a": "Tikau/thirak - bina jaldi badle."
+      },
+      {
+       "q": "Do words banao jo himmat dikhate hain.",
+       "a": "Courage, brave (ya steady, persist)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur grammar - bhasha ke rang",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"I will try again\" - kaunsi kaal?",
+       "a": "Future tense (bhavishyat kaal)."
+      },
+      {
+       "q": "\"She tried hard\" - kaunsi kaal?",
+       "a": "Past tense."
+      },
+      {
+       "q": "Kavita me \"will\" ka kya kaam hai?",
+       "a": "Bharosa dikhata hai - aage ka vaada."
+      },
+      {
+       "q": "\"Conquer\" ka synonym likho.",
+       "a": "Win / overcome."
+      },
+      {
+       "q": "\"Don't give up\" kaisa vaakya hai?",
+       "a": "Aadesh (imperative) - rok ka."
+      },
+      {
+       "q": "Apna ek \"try again\" vaakya likho.",
+       "a": "Jaise: \"Main phir se koshish karunga.\" "
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -141,5 +368,15 @@
    "title": "Yaad rakho",
    "text": "Koshish karna band karna hi asli haar hai."
   }
- ]
+ ],
+ "deep_points": [
+  "If at first you do not win,",
+  "take a breath and try again.",
+  "Every fall is not a wall,",
+  "every stumble not a fall.",
+  "Little steps will take you far,",
+  "keep on trying - that is how you are."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

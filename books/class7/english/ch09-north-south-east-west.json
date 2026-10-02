@@ -15,6 +15,200 @@
    "text": "Disha ka pushp - jahan bhi jaao, raasta dhoondhna seekho!"
   },
   {
+   "type": "h2",
+   "text": "1. Paath ka saar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ye paath dishaon ki kahani hai - North, South, East aur West. Hum compass, suraj aur sitaaron se disha pata karte hain. Paath me bataya jaata hai ki bhatakna bhi ek seekh hai: sahi raasta dhoondhne ke liye disha aur nishaan (landmarks) kaam aate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Disha",
+    "Suraj se kaise pata karein"
+   ],
+   "rows": [
+    [
+     "East (purva)",
+     "subah suraj uthta hai - yahin"
+    ],
+    [
+     "West (paschim)",
+     "shaam suraj doobta hai - yahin"
+    ],
+    [
+     "North (uttar)",
+     "suraj ke samay baayin taraf - compass se"
+    ],
+    [
+     "South (dakshin)",
+     "dopahar suraj ki disha - ya compass se"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "direction",
+     "disha"
+    ],
+    [
+     "compass",
+     "disha-suchak yantra"
+    ],
+    [
+     "landmark",
+     "pehchaan ka nishaan - jaise mandir, school"
+    ],
+    [
+     "north",
+     "uttar"
+    ],
+    [
+     "south",
+     "dakshin"
+    ],
+    [
+     "east",
+     "purva"
+    ],
+    [
+     "west",
+     "paschim"
+    ],
+    [
+     "map",
+     "naksha"
+    ],
+    [
+     "guide",
+     "raasta dikhane wala"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Disha aur raasta dhoondhna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghoomne me madad karte hain: (1) compass - jiska needle hamesha North dikhata hai; (2) map - kaagaz par jagah ka chitra; (3) landmark - mandir, pul, school jaisa nishaan; (4) stars - raat me Dhruv tara (Pole Star) North batata hai. Aaj mobile ke maps bhi yahi kaam karte hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek naye sheher me tum bhatak gaye ho. Raasta dhoondhne ke 5 kadam likho.",
+     ""
+    ],
+    [
+     "(1) Ruk kar shaant ho jaao - ghabrahat me galti hoti hai.",
+     ""
+    ],
+    [
+     "(2) Mobile ka map ya compass dekho.",
+     ""
+    ],
+    [
+     "(3) Kisi dukaan/choolhe wale se poocho - koi landmark ka naam batao.",
+     ""
+    ],
+    [
+     "(4) Sunne aur confirm karo: \"Ye disha sahi hai?\"",
+     ""
+    ],
+    [
+     "(5) Aage chalte-chalte nishaan yaad rakho - taaki wapas aa sako.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: bhatakna seekh hai - agli baar dhyan rakhenge.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bina sunne kisi ke bheje hue raaste par chal dena. Hamesha do jagah se confirm karo aur apni sunne ka istemal karo - khaas kar akela ho to."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Hindi me \"NEEP\" - North-East, East-Purva... aasan tarika: \"Never Eat Soggy Wafers\" (clockwise: North, East, South, West). Isse chaaron dishaen yaad rehti hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Suraj kis disha me ugta hai?   (Uttar: Purva (East) me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Compass kis disha me point karta hai?   (Uttar: North (uttar) me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri disha",
+   "text": "Apne ghar me khade ho kar likho: khola/khidki kis disha me hai, rasoi kis taraf, aur school ka darwaza kis disha me. Compass ya suraj se check karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Disha ke 4 mukhya kon hote hain: uttar, dakshin, purva (east) aur pashchim (west).",
+    "Subah sooraj purva se nikalta hai aur shaam ko pashchim me dhalta hai - isse disha pata chalti hai.",
+    "Naksha par uttar upar hota hai. Compass ki sui hamesha uttar dikhati hai.",
+    "Nakshatra (stars) se bhi raasta milta hai - Dhruv tara hamesha uttar me hota hai.",
+    "Purane safar - vyapari, tirth-yatri aur khagol-vid - disha aur taaron ki madad se chalte the.",
+    "Aaj GPS aur mobile ke nakshe aasan hain, par disha samajhna ab bhi zaroori hai.",
+    "Sherni, chidiya aur machhli bhi disha aur choombbakiy dharti ka istemaal karte hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +229,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Disha ke 4 mukhya kon hote hain: uttar, dakshin, purva (east) aur pashchim (west)."
-  },
-  {
-   "type": "p",
-   "text": "Subah sooraj purva se nikalta hai aur shaam ko pashchim me dhalta hai - isse disha pata chalti hai."
-  },
-  {
-   "type": "p",
-   "text": "Naksha par uttar upar hota hai. Compass ki sui hamesha uttar dikhati hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +243,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Nakshatra (stars) se bhi raasta milta hai - Dhruv tara hamesha uttar me hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Purane safar - vyapari, tirth-yatri aur khagol-vid - disha aur taaron ki madad se chalte the."
-  },
-  {
-   "type": "p",
-   "text": "Aaj GPS aur mobile ke nakshe aasan hain, par disha samajhna ab bhi zaroori hai."
-  },
-  {
-   "type": "p",
-   "text": "Sherni, chidiya aur machhli bhi disha aur choombbakiy dharti ka istemaal karte hain."
   },
   {
    "type": "table",
@@ -198,6 +364,68 @@
        "a": "Apne shabdon me likho: Disha ke 4 mukhya kon hote hain: uttar, dakshin, purva (east) aur pashchim (west). Subah sooraj purva se nikalta hai aur shaam ko pashchim me dhalta hai - isse disha pata chalti hai."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Disha kaise pata karte hain?",
+       "a": "Compass, suraj, stars aur landmarks se."
+      },
+      {
+       "q": "Pole star kis disha me hota hai?",
+       "a": "North (uttar) me."
+      },
+      {
+       "q": "Landmark ka matlab kya hai?",
+       "a": "Pehchaan ka nishaan - jaise mandir, pul ya school."
+      },
+      {
+       "q": "Suraj dhalta kahan hai?",
+       "a": "Paschim (West) me."
+      },
+      {
+       "q": "Map kya dikhata hai?",
+       "a": "Jagah ka chhota chitra - disha aur raaste ke saath."
+      },
+      {
+       "q": "Bhatakne par sabse pehla kaam kya?",
+       "a": "Shaant hona aur madad maangna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur grammar - bhasha ke rang",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Capital letters kahan lagte hain?",
+       "a": "Dishaon ke naam par - North, South."
+      },
+      {
+       "q": "\"I went north\" - kaunsi kaal?",
+       "a": "Past tense."
+      },
+      {
+       "q": "Preposition: \"The school is ___ the north of the city.\"",
+       "a": "in."
+      },
+      {
+       "q": "Ek vaakya banao \"east of\" se.",
+       "a": "The temple is east of the market."
+      },
+      {
+       "q": "North ka opposite?",
+       "a": "South."
+      },
+      {
+       "q": "\"Guide\" ka verb form banao.",
+       "a": "To guide - raasta dikhana."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -207,5 +435,16 @@
    "title": "Yaad rakho",
    "text": "Disha pata ho to raasta kabhi nahi khota."
   }
- ]
+ ],
+ "deep_points": [
+  "Disha ke 4 mukhya kon hote hain: uttar, dakshin, purva (east) aur pashchim (west).",
+  "Subah sooraj purva se nikalta hai aur shaam ko pashchim me dhalta hai - isse disha pata chalti hai.",
+  "Naksha par uttar upar hota hai. Compass ki sui hamesha uttar dikhati hai.",
+  "Nakshatra (stars) se bhi raasta milta hai - Dhruv tara hamesha uttar me hota hai.",
+  "Purane safar - vyapari, tirth-yatri aur khagol-vid - disha aur taaron ki madad se chalte the.",
+  "Aaj GPS aur mobile ke nakshe aasan hain, par disha samajhna ab bhi zaroori hai.",
+  "Sherni, chidiya aur machhli bhi disha aur choombbakiy dharti ka istemaal karte hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

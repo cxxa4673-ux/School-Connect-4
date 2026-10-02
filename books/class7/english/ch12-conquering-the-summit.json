@@ -15,6 +15,197 @@
    "text": "Pahad ki choti par - mehnat, tapasya aur team spirit!"
   },
   {
+   "type": "h2",
+   "text": "1. Paath ka saar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ye ek pahad par chadhne (mountaineering) ki kahani hai. Patra pahad ki choti tak pahunchne ke liye nikalte hain - raaste me barf, thand, girne ka khatra, thakan - par team mil kar choti tak pahunchti hai. Sandesh: badi manzil chhote-chhote kadam, taiyari aur saath se milti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kadam",
+    "Mushkil",
+    "Samadhan"
+   ],
+   "rows": [
+    [
+     "Base camp",
+     "taiyari ka samay",
+     "saaman check, training"
+    ],
+    [
+     "Chadhna",
+     "thand-baraf, kam oxygen",
+     "dhire-aage, ruk-ruk kar"
+    ],
+    [
+     "Rukna",
+     "thakan",
+     "aaram, paani, energy"
+    ],
+    [
+     "Choti (summit)",
+     "aakhri majbooti",
+     "team spirit aur himmat"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "summit",
+     "pahad ki choti/shikhar"
+    ],
+    [
+     "mountaineer",
+     "pahad chadhne wala"
+    ],
+    [
+     "courage",
+     "himmat"
+    ],
+    [
+     "rope",
+     "rassi - suraksha ke liye"
+    ],
+    [
+     "camp",
+     "padav"
+    ],
+    [
+     "determination",
+     "sankalp - mann me pakka irada"
+    ],
+    [
+     "team spirit",
+     "mil kar kaam karne ki bhavna"
+    ],
+    [
+     "achievement",
+     "kaamyaabi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Mountaineering ki zaroori baatein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pahad chadhne ke liye: (1) achhi training aur tandurusti, (2) sahi saaman - jacket, joota, rassi, torch, oxygen, (3) group/guide ke saath rehna, (4) mausam dekhkar chalna, (5) safar ke niyam maan-na. Yahan \"jaldi kaam\" khatarnak hota hai - ruk-ruk kar aage badhna seekh hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Pahad chadhne me \"team spirit\" kyun zaroori hai?",
+     ""
+    ],
+    [
+     "(1) Ek aadmi khola hua barf ya gehri daraar dekh nahi sakta - group me nishaan lagate hain.",
+     ""
+    ],
+    [
+     "(2) Ek saathi thak jaye to doosre uski rassi aur saaman le lete hain.",
+     ""
+    ],
+    [
+     "(3) Mushkil me ek doosre ko himmat dete hain.",
+     ""
+    ],
+    [
+     "(4) Koi akela rah jaye to khatra badh jaata hai.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: isliye sab milkars jabhi choti tak pahunchte hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"Summit\" ko koi aasan kaam samajhna. Aise paath me mehnat, taiyari aur team work ka zikr zaroor chahiye - sirf \"wo choti par pahunch gaye\" likhna adhoora hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: duniya ki sabse oonchi choti Mount Everest (8848.86 m) hai - usse pehle Tenzing Norgay aur Edmund Hillary ne 29 May 1953 ko phata. Indian mountaineer Bachendri Pal pehli Bharatiya mahila thi jinhone Everest phata (1984)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Summit ka matlab kya hai?   (Uttar: Pahad ka sabse ooncha hissa - choti.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mountaineering me sabse zaroori kya hai?   (Uttar: Taiyari, sahi saaman aur team spirit.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Choti ka plan",
+   "text": "Maan lo tumhe ek chhoti pahadi (2000 m) chadhni hai. 8 line me plan likho: saaman ki list (5 cheezein), team me kitne log, khaana-paani, aur rukne ke niyam.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Tenzing Norgay was born in a mountain village near Everest. He carried loads for climbers as a boy.",
+    "He trained for years - climbing, carrying, and learning to read the mountain's weather.",
+    "In 1953, he and Edmund Hillary set out with a big team. They climbed slowly, step by step, taking turns.",
+    "Near the top, the snow was deep and the wind was cruel. They shared oxygen and kept each other going.",
+    "On 29 May 1953 they reached the summit - the highest point on Earth.",
+    "Tenzing said, \"We climbed together. The mountain taught us patience.\"",
+    "Later he started a mountaineering institute so that young Indians could learn climbing."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,18 +222,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Tenzing Norgay was born in a mountain village near Everest. He carried loads for climbers as a boy."
-  },
-  {
-   "type": "p",
-   "text": "He trained for years - climbing, carrying, and learning to read the mountain's weather."
-  },
-  {
-   "type": "p",
-   "text": "In 1953, he and Edmund Hillary set out with a big team. They climbed slowly, step by step, taking turns."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +236,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Near the top, the snow was deep and the wind was cruel. They shared oxygen and kept each other going."
-  },
-  {
-   "type": "p",
-   "text": "On 29 May 1953 they reached the summit - the highest point on Earth."
-  },
-  {
-   "type": "p",
-   "text": "Tenzing said, \"We climbed together. The mountain taught us patience.\""
-  },
-  {
-   "type": "p",
-   "text": "Later he started a mountaineering institute so that young Indians could learn climbing."
   },
   {
    "type": "qbox",
@@ -159,6 +322,68 @@
        "a": "Apne shabdon me likho: Tenzing Norgay was born in a mountain village near Everest. He carried loads for climbers as a boy. He trained for years - climbing, carrying, and learning to read the mountain's weather."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mountaineer kaun hota hai?",
+       "a": "Pahad chadhne wala - trained aur sahasi."
+      },
+      {
+       "q": "Chadhne me kya-kya mushkil aati hai?",
+       "a": "Thand, barf, km oxygen, thakan aur girne ka khatra."
+      },
+      {
+       "q": "Determination ka matlab kya hai?",
+       "a": "Sankalp - mann me pakka irada."
+      },
+      {
+       "q": "Team spirit kaise madad karti hai?",
+       "a": "Saaman baantna, himmat dena aur suraksha."
+      },
+      {
+       "q": "Base camp kya hota hai?",
+       "a": "Pahad ke neeche wala padav jahan taiyari hoti hai."
+      },
+      {
+       "q": "Achievement ka matlab kya hai?",
+       "a": "Badi kaamyaabi - mehnat ka phal."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur grammar - bhasha ke rang",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"They climbed the mountain\" - kaunsi kaal?",
+       "a": "Past tense."
+      },
+      {
+       "q": "\"Higher\" kis shabd ka form hai?",
+       "a": "High ka comparative."
+      },
+      {
+       "q": "Ek vaakya \"because\" ke saath banao.",
+       "a": "We rested because we were tired."
+      },
+      {
+       "q": "Adjectives of feeling likho (do).",
+       "a": "Brave, proud."
+      },
+      {
+       "q": "\"Achieve\" ka noun?",
+       "a": "Achievement."
+      },
+      {
+       "q": "Ek \"must\" wala suraksha vaakya likho.",
+       "a": "We must carry our rope and torch."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -168,5 +393,16 @@
    "title": "Yaad rakho",
    "text": "Badi choti bade kadam nahi, lagatar kadam maangti hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Tenzing Norgay was born in a mountain village near Everest. He carried loads for climbers as a boy.",
+  "He trained for years - climbing, carrying, and learning to read the mountain's weather.",
+  "In 1953, he and Edmund Hillary set out with a big team. They climbed slowly, step by step, taking turns.",
+  "Near the top, the snow was deep and the wind was cruel. They shared oxygen and kept each other going.",
+  "On 29 May 1953 they reached the summit - the highest point on Earth.",
+  "Tenzing said, \"We climbed together. The mountain taught us patience.\"",
+  "Later he started a mountaineering institute so that young Indians could learn climbing."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

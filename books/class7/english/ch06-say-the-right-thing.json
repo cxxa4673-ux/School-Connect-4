@@ -15,6 +15,196 @@
    "text": "Sahi waqt par sahi baat - ye bhi ek hunar hai!"
   },
   {
+   "type": "h2",
+   "text": "1. Paath ka saar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ye paath batata hai ki \"kya kehna\" se zyada zaroori hai \"kab aur kaise kehna\". Sahi waqt par sahi shabd bade jhagde bacha dete hain, aur galat waqt par sahi baat bhi bura asar karti hai. Kahani ke patra chhoti-chhoti ghatnaon se seekhte hain ki vinamrta (politeness) aur saaf baat-cheet dono zaroori hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Galat baat",
+    "Sahi baat"
+   ],
+   "rows": [
+    [
+     "Kisi ne galti ki",
+     "\"Tumse kabhi nahi hota!\"",
+     "\"Aage se dhyan rakhna, ho jaata hai.\""
+    ],
+    [
+     "Dost udaas hai",
+     "\"Chhodo, kya bigda hai!\"",
+     "\"Batao kya hua? Main sunta hoon.\""
+    ],
+    [
+     "Madad chahiye",
+     "\"Ye kar do, jaldi!\"",
+     "\"Agar tum aaram se karo to bahut madad hogi.\""
+    ],
+    [
+     "Sacchai kadwi hai",
+     "\"Jhooth bol do, jhagda bach jayega.\"",
+     "Vinamrta se sach batao - par poora batao."
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "polite",
+     "vinamr - aadar se bolne wala"
+    ],
+    [
+     "rude",
+     "badtameez"
+    ],
+    [
+     "apologise",
+     "maafi maangna"
+    ],
+    [
+     "grateful",
+     "shukrguzar"
+    ],
+    [
+     "excuse me",
+     "sunna - aadar se tokna"
+    ],
+    [
+     "please",
+     "kripya"
+    ],
+    [
+     "interrupt",
+     "beech me bolna"
+    ],
+    [
+     "tactful",
+     "samajhdari se baat karne wala"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Khaas shabd - magic words",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "English ke \"magic words\" hain: Please, Thank you, Sorry, Excuse me, May I... inhe sahi jagah use karne se baat me mithaas aa jaati hai. Kaha jaata hai: \"Politeness costs nothing but buys everything\" - vinamrta me kuch kharch nahi hota par bahut kuch mil jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Tumne galti se kisi ka paani gir diya. Maafi kis tarah maangoge? Likho.",
+     ""
+    ],
+    [
+     "(1) Turant ruk kar uski taraf dekho.",
+     ""
+    ],
+    [
+     "(2) \"Sorry, mera dhyaan nahi tha\" - saaf aur sacchi maafi.",
+     ""
+    ],
+    [
+     "(3) Phir aage badho: \"Main saaf kar deta hoon\" ya \"Bataao kaise madad karoon\".",
+     ""
+    ],
+    [
+     "(4) Aage se dhyan rakho - practice se hi achhe shabd aate hain.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: maafi chhoti nahi karati - jodti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"Sorry\" ko baar-baar bina matlab kahena - isse baat halki lagti hai. Sorry sirf tab keho jab tumse galti hui ho, aur saath me sudhaar ka vaada karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: baat karte waqt aankhon me dekhna aur sunne wale ko pura waqt dena \"good manners\" hai. Isse saamne wale ko izzat ka ehsas hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Magic words ke chaar naam likho.   (Uttar: Please, Thank you, Sorry, Excuse me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Politeness\" ka matlab kya hai?   (Uttar: Vinamrta - aadar se baat karna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sahi baat ka abhyas",
+   "text": "Paanch situations likho jinme tumhe kisi se sahi baat karni hoti hai (maafi, madad, shikayat). Har ek ke liye polite wala ek vaakya likho - aur ulta rude vaakya bhi, taaki farak saaf dikh jaaye.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sonu was clever but spoke quickly. One day his friend Meena lost her new notebook.",
+    "\"You always lose things!\" said Sonu. Meena began to cry.",
+    "His grandmother said, \"Truth is important, but kindness is too. Say the right thing in the right way.\"",
+    "Next week a boy in class could not answer a question. Some children laughed. Sonu said, \"I did not know that last year either. Shall I explain?\"",
+    "The boy smiled and became his friend.",
+    "Sonu learnt that words can hurt like stones, or heal like medicine - we choose."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +225,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Sonu was clever but spoke quickly. One day his friend Meena lost her new notebook."
-  },
-  {
-   "type": "p",
-   "text": "\"You always lose things!\" said Sonu. Meena began to cry."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +239,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "His grandmother said, \"Truth is important, but kindness is too. Say the right thing in the right way.\""
-  },
-  {
-   "type": "p",
-   "text": "Next week a boy in class could not answer a question. Some children laughed. Sonu said, \"I did not know that last year either. Shall I explain?\""
-  },
-  {
-   "type": "p",
-   "text": "The boy smiled and became his friend."
-  },
-  {
-   "type": "p",
-   "text": "Sonu learnt that words can hurt like stones, or heal like medicine - we choose."
   },
   {
    "type": "table",
@@ -184,6 +350,68 @@
        "a": "Apne shabdon me likho: Sonu was clever but spoke quickly. One day his friend Meena lost her new notebook. \"You always lose things!\" said Sonu. Meena began to cry."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is paath ka mukhya sandesh kya hai?",
+       "a": "Sahi baat sahi waqt par vinamrta se kehni chahiye."
+      },
+      {
+       "q": "Kya sacchai kadwi hone par bhi bolni chahiye?",
+       "a": "Haan - par vinamrta aur samajhdari se."
+      },
+      {
+       "q": "\"Tactful\" ka matlab kya hai?",
+       "a": "Samajhdari se baat karne wala - jo dil na dukhaye."
+      },
+      {
+       "q": "Interrupt karna kab theek hai?",
+       "a": "Aam taur par nahi - sirf zaroorat ya emergency me, \"excuse me\" ke saath."
+      },
+      {
+       "q": "Maafi maangne ke baad kya karna chahiye?",
+       "a": "Sudhaar ka vaada aur dhyaan rakhna."
+      },
+      {
+       "q": "Baithak me vinamrta kaise dikhati hai?",
+       "a": "Dusron ko bolne dena, sunna, dhanyavaad kahna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur grammar - bhasha ke rang",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Please help me\" - kaisa vaakya?",
+       "a": "Vinamr (request) vaakya."
+      },
+      {
+       "q": "\"Thank you\" ke badle ek aur shabd?",
+       "a": "Thanks / Grateful."
+      },
+      {
+       "q": "\"He interrupted me\" - kaunsi kaal?",
+       "a": "Past tense."
+      },
+      {
+       "q": "\"Politely\" kaunsa shabd ka prakar hai?",
+       "a": "Adverb - kaise batata hai."
+      },
+      {
+       "q": "Ek vinamr prashn banao \"May I\" se.",
+       "a": "May I come in, please?"
+      },
+      {
+       "q": "\"Rude\" ka opposite likho.",
+       "a": "Polite."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -193,5 +421,15 @@
    "title": "Yaad rakho",
    "text": "Sach bolo - par pyaar se."
   }
- ]
+ ],
+ "deep_points": [
+  "Sonu was clever but spoke quickly. One day his friend Meena lost her new notebook.",
+  "\"You always lose things!\" said Sonu. Meena began to cry.",
+  "His grandmother said, \"Truth is important, but kindness is too. Say the right thing in the right way.\"",
+  "Next week a boy in class could not answer a question. Some children laughed. Sonu said, \"I did not know that last year either. Shall I explain?\"",
+  "The boy smiled and became his friend.",
+  "Sonu learnt that words can hurt like stones, or heal like medicine - we choose."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

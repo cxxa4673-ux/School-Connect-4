@@ -15,6 +15,195 @@
    "text": "Safar - nayi jagah, naye log, nayi seekh!"
   },
   {
+   "type": "h2",
+   "text": "1. Kavita ka bhav",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kavita \"Travel\" safar ki khushi ke baare me hai - nayi jagah, naye log, nayi bhasha, naya khaana. Kavita kehti hai ki safar sirf ek jagah se doosri jagah jaana nahi, balki duniya ko dekhne-samajhne ka tarika hai. Jo ghoomta hai, uska mann khulta hai aur seekh badhti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhav",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Nayi jagah",
+     "khoj aur anand"
+    ],
+    [
+     "Naye log",
+     "nayi bhasha, nayi dostee"
+    ],
+    [
+     "Raaste ki mushkil",
+     "sabar aur sahasi"
+    ],
+    [
+     "Ghar wapas",
+     "yaad aur sukoon"
+    ],
+    [
+     "Duniya ek",
+     "sab ek hi insaan - samajh badhti hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "travel",
+     "safar karna"
+    ],
+    [
+     "journey",
+     "yatra"
+    ],
+    [
+     "tourist",
+     "sailani"
+    ],
+    [
+     "explore",
+     "khoj"
+    ],
+    [
+     "foreign",
+     "videshi"
+    ],
+    [
+     "luggage",
+     "saaman"
+    ],
+    [
+     "route",
+     "raasta"
+    ],
+    [
+     "memories",
+     "yaadein"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Safar ki seekh",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Safar me hum bahut kuch seekhte hain: (1) naye logon ke saath milna, (2) apni jagah ke bahar ki duniya dekhna, (3) apna saaman aur paisa sambhalna, (4) mushkil me himmat rakhna. Isi liye kehte hain \"Travel is the best education\" - safar sabse badhiya shiksha hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kisi ek safar ke baare me likho jo tumne kiya (ya socha) - 5 line me: kahan, unn logon se baat, kya naya dekha, kya seekh, aur phir kahan.",
+     ""
+    ],
+    [
+     "(1) Main apne gaon/mausi ke ghar gaya.",
+     ""
+    ],
+    [
+     "(2) Wahan ki bhasha alag thi, par log khush tha.",
+     ""
+    ],
+    [
+     "(3) Maine naya mela aur mandir dekha.",
+     ""
+    ],
+    [
+     "(4) Saaman khud sambhalna seekha aur raastes yaad kiye.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: safar se himmat aur samajh badhti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: safar ko \"sirf mauj-masti\" samajhna. Poem ka kehna hai ki safar me mehnat aur seekh bhi hoti hai - isliye jawab me \"kya seekha\" zaroor likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: India me safar ke liye \"Atithi Devo Bhava\" kehte hain - mehmaan bhagwan samaan hota hai. Isi tarah duniya bhar me tourism ko samman diya jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kavita ka mukhya vishay kya hai?   (Uttar: Safar ki khushi aur usse milne wali seekh.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Travel is the best education\" ka matlab?   (Uttar: Safar se sabse zyada seekh milti hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera sapno ka safar",
+   "text": "Ek jagah chuno jahan tum jaana chahte ho (pahad, samundar, shehar). 6 line likho: kyun jaana hai, kya dekhoge, kya seekhoge, kya saaman le jaoge.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "I pack my bag with socks and books,",
+    "and leave my room and all its nooks.",
+    "The road is long, the sky is wide,",
+    "with every mile a newer tide.",
+    "I learn new words, I taste new food,",
+    "and come back home a little more good."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +220,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "I pack my bag with socks and books,"
-  },
-  {
-   "type": "p",
-   "text": "and leave my room and all its nooks."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +234,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "The road is long, the sky is wide,"
-  },
-  {
-   "type": "p",
-   "text": "with every mile a newer tide."
-  },
-  {
-   "type": "p",
-   "text": "I learn new words, I taste new food,"
-  },
-  {
-   "type": "p",
-   "text": "and come back home a little more good."
   },
   {
    "type": "bullets",
@@ -164,6 +329,68 @@
        "a": "Apne shabdon me likho: I pack my bag with socks and books, and leave my room and all its nooks."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Safar se kya fayde hain?",
+       "a": "Naye log-jagah, badhti samajh, himmat aur yaadein."
+      },
+      {
+       "q": "Tourist ka matlab kya hai?",
+       "a": "Ghumnay-phirne wala - safar karne wala."
+      },
+      {
+       "q": "Safar me kaunsi cheez sambhalni padti hai?",
+       "a": "Saaman, paisa, ticket aur apni suraksha."
+      },
+      {
+       "q": "Naye logon se milna kaisa hota hai?",
+       "a": "Sikhne ka mauka - bhasha aur reet samajh aati hai."
+      },
+      {
+       "q": "Ghar wapas aane ka kya maza hai?",
+       "a": "Apne gharon ke \"sukoon\" ka - safar ki mithi yaadein saath."
+      },
+      {
+       "q": "Safar ki ek savdhani likho.",
+       "a": "Raat ko akele na ghoomna; bade ke saath raho."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur grammar - bhasha ke rang",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"We travelled by train\" - preposition kaunsa?",
+       "a": "By."
+      },
+      {
+       "q": "\"Journey\" ka plural?",
+       "a": "Journeys."
+      },
+      {
+       "q": "Ek vaakya \"went to\" se banao.",
+       "a": "I went to Agra last year."
+      },
+      {
+       "q": "Jaane ke liye do verbs likho.",
+       "a": "Go, travel (ya visit, explore)."
+      },
+      {
+       "q": "\"Foreign\" ka opposite?",
+       "a": "Native / local / domestic."
+      },
+      {
+       "q": "Safar ke liye do adjective likho.",
+       "a": "Long journey, exciting trip."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -173,5 +400,15 @@
    "title": "Yaad rakho",
    "text": "Safar kitaab se zyada sikhaata hai - mauka mile to niklo."
   }
- ]
+ ],
+ "deep_points": [
+  "I pack my bag with socks and books,",
+  "and leave my room and all its nooks.",
+  "The road is long, the sky is wide,",
+  "with every mile a newer tide.",
+  "I learn new words, I taste new food,",
+  "and come back home a little more good."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
