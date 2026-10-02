@@ -455,9 +455,11 @@ describe('Teacher account — Phase 7: definitive structural checks', () => {
     await asTeacher('Physics');
     // Reproduce the exact user action: click sidebar entries back to back.
     // 2026-10-02: the six same-page teacher entries were consolidated into one
-    // "Faculty & Content Creator Portal" item, so the tour follows the new rail.
+    // sidebar item, so the tour follows the new rail. That item was renamed to
+    // "Dashboard" in the same pass — this lookup is by visible label, so it has
+    // to track the label, and it fails loudly (not silently) when it drifts.
     const order: Array<[RegExp, string]> = [
-      [/^Faculty & Content Creator Portal/, 'teacher-portal'], [/^Chat$/, 'doubt-chat'],
+      [/^Dashboard/, 'teacher-portal'], [/^Chat$/, 'doubt-chat'],
       [/^Student Syllabus Mastery Matrix/, 'syllabus'], [/^Classroom Tests/, 'test-series'],
       [/^AI Tools/, 'ai-tools'], [/^Discussion Forum/, 'forum'],
     ];
