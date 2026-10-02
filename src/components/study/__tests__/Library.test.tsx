@@ -5,6 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PreparationProvider } from '../../../context/PreparationContext';
 import { Library } from '../Library';
 import type { ResourceItem } from '../../../types';
+import {
+  setLibraryManageIntent,
+  takeLibraryManageIntent,
+} from '../../../lib/libraryFocus';
 
 const state = vi.hoisted(() => ({
   currentUser: {
@@ -30,6 +34,7 @@ const state = vi.hoisted(() => ({
   removeMarketplaceItem: (id: string) => {
     state.marketplaceItems = state.marketplaceItems.filter((i) => i.id !== id);
   },
+  setCurrentView: vi.fn(),
 }));
 
 vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
@@ -60,8 +65,9 @@ const mount = () =>
 
 describe('Library page', () => {
   beforeEach(() => {
-    // Shelf chips ki yaaddasht test ke beech leak na ho.
+    // Shelf chips ki yaaddasht aur publish-intent hand-off test ke beech leak na ho.
     localStorage.clear();
+    sessionStorage.clear();
     state.currentUser = {
       id: 'student-a',
       name: 'A',
@@ -258,6 +264,63 @@ describe('Library page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Class 12' }));
     fireEvent.click(screen.getByRole('button', { name: /^Books/ }));
     expect(screen.getByText('School Physics Book')).toBeTruthy();
+  });
+
+  it('"Nayi book publish karo" ka intent School Library + khula publish panel (Book type chuna hua) laata hai', () => {
+    // SellerPanel/TeacherDashboard ka button ab sirf Library nahi kholta —
+    // intent bhi bhejta hai. Ye test wahi hand-off pin karta hai.
+    state.currentUser = {
+      id: 't1',
+      name: 'Sharma Sir',
+      role: 'teacher',
+      standardClass: 'Class 12',
+      institutionId: 'sch-1',
+    };
+    setLibraryManageIntent({ contentType: 'Book' });
+    mount();
+
+    // School Library seedha khula (NCERT Hub nahi)…
+    expect(screen.getByRole('button', { name: 'School Library' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'NCERT Hub' }).getAttribute('aria-pressed')).toBe('false');
+    // …publish panel bina toggle dabaye khula hai, aur Book type pehle se chuna hai.
+    expect(screen.getByText('Naya material daalo')).toBeTruthy();
+    expect((screen.getByDisplayValue('Book') as HTMLSelectElement).value).toBe('Book');
+    // Intent ek hi baar consume hota hai — dobara mount par panel khud nahi khulega.
+    expect(takeLibraryManageIntent()).toBeNull();
+  });
+
+  it('publish ke baad confirmation batata hai ki book asli me kahan dikhegi', () => {
+    state.currentUser = {
+      id: 't1',
+      name: 'Sharma Sir',
+      role: 'teacher',
+      standardClass: 'Class 12',
+      institutionId: 'sch-1',
+    };
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'School Library' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Upload / manage material' }));
+
+    fireEvent.change(screen.getByPlaceholderText(/Title —/), {
+      target: { value: 'Mera Physics Compendium' },
+    });
+    fireEvent.change(screen.getByDisplayValue('Notes'), { target: { value: 'Book' } });
+    // Store checklist valid PDF link maangta hai — wahi dena hai jo teacher deta hai.
+    fireEvent.change(screen.getByLabelText('PDF ya Drive link'), {
+      target: { value: 'https://storage.example.com/t1/compendium.pdf' },
+    });
+    fireEvent.click(screen.getByLabelText(/Book Store me publish karo/));
+    fireEvent.click(screen.getByRole('button', { name: 'Publish to Library' }));
+
+    // Item asli store me gaya — store-visible listing ke saath.
+    const saved = state.marketplaceItems.find((i) => i.title === 'Mera Physics Compendium');
+    expect(saved?.contentType).toBe('Book');
+    expect(saved?.storeVisible).toBe(true);
+    // Confirmation me asli jagah ke links — Store wali book ke liye Store bhi.
+    expect(screen.getByText(/ab live hai — kahan dikhegi/i)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Study page ↗' })).toBeTruthy();
+    expect(screen.getByTitle('Book Store ki listing')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Meri books \/ bikri dekho/ })).toBeTruthy();
   });
 
   it('teacher ka material dusre school ke student ko nahi dikhta', () => {

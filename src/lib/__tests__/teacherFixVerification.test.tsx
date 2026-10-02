@@ -747,10 +747,21 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
     expect(notif, 'a3: quiet-hours start is labelled').toContain('aria-label="Quiet hours start"');
     expect(notif, 'a3: quiet-hours end is labelled').toContain('aria-label="Quiet hours end"');
 
-    // m9 — badge and page count the same thing.
+    // m9 — consolidated (2026-10-02): the six entries that all rendered the SAME
+    // TeacherDashboard page (teacher-batches, teacher-doubts, teacher-create-question,
+    // teacher-create-test, teacher-marketplace) are now ONE portal item — the
+    // page's own tab bar covers them. The old "My Batches & Students" badge
+    // (which once disagreed with the page's count) went with the duplicate
+    // entry; the portal's badge is now the real open-doubt count.
     const sidebar = readFileSync(path.resolve(__dirname, '../../components/layout/Sidebar.tsx'), 'utf8');
-    expect(sidebar, 'm9: the badge counts institution.batches, like the page does').toContain(
-      'const teacherBatchCount = institution.batches.length;'
+    expect(sidebar, 'm9: the tab-alias duplicates are consolidated out of the sidebar').not.toContain(
+      "id: 'teacher-batches'"
+    );
+    expect(sidebar, 'm9: a single portal entry drives the whole teacher dashboard').toContain(
+      "id: 'teacher-portal', label: 'Faculty & Content Creator Portal'"
+    );
+    expect(sidebar, 'm9: the portal badge is the real open-doubt count').toContain(
+      'badge: teacherDoubtBadge'
     );
     // m10 — one shared resolver for "which subject does this teacher teach".
     expect(sidebar, 'm10: the sidebar badge uses the shared resolver').toContain('badge: primarySubject(currentUser)');

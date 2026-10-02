@@ -23,6 +23,7 @@ import {
   updateOrderStatus,
 } from '../../services/storeService';
 import { storeBadge, listedStoreItems } from '../../lib/storeScope';
+import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { formatPaise, formatPrice, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import { Button } from '../ui/Button';
@@ -318,10 +319,18 @@ export const SellerPanel: React.FC = () => {
               </p>
             </div>
           </div>
-          <Button variant="ghost"
+          <Button variant="primary"
             type="button"
-            onClick={() => setCurrentView('ncert' as never)}
-            className="ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+            onClick={() => {
+              // Pehle ye button sirf Library khol deta tha — publish karne ka
+              // rasta Library ke andar chhupe "Upload / manage material" toggle
+              // ke peeche tha. Ab intent bhejte hain: Library seedha School
+              // Library section + khula hua publish panel (Book type chuna hua)
+              // par khulega, taaki yahin se dabe button se sach me publish ho.
+              setLibraryManageIntent({ contentType: 'Book' });
+              setCurrentView('ncert' as never);
+            }}
+            title="Library ka publish panel khulta hai — Book type pehle se chuna hua"
           >
             Nayi book publish karo
           </Button>
@@ -606,7 +615,7 @@ export const SellerPanel: React.FC = () => {
         </h2>
         {myBooks.length === 0 ? (
           <p className="mt-2 text-[11px] text-slate-500">
-            Abhi kuch publish nahi kiya — Library → “Upload / manage material” se apni book daalo.
+            Abhi kuch publish nahi kiya — upar “Nayi book publish karo” se apni pehli book daalo.
           </p>
         ) : (
           <StaggerList className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">

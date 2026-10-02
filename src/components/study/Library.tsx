@@ -27,7 +27,11 @@ import {
   Upload,
 } from 'lucide-react';
 import { NCERTHub } from './NCERTHub';
-import { takeLibraryFocus } from '../../lib/libraryFocus';
+import {
+  takeLibraryFocus,
+  takeLibraryManageIntent,
+  type LibraryManageIntent,
+} from '../../lib/libraryFocus';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { LibraryManage } from './LibraryManage';
@@ -78,7 +82,12 @@ export const Library: React.FC = () => {
   const { currentUser, marketplaceItems, setCurrentView } = useApp();
   // PYQ/syllabus se "Library me kholo" aaya ho to seedha usi chapter par khulo.
   const focus = useMemo(() => takeLibraryFocus(), []);
-  const [section, setSection] = useState<'ncert' | 'school'>(focus ? 'school' : 'ncert');
+  // "Nayi book publish karo" jaise buttons ka publish-intent: School Library
+  // seedha khule + publish panel pehle se khula mile (ek hi baar padha jata hai).
+  const manageIntent = useMemo(() => takeLibraryManageIntent(), []);
+  const [section, setSection] = useState<'ncert' | 'school'>(
+    focus || manageIntent ? 'school' : 'ncert',
+  );
   // Ek hi store: bundled editorial content + teacher/admin uploads. Isi ko
   // Study page bhi padhta hai — isliye yahan badlav poore app me dikhta
   // hai. (Hook hamesha chalega, tab ke andar nahi.)
@@ -145,7 +154,12 @@ export const Library: React.FC = () => {
       {section === 'ncert' ? (
         <NCERTHub onShowSchoolLibrary={() => setSection('school')} />
       ) : (
-        <SchoolLibrary items={allItems} user={currentUser} initial={focus} />
+        <SchoolLibrary
+          items={allItems}
+          user={currentUser}
+          initial={focus}
+          manageIntent={manageIntent}
+        />
       )}
     </div>
   );
@@ -156,9 +170,11 @@ type SchoolLibraryProps = {
   user: { role?: string; standardClass?: string; targetExam?: string; institutionId?: string };
   /** PYQ/syllabus se aaya hua focus (class/subject/chapter). */
   initial?: { classLevel: number; subject: string; chapter: string } | null;
+  /** "Nayi book publish karo" jaise buttons ka intent — publish panel khula mile. */
+  manageIntent?: LibraryManageIntent | null;
 };
 
-const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) => {
+const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, manageIntent }) => {
   // `user` yahan sirf role/class ka slice hai — usage ka hisaab poore account
   // (id) par hota hai, isliye context se lete hain.
   const { currentUser } = useApp();
@@ -239,7 +255,19 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
     [forScope, shelf],
   );
 
-  const [managing, setManaging] = useState(false);
+  // Publish-intent aaya ho to panel pehle se khula rehta hai (staff ke liye hi).
+  const [managing, setManaging] = useState(Boolean(manageIntent));
+  // Panel auto-open hua ho to use viewport me le aao — warna button se aaya
+  // user Library ke upar hi rah jata hai aur panel nazar nahi aata.
+  // (jsdom me scrollIntoView nahi hota — guard zaroori hai.)
+  const manageAnchorRef = React.useRef<HTMLDivElement | null>(null);
+  React.useEffect(() => {
+    if (!manageIntent) return;
+    if (typeof manageAnchorRef.current?.scrollIntoView === 'function') {
+      manageAnchorRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // Private (paid/school) material ka link listing me nahi hota — kholne par
   // RLS-check hone wale table se aata hai.
   const [fileNote, setFileNote] = useState('');
@@ -255,12 +283,13 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
   const staff = isLibraryStaff(user);
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-4" ref={manageAnchorRef}>
       {staff && (
         <div className="flex items-center justify-between gap-2">
           <Button variant="ghost"
             type="button"
             onClick={() => setManaging((v) => !v)}
+            aria-expanded={managing}
             className="px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/40 text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 transition"
           >
             {managing ? 'Band karo' : 'Upload / manage material'}
@@ -270,7 +299,9 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
           </span>
         </div>
       )}
-      {managing && staff && <LibraryManage />}
+      {managing && staff && (
+        <LibraryManage initialContentType={manageIntent?.contentType} />
+      )}
 
       {/* Class → Subject → Chapter: NCERT website jaisa simple flow */}
       <div className="p-4 rounded-xl border border-slate-700 bg-slate-900/60 text-white space-y-3">

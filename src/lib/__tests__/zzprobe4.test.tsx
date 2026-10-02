@@ -46,11 +46,13 @@ describe('probe4', () => {
       // navigate by clicking the SIDEBAR entry (the real user path), not by URL
       const link = Array.from(document.querySelectorAll('button,a')).find((b) => {
         const t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+        // 2026-10-02: the six same-page entries were consolidated into ONE
+        // "Faculty & Content Creator Portal" rail item — teacher-batches and
+        // friends are tabs of that page now, so they have NO sidebar link and
+        // the probe falls back to the URL (the only remaining path).
         const map: Record<string, RegExp> = {
-          'teacher-portal': /^Faculty Overview/, 'doubt-chat': /^Chat$/, 'syllabus': /^Student Syllabus Mastery Matrix/,
-          'teacher-batches': /^My Batches & Students/, 'teacher-doubts': /^Doubt Resolution Queue/,
-          'teacher-create-question': /^\+ Add Question/, 'teacher-create-test': /^\+ Compose Test/,
-          'teacher-marketplace': /^Content Marketplace/, 'study-groups': /^Study Groups/, 'forum': /^Discussion Forum/, 'ai-tools': /^AI Tools/,
+          'teacher-portal': /^Faculty & Content Creator Portal/, 'doubt-chat': /^Chat$/, 'syllabus': /^Student Syllabus Mastery Matrix/,
+          'study-groups': /^Study Groups/, 'forum': /^Discussion Forum/, 'ai-tools': /^AI Tools/,
         };
         return map[v]?.test(t);
       });
