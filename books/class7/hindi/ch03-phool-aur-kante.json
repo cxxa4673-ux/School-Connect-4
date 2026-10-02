@@ -21,6 +21,191 @@
    "frac": 0.74
   },
   {
+   "type": "h2",
+   "text": "1. कविता का भावार्थ",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "कविता में कवि कहते हैं - फूल और काँटे दोनों एक ही डाली पर रहते हैं। काँटा हमें चुभता है, फूल हमें खुशबू देता है। फिर भी दोनों साथ हैं - जैसे जीवन में सुख-दुख, तारीफ़-आलोचना साथ चलते हैं। कवि सिखाते हैं कि अच्छाई को अपनाओ और कड़वी बातों से भी सीखो।",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "प्रतीक",
+    "अर्थ"
+   ],
+   "rows": [
+    [
+     "फूल",
+     "अच्छाई - खुशबू, मुस्कान"
+    ],
+    [
+     "काँटा",
+     "कठोरता - आलोचना, तकलीफ़"
+    ],
+    [
+     "डाली",
+     "जीवन - दोनों का घर"
+    ],
+    [
+     "माली",
+     "पालनहार - जो दोनों संभालता है"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. शब्दार्थ",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "शब्द",
+    "अर्थ"
+   ],
+   "rows": [
+    [
+     "डाली",
+     "टहनी"
+    ],
+    [
+     "काँटा",
+     "कंटक - चुभने वाला हिस्सा"
+    ],
+    [
+     "खुशबू",
+     "सुगंध"
+    ],
+    [
+     "कठोर",
+     "सख़्त"
+    ],
+    [
+     "आलोचना",
+     "नुक्ता - बुराई बताना"
+    ],
+    [
+     "माली",
+     "पौधे लगाने-सँवारने वाला"
+    ],
+    [
+     "कंटक",
+     "काँटा"
+    ],
+    [
+     "सुगंध",
+     "अच्छी महक"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. कविता की सीख",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "कविता यह सिखाती है कि संसार में अच्छे-बुरे दोनों हैं और दोनों की अपनी जगह है। हमें फूल की तरह मीठे और सुंदर बनना चाहिए, पर टेढ़ी बात पर काँटे की तरह सीधाई से जवाब देना भी ज़रूरी है। असली बुद्धिमान वह है जो दोनों से सीखे।",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "प्रश्न: \"फूल और काँटे\" कविता का केंद्रीय भाव अपने शब्दों में लिखो।",
+     ""
+    ],
+    [
+     "(1) फूल और काँटा एक ही डाली पर साथ रहते हैं - जिसमें सुख-दुख का संकेत है।",
+     ""
+    ],
+    [
+     "(2) फूल खुशबू देता है, काँटा चुभता है - अच्छाई और कठोरता दोनों जीवन में हैं।",
+     ""
+    ],
+    [
+     "(3) हमें फूल की तरह स्नेही बनना है, पर गलत बात पर काँटे की तरह स्पष्ट भी।",
+     ""
+    ],
+    [
+     "(4) दोनों से सीख लेना ही समझदारी है।",
+     ""
+    ],
+    [
+     "(5) अंत में लिखो: यह कविता जीवन के संतुलन की कविता है।",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "गलती: काँटे को केवल \"बुरा\" कह देना। कवि का आशय यह नहीं है - काँटा भी पौधे की रक्षा करता है। इसलिए जवाब में \"दोनों की उपयोगिता\" लिखो।"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "याद रखो: कविता में प्रतीक (symbol) का प्रयोग होता है - फूल/काँटा यहाँ इंसान के सुख-दुख या अच्छाई-कठोरता के प्रतीक हैं।"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "कविता में फूल किसका प्रतीक है?   (Uttar: अच्छाई/खुशबू का।)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "काँटा किसका प्रतीक है?   (Uttar: कठोरता/आलोचना का।)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "फूल और काँटा",
+   "text": "अपने जीवन की एक ऐसी बात लिखो जो काँटे जैसी लगी (कड़वी बात) पर बाद में उससे सीख मिली। अंत में लिखो: उस बात से क्या बदला।",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Phool aur kante ka sambandh - khushi aur dukh.",
+    "Jeevan me sukh-dukh dono zaroori.",
+    "Kante ki raksha - phool surakshit rehta hai.",
+    "Mushkil se hi sundarta ubharti hai.",
+    "Kavita me vyang (irony) aur niti.",
+    "Vishay: jeevan ka sach, dhairya aur aasha."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -37,14 +222,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Phool aur kante ka sambandh - khushi aur dukh."
-  },
-  {
-   "type": "p",
-   "text": "Jeevan me sukh-dukh dono zaroori."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -59,22 +236,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Kante ki raksha - phool surakshit rehta hai."
-  },
-  {
-   "type": "p",
-   "text": "Mushkil se hi sundarta ubharti hai."
-  },
-  {
-   "type": "p",
-   "text": "Kavita me vyang (irony) aur niti."
-  },
-  {
-   "type": "p",
-   "text": "Vishay: jeevan ka sach, dhairya aur aasha."
   },
   {
    "type": "table",
@@ -191,6 +352,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "आगे के प्रश्न (उत्तर सहित)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "फूल और काँटे कहाँ रहते हैं?",
+       "a": "एक ही डाली पर - एक साथ।"
+      },
+      {
+       "q": "फूल का मुख्य गुण क्या है?",
+       "a": "खुशबू देना - सुंदरता पर स्नेह।"
+      },
+      {
+       "q": "\"कंटक\" का अर्थ क्या है?",
+       "a": "काँटा।"
+      },
+      {
+       "q": "कविता में माली का क्या काम है?",
+       "a": "पौधों को सँवारना - दोनों को संभालना।"
+      },
+      {
+       "q": "कविता की शिक्षा एक पंक्ति में लिखो।",
+       "a": "अच्छाई अपनाओ, कठोर बात से भी सीखो।"
+      },
+      {
+       "q": "\"खुशबू\" का पर्यायवाची लिखो।",
+       "a": "सुगंध / महक।"
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "व्याकरण और भाषा",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"काँटा\" का बहुवचन लिखो।",
+       "a": "काँटे।"
+      },
+      {
+       "q": "\"सुंदर\" का भाववाचक संज्ञा बनाओ।",
+       "a": "सुंदरता।"
+      },
+      {
+       "q": "एक उपमा अलंकार का वाक्य बनाओ।",
+       "a": "उसका मुख चाँद जैसा है।"
+      },
+      {
+       "q": "\"आलोचना\" का विलोम लिखो।",
+       "a": "प्रशंसा।"
+      },
+      {
+       "q": "\"डाली\" का शब्दार्थ क्या है?",
+       "a": "टहनी।"
+      },
+      {
+       "q": "\"कठोर\" शब्द से एक वाक्य बनाओ।",
+       "a": "पत्थर बहुत कठोर है।"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -200,5 +423,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: kavita ka vyang aur niti alag likho."
   }
- ]
+ ],
+ "deep_points": [
+  "Phool aur kante ka sambandh - khushi aur dukh.",
+  "Jeevan me sukh-dukh dono zaroori.",
+  "Kante ki raksha - phool surakshit rehta hai.",
+  "Mushkil se hi sundarta ubharti hai.",
+  "Kavita me vyang (irony) aur niti.",
+  "Vishay: jeevan ka sach, dhairya aur aasha."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

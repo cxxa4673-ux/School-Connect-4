@@ -15,6 +15,191 @@
    "text": "Teen Buddhiman (Lokkatha) - lokkatha | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "h2",
+   "text": "1. कहानी का सार",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "यह लोककथा तीन बुद्धिमान लोगों की है जो अपनी अक्ल से मुश्किल सवाल हल करते हैं। कहानी में कोई राजा या ज़मींदार उनके सामने पहेली रखता है - और तीनों अलग-अलग तरीके से जवाब देकर सिद्ध करते हैं कि सच्ची बुद्धि ईमानदारी और सोच से आती है, न कि बड़ी-बड़ी बातों से।",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "पात्र/घटना",
+    "महत्व"
+   ],
+   "rows": [
+    [
+     "तीन बुद्धिमान",
+     "सोच और विवेक के प्रतीक"
+    ],
+    [
+     "राजा का प्रश्न",
+     "परीक्षा - असली बुद्धि की"
+    ],
+    [
+     "तीनों के उत्तर",
+     "अलग दृष्टि, सही नतीजा"
+    ],
+    [
+     "कहानी का अंत",
+     "बुद्धि का सम्मान"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. शब्दार्थ",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "शब्द",
+    "अर्थ"
+   ],
+   "rows": [
+    [
+     "बुद्धिमान",
+     "अक्लमंद - समझदार"
+    ],
+    [
+     "लोककथा",
+     "जन-कथा - लोगों से चली आती कहानी"
+    ],
+    [
+     "पहेली",
+     "रहस्य भरा सवाल"
+    ],
+    [
+     "विवेक",
+     "सही-गलत समझने की शक्ति"
+    ],
+    [
+     "न्याय",
+     "इंसाफ"
+    ],
+    [
+     "सोच",
+     "विचार"
+    ],
+    [
+     "ईमानदारी",
+     "सच्चाई"
+    ],
+    [
+     "सिद्ध",
+     "साबित करना"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. लोककथा की विशेषताएँ",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "लोककथा गाँव-घर से चली आती है और पीढ़ी-दर-पीढ़ी सुनाई जाती है। इसमें साधारण लोग नायक होते हैं, भाषा सरल होती है और अंत में कोई सीख ज़रूर मिलती है। लोककथाओं में राजा, किसान, चतुर बूढ़ी औरत जैसे पात्र बार-बार आते हैं।",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "प्रश्न: इस कहानी से हमें क्या सीख मिलती है?",
+     ""
+    ],
+    [
+     "(1) असली बुद्धि बड़ी-बड़ी बातों से नहीं, सोच और विवेक से आती है।",
+     ""
+    ],
+    [
+     "(2) हर मुश्किल का हल एक ही नहीं होता - अलग तरीकों से भी सही जवाब मिल सकता है।",
+     ""
+    ],
+    [
+     "(3) सत्य और ईमानदारी बुद्धि की जड़ है।",
+     ""
+    ],
+    [
+     "(4) मिलकर सोचने से समस्या जल्दी हल होती है।",
+     ""
+    ],
+    [
+     "(5) अंत में लिखो: इसीलिए लोककथाएँ सदियों तक याद रखी जाती हैं।",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "गलती: कहानी को \"सिर्फ़ मज़ेदार किस्सा\" कहकर छोड़ देना। परीक्षा में \"शिक्षा\" वाला प्रश्न ज़रूर आता है - इसलिए सीख साफ़ शब्दों में लिखो।"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "याद रखो: लोककथा और परीकथा में फ़र्क है। लोककथा में साधारण लोग और जीवन की सच्चाइयाँ होती हैं; परीकथा में जादू और परियाँ होती हैं।"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "कहानी के तीन बुद्धिमान लोग कैसे थे?   (Uttar: सोच-समझ वाले और ईमानदार।)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "लोककथा का अर्थ क्या है?   (Uttar: लोगों से चली आती कहानी - जन-कथा।)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "अपनी पहेली",
+   "text": "एक पहेली बनाओ (जैसे \"ऐसी चीज़ बताओ जो बोलती है पर मुँह नहीं\") और उसका जवाब भी लिखो। फिर घर के किसी भी सदस्य से पूछो।",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Teen vidwan (buddhiman) ka safar aur unki soch.",
+    "Buddhi se badi samasya hal hoti hai.",
+    "Kitaabi gyaan aur vyavhaar (practical sense) me farak.",
+    "Lokkatha me hasya aur seekh.",
+    "Aham (ego) se nuksaan hota hai.",
+    "Vishay: buddhi, vivek aur vinamrata."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +216,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Teen vidwan (buddhiman) ka safar aur unki soch."
-  },
-  {
-   "type": "p",
-   "text": "Buddhi se badi samasya hal hoti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +230,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Kitaabi gyaan aur vyavhaar (practical sense) me farak."
-  },
-  {
-   "type": "p",
-   "text": "Lokkatha me hasya aur seekh."
-  },
-  {
-   "type": "p",
-   "text": "Aham (ego) se nuksaan hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Vishay: buddhi, vivek aur vinamrata."
   },
   {
    "type": "table",
@@ -185,6 +346,68 @@
        "a": "Lokkatha ka arth: folk tale."
       }
      ]
+    },
+    {
+     "name": "आगे के प्रश्न (उत्तर सहित)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "कहानी में राजा ने क्या किया?",
+       "a": "तीनों बुद्धिमानों के सामने पहेली/सवाल रखा।"
+      },
+      {
+       "q": "तीनों ने सवाल कैसे हल किया?",
+       "a": "अपनी-अपनी सोच और विवेक से - अलग तरीकों से सही जवाब निकाला।"
+      },
+      {
+       "q": "\"विवेक\" का अर्थ लिखो।",
+       "a": "सही-गलत समझने की शक्ति।"
+      },
+      {
+       "q": "लोककथा की भाषा कैसी होती है?",
+       "a": "सरल और बोलचाल की।"
+      },
+      {
+       "q": "इस कहानी का नायक कौन है?",
+       "a": "तीनों बुद्धिमान लोग - साधारण जन।"
+      },
+      {
+       "q": "कहानी का अंत कैसा रहता है?",
+       "a": "सुखद - बुद्धि और ईमानदारी की जीत।"
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "व्याकरण और भाषा",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"बुद्धिमान\" का स्त्रीलिंग रूप लिखो।",
+       "a": "बुद्धिमती।"
+      },
+      {
+       "q": "\"न्याय\" शब्द से वाक्य बनाओ।",
+       "a": "राजा ने न्याय किया।"
+      },
+      {
+       "q": "\"पहेली\" का बहुवचन लिखो।",
+       "a": "पहेलियाँ।"
+      },
+      {
+       "q": "दो मुहावरे लिखो और अर्थ बताओ।",
+       "a": "अक्ल का दाँत टूटना = चकरा जाना; आँखों में धूल झोंकना = धोखा देना।"
+      },
+      {
+       "q": "\"सोच\" शब्द से भाववाचक संज्ञा कैसे बनी?",
+       "a": "सोचना क्रिया से सोच बना - यह भाववाचक संज्ञा है।"
+      },
+      {
+       "q": "एक विलोम जोड़ी लिखो।",
+       "a": "बुद्धिमान - मूर्ख।"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -194,5 +417,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: hasya wale hisse yaad karke likho - answers me maza aayega."
   }
- ]
+ ],
+ "deep_points": [
+  "Teen vidwan (buddhiman) ka safar aur unki soch.",
+  "Buddhi se badi samasya hal hoti hai.",
+  "Kitaabi gyaan aur vyavhaar (practical sense) me farak.",
+  "Lokkatha me hasya aur seekh.",
+  "Aham (ego) se nuksaan hota hai.",
+  "Vishay: buddhi, vivek aur vinamrata."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
