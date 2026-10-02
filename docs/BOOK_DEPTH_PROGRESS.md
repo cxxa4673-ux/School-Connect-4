@@ -44,7 +44,7 @@ hand-written depth pack hai ya 1500+ JSON shabd.
 | class7 | science | 12 | 12 | 1433 | OK |
 | class7 | sst | 8 | 8 | 1441 | OK |
 | class8 | english | 15 | 15 | 1431 | OK |
-| class8 | hindi | 13 | 0 | 447 | thin |
+| class8 | hindi | 13 | 13 | 1253 | OK |
 | class8 | maths | 14 | 14 | 1545 | OK |
 | class8 | sanskrit | 15 | 0 | 464 | thin |
 | class8 | school-extra | 20 | 0 | 404 | thin |
@@ -75,6 +75,6 @@ hand-written depth pack hai ya 1500+ JSON shabd.
 | class12 | physics | 14 | 14 | 2136 | OK |
 | class12 | school-extra | 12 | 1 | 801 | 1/12 |
 
-**Total deep chapters: 319 / 1124**
+**Total deep chapters: 332 / 1124**
 
 Updated: 2026-10-02
