@@ -211,6 +211,18 @@ export const AuthCard: React.FC = () => {
   };
 
   const isRedirectMismatch = /redirect_uri_mismatch/i.test(error) || /redirect_uri/i.test(error) && /mismatch|blocked|invalid request/i.test(error);
+  /**
+   * "Gmail se login nahi ho raha" ka sabse common sach: the account is fine, but
+   * it was CREATED with Google and therefore has no password at all. Supabase
+   * answers that attempt with a flat "Invalid login credentials", which reads
+   * like a typo — so the visitor keeps retyping a password that never existed
+   * (or concludes the site is broken). The two ways forward belong right here,
+   * under the error: use the Google button, or set a password via reset.
+   */
+  const looksLikeCredentialMismatch =
+    /invalid login credentials|invalid credentials|incorrect email or password|incorrect password/i.test(
+      error
+    );
   const supabaseCallback = getExpectedSupabaseCallbackUrl(getSupabaseUrl() || undefined);
   // Every redirect URI this build can need, and every JavaScript origin that
   // belongs to it — derived from config, never a hardcoded deployment domain.
@@ -444,6 +456,16 @@ export const AuthCard: React.FC = () => {
           <ShieldAlert className="w-4 h-4 shrink-0 mt-px text-rose-400" />
           <span className="whitespace-pre-wrap break-words">{displayError(error)}</span>
         </div>
+      )}
+      {/* The likely cause, in plain words — this is the difference between a
+          retry loop and a successful sign-in for every Google-created account
+          that tries a password first (the "Gmail se login nahi ho raha" report). */}
+      {error && !isRedirectMismatch && looksLikeCredentialMismatch && (
+        <p className="text-xs leading-relaxed text-slate-400">
+          Created this account with Google? Then it has no password yet — tap{' '}
+          <b className="text-slate-200">Continue with Google</b> above, or use{' '}
+          <b className="text-slate-200">Forgot password?</b> to set one and sign in here.
+        </p>
       )}
       {error && isRedirectMismatch && (
         <div role="alert" aria-live="assertive" className="space-y-3 p-3 bg-rose-500/10 border border-amber-500/40 rounded-xl">

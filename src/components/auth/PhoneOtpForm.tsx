@@ -258,6 +258,26 @@ export const PhoneOtpForm: React.FC<{
               (smsDeadEnd.test.tsx pins both). */}
           {otp.sendUnavailable && <SmsOwnerSetup />}
 
+          {/* A failed send on the PHONE step used to leave exactly one control:
+              the same button that just failed, wired to the same provider — the
+              retry loop behind "number se login nahi ho raha" on deployments
+              where Firebase cannot send but the server's own SMS sender works.
+              Offer that second channel here, before the code step (the code
+              step has its own rescue below). Only rendered when a server sender
+              actually exists, so it is never a dead button. */}
+          {otp.error && !otp.sendUnavailable && canResendViaServer && (
+            <Button variant="secondary" fullWidth onClick={() => void handleResendViaServer()} disabled={otp.isBusy}>
+              {otp.isBusy ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  Sending via server SMS…
+                </>
+              ) : (
+                <>Code nahi aa raha? Doosre SMS channel se bhejo</>
+              )}
+            </Button>
+          )}
+
           <Button variant="primary" fullWidth type="submit" disabled={otp.isBusy}>
             {otp.isBusy ? (
               <>
