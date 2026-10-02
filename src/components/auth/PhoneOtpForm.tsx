@@ -84,10 +84,13 @@ export const PhoneOtpForm: React.FC<{
 }> = ({ onSuccess, onBack, initialPhone, compact, variant = 'dark' }) => {
   const c = classesFor(variant);
   const { applyAuthResult } = useApp();
+  const [country, setCountry] = React.useState('+91');
+  const [touched, setTouched] = React.useState(false);
 
   // The hook owns the state machine; this component only maps it to controls.
   const otp = usePhoneOtp({
     initialPhone,
+    defaultCountryCode: country,
     onSuccess: async (result: PhoneOtpVerifyResult) => {
       if (result.ok && result.user) {
         // Same entry point a password login uses, so profile hydration,
@@ -97,9 +100,6 @@ export const PhoneOtpForm: React.FC<{
       }
     },
   });
-
-  const [country, setCountry] = React.useState('+91');
-  const [touched, setTouched] = React.useState(false);
 
   /**
    * "SMS nahi aaya" rescue: the pending code went out via the browser-side
@@ -157,8 +157,10 @@ export const PhoneOtpForm: React.FC<{
 
   return (
     <div className="space-y-4">
-      {/* Invisible reCAPTCHA host — required by firebase/auth RecaptchaVerifier. */}
-      <div id="recaptcha-container" aria-hidden="true" className="hidden" />
+      {/* Firebase needs a real, accessible host for its invisible reCAPTCHA.
+          Do not apply display:none/aria-hidden here: some browsers then cannot
+          open Google's fallback challenge when the risk check needs it. */}
+      <div id="recaptcha-container" />
 
       <div className="flex items-center justify-between gap-2">
         <span className={c.chip}>
@@ -257,6 +259,26 @@ export const PhoneOtpForm: React.FC<{
               stays sanitized and the raw error never renders
               (smsDeadEnd.test.tsx pins both). */}
           {otp.sendUnavailable && <SmsOwnerSetup />}
+
+          {/* A failed send on the PHONE step used to leave exactly one control:
+              the same button that just failed, wired to the same provider — the
+              retry loop behind "number se login nahi ho raha" on deployments
+              where Firebase cannot send but the server's own SMS sender works.
+              Offer that second channel here, before the code step (the code
+              step has its own rescue below). Only rendered when a server sender
+              actually exists, so it is never a dead button. */}
+          {otp.error && !otp.sendUnavailable && canResendViaServer && (
+            <Button variant="secondary" fullWidth onClick={() => void handleResendViaServer()} disabled={otp.isBusy}>
+              {otp.isBusy ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  Sending via server SMS…
+                </>
+              ) : (
+                <>Code nahi aa raha? Doosre SMS channel se bhejo</>
+              )}
+            </Button>
+          )}
 
           <Button variant="primary" fullWidth type="submit" disabled={otp.isBusy}>
             {otp.isBusy ? (

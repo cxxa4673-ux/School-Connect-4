@@ -842,6 +842,7 @@ export const AIStudyTools: React.FC = () => {
             <StaggerItem key={t.id} className="h-full">
               <Button
                 stateful
+                wrap
                 type="button"
                 data-study-tool={t.id}
                 aria-pressed={active}
@@ -1327,7 +1328,9 @@ export const AIStudyTools: React.FC = () => {
                     setResult(entry.result);
                     setError(null);
                   }}
-                  className="text-left rounded-xl border border-slate-700 bg-slate-900/50 hover:border-blue-500 px-3 py-2 max-w-[230px]"
+                  // flex-col: label must sit ABOVE the topic, not beside it —
+                  // the shared Button lays multiple lines out in a row.
+                  className="flex-col items-stretch text-left rounded-xl border border-slate-700 bg-slate-900/50 hover:border-blue-500 px-3 py-2 max-w-[230px]"
                 >
                   <p className="text-[11px] font-semibold text-slate-400">{studyToolMeta(entry.task).label}</p>
                   <p className="text-xs text-slate-200 truncate">{entry.topic}</p>

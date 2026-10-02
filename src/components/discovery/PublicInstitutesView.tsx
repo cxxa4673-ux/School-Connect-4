@@ -173,8 +173,13 @@ export const PublicInstitutesView: React.FC = () => {
             {visible.map((l) => (
               <Button variant="ghost"
                 key={l.id}
+                fullWidth
+                wrap
                 onClick={() => openInstituteProfile(l.id, setCurrentView as never)}
-                className="text-left rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/70 p-4 transition group"
+                // flex-col is not cosmetic: the shared Button is a ROW flex
+                // container, so without it the card's rows (logo · batches ·
+                // fees) ran side-by-side and spilled across the card border.
+                className="flex-col items-stretch rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/70 p-4 transition group"
               >
                   <div className="flex items-start gap-3">
                     {l.logo ? (

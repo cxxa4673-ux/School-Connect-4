@@ -121,6 +121,23 @@ describe('Google redirect failure → Firebase completes the sign-in', () => {
     expect(screen.getByText(/Finishing Google Sign-In/i)).toBeTruthy();
   });
 
+  it('prefetches the public Google route verdict as soon as the login page mounts', async () => {
+    at('');
+    const fetchSpy = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 404,
+      json: async () => ({ error: 'Not Found' }),
+    });
+    vi.stubGlobal('fetch', fetchSpy);
+
+    await renderPage();
+
+    await waitFor(() =>
+      expect(fetchSpy.mock.calls.some(([url]) => String(url).includes('/api/auth/google-check'))).toBe(true)
+    );
+    expect(viaFirebase).not.toHaveBeenCalled();
+  });
+
   it('stays out of the way when there is no OAuth error at all', async () => {
     at('');
     await renderPage();

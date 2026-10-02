@@ -763,8 +763,12 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
             return (
               <Button variant="ghost"
                 key={b.id}
+                fullWidth
+                wrap
                 onClick={() => openBook(b.id)}
-                className={`p-3 text-left rounded-xl border transition ${
+                // flex-col: the shared Button lays children out in a ROW; the
+                // three lines below must stack or they spill over the card.
+                className={`flex-col items-stretch p-3 text-left rounded-xl border transition ${
                   book === b.id
                     ? 'border-emerald-500 bg-emerald-950/30'
                     : 'border-slate-800 bg-slate-900 hover:border-emerald-500/40'

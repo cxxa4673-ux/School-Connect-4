@@ -206,10 +206,17 @@ describe('normalizePhoneE164', () => {
     expect(normalizePhoneE164('00919876543210')).toEqual({ ok: true, value: '+919876543210' });
   });
 
-  it('refuses to guess a country code for non-10-digit input', () => {
+  it('refuses a too-short local number instead of silently guessing', () => {
     const bad = normalizePhoneE164('5551234');
     if (bad.ok) throw new Error('expected a rejection');
     expect(bad.error).toMatch(/country code/i);
+  });
+
+  it('uses the selected country code for national numbers and accepts 8/9-digit local formats', () => {
+    expect(normalizePhoneE164('81234567', '+65')).toEqual({ ok: true, value: '+6581234567' });
+    expect(normalizePhoneE164('501234567', '+971')).toEqual({ ok: true, value: '+971501234567' });
+    expect(normalizePhoneE164('07911123456', '+44')).toEqual({ ok: true, value: '+447911123456' });
+    expect(normalizePhoneE164('919876543210', '+91')).toEqual({ ok: true, value: '+919876543210' });
   });
 
   it('rejects empty and non-numeric junk', () => {
