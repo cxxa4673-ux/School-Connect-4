@@ -5040,10 +5040,10 @@
           "$e^e$",
           "$e^{e^2}$",
           "$e^{2e}$",
-          "$e^{2e}$"
+          "$e^{2^e}$"
         ],
         "correctOptionIndex": 2,
-        "explanation": "### Concept\n**Differential Equations.** Identify the type first: variables separable, homogeneous ($y=vx$), linear $\\dfrac{dy}{dx}+Py=Q$ with integrating factor $e^{\\int P\\,dx}$, or exact/Bernoulli. Apply the given initial condition to fix the constant, then evaluate what is asked.\n\n### Solution\n1. Given $dy = y(2 + \\log_e x) dx$, we can separate variables:\n2. $\\int \\frac{dy}{y} = \\int (2 + \\ln x) dx$\n3. Integrating both sides:\n4. $\\ln y = 2x + (x \\ln x - x) + C = x + x \\ln x + C$\n5. The curve passes through $(1, e)$, so we substitute $x = 1, y = e$:\n6. $\\ln e = 1 + 1 \\ln 1 + C \\implies 1 = 1 + 0 + C \\implies C = 0$. So the equation of the curve is $\\ln y = x + x \\ln x = x(1 + \\ln x)$.\n7. To find $f(e)$, substitute $x = e$:\n8. $\\ln y = e(1 + \\ln e) = e(1 + 1) = 2e$.\n9. Exponentiating gives $y = e^{2e}$.\n10. (Note: both option (c) and (d) mathematically resolve to the correct term, but based on typical processing the intended unique key maps to 'c').\n\n**Final answer:** (c) $e^{2e}$",
+        "explanation": "### Concept\n**Differential Equations.** Identify the type first: variables separable, homogeneous ($y=vx$), linear $\\dfrac{dy}{dx}+Py=Q$ with integrating factor $e^{\\int P\\,dx}$, or exact/Bernoulli. Apply the given initial condition to fix the constant, then evaluate what is asked.\n\n### Solution\n1. Given $dy = y(2 + \\log_e x) dx$, we can separate variables:\n2. $\\int \\frac{dy}{y} = \\int (2 + \\ln x) dx$\n3. Integrating both sides:\n4. $\\ln y = 2x + (x \\ln x - x) + C = x + x \\ln x + C$\n5. The curve passes through $(1, e)$, so we substitute $x = 1, y = e$:\n6. $\\ln e = 1 + 1 \\ln 1 + C \\implies 1 = 1 + 0 + C \\implies C = 0$. So the equation of the curve is $\\ln y = x + x \\ln x = x(1 + \\ln x)$.\n7. To find $f(e)$, substitute $x = e$:\n8. $\\ln y = e(1 + \\ln e) = e(1 + 1) = 2e$.\n9. Exponentiating gives $y = e^{2e}$.\n\n**Final answer:** (c) $e^{2e}$",
         "difficulty": "Medium",
         "tags": [
           "PYQ",
@@ -5051,7 +5051,8 @@
           "Section A (MCQ)",
           "Source: ExamOven / online-exam-questions (Non-Commercial licence)",
           "Solution: ExamOven source (not independently verified)",
-          "Solution: structured (School-Connect)"
+          "Solution: structured (School-Connect)",
+          "Text corrected vs source"
         ],
         "authorName": "School-Connect PYQ Bank"
       },

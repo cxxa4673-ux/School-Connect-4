@@ -81,6 +81,7 @@ const JEE_PAPERS = [
     year: 2026,
     shiftOrSet: '2026 Apr 02 Shift 1',
     title: 'JEE Main 2026 – 2 Apr Shift 1 (Official PYQ)',
+    patch: 'jee2026_apr02_shift1_patches.json',
     solutionTag: 'Solution: ExamOven source (not independently verified)',
   },
   {
