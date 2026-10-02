@@ -15,6 +15,227 @@
    "text": "Aham Pratah Uttishthami (Dincharya) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "h2",
+   "text": "1. Dincharya kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dincharya ka matlab hai din bhar ka niyamit kram - subah uthna, daant saaf karna, snan, bhojan, padhai, khel aur raat me sona. Swasth rehne ke liye dincharya ka palan karna zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is paath me pratah (subah) se shuru karke poore din ka varnan hai. Har kaam ke aage kriya hoti hai - uttishthami (uthata hoon), karomi (karta hoon), gachchhami (jaata hoon), pathami (padhta hoon).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samay",
+    "Sanskrit vakya",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Pratah",
+     "aham pratah uttishthami",
+     "Main subah uthta hoon"
+    ],
+    [
+     "Pratah",
+     "dantadhavanam karomi",
+     "Daant saaf karta hoon"
+    ],
+    [
+     "Pratah",
+     "snanam karomi",
+     "Snan karta hoon"
+    ],
+    [
+     "Purvahne",
+     "vidyalayam gachchhami",
+     "Vidyalaya jaata hoon"
+    ],
+    [
+     "Madhyahne",
+     "bhojanam khadami",
+     "Bhojan khaata hoon"
+    ],
+    [
+     "Sayam",
+     "pathyam pathami",
+     "Shaam ko padhai padhta hoon"
+    ],
+    [
+     "Ratrau",
+     "swapami",
+     "Raat me sota hoon"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kriya ke pratyay",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Uttam purush ek vachan ki kriya aksar \"-ami\" par khatam hoti hai: karomi, gachchhami, pathami, khadami, pibami, likhami. Isi tarah madhyam purush me -asi (karosi, gachchhasi) aur pratham purush me -ati (karoti, gachchhati, pathati).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Yaad rakhne ka aasan niyam: main = -ami, tum = -asi, wo = -ati. Isi niyam se tum kai nayi kriyaayein khud bana sakte ho - jaise has + ati = hasati (hansata hai).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya (dhatu)",
+    "Main (-ami)",
+    "Tum (-asi)",
+    "Wo (-ati)"
+   ],
+   "rows": [
+    [
+     "kri (karna)",
+     "karomi",
+     "karosi",
+     "karoti"
+    ],
+    [
+     "gam (jaana)",
+     "gachchhami",
+     "gachchhasi",
+     "gachchhati"
+    ],
+    [
+     "path (padhna)",
+     "pathami",
+     "pathasi",
+     "pathati"
+    ],
+    [
+     "khad (khaana)",
+     "khadami",
+     "khadasi",
+     "khadati"
+    ],
+    [
+     "likh (likhna)",
+     "likhami",
+     "likhasi",
+     "likhati"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Dincharya ka mahatva",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jo bachcha samay par uthta hai, use din bhar aaram aur taakat milti hai. Niyamit dincharya se padhai me dhyan lagta hai aur shareer swasth rehta hai. Isi liye kehte hain - swasth shareer me swasth mann.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dincharya me mitrata aur aadar bhi shaamil hain: sabko namaskaram (praNAm) karna, bade ka aadar karna aur chhote se prem karna. Yahi sanskar humein manushya banate hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Prashn: Apni dincharya Sanskrit me 4 vaakya me likho.",
+     ""
+    ],
+    [
+     "(1) Aham pratah uttishthami.",
+     ""
+    ],
+    [
+     "(2) Dantadhavanam karomi.",
+     ""
+    ],
+    [
+     "(3) Vidyalayam gachchhami.",
+     ""
+    ],
+    [
+     "(4) Sayam pathyapustakam pathami. Har vaakya me kriya \"-ami\" par khatam honi chahiye, kyunki kartaa \"aham\" hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"aham pratah uttishthati\" likh dena - yahan kartaa main hai, isliye \"uttishthami\" aayega. \"Ati\" tab lagti hai jab kartaa \"sah\" ho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: pratah (subah), madhyahne (dopahar), sayam (shaam), ratrau (raat). In shabdon ke saath kriya ka kaal bhi mel khana chahiye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Aham pathami\" ka arth kya hai?   (Uttar: Main padhta hoon.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Wo khaata hai\" Sanskrit me likho.   (Uttar: Sah khadati.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri dincharya likho",
+   "text": "Apni ek din ki dincharya Sanskrit me 6 vaakya me likho - subah se raat tak. Har vaakya me kriya ke sahi roop ko circle karo aur mitra se padhwa kar sunao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Pratah (subah) uthna - \"aham pratah uttishthami\".",
+    "Dantadhavanam (daant saaf) karomi.",
+    "Snanam (snan) karomi, bhojanam (bhojan) khanami.",
+    "Vidyalam (school) gachchhami.",
+    "Ratri (raat) shayanam karomi.",
+    "Vishay: dincharya aur kriya (verbs)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +252,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Pratah (subah) uthna - \"aham pratah uttishthami\"."
-  },
-  {
-   "type": "p",
-   "text": "Dantadhavanam (daant saaf) karomi."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +266,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Snanam (snan) karomi, bhojanam (bhojan) khanami."
-  },
-  {
-   "type": "p",
-   "text": "Vidyalam (school) gachchhami."
-  },
-  {
-   "type": "p",
-   "text": "Ratri (raat) shayanam karomi."
-  },
-  {
-   "type": "p",
-   "text": "Vishay: dincharya aur kriya (verbs)."
   },
   {
    "type": "table",
@@ -189,6 +386,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Dincharya kya hota hai?",
+       "a": "Din bhar ka niyamit kram - uthna, padhai, bhojan, khel aur sona."
+      },
+      {
+       "q": "\"Dantadhavanam\" ka arth kya hai?",
+       "a": "Daant saaf karna (daant-dhulai)."
+      },
+      {
+       "q": "Uttam purush ek vachan ki kriya ka pratyay kya hai?",
+       "a": "-ami (jaise pathami, karomi)."
+      },
+      {
+       "q": "\"Bhojanam khadami\" ka arth likho.",
+       "a": "Main bhojan khaata hoon."
+      },
+      {
+       "q": "\"Vidyalayam gachchhati\" me kartaa kaun hai?",
+       "a": "Sah (wo) - kyunki kriya -ati par khatam hai."
+      },
+      {
+       "q": "Dincharya ka palan kyun karna chahiye?",
+       "a": "Swasth shareer, dhyan aur samay ka sahi upyog ke liye."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: kriya banao",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Sah hasati\" ka arth likho.",
+       "a": "Wo hansata hai."
+      },
+      {
+       "q": "\"Main likhta hoon\" Sanskrit me likho.",
+       "a": "Aham likhami."
+      },
+      {
+       "q": "\"Tvam pathasi\" ka Hindi arth likho.",
+       "a": "Tum padhte ho."
+      },
+      {
+       "q": "Rikta sthan bharo: vayam vidyalayam ___ .",
+       "a": "Gachchhavah (hum vidyalaya jaate hain)."
+      },
+      {
+       "q": "Sayam ke samay tum kya karte ho? Sanskrit me likho.",
+       "a": "Sayam aham pathami (kheladi cha kridami)."
+      },
+      {
+       "q": "\"Namaskaram karomi\" ka arth kya hai?",
+       "a": "Main namaskar (praNAm) karta hoon."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -198,5 +457,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: apni dincharya Sanskrit me bolne ka abhyas karo."
   }
- ]
+ ],
+ "deep_points": [
+  "Pratah (subah) uthna - \"aham pratah uttishthami\".",
+  "Dantadhavanam (daant saaf) karomi.",
+  "Snanam (snan) karomi, bhojanam (bhojan) khanami.",
+  "Vidyalam (school) gachchhami.",
+  "Ratri (raat) shayanam karomi.",
+  "Vishay: dincharya aur kriya (verbs)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

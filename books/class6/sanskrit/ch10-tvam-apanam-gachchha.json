@@ -15,28 +15,201 @@
    "text": "Tvam Apanam Gachchha (Bazaar) - shabd-arth, vakya aur abhyas."
   },
   {
-   "type": "p",
-   "text": "\"Tvam apanam gachchha\" - tum dukaan par jaao."
+   "type": "h2",
+   "text": "1. Paath ka parichay",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Aapana (dukaan) me kya-kya milta hai?"
+   "text": "\"Tvam apanam gachchha\" ka arth hai - tum dukaan (apan) par jaao. Is paath me bazaar/dukaan ki baat-cheet hai: kya khareedna hai, daam kya hai, kitna tola, kitna paisa dena hai. Isi tarah Sanskrit me vyavaharik (rozmarra) bhasha sikhaayi jaati hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kray-vikray (kharidna-bechana) ke shabd."
+   "text": "Apanah ka matlab hai dukaan ya bazaar. Wahan se cheezein khareedi jaati hain - phalam (phal), shakam (sabzi), dugdham (doodh), modakah (laddoo) aur pathyapustakam.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Apanah",
+     "dukaan, bazaar"
+    ],
+    [
+     "Gachchha",
+     "jaao (aadesh)"
+    ],
+    [
+     "Mulyam",
+     "daam, keemat"
+    ],
+    [
+     "Krayah",
+     "khareedna, mulya dena"
+    ],
+    [
+     "Vikrayah",
+     "bechna"
+    ],
+    [
+     "Mudra",
+     "sikka, paisa"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bazaar ki baat-cheet",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Mulya (price) poochhne ke vakya - \"kati mulyam?\""
+   "text": "Dukaan par jaakar pehle poochho: mulyam kim? (daam kya hai?). Phir kehna hai: idam mulyam bahu adhikam asti (ye daam bahut zyada hai). Ant me krayam karomi (main khareed leta hoon) ya vikrayam karomi (main bech deta hoon).",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Vinamrata se baat karo."
+   "text": "Aise vaakyaon me \"-am\" wale shabd karm hote hain - phalam, dugdham, shakam. Kriya kartaa ke saath melti hai: aham phalam kreenami (main phal khareedta hoon).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Tvam apanam gachchha",
+     "Tum dukaan jaao"
+    ],
+    [
+     "Mulyam kim asti?",
+     "Daam kya hai?"
+    ],
+    [
+     "Idam mulyam adhikam asti",
+     "Ye daam zyada hai"
+    ],
+    [
+     "Aham phalam kreenami",
+     "Main phal khareedta hoon"
+    ],
+    [
+     "Dhanyavadah",
+     "Dhanyavad, shukriya"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Ganana aur paisa",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Vishay: vyavhaar aur samvad."
+   "text": "Bazaar me ganana (ginti) kaam aati hai: ekah (1), dvau (2), trayah (3), chatvarah (4), pancha (5). Daam batane ke liye rupakam (rupaya) ke saath sankhya jodo - pancha rupakani (paanch rupye).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bazaar me imaandaari ka bhi paath hai: sahi tola, sahi daam aur samay par paisa dena. Yahi vyapaar ki niyat hai - jhoota tolne wala apna vishwas kho deta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Prashn: Dukaan par ho - 2 ok kray samvad likho.",
+     ""
+    ],
+    [
+     "(1) Grahak: namaste, mulyam kim asti?",
+     ""
+    ],
+    [
+     "(2) Dukaandar: phalasya mulyam pancha rupakani asti.",
+     ""
+    ],
+    [
+     "(3) Grahak: idam mulyam adhikam asti; chatvari rupakani deyaami.",
+     ""
+    ],
+    [
+     "(4) Dukaandar: astu, phalam grihana. Isi tarah chhota samvad poora ho jaata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: aadesh (order) me galat kriya lagana. \"Tvam gachchhati\" galat hai - madhyam purush ek vachan ka aadesh \"gachchha\" hota hai. Aadesh me kriya ka roop alag hota hai, ratna na padho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: aadesh (command) ke roop: gachchha (jaa), path (padh -> patha), likh (likh -> likha), shrin (sun -> shrinu). Tum ke liye ye roop aksar mukhya dhatu jaisa hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Mulyam kim asti?\" ka arth kya hai?   (Uttar: Daam kya hai?)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Apanah\" kya hota hai?   (Uttar: Dukaan / bazaar.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna mini-bazaar",
+   "text": "Kaksha me \"Sanskrit bazaar\" lagao - har bachche ke paas ek vastu (pencil, phool, mithai). Har vastu par mulyam likho aur Sanskrit me kray-vikray karo. Ant me likho - kisne kitna \"labh\" kamaya.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"Tvam apanam gachchha\" - tum dukaan par jaao.",
+    "Aapana (dukaan) me kya-kya milta hai?",
+    "Kray-vikray (kharidna-bechana) ke shabd.",
+    "Mulya (price) poochhne ke vakya - \"kati mulyam?\"",
+    "Vinamrata se baat karo.",
+    "Vishay: vyavhaar aur samvad."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -157,6 +330,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Tvam apanam gachchha\" ka arth likho.",
+       "a": "Tum dukaan par jaao."
+      },
+      {
+       "q": "\"Mulyam\" ka arth kya hai?",
+       "a": "Daam, keemat."
+      },
+      {
+       "q": "Kray aur vikray me farak likho.",
+       "a": "Kray = khareedna; vikray = bechna."
+      },
+      {
+       "q": "\"Aham phalam kreenami\" ka arth kya hai?",
+       "a": "Main phal khareedta hoon."
+      },
+      {
+       "q": "Sanskrit me 5 tak ginti likho.",
+       "a": "Ekah, dvau, trayah, chatvarah, pancha."
+      },
+      {
+       "q": "Bazaar me imaandaari kaise dikhayein?",
+       "a": "Sahi tola, sahi daam aur samay par paisa dene se."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: vyavaharik Sanskrit",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Pancha rupakani\" kya hai?",
+       "a": "Paanch rupye - mulya batane ka tarika."
+      },
+      {
+       "q": "Dukaandar se kya poochhenge?",
+       "a": "Mulyam kim asti? (daam kya hai)."
+      },
+      {
+       "q": "\"Dhanyavadah\" ka arth likho.",
+       "a": "Dhanyavad, shukriya."
+      },
+      {
+       "q": "Rikta sthan bharo: aham dugdham ___ .",
+       "a": "Kreenami (main doodh khareedta hoon)."
+      },
+      {
+       "q": "Bazaar me kya-kya milta hai? Sanskrit me teen likho.",
+       "a": "Phalam, shakam, dugdham."
+      },
+      {
+       "q": "Vyapaar me sahi vyavhar kyun zaroori hai?",
+       "a": "Isse vishwas banta hai aur dono paksh khush rehte hain."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -166,5 +401,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: samvad jodi me bol kar abhyas karo."
   }
- ]
+ ],
+ "deep_points": [
+  "\"Tvam apanam gachchha\" - tum dukaan par jaao.",
+  "Aapana (dukaan) me kya-kya milta hai?",
+  "Kray-vikray (kharidna-bechana) ke shabd.",
+  "Mulya (price) poochhne ke vakya - \"kati mulyam?\"",
+  "Vinamrata se baat karo.",
+  "Vishay: vyavhaar aur samvad."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

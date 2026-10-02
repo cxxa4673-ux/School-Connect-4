@@ -15,6 +15,195 @@
    "text": "Aham Cha Tvam Cha (Verb - As) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "h2",
+   "text": "1. Kriya aur dhatu",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kriya ka matlab hai kaam karne wala shabd - jaise padhna, khelna, hona. Har kriya ka mool roop dhatu hota hai; \"as\" dhatu ka arth hai hona. Isi dhatu se asmi, asi, asti jaise roop bante hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dhatu me purush, vachan aur kal ke hisaab se pratyay (ending) lagti hain. Sanskrit me teen purush hote hain: pratham purush (wo), madhyam purush (tum) aur uttam purush (main).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Purush",
+    "Ek vachan",
+    "Dvi vachan",
+    "Bahu vachan"
+   ],
+   "rows": [
+    [
+     "Pratham (wo)",
+     "asti (अस्ति)",
+     "stah (स्तः)",
+     "santi (सन्ति)"
+    ],
+    [
+     "Madhyam (tum)",
+     "asi (असि)",
+     "sthah (स्थः)",
+     "stha (स्थ)"
+    ],
+    [
+     "Uttam (main)",
+     "asmi (अस्मि)",
+     "svah (स्वः)",
+     "smah (स्मः)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. As dhatu ke vaakya",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "As dhatu se hum batate hain ki koi cheez hai ya nahi. Jaise: aham balakah asmi (main balak hoon), tvam balikah asi (tum balak ho), sah chhatrah asti (wo chhatra hai). Yahan \"aham-tvam-sah\" sarvanam hain aur asmi-asi-asti kriyaayein.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bahu vachan me: vayam balakah smah (hum balak hain), yuyam balakah stha (tum sab balak ho), te balakah santi (wo sab balak hain). Dhyan do: kriya ke roop purush ke saath mel khate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vakya (Sanskrit)",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Aham chhatrah asmi",
+     "Main chhatra hoon"
+    ],
+    [
+     "Tvam chhatrah asi",
+     "Tum chhatra ho"
+    ],
+    [
+     "Sah chhatrah asti",
+     "Wo chhatra hai"
+    ],
+    [
+     "Vayam chhatrah smah",
+     "Hum chhatra hain"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Sadharan vaakya banana",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vaakya banane ka kram: pehle kartaa (karne wala), phir karm ya visheshan, ant me kriya. Jaise \"aham varnamalam pathami\" me aham kartaa hai, varnamalam karm hai aur pathami kriya hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab do baatein jodni ho to \"cha\" lagate hain: aham cha tvam cha - main aur tum. Yahi \"cha\" ka arth \"aur\" hota hai. Isi se paath ka naam bana hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Prashn: \"Aham cha tvam cha\" ka arth likho aur ek vaakya banao.",
+     ""
+    ],
+    [
+     "(1) aham = main, tvam = tum, cha = aur.",
+     ""
+    ],
+    [
+     "(2) Arth: main aur tum.",
+     ""
+    ],
+    [
+     "(3) Vaakya banao: aham cha tvam cha vidyalayam gachchhavah (main aur tum vidyalaya jaate hain).",
+     ""
+    ],
+    [
+     "(4) Dhyan: bahu vachan ki kriya gachchhavah hai kyunki do log hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kriya ko kartaa ke saath mel na khana. \"Aham chhatrah asti\" galat hai - sahi \"aham chhatrah asmi\" hai. As dhatu ke saathe pratyay yaad rakho: asmi, asi, asti."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: as dhatu ke roop - asmi, asi, asti; svah, sthah, stah; smah, stha, santi. Purush ka kram pratham, madhyam, uttam (wo-tum-main) hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Vayam chhatrah ___\" me kya aayega?   (Uttar: Smah - bahu vachan, uttam purush.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Cha\" ka arth kya hai?   (Uttar: Aur.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Swayam parichay",
+   "text": "Sanskrit me 5 vaakya banao apne parichay ke: aham (naam) asmi, aham (kaksha) pathami, mama mitram (naam) asti, aham (gaon) nivasaami. Sab me kriya ke sahi roop par gaur karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"Aham\" - main, \"tvam\" - tum, \"sah\" - wo.",
+    "Kriya (verb) \"as\" (hona) ka prayog - asmi, asi, asti.",
+    "Aham balakah asmi - main ladka hoon.",
+    "Tvam balika asi - tum ladki ho.",
+    "Sah chhatrah asti - wo vidyarthi hai.",
+    "Vishay: vakya rachna aur kriya."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +220,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "\"Aham\" - main, \"tvam\" - tum, \"sah\" - wo."
-  },
-  {
-   "type": "p",
-   "text": "Kriya (verb) \"as\" (hona) ka prayog - asmi, asi, asti."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +234,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Aham balakah asmi - main ladka hoon."
-  },
-  {
-   "type": "p",
-   "text": "Tvam balika asi - tum ladki ho."
-  },
-  {
-   "type": "p",
-   "text": "Sah chhatrah asti - wo vidyarthi hai."
-  },
-  {
-   "type": "p",
-   "text": "Vishay: vakya rachna aur kriya."
   },
   {
    "type": "table",
@@ -189,6 +354,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Dhatu kise kehte hain?",
+       "a": "Kriya ka mool roop - jaise \"as\" (hona)."
+      },
+      {
+       "q": "As dhatu ke ek vachan ke teen roop likho.",
+       "a": "Uttam: asmi, madhyam: asi, pratham: asti."
+      },
+      {
+       "q": "\"Sah pathati\" ka arth kya hai?",
+       "a": "Wo padhta hai (pratham purush, ek vachan)."
+      },
+      {
+       "q": "Teen purush kaun-kaun hain?",
+       "a": "Pratham (wo), madhyam (tum), uttam (main)."
+      },
+      {
+       "q": "\"Yuyam\" ka arth kya hai?",
+       "a": "Tum sab (madhyam purush, bahu vachan)."
+      },
+      {
+       "q": "Vaakya me kriya kahan aati hai?",
+       "a": "Aam taur par ant me - Sanskrit ka kram kartaa-karm-kriya hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: kriya abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Aam\" khane wala vaakya banao.",
+       "a": "Aham aam khadami (main aam khaata hoon)."
+      },
+      {
+       "q": "Rikta sthan bharo: tvam chhatrah ___ .",
+       "a": "Asi."
+      },
+      {
+       "q": "Bahu vachan me \"vayam\" ke saath kya aayega?",
+       "a": "Smah - vayam chhatrah smah."
+      },
+      {
+       "q": "\"Cha\" ka prayog karke ek vaakya banao.",
+       "a": "Aham cha bhrata cha pathavah."
+      },
+      {
+       "q": "Hindi aur Sanskrit ke vaakya-kram me kya farak hai?",
+       "a": "Hindi me kriya beech/ant me aa sakti hai; Sanskrit me aam taur par ant me aati hai."
+      },
+      {
+       "q": "\"Asmi\" ka kaal kya hai?",
+       "a": "Vartman kal (abhi ka samay)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -198,5 +425,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 5 vakya bolo \"asmi/asi/asti\" ke saath."
   }
- ]
+ ],
+ "deep_points": [
+  "\"Aham\" - main, \"tvam\" - tum, \"sah\" - wo.",
+  "Kriya (verb) \"as\" (hona) ka prayog - asmi, asi, asti.",
+  "Aham balakah asmi - main ladka hoon.",
+  "Tvam balika asi - tum ladki ho.",
+  "Sah chhatrah asti - wo vidyarthi hai.",
+  "Vishay: vakya rachna aur kriya."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

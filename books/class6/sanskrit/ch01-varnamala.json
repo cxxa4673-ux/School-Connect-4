@@ -15,6 +15,221 @@
    "text": "Vayam Varnamalam Pathamah (Varnamala) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "h2",
+   "text": "1. Varnamala kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Varnamala bhasha ki neev hai - jaise ghar ki eent. Sanskrit me varn (letters) ko do bhaagon me baantte hain: svar (vowels) aur vyanjan (consonants). Svar swayam bolne me aate hain aur vyanjan svar ke sahaare bolne me aate hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit ki varnamala me 13 svar aur 33 vyanjan hote hain. Svar: a, aa, i, ee, u, oo, ri, e, ai, o, au - inke saath am (anusvar) aur ah (visarg) ko plat maana jaata hai. Inhi se saare shabd bante hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vyanjan ke paanch samuh hote hain: sparsh (25), anunasik (5), antasth (4), ushm (4) aur sanyutk (2 - ksh, gya). Har samuh me varga ke hisaab se paanch varga (क-वर्ग, च-वर्ग, ट-वर्ग, त-वर्ग, प-वर्ग) hote hain. Isi liye Sanskrit ko \"varnamala ka shastra\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Svar",
+    "Uchcharan",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "अ",
+     "hrasva",
+     "अमर"
+    ],
+    [
+     "आ",
+     "deergha",
+     "आम (aam)"
+    ],
+    [
+     "इ / ई",
+     "hrasva / deergha",
+     "इति / ईश"
+    ],
+    [
+     "उ / ऊ",
+     "hrasva / deergha",
+     "उमा / ऊन"
+    ],
+    [
+     "ऋ",
+     "svar",
+     "ऋषि"
+    ],
+    [
+     "ए, ऐ, ओ, औ",
+     "sandhyakshar",
+     "एक, ऐरावत, ओख, औषध"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samuh",
+    "Varn",
+    "Ginti"
+   ],
+   "rows": [
+    [
+     "स्पर्श (sparsh)",
+     "क ख ग घ ङ - च छ ज झ ञ - ट ठ ड ढ ण - त थ द ध न - प फ ब भ म",
+     "25"
+    ],
+    [
+     "अनुनासिक (anunasik)",
+     "ङ ञ ण न म",
+     "5"
+    ],
+    [
+     "अन्तस्थ (antasth)",
+     "य र ल व",
+     "4"
+    ],
+    [
+     "ऊष्म (ushm)",
+     "श ष स ह",
+     "4"
+    ],
+    [
+     "संयुक्त (sanyutk)",
+     "क्ष, ज्ञ",
+     "2"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Likhne ke niyam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vyanjan ke neeche jab koi matra nahi hoti, to usme \"a\" chhupa hota hai - jaise \"k\" ka uchcharan \"ka\" hota hai. Kisi vyanjan ko bina svar ke likhna ho to halant lagate hain - jaise क् (k bina svar ke). Do vyanjan mil kar sanyutk akshar banate hain - jaise k + sh = ksh.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Matraayein vyanjan ke baad lagti hain: kaa, ki, kee, ku, koo, ke, kai, ko, kau. Isi tarah r ki matra (ri) aur anusvar (am) bhi lagti hai. Shabd likhte samay matra ki jagah galat hone se arth badal jaata hai - isliye shabd ko bol kar likho.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Varnavichchhed (shabd todna)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Varnavichchhed ka matlab hai shabd ke varn alag-alag karke likhna. Jaise \"ramah\" = r + a + m + a + h. Isse varn ki pahchan pakki hoti hai aur likhne me galti kam hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Varnamala sabhi vidyaon ki kunjee hai - padhna, likhna, shabd-arth aur vaakyam banana, sab isi se shuru hota hai. Isi liye pehla paath varnamala ka hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Prashn: \"Vayam varnamalam pathamah\" - is vaakya ka arth likho.",
+     ""
+    ],
+    [
+     "(1) Shabdon ko alag karo: vayam = hum, varnamalam = varnamala ko, pathamah = padhte hain.",
+     ""
+    ],
+    [
+     "(2) Poore arth likho: hum varnamala padhte hain.",
+     ""
+    ],
+    [
+     "(3) Kriya (pathamah) vaakya ke ant me aati hai - Sanskrit ka kram yaad rakho.",
+     ""
+    ],
+    [
+     "(4) Aise hi apne vaakya banaiye: vayam shlokam pathamah.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Yahan galti hoti hai: \"a\" aur \"aa\" ki matra ko ek samaan likhna, aur halant lagana bhool jaana. Jaise rama aur ramah alag hain. Shabd bol kar likho - aawaz hi sahi matra batati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: svar = 13 (a se au tak 11 + am, ah), vyanjan = 33. Kul 46 varn maane jaate hain. Paanchve varga (प-वर्ग) me m, aur ushm me श, ष, स, ह aate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sanskrit me kitne svar hote hain?   (Uttar: 13 - 11 svar (a se au) + am + ah.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"ksh\" aur \"gya\" kis samuh ke vyanjan hain?   (Uttar: Sanyutk vyanjan - do vyanjon se bane hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Varnamala gao",
+   "text": "Varnamala ko dhoon me gao - \"a aa i ee u oo ri, e ai o au am ah\". Phir apne naam ke akshar gino aur likho: mere naam me kitne svar aur kitne vyanjan hain?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sanskrit ki varnamala (alphabet) - svar aur vyanjan.",
+    "Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au.",
+    "Vyanjan (consonants) - ka varga se ha tak.",
+    "Varnamala padhne se uchcharan (pronunciation) saaf hota hai.",
+    "Sanskrit ki lipi Devanagari hai - yahan roman me likha hai.",
+    "Abhyas: svar aur vyanjan zor se bolo."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +250,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Sanskrit ki varnamala (alphabet) - svar aur vyanjan."
-  },
-  {
-   "type": "p",
-   "text": "Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +260,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Vyanjan (consonants) - ka varga se ha tak."
-  },
-  {
-   "type": "p",
-   "text": "Varnamala padhne se uchcharan (pronunciation) saaf hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Sanskrit ki lipi Devanagari hai - yahan roman me likha hai."
-  },
-  {
-   "type": "p",
-   "text": "Abhyas: svar aur vyanjan zor se bolo."
   },
   {
    "type": "table",
@@ -189,6 +380,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Svar aur vyanjan me kya farak hai?",
+       "a": "Svar swayam bole jaate hain; vyanjan svar ke sahaare bole jaate hain."
+      },
+      {
+       "q": "Varnamala ki ginti likho.",
+       "a": "13 svar aur 33 vyanjan - kul 46 varn."
+      },
+      {
+       "q": "Halant ka kya kaam hai?",
+       "a": "Vyanjan ko bina svar ke dikhane ke liye - jaise k ka halant roop."
+      },
+      {
+       "q": "\"Pathamah\" ka arth kya hai?",
+       "a": "Hum padhte hain - kriya hai."
+      },
+      {
+       "q": "Sparsh vyanjon ki ginti batao.",
+       "a": "25 - paanch vargon me 5-5."
+      },
+      {
+       "q": "Anusvar aur visarg ka ek-ek udaharan do.",
+       "a": "Anusvar: am (jaise \"gachchhami\"), visarg: ah (jaise \"ramah\")."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: varna abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Varnamala\" shabd ka varnavichchhed likho.",
+       "a": "व + र + ् + ण + म + ा + ल + ा."
+      },
+      {
+       "q": "Do sanyutk vyanjon ke naam likho.",
+       "a": "क्ष (k + sh) aur ज्ञ (j + ny)."
+      },
+      {
+       "q": "Hrasva aur deergha svar me farak likho.",
+       "a": "Hrasva chhota (a, i, u), deergha lamba (aa, ee, oo)."
+      },
+      {
+       "q": "\"Vayam\" ka arth likho.",
+       "a": "Hum (uttam purush, bahu vachan)."
+      },
+      {
+       "q": "Apne naam ke pehle akshar ka varnavichchhed likho.",
+       "a": "Jaise \"kamal\" = k + a + m + a + l."
+      },
+      {
+       "q": "Sanskrit shabd likhte samay kya dhyan rakhna chahiye?",
+       "a": "Matra aur halant sahi lagao; shabd bol kar likho."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -198,5 +451,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 5 minute varnamala zor se bolo - uchcharan saaf hoga."
   }
- ]
+ ],
+ "deep_points": [
+  "Sanskrit ki varnamala (alphabet) - svar aur vyanjan.",
+  "Svar (vowels) - a, aa, i, ee, u, oo, ri, e, ai, o, au.",
+  "Vyanjan (consonants) - ka varga se ha tak.",
+  "Varnamala padhne se uchcharan (pronunciation) saaf hota hai.",
+  "Sanskrit ki lipi Devanagari hai - yahan roman me likha hai.",
+  "Abhyas: svar aur vyanjan zor se bolo."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

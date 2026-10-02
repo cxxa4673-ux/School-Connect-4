@@ -129,7 +129,14 @@ def romanize_block(b):
     return out
 
 
-def blocks_for(kit, spec):
+# Jin kitaabon ka PDF Devanagari me chhapta hai (deva_books.py), unke deep
+# content me Devanagari likhna theek hai - wahan se use roman banane se matra
+# aur akshar bigad jaate hain (jaise ट -> ta). Baaki kitaabon me Devanagari ko
+# safety ke liye roman kar dete hain.
+DEVA_SUBJECTS = ('hindi', 'sanskrit', 'school-extra', 'extra')
+
+
+def blocks_for(kit, spec, keep_deva=False):
     """DSL spec -> (chapter blocks, extra exercise sections)."""
     blocks = []
     ex_sections = []
@@ -176,11 +183,14 @@ def blocks_for(kit, spec):
             for pair in item[2]:
                 q, a = (list(pair) + ['', ''])[:2]
                 items.append({'q': q, 'a': a})
-            items = [{'q': romanize(i['q']), 'a': romanize(i['a'])} for i in items]
+            if not keep_deva:
+                items = [{'q': romanize(i['q']), 'a': romanize(i['a'])} for i in items]
             ex_sections.append({'name': item[1], 'type': 'extra', 'items': items, 'deep': True})
         else:
             raise ValueError('unknown deep kind: %r' % (kind,))
-    return [romanize_block(b) for b in blocks], ex_sections
+    if not keep_deva:
+        blocks = [romanize_block(b) for b in blocks]
+    return blocks, ex_sections
 
 
 STEP_RE = re.compile(r'\s*\((\d+)\)\s*')
@@ -236,7 +246,7 @@ ANCHOR_TYPES = ('qbox', 'keywords', 'exercise', 'table', 'box', 'bullets', 'imag
                 'numberline', 'clock', 'boardfocus', 'pyq', 'mistakes', 'formula', 'revision')
 
 
-def deepen_chapter(kit, ch, spec):
+def deepen_chapter(kit, ch, spec, keep_deva=False):
     """Chapter ke andar deep content daalo (ek hi baar)."""
     ch, n_before = _strip_deep(ch)
     blocks = ch.get('blocks') or []
@@ -272,7 +282,7 @@ def deepen_chapter(kit, ch, spec):
                 body_start = i
                 break
     rest = [b for b in blocks[body_start:] if b.get('type') != 'p']
-    deep, ex_sections = blocks_for(kit, spec)
+    deep, ex_sections = blocks_for(kit, spec, keep_deva=keep_deva)
     if not deep:
         return 0
     new = [dict(b, deep=True) for b in deep]
@@ -312,7 +322,7 @@ def run(apply=False, only=None):
             continue
         if not spec:
             continue
-        n = deepen_chapter(kit, probe, spec)
+        n = deepen_chapter(kit, probe, spec, keep_deva=subject in DEVA_SUBJECTS)
         if n and apply:
             with open(f, 'w', encoding='utf-8') as fh:
                 json.dump(probe, fh, ensure_ascii=False, indent=1)
