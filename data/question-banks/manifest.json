@@ -369,7 +369,14 @@
       "total": 75,
       "kept": 75,
       "excluded": [],
-      "corrections": [],
+      "corrections": [
+        {
+          "q": 17,
+          "tags": [
+            "text_corrected"
+          ]
+        }
+      ],
       "figures": [
         32,
         36,
