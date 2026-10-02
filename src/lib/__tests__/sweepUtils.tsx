@@ -85,7 +85,7 @@ export const boot = async () => {
 export const ROLE_MARKER: Record<string, RegExp> = {
   student: /Launch Live CBT Mock Test|Solve PYQs|Daily Prep Streak/i,
   parent: /Child Live Overview|Link child to view details/i,
-  teacher: /Faculty Overview|\+ Compose Test|My Batches & Students/i,
+  teacher: /Faculty Dashboard|Faculty Overview|\+ Compose Test|My Batches/i,
   institution_admin: /Campus dashboard|Invite a student/i,
 };
 

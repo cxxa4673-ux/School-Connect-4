@@ -83,7 +83,7 @@ async function asTeacher() {
   await signupConfirmed('teacher', EMAIL, NAME);
   await boot();
   await completeOnboarding('teacher');
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 60000 });
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 60000 });
   await act(async () => { await new Promise((r) => setTimeout(r, 600)); });
 }
 

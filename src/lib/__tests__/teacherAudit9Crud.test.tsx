@@ -133,7 +133,7 @@ async function asTeacher() {
   fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years' } });
   fireEvent.click(screen.getByRole('button', { name: /Next/ }));
   fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), {
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches/i), {
     timeout: 60000,
   });
   await settle(800);
@@ -143,7 +143,7 @@ async function asTeacher() {
 async function publishQuestion(text: string) {
   // The SIDEBAR also carries a "+ Add Question / PYQ" nav item, so a global
   // getByRole is ambiguous — click the one in the dashboard tab bar.
-  const addQ = findBtn(/\+ Add Question \/ PYQ/i);
+  const addQ = findBtn(/^Add Question\b/i);
   expect(addQ, 'the dashboard must offer + Add Question / PYQ').toBeTruthy();
   fireEvent.click(addQ!);
   await settle(500);
@@ -174,7 +174,7 @@ describe('9.1 — a published question can be EDITED (was T-001/T-005)', () => {
 
     // The management tab must exist — before the fix the only question list was
     // the read-only Compose-Test picker.
-    const bankTab = findBtn(/My Question Bank/i);
+    const bankTab = findBtn(/Question Bank/i);
     expect(bankTab, 'a "My Question Bank" tab must exist').toBeTruthy();
     fireEvent.click(bankTab!);
     await settle(500);
@@ -212,7 +212,7 @@ describe('9.1 — a published question can be EDITED (was T-001/T-005)', () => {
   it('refuses to save an edit that empties the question text', async () => {
     await asTeacher();
     await publishQuestion('Which of these is a vector quantity, velocity or speed, and why exactly?');
-    fireEvent.click(findBtn(/My Question Bank/i)!);
+    fireEvent.click(findBtn(/Question Bank/i)!);
     await settle(500);
     fireEvent.click(findBtn(/^Edit$/i)!);
     await settle(400);
@@ -232,7 +232,7 @@ describe('9.2 — a published question can be WITHDRAWN (was T-002/T-006)', () =
     const text = 'What is the moment of inertia of a uniform disc about its central axis?';
     await publishQuestion(text);
 
-    fireEvent.click(findBtn(/My Question Bank/i)!);
+    fireEvent.click(findBtn(/Question Bank/i)!);
     await settle(500);
     const del = findBtn(/^Delete$/i) || findBtn(/Withdraw this question/i);
     expect(del, 'each listed question must offer Delete').toBeTruthy();
@@ -264,7 +264,7 @@ describe('9.3 — a published test can be EDITED without losing attempts (was T-
     await publishQuestion('Which quantity is conserved in an isolated system undergoing collision?');
 
     // Compose a test from the bank.
-    fireEvent.click(screen.getByRole('button', { name: /\+ Create Test/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Create Test/i }));
     await settle(600);
     const title = fieldByLabel(/Test Title|Title/i) as HTMLInputElement | null;
     expect(title, 'the test title box must exist').toBeTruthy();
@@ -321,7 +321,7 @@ describe('9.3 — a published test can be EDITED without losing attempts (was T-
 describe('9.4 — a marketplace listing can be EDITED (was T-004)', () => {
   it('Edit changes title/price and keeps downloads + rating', async () => {
     await asTeacher();
-    fireEvent.click(findBtn(/Content Marketplace/i)!);
+    fireEvent.click(findBtn(/^Marketplace/i)!);
     await settle(700);
 
     const addBtn = findBtn(/Add New Resource/i);

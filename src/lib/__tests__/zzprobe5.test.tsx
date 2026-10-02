@@ -66,7 +66,7 @@ describe('probe5', () => {
     fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '5 yrs' } });
     fireEvent.click(screen.getByRole('button', { name: /Next/ }));
     fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview/i), { timeout: 40000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview/i), { timeout: 40000 });
     await act(async () => { await new Promise((r2) => setTimeout(r2, 1000)); });
 
     for (const v of ['ai-tools', 'forum', 'doubt-chat', 'syllabus', 'study-groups', 'teacher-portal']) {

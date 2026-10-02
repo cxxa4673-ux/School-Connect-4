@@ -173,6 +173,9 @@ export type AppView =
   | 'daily-goals'
   | 'tos'
   | 'privacy'
+  // Legal/informational pages, reachable signed in and signed out alike.
+  | 'contact'
+  | 'refund'
   | 'parent-mirror'
   | 'parent-reports'
   | 'parent-link'

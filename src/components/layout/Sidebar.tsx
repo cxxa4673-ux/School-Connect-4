@@ -9,6 +9,24 @@ import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode, canSwitchRoles } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
 import { Button } from '../ui/Button';
+import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
+
+/**
+ * The bottom-of-rail legal links. Kept short (one word each) because the rail
+ * is narrow; the pages themselves carry the full titles.
+ */
+const LEGAL_SIDEBAR_LABEL: Record<LegalDocId, string> = {
+  privacy: 'Privacy',
+  terms: 'Terms',
+  contact: 'Support',
+  refund: 'Refund',
+};
+
+const LEGAL_SIDEBAR_LINKS = LEGAL_PAGE_ORDER.map((doc) => ({
+  doc,
+  view: LEGAL_VIEW_FOR_DOC[doc],
+  label: LEGAL_SIDEBAR_LABEL[doc],
+}));
 
 interface NavItem {
   id: AppView;
@@ -226,18 +244,37 @@ export const Sidebar: React.FC = () => {
   // teacher-doubts, teacher-create-question, teacher-create-test aur
   // teacher-marketplace — chhah alag sidebar entries asal me EK HI page
   // (TeacherDashboard) ke tabs the. Page par pahunchte hi sab tabs upar hi
-  // milte hain, isliye ab sirf ek entry hai. Baaki views (deep links, role
-  // redirect) waise hi zinda hain — sidebar bas unhe dobara list nahi karta.
-  // Badge = asli open doubts (portal ke overview card se wahi count).
-  const teacherMenuItems: NavItem[] = [
-    { id: 'teacher-portal', label: 'Faculty & Content Creator Portal', icon: GraduationCap, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
+  // milte hain, isliye flat list chhoti ki gayi. Baaki views (deep links, role
+  // redirect) waise hi zinda hain.
+  //
+  // Redesign (2026-10-02, part 2): the consolidation was right, but it left
+  // ONE flat list of eleven entries headed by "Faculty & Content Creator
+  // Portal" — 33 characters, and not the word anybody looks for when they
+  // want their home screen. A teacher signing in genuinely could not find a
+  // dashboard, because nothing in their sidebar was called one.
+  //
+  // Two changes, no new entries: the portal item is now "Dashboard" with the
+  // student side's LayoutDashboard icon, and the rail is split into the same
+  // three titled groups the student has had all along. The five tab aliases
+  // stay consolidated away — the page's own tab bar already carries them.
+  const teacherPrimaryItems: NavItem[] = [
+    { id: 'teacher-portal', label: 'Dashboard', icon: LayoutDashboard, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     // Badge is the teacher's REAL subject (profile) — not a hardcoded "Physics".
     { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: primarySubject(currentUser), badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'test-series', label: 'Classroom Tests', icon: ListChecks },
+  ];
+
+  // Publishing surfaces. These are genuinely their OWN screens (not aliases of
+  // a dashboard tab), which is why they are listed and the composer tabs
+  // are not.
+  const teacherStudioItems: NavItem[] = [
     { id: 'ncert', label: 'Library', icon: Library },
     { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee, badge: marketplaceBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'book-store', label: 'Book Store', icon: Store },
+  ];
+
+  const teacherCommunityItems: NavItem[] = [
     { id: 'study-groups', label: 'Study Groups', icon: Users },
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
@@ -537,17 +574,36 @@ export const Sidebar: React.FC = () => {
           </div>
         )}
 
-        {/* 3. TEACHER ONLY NAVIGATION */}
+        {/* 3. TEACHER ONLY NAVIGATION — same three-group shape as the student
+            side (Core Navigation / tools / Community) so the two portals are
+            navigated the same way. */}
         {currentUser.role === 'teacher' && (
-          <div className={NAV_GROUP}>
-            {renderSectionHeading(
-              'sidebar-faculty-heading',
-              'Faculty Portal',
-              'text-purple-400',
-              <GraduationCap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />,
-            )}
-            {renderNavList(teacherMenuItems, 'sidebar-faculty-heading')}
-          </div>
+          <>
+            <div className={NAV_GROUP}>
+              {renderSectionHeading(
+                'sidebar-faculty-heading',
+                'Faculty Desk',
+                'text-purple-400',
+                <GraduationCap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />,
+              )}
+              {renderNavList(teacherPrimaryItems, 'sidebar-faculty-heading')}
+            </div>
+
+            <div className={NAV_GROUP}>
+              {renderSectionHeading('sidebar-studio-heading', 'Content Studio')}
+              {renderNavList(teacherStudioItems, 'sidebar-studio-heading')}
+            </div>
+
+            <div className={NAV_GROUP}>
+              {renderSectionHeading(
+                'sidebar-faculty-community-heading',
+                'Community',
+                'text-slate-400',
+                <Users className="w-3 h-3 text-slate-500" aria-hidden="true" />,
+              )}
+              {renderNavList(teacherCommunityItems, 'sidebar-faculty-community-heading')}
+            </div>
+          </>
         )}
 
         {/* 4. INSTITUTION ADMIN ONLY NAVIGATION */}
@@ -659,29 +715,29 @@ export const Sidebar: React.FC = () => {
 
         {/* Legal links — real <a> elements: they ARE navigation, they open in a
             new tab / can be copied, and the legal pages are reachable while
-            signed out (App.tsx renders them for guests too). */}
-        <nav aria-label="Legal" className="flex items-center gap-1.5 pt-1">
-          <a
-            href="?view=tos"
-            onClick={(e) => {
-              e.preventDefault();
-              setCurrentView('tos');
-            }}
-            className="rounded-md px-1.5 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
-          >
-            Terms
-          </a>
-          <span aria-hidden="true" className="text-[10px] text-slate-400">•</span>
-          <a
-            href="?view=privacy"
-            onClick={(e) => {
-              e.preventDefault();
-              setCurrentView('privacy');
-            }}
-            className="rounded-md px-1.5 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
-          >
-            Privacy
-          </a>
+            signed out (App.tsx renders them for guests too).
+            All four pages come from LEGAL_PAGE_ORDER, so the sidebar can never
+            list a page that does not exist — or miss one that does. */}
+        <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-1 gap-y-0.5 pt-1">
+          {LEGAL_SIDEBAR_LINKS.map((link, index) => (
+            <React.Fragment key={link.doc}>
+              {index > 0 && (
+                <span aria-hidden="true" className="text-[10px] text-slate-600">
+                  •
+                </span>
+              )}
+              <a
+                href={`?view=${link.view}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setCurrentView(link.view as AppView);
+                }}
+                className="rounded-md px-1.5 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
+              >
+                {link.label}
+              </a>
+            </React.Fragment>
+          ))}
         </nav>
       </div>
     </aside>

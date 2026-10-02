@@ -700,8 +700,11 @@ describe('teacher — an independent teacher is never shown a borrowed campus', 
     expect(text()).toMatch(/Assigned Institution:\s*—/);
 
     // And the batches tab says so instead of listing a placeholder school.
+    // (2026-10-02: the tab chip is now labelled "My Batches" — the portal's
+    // tab bar was shortened so seven chips stop forcing a horizontal
+    // scrollbar across the whole content column.)
     const batchesTab = Array.from(document.querySelectorAll('button')).find((b) =>
-      /My Batches & Students/.test(b.textContent || '')
+      /My Batches/.test(b.textContent || '')
     );
     if (batchesTab) {
       fireEvent.click(batchesTab);

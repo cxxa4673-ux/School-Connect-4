@@ -67,7 +67,7 @@ async function asTeacher(subject = 'Chemistry', email = EMAIL) {
   fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years' } });
   fireEvent.click(screen.getByRole('button', { name: /Next/ }));
   fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), {
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches/i), {
     timeout: 60000,
   });
   await act(async () => {
@@ -153,7 +153,7 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
     cleanup();
     await signIn(EMAIL);
     await boot();
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), {
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches/i), {
       timeout: 60000,
     });
     expect(live().subject, 'subject after re-login').toBe('Chemistry');
@@ -174,7 +174,7 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
       const leakedParent = /Child Live Overview|Linked Child|Parent Mirror Portal|AI Progress Guard/i.test(t);
       expect(leakedAdmin, `${v}: institution-admin UI rendered for a teacher`).toBe(false);
       expect(leakedParent, `${v}: parent UI rendered for a teacher`).toBe(false);
-      const bounced = /Faculty Overview|Faculty & Content Creator Portal|My Batches/i.test(t);
+      const bounced = /Faculty Dashboard|Faculty Overview|Faculty & Content Creator Portal|My Batches/i.test(t);
       const refused = /Not available for your role/i.test(t);
       expect(bounced || refused, `${v}: neither redirected nor refused — got "${t.slice(0, 120)}"`).toBe(true);
     }
@@ -757,8 +757,13 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
     expect(sidebar, 'm9: the tab-alias duplicates are consolidated out of the sidebar').not.toContain(
       "id: 'teacher-batches'"
     );
+    // Redesign (2026-10-02): the consolidation stands — still ONE entry for
+    // the whole portal — but it is now called "Dashboard", with the student
+    // side's LayoutDashboard icon. The old 33-character label ("Faculty &
+    // Content Creator Portal") was the reason a signed-in teacher reported
+    // having "no dashboard at all": nothing in their sidebar was named one.
     expect(sidebar, 'm9: a single portal entry drives the whole teacher dashboard').toContain(
-      "id: 'teacher-portal', label: 'Faculty & Content Creator Portal'"
+      "id: 'teacher-portal', label: 'Dashboard'"
     );
     expect(sidebar, 'm9: the portal badge is the real open-doubt count').toContain(
       'badge: teacherDoubtBadge'
