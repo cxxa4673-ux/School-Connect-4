@@ -24,6 +24,183 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Kahani ka saar (story summary)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Twin Melodies do behnon ki kahani hai jo ek hi chhote gharonde (shelter) me pali hain. Ek gaana gaati hai, doosri saaz bajati hai - aur dono milkar aisa sur banati hain ki sunne wale ruk jaate hain. Unki zindagi me sangit hi unki bhasha hai: khushi ho ya dukh, dono suron me bayan hota hai. Gaon ke mela me unhone imaandaari se pesh kiya - bina dar, bina dikhave; log kehte hain - \"Do sur, ek dil.\" Kahani dikhati hai ki kala (art) rishte banati hai aur sangeet sabko jodta hai - amir-garib, chhote-bade, sab ek sur me baith jaate hain. Kabhi-kabhi paisa kam hota hai, par sur saath nahi chhodte - yahi behnon ki asli daulat hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Kya hua"
+   ],
+   "rows": [
+    [
+     "Shuruat",
+     "Do behne - ek gaati hai, doosri bajati hai; chhota ghar"
+    ],
+    [
+     "Rozana",
+     "Sangit unki bhasha - khushi-dukh suron me"
+    ],
+    [
+     "Taiyari",
+     "Mela ke liye imaandaari se riyaz"
+    ],
+    [
+     "Peshkari",
+     "Logon ne kaha - \"Do sur, ek dil\""
+    ],
+    [
+     "Ant",
+     "Sangeet ne rishte aur pahchaan di - kala sabko jodti hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Patra, kala aur sangit ka sandesh",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dono behne - mehnati, ek doosre ki purak (complement), imaandaar; unmein jalna nahi, saath hai - isliye unka sur milta hai. Gaon ke log - srota (audience) jo seekh jaate hain ki asli kala dikhave ki nahi, dil ki hoti hai. Kahani ke vishay: (1) sangit aur kala ka mahatva - kala hamari bhasha ban jaati hai; (2) behno ka pyaar aur saath; (3) egyata - alag sur milkar ek dhun bante hain; (4) imaandaari se karna. Sangeet ka khaas gun yahi hai ki woh bhasha, dharm aur paise ki seema nahi maanta - ek hi dhun sabko ek saath jhula deti hai. Isi liye kaha jaata hai: \"Sangeet vishwa ki sabse aam bhasha hai\".",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay (theme)",
+    "Kahani me kaise"
+   ],
+   "rows": [
+    [
+     "Kala ki shakti",
+     "Dono behno ka sur - log ruk kar sunte hain"
+    ],
+    [
+     "Behno ka pyaar",
+     "Alag hunar, ek saath - jal nahi, saath"
+    ],
+    [
+     "Egyata",
+     "\"Do sur, ek dil\" - mil kar ek dhun"
+    ],
+    [
+     "Imaandaari",
+     "Dikhave ke bina mela me peshkari"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kavita: A Friend Found in Music aur exam tips",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is unit ki kavita \"A Friend Found in Music\" hai - kavi sangit ko ek aise dost ke roop me dekhta hai jo kabhi saath nahi chhodta: jab man udaas ho, sur sukoon dete hain; jab dar lage, dhun himmat deti hai. Kavita me \"friend\" sirf vyakti nahi, ek ehsaas hai - sangeet, kitab, prakriti ya koi apna shauk bhi dost ban sakta hai. Exam me do tarah ke prashn aate hain: (1) kavi sangit ko dost kyun kehta hai - jawab me do sabut (sukoon, himmat) likho; (2) aapka dost kaun - apne jeevan se jodo. Kavita ka answer hamesha bhaav se shuru karo, phir sabut, phir apna jod.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Sangeet sabko jodta hai\" - is kathan ko behno ki kahani se sabit karo (5-6 line).",
+     ""
+    ],
+    [
+     "(1) Dono behne alag-alag hunar rakhti hain - ek sur, doosri taal; milkar poora sangeet banta hai.",
+     ""
+    ],
+    [
+     "(2) Unka mel dikhata hai ki alag log milkar kuchh sundar bana sakte hain.",
+     ""
+    ],
+    [
+     "(3) Mela me sab log - amir, garib, chhote, bade - ek hi sur sunne ke liye rukte hain.",
+     ""
+    ],
+    [
+     "(4) Sangeet kisi bhasha ya paise ki seema nahi maanta; isliye woh sabko jodta hai.",
+     ""
+    ],
+    [
+     "(5) Nateeja: jadi kala rishte banati hai - \"do sur, ek dil\" yahi sandesh hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kahani ko sirf \"gaana-bajana\" samajhna - yeh behno ke pyaar, kala aur egyata ki kahani hai. Kavita me \"dost\" ko sirf insaan samajhna - kavi ke liye sangeet hi dost hai. Aur exam me answer me sirf kahani dohrana - bhaav aur sandesh likhna zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: do behne - gaana + saaz = \"do sur, ek dil\"; kala rishte banati hai; kavita \"A Friend Found in Music\" - sangeet woh dost jo saath nahi chhodta. Sangeet duniya ki sabse aam bhasha hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Behno ne mela me kaise pesh kiya?   (Uttar: Imaandaari se - bina dikhave, dil se; logon ne kaha \"do sur, ek dil\".)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kavi sangeet ko dost kyun kehta hai?   (Uttar: Kyunki woh dukh me sukoon aur dar me himmat deta hai - kabhi saath nahi chhodta.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera sur, mera dost",
+   "text": "Apna koi ek shauk chuno - gaana, chitr, khel, kitabein ya bagicha. Uske baare me likho: woh kab kaam aata hai (dukh, bore, dar), aur usse aapko kya milta hai? Ant me ek line likho - \"Mera dost hai...\" aur kyun.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi.",
+    "Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me.",
+    "Gaon ke mela me unhone imaandaari se pesh kiya; logon ne kaha - \"Do sur, ek dil.\"",
+    "Unhone sikhaya - kala se rishte bante hain, aur sangeet sabko jodta hai.",
+    "POEM - \"A Friend Found in Music\": Sangit wo dost hai jo kabhi saath nahi chhodta; suron me sukoon aur himmat milti hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -40,14 +217,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi."
-  },
-  {
-   "type": "p",
-   "text": "Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -62,18 +231,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Gaon ke mela me unhone imaandaari se pesh kiya; logon ne kaha - \"Do sur, ek dil.\""
-  },
-  {
-   "type": "p",
-   "text": "Unhone sikhaya - kala se rishte bante hain, aur sangeet sabko jodta hai."
-  },
-  {
-   "type": "p",
-   "text": "POEM - \"A Friend Found in Music\": Sangit wo dost hai jo kabhi saath nahi chhodta; suron me sukoon aur himmat milti hai."
   },
   {
    "type": "table",
@@ -264,6 +421,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kahani ka saar apne shabdon me likho.",
+       "a": "Do behne - ek gaati, ek bajati - milkar sur banati hain; mela me peshkari, sab log unke sur ke saath."
+      },
+      {
+       "q": "Behno ke do gun likho.",
+       "a": "Mehnat/riyaz aur imaandaari; ek doosre ka saath, jal nahi."
+      },
+      {
+       "q": "\"Do sur, ek dil\" ka matlab kya hai?",
+       "a": "Alag sur milkar ek dil ki baat kehte hain - egyata aur pyaar."
+      },
+      {
+       "q": "Is kahani ke do vishay likho.",
+       "a": "Kala/sangit ki shakti aur behno ka pyaar; egyata aur imaandaari."
+      },
+      {
+       "q": "Kavita \"A Friend Found in Music\" ka bhaav?",
+       "a": "Sangit ek sacha dost - sukoon aur himmat deta hai, kabhi saath nahi chhodta."
+      },
+      {
+       "q": "Sangeet kisi ki zindagi kaise sudhar sakta hai?",
+       "a": "Man ko shaant karta hai, himmat deta hai, naye dost aur naya hunar deta hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Behne ek doosre se jal kyun nahi hoti?",
+       "a": "Kyunki unka sur milta hai - ek doosre ki purak hain, pratidwandi nahi."
+      },
+      {
+       "q": "Kala ka ek aur udaharan likho jo logon ko jodti hai.",
+       "a": "Jaise rangoli, lok-nritya, mela, cricket - sab ek saath le aate hain."
+      },
+      {
+       "q": "Sangeet ko \"vishwa ki bhasha\" kyun kehte hain?",
+       "a": "Bina shabdon ke sur samajh aate hain - bhasha, desh aur umar ki seema nahi."
+      },
+      {
+       "q": "Aapne apne koi hunar ko kaise nikhaar sakte ho?",
+       "a": "Roz thoda abhyas, teacher se seekhna, mela/pradarshani me dikhana."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -274,5 +485,14 @@
    "title": "Yaad rakho",
    "text": "Sangit dilon ka sabse purana pul hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi.",
+  "Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me.",
+  "Gaon ke mela me unhone imaandaari se pesh kiya; logon ne kaha - \"Do sur, ek dil.\"",
+  "Unhone sikhaya - kala se rishte bante hain, aur sangeet sabko jodta hai.",
+  "POEM - \"A Friend Found in Music\": Sangit wo dost hai jo kabhi saath nahi chhodta; suron me sukoon aur himmat milti hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

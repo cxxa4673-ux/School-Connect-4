@@ -24,6 +24,185 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Kahani ka saar (story summary)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "The Pot Maker ek kumbhar ki kahani hai jo roz subah mitti lekar chak par baithta hai - uske haath se ghada, matka aur mitti ke khilone bante hain. Ek din ek seth uski dukaan par aata hai aur kehta hai - \"Machine se bartan banao; sasti aur jaldi banegi, zyada paisa milega.\" Kumbhar sochta hai, par kehta hai - \"Machine sasti banayegi, par kala nahi sikha degi.\" Woh apni purani reet par tikta hai: mitti ko haath se sajata hai aur ghade par nadi ke lehron ka design khodta hai. Ant me seth ko bhi uska kala pasand aata hai, aur gaon ke log uske haath ke bartan kharidte hain - kyunki usme kala aur mehnat ki chhuan hai. Yahi kahani ka sandesh: machine tez hai, par haath ki kala, parampara aur imaan - inki keemat alag hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Kya hua"
+   ],
+   "rows": [
+    [
+     "Shuruat",
+     "Kumbhar roz chak par kaam karta hai - mitti ke bartan aur khilone"
+    ],
+    [
+     "Prastav",
+     "Seth kehta hai: machine se banao, zyada paisa milega"
+    ],
+    [
+     "Sankat",
+     "Kumbhar apna hathiyaar aur kala chhod de ya parampara tike"
+    ],
+    [
+     "Nirnay",
+     "Woh haath ki kala par tikta hai - ghade par lehron ka design"
+    ],
+    [
+     "Ant",
+     "Uska bartan sabse pyara - kala aur mehnat ki jeet"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Patra, kala aur sandesh",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kumbhar - mehnati, apne kala par garv karne wala, lalach se na behne wala; uski asli punji mitti nahi, uska sabr aur rachna hai. Seth - vyapar ki soch wala; woh bura nahi, bas \"zyada paisa\" ki taraf dekhta hai - isliye woh kumbhar ke gun ko nahi samajh paata. Kahani kai vishay chhoti hai: (1) hath-shilp (handicraft) ki keemat aur parampara; (2) machine aur haath ki kala ka antar; (3) mehnat aur sabr ka mulya; (4) apni pahchaan (identity) ko na khona. Aaj ke samay me bhi yahi sochein - sasta aur jaldi ke chakkar me kala aur parampara kho na jaaye; sthanik karigar, bungi (basket), mitti ke bartan aur haath ka bana saamaan unka jeeta-jagta gyaan hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay (theme)",
+    "Kahani me kaise dikhta hai"
+   ],
+   "rows": [
+    [
+     "Kala ka mahatva",
+     "Ghade par lehron ka design - haath ki chhuan"
+    ],
+    [
+     "Parampara",
+     "Pustaini reet, mitti ka kaam, gaon ki pahchaan"
+    ],
+    [
+     "Machine vs haath",
+     "Seth ke prastav ka jawab - \"kala nahi sikha degi\""
+    ],
+    [
+     "Imaandaari",
+     "Kumbhar lalach ke bijaye apne kaam par tikta hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kavita: Gifts of Grace aur exam tips",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is unit ki kavita \"Gifts of Grace\" hai - kavi unn sab vardaanon (gifts) ke liye krtagyata jatata hai jo hamen prakriti aur apne logon se bina keemat milte hain: hawa, paani, mitti, maa ka pyaar, kisan ki mehnat aur karigar ke haath. Kavita me \"grace\" ka matlab hai - bina mulya mila anugrah; \"gift\" sirf mehngi cheez nahi hoti. Exam me padho ki kavi kya kehna chahta hai, phir udaharan likho (jaise mitti - kumbhar ki kala ka aadhar). Answer ka dhancha: pehla vaakya - mool bhaav; doosra-teesra - sabut/udaharan; aakhir - sandesh. Isse jawab poora aur saaf ban jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kumbhar ne machine ka prastav kyun thukra diya? Teen kaaran likho.",
+     ""
+    ],
+    [
+     "(1) Machine se bartan sasta banta hai, par usme haath ki kala aur chhuan nahi hoti - kumbhar kala ko paisa se upar rakhta hai.",
+     ""
+    ],
+    [
+     "(2) Machine par uski pahchaan khatam ho jaati - woh kumbhar tha, mazdoor nahi.",
+     ""
+    ],
+    [
+     "(3) Uske liye kaam sirf paisa nahi, rachna aur sabr hai - machine se sabr ki keemat khatam ho jaati.",
+     ""
+    ],
+    [
+     "(4) Gaon ke log uske haath ka bartan pahchaante hain - parampara aur vishwas juda hua hai.",
+     ""
+    ],
+    [
+     "(5) Nateeja: isliye woh apne hathiyaar aur kala par tikta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kumbhar ko \"purana/change se dushman\" keh dena - woh machine ka dushman nahi, apni kala ka rakshak hai. Seth ko \"khalnayak\" likhna bhi galat hai - woh vyapar ki soch ka pratinidhi hai. Exam me \"kala ka mahatva\" wale prashn me sirf kahani dohrana nahi - do sabut aur ek sandesh likhna zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: kumbhar = mehnat + kala; seth = vyapar ki soch; mukhya vakya - \"Machine sasti banayegi, par kala nahi sikha degi.\" Sandesh: haath ki kala aur parampara ki keemat paise se alag hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Seth ne kumbhar ko kya salah di?   (Uttar: Machine se bartan banana - sasti aur jaldi banegi, zyada paisa milega.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kumbhar ne ghade par kya design khoda?   (Uttar: Nadi ke lehron ka design - uski kala ki pehchaan.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera haath ka bana samaan",
+   "text": "Apne ghar me se ek haath se bani cheez dhoondho (mitti ka bartan, buni chadar, lakdi ka khilona). Uske baare me likho: kaun bana-ta hai, kitna samay laga, aur machine se bani cheese se kya farak hai. Do line me likho - aap aise samaan ko mahatva kyun dena chahenge?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai.",
+    "Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\"",
+    "Kumbhar ne kaha - \"Machine sasti banayegi, par kala nahi sikha degi.\"",
+    "Usne mitti se ek ghada banaya - us par nahi (river) ke lehron ka design khoda.",
+    "Wo ghada bade baazaar me sabase mehnga bika - log bole, \"iski kala nirali hai.\"",
+    "Kumbhar ne seekha - haath ki kaarigari aur mehnat, dono anmol hain.",
+    "POEM - \"Gifts of Grace\": Har kaam ka apna samman hai - kisaan, kumbhar, sunaar, aur hamare un kaamon ke log jo hamara jeevan sajaate hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +223,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai."
-  },
-  {
-   "type": "p",
-   "text": "Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\""
-  },
-  {
-   "type": "p",
-   "text": "Kumbhar ne kaha - \"Machine sasti banayegi, par kala nahi sikha degi.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +237,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Usne mitti se ek ghada banaya - us par nahi (river) ke lehron ka design khoda."
-  },
-  {
-   "type": "p",
-   "text": "Wo ghada bade baazaar me sabase mehnga bika - log bole, \"iski kala nirali hai.\""
-  },
-  {
-   "type": "p",
-   "text": "Kumbhar ne seekha - haath ki kaarigari aur mehnat, dono anmol hain."
-  },
-  {
-   "type": "p",
-   "text": "POEM - \"Gifts of Grace\": Har kaam ka apna samman hai - kisaan, kumbhar, sunaar, aur hamare un kaamon ke log jo hamara jeevan sajaate hain."
   },
   {
    "type": "table",
@@ -272,6 +423,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Kumbhar roz mitti ke bartan banata hai; seth machine ki salah deta hai; kumbhar haath ki kala par tikta hai; uska bartan sabko pasand aata hai."
+      },
+      {
+       "q": "Kumbhar aur seth me do farak likho.",
+       "a": "Kumbhar kala aur sabr ko maanta hai; seth zyada paisa aur tez kaam ko."
+      },
+      {
+       "q": "\"Machine sasti banayegi, par kala nahi sikha degi\" - is vakya ka arth?",
+       "a": "Machine se jaldi-sasta kaam hota hai, par haath ki kala aur rachna machine se nahi aati."
+      },
+      {
+       "q": "Is kahani ke do vishay likho.",
+       "a": "Hath-shilp/kala ka mahatva aur parampara; mehnat aur imaandaari."
+      },
+      {
+       "q": "Kavita \"Gifts of Grace\" ka mool bhaav?",
+       "a": "Prakriti aur logon se bina mulya mile vardaanon ke liye krtagyata."
+      },
+      {
+       "q": "Aaj machine ke daur me karigaron ko kaise bachaya ja sakta hai?",
+       "a": "Unke samaan ko kharid kar, mela-pradarshani me jagah de kar, aur unki kala ko online pahuncha kar."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kumbhar ki \"asli punji\" kya thi?",
+       "a": "Uski kala, sabr aur mitti ko samajhna - paisa nahi."
+      },
+      {
+       "q": "Gaon ke log uske bartan kyun kharidte hain?",
+       "a": "Kyunki usme kala, mehnat aur pehchaan ki chhuan hai."
+      },
+      {
+       "q": "Ek line me likho ki aap apni kisi kala ko kaise bachaenge.",
+       "a": "Unmukt - roz abhyas, apni kala ka samman aur doosron ko sikhana."
+      },
+      {
+       "q": "\"Gift\" aur \"grace\" me kya farak samjhate hain kavi?",
+       "a": "Gift mehngi cheez ho sakti hai; grace bina mulya mila anugrah (hawa, pyaar, mehnat)."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -282,5 +487,16 @@
    "title": "Yaad rakho",
    "text": "Har mehnat ka apna samman - kaarigari ko zinda rakho."
   }
- ]
+ ],
+ "deep_points": [
+  "Ek kumbhar (pot maker) roz subah mitti lekar chak par baithta hai - aur mudde se bartan banata hai.",
+  "Ek din ek seth uski dukaan par aaya: \"Machine se bartan banao, zyada paisa milega.\"",
+  "Kumbhar ne kaha - \"Machine sasti banayegi, par kala nahi sikha degi.\"",
+  "Usne mitti se ek ghada banaya - us par nahi (river) ke lehron ka design khoda.",
+  "Wo ghada bade baazaar me sabase mehnga bika - log bole, \"iski kala nirali hai.\"",
+  "Kumbhar ne seekha - haath ki kaarigari aur mehnat, dono anmol hain.",
+  "POEM - \"Gifts of Grace\": Har kaam ka apna samman hai - kisaan, kumbhar, sunaar, aur hamare un kaamon ke log jo hamara jeevan sajaate hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

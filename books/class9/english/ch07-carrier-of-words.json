@@ -24,6 +24,183 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Kahani ka saar (story summary)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek daakiya (postman) roz gaon ke 12 gharon me chitthiyan pahunchata hai - barish ho ya dhoop, woh apna kaam imaandaari se karta hai. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - roz darwaze par aa kar dekhti hai, par koi chitthi nahi aati. Daakiya ne socha - \"Main bhi to chitthi likh sakta hoon.\" Usne khud boodhi maa ke bete ko chitthi likhi: \"Aapki maa roz aapka naam leti hai; ek chitthi bhejo.\" Kuchh dinon me bete ka patra aaya - maa ki aankhen bhar aayin. Daakiya ne seekha: chitthi ka kaagaz nahi, shabd logon ko jodte hain - aur ek chhota kaam kisi ka poora din bana sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Kya hua"
+   ],
+   "rows": [
+    [
+     "Rozana",
+     "Daakiya 12 gharon me chitthiyan pahunchata hai - imaandaari se"
+    ],
+    [
+     "Dekha",
+     "Boodhi maa roz bete ki chitthi ka intezar karti hai"
+    ],
+    [
+     "Socha",
+     "\"Main khud kyun na likhun?\" - daya aur soch ka mel"
+    ],
+    [
+     "Kaam",
+     "Bete ko chitthi - maa ki yaad ka sandesh"
+    ],
+    [
+     "Parinam",
+     "Bete ka patra aaya; maa khushi se bhar aayi; daakiya ka sabak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Patra, daya aur shabdon ki taakat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Daakiya - mehnati, badlav laya, samvedansheel; uski asli pahchaan uski vardi nahi, uska man hai - woh \"carrier of words\" se \"carrier of hope\" ban jaata hai. Boodhi maa - mamta aur vishwas ki murti; uska intezar dikhata hai ki rishte kaate nahi jaate, jode rakhte hain. Beta - door rehte hue bhi jodne wala. Kahani ke vishay: (1) shabdon ki taakat - ek chitthi rishta jod deti hai; (2) daya aur samvedna; (3) chhote kaam ka bada asar; (4) dakiya jaisi chhoti naukriyon ka samaj me mahatva. Aaj mobile ka daur hai, par yahi seekh - ek message, ek call, ek \"kaise ho?\" bhi kisi ke chehre par muskan la sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay (theme)",
+    "Kahani me kaise"
+   ],
+   "rows": [
+    [
+     "Shabdon ki taakat",
+     "Daakiya ki likhi chitthi ne maa-beta joda"
+    ],
+    [
+     "Daya aur samvedna",
+     "Daakiya ne apne kaam se zyada kiya"
+    ],
+    [
+     "Chhota kaam, bada asar",
+     "Ek patra - maa ka poora din khushiyon se bhar gaya"
+    ],
+    [
+     "Rishte",
+     "Maa ka intezar, bete ka jawab"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kavita: Words aur exam tips",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is unit ki kavita \"Words\" hai - shabd chhote hote hain, par unmein badi taakat hoti hai: koi shabd zakhm deta hai, koi jeevan bacha leta hai; koi shabd hansta hai, koi rota hai. Isliye kavita kehti hai - shabdon ka samman karo, soch kar bolo, kyunki bole hue shabd wapas nahi aate. Exam me prashn aata hai - \"shabdon ki taakat\" par kavita ka saar likho: jawab me do sabut (achhe aur bure shabd ka asar) aur ek udaharan apne jeevan se likho. Kavita ka sandesh yaad rakho: maa ke shabd, teacher ke shabd, dost ke shabd - inki keemat samajhne se rishte behtar bante hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Daakiya ne boodhi maa ke liye kya kiya aur usse kya sabak milta hai? (5-6 line)",
+     ""
+    ],
+    [
+     "(1) Daakiya ne dekha ki maa ko bete ki chitthi nahi aati - woh sirf vardi wala kaam kar kar chup na raha.",
+     ""
+    ],
+    [
+     "(2) Usne khud bete ke naam chitthi likhi - usse kaha ki tumhari maa roz tumhara naam leti hai.",
+     ""
+    ],
+    [
+     "(3) Bete ka patra aaya aur maa ki aankhen bhar aayin - yani kaam ho gaya.",
+     ""
+    ],
+    [
+     "(4) Sabak ek: shabd rishte jodte hain.",
+     ""
+    ],
+    [
+     "(5) Sabak-do: chhota kaam bhi kisi ka jeevan khushiyon se bhar sakta hai - daya hamesha kaam aati hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kahani ko sirf \"postman ki kahani\" samajhna - yeh daya aur shabdon ki kahani hai. Kavita \"Words\" par likhte waqt \"shabd chhote hote hain\" ka matlab \"shabd bekaar hain\" samajhna - bilkul ulta hai: shabd chhote hain par unka asar bada hai. Aur exam me sirf ghatna likh dena - bhaav aur sandesh bhi likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: daakiya - carrier of words; boodhi maa ke liye usne khud bete ko patra likha; kavita \"Words\" ka saar - shabd chhote hain, taakat badi; soch kar bolo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Daakiya roz kitne gharon me chitthiyan pahunchata tha?   (Uttar: 12 gharon me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kavita \"Words\" ka mool bhaav?   (Uttar: Shabdon me badi taakat hai - koi jodta hai, koi todta hai; isliye shabdon ka samman karo.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ek chitthi likho",
+   "text": "Apne ghar ke kisi door rehte rishtedaar ya mitra ko chitthi (ya message) likho - usme teen cheezein: unki yaad, ek purani achhi ghatna, aur \"aap kaise ho?\" Phir likho: likhne se aapko kaisa laga? Kya jawab aaya?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha.",
+    "Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati.",
+    "Daakiya ne khud unke bete ko chitthi likhi - \"Aapki maa roz aapka naam leti hai.\"",
+    "Kuch dinon me bete ka patra aaya - maa ki aankhen bhar aayin. Daakiya ne seekha - shabd jodte hain.",
+    "POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm deta hai, koi jeevan bacha leta hai. Saar: shabdon ka samman karo."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -40,14 +217,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha."
-  },
-  {
-   "type": "p",
-   "text": "Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -62,18 +231,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Daakiya ne khud unke bete ko chitthi likhi - \"Aapki maa roz aapka naam leti hai.\""
-  },
-  {
-   "type": "p",
-   "text": "Kuch dinon me bete ka patra aaya - maa ki aankhen bhar aayin. Daakiya ne seekha - shabd jodte hain."
-  },
-  {
-   "type": "p",
-   "text": "POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm deta hai, koi jeevan bacha leta hai. Saar: shabdon ka samman karo."
   },
   {
    "type": "table",
@@ -264,6 +421,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kahani ka saar apne shabdon me likho.",
+       "a": "Daakiya boodhi maa ke bete ko chitthi likh kar maa-beta jodta hai - shabd rishte jodte hain."
+      },
+      {
+       "q": "Daakiya ke do gun likho.",
+       "a": "Imaandaari/mehnat aur daya/samvedna."
+      },
+      {
+       "q": "Daakiya ne khud chitthi kyun likhi?",
+       "a": "Kyunki woh maa ka dukh dekh kar chup nahi rah saka - daya aur samvedna se."
+      },
+      {
+       "q": "Kahani ke do vishay likho.",
+       "a": "Shabdon ki taakat aur daya; chhote kaam ka bada asar."
+      },
+      {
+       "q": "Kavita \"Words\" ka saar likho.",
+       "a": "Shabd chhote par taakatwar - koi zakhm deta hai, koi jeevan bacha leta hai."
+      },
+      {
+       "q": "Aapke jeevan ka ek shabd ya vaakya jo yaad reh gaya.",
+       "a": "Unmukt - kaun ne kaha, kaisa laga, aur kyun yaad raha."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Carrier of words\" ka matlab kya hai?",
+       "a": "Shabdon ko pahunchane wala - daakiya, jo sandesh ek jagah se doosri jagah le jaata hai."
+      },
+      {
+       "q": "Aaj ke daur me daakiya ka kaam kaun karta hai?",
+       "a": "Mobile, email, courier aur internet - par sandesh ka mahatva wahi hai."
+      },
+      {
+       "q": "Ek achha sandesh likhne ke do niyam likho.",
+       "a": "Saaf aur vinamr shabd; doosre ke bhavna ka khyal (soch kar likho)."
+      },
+      {
+       "q": "Ek line likho ki shabd kaise zakhm dete hain.",
+       "a": "Katu aur mazak wale shabd man ko todte hain - unka asar der tak rehta hai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -274,5 +485,14 @@
    "title": "Yaad rakho",
    "text": "Shabd chote - taakat badi."
   }
- ]
+ ],
+ "deep_points": [
+  "Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha.",
+  "Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati.",
+  "Daakiya ne khud unke bete ko chitthi likhi - \"Aapki maa roz aapka naam leti hai.\"",
+  "Kuch dinon me bete ka patra aaya - maa ki aankhen bhar aayin. Daakiya ne seekha - shabd jodte hain.",
+  "POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm deta hai, koi jeevan bacha leta hai. Saar: shabdon ka samman karo."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

@@ -24,6 +24,184 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Kahani ka saar (story summary)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Yeh kahani Sapna naam ki gaon ki ladki ki hai. School ki sabse choti chhat par usne do kaanch aur ek purane pitaare se chhota telescope banaya - aur raat me tare ginni shuru kar di. Uske sawaal khatam nahi hote the: \"Suraj itna door kaise hai? Tare kya hain? Chaand kyun badalta hai?\" Gaon ke log hanste the, par ek adhyapak ne usse kaha - \"Tum scientist ban sakti ho.\" Us ek vaakya ne Sapna ki zindagi badal di. Woh kadi mehnat karti rahi, books jutaye, scholarship mili, aur aage chalkar ISRO me scientist ban gayi. Kahani ka sandesh: sapne ki koi had nahi hoti (limitless possibilities) - bas sawaal poochhna na chhodo, zidd aur mehnat saath rakho; aur ek achha shikshak kabhi bhi kisi ki zindagi badal sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Kya hua"
+   ],
+   "rows": [
+    [
+     "Shuruat",
+     "Sapna chhat par kach-pitaare se telescope banati hai, tare ginti hai"
+    ],
+    [
+     "Jigyasa",
+     "Sawaal - suraj ki doori, tare, chaand; log hainste hain"
+    ],
+    [
+     "Prerna",
+     "Adhyapak: \"Tum scientist ban sakti ho\""
+    ],
+    [
+     "Mehnat",
+     "Padhaai, scholarship ki taiyari, nayi kitabein"
+    ],
+    [
+     "Ant",
+     "ISRO me scientist - sapna sach hua"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Patra, jigyasa aur shiksha ka mahatva",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sapna - jigyasu, ziddi, apne sawaalon se darne wali nahi; uski taakat thi ki woh \"pata nahi\" kehne se nahi darti thi. Adhyapak - himmat dene wala; usne Sapna ko sirf padhaya nahi, use vishwas diya ki bada sapna dekhna uska haq hai. Gaon ke log - shak aur hansi ka pratinidhi; ve bura nahi chahte, par nayi soch se anjaan hain. Kahani ke vishay: (1) jigyasa (curiosity) hi vigyan ki jad hai; (2) shiksha aur achhe shikshak ka asar; (3) ladkiyon ki shiksha - Sapna dikhati hai ki gaon ki ladki bhi vigyan me shikhar chhu sakti hai; (4) sapne + mehnat ka mel. Yeh kahani Kalpana Chawla, Sunita Williams aur Shakuntala Devi jaisi mahilaon ki yaad dilati hai - yani sapna dekhna pehla kadam hai, aur koshish karna doosra.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay (theme)",
+    "Kahani me kaise"
+   ],
+   "rows": [
+    [
+     "Jigyasa",
+     "Sapna ke naye-naye sawaal - tare, suraj, chaand"
+    ],
+    [
+     "Shiksha ka asar",
+     "Adhyapak ki ek line ne raasta dikhaya"
+    ],
+    [
+     "Sapne aur mehnat",
+     "Telescope se ISRO tak - scholarship, padhaai"
+    ],
+    [
+     "Kanya-shiksha",
+     "Gaon ki ladki vigyan me shikhar par"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kavita: Nine Gold Medals aur exam tips",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is unit ki kavita \"Nine Gold Medals\" ek daud (race) ki kahani hai - final me nau khiladi daudte hain; raste me ek khiladi gir jaata hai. Baaki aath khiladi daudna chhod kar ruk jaate hain, usko uthate hain, aur sab ek saath haath pakad kar finish karte hain - aur nau khiladiyon ko meda milta hai. Kavita ka saar: jeet se bada hai saath; khel-bhavna (sportsmanship), daya aur egyata medal se zyada keemti hai. Exam me prashn aata hai - \"kavita ka mool bhaav kya hai\" ya \"aath khiladiyun ne aisa kyun kiya\": jawab me pehle bhaav likho (manavta > jeet), phir ghatna ka sabut, phir aaj ke jeevan se jodo (saath dene ka mahatva).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Ek achha shikshak kisi ki zindagi kaise badal sakta hai?\" Sapna ki kahani se sabit karo (5-6 line).",
+     ""
+    ],
+    [
+     "(1) Adhyapak ne Sapna ke sawaalon ko mazaak nahi bataya - balki unhe mahatva diya.",
+     ""
+    ],
+    [
+     "(2) Usne ek vaakya kaha - \"Tum scientist ban sakti ho\" - jisse Sapna ko vishwas mila.",
+     ""
+    ],
+    [
+     "(3) Yeh vishwas hi mehnat me badla - padhaai, scholarship, ISRO.",
+     ""
+    ],
+    [
+     "(4) Isliye achha shikshak sirf jaankari nahi deta, woh sapne dekhne ki himmat deta hai.",
+     ""
+    ],
+    [
+     "(5) Nateeja: ek shikshak ki ek line ek bachche ki poori zindagi ka rukh badal sakti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kahani ko sirf \"vigyan ki kahani\" samajhna - yeh himmat, shiksha aur sapne ki kahani hai. Kavita \"Nine Gold Medals\" me yeh likhna ki \"sab haar gaye\" - galti hai; sabne mil kar finish kiya aur sab ko medal mila. Aur exam me \"sportsmanship\" ka matlab sirf \"khelna\" likh dena nyun hai - iska matlab hai khel ke niyam, saath aur samman ko jeet se upar rakhna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Sapna - gaon ki ladki, telescope se ISRO tak; adhyapak ki prerna; kavita \"Nine Gold Medals\" ka saar - jeet se bada saath aur sportsmanship. Limitless possibilities ka matlab - sapne ki koi had nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sapna ne kya banaya?   (Uttar: Do kaanch aur ek pitaare se chhota telescope.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Nau khiladiyon ko medal kyun mila?   (Uttar: Ek khiladi gira; baaki sab ruk kar uski madad kar ke saath finish kiye - sabne sportmanship dikhaya.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera sawaal-diary",
+   "text": "Ek hafta roz ek naya sawaal likho jo aapko chaunkata hai - aasman, paani, ped, bijli, mobile, kuchh bhi. Ant me ek sawaal chuno aur likho: iska jawab kahan se milega (kitab, teacher, internet, prayog)? Yahi jigyasa scientist banne ka pehla kadam hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara.",
+    "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\"",
+    "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\"",
+    "Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi.",
+    "Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye.",
+    "POEM - \"Nine Gold Medals\": Ek daud me ek khiladi gira; baaki sab ruk gaye, usko uthaya, aur saath daud kar finish ki - sabne meda jeeta. Kavita ka saar: jeet se bada hai saath."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -40,14 +218,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara."
-  },
-  {
-   "type": "p",
-   "text": "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -62,22 +232,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\""
-  },
-  {
-   "type": "p",
-   "text": "Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi."
-  },
-  {
-   "type": "p",
-   "text": "Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye."
-  },
-  {
-   "type": "p",
-   "text": "POEM - \"Nine Gold Medals\": Ek daud me ek khiladi gira; baaki sab ruk gaye, usko uthaya, aur saath daud kar finish ki - sabne meda jeeta. Kavita ka saar: jeet se bada hai saath."
   },
   {
    "type": "table",
@@ -264,6 +418,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kahani ka saar apne shabdon me likho.",
+       "a": "Sapna gaon se ISRO tak pahunchi - jigyasa, adhyapak ki prerna aur mehnat se."
+      },
+      {
+       "q": "Sapna ke do gun likho.",
+       "a": "Jigyasa (sawaal poochhna) aur zidd/lagatar mehnat."
+      },
+      {
+       "q": "Adhyapak ki prerna ka kya asar hua?",
+       "a": "Sapna ko vishwas mila ki woh scientist ban sakti hai - usi vishwas se mehnat shuru hui."
+      },
+      {
+       "q": "\"Nine Gold Medals\" ka saar likho.",
+       "a": "Ek khiladi gira; sab ruk kar uski madad kar ke saath finish kiye - jeet se bada saath."
+      },
+      {
+       "q": "Sportsmanship kya hai?",
+       "a": "Khel-bhavna - niyam, saath aur samman ko jeet se upar rakhna."
+      },
+      {
+       "q": "Is unit ka mool sandesh kya hai?",
+       "a": "Sapne ki koi had nahi; jigyasa aur mehnat se sab mumkin hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Gaon ke log Sapna ki hansi kyun karte the?",
+       "a": "Kyunki unke liye ladki ka tare ginna ajeeb tha - nayi soch se anjaan the."
+      },
+      {
+       "q": "Ek line likho ki kanya-shiksha kyun zaroori hai.",
+       "a": "Shiksha se ladkiyan apne sapne poore kar sakti hain aur samaj ko aage badha sakti hain."
+      },
+      {
+       "q": "\"Limitless possibilities\" ka matlab kya hai?",
+       "a": "Sambhavnayein anant hain - koi sapna chhota nahi, koi rasta band nahi."
+      },
+      {
+       "q": "Ek saathi ka saath jab milta hai to kaisa lagta hai - apne shabdon me.",
+       "a": "Unmukt - himmat, khushi aur akelepan ka khatam hona."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -274,5 +482,15 @@
    "title": "Yaad rakho",
    "text": "Sapne badi soch se - mehnat se poore."
   }
- ]
+ ],
+ "deep_points": [
+  "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara.",
+  "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\"",
+  "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\"",
+  "Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi.",
+  "Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye.",
+  "POEM - \"Nine Gold Medals\": Ek daud me ek khiladi gira; baaki sab ruk gaye, usko uthaya, aur saath daud kar finish ki - sabne meda jeeta. Kavita ka saar: jeet se bada hai saath."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

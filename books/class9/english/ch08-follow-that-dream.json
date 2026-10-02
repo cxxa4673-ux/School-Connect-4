@@ -24,6 +24,184 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Kahani ka saar (story summary)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Follow That Dream ek ladke Rakesh ki kahani hai. Woh bade shahar me sapna lekar aata hai - engineer banna chahta hai, par fees ke paise nahi hain. Woh dukaan par kaam karta hai, din me saamaan uthata hai, aur raat me padhai karta hai - har din ek naya sawaal hal karta hai. Kuchh log uski hansi karte hain: \"Tum nahi kar paoge.\" Woh shant se kehta hai - \"Main koshish karta rahunga.\" Chaar saal baad woh scholarship se college pahunchta hai aur aage chalkar adhyapak ban jaata hai - aur apne jaise bachchon ko himmat deta hai. Kahani ka sandesh: sapne dekhna aasan hai, unhe follow karna mushkil - par mehnat, dhairya aur khud par vishwas se rasta banta hai; doosron ki hansi ko rukavat na banao.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Kya hua"
+   ],
+   "rows": [
+    [
+     "Sapna",
+     "Rakesh shahar me aata hai - engineer banna chahta hai"
+    ],
+    [
+     "Rukavat",
+     "Fees nahi hai - majboori me dukaan par kaam"
+    ],
+    [
+     "Mehnat",
+     "Din me kaam, raat me padhai - roz ek naya sawaal"
+    ],
+    [
+     "Hausla",
+     "Log hainste hain; woh kehta hai - \"koshish karta rahunga\""
+    ],
+    [
+     "Safalta",
+     "Scholarship se college, phir adhyapak - sapna poora"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Patra, lagan aur atm-vishwas",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rakesh - mehnati, dhairya wala, apne sapne se pyaar karne wala; uski sabse badi taakat thi ki usne halaat ko bahana nahi banaya. Hansne wale - ve darr aur shanka ke pratinidhi hain; unka maksad kabhi bura nahi hota, par unki baaton me bigadne ki shakti hoti hai - isliye unhe sun kar rukna nahi chahiye. Adhyapak (aage chalkar Rakesh) - seekh kar doosron ko raasta dikhane wala; yahi sapne ko aage badhane ka sabse sundar roop hai. Kahani ke vishay: (1) sapne aur mehnat; (2) gareebi aur rukavaton ka saamna; (3) khud par vishwas (self-belief); (4) nirasha se asha tak.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay (theme)",
+    "Kahani me kaise"
+   ],
+   "rows": [
+    [
+     "Sapna aur mehnat",
+     "Engineer banna - raat me padhai, din me kaam"
+    ],
+    [
+     "Rukavatein",
+     "Fees ki kami aur logon ki hansi"
+    ],
+    [
+     "Atm-vishwas",
+     "\"Main koshish karta rahunga\" - bal nahi, vishwas"
+    ],
+    [
+     "Safalta se seva",
+     "College ke baad adhyapak - doosron ko himmat"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kavita: Believe in Yourself aur exam tips",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is unit ki kavita \"Believe in Yourself\" hai - kavi kehta hai: apne andar ki awaaz suno, baar-baar koshish karo; girna bura nahi, uthna zaroori hai. Kavita me himmat, atm-vishwas aur nirantar prayas ke teen sutra hain: (1) khud ko chhota na samjho; (2) fail hone par ruk na jao - sudhar kar aage badho; (3) mehnat ka koi vikalp nahi. Exam me jawab ka dhancha: pehle kavi ka bhaav (atm-vishwas), phir do sabut (koshish, gir ke uthna), phir apne jeevan se jodo (kisi ek mauke par aapne kaise koshish ki). Yeh unit aur \"Follow That Dream\" dono ka sandesh ek hi hai - sapna + vishwas + mehnat = safalta.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Rakesh ne rukavaton ka saamna kaise kiya? Teen kaaran likho aur ek sandesh likho.",
+     ""
+    ],
+    [
+     "(1) Usne paise ki kami ko bahana nahi bataya - din me kaam kiya, raat me padha.",
+     ""
+    ],
+    [
+     "(2) Logon ki hansi par woh gussa nahi hua, balki apna kaam karta raha - \"koshish karta rahunga.\"",
+     ""
+    ],
+    [
+     "(3) Anushasan (discipline) rakha - roz ek naya sawaal, roz thoda aage.",
+     ""
+    ],
+    [
+     "(4) Aur sabse badi baat: usne apna sapna nahi chhoda - enggineer banna uska lakshya raha.",
+     ""
+    ],
+    [
+     "(5) Sandesh: rukavat rasta nahi rok-ti; agar mehnat aur vishwas ho to manzil mil jaati hai - aur safal hokar doosron ko madad dena us par sona.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: Rakesh ki safalta ko sirf \"kismat\" kehna - usne mehnat aur anushasan se kamaya. Exam me \"usne kaam kyun chhoda\" likh dena bhi galat hai - usne kaam aur padhai saath-saath ki. Kavita me \"girna bura nahi\" ka matlab \"laparvahi theek hai\" samajhna galat hai - matlab hai: galti se seekh kar uthna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Rakesh - din me kaam, raat me padhai, chaar saal baad scholarship; vakya - \"Main koshish karta rahunga\"; kavita \"Believe in Yourself\" - andar ki awaaz, gir ke uthna, khud par vishwas."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Rakesh ka sapna kya tha?   (Uttar: Engineer banna - par fees ke paise nahi the.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kavita \"Believe in Yourself\" ka sandesh?   (Uttar: Khud par vishwas rakho; baar-baar koshish karo; girna bura nahi, uthna zaroori hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera sapna, meri yojna",
+   "text": "Apna ek sapna likho (500 shabd me nahi - 3 line me). Uske aage teen kadam likho jo aaj se shuru kar sakte ho (roz kitna samay, kaun sa vishay, kaun madad karega). Ant me ek rukavat likho aur uska samadhan. Yahi \"follow that dream\" ka plan hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi.",
+    "Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya.",
+    "Kuch log hansa karte - \"Tum nahi kar paoge.\" Usne kaha - \"Main koshish karta rahunga.\"",
+    "Chaar saal baad wo scholarship se college pahuncha - aur aage chalkar adhyapak bana.",
+    "Usne seekha - sabse bada sahara apna vishwas hota hai.",
+    "POEM - \"Believe in Yourself\": Andar ki awaaz suno, baar baar koshish karo; girna bura nahi - uthna zaroori hai. Saar: khud par vishwas rakho."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -40,14 +218,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi."
-  },
-  {
-   "type": "p",
-   "text": "Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -62,22 +232,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Kuch log hansa karte - \"Tum nahi kar paoge.\" Usne kaha - \"Main koshish karta rahunga.\""
-  },
-  {
-   "type": "p",
-   "text": "Chaar saal baad wo scholarship se college pahuncha - aur aage chalkar adhyapak bana."
-  },
-  {
-   "type": "p",
-   "text": "Usne seekha - sabse bada sahara apna vishwas hota hai."
-  },
-  {
-   "type": "p",
-   "text": "POEM - \"Believe in Yourself\": Andar ki awaaz suno, baar baar koshish karo; girna bura nahi - uthna zaroori hai. Saar: khud par vishwas rakho."
   },
   {
    "type": "table",
@@ -252,6 +406,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kahani ka saar apne shabdon me likho.",
+       "a": "Rakesh bina fees ke shahar me - din kaam, raat padhai; scholarship se college, phir adhyapak."
+      },
+      {
+       "q": "Rakesh ke do gun likho.",
+       "a": "Mehnat aur anushasan; atm-vishwas aur dhairya."
+      },
+      {
+       "q": "Log uski hansi karte the - usne kya kaha?",
+       "a": "\"Main koshish karta rahunga\" - hanse bina apna kaam karta raha."
+      },
+      {
+       "q": "Is kahani ka sandesh kya hai?",
+       "a": "Rukavatein hain, par mehnat aur khud par vishwas se sapna poora hota hai."
+      },
+      {
+       "q": "Kavita \"Believe in Yourself\" ke teen sutra likho.",
+       "a": "Andar ki awaaz suno; gir ke utho; koshish na chhodo."
+      },
+      {
+       "q": "Safalta ke baad Rakesh ne kya kiya?",
+       "a": "Adhyapak bana - doosron ko wahi himmat di jo usne pai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Rakesh ne kaam aur padhai kaise saath rakhi?",
+       "a": "Din bhar dukaan par kaam, raat me padhai - samay ka sahi istemal."
+      },
+      {
+       "q": "Ek line likho ki atm-vishwas kaise banta hai.",
+       "a": "Chhote-chhote kadam poore karne se - har \"kar liya\" vishwas badhata hai."
+      },
+      {
+       "q": "\"Girna bura nahi, uthna zaroori hai\" - is line ka arth?",
+       "a": "Galti/fail hona aam hai; seekh kar phir koshish karna asli baat hai."
+      },
+      {
+       "q": "Aapki ek rukavat aur uska samadhan likho.",
+       "a": "Unmukt - jaise samay ki kami: roz 30 min fix karna aur mobile door rakhna."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -262,5 +470,15 @@
    "title": "Yaad rakho",
    "text": "Khud par vishwas - sabse bada sahara."
   }
- ]
+ ],
+ "deep_points": [
+  "Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi.",
+  "Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya.",
+  "Kuch log hansa karte - \"Tum nahi kar paoge.\" Usne kaha - \"Main koshish karta rahunga.\"",
+  "Chaar saal baad wo scholarship se college pahuncha - aur aage chalkar adhyapak bana.",
+  "Usne seekha - sabse bada sahara apna vishwas hota hai.",
+  "POEM - \"Believe in Yourself\": Andar ki awaaz suno, baar baar koshish karo; girna bura nahi - uthna zaroori hai. Saar: khud par vishwas rakho."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

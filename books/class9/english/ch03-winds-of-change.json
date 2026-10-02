@@ -24,6 +24,184 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Kahani ka saar (story summary)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek gaon sookha (drought) se pareshan hai - fasal sookh gayi, kuan khali, log pareshan. Ek naye adhyapak gaon me aate hain aur ek nayi soch laate hain - \"Hum paani ko rok sakte hain, mitti ko bacha kar.\" Gaon wale pehle hichak-te hain (\"itne saal se aisa hi hota aaya\"), par phir milkar kaam karte hain: gaddhe khodte hain, chhote bandh banate hain, mitti ki upjaoo shakti badhate hain, aur ped lagate hain. Agle saal baarish aati hai - paani zameen me rukta hai, fasal lagti hai, aur gaon wapas hara-bhara ho jaata hai. Kahani ka sandesh: badlav bahar se nahi, soch se aata hai - \"winds of change\" yani badlav ki hawa tab chalti hai jab log milkar kuchh naya karte hain; nayi soch + milkar mehnat = badlav.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Char",
+    "Kya hua"
+   ],
+   "rows": [
+    [
+     "Samashya",
+     "Sookha - fasal sookhi, paani khatam, gaon udaas"
+    ],
+    [
+     "Nayi soch",
+     "Adhyapak: mitti bachao, paani roko, bandh banao"
+    ],
+    [
+     "Sankoch",
+     "\"Itne saal se aisa hi hai\" - logon ka shak"
+    ],
+    [
+     "Sangathit kaam",
+     "Gaddhe, bandh, ped, mitti ki dekhbhal - sab ne mil kar"
+    ],
+    [
+     "Parinam",
+     "Baarish aayi, fasal lagi, gaon hara-bhara - badlav aa gaya"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Patra, soch aur samajik sabak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Adhyapak - gyaan dene wala, himmat dene wala, naya rasta dikhane wala; woh sirf padhata nahi, gaon ke saath kaam karta hai - isliye woh asli neta hai. Gaonwale - pehle shak me, phir ek jut hokar kaam karne wale; unki egyata hi sabse badi taakat hai. Kahani ke vishay: (1) jal-sanchay aur mitti ki raksha (conservation); (2) shiksha ka asar samaj par; (3) milkar kaam karne ki shakti (community action); (4) asha aur atm-vishwas. Yeh kahani science aur social science dono se jodti hai - jalvayu, mitti, kheti aur samaj, sab ek doosre se jude hain; isliye aaj \"jal hi jeevan\" aur \"mitti bachao\" abhiyan ka sandesh aur bhi zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay (theme)",
+    "Kahani me kaise"
+   ],
+   "rows": [
+    [
+     "Jal-sanchay",
+     "Gaddhe, bandh, paani zameen me rokna"
+    ],
+    [
+     "Shiksha ka asar",
+     "Adhyapak ki ek soch ne poora gaon badla"
+    ],
+    [
+     "Egyata",
+     "Sab ne mil kar kaam kiya - ek akela kuchh nahi kar sakta"
+    ],
+    [
+     "Asha aur himmat",
+     "Shak se yakeen tak ka safar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kavita: Canvas of Soil aur exam tips",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is unit me kavita \"Canvas of Soil\" hai - kavi mitti ko ek canvas (chitr-phalak) keh-ta hai, jis par kisan, kumbhar aur baarish milkar chitr banate hain. Kavita me mitti sirf \"geeli matti\" nahi - woh jeevan ka aadhar, hamari khaana thali aur hamare ghar ki mitti hai; isliye uski dekhbhal karna hi jeevan bachana hai. Kavita padhne ka tarika: pehle shirshak ka arth samjho (\"canvas of soil\" = mitti ka canvas), phir har stanza ka chitr - khet, beej, baarish, fasalein - pehchano. Exam me \"kavi kya kehna chahta hai\" me sabse pehle mool bhaav likho, uske baad do sabut kavita se, aur ant me aaj ke samay se jodo (jalvayu badlav, mitti ka katav, jal-sanchay).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Badlav ki hawa bahar se aati hai ya andar se?\" Is kahani ke aadhar par likho (5-6 line).",
+     ""
+    ],
+    [
+     "(1) Kahani me /bahar se/ sirf ek adhyapak aaya - soch laaya.",
+     ""
+    ],
+    [
+     "(2) Asli badlav tab hua jab gaon ke logon ne khud faisla kiya - \"theek hai, hum karenge\".",
+     ""
+    ],
+    [
+     "(3) Yani badlav ki shuruaat andar se hoti hai - man se, ek jut se.",
+     ""
+    ],
+    [
+     "(4) Adhyapak ne katalist (sahayak) ka kaam kiya; log mazdoori me nahi, apne faisle se kaam karte rahe.",
+     ""
+    ],
+    [
+     "(5) Nateeja: isliye yeh \"winds of change\" hai - soch ka badalna, phir zameen ka badalna.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kahani ko sirf \"kheti ki kahani\" samajhna - iske vishay samaj, shiksha aur egyata bhi hain. Exam me \"adhyapak ne kya kiya\" ka jawab likhte waqt sirf upadesh likh dena (nyun) - usne logon ke saath kaam kiya, yeh bhi likho. Aur \"mitti bachao\" wale prashn me sandesh bhool na jaana."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: samashya = sookha; samadhan = jal-sanchay + mitti ki raksha + ped; mool sandesh = badlav soch se aata hai, egyata se hota hai; kavita = \"Canvas of Soil\" (mitti ko kaise sambhala jaaye)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Gaon ki mool samashya kya thi?   (Uttar: Sookha - paani nahi tha, fasal sookh gayi thi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Adhyapak ne kaun sa upay bataya?   (Uttar: Mitti ko bachana, paani rokna - gaddhe aur chhote bandh banana.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera jal-sanchay plan",
+   "text": "Apne school ya ghar ke aas-paas ek jagah chuno jahan baarish ka paani jamta hai. Uske liye ek chhota plan likho: gaddha, soak pit ya paani ka bartan. Likho ki kaun-kaun madad karega aur kitne din lagega.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi.",
+    "Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\"",
+    "Gaon walon ne gaddhe khode, chhote bandh banaye, aur mitti ki upjaoo shakti badhai.",
+    "Agle saal baarish aayi - paani zameen me gaya, fasal lagi, aur gaon wapas hara bhara ho gaya.",
+    "Badlav ki hawa (winds of change) chhote kadam se aayi thi.",
+    "POEM - \"Canvas of Soil\": Mitti ek kala hai - usmein hamare puravajon ka pasina aur aane wale kal ke sapne chhupe hain. The poem ka saar: mitti ko samman do."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -40,14 +218,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi."
-  },
-  {
-   "type": "p",
-   "text": "Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -62,22 +232,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Gaon walon ne gaddhe khode, chhote bandh banaye, aur mitti ki upjaoo shakti badhai."
-  },
-  {
-   "type": "p",
-   "text": "Agle saal baarish aayi - paani zameen me gaya, fasal lagi, aur gaon wapas hara bhara ho gaya."
-  },
-  {
-   "type": "p",
-   "text": "Badlav ki hawa (winds of change) chhote kadam se aayi thi."
-  },
-  {
-   "type": "p",
-   "text": "POEM - \"Canvas of Soil\": Mitti ek kala hai - usmein hamare puravajon ka pasina aur aane wale kal ke sapne chhupe hain. The poem ka saar: mitti ko samman do."
   },
   {
    "type": "table",
@@ -264,6 +418,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kahani ka saar apne shabdon me likho.",
+       "a": "Sookhe gaon me naye adhyapak ki soch se logon ne paani roka, mitti bachai - gaon phir hara-bhara hua."
+      },
+      {
+       "q": "Adhyapak ke do gun likho.",
+       "a": "Gyaan aur soch dene wala; logon ke saath milkar kaam karne wala."
+      },
+      {
+       "q": "Jal-sanchay ke do tarike likho.",
+       "a": "Gaddhe/jal-kund, chhote bandh, soak pit, tanki."
+      },
+      {
+       "q": "\"Winds of Change\" ka matlab apne shabdon me likho.",
+       "a": "Badlav ki hawa - soch ka badalna, jonaye rasta apnana."
+      },
+      {
+       "q": "Kavita \"Canvas of Soil\" ka mool bhaav?",
+       "a": "Mitti jeevan ka aadhar hai; uski dekhbhal karna hi jeevan bachana hai."
+      },
+      {
+       "q": "Sookhe se bachne ka ek upay likho.",
+       "a": "Paani ka sanchay, fasal badalna, ped lagana, drip sinchai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Logon ko naye upay par shak kyun tha?",
+       "a": "Kyunki saalon se waisa hi hota aaya tha - badlav ka dar aur aadat."
+      },
+      {
+       "q": "Egyata se kaam kaise aasan hua?",
+       "a": "Sab ne mil kar khoda-lagaya - kaam banta aur samay bacha."
+      },
+      {
+       "q": "Ek line likho ki shiksha samaj kaise badalti hai.",
+       "a": "Shiksha nayi soch deti hai, soch se naya kaam, aur naye kaam se samaj badalta hai."
+      },
+      {
+       "q": "Aapke kshetra me paani bachane ka ek tarika likho.",
+       "a": "Unmukt - jaise chhat ka paani tanki me, talab ki safai, drip sinchai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -274,5 +482,15 @@
    "title": "Yaad rakho",
    "text": "Chhoti koshish se bada badlav aata hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Ek gaon ke log sookhe (drought) se pareshan the - fasal sookh gayi thi.",
+  "Ek naye adhyapak (teacher) ne gaon me aakar kaha - \"Hum mitti bacha kar paani rok sakte hain.\"",
+  "Gaon walon ne gaddhe khode, chhote bandh banaye, aur mitti ki upjaoo shakti badhai.",
+  "Agle saal baarish aayi - paani zameen me gaya, fasal lagi, aur gaon wapas hara bhara ho gaya.",
+  "Badlav ki hawa (winds of change) chhote kadam se aayi thi.",
+  "POEM - \"Canvas of Soil\": Mitti ek kala hai - usmein hamare puravajon ka pasina aur aane wale kal ke sapne chhupe hain. The poem ka saar: mitti ko samman do."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

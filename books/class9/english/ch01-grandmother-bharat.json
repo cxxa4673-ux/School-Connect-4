@@ -24,6 +24,185 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Kahani ka saar (story summary)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Yeh kahani Sudha Murty ki hai - Kaveri apni dadi ke saath gaon me rehti hai. Dadi ko kahaniyan sunna aur patrika padhna bahut pasand hai, par woh padhna-likhna nahi jaanti - isliye jab haftavar patrika ka kissa aadhe par ruk jaata hai, to dadi ko \"aage kya hua?\" poochhna padta hai. Ek din patrika band ho jaati hai aur dadi udaas ho kar kehti hai - \"Main kabhi padhna nahi seekh paayi.\" Kaveri haath jod kar kehti hai - \"Dadi, main aapko padhna sikhaungi, mujhe apni guru banao.\" Roz raat dono baithte hain; akshar se shabd, shabd se vaakya; dadi ka haath kaanta se kaagaz par likhta hai. Kuchh hafton me patrika phir se aati hai - aur is baar dadi khud padhti hai. Kahani ka sandesh: seekhne ki koi umar nahi hoti, aur sikhane wale ko shishya ban-ne me koi sharm nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Kya hua"
+   ],
+   "rows": [
+    [
+     "Shuruat",
+     "Kaveri gaon me dadi ke saath; dadi patrika sunna pasand karti hai"
+    ],
+    [
+     "Samashya",
+     "Dadi padhna nahi jaanti - patrika ruk jaati hai, woh udaas hoti hai"
+    ],
+    [
+     "Nirnay",
+     "Kaveri sikhaane ko tayyar; \"mujhe apni guru banao\""
+    ],
+    [
+     "Mehnat",
+     "Roz raat padhaai - akshar, shabd, vaakya; kaanta se likhna"
+    ],
+    [
+     "Ant",
+     "Patrika wapas - dadi khud padhti hai; teachers-day par dadi Kaveri ki guru"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Patra aur dadi ke gun (characters)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kaveri - chhoti umar me badi zimmedari uthane wali, dhairya wali, samman karne wali shishya-guru bhaav wali ladki; woh apni dadi ko guru ke roop me maan-ti hai, yahi uska sabse bada sabak hai. Dadi - jise padhne ki tivr ichha hai, jo sharm nahi maanti, jo roz haath kaanta se likh kar seekhti hai; uski lagan dikhati hai ki \"seeking to learn\" ka josho ho to jaye koi rukavat nahi. Kahani ki khaas baat: gaunki simple zindagi me bhi padhaai ka mulya, aur bada-buzurg ka aadar dikhaya gaya hai. Sudha Murty ki shaili saral hai - chhote vakya, rozana ki bhasha, aur seedha sandesh; isi liye kahani yaad reh jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Gun",
+    "Sabak"
+   ],
+   "rows": [
+    [
+     "Kaveri",
+     "Dhairya, samman, sikhane ka hosla",
+     "Shishya-guru bhaav bada hai"
+    ],
+    [
+     "Dadi",
+     "Lagan, lagan, sharm na karna",
+     "Seekhne ki koi umar nahi"
+    ],
+    [
+     "Adhyapak (Kaveri)",
+     "Chhote-chhote kadam, roz abhyas",
+     "Nirantarta se seekhna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kavita: Bharat Our Land aur answer ke tips",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is unit me kavita \"Bharat Our Land\" hai - desh ki mitti, nadiyaan, pahad, fasalein aur logon ki ekta ka chitr; kavi desh-bhakti aur krtagyata (gratitude) ka bhaav jagata hai. Kavita padhte samay dhyan do: (1) kavi ka bhaav kya hai - garv ya krityagyata; (2) do-teen stanza chun kar unme chitr (imagery) dhoondho; (3) rhyme aur rhythm ki madad se pura stanza yaad karo. Exam me \"kahani ka sandesh\" ya \"patra ke gun\" wale prashn aate hain - pehle ek vaakya me seedha uttar, phir do sabut kahani se, phir apne shabdon me nateeja - isi tarah 5-6 line ka pura jawab ban jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Dadi ne Kaveri ko apna guru kyun maana?\" - apne shabdon me likho (5-6 line).",
+     ""
+    ],
+    [
+     "(1) Kaveri ne bina kisi swarth ke dadi ko padhna sikhaya - isliye woh guru ke barabar hai.",
+     ""
+    ],
+    [
+     "(2) Umar me chhoti hone par bhi Kaveri ne gyaan diya - guru ki pehchaan umar se nahi, gyaan se hoti hai.",
+     ""
+    ],
+    [
+     "(3) Kaveri ne dadi ki bhaavna ka samman kiya - unhe sharminda nahi hone diya.",
+     ""
+    ],
+    [
+     "(4) Dadi ne bhi guru-dakshina di - apne seekhne ki lagan se Kaveri ka namman kiya.",
+     ""
+    ],
+    [
+     "(5) Nateeja: yeh ghatna dikhati hai ki shishya-guru ka rishta do-tarfa hai - sikhane wala bhi seekhta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kahani ko sirf \"padhaai ki kahani\" samajhna - yeh aadar, lagan aur sambandh ki kahani bhi hai. Exam me jawab me patra ka naam galat likhna aam galti hai (Kaveri = poti, dadi = shishya). Aur sirf ghatna likh dena, sandesh na likhna - hamesha ant me ek line ka \"isliye/isliye sandesh\" jodo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: lekhika - Sudha Murty; Kaveri dadi ko padhna sikhati hai; dadi teachers-day par Kaveri ko apna guru kehti hai. Sandesh - seekhne ki koi umar nahi, aur sikhane wale ka aadar karna chahiye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kahani ki lekhika kaun hai?   (Uttar: Sudha Murty.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Dadi patrika padhne par kyun udaas hui?   (Uttar: Kyunki patrika aadhe par ruk jaati thi aur woh khud padhna nahi jaanti thi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri padhaai ka saathi",
+   "text": "Apne ghar ke kisi aise vyakti ko dhoondho jo kisi cheez me madad chahta hai (mobile chalana, form bharna, padhna). Unhe 15 minute roz sikhao - jaise Kaveri ne kiya. Ant me likho: kis cheez me mushkil hui aur aapne kaise hal kiya?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha.",
+    "Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti.",
+    "Ek din patrika band ho gayi. Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\"",
+    "Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se shabd, shabd se vaakya.",
+    "Kuch mahine me Dadi apni patrika khud padhne lagi. Uski aankhon me aansu the.",
+    "Kaveri ne seekha - padhna sirf kitaab nahi, azaadi hai.",
+    "POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yahan ki mitti me hi hamara mann basta hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -40,18 +219,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha."
-  },
-  {
-   "type": "p",
-   "text": "Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti."
-  },
-  {
-   "type": "p",
-   "text": "Ek din patrika band ho gayi. Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -66,22 +233,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se shabd, shabd se vaakya."
-  },
-  {
-   "type": "p",
-   "text": "Kuch mahine me Dadi apni patrika khud padhne lagi. Uski aankhon me aansu the."
-  },
-  {
-   "type": "p",
-   "text": "Kaveri ne seekha - padhna sirf kitaab nahi, azaadi hai."
-  },
-  {
-   "type": "p",
-   "text": "POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yahan ki mitti me hi hamara mann basta hai."
   },
   {
    "type": "table",
@@ -268,6 +419,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kahani ka saar apne shabdon me likho.",
+       "a": "Kaveri apni dadi ko padhna sikhati hai - dadi phir se patrika padhne lagti hai, aur Kaveri ko apna guru maanti hai."
+      },
+      {
+       "q": "Kaveri aur dadi ke do-do gun likho.",
+       "a": "Kaveri: dhairya aur samman; Dadi: lagan aur nirbhayta (sharm na karna)."
+      },
+      {
+       "q": "Dadi ne apne seekhne ke liye kya tarika apnaya?",
+       "a": "Roz raat abhyas, akshar-se-shabd, kaanta se likh kar."
+      },
+      {
+       "q": "Is kahani ka sandesh kya hai?",
+       "a": "Seekhne ki koi umar nahi hoti; mehnat aur lagan se sab mumkin hai."
+      },
+      {
+       "q": "Kavita \"Bharat Our Land\" ka mool bhaav kya hai?",
+       "a": "Desh ki mitti, nadi-pahad aur egyata par garv aur krtagyata."
+      },
+      {
+       "q": "Aap Kaveri ki jagah hote to kya karte?",
+       "a": "Bina sharm khud sikhane lagte - unmukt jawab: dhairya se roz sikhate."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Mujhe apni guru banao\" - Kaveri ka yeh vakya kis bhaav ko dikhata hai?",
+       "a": "Vinamrata aur shishya bhaav - gyan ko umar se upar maan lena."
+      },
+      {
+       "q": "Is unit ki kavita ka naam aur vishay likho.",
+       "a": "\"Bharat Our Land\" - desh ki prakriti aur ekta."
+      },
+      {
+       "q": "Kahani me teachers-day ka kya mahatva hai?",
+       "a": "Us din dadi Kaveri ko apni guru ke roop me batati hai - aadar ka pratik."
+      },
+      {
+       "q": "Aapko kahani ka kaun sa vakya sabse pasand aaya aur kyun?",
+       "a": "Unmukt - kaaran ke saath likho (jaise Kaveri ka vinamra anurodh)."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -278,5 +483,16 @@
    "title": "Yaad rakho",
    "text": "Padhna sikhaana - sabse bada tohfa."
   }
- ]
+ ],
+ "deep_points": [
+  "Kaveri gaon ki ek ladki apni dadi ke saath rehti thi. Dadi ko kitaabein padhna bahut pasand tha - par padhna aata nahi tha.",
+  "Ek haftavar (weekly) patrika ka kissa aadhe par ruk jaata - \"aage kya hua, Kaveri?\" Dadi poochhti.",
+  "Ek din patrika band ho gayi. Dadi udaas ho gayi - \"Main kabhi padhna nahi seekh paayi.\"",
+  "Kaveri ne kaha - \"Dadi, main aapko padhna sikhaungi.\" Roz raat dono baithte - akshar se shabd, shabd se vaakya.",
+  "Kuch mahine me Dadi apni patrika khud padhne lagi. Uski aankhon me aansu the.",
+  "Kaveri ne seekha - padhna sirf kitaab nahi, azaadi hai.",
+  "POEM - \"Bharat Our Land\": Hamara desh pahad, nadiyaan, khet aur samundar ka desh hai; yahan ki mitti me hi hamara mann basta hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }
