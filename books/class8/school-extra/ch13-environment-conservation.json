@@ -15,24 +15,197 @@
    "text": "Environmental Conservation (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Paryavaran ke 4 mandal - jal, vaayu, bhoomi, jeev."
+   "type": "h2",
+   "text": "1. Paryavaran ke teen hisse",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Pradushan aur jalvayu parivartan (climate change)."
+   "text": "Paryavaran ke teen bade hisse hain: vaayu (hawa), jal (paani) aur bhoomi (mitti) - aur inme rahne wale jeev. Inhe \"prakriti ke teen stambh\" kehte hain. Pradushan (pollution) in teenon ko kharab karta hai: hawa me dhuaan-dhool, paani me ganda nivas (sewage) aur plastic, mitti me rasayan aur kachra. Chunki sab jeev inhi par nirbhar hain, pradushan ka matlab - apna hi ghar ganda karna",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pradushan",
+    "Kaaran",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Vaayu (hawa)",
+     "Gadi-dhuaan, factory, parachin",
+     "Public transport, ped, solar"
+    ],
+    [
+     "Jal (paani)",
+     "Ganda paani, plastic, karkhane",
+     "Recycle, rain water, saaf karo"
+    ],
+    [
+     "Bhoomi (mitti)",
+     "Kachra, rasayan, plastic",
+     "Compost, plastic band"
+    ],
+    [
+     "Dhwani",
+     "Horn, recorder, machine",
+     "Silence zone, kam shor"
+    ],
+    [
+     "Plastic",
+     "Polybag, wrapper",
+     "Kapde ka thaila, 5R"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bachav ke paanch mantra - 5R",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Van sanrakshan aur van mahotsav."
+   "text": "Bachav ke paanch mantra: Refuse (mana karo - polybag nahi), Reduce (kam karo - kagaz-bijli-paani), Reuse (doobara use karo - botal, thaile), Recycle (naya banao - kagaz-plastic-dhatu), Rot (compost - geela kachra khaad). Iske saath: paudhe lagao - ek ped sal bhar me saikdon kilo oxygen deta hai, 20% dhool rokta hai. Paani bachao - rainwater harvesting aur drip sinchai. Aur safai me bhaag lo - school-ghar-mohalle me kachra alag karo",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "5R",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Refuse",
+     "Mana karo",
+     "Polybag nahi - kapde ka thaila"
+    ],
+    [
+     "Reduce",
+     "Kam karo",
+     "Kagaz-bijli paani ki bachat"
+    ],
+    [
+     "Reuse",
+     "Doobara use",
+     "Botal me paani, dibbe me kalemdan"
+    ],
+    [
+     "Recycle",
+     "Naya banao",
+     "Kagaz se recycle kaagaz"
+    ],
+    [
+     "Rot",
+     "Compost",
+     "Geele kachre se khaad"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Bade kadam aur jaagrukta",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Jal sanrakshan aur rainwater harvesting."
+   "text": "Bade kadam: solar-pawan urja, CNG-electric bus, \"Swachh Bharat\" abhiyaan, plastic par rok, \"Van Mahotsav\" me ped lagana aur \"jal shakti\" abhiyaan. Jaagrukta ke chhote kadmon ka bada asar hota hai - ek classroom me \"kagaz ka dabba, plastic ka dabba, geela kachra\" - teen dabbe rakhne se hi safai ka paath ban jaata hai. Aur yaad rakho: paryavaran ki raksha sirf sarkar ka kaam nahi - har nagrik ka kartavya hai, aur \"aadat\" hi asli sudhar hai",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Navikarniya urja - suraj, hawa, biogas."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Apne school me paryavaran bachane ke paanch kadam sujhaao",
+     ""
+    ],
+    [
+     "(1) Teen kachra-dabbe - geela (compost), sookha (recycle), aur plastic - har corridor me",
+     ""
+    ],
+    [
+     "(2) Paani ki bachat - tap band karna, leak thik karna aur baarish ka paani gaddhe/harvesting me",
+     ""
+    ],
+    [
+     "(3) Bijli ki bachat - din me light band, fan ki speed sahi, LED bulb",
+     ""
+    ],
+    [
+     "(4) Khel ka kona (garden) - har class ek paudha, \"Van Mahotsav\" me ped lagana",
+     ""
+    ],
+    [
+     "(5) Jaagrukta - poster, nukkad natak aur \"eco-club\" - aur mahine me ek safai abhiyaan. Isse school saaf bhi hoga aur aadat bhi",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: pradushan ko sirf \"bade shehron ka problem\" samajhna. Gaon me bhi plastic, jal-pradushan aur mitti ki kharabi ho rahi hai - aur hawa-paani ki gandagi sehad-sehad me nahi rukti, woh sabko pahunchti hai"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: ek ped ek saal me lagbhag 20-25 kg carbondioxide leta hai aur aokshijan deta hai - isliye \"ped lagao\" sirf nara nahi, sabse sasta suraksha-kavach hai. Aur \"World Environment Day\" 5 June ko manate hain - is din apne ilaake me ek ped zaroor lagao"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Paryavaran ke teen stambh?   (Uttar: Vaayu, jal, bhoomi)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "5R ke paanch shabd?   (Uttar: Refuse, Reduce, Reuse, Recycle, Rot)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera 5R plan",
+   "text": "Ek hafte tak apne ghar ka kachra dekho aur likho: kaunsa kachra kam ho sakta hai, kaunsa reuse aur kaunsa compost 8 panktiyon me plan likho",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Paryavaran ke 4 mandal - jal, vaayu, bhoomi, jeev.",
+    "Pradushan aur jalvayu parivartan (climate change).",
+    "Van sanrakshan aur van mahotsav.",
+    "Jal sanrakshan aur rainwater harvesting.",
+    "Navikarniya urja - suraj, hawa, biogas."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +325,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Vaayu pradushan ke do kaaran",
+       "a": "Gaadi-dhuaan, factory/parachin ka dhuaan"
+      },
+      {
+       "q": "Jal pradushan se kya hani?",
+       "a": "Paani peene layak nahi - bimari aur jeev-mrityu"
+      },
+      {
+       "q": "Compost kya hai?",
+       "a": "Geele kachre se bana khaad - Rot"
+      },
+      {
+       "q": "Ek ped ke do laabh",
+       "a": "Aokshijan aur dhool-rokn"
+      },
+      {
+       "q": "Swachh Bharat abhiyaan kya hai?",
+       "a": "Safai aur kachra-prabandhan ka rashtriya abhiyaan"
+      },
+      {
+       "q": "World Environment Day kab?",
+       "a": "5 June"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +365,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Paryavaran ke 4 mandal - jal, vaayu, bhoomi, jeev.",
+  "Pradushan aur jalvayu parivartan (climate change).",
+  "Van sanrakshan aur van mahotsav.",
+  "Jal sanrakshan aur rainwater harvesting.",
+  "Navikarniya urja - suraj, hawa, biogas."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

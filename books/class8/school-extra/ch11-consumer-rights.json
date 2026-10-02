@@ -15,24 +15,196 @@
    "text": "Consumer Rights and Awareness (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Upbhokta (consumer) ke adhikar samvidhan se."
+   "type": "h2",
+   "text": "1. Upbhokta (consumer) kaun?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Suraksha, jaankari aur sunwai ka adhikar."
+   "text": "Upbhokta wo hai jo cheez ya seva kharidta hai - dukaan se chawal, gas, ilaaj, ya bus ka ticket. Upbhokta ke paas chhah adhikaar hote hain - \"Consumer Protection Act\" se: (1) suraksha ka adhikaar (2) jaankari ka adhikaar (3) chunav ka adhikaar (4) sunwai ka adhikaar (5) kshatipurti (muavza) ka adhikaar aur (6) upbhokta shiksha ka adhikaar. Kharidne se pehle hisaab-maangna hamara haq hai",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adhikaar",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Suraksha",
+     "Nuksaan wali cheez se bachav",
+     "Expired khaana na bechein"
+    ],
+    [
+     "Jaankari",
+     "Sahi baat pata ho",
+     "Tareekh, MRP, saamagri"
+    ],
+    [
+     "Chunav",
+     "Bahut me se chuno",
+     "Do brand me se ek"
+    ],
+    [
+     "Sunwai",
+     "Shikayat suni jaaye",
+     "Council me complaint"
+    ],
+    [
+     "Kshatipurti",
+     "Nuksaan ka muavza",
+     "Paise wapas / badle"
+    ],
+    [
+     "Shiksha",
+     "Adhikaar ki jaankari",
+     "School me consumer day"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Shikayat kaise karein?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "MRP, ISI mark, expiry date dekho."
+   "text": "Shikayat ka rasta: (1) pehle bill/parchi sambhal kar rakho - sabse bada saboot (2) Dukaandaar se seedha shikayat - shaant raho, galti batao (3) na maane to \"upbhokta suraksha manch (consumer court)\" me complaint - zila/rajya/rashtriya star par (4) jaankari ke liye toll-free \"1800-11-4000\" ya \"consumerhelpline.gov.in\" (5) online kharidari me \"return/replace\" ka niyam use karo. Yaad rakho: complaint likhit me aur bill ke saath - tab hi kaam banta hai",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Kya karein"
+   ],
+   "rows": [
+    [
+     "Nakli ya kharab maal",
+     "Bill ke saath badalne ko keho - na maane to shikayat"
+    ],
+    [
+     "MRP se zyada daam",
+     "MRP dikha kar poocho - raseed lo"
+    ],
+    [
+     "Expiry date par",
+     "Turant badlo - khaana swasthya ka sawaal"
+    ],
+    [
+     "Online order galat",
+     "Return/Refund - screenshot rakho"
+    ],
+    [
+     "Seva kharab (bus/doctor)",
+     "Likhit shikayat - bill/ticket ke saath"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Jaagruk upbhokta ki aadatein",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Bill (rasid) lena aapka adhikar."
+   "text": "Jaagruk upbhokta ki aadatein: bill/hisaab maango, MRP aur tareekh dekho, \"isi kharidne par majboori nahi\" - tulna karo, bhesh badal ke bechne wale (magician) se bacho, aur jhoothi reklam par bharosa nahi. Aur ek zaroori baat: \"cheez sasti hai\" yeh soch kar kharidna chhodo - zaroorat dekho. Online me \"cash on delivery\" aur \"return policy\" dekho. Jaagruk upbhokta se hi vyapari sudharte hain",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Shikayat - consumer court aur helpline."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek dukaan ne tumhe expired biscuit de diya - kya karoge? Chaar kadam likho",
+     ""
+    ],
+    [
+     "(1) Pehla kadam: biscuit ka packet aur bill sambhal kar rakho - yeh saboot hai",
+     ""
+    ],
+    [
+     "(2) Doosra: shaant bhaav se dukaandaar ko dikhao - \"tareekh nikal gayi hai, badal dijiye\"",
+     ""
+    ],
+    [
+     "(3) na maane to likhit shikayat likho aur \"upbhokta suraksha manch\" me jaao - ya consumer helpline \"1800-11-4000\" par call/online complaint",
+     ""
+    ],
+    [
+     "(4) Saath me yeh bhi kaho ki \"nukla hotspot\" - khaana kharab hone se swasthya ka khatra hai, isliye shikayat sirf paise ke liye nahi",
+     ""
+    ],
+    [
+     "(5) Aakhir me: mul (muavza) lo aur dukaan se sabk - aage se tareekh dekh kar hi kharido",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bina bill kharidna aur \"chhoti baat hai\" keh kar chhod dena. Bina bill shikayat kamzor hoti hai - aur chhodi hui galti dobara hoti hai. Saath hi shikayat me gaali-dhamki na ho - shikayat \"saboot + niyam\" se jeeti jaati hai"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Jago Grahak Jago\" sarkar ka prasiddh program hai - 24 December ko \"National Consumer Day\" manaya jaata hai kyunki 1986 me isi din Consumer Protection Act bana tha. Aur 2019 ke naye kanoon me \"e-commerce\" (online) upbhokta bhi shaamil hai - online dhokhe par bhi shikayat ho sakti hai"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Upbhokta ke chhah adhikaar batao   (Uttar: Suraksha, jaankari, chunav, sunwai, kshatipurti, shiksha)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Shikayat ke liye sabse bada saboot?   (Uttar: Bill / raseed)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bill ki jaanch",
+   "text": "Ghar ki ek kharidin (khaana, school bag ya bijli ka bill) chuno aur dekho: MRP, tareekh, bill hai ya nahi 6 panktiyon me likho",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Upbhokta (consumer) ke adhikar samvidhan se.",
+    "Suraksha, jaankari aur sunwai ka adhikar.",
+    "MRP, ISI mark, expiry date dekho.",
+    "Bill (rasid) lena aapka adhikar.",
+    "Shikayat - consumer court aur helpline."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +324,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Consumer Protection Act kis saal aaya?",
+       "a": "1986 - 24 December (National Consumer Day)"
+      },
+      {
+       "q": "MRP ka poora naam?",
+       "a": "Maximum Retail Price - adhikatam khudra mulya"
+      },
+      {
+       "q": "Expired cheez bechna kis adhikaar ka ullanghan?",
+       "a": "Suraksha ka adhikaar"
+      },
+      {
+       "q": "Shikayat kahan ki jaati hai?",
+       "a": "Upbhokta suraksha manch / consumer court / helpline 1800-11-4000"
+      },
+      {
+       "q": "Online kharidari me kya dekhein?",
+       "a": "Return/refund policy, seller ki jaankari aur review"
+      },
+      {
+       "q": "Jaagruk upbhokta ki ek aadat",
+       "a": "Bill lena aur tareekh-MRP dekhna"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +364,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Upbhokta (consumer) ke adhikar samvidhan se.",
+  "Suraksha, jaankari aur sunwai ka adhikar.",
+  "MRP, ISI mark, expiry date dekho.",
+  "Bill (rasid) lena aapka adhikar.",
+  "Shikayat - consumer court aur helpline."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

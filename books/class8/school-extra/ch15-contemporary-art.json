@@ -15,24 +15,232 @@
    "text": "Indian Contemporary Art (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Aadhunik Bharat ke chitrakar - Raja Ravi Verma."
+   "type": "h2",
+   "text": "1. Aadhunik Bharat ki kala - naya daur",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Rabindranath Tagore aur Bengal School."
+   "text": "Unnisvi sadi me Bharat me printing press aur kala-vidyala (art school) khule - Mumbai ka J. J. School of Art aur Kolkata ka Government College of Art. Pehle chitr raja-maharaja ke mahal tak hi rehte the, par ab chhape chitr aam gharon tak pahunchne lage. Isi daur me Raja Ravi Verma aaye - unke oil painting asli jaisa dikhte the aur unke oleograph (sasti rangeen chhap) gaon-gaon tak bikte the. Isliye unhe aadhunik Bharat ka pehla bada kalaakar kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kalaakar ya gharana",
+    "Andaaz",
+    "Pehchaan"
+   ],
+   "rows": [
+    [
+     "Raja Ravi Verma",
+     "Asli jaisi oil painting, oleograph chhap",
+     "Ramayan-Mahabharat ke drishya, \"Bharat ke pehle aadhunik chitrakar\""
+    ],
+    [
+     "Bengal School (Abanindranath Tagore)",
+     "Swadeshi andolan se juda, halke rang",
+     "\"Bharat Mata\" (1905) - desh-bhakti ka prateek"
+    ],
+    [
+     "Amrita Sher-Gil",
+     "Europe ki padhai + Bharat ke rang",
+     "Gaon ke aam log, \"Bharat ki betiyan\" jaise chitr"
+    ],
+    [
+     "Jamini Roy",
+     "Lok-kala (Bengali pat aur Kalighat)",
+     "Moti-si rekha, gehra rang, aam aadmi"
+    ],
+    [
+     "Nandalal Bose (Santiniketan)",
+     "Prakriti aur swadeshi vishay",
+     "Haripura poster, rashtriya kala"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kala ke vishay aur roop",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Amrita Sher-Gil - jeevan aur rang."
+   "text": "Aadhunik chitrakaron ne mahal ki kale se nikalkar aam jeevan ko chitr me utara. Vishay ban gaye - aazadi ki ladai, kisano ka parishram, striyon ki zindagi, mela aur tyohaar. Iske saath lok-kala bhi ubhar aayi: Bihar ki Madhubani, Maharashtra ki Warli, Bengal ki Kalighat, Odisha ki Pattachitra aur Andhrapradesh ki Kalamkari - sab me parampara ke rang aur rekha hai. Rabindranath Tagore ne Santiniketan me kala ko khula aakash diya - \"kala sirf nakal nahi, apne mann ka roop hai\".",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Roop",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Chhavi-chitr (portrait)",
+     "Kisi vyakti ka chitr",
+     "Amrita Sher-Gil ke self-portrait"
+    ],
+    [
+     "Prakriti-chitr (landscape)",
+     "Najar ke drishya",
+     "Pahad, khet, nadi, gaon"
+    ],
+    [
+     "Jeevan-chitr (genre)",
+     "Aam logon ki roz ki zindagi",
+     "Mela, kaam karte mazdoor"
+    ],
+    [
+     "Bhitti-chitr (mural)",
+     "Deewar par bada chitr",
+     "Santiniketan aur haveliyon ki deewarein"
+    ],
+    [
+     "Print aur poster",
+     "Chhap kar sab tak pahunchna",
+     "Raja Ravi Verma ka oleograph"
+    ],
+    [
+     "Lok-kala",
+     "Parampara se mili kala",
+     "Madhubani, Warli, Pattachitra"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kala ko samajhne ka tareeka",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Jamini Roy - lok-kala ka adhunik roop."
+   "text": "Ek chitr ko dekhte samay sirf \"achha lagta hai\" kehna kaafi nahi. Train karo to chitr khud baat karta hai - rang kaunse hain aur kyun, rekha sakht hai ya mulayam, roshni kahan se aa rahi hai, vishay kya dikha raha hai, aur kalaakar ka samay kya keh raha hai. Museums me asli chitr dekho: Delhi ka National Gallery of Modern Art, Mumbai ka Chhatrapati Shivaji Maharaj Vastu Sangrahalaya. Yaad rakho - mitti ke bartan, jute ke thaile aur rangoli bhi kala hai; kala sirf kursi par nahi, zindagi me rehti hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Unke chitr Bharat ki katha kehte hain."
+   "type": "table",
+   "head": [
+    "Kya dekhein",
+    "Sawaal jo poochho"
+   ],
+   "rows": [
+    [
+     "Rang",
+     "Gehre hain ya halke - kalaakar kya dikhana chahta hai?"
+    ],
+    [
+     "Rekha",
+     "Seedhi, ghumavdar ya tedhi - chal kaisi hai?"
+    ],
+    [
+     "Roshni aur chhaya",
+     "Light kis taraf se hai, kaun hissa ubhar raha hai?"
+    ],
+    [
+     "Vishay",
+     "Kaun log, kya kaam, kaunsa samay dikh raha hai?"
+    ],
+    [
+     "Bhaav",
+     "Chitr dekh kar andar kya mehsoos hota hai?"
+    ],
+    [
+     "Kalaakar ka samay",
+     "Kis daur me banaya - tab kya ho raha tha?"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Amrita Sher-Gil aur Jamini Roy ke andaaz me char antar likho.",
+     ""
+    ],
+    [
+     "(1) Sher-Gil ne Europe me padhai ki aur oil painting me gehra asar dala;",
+     ""
+    ],
+    [
+     "(2) Jamini Roy ne Europe ko chhod kar Bengali lok-kala aur Kalighat style apnaya;",
+     ""
+    ],
+    [
+     "(3) Sher-Gil ke chitr me aam aurat-gaon ki zindagi ka dard dikhta hai;",
+     ""
+    ],
+    [
+     "(4) Jamini Roy ki rekha moti aur rang flat hai - jaise pat par bani tasveer. Isliye dono aadhunik the, par raasta alag tha.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"kala sirf sundar tasveer hai\" samajhna. Kala samaj ka darpann hai - aazadi ka andolan, kisan ka dukh aur gaon ki peekta chitr me dikhta hai. Chitr dekh kar uske samay ke baare me socho, warna kala ka aadha matlab chhoot jayega."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Raja Ravi Verma ke sasti oleograph chhap ne kala ko aam gharon tak pahunchaya; Abanindranath Tagore ne \"Bharat Mata\" banayi (1905); Santiniketan me Nandalal Bose ke poster rashtriya utsavon ki shaan ban gaye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Oleograph kya hai?   (Uttar: Sasti rangeen chhap - isse chitr aam logon tak pahunche.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Madhubani kala kis raajya ki hai?   (Uttar: Bihar (Mithila anchal) ki.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera chitra-path",
+   "text": "Apne ghar, school ya mohalle ka ek drishya chuno aur 20 minute me pencil se banao. Phir teen rang chuno - ek gehre, ek halke, ek beech ke. Class me sabke chitr lagao aur ek doosre se poochho: rang kya keh rahe hain?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Aadhunik Bharat ke chitrakar - Raja Ravi Verma.",
+    "Rabindranath Tagore aur Bengal School.",
+    "Amrita Sher-Gil - jeevan aur rang.",
+    "Jamini Roy - lok-kala ka adhunik roop.",
+    "Unke chitr Bharat ki katha kehte hain."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +360,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Bharat Mata\" kisne banayi?",
+       "a": "Abanindranath Tagore - 1905 me."
+      },
+      {
+       "q": "Amrita Sher-Gil ne kahan padhai ki?",
+       "a": "Paris (Europe) me - phir Bharat ke rang apnaye."
+      },
+      {
+       "q": "Warli kala kis samuday se aayi?",
+       "a": "Maharashtra ke Warli aadivasi samuday se."
+      },
+      {
+       "q": "Raja Ravi Verma ko kya kaha jaata hai?",
+       "a": "Aadhunik Bharat ke pehle bade chitrakar."
+      },
+      {
+       "q": "Lok-kala ka mahatva kya hai?",
+       "a": "Parampara aur pehchaan ko peedhi-dar-peedhi aage badhati hai."
+      },
+      {
+       "q": "Ek chitr ko samajhne ke do tareeke?",
+       "a": "Rang-rekha ke bhaav dekho; samay aur vishay samjho."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +400,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Aadhunik Bharat ke chitrakar - Raja Ravi Verma.",
+  "Rabindranath Tagore aur Bengal School.",
+  "Amrita Sher-Gil - jeevan aur rang.",
+  "Jamini Roy - lok-kala ka adhunik roop.",
+  "Unke chitr Bharat ki katha kehte hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

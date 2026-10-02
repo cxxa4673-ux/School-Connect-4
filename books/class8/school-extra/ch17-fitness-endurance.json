@@ -15,24 +15,233 @@
    "text": "Physical Fitness: Endurance and Strength (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Endurance - der tak kaam karne ki kshamta."
+   "type": "h2",
+   "text": "1. Fitness kya hai - endurance, strength aur speed",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Strength - manspeshi (muscle) ki shakti."
+   "text": "Fitness ka matlab hai sharir me itni kshamta ho ki roz ka kaam bina jaldi thake ho jaaye. Iske chaar bade hisse hote hain: cardiovascular endurance (der tak chalti rahe saans aur dil), muscular strength (muscle ka bal), flexibility (jod ka khulna) aur speed (tezi). Ek achha fitness test bhi hote hain - 12 minute ki daud, 50 metre sprint, push-up, sit-up aur sit-and-reach. Yaad rakho - fitness sirf six-pack nahi; bag utaana, seedhi chadhna aur poora din khelna bhi fitness hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Fitness ka ang",
+    "Matlab",
+    "Aasan test"
+   ],
+   "rows": [
+    [
+     "Endurance (stamina)",
+     "Der tak kaam karte rehna",
+     "12 minute daud ya 600 m chalna"
+    ],
+    [
+     "Strength",
+     "Ek baar me kitna bal",
+     "Push-up, sit-up, squat"
+    ],
+    [
+     "Flexibility",
+     "Jod kitna khulte hain",
+     "Sit-and-reach test"
+    ],
+    [
+     "Speed",
+     "Kitni tezi se daud",
+     "50 metre sprint"
+    ],
+    [
+     "Balance aur agility",
+     "Sambhal aur mudna",
+     "Ek pair par khada hona, shuttle run"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Cardio aur strength training",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Cardio - daura, cycling, swimming."
+   "text": "Cardio vyayam dil aur phephde ko mazboot karta hai - daud, cycling, swimming, skipping, dance. Strength training muscle banata hai - push-up (chhati-baazu), squat (jaangh-pair), plank (pet-core), aur halke dumbbell ya paani ki botalen. Har baar vyayam se pehle 5-10 minute warm-up (jog, jumping jack, stretch) karo aur baad me cool-down. Training ka rule FITT hai - Frequency (hafte me 3-5 din), Intensity (halka se shuru), Time (20-40 minute) aur Type (jo tumhe pasand ho).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vyayam",
+    "Kaunsa hissa mazboot",
+    "Ghar par shuruaat"
+   ],
+   "rows": [
+    [
+     "Push-up",
+     "Chhati, baazu, kandha",
+     "2 set x 8-10 (ghutna zameen par rakh kar)"
+    ],
+    [
+     "Squat",
+     "Jaangh aur pair",
+     "2 set x 10-12, peeth seedhi"
+    ],
+    [
+     "Plank",
+     "Pet aur kamar",
+     "20-30 second, 3 baar"
+    ],
+    [
+     "Jumping jack",
+     "Poora sharir, dil",
+     "1 minute x 3"
+    ],
+    [
+     "Skipping",
+     "Endurance aur pair",
+     "30 second x 5, phir badhao"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Aahar, neend aur achhi aadatein",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Strength training - push-up, squat, plank."
+   "text": "Vyayam ka aadha faayda khaane aur aaram par hai. Santulit thali me roti-chawal (bijli), dal-dahi-andaa (protein), sabzi-phal (vitamin) aur ghee-tel (thoda fat) rakho. Roz 6-8 glass paani piyo, khaana khelne ke 1 ghante baad, aur 8-9 ghante ki neend lo - neend me hi muscle banate hain. Mobile ka samay kam karo; roz kam se kam 60 minute khel-kood karo. Lakshya chhota rakho aur likh kar rakho - \"is hafte roz 20 minute\", na ki \"ek din me body bana lunga\".",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Aahar aur aaram ke bina lakshya nahi milta."
+   "type": "table",
+   "head": [
+    "Aadat",
+    "Faayda",
+    "Roz ka chhota lakshya"
+   ],
+   "rows": [
+    [
+     "Warm-up aur stretch",
+     "Chot se bachav, flexibility",
+     "10 minute"
+    ],
+    [
+     "Cardio",
+     "Dil aur stamina",
+     "20 minute"
+    ],
+    [
+     "Strength",
+     "Muscle aur haddi",
+     "Hafte me 3 din"
+    ],
+    [
+     "Aahar aur paani",
+     "Urja aur recovery",
+     "Har khaane me sabzi, 6-8 glass paani"
+    ],
+    [
+     "Neend",
+     "Sharir ki marammat",
+     "8-9 ghante, fixed samay"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek hafte ka fitness plan likho (paanch bindu).",
+     ""
+    ],
+    [
+     "(1) Din 1, 3, 5 - 10 minute warm-up ke baad 20 minute cardio (daud-skipping) aur 10 minute stretch;",
+     ""
+    ],
+    [
+     "(2) Din 2 aur 4 - push-up, squat, plank ka circuit, 2-3 set;",
+     ""
+    ],
+    [
+     "(3) Din 6 - kisi khel me bhaag lo (football, badminton, kabaddi);",
+     ""
+    ],
+    [
+     "(4) Din 7 - aaraam, halki walking aur stretch;",
+     ""
+    ],
+    [
+     "(5) Roz - 8-9 ghante neend, 6-8 glass paani aur santulit thali. Plan diary me likho aur roz tick karo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bina warm-up seedha tez daud ya ek hi din me zyada vyayam karna. Isse muscle khench ya jod par chot lag sakti hai. Dard (khinchav) ho to turant ruk jao, aaraam karo aur teacher ya doctor ko batao - \"no pain no gain\" galat nara hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: duniya bhar ke doctor bachchon ke liye roz kam se kam 60 minute ki physical activity kehte hain; 11-14 saal ke bachche ko 9-10 ghante neend chahiye. Vyayam ke baad thoda protein (dahi, andaa, chana) aur paani - yahi asli protein shake hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Endurance aur strength me antar?   (Uttar: Endurance der tak kaam karna; strength ek baar me bal lagana.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Warm-up kyun zaroori hai?   (Uttar: Muscle garam hoti hai, chot ka khatra kam hota hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera 7-din fitness card",
+   "text": "Ek card banao: hafta ke saaton din likho aur roz jo vyayam kiya (kitne minute, kya) woh likho. Roz apne aap ko mark do - green (kuchhkiya), yellow (aadha) ya red (nahi hua). Agle hafte yellow ko green karne ka lakshyarakho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Endurance - der tak kaam karne ki kshamta.",
+    "Strength - manspeshi (muscle) ki shakti.",
+    "Cardio - daura, cycling, swimming.",
+    "Strength training - push-up, squat, plank.",
+    "Aahar aur aaram ke bina lakshya nahi milta."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +361,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Cardio ke teen udaharan?",
+       "a": "Daud, cycling, swimming (ya skipping)."
+      },
+      {
+       "q": "Push-up se kaunse hisse mazboot hote hain?",
+       "a": "Chhati, baazu aur kandha."
+      },
+      {
+       "q": "FITT ka poora matlab?",
+       "a": "Frequency, Intensity, Time, Type."
+      },
+      {
+       "q": "Bachchon ko roz kitni activity chahiye?",
+       "a": "Kam se kam 60 minute."
+      },
+      {
+       "q": "Vyayam ke baad kya khana chahiye?",
+       "a": "Thoda protein aur paani - dahi, chana ya andaa."
+      },
+      {
+       "q": "Neend kam hone se kya hota hai?",
+       "a": "Thakan, kam dhyan aur muscle kam banti hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +401,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Endurance - der tak kaam karne ki kshamta.",
+  "Strength - manspeshi (muscle) ki shakti.",
+  "Cardio - daura, cycling, swimming.",
+  "Strength training - push-up, squat, plank.",
+  "Aahar aur aaram ke bina lakshya nahi milta."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

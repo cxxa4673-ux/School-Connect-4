@@ -15,24 +15,187 @@
    "text": "Computer Architecture Basics (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "CPU kaam karne ka dimaag hai - ALU aur CU."
+   "type": "h2",
+   "text": "1. Computer ke andar kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "ALU - ganit aur tark (logic) karta hai."
+   "text": "Computer ka \"architecture\" uske andar ke bhaagon ka naksha hai - jaise hamare shareer me dil, dimaag, haath sab ka kaam tay hai, waise hi computer me CPU, memory, input aur output devices ka kaam tay hai. CPU (Central Processing Unit) computer ka dimaag hai - wahi hisaab karta hai aur aadesh chalata hai. Iske teen hisse: ALU (ganit-tark), CU (control) aur registers (turant yaad rakhne wali chhoti jagah).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "CPU",
+     "Hisaab aur aadesh - dimaag",
+     "Intel i3, Ryzen"
+    ],
+    [
+     "ALU",
+     "Jod-ghatav, tulna, tark",
+     "2 + 3, 5 > 3"
+    ],
+    [
+     "CU",
+     "Aadesh ka kram chalana",
+     "Fetch-Decode-Execute"
+    ],
+    [
+     "Memory",
+     "Data aur program rakhna",
+     "RAM, ROM, hard disk"
+    ],
+    [
+     "Input/Output",
+     "Lena aur dena",
+     "Keyboard, mouse, screen"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Memory - RAM, ROM aur storage",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "CU - nirdesh (instructions) chalata hai."
+   "text": "Memory do tarah ki: RAM (aasthayi - computer band hone par khaali) aur ROM (sthayi - computer chalane ke liye zaroori aadesh). Storage (hard disk, SSD, pen drive) data ko pakka rakhti hai. CPU aur RAM ke beech ek chhota par bahut tez memory hota hai - cache. Aadesh chalane ka chakra: Fetch (aadesh lo) - Decode (samjho) - Execute (karo) - Store (rakho). Yeh chakra ek second me karodon baar chalta hai - isliye computer itna tez hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Register - CPU ke andar chhoti tez memory."
+   "type": "table",
+   "head": [
+    "Memory",
+    "Prakar",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "RAM",
+     "Aasthayi",
+     "Bijli jaye to data gaya"
+    ],
+    [
+     "ROM",
+     "Sthayi",
+     "Booting ke aadesh"
+    ],
+    [
+     "Cache",
+     "Sabse tez, chhoti",
+     "CPU ke bahut paas"
+    ],
+    [
+     "HDD/SSD",
+     "Pakka storage",
+     "SSD HDD se tez aur chhoti"
+    ],
+    [
+     "Pen drive",
+     "Sahi-jahi",
+     "Le jaane layak"
+    ]
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Clock speed GHz me naapi jaati hai."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Computer tez chalne ka raaz\" - RAM aur cache ka kirdar samjhao.",
+     ""
+    ],
+    [
+     "(1) CPU ko jab bhi data chahiye, woh pehle cache me dekhta hai - kyunki cache sabse paas aur sabse tez hai.",
+     ""
+    ],
+    [
+     "(2) Cache me na mile to RAM me dekhta hai - RAM cache se dheemi par SSD se tez.",
+     ""
+    ],
+    [
+     "(3) RAM me bhi na mile to hard disk/SSD se data aata hai - yahi sabse dheema kadam hai.",
+     ""
+    ],
+    [
+     "(4) Isliye zyada RAM hone se ek saath zyada program chalte hain; SSD hone se computer der se nahi atakta.",
+     ""
+    ],
+    [
+     "(5) Isliye rule: cache > RAM > storage - \"jitna paas, utna tez\".",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: RAM ki jagah storage ko \"memory\" samajhna. RAM aasthayi memory hai; hard disk storage hai. Computer band karte waqt save karna isliye zaroori hai - RAM khaali ho jaati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Fetch-Decode-Execute chakra CPU ka \"dil ki dhadkan\" hai - clock speed (GHz) batati hai woh ek second me kitni baar dhadakta hai. 3 GHz matlab 3 arab cycles per second! Isi liye naya processor purane se tez chalta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "CPU ke teen mukhya hisse?   (Uttar: ALU, CU aur registers.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "RAM aur ROM me antar?   (Uttar: RAM aasthayi (bijli jaye to gaya), ROM sthayi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera computer ka naksha",
+   "text": "Apne ya school ke computer ke bhaag chuno (CPU, monitor, keyboard, mouse, pen drive) aur unke kaam ek chart me likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "CPU kaam karne ka dimaag hai - ALU aur CU.",
+    "ALU - ganit aur tark (logic) karta hai.",
+    "CU - nirdesh (instructions) chalata hai.",
+    "Register - CPU ke andar chhoti tez memory.",
+    "Clock speed GHz me naapi jaati hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +315,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "CPU ka poora naam?",
+       "a": "Central Processing Unit."
+      },
+      {
+       "q": "ALU ka kaam kya hai?",
+       "a": "Ganit aur tark ke kaam - jod, tulna."
+      },
+      {
+       "q": "Storage ke do udaharan?",
+       "a": "Hard disk/SSD, pen drive."
+      },
+      {
+       "q": "Cache memory kahan hoti hai?",
+       "a": "CPU ke bahut paas - sabse tez."
+      },
+      {
+       "q": "Fetch-Decode-Execute kya hai?",
+       "a": "Aadesh chalane ka chakra - lo, samjho, karo."
+      },
+      {
+       "q": "GHz kis cheez ko naapta hai?",
+       "a": "Clock speed - CPU ek second me kitne cycle karta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +355,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "CPU kaam karne ka dimaag hai - ALU aur CU.",
+  "ALU - ganit aur tark (logic) karta hai.",
+  "CU - nirdesh (instructions) chalata hai.",
+  "Register - CPU ke andar chhoti tez memory.",
+  "Clock speed GHz me naapi jaati hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

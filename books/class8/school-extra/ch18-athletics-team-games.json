@@ -15,24 +15,237 @@
    "text": "Sports: Athletics and Team Games (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Athletics - daura, lambi kood, unchi kood, shot put."
+   "type": "h2",
+   "text": "1. Athletics - track aur field",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Track aur field event ke prakar."
+   "text": "Athletics ko \"khelon ki maa\" kehte hain kyunki daudna, koodna aur phenkna har khel ki jaan hai. Iske do bade bhaag hote hain - track events (daud) aur field events (kood aur phenk). Track me 100 m ki sprint, 400 m, 800 m, 1500 m aur lambi door ki daud ke saath 4x100 m relay aata hai. Field me long jump, high jump, shot put, discus aur javelin aate hain. Har event ke sakht niyam hote hain - lane badalna nahi, false start par chetavni, jump ki line paar karna foul, aur phenk me circle se paanv bahar nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Event",
+    "Kya karna hota hai",
+    "Ek khaas niyam"
+   ],
+   "rows": [
+    [
+     "100 m sprint",
+     "Sabse tez daud",
+     "Lane nahi badalni"
+    ],
+    [
+     "Relay (4x100 m)",
+     "Chaar khiladi, ek batan",
+     "Batan dena changeover box me hi"
+    ],
+    [
+     "Long jump",
+     "Daud kar door koodna",
+     "Take-off line paar ho to foul"
+    ],
+    [
+     "High jump",
+     "Unchi chhatri par koodna",
+     "Ek pair se koodna hai"
+    ],
+    [
+     "Shot put",
+     "Gole (goli) ko door phenkna",
+     "Kandhe se phenkna, circle nahi chhodna"
+    ],
+    [
+     "Javelin",
+     "Bhale ko door phenkna",
+     "Sirf niche se, line par pair nahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Team games aur unke niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Team games - hockey, football, volleyball, basketball."
+   "text": "Team game me jeet sirf ek ki nahi, poori team ki hoti hai. Football me 11 khiladi, hockey me 11, volleyball me 6, basketball me 5 aur kabaddi me 7 khiladi maidan me hote hain. Har khel me ek captain hota hai jo team ko chalata hai aur ek referee jo niyam ka faisla karta hai. Referee ka faisla antim maana jaata hai. Khel ke do khaas gun hai - discipline (niyam ka aadar) aur team spirit (saathi ko mauka dena). Ball maidan ke bahar gaya, hath se goal, ya foul - inka faisla niyam se hota hai, gusse se nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khel",
+    "Maidan me khiladi",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Football",
+     "11",
+     "Gol ke alawa goalkeeper hi hath use kar sakta hai"
+    ],
+    [
+     "Hockey",
+     "11",
+     "Sirf stick se ball khelna"
+    ],
+    [
+     "Volleyball",
+     "6",
+     "Ball ko teen touch me wapas bhejna"
+    ],
+    [
+     "Basketball",
+     "5",
+     "Dribble karke, 24 second me attack"
+    ],
+    [
+     "Kabaddi",
+     "7",
+     "Ek saans me \"kabaddi\" kehna"
+    ],
+    [
+     "Kho-Kho",
+     "12 (9 khiladi maidan me)",
+     "Chasing se bachna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Fair play, fitness aur doping",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Rules aur referee ka mahatva."
+   "text": "Khel ka asli aanand jeet me nahi, khelne me hai. Isliye hamesha fair play karo - nakli chot ka natak, cheating ya doosre ko jaan-boojh kar takleef dena khel ka vinash hai. Doping (nakli dawa ya stimulant) bilkul mana hai - isse sharir toot jaata hai aur medal wapas le liya jaata hai. Bharat me NADA aur duniya me WADA ispar najar rakhte hain. Match se pehle warm-up, match ke baad cool-down aur paani-paani - yeh sabhi achhe khiladi ki aadatein hain. Haar kar bhi hansna hi khiladi ka asli sanskar hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Khel me doping (nakli dawa) - sakht mana hai."
+   "type": "table",
+   "head": [
+    "Karo",
+    "Mat karo"
+   ],
+   "rows": [
+    [
+     "Niyam aur referee ka aadar karo",
+     "Bahas karke khel rokna"
+    ],
+    [
+     "Saathi ko ball do, tareef karo",
+     "Sirf apna score sochna"
+    ],
+    [
+     "Haar maan kar seekho",
+     "Bahane banana ya jhagda karna"
+    ],
+    [
+     "Warm-up aur paani lo",
+     "Doping ya energy drink par bharosa"
+    ],
+    [
+     "Chot lage to batao",
+     "Dard chhupa kar khelna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Relay race ke paanch niyam likho.",
+     ""
+    ],
+    [
+     "(1) Team me chaar khiladi hote hain aur har khiladi ek-ek leg daudta hai;",
+     ""
+    ],
+    [
+     "(2) batan (baton) sirf changeover box (20 m) ke andar dena-lena hai;",
+     ""
+    ],
+    [
+     "(3) batan gire to jisse gira wohi uthati hai, khud hi uthana hai;",
+     ""
+    ],
+    [
+     "(4) lane ke andar hi daudna hai, doosri lane me jaana foul hai;",
+     ""
+    ],
+    [
+     "(5) batan lekar hi finish line paar karni hai - haath me batan nahi to team out. Isliye relay me speed se zyada samanjasya (timing) chahiye.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"haarna sharm ki baat hai\" samajhna. Har match me ek hi jeeta hai; haar se agla plan banta hai. Jo khiladi haar ke baad practice karta hai wahi aage jeeta hai - khel me sabse bada dushman cheating aur afsos hai, haar nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: hockey ke jaadugar Major Dhyan Chand ki yaad me 29 August ko \"Rashtriya Khel Divas\" manaya jaata hai; P. T. Usha ko \"Payyoli Express\" kehte hain; Olympic har chaar saal me hote hain aur usme athletics sabse zyada medal dilata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Track aur field event me antar?   (Uttar: Track me daud, field me kood aur phenk.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kabaddi me maidan par kitne khiladi hote hain?   (Uttar: Saat khiladi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class ka mini tournament",
+   "text": "Apni class ke chaar groups banao aur ek team game (kabaddi, volleyball ya football) ka mini tournament rakho. Khud hi niyam likho, referee chuno aur har match ka score likho. Ant me sabse imandar team ko \"Fair Play Award\" do.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Athletics - daura, lambi kood, unchi kood, shot put.",
+    "Track aur field event ke prakar.",
+    "Team games - hockey, football, volleyball, basketball.",
+    "Rules aur referee ka mahatva.",
+    "Khel me doping (nakli dawa) - sakht mana hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +365,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Athletics ko kya kehte hain?",
+       "a": "Khelon ki maa - daud, kood, phenk sab isme hain."
+      },
+      {
+       "q": "Relay me kitne khiladi hote hain?",
+       "a": "Chaar - 4x100 m ya 4x400 m."
+      },
+      {
+       "q": "Football me goal ke alawa hath kaun use kar sakta hai?",
+       "a": "Koi nahi - sirf goalkeeper."
+      },
+      {
+       "q": "Doping kyun mana hai?",
+       "a": "Sharir aur khel ki bhaavna dono ko nuksaan karta hai."
+      },
+      {
+       "q": "Shot put ka ek niyam?",
+       "a": "Kandhe se phenkna, circle se paanv bahar nahi."
+      },
+      {
+       "q": "Good sportsmanship ke do gun?",
+       "a": "Niyam ka aadar aur saathi ki tareef."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +405,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Athletics - daura, lambi kood, unchi kood, shot put.",
+  "Track aur field event ke prakar.",
+  "Team games - hockey, football, volleyball, basketball.",
+  "Rules aur referee ka mahatva.",
+  "Khel me doping (nakli dawa) - sakht mana hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

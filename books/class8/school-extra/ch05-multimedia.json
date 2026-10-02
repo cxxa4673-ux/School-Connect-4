@@ -15,24 +15,181 @@
    "text": "Multimedia and Presentation (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Multimedia - text, image, audio, video ka mel."
+   "type": "h2",
+   "text": "1. Multimedia kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Presentation software - PowerPoint."
+   "text": "Multimedia matlab kai madhyam (media) ka mel - text, chitr (image), dhwani (audio), chalchitra (video) aur animation ek saath. Padhai me multimedia ka jaadu yahi hai ki jo baat kitaab me mushkil lagti hai, woh video ya animation me turant samajh aa jaati hai - jaise paani ka chakra ya sooraj-moon ki chaal. Presentation software (MS PowerPoint, Google Slides) me slides banaate hain aur unhe multimedia se sajate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Media",
+    "Udaharan",
+    "Kahan kaam aata"
+   ],
+   "rows": [
+    [
+     "Text",
+     "Shabd, heading",
+     "Sab jagah"
+    ],
+    [
+     "Image",
+     "Photo, chitr",
+     "Slide me chitr"
+    ],
+    [
+     "Audio",
+     "Awaaz, sangeet",
+     "Narration"
+    ],
+    [
+     "Video",
+     "Chalchitra",
+     "Demonstration"
+    ],
+    [
+     "Animation",
+     "Chalti hui chitr",
+     "Process samjhana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Achhi presentation ke saat niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Slide me heading, bullet aur chitr rakho."
+   "text": "Achhi presentation ke niyam: (1) ek slide - ek vichaar, (2) kam shabd - zyada chitr, (3) moti heading aur padhne layak font (18 pt se badi), (4) rang ka mel - 2-3 rang, chamakdar nahi, (5) audio-video chhote aur sandarbh se jude, (6) ant me \"dhanyavaad\" aur sawaal ke liye samay. Aur bolne wale ki aawaz, aankh se sabse sampark aur aatmavishwas - yeh teen slide se zyada asar karte hain",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Animation aur transition se effect."
+   "type": "table",
+   "head": [
+    "Achhi aadat",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Ek slide - ek vichaar",
+     "Yaad rakhna aasan - sunne wale bore nahi hote"
+    ],
+    [
+     "Kaam shabd",
+     "Bhaashan padha nahi jaata - suna jaata hai"
+    ],
+    [
+     "Bade font",
+     "Aakhri bench se bhi dikhe"
+    ],
+    [
+     "2-3 rang",
+     "Diqqat nahi - pehchaan saaf"
+    ],
+    [
+     "Chhoti video",
+     "Samay bache - dhyaan bana rahe"
+    ]
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Kam shabd, bada font - acid rule."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Paani ka chakra\" par presentation banao ge to kaise karoge?",
+     ""
+    ],
+    [
+     "(1) Pehla slide: shirshak \"Paani ka Chakra\" + ek sundar chitr (nadi, badal, barish) - ek vichaar.",
+     ""
+    ],
+    [
+     "(2) Doosra slide: vaashpikaran - sun, samundar, bhaap (animation se bhaap uthti dikhao).",
+     ""
+    ],
+    [
+     "(3) Teesra slide: sanghanan aur barish - badal aur boond.",
+     ""
+    ],
+    [
+     "(4) Chautha slide: jameen me jaana, jal-srot aur phir nadi tak wapas.",
+     ""
+    ],
+    [
+     "(5) Aakhri slide: \"Paani bachao\" - 3 tips aur sawaal ke liye samay. Har slide me 5 shabd se zyada nahi, ek-ek chitr zaroor",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: slide me poori kahani likh dena aur usse padhkar sunana. Presentation \"dikhane\" ke liye hoti hai - \"padhne\" ke liye nahi. Slide me sirf bindu likho, baaki bol kar samjhao"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: animation ka sahi upyog \"dikhana\" hai, \"chamkana\" nahi. Ek dhak-dhak karta slide samajh nahi laata, uljhan deta hai. Simple aur saaf presentation sabse asar-bhari hoti hai"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Multimedia me kya-kya shaamil hai?   (Uttar: Text, chitr, dhwani, video aur animation)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Achhi slide me kitne rang?   (Uttar: 2-3 - zyada nahi)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri 5-slide",
+   "text": "Apne pasand ke vishay par 5 slide ki presentation banao (text + ek chitr) aur class me 2 minute sunao",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Multimedia - text, image, audio, video ka mel.",
+    "Presentation software - PowerPoint.",
+    "Slide me heading, bullet aur chitr rakho.",
+    "Animation aur transition se effect.",
+    "Kam shabd, bada font - acid rule."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -156,6 +313,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Presentation ke do software ke naam?",
+       "a": "MS PowerPoint, Google Slides"
+      },
+      {
+       "q": "Slide me font kitna bada rakhein?",
+       "a": "18 pt se badi - peeche se bhi dikhe"
+      },
+      {
+       "q": "Animation ka faayda?",
+       "a": "Process saaf dikhta hai - jaise paani ka chakra"
+      },
+      {
+       "q": "Bolne wale ki kya-kya baat asar karti hai?",
+       "a": "Aawaz, aankh se sampark aur aatmavishwas"
+      },
+      {
+       "q": "Audio-video chhote kyun rakhein?",
+       "a": "Samay aur dhyaan bana rahe"
+      },
+      {
+       "q": "Aakhri slide par kya rakhein?",
+       "a": "Dhanyavaad aur sawaal ke liye samay"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -165,5 +353,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Multimedia - text, image, audio, video ka mel.",
+  "Presentation software - PowerPoint.",
+  "Slide me heading, bullet aur chitr rakho.",
+  "Animation aur transition se effect.",
+  "Kam shabd, bada font - acid rule."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

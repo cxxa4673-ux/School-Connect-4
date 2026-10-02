@@ -15,24 +15,181 @@
    "text": "India: Agriculture and Industries (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Kheti (agriculture) Bharat ka mukhya vyavsay."
+   "type": "h2",
+   "text": "1. Kheti - Bharat ki reedh",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Fasal - kharif (barish), rabi (sardi), zaid."
+   "text": "Kheti (agriculture) Bharat ka mukhya vyavsay hai - aadhe se zyada log kheti aur usse jude kaam me lagte hain, isliye kheti ko \"desh ki reedh (backbone)\" kehte hain. Fasal teen mausam me hoti hai: kharif (barish - dhaan, makka, kapas), rabi (sardi - gehun, sarson, chana) aur zaid (garmi - tarbooz, kakdi, moong). Kheti ka kaam mitti, paani, mausam aur mehnat - chaaron par nirbhar hai",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Fasal-mausam",
+    "Samay",
+    "Faslein"
+   ],
+   "rows": [
+    [
+     "Kharif",
+     "June-Oct (barish)",
+     "Dhaan, makka, jowar, kapas"
+    ],
+    [
+     "Rabi",
+     "Oct-March (sardi)",
+     "Gehun, sarson, chana, matar"
+    ],
+    [
+     "Zaid",
+     "April-June (garmi)",
+     "Tarbooz, kakdi, kheera, moong"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Sinchai aur aadhunik kheti",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Sinchai (irrigation) - nahar, kuaan, drip."
+   "text": "Sinchai (irrigation) ke saadhan: nahar, kuaan-boring, talab aur \"drip/trickle\" - jisme paani seedha jad me pahunchta hai (70% tak bachat). Aadhunik kheti: unnat beej, khaad, keetnashak, tractor aur mandi me sahi daam ki jaankari. Saath hi jaivik kheti (organic farming) ka mahatva badh raha hai - bina rasayan ke, gaaye ke gobar aur jaivik khaad se",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sudhar",
+    "Faayda"
+   ],
+   "rows": [
+    [
+     "Unnat beej",
+     "Zyada paidavar - rog kam"
+    ],
+    [
+     "Drip sinchai",
+     "Paani aur khaad dono bachti hai"
+    ],
+    [
+     "Jaivik khaad",
+     "Mitti ki sehhat - shuddh anaaj"
+    ],
+    [
+     "Mandi/IT jaankari",
+     "Kisan ko poora daam - bichauliya kam"
+    ],
+    [
+     "Fasal bima",
+     "Sookha-barish me nuksaan ki bharpaayi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Udyog - kachche se pakke",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Udyog (industry) - kapda, lohe-ispat, chini, IT."
+   "text": "Udyog (industry) kachche maal (raw material) ko badal kar tayyar maal banate hain. Prakar: (1) kachche maal wale udyog - kheti ke paas (chini, soot, aata chakki), (2) bhaari udyog - loha-ispat, machine, cement, (3) halke udyog - kapda, chappal, khilone, (4) IT-udyog - software, call-centre, solar-panel. Kheti aur udyog dono milkar desh ki arthvyavastha chalate hain - kheti anaaj deti hai, udyog auzaar-bijli-machine",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Kheti aur udyog dono desh ki reedh (backbone)."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kheti aur udyog me rishta kaise samjhao - udaharan ke saath",
+     ""
+    ],
+    [
+     "(1) Kheti udyog ko kachcha maal deti hai - kapas se soot aur phir kapda, ganna se chini, dhaan se chawal-pohe",
+     ""
+    ],
+    [
+     "(2) Udyog kheti ko auzaar dete hain - tractor, paani ka pump, khaad, sinchai ka pipe, bijli",
+     ""
+    ],
+    [
+     "(3) Udyog gaon ke logon ko rozgaar dete hain - kaam milta hai, paisa aata hai, kheti me sudhar hote hain",
+     ""
+    ],
+    [
+     "(4) Dono ek saikil ke do pahiye hain - ek ruk jaye to doosri bhi rukti hai (jaise 2020 me lockdown me udyog band to kheti ko kharch bhi mushkil hua)",
+     ""
+    ],
+    [
+     "(5) Isliye sarkar dono ki madad karti hai - sinchai, bijli, loan aur bazaar",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"udyog sirf shehron me hote hain\" samajhna. Gaon ke paas bhi udyog hote hain - chini mill, aata chakki, dairy, haldi-aur papad banane wali chhoti bhi \"udyog\" hai. Yehi gramodyog (cottage industry) gaon ki jaan hain"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Bharat duniya me doodh ka sabse bada, gehun ka doosra aur chawal ka doosra sabse bada utpadak hai. Aur \"Green Revolution\" se kheti me anaj badha; \"White Revolution\" se doodh. Hariyali ke saath \"jal\" ka dhyan - drip + rainwater harvesting - ab sabse zaroori hai"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Fasal ke teen mausam kaun-kaun?   (Uttar: Kharif, rabi, zaid)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Drip sinchai ka faayda?   (Uttar: Paani seedha jad me - 70% tak bachat)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri mausam diary",
+   "text": "Ek hafte tak mausam aur kheti ka kaam dekho (barish, dhoop, buwai, katai) - 6 panktiyon me likho ki mausam ka kheti par kya asar hua",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kheti (agriculture) Bharat ka mukhya vyavsay.",
+    "Fasal - kharif (barish), rabi (sardi), zaid.",
+    "Sinchai (irrigation) - nahar, kuaan, drip.",
+    "Udyog (industry) - kapda, lohe-ispat, chini, IT.",
+    "Kheti aur udyog dono desh ki reedh (backbone)."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +309,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kharif fasal ke do udaharan?",
+       "a": "Dhaan aur makka"
+      },
+      {
+       "q": "Rabi ki fasal kab hoti hai?",
+       "a": "Sardi me - Oct se March (gehun, sarson)"
+      },
+      {
+       "q": "Kheti ko desh ki reedh kyun?",
+       "a": "Aadhe se zyada log kheti me lage hain - anaaj deti hai"
+      },
+      {
+       "q": "Chini kis udyog me banta hai?",
+       "a": "Kheti-par-aadharit udyog me - ganne se"
+      },
+      {
+       "q": "Jaivik kheti kya hai?",
+       "a": "Bina rasayan ki kheti - gobar/jai-vik khaad"
+      },
+      {
+       "q": "Udyog kheti ko kya dete hain?",
+       "a": "Tractor, pump, khaad, bijli - auzaar aur saadhan"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +349,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Kheti (agriculture) Bharat ka mukhya vyavsay.",
+  "Fasal - kharif (barish), rabi (sardi), zaid.",
+  "Sinchai (irrigation) - nahar, kuaan, drip.",
+  "Udyog (industry) - kapda, lohe-ispat, chini, IT.",
+  "Kheti aur udyog dono desh ki reedh (backbone)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

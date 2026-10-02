@@ -15,24 +15,190 @@
    "text": "Word Processing: Reports and Projects (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Index aur content page se report professional banti hai."
+   "type": "h2",
+   "text": "1. Word processor kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Footnote aur endnote se reference deta hai."
+   "text": "Word processor aise software ko kehte hain jisme hum patra, report aur project likh kar sundar dhang se sajate hain - jaise MS Word, Google Docs ya LibreOffice Writer. Isme sirf likhna nahi, \"formatting\" bhi hoti hai - matlab likhe hue ko sundar aur padhne layak banana. Report aur project ke liye zaroori hai: shirshak (title), tithi, vishay-suchi (contents), bhaag (headings) aur page number.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kaise",
+    "Keyboard chhota-rasta"
+   ],
+   "rows": [
+    [
+     "Moti (bold) karna",
+     "Highlight karke Bold",
+     "Ctrl + B"
+    ],
+    [
+     "Tirchha (italic) karna",
+     "Highlight karke Italic",
+     "Ctrl + I"
+    ],
+    [
+     "Rekha (underline)",
+     "Highlight karke Underline",
+     "Ctrl + U"
+    ],
+    [
+     "Copy / Paste",
+     "Chuno, copy, phir paste",
+     "Ctrl + C / Ctrl + V"
+    ],
+    [
+     "Save karna",
+     "File me save",
+     "Ctrl + S"
+    ],
+    [
+     "Undo",
+     "Galti hatana",
+     "Ctrl + Z"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aage ke tools aur aadat",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Insert picture aur shape se document sundar."
+   "text": "Report sundar banane ke tools: (1) Heading styles - H1, H2 se bhaag saaf dikhte hain. (2) Page setup - margin, page size, orient (portrait/landscape). (3) Table - jaankari sutre me dikhane ke liye. (4) Picture aur Chart - report me jaan daalte hain. (5) Spell check aur Print Preview - chhapne se pehle ki jaanch. Aadat banado: har 5 minute me \"Ctrl + S\" - bijli gayi to kaam barbaad nahi hoga.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Page number aur border lagao."
+   "type": "table",
+   "head": [
+    "Tool",
+    "Faayda"
+   ],
+   "rows": [
+    [
+     "Heading styles",
+     "Report me saaf bhaag aur contents page"
+    ],
+    [
+     "Table",
+     "Jaankari sutre me - tulna aasan"
+    ],
+    [
+     "Page setup",
+     "Chhapne layak - margin-page number"
+    ],
+    [
+     "Spell check",
+     "Vartani (spelling) ki galti pakadna"
+    ],
+    [
+     "Print preview",
+     "Chhapne se pehle dekho - kagaz bachao"
+    ]
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Save, save as aur export to PDF."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek project report banane ke chhah kadam likho.",
+     ""
+    ],
+    [
+     "(1) Vishay chuno aur khaaka (outline) banao - kya-kya bhaag honge.",
+     ""
+    ],
+    [
+     "(2) Naya document kholo, page setup karo - A4, margin, page number.",
+     ""
+    ],
+    [
+     "(3) Shirshak likho aur Headings se bhaag banao (bhumika, jaankari, natija).",
+     ""
+    ],
+    [
+     "(4) Data ke liye table aur chitr daalo - report me zaanch aasan hoti hai.",
+     ""
+    ],
+    [
+     "(5) Spell check chalao aur Print Preview dekho.",
+     ""
+    ],
+    [
+     "(6) File ko matlab bhare naam se save karo (Project_Water_hai.pdf) - aur backup rakh lo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: file ko \"Document1\" jaise naam se save karna aur ek hi copy rakhna. Naam me kya hai iska saaf pata chale, aur ek backup (pen drive/cloud) zaroor rakho - warna ghanton ka kaam ek pal me gaya."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"PDF\" file har computer par wahi dikhti hai - isliye report bhejne ke liye PDF banaiye (\"Export as PDF\"). Word file ka format kabhi-kabhi badal jaata hai, PDF nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bold ka keyboard chhota-rasta?   (Uttar: Ctrl + B.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Save ka chhota-rasta?   (Uttar: Ctrl + S.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera mini project",
+   "text": "Kisi ek vishay (jal sanrakshan ya mera school) par 1 page ka report banao - title, heading, ek table, ek chitr aur page number ke saath.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Index aur content page se report professional banti hai.",
+    "Footnote aur endnote se reference deta hai.",
+    "Insert picture aur shape se document sundar.",
+    "Page number aur border lagao.",
+    "Save, save as aur export to PDF."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +318,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Word processor ke do udaharan?",
+       "a": "MS Word, Google Docs / LibreOffice Writer."
+      },
+      {
+       "q": "Formatting kya hai?",
+       "a": "Likhe hue ko sundar aur padhne layak banana - font, bold, table."
+      },
+      {
+       "q": "Heading styles ka faayda?",
+       "a": "Bhaag saaf dikhte hain - contents page bhi asaan."
+      },
+      {
+       "q": "Print Preview kyun dekhein?",
+       "a": "Chhapne se pehle layout jaanch - kagaz bachta hai."
+      },
+      {
+       "q": "Report bhejne ke liye kaun file?",
+       "a": "PDF - har jagah wahi dikhti hai."
+      },
+      {
+       "q": "Best aadat kya?",
+       "a": "Har 5 minute me Ctrl + S - backup ke saath."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +358,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Index aur content page se report professional banti hai.",
+  "Footnote aur endnote se reference deta hai.",
+  "Insert picture aur shape se document sundar.",
+  "Page number aur border lagao.",
+  "Save, save as aur export to PDF."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,24 +15,228 @@
    "text": "Health: Lifestyle Diseases (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Jeevan-shaili (lifestyle) se hone wali bimariyan."
+   "type": "h2",
+   "text": "1. Jeevan-shaili se hone wali bimariyan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Motapa (obesity), diabetes aur hypertension."
+   "text": "Kuchh bimariyan kisi keede ya virus se nahi, balki hamari roz ki aadaton se hoti hain - isliye unhe jeevan-shaili (lifestyle) bimariyan kehte hain. Inme motapa (obesity), type-2 diabetes (cheeni), hypertension (BP), dil ki bimari, fatty liver aur kuchh cancer shamil hain. Yeh bimariyan chupke se badhti hain - saalon tak koi takleef nahi hoti, phir ek din pata chalta hai. Isliye inhe \"silent killer\" bhi kehte hain. Achhi khabar yeh hai ki inme se zyadatar bimariyan roz ki aadatein badal kar roki ja sakti hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bimari",
+    "Pahchaan",
+    "Kaise badhti hai"
+   ],
+   "rows": [
+    [
+     "Motapa (obesity)",
+     "Wazan zyada, thakan",
+     "Junk food + kam khel"
+    ],
+    [
+     "Type-2 diabetes",
+     "Baar-baar pyaas, peshaab, thakan",
+     "Cheeni zyada, motapa"
+    ],
+    [
+     "Hypertension (high BP)",
+     "Sar dard, chakkar (bahut baar koi lakshan nahi)",
+     "Namak, stress, motapa"
+    ],
+    [
+     "Dil ki bimari",
+     "Seene me dard, saans phoolna",
+     "High BP-cholesterol, tambaku"
+    ],
+    [
+     "Fatty liver",
+     "Pet bharipan, kamjori",
+     "Cheeni aur fat, alcohol nahi bhi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kaaran - hamari roz ki aadatein",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kaaran - junk food, kam vyayam, stress."
+   "text": "Bahar ka junk food, cold drink, packet ke snacks, chips, namkeen aur mithai - inme cheeni, namak aur fat bharpoor hai aur protein-vitamin bikh. Iske saath screen (mobile-TV) ke aage teen-chaar ghante baithna aur khelna bhool jaana. Neend kam hona, exam ka stress, aur ghar me kisi ka tambaku-gutkha ya sharaab - yeh sab mil kar sharir me cheeni aur BP badha dete hain. Yaad rakho - ek din ka burger kuchh nahi karta; roz ki aadat hi bimari banati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aadat",
+    "Nuksaan",
+    "Aasan badlav"
+   ],
+   "rows": [
+    [
+     "Cold drink aur mithai",
+     "Cheeni aur wazan badhta hai",
+     "Nimbu-paani, chhaach, thoda gud"
+    ],
+    [
+     "Chips-namkeen",
+     "Namak se BP",
+     "Bhune chane, makhana, murmee"
+    ],
+    [
+     "Screen 3+ ghante",
+     "Kam halchal, motapa",
+     "Har ghante 5 minute khade ho kar ghoomo"
+    ],
+    [
+     "Neend 6 ghante se kam",
+     "Bhookh-hormone bigadna, stress",
+     "Fixed samay par 9 ghante so jaao"
+    ],
+    [
+     "Tambaku-gutkha",
+     "Cancer aur dil ki bimari",
+     "Poori tarah mana, kisi ki madad lo"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Bachav, BMI aur samay par jaanch",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Bachav - santulit aahar, roz khel, acchi neend."
+   "text": "Bachav ke paanch aasan kadam: (1) santulit thali - roti, dal, sabzi, dahi, phal; (2) roz 60 minute khel-kood, ya kam se kam tez chalna; (3) paani 6-8 glass, cold drink ki jagah; (4) 8-9 ghante ki neend aur stress kam karne ke liye yoga, sangit ya kisi se baat; (5) saal me ek baar health checkup - wazan, BP, sugar aur BMI. BMI (Body Mass Index) = wazan (kg) / lambai (m) x lambai (m). Agar BMI 25 se zyada ho, BP ya sugar me gadbad dikhe, to doctor se milo - gharelu nuskhe par bharosa nahi.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Samay par jaanch (checkup) karwao."
+   "type": "table",
+   "head": [
+    "BMI",
+    "Matlab",
+    "Kya karein"
+   ],
+   "rows": [
+    [
+     "18.5 se kam",
+     "Wazan kam (underweight)",
+     "Protein aur paudhe se poshan badhao"
+    ],
+    [
+     "18.5 - 24.9",
+     "Swasth seema",
+     "Achhi aadat banaye rakho"
+    ],
+    [
+     "25 - 29.9",
+     "Wazan zyada (overweight)",
+     "Khel badhao, cheeni-namak kam"
+    ],
+    [
+     "30 ya zyada",
+     "Motapa (obese)",
+     "Doctor se salah aur planning"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek dosta jyada junk food khata hai aur khel nahi raha - usse kaise samjhaoge? Paanch bindu likho.",
+     ""
+    ],
+    [
+     "(1) Gusse ya taane se nahi, pyar se samjhao - wazan badhne se thakan aur diabetes ka khatra hota hai;",
+     ""
+    ],
+    [
+     "(2) chhoti shuruaat karwao - ek cold drink ki jagah nimbu-paani;",
+     ""
+    ],
+    [
+     "(3) saath mil kar khelo - roz 30-60 minute, maza aayega to aadat banegi;",
+     ""
+    ],
+    [
+     "(4) junk food ghar me kam laao, bhune chane-makhana rakho;",
+     ""
+    ],
+    [
+     "(5) saal me ek checkup aur lambai-wazan likhne ki aadat banao. Taana nahi, support kaam karta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"yeh bimariyan sirf bade logon ko hoti hain\" samajhna. Aajkal school ke bachchon me bhi motapa, fatty liver aur sugar ke case badh rahe hain - kyunki hamari khaane-peene aur khelne ki aadat badal gayi hai. Umra ki seema nahi, aadat ka sawaal hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: type-2 diabetes aur high BP chupke se shuru hote hain, isliye saal me ek checkup zaroori hai. Ghar ka pehla kadam sasta hai - thali me sabzi badhao, paani piyo, 60 minute khelo aur 9 ghante so jao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Silent killer kaunsi bimariyan kehlati hain?   (Uttar: High BP aur diabetes - shuru me lakshan nahi dikhte.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "BMI nikalne ka formula?   (Uttar: Wazan (kg) / lambai (m) ka varg.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri thali ka chitr",
+   "text": "Ek gol thali ka chitr banao aur use hisson me baato - aadha hissa sabzi-phal, chauthai anaj (roti-chawal) aur chauthai protein (dal-dahi-andaa). Neeche ek line likho: \"Is hafte me kaunsi ek cheez kam karunga?\"",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Jeevan-shaili (lifestyle) se hone wali bimariyan.",
+    "Motapa (obesity), diabetes aur hypertension.",
+    "Kaaran - junk food, kam vyayam, stress.",
+    "Bachav - santulit aahar, roz khel, acchi neend.",
+    "Samay par jaanch (checkup) karwao."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +356,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Lifestyle disease ke chaar udaharan?",
+       "a": "Motapa, diabetes, high BP, dil ki bimari."
+      },
+      {
+       "q": "Type-2 diabetes ka bada kaaran?",
+       "a": "Cheeni-fat wala khaana, motapa aur kam khel."
+      },
+      {
+       "q": "Namak zyada khane se kya hota hai?",
+       "a": "BP badh jaata hai."
+      },
+      {
+       "q": "Bachche ko kitni neend chahiye?",
+       "a": "8-10 ghante (11-14 saal me 9-10 ghante)."
+      },
+      {
+       "q": "BMI 26 ka matlab?",
+       "a": "Wazan lambai ke hisaab se zyada - khel-khaan badalna hai."
+      },
+      {
+       "q": "Checkup me kya-kya dekhte hain?",
+       "a": "Wazan, lambai (BMI), BP aur sugar."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +396,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Jeevan-shaili (lifestyle) se hone wali bimariyan.",
+  "Motapa (obesity), diabetes aur hypertension.",
+  "Kaaran - junk food, kam vyayam, stress.",
+  "Bachav - santulit aahar, roz khel, acchi neend.",
+  "Samay par jaanch (checkup) karwao."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

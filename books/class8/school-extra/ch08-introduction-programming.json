@@ -15,24 +15,187 @@
    "text": "Introduction to Programming (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Program - nirdeshon ka kram."
+   "type": "h2",
+   "text": "1. Programming kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Input - process - output ka model."
+   "text": "Programming matlab computer ko kadam-ba-kadam batana ki kaam kaise karna hai - jaise kisi ko chai banane ki vidhi batate ho. Computer khud soch nahi sakta; woh sirf aadesh (instructions) maanta hai. Aise tay kram me likhe aadeshon ko \"program\" kehte hain aur likhne ki bhasha ko \"programming language\" - jaise Python, Scratch, Java. Program likhne wale ko \"programmer\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Program",
+     "Aadeshon ka kram",
+     "Chai banane ke steps"
+    ],
+    [
+     "Algorithm",
+     "Kaam karne ki vidhi - chitra/charn",
+     "1. Paani garam karo 2. chai patti..."
+    ],
+    [
+     "Code",
+     "Program likhna",
+     "print(\"Namaste\")"
+    ],
+    [
+     "Bug",
+     "Galti - galat chalan",
+     "Jod ke badle ghatav"
+    ],
+    [
+     "Debug",
+     "Galti dhoondh kar thik karna",
+     "Test karke sudhar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Pehla program aur uske khaas shabd",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Variable, constant aur data type."
+   "text": "Python me pehla program: print(\"Namaste Duniya!\") - yahan print() ek \"function\" hai jo screen par dikhata hai. Program ke khaas hisse: (1) char (variable) - yaad rakhne ka dabba, jaise naam = \"Aman\" (2) input - user se poochhna (3) output - screen par dikhana (4) shart (if-else) - \"agar marks 40 se zyada to pass\" (5) chakra (loop) - ek hi kaam baar-baar karana. In paanch cheezon se hi bade program bante hain.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Condition (if-else) aur loop (for/while)."
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kaam",
+    "Python me"
+   ],
+   "rows": [
+    [
+     "Variable",
+     "Data yaad rakhna",
+     "age = 13"
+    ],
+    [
+     "Input",
+     "User se lena",
+     "input(\"Naam? \")"
+    ],
+    [
+     "If-else",
+     "Shart par faisla",
+     "if marks > 40:"
+    ],
+    [
+     "Loop",
+     "Kaam dohrana",
+     "for i in range(5):"
+    ],
+    [
+     "Function",
+     "Kaam ko naam dena",
+     "print(), input()"
+    ]
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Debugging - galti dhoondh kar sudharna."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Do sankhyaon ka jod\" ka algorithm aur program banao.",
+     ""
+    ],
+    [
+     "(1) Algorithm likho: pehli sankhya lo, doosri sankhya lo, dono ko jodo, jod dikhao, band karo.",
+     ""
+    ],
+    [
+     "(2) Program me pehla kadam: a = input(\"Pehli sankhya? \") - user se lena.",
+     ""
+    ],
+    [
+     "(3) Doosra: b = input(\"Doosri sankhya? \").",
+     ""
+    ],
+    [
+     "(4) Dhyan do: input() text deta hai, isliye int(a) + int(b) karna padta hai - warna \"2\" aur \"3\" se \"23\" aayega!",
+     ""
+    ],
+    [
+     "(5) Aakhir: print(\"Jod:\", int(a) + int(b)) - ab jawab 5 aayega.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bug se darna. Program ka pehla roop galat hota hai - usi ko test karke theek karna hi \"debugging\" hai. Bade programmer bhi 10 baar likhte hain, isliye galti par rusva nahi hota - seekhne wala chalte rehta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"algorithm\" naam Fazari (Persian) ganitgya al-Khwarizmi se aaya hai. Algorithm ka matlab hai \"charn-baddh vidhi\" - isliye pehle kaagaz par steps likho, phir code karo: \"soch pehle, code baad me\"."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Programming kya hai?   (Uttar: Computer ko kadam-ba-kadam aadesh dena.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bug aur debug me antar?   (Uttar: Bug galti hai; debug us galti ko dhoondh kar thik karna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera algorithm",
+   "text": "Roz ke kisi kaam (brush karna, bicycle chalana) ka algorithm 5 steps me likho. Phir class me suna kar dekho - koi kadam chhoot gaya to pakda jayega.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Program - nirdeshon ka kram.",
+    "Input - process - output ka model.",
+    "Variable, constant aur data type.",
+    "Condition (if-else) aur loop (for/while).",
+    "Debugging - galti dhoondh kar sudharna."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +315,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Algorithm ka matlab?",
+       "a": "Kaam karne ki charn-baddh vidhi."
+      },
+      {
+       "q": "Pehla program kaunsa likhte hain?",
+       "a": "print(\"Namaste Duniya!\")"
+      },
+      {
+       "q": "If-else kis liye?",
+       "a": "Shart par faisla lena - pass ya fail."
+      },
+      {
+       "q": "Loop ka faayda?",
+       "a": "Ek hi kaam baar-baar - code chhota rehta hai."
+      },
+      {
+       "q": "Variable kya hai?",
+       "a": "Yaad rakhne ka dabba - jaise age = 13."
+      },
+      {
+       "q": "int() kyun lagate hain?",
+       "a": "Text ko number me badalne ke liye."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +355,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Program - nirdeshon ka kram.",
+  "Input - process - output ka model.",
+  "Variable, constant aur data type.",
+  "Condition (if-else) aur loop (for/while).",
+  "Debugging - galti dhoondh kar sudharna."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
