@@ -15,24 +15,159 @@
    "text": "Art: Print Making and Digital Art (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Print making - block, stencil aur screen."
+   "type": "h2",
+   "text": "1. Chhapa kala - ek chhap, kai copies",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Block print me lakdi ya rubber par design khodte hain."
+   "text": "Print making (chhapa kala) me ek plate banayi jaati hai aur usse kai copies chhap sakte hain - jaise muhar se baar-baar chhapna. Chaar aam tarike: block print (lakdi ya potato/rabar par naqsh kurak kar), stencil (kaagaz me chhed karke rang daalna), screen print (kapde par design chhapna) aur etching (dhatu ki plate par kurak kar chhapna). Har print me thoda farak hota hai - isi liye har copy apni alag \"asal\" hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kaise",
+    "Kahan use"
+   ],
+   "rows": [
+    [
+     "Block print",
+     "Lakdi/rubber par naqsh kurak kar rang lagao",
+     "Kapda, kaagaz, poster"
+    ],
+    [
+     "Stencil",
+     "Kaagaz me chhed, upar se rang",
+     "T-shirt, deewar, card"
+    ],
+    [
+     "Screen print",
+     "Jaali (screen) se rang dhakka",
+     "Kapde, bags, banner"
+    ],
+    [
+     "Etching",
+     "Dhatu ki plate par naqsh aur chhapa",
+     "Fine art prints"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Digital art - computer se kala",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Digital art - tablet/computer se chitr."
+   "text": "Digital art me tool pencil ki jagah mouse ya stylus aur software hota hai - Krita, GIMP, Inkscape ya phone ke drawing app. Isme do parivaar hain: bitmap (pixel se banti hai - photo, painting; zoom karne par pixels dikhte hain) aur vector (ganit ke path/curve se banti hai - logo, icon; zoom karne par bhi saaf). Logo aur poster ke liye vector behtar hai, kyunki woh kisi bhi size par saaf rehta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Layers aur brush se digital painting."
+   "text": "Digital art ke apne gun hai: Undo ka mauka, layers (ek par ek - peeche background, upar cheez), range palette, aur copy-paste. Lekin aadat wahi lagti hai - pehle halka sketch, phir badi shapes, phir detail, aur aakhir me rang. Achhi digital kala ki pehchaan yahi hai ki usme kala hai, sirf software ka kamaal nahi.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Parampra (traditional) + digital - naya roop."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: School ke liye ek poster banao jisme \"Jal hi Jeevan hai\" likha ho - print aur digital, dono ka plan likho.",
+     ""
+    ],
+    [
+     "(1) Pehle kaagaz par thumbnail (chhota sketch) banao - bada shirshak upar, beech me boond/bottle ka chitr, neeche 2 line ka sandesh.",
+     ""
+    ],
+    [
+     "(2) Print ke liye: potato ya rubber block par boond ka naqsh kurak kar rang lagao aur 3-4 sthaan par chhap do - har copy me thoda farak sundar lagta hai.",
+     ""
+    ],
+    [
+     "(3) Stencil se shirshak ke akshar chhapo.",
+     ""
+    ],
+    [
+     "(4) Digital ke liye: Krita/GIMP me 1080x1080 ka canvas, 3 layer - background, chitr, text.",
+     ""
+    ],
+    [
+     "(5) Vector tool me akshar aur boond banao taaki print me kisi bhi size par saaf aaye.",
+     ""
+    ],
+    [
+     "(6) Rang chuno: neela boond, safed-kaali text, hara patta - zyada rang na ghusao.",
+     ""
+    ],
+    [
+     "(7) Aakhir me dono me ek hi design rakho - print aur digital ek hi poster lagein.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: block par naqsh ulTa kurakna bhool jaana - chapne par design ulTa aata hai (akshar bhi ulTe chhapte hain). Doosri galti: bahut gehra rang ek hi baar me lagana - design phail jaata hai. Teesri galti: digital art me 40 layers aur 15 rang - poster bikhra-bikhra dikhta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: bitmap = pixel (photo, painting), vector = path (logo, poster). Digital ke teen saathi - undo, layers, aur palette. Print me: plate ulti hoti hai, chhap seedhi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bitmap aur vector me farak batao.   (Uttar: Bitmap pixels se (zoom par dhundhla); vector path se (kisi bhi size par saaf).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Block print me naqsh kaise kurakte hain?   (Uttar: UlTa - taaki chhapne par seedha dikhe.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ek print banao",
+   "text": "Aloo ya rubber ke block par koi naqsh kurako, rang lagao aur ek kaagaz par 5 bar chhapo. Neeche likho: kaun sa print sabse saaf aur kyun.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Print making - block, stencil aur screen.",
+    "Block print me lakdi ya rubber par design khodte hain.",
+    "Digital art - tablet/computer se chitr.",
+    "Layers aur brush se digital painting.",
+    "Parampra (traditional) + digital - naya roop."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +358,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Print making ke chaar tarike likho.",
+       "a": "Block print, stencil, screen print, etching."
+      },
+      {
+       "q": "Stencil kaise banate hain?",
+       "a": "Kaagaz/kard me chhed karke upar se rang daalna."
+      },
+      {
+       "q": "Digital art me layers ka faayda kya hai?",
+       "a": "Ek par ek alag-alag kaam - background, chitr, text alag rahte hain."
+      },
+      {
+       "q": "Logo ke liye bitmap ya vector - kyun?",
+       "a": "Vector - kisi bhi size par saaf rehta hai."
+      },
+      {
+       "q": "Undo ka faayda likho.",
+       "a": "Galti turant mita sakte hain - abhyas asaan."
+      },
+      {
+       "q": "Har print copy alag kyun hoti hai?",
+       "a": "Rang aur dabaav har baar thoda badalta hai (handmade print ki khoobi)."
+      },
+      {
+       "q": "Poster me rang kam kyun rakhte hain?",
+       "a": "Aankh ek sandesh par rukti hai - bhid se bhatakti hai."
+      },
+      {
+       "q": "Screen print kahan kaam aata hai?",
+       "a": "Kapde, bags aur banner par design chhapne me."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +407,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Print making - block, stencil aur screen.",
+  "Block print me lakdi ya rubber par design khodte hain.",
+  "Digital art - tablet/computer se chitr.",
+  "Layers aur brush se digital painting.",
+  "Parampra (traditional) + digital - naya roop."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

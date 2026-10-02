@@ -15,24 +15,165 @@
    "text": "IT 402: Employability Skills - Communication (Information Technology (IT 402)) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Sambhashan ke 3 prakar - verbal, non-verbal, written."
+   "type": "h2",
+   "text": "1. Sambhashan ke teen prakar aur listening",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Active listening aur feedback."
+   "text": "Communication ke teen prakar hote hain: bhaashik (verbal - bolna), abhaashik (non-verbal - chehra, aankh, haath, khade hone ka tarika) aur likhit (written - email, notice, report). Interview aur meeting me teenon ek saath kaam karte hain; isi liye saaf bolna, sahi baithe rehna aur likhkar bhejna - teenon seekhna padta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Professional email aur telephone etiquette."
+   "text": "Active listening poori communication ka aadha kaam hai: sunte waqt dhyan do, sir hilao, note banao, aur aakhir me dohraakar confirm karo. Telephone par etiquette: phone uthate hi \"Namaste, <naam> bol raha hoon\", dheere aur saaf bolna, zaroori baat note karna aur cut karne se pehle \"aur kuch?\" poochhna. Email me: vishay (subject) saaf, salutation, chhota anuched, aur aakhir me dhanyavaad + naam - professional duniya me yahi pehchaan banata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Zaroori kaushal",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Interview",
+     "Parichay, body language, saaf bol",
+     "\"Main class 10, computer pasand\""
+    ],
+    [
+     "Telephone",
+     "Etiquette aur note",
+     "Call ke baad likhkar dohraana"
+    ],
+    [
+     "Email",
+     "Vishay + saaf likhai",
+     "Chhutti ke liye formal mail"
+    ],
+    [
+     "Team work",
+     "Sunna, baat karna, bhaag baantna",
+     "Group project me kaam batna"
+    ],
+    [
+     "Feedback",
+     "Sakaratmak aur sudhaar wala",
+     "\"Achha kaam; speed sudhaaro\""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Interview aur team work ki tayari",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Interview ki tayari - parichay aur body language."
+   "text": "Interview ki tayari ka aasan raasta: apna parichay 6 line me tayyar karo (naam, padhai, kaushal, koi kaam, shauk, lakshya), company/kaam ke bare me 2 baat jaan lo, aur 5 aam sawaal ke jawab pehle se likho (apne bare me, kyun ye kaam, kya kaushal, kamzori, 5 saal baad ki yojana). Interview me body language saaf rakho: seedha baitho, aankh mila kar baat karo, haath neeche rakho, aur jawab se pehle thoda socho - jaldi-jaldbaazi se galti hoti hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Team me kaam karne ke kaushal (skills)."
+   "text": "Team work me char cheezein kaam aati hain: kaam bantna, apna hissa samay par khatam karna, sunna aur apni baat rakhna (vivek se). Aur feedback do tarike ka hota hai - sakaratmak (kya achha laga) aur sudhaar wala (kya behtar ho sakta hai); dono dena zaroori hai, kyunki sirf taareef wala kaam aage nahi badhata.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Interview me sawaal aaya - \"Apni sabse badi kamzori batao.\" Iska sahi jawab kaise tayyar karega?",
+     ""
+    ],
+    [
+     "(1) Pehle sochkar ek asli kamzori chuno (jaise \"main baat karne me thoda jhijhakta hoon\" ya \"main ek kaam par lamba laga rehta hoon\").",
+     ""
+    ],
+    [
+     "(2) Jhooth mat likho ki \"meri koi kamzori nahi\" - ye sabse kharab jawab hai.",
+     ""
+    ],
+    [
+     "(3) Kamzori ke saath sudhaar bhi batao: \"ab class me presentation deta hoon aur doston se baat karke abhyas karta hoon\".",
+     ""
+    ],
+    [
+     "(4) Udaharan do: pichhli baar kya hua, ab kya kiya, ab kaisa farak dikha.",
+     ""
+    ],
+    [
+     "(5) Jawab 30 second me poora karo - lamba bolna theek nahi.",
+     ""
+    ],
+    [
+     "(6) Aakhir me muskurakar kaho ki aap sudhaar par kaam kar rahe ho. Yahi jawab sachha, saaf aur bharosemand lagta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: interview me rati hui line ghode jaisi bolna - interviewer ek hi shabd badal kar poochhta hai aur jawab chhuT jaata hai. Doosri galti: telephone par bina naam batakar baat shuru karna. Teesri galti: team me apna kaam samay par na dena aur bahana banana - ek ka kaam sabka kaam rokta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: communication = bhejna + samajhna + feedback. Interview ka teen sutra: saaf parichay, seedhi body language, sachha jawab. Email ke liye: vishay pehle, anuched chhote, dhanyavaad aakhir me."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Communication ke teen prakar likho.   (Uttar: Verbal, non-verbal (abhaashik), written.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Active listening ka ek tarika?   (Uttar: Sunne ke baad dohraakar confirm karna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mock interview",
+   "text": "Dost ke saath mock interview karo - 5 sawaal poocho aur likho ki kaun sa jawab kamzor raha. Achhe jawab dobara likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sambhashan ke 3 prakar - verbal, non-verbal, written.",
+    "Active listening aur feedback.",
+    "Professional email aur telephone etiquette.",
+    "Interview ki tayari - parichay aur body language.",
+    "Team me kaam karne ke kaushal (skills)."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +364,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Verbal aur non-verbal me farak batao.",
+       "a": "Verbal shabdon se (bolna); non-verbal chehre, aankh aur haath se."
+      },
+      {
+       "q": "Telephone etiquette ke do niyam likho.",
+       "a": "Naam batakar baat shuru karo; zaroori baat note karo."
+      },
+      {
+       "q": "Professional email ke hisse likho.",
+       "a": "Vishay, salutation, chhota anuched, dhanyavaad aur naam."
+      },
+      {
+       "q": "Interview ke liye parichay kitne line ka ho?",
+       "a": "Chhe line - naam se lakshya tak."
+      },
+      {
+       "q": "Body language ke do niyam likho.",
+       "a": "Seedha baitho, aankh mila kar baat karo."
+      },
+      {
+       "q": "Feedback ke do prakar likho.",
+       "a": "Sakaratmak (achhi baat) aur sudhaar wala."
+      },
+      {
+       "q": "Team work me bhaag baantna kyun zaroori hai?",
+       "a": "Kaam samay par poora hota hai aur kisi par bojh nahi padta."
+      },
+      {
+       "q": "Interview me \"koi kamzori nahi\" kyun galat jawab hai?",
+       "a": "Yeh sach nahi lagta - sudhaar ke saath sachhi kamzori batana behtar hai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +413,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Sambhashan ke 3 prakar - verbal, non-verbal, written.",
+  "Active listening aur feedback.",
+  "Professional email aur telephone etiquette.",
+  "Interview ki tayari - parichay aur body language.",
+  "Team me kaam karne ke kaushal (skills)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

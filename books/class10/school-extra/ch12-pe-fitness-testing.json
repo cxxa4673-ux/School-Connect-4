@@ -15,24 +15,170 @@
    "text": "Health & PE: Fitness Testing and Training Plan (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Fitness test - push-up, sit-up, shuttle run, sit and reach."
+   "type": "h2",
+   "text": "1. Fitness test - naapne se sudhaar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Test se kamzori pata chalti hai."
+   "text": "Fitness ko sudhaarne se pehle naapna zaroori hai; warna pata hi nahi chalega ki kaam hua ya nahi. School me aam test yahi hote hain: 50 metre sprint (speed), sit-ups/push-ups (strength aur endurance), 800/1000 metre daud (cardiovascular endurance), sit and reach (flexibility), shuttle run (coordination) aur BMI (vajan-lambai ka anupat). Har test ka apna naap aur tarika hai - ek hi baar nahi, teen baar karke best ya average likhna chahiye.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Training plan - frequency, intensity, time, type (FITT)."
+   "text": "Test ke teen niyam: (1) hamesha warm-up ke baad test karo, (2) ek hi tarika aur ek hi samay (subah) har baar rakho - tabhi tulna sahi hoti hai, (3) result card banao: tithi, test, naap, aur agle mahine ka lakshya. Yeh card tumhara progress ka sabse sachha gawah hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Component",
+    "Test",
+    "Kaise naapo"
+   ],
+   "rows": [
+    [
+     "Speed",
+     "50 m sprint",
+     "Second me samay"
+    ],
+    [
+     "Strength",
+     "Push-up / sit-up",
+     "1 minute me ginti"
+    ],
+    [
+     "Endurance",
+     "800/1000 m daud ya 12 min run",
+     "Samay / kitni doori"
+    ],
+    [
+     "Flexibility",
+     "Sit and reach",
+     "Kitne cm aage chhue"
+    ],
+    [
+     "Coordination",
+     "Shuttle run",
+     "Samay"
+    ],
+    [
+     "Sharirik naap",
+     "BMI aur waist",
+     "Kg/m2 aur kamar ka cm"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Training plan - hafte ka dhancha",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Progressive overload aur recovery."
+   "text": "Training plan ek tay samay-table hai: kaun sa din, kaun sa abhyas, kitna samay, kitna aaram. Aasan plan: hafte me 5 din - 3 din cardiovascular (daud/cycling), 2 din strength (bodyweight abhyas), aur har din warm-up (5-10 min) + cool-down (5 min). Ek din poora aaram (recovery) - usi din sharir badhta hai. Har hafte thoda-thoda badhao (progression), ek dam bhaari nahi.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Record rakho - sudhaar dikhega."
+   "text": "Plan me teen cheezein likhni zaroori hain: lakshya (kya sudhaarna hai), samay (kitne minute) aur naap (kaise pata chalega). Jaise \"4 hafte me 50 m sprint 8.5 se 8.2 second\" - yeh SMART hai. Bhale hi wo lakshya poora na ho, likha hua lakshya kaam karvata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek student ka 50 m sprint 9.0 second hai, aur sit and reach me woh sirf 15 cm aa paata hai. Uske 4 hafte ka plan banao.",
+     ""
+    ],
+    [
+     "(1) Do lakshya alag likho: sprint 8.7 second, sit and reach 22 cm - 4 hafte ka samay tay.",
+     ""
+    ],
+    [
+     "(2) Hafta 1-2: roz warm-up, phir 6 x 40 m sprint (beech me 90 second aaram) + stretching 10 minute (hamstring, kandha, kamar).",
+     ""
+    ],
+    [
+     "(3) Hafta 3-4: 8 x 50 m sprint + 3 din sit and reach ka abhyas - dheere-dheere aage jhukna, 30 second rukna, 3 baar.",
+     ""
+    ],
+    [
+     "(4) Har hafte ek din poora aaram, aur ek din khel (football/kabaddi) - maza bhi zaroori hai.",
+     ""
+    ],
+    [
+     "(5) Har hafte ke aakhir me test aur card me likho.",
+     ""
+    ],
+    [
+     "(6) Khaana: protein (dal, andaa, chana) aur paani 8-10 glass - bina inke sudhaar nahi dikhta.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bina warm-up seedha test ya sprint - muscle khinch sakti hai. Doosri galti: har din same abhyas aur aaram bilkul nahi - performance gir jaati hai. Teesri galti: result card na banana - phir pata hi nahi chalta ki 4 hafte me kya badla."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: test ke teen niyam - warm-up, ek hi tarika, result card. Plan me har hafte thoda badhao aur ek din aaram do. BMI = vajan / (lambaai x lambaai)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Speed naapne ka test kya hai?   (Uttar: 50 metre sprint - second me samay.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Recovery day kyun zaroori hai?   (Uttar: Sharir aaram me hi mazboot hota hai - bina uske thakavat badhti hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera result card",
+   "text": "Apne 4 test karo (50 m, sit-ups, sit and reach, BMI) aur result card banao: tithi, naap, agle mahine ka lakshya. Chaar hafte baad dobara test karke tulna karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Fitness test - push-up, sit-up, shuttle run, sit and reach.",
+    "Test se kamzori pata chalti hai.",
+    "Training plan - frequency, intensity, time, type (FITT).",
+    "Progressive overload aur recovery.",
+    "Record rakho - sudhaar dikhega."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +369,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Fitness ke paanch test likho.",
+       "a": "50 m sprint, sit-up/push-up, 800-1000 m daud, sit and reach, shuttle run."
+      },
+      {
+       "q": "Test ke teen niyam likho.",
+       "a": "Warm-up ke baad, ek hi tarika-samay, result card."
+      },
+      {
+       "q": "BMI ka formula likho.",
+       "a": "Vajan (kg) / lambaai (m) x lambaai (m)."
+      },
+      {
+       "q": "Training plan me kya-kya likhna chahiye?",
+       "a": "Lakshya, samay aur naap ka tarika."
+      },
+      {
+       "q": "Progression ka matlab kya hai?",
+       "a": "Har hafte thoda-thoda badhaana - ek dam nahi."
+      },
+      {
+       "q": "Warm-up ke baad test kyun karte hain?",
+       "a": "Ang garam hote hain, chot ka khatra kam aur result sachha aata hai."
+      },
+      {
+       "q": "Endurance ke liye ek abhyas likho.",
+       "a": "12 minute ki halki daud ya roz cycling."
+      },
+      {
+       "q": "Aaram ke din kya karna chahiye?",
+       "a": "Halki stretching ya khel, bhaari abhyas nahi."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +418,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Fitness test - push-up, sit-up, shuttle run, sit and reach.",
+  "Test se kamzori pata chalti hai.",
+  "Training plan - frequency, intensity, time, type (FITT).",
+  "Progressive overload aur recovery.",
+  "Record rakho - sudhaar dikhega."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

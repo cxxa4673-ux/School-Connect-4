@@ -15,24 +15,176 @@
    "text": "Art: Art Appreciation and Portfolio (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Art appreciation - kala ko dekhna aur samajhna."
+   "type": "h2",
+   "text": "1. Kala ko samajhna - dekhne ka riyaz",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Rang, rekha aur composition par tippani."
+   "text": "Art appreciation ka matlab hai kala ko dhyan se dekhna aur uspar soch-samajh kar baat karna - sirf \"achha hai\" kehna kaafi nahi. Dekhne ke chaar sawaal: (1) Kya dikh raha hai (katha aur cheezein)? (2) Kaise bana hai (rang, rekha, texture, roshni)? (3) Kab bana aur kisne (kaal aur artist)? (4) Mujhe kaisa lagta hai aur kyun (apna bhaav)? In chaar sawaalon ke jawab se kisi bhi painting par 10 line likhi ja sakti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pehlu",
+    "Kya dekhna hai",
+    "Shabd jo kaam aate hain"
+   ],
+   "rows": [
+    [
+     "Katha (subject)",
+     "Kaun, kya, kahan",
+     "drishya, paatr, ghatna"
+    ],
+    [
+     "Rang",
+     "Kaun se rang aur unka aapas",
+     "garam-thand, kontrast, harmoni"
+    ],
+    [
+     "Rekha aur aakar",
+     "Kinare aur mudti rekha",
+     "taj, gumbad, kaarv"
+    ],
+    [
+     "Roshni aur chhaya",
+     "Kahan se roshni",
+     "prakash, chhaya, gehrai"
+    ],
+    [
+     "Bhaav",
+     "Tasveer ka mizaaj",
+     "shant, kop, karuna, veer"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Portfolio - apne kaam ki daftar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Portfolio - apne kaam ka sangrah."
+   "text": "Portfolio tumhari kala ki diary hai - chune hue 8-10 kaam, tithi ke saath, aur har kaam ke neeche 3 line: kya banaya, kaunsa tarika use kiya, kya seekha. Isse do faayde hote hain: pehla, tum apni purani galti dekhkar sudhaar paate ho; doosra, interview ya admission me tumhara kaam baat karta hai - \"mujhe drawing aati hai\" ke bajaye portfolio dikhana hazaar guna asar karta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Har kaam par date aur title likho."
+   "text": "Portfolio banane ke aasan niyam: kaagaz ek hi size ka, tithi sab par, kaam ke saath uski purani version bhi (sudhaar dikhta hai), aur sirf achhe kaam nahi - apne priye kaam bhi (kyunki usme mehnat aur dil hota hai). Digital portfolio ke liye photos kheencho, ek folder me rakho aur file ka naam saaf likho: 01-sketch-joota-april.jpg.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Exhibition se atm-vishwas badhta hai."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek purani painting (jaise Ajanta ya kisi bhi school ke sammelan me dikhi kriti) par 10 line ka appreciation likho.",
+     ""
+    ],
+    [
+     "(1) Pehla line: kya dikh raha hai - \"drishya ek aangan ka hai jisme teen striyan kaam kar rahi hain\".",
+     ""
+    ],
+    [
+     "(2) Kaganaa aur cheezein: unke kapde, bartan, paudhe.",
+     ""
+    ],
+    [
+     "(3) Rang: gehre bhure aur halke peele - garam rang, kontrast kam.",
+     ""
+    ],
+    [
+     "(4) Rekha: saaf aur ghumti hui - sharir ka lehra.",
+     ""
+    ],
+    [
+     "(5) Roshni: left se halki - chehron par saaf, peechhe chhaya.",
+     ""
+    ],
+    [
+     "(6) Kaal aur artist: agar pata ho to likho; nahi to \"shaili se lagta hai...\".",
+     ""
+    ],
+    [
+     "(7) Bhaav: shant aur samay ka aaram.",
+     ""
+    ],
+    [
+     "(8) Mujhe kya chhaa gaya: aankhon me jeevan.",
+     ""
+    ],
+    [
+     "(9) Aaj ki seekh: roshni ka ek raasta tasveer me gehrai laata hai.",
+     ""
+    ],
+    [
+     "(10) Aakhir: 2 line me nishkarsh - kala ka kaam sirf dikhna nahi, mehsoos karana.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: appreciation me sirf \"bahut sundar hai\" likhna - usme kaam nahi hota, examiner bhi nahi khush. Doosri galti: kisi ki kala ko nakal kar apne naam se pesh karna. Teesri galti: portfolio me purane kaam phenk dena - unhi se sudhaar dikhta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: appreciation ke chaar sawaal - kya, kaise, kab, aur kaisa laga. Portfolio ke teen sutra: tithi, 3-line note, aur purane kaam bhi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Art appreciation ke pehle do sawaal likho.   (Uttar: Kya dikh raha hai (katha) aur kaise bana hai (rang-rekha-roshni).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Portfolio me kitne kaam rakhte hain?   (Uttar: Chune hue 8-10 kaam, tithi aur note ke saath.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera portfolio",
+   "text": "Apne 6 kaam chuno - tithi aur 3 line ka note likho (kya, kaunsa tarika, kya seekha). Pehla page \"mera parichay\" aur aakhri \"aage kya seekhna hai\".",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Art appreciation - kala ko dekhna aur samajhna.",
+    "Rang, rekha aur composition par tippani.",
+    "Portfolio - apne kaam ka sangrah.",
+    "Har kaam par date aur title likho.",
+    "Exhibition se atm-vishwas badhta hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +375,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Art appreciation kya hai?",
+       "a": "Kala ko dhyan se dekhkar samajh kar baat karna."
+      },
+      {
+       "q": "Appreciation ke chaar sawaal likho.",
+       "a": "Kya dikh raha hai, kaise bana hai, kab-kisne, aur kaisa laga."
+      },
+      {
+       "q": "Rang ke baare me do shabd likho.",
+       "a": "Garam-thand, kontrast, harmoni."
+      },
+      {
+       "q": "Roshni ka raasta ek hona chahiye kyun?",
+       "a": "Warna drishya asli nahi lagta - gehrai toot jaati hai."
+      },
+      {
+       "q": "Portfolio ka matlab kya hai?",
+       "a": "Apne kaam ka chuna hua collection - tithi aur note ke saath."
+      },
+      {
+       "q": "Portfolio ke do faayde likho.",
+       "a": "Apni galti dikhkar sudhaar; interview me kaam khud bolta hai."
+      },
+      {
+       "q": "Digital portfolio me file ka naam kaisa rakhein?",
+       "a": "Saaf - jaise 01-sketch-joota-april.jpg."
+      },
+      {
+       "q": "Kisi ki kala apne naam se pesh karna kya hai?",
+       "a": "Plagiarism - galat aur anaitik."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +424,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Art appreciation - kala ko dekhna aur samajhna.",
+  "Rang, rekha aur composition par tippani.",
+  "Portfolio - apne kaam ka sangrah.",
+  "Har kaam par date aur title likho.",
+  "Exhibition se atm-vishwas badhta hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,24 +15,169 @@
    "text": "Health & PE: Sports Rules, Officiating and Tournaments (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Tournament ke prakar - knockout, league, combination."
+   "type": "h2",
+   "text": "1. Niyam aur official ke kirdar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Knockout me haarne par bahar."
+   "text": "Khel ko khel niyam banate hain. Cricket: ek over 6 ball, LBW, aur wicket ke prakar (bowled, caught, run out, stumped, LBW); hockey: 15 minute ke chaar chauke, penalty corner aur hita; football: 90 minute (45-45), offside aur penalty kick; volleyball: point ke baad rotation aur 25 ka set; basketball: 24 second me shot. Niyam jaanne wala hi khel ka sahi maza le sakta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "League me sabse zyada point wala jeeta."
+   "text": "Officiating matlab match chalana - umpire, referee, scorer aur time-keeper ka kaam. Achhe official ke teen gun: niyam ka saaf gyaan, turant par sahi faisla (bina jaldbaazi), aur sabke saath barabar vyavhaar. Aur khelne walon ka dharm: faisla maano, chahe ulta lage; bahas aur ishaare sirf baat bigadte hain. Video review (third umpire/DRS) isi liye aaya ki hazaar aankhon me bhi galti ho sakti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khel",
+    "Official",
+    "Bade niyam"
+   ],
+   "rows": [
+    [
+     "Cricket",
+     "Umpire + third umpire",
+     "1 over = 6 ball, LBW, wicket ke prakar"
+    ],
+    [
+     "Football",
+     "Referee + linesman",
+     "90 min, offside, penalty"
+    ],
+    [
+     "Hockey",
+     "Umpire + technical",
+     "4 x 15 min, penalty corner"
+    ],
+    [
+     "Volleyball",
+     "Referee + linesman",
+     "Rotation, 25 ka set, rally point"
+    ],
+    [
+     "Basketball",
+     "Referee + scorer",
+     "24 sec shot, 5 foul"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Tournament aur maza",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Officiating - referee, umpire, scorer ka kaam."
+   "text": "Tournament kai matchon ka tay dhancha hota hai. Knock-out (bahar hone wala): hara to bahar - tez aur kam samay me poora. League (round robin): sabse sab khelte hain - sabse sachha sabse achhi team ka pata chalta hai, lekin lamba. Mixed (jaise IPL-style ya school ka inter-house): pehle league, phir semi-final aur final - dono ka fayda.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Rules ka gyaan khiladi aur official dono ke liye zaroori."
+   "text": "School ki tournament organise karte waqt teen cheezein tay karo: team ka naap (group), match ka samay aur maidan, aur niyam ka likhit pan (koi vivad na ho). Fair play ka asli imtihaan haar ke baad hota hai - haar ke baad haath milana aur ghar ja kar abhyas karna, yahi khel ka asli sabak hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: School me 6 team ka inter-house cricket tournament karana hai aur samay sirf 5 din hai. Plan banao.",
+     ""
+    ],
+    [
+     "(1) 6 team ka knock-out + plate ka mixed dhancha chuno: pehle 2 group (3-3) me league, phir semi-final aur final.",
+     ""
+    ],
+    [
+     "(2) Samay: roz 2 match - subah 8 baje aur 11 baje; 5 din me 10 match aaram se ho jaate hain.",
+     ""
+    ],
+    [
+     "(3) Niyam likho: over 8-8 (samay bachane ke liye), 1 over = 6 ball, aur wide/no-ball ka hisaab.",
+     ""
+    ],
+    [
+     "(4) Officials: 2 umpire (senior students/teacher), 1 scorer aur 1 time-keeper - pehle din unhe niyam padha do.",
+     ""
+    ],
+    [
+     "(5) Saman: 2 ball, bat, stumps, score-sheet, water cooler, first aid kit (zaroori!).",
+     ""
+    ],
+    [
+     "(6) Har match ke baad score-sheet jama karo aur table update karo.",
+     ""
+    ],
+    [
+     "(7) Aakhir me winner aur best player ko cup do, par \"fair play award\" bhi rakho - taaki haara hua bhi izzat paaye.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: tournament me first aid aur paani ka intezaam na karna. Doosri galti: niyam pehle se likhit na karna - final me vivad ho jaata hai. Teesri galti: apni team ke liye tarafdaari karna - usse poore tournament ki izzat jaati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: knock-out = hara to bahar; league = sabse sab; mixed = league + semi-final + final. Official ke teen gun: niyam, sahi faisla, barabar vyavhaar."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Knock-out aur league me farak batao.   (Uttar: Knock-out me ek haar par bahar; league me sabse sab khelte hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Cricket me ek over me kitni ball?   (Uttar: 6 ball.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Court/ground banao",
+   "text": "Kisi ek khel (football, volleyball ya basketball) ke maidan ka naksha banao - naap, line ke naam, aur 5 zaroori niyam likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Tournament ke prakar - knockout, league, combination.",
+    "Knockout me haarne par bahar.",
+    "League me sabse zyada point wala jeeta.",
+    "Officiating - referee, umpire, scorer ka kaam.",
+    "Rules ka gyaan khiladi aur official dono ke liye zaroori."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +368,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Tournament ke teen prakar likho.",
+       "a": "Knock-out, league (round robin), mixed."
+      },
+      {
+       "q": "Umpire ke teen gun likho.",
+       "a": "Niyam ka gyaan, sahi faisla, barabar vyavhaar."
+      },
+      {
+       "q": "Football ka samay aur khilaadi likho.",
+       "a": "90 minute (45-45), 11 khiladi."
+      },
+      {
+       "q": "Wicket nikalne ke chaar prakar likho.",
+       "a": "Bowled, caught, run out, LBW (stumped bhi)."
+      },
+      {
+       "q": "Volleyball me rotation kaise hoti hai?",
+       "a": "Point ke baad team clock-wise ghoomti hai."
+      },
+      {
+       "q": "Fair play ka do sutra likho.",
+       "a": "Umpire ka faisla maanna; haar me bhi haath milana."
+      },
+      {
+       "q": "Tournament me first aid kit kyun rakhte hain?",
+       "a": "Chot lagne par turant madad - suraksha pehle."
+      },
+      {
+       "q": "Video review ka faayda kya hai?",
+       "a": "Galat faisla sudhaarne ka mauka - khel fair rehta hai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +417,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Tournament ke prakar - knockout, league, combination.",
+  "Knockout me haarne par bahar.",
+  "League me sabse zyada point wala jeeta.",
+  "Officiating - referee, umpire, scorer ka kaam.",
+  "Rules ka gyaan khiladi aur official dono ke liye zaroori."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

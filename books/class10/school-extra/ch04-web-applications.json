@@ -15,24 +15,159 @@
    "text": "IT 402: Web Applications and HTML (Information Technology (IT 402)) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Static aur dynamic web page ka farak."
+   "type": "h2",
+   "text": "1. Static aur dynamic web page",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "HTML structure - html, head, title, body."
+   "text": "Static page woh hota hai jiska saaman file me pehle se likha rehta hai - jo bhi browser me dikhta hai, wahi file me rakha tha. Dynamic page server par banta hai: jaise school ka result page, jisme tum roll number daalte ho aur server database se tumhara result laakar page me daal deta hai. Static page HTML-CSS se banta hai, dynamic page ke liye PHP, Python (Django) ya JavaScript + server chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "Static page",
+    "Dynamic page"
+   ],
+   "rows": [
+    [
+     "Content",
+     "Pehle se file me likha",
+     "Server par banta hai"
+    ],
+    [
+     "Data",
+     "Har visitor ko ek jaisa",
+     "Har user ke hisaab se alag"
+    ],
+    [
+     "Banane ki bhasha",
+     "HTML + CSS",
+     "HTML + CSS + server script"
+    ],
+    [
+     "Udaharan",
+     "School ka \"About us\" page",
+     "Result check karna, online form"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. HTML structure, CSS aur publish karna",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Tags - heading, paragraph, list, image, link."
+   "text": "HTML page ka dhancha wahi hai: <html> ke andar <head> (title, CSS link) aur <body> (dikhne wala saaman). Tags yaad rakho - <h1> se <h6> heading, <p> anuched, <ul><li> list, <img src=\"...\" alt=\"...\"> photo, <a href=\"...\"> link, <table> table, aur <form> input ke liye. CSS se rang, font, margin aur layout tay hota hai; CSS ko <style> me likh sakte ho ya alag.css file me.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "CSS se rang aur layout."
+   "text": "Website ko sabke liye kholne ke liye do cheezein chahiye: hosting (server ki jagah) aur domain (naam - jaise mera-school.in). School ke static pages pehle local computer par bane; phir host par upload hote hain, aur domain us jagha ko naam deta hai. Publish karne se pehle teen cheezein dekho: saare link chal rahe hain, mobile par layout theek hai, aur photo ke naam chhote (compress) hain.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Publish karne ke liye hosting aur domain."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Apne school ka \"hamara vidyalaya\" page banao aur publish karne ka plan likho.",
+     ""
+    ],
+    [
+     "(1) Notepad me index.html banao: <head> me <title>Hamara Vidyalaya</title>.",
+     ""
+    ],
+    [
+     "(2) <body> me <h1>School ka naam</h1>, ek <p> anuched, <ul> me 3-4 khasiyat, <img src=\"school.jpg\" alt=\"school ka photo\"> aur <a href=\"about.html\">About</a>.",
+     ""
+    ],
+    [
+     "(3) <style> me rang aur font set karo (heading gehra neela, text kaala, margin 20px).",
+     ""
+    ],
+    [
+     "(4) 3 page banao: index.html, about.html, contact.html - teenon me ek doosre ka link.",
+     ""
+    ],
+    [
+     "(5) Sab link browser me kholkar jaancho.",
+     ""
+    ],
+    [
+     "(6) Photo compress karke daalo taaki page jaldi khule.",
+     ""
+    ],
+    [
+     "(7) Publish: hosting par file upload karo, domain ko us se jodo, aur school ke naam par hi rakho.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: band karne wala tag bhoolna - poora page bigad jaata hai. Doosri galti: bahari link me https:// na likhna, ya photo ka path galat dena (file doosre folder me ho) - image ki jagah toota nishaan dikhta hai. Teesri galti: bina jaanch ke publish kar dena; toota link ya purani tithi website ki izzat girata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: pehla page hamesha index.html; head me jaankari aur body me dikhne wala saaman; aur publish ke do saathi - hosting + domain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Static aur dynamic page ka ek-ek udaharan do.   (Uttar: Static: about page; dynamic: result page jo roll number se banta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "CSS ka kaam kya hai?   (Uttar: Rang, font, margin aur layout tay karna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna web page",
+   "text": "Ek page banao jisme heading, anuched, list, photo aur 2 link ho; CSS se rang do; aur browser me kholkar mobile view bhi dekho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Static aur dynamic web page ka farak.",
+    "HTML structure - html, head, title, body.",
+    "Tags - heading, paragraph, list, image, link.",
+    "CSS se rang aur layout.",
+    "Publish karne ke liye hosting aur domain."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -219,6 +354,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "HTML ka poora naam likho.",
+       "a": "HyperText Markup Language."
+      },
+      {
+       "q": "Static aur dynamic me do antar likho.",
+       "a": "Static file me pehle se; dynamic server par banti hai aur user ke hisaab se badalti hai."
+      },
+      {
+       "q": "Heading aur paragraph ke tag likho.",
+       "a": "<h1>...</h1> aur <p>...</p>."
+      },
+      {
+       "q": "Image ka tag alt ke saath likho.",
+       "a": "<img src=\"school.jpg\" alt=\"school ka photo\">"
+      },
+      {
+       "q": "Form tag kis kaam aata hai?",
+       "a": "User se jaankari lena - naam, email, message."
+      },
+      {
+       "q": "Hosting aur domain me farak batao.",
+       "a": "Hosting jagah deti hai (files rehti hain); domain naam deta hai."
+      },
+      {
+       "q": "Publish se pehle kya-kaun jaanchte hain?",
+       "a": "Link chal rahe hain, mobile view sahi hai, photos compress hain."
+      },
+      {
+       "q": "CSS kin-do jagah likhi ja sakti hai?",
+       "a": "<style> me page ke andar, ya alag.css file me."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -229,5 +403,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Static aur dynamic web page ka farak.",
+  "HTML structure - html, head, title, body.",
+  "Tags - heading, paragraph, list, image, link.",
+  "CSS se rang aur layout.",
+  "Publish karne ke liye hosting aur domain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

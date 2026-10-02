@@ -20,6 +20,205 @@
    "text": "Chapter-wise mudde"
   },
   {
+   "type": "h2",
+   "text": "1. Poori book - unit-wise nichod",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Exam se pehle yahi tarika kaam karta hai: har unit ka mukhya vichaar ek line me, aur uske saath do zaroori shabd. Neeche ki suchi padho, phir kitab band karke khud likho - jo yaad na rahe, wahi tumhara kamzor hissa hai. Isko \"active revision\" kehte hain: padhna nahi, nikaalna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Unit",
+    "Ek line ka saar",
+    "Zaroori shabd"
+   ],
+   "rows": [
+    [
+     "1. Digital documentation",
+     "Template + style = professional; mail merge se ek patra kai log",
+     "template, style, TOC, mail merge"
+    ],
+    [
+     "2. Spreadsheet (adv)",
+     "VLOOKUP column me dhoondhta hai; macro dohraya kaam automatic",
+     "VLOOKUP, macro, conditional formatting"
+    ],
+    [
+     "3. Database",
+     "Data type + validation + query + report = saaf database",
+     "data type, validation, query, report"
+    ],
+    [
+     "4. Web applications",
+     "Static file, dynamic server; HTML + CSS se page, hosting + domain se publish",
+     "static, dynamic, CSS, hosting"
+    ],
+    [
+     "5. Cyber ethics",
+     "Samman + kanoon: password raaz, OTP sabse raaz, report 1930",
+     "netiquette, copyright, phishing, 2FA"
+    ],
+    [
+     "6. Communication",
+     "Verbal-nonverbal-written; sunna aadha kaam; interview ki tayari",
+     "listening, etiquette, feedback, teamwork"
+    ],
+    [
+     "7. Entrepreneurship + green",
+     "Samasya + samadhan + mehnat = business; 3R = green",
+     "customer, cost, munafa, reduce-reuse-recycle"
+    ],
+    [
+     "8. Project + viva",
+     "Samasya-data-kaam-output; viva me sach aur samajh",
+     "problem statement, output, nishkarsh"
+    ],
+    [
+     "9. Composition",
+     "3x3 jaali, ek focus, leading line, nafas lene ki jagah",
+     "rule of thirds, foreground, focus"
+    ],
+    [
+     "10. Print + digital art",
+     "Plate ulti, chhap seedhi; bitmap pixel, vector path",
+     "block print, stencil, layers, vector"
+    ],
+    [
+     "11. Art appreciation + portfolio",
+     "Kya-kaise-kab-kaisa laga; portfolio me tithi aur note",
+     "appreciation, portfolio, tithi"
+    ],
+    [
+     "12. Fitness testing",
+     "Test karo, card banao, har hafte thoda badhao",
+     "BMI, warm-up, progression, recovery"
+    ],
+    [
+     "13. Nutrition + drugs",
+     "Thali ka niyam; nasha dimaag kharab karta hai - saaf nahi kaho",
+     "macro, iron, anaemia, 14446"
+    ],
+    [
+     "14. First aid + CPR",
+     "Teen P, DRABC, CPR tez-gehra, RICE",
+     "DRABC, CPR, RICE, 108"
+    ],
+    [
+     "15. Mental health",
+     "4-7-8 saans, 8 ghante neend, 30 minute khel, baat karo",
+     "stress, journaling, counsellor, 14416"
+    ],
+    [
+     "16. Officiating + tournament",
+     "Knock-out-league-mixed; official: niyam, faisla, barabar vyavhaar",
+     "umpire, fair play, rotation"
+    ],
+    [
+     "17. Yoga + aerobics",
+     "Aasan-pranayam-dhyan; warm-up-mukhya-cool-down",
+     "pranayam, anulom-vilom, aerobics, savasan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aakhri hafte ka plan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek hafte ka plan: pehle 3 din IT 402 (unit 1-5) + employability (6-8), phir 2 din kala (9-11), aur aakhri 2 din Health & PE (12-17). Har din 4 sits (45 minute padho, 10 minute aaram) aur usi unit ke sawaal bina dekhe likho. Raat me sirf \"zaroori shabd\" wali column dohrao - 17 line me poori book ka nichod hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Exam se ek din pehle poora school-extra subject kaise dohraoge?",
+     ""
+    ],
+    [
+     "(1) Panik chhodo - upar ki 17 line ko do baar padho, yahi poora book hai.",
+     ""
+    ],
+    [
+     "(2) \"Zaroori shabd\" wali column dhak kar khud likho - jo na aaye, unhi 3-4 units ko kitab me dekho.",
+     ""
+    ],
+    [
+     "(3) Practical wale hisse jaldi dohrao: VLOOKUP ka formula, mail merge ke teen hisse, CPR ka tarika, RICE, 3R.",
+     ""
+    ],
+    [
+     "(4) Health & PE ke number (108, 112, 14446, 14416) aur niyam (1 over 6 ball, 90 minute, 25 ka set) ek page par likho.",
+     ""
+    ],
+    [
+     "(5) Aakhri 40 minute me sirf apna summary page.",
+     ""
+    ],
+    [
+     "(6) 8 ghante so jao - neend yaad ka kaam karti hai.",
+     ""
+    ],
+    [
+     "(7) Subah exam se pehle halka naashta aur 10 minute saans ka abhyas.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sirf padhte jaana aur likhkar jaanch na karna. Doosri galti: poore din ek hi unit par baith jaana. Teesri galti: exam se pehle raat bhar jaagna - subah dimaag thak kar jawab nahi deta."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: revision = padho, dhako, likho, jaancho. Practical hisson (formula, steps, numbers) ka alag page banao - school-extra me yahi sabse zyada poochha jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Revision ka sahi tarika kya hai?   (Uttar: Padho - dhako - likho - jaancho, sirf padhna nahi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "School-extra me kis type ke sawaal zyada aate hain?   (Uttar: Practical hisse - formula, steps, tools aur numbers.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera summary page",
+   "text": "Ek A4 page par 17 unit ka apna summary banao: har unit ki ek line aur do zaroori shabd. Yahi page exam se pehle padhna.",
+   "deep": true
+  },
+  {
    "type": "bullets",
    "items": [
     "IT 402: Digital Documentation (Advanced): poora paath",
@@ -120,6 +319,86 @@
     "Numerical me formula, substitution, unit - teeno likho.",
     "Answer ki bhasha saaf rakho; heading aur points me likhne se examiner ko marks dene me aasani hoti hai."
    ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mail merge ke teen hisse likho.",
+       "a": "Main document, data source, merged output."
+      },
+      {
+       "q": "VLOOKUP ka formula likho.",
+       "a": "=VLOOKUP(value, table_range, col_index, FALSE)."
+      },
+      {
+       "q": "Data validation ka kaam?",
+       "a": "Galat entry rokna - jaise marks 0-100."
+      },
+      {
+       "q": "Static aur dynamic page me farak?",
+       "a": "Static file me pehle se; dynamic server par banti hai."
+      },
+      {
+       "q": "Netiquette ke do niyam?",
+       "a": "CAPS me na likhna; bina poochhe photo na daalna."
+      },
+      {
+       "q": "3R kya hain?",
+       "a": "Reduce, Reuse, Recycle."
+      },
+      {
+       "q": "Project report ka pehla hissa?",
+       "a": "Problem statement."
+      },
+      {
+       "q": "Rule of thirds?",
+       "a": "Tasveer ko 3x3 jaali me socho, mukhya cheez teesre hisse par."
+      },
+      {
+       "q": "Bitmap aur vector me farak?",
+       "a": "Bitmap pixels (zoom par dhundhla), vector path (saaf)."
+      },
+      {
+       "q": "BMI ka formula?",
+       "a": "Vajan / (lambaai x lambaai)."
+      },
+      {
+       "q": "Nasha Mukti Helpline?",
+       "a": "14446."
+      },
+      {
+       "q": "CPR me kitni baar dabao?",
+       "a": "100-120 baar per minute, 5-6 cm gehra."
+      },
+      {
+       "q": "RICE ke chaar shabd?",
+       "a": "Rest, Ice, Compression, Elevation."
+      },
+      {
+       "q": "Tele-MANAS helpline number?",
+       "a": "14416."
+      },
+      {
+       "q": "Tournament ke teen prakar?",
+       "a": "Knock-out, league, mixed."
+      },
+      {
+       "q": "Aerobics ke teen kadam?",
+       "a": "Warm-up, mukhya kaam, cool-down."
+      }
+     ],
+     "deep": true
+    }
+   ],
+   "deep": true
   }
- ]
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

@@ -15,24 +15,165 @@
    "text": "Health & PE: First Aid and CPR Basics (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "First aid ke 3 P - preserve, prevent, promote."
+   "type": "h2",
+   "text": "1. First aid ke teen P aur khaas soorat haal",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "CPR - 30 chest compression : 2 rescue breath (trained person)."
+   "text": "First aid woh turant madad hai jo kisi prashikshit vyakti se doctor ke aane se pehle milti hai. Teen maksad (teen P): Preserve life (jaan bachao), Prevent injury (chot badhne se roko), Promote recovery (jaldi sudhaar). Pehla kadam hamesha DRABC wala: Danger (jagah surakshit?), Response (jawab de raha hai?), Airway (saans ka raasta khula?), Breathing (saans chal rahi?), Circulation (khoon, nadi?). Phir madad bulao - 108/112.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Karo",
+    "Mat karo"
+   ],
+   "rows": [
+    [
+     "Behoshi",
+     "Lita kar pair uthao, hawa do, 108 par call",
+     "Pani/pill na pilao"
+    ],
+    [
+     "Saans aur dhadkan band",
+     "CPR - tez, gehra dabao (prashikshit ho to)",
+     "Bina prashikshan CPR nahi"
+    ],
+    [
+     "Moch/chot",
+     "RICE - aaram, barf, patti, ang uthana",
+     "Garam paani/maalish nahi"
+    ],
+    [
+     "Jalan",
+     "Thanda paani 15-20 min, saaf dhakna",
+     "Barf, toothpaste, tel nahi"
+    ],
+    [
+     "Khoon behta",
+     "Seedha dabao, saaf patti, 108",
+     "Patti samay par na kholna"
+    ],
+    [
+     "Saanp kata",
+     "Ang shaant, saaf patti, hospital",
+     "Chira lagana, muh na lagana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. CPR - ek jaan bachane ka tarika",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Chot me RICE; jalan me thanda paani."
+   "text": "CPR (Cardiopulmonary Resuscitation) aise vyakti ke liye hai jo behosh hai, saans nahi le raha aur dhadkan nahi hai. Tarika: peeth ke bal litao, seena ke beech hath ki hatheli rakho, doosra haath upar, kohni seedhi, aur seena 5-6 cm andar jaane tak tez (100-120 baar/minute) dabao - bas, aur phir chhodo. Agar prashikshan mila ho to 30 dabao ke baad 2 artificial saans do; warna sirf dabao chalate raho jab tak ambulance ya prashikshit vyakti na aaye.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Behosh vyakti ko karvat (recovery position)."
+   "text": "CPR ke saath AED (Automated External Defibrillator) ho to uski awaaz ke nirdesh maano. Aur sabse zaroori: CPR tab tak chalao jab tak mareez saans lene na lage, ambulance na aa jaaye, ya tum thak na jaao (thake to doosre se badal lo). CPR ko sahi tarah seekhne ke liye training lena zaroori hai - video dekhkar himmat nahi aani chahiye, lekin bina training seedha karna bhi nahi.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "112 par turant call karo."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Khel ke maidan me ek khiladi daudte-daudte gir jaata hai aur hilta nahi. Tum 5 minute ka plan likho.",
+     ""
+    ],
+    [
+     "(1) 0-10 second: apni suraksha dekho, phir uske paas jao; kandhe hilao aur zor se poochho \"kya hua? sun rahe ho?\"",
+     ""
+    ],
+    [
+     "(2) 10-30 second: saans dekho - seena ka hilna, munh ke paas haath. Nahi chal rahi to turant 108 par call karne ko kisi ko bolo aur AED laane ko bolo (agar hai).",
+     ""
+    ],
+    [
+     "(3) 30 second se: dono haath seena ke beech me rakho aur tez-gehra dabao - 100-120 per minute.",
+     ""
+    ],
+    [
+     "(4) 2 minute baad thakne lage to doosre se badlo - dabao rukna nahi chahiye.",
+     ""
+    ],
+    [
+     "(5) Jab saans shuru ho, use karvat (side) me lita do, taaki jeebh saans ka raasta na roke.",
+     ""
+    ],
+    [
+     "(6) Ambulance aane tak uske paas ruko aur sahara do.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: hoosh me nahi aane wale ko paani ya dawa pilana - saans ka raasta band ho sakta hai. Doosri galti: chote katao par patti ko baar-baar kholna - khoon phir se behta hai. Teesri galti: bina prashikshan CPR karna ya dabao bahut dheema karna (dabao tez aur gehra hona chahiye)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: teen P aur DRABC ka kram - Danger, Response, Airway, Breathing, Circulation. Ambulance 108, sabhi emergency 112. RICE - Rest, Ice, Compression, Elevation."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "First aid ke teen P likho.   (Uttar: Preserve life, Prevent injury, Promote recovery.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "CPR me kitni baar dabao?   (Uttar: 100-120 baar per minute, 5-6 cm gehra.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First aid kit",
+   "text": "Ghar ya school ke liye 12 cheezon ki first aid kit banao - patti, cotton, antiseptic, bandage, scissors, thermometer, gloves, SARA list likho aur ek dabba sajaao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "First aid ke 3 P - preserve, prevent, promote.",
+    "CPR - 30 chest compression : 2 rescue breath (trained person).",
+    "Chot me RICE; jalan me thanda paani.",
+    "Behosh vyakti ko karvat (recovery position).",
+    "112 par turant call karo."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +364,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "DRABC ke paanch shabd likho.",
+       "a": "Danger, Response, Airway, Breathing, Circulation."
+      },
+      {
+       "q": "CPR kab dete hain?",
+       "a": "Jab saans aur dhadkan band ho - prashikshit vyakti ke saath."
+      },
+      {
+       "q": "Behoshi me paani kyun nahi pilate?",
+       "a": "Saans ka raasta band ho sakta hai."
+      },
+      {
+       "q": "Jalne par pehla kaam?",
+       "a": "Thanda paani 15-20 minute, phir saaf kapde se dhak do."
+      },
+      {
+       "q": "RICE ke chaar shabd likho.",
+       "a": "Rest, Ice, Compression, Elevation."
+      },
+      {
+       "q": "Khoon rokne ka tarika?",
+       "a": "Saaf kapde se seedha dabao aur ang ko dil se upar rakho."
+      },
+      {
+       "q": "Emergency number likho.",
+       "a": "108 (ambulance), 112 (sabhi emergency)."
+      },
+      {
+       "q": "CPR ko seekhna kyun zaroori hai?",
+       "a": "Sahi tarika jaanne se jaan bachti hai - bina training galti ka khatra."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +413,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "First aid ke 3 P - preserve, prevent, promote.",
+  "CPR - 30 chest compression : 2 rescue breath (trained person).",
+  "Chot me RICE; jalan me thanda paani.",
+  "Behosh vyakti ko karvat (recovery position).",
+  "112 par turant call karo."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,24 +15,170 @@
    "text": "IT 402: Electronic Spreadsheet (Advanced) (Information Technology (IT 402)) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Cell reference - relative, absolute ($A$1), mixed."
+   "type": "h2",
+   "text": "1. Reference ka poora khel, aur lookup functions",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF."
+   "text": "Class 9 me SUM-AVERAGE-IF seekhe; ab VLOOKUP aur HLOOKUP ki baari hai. VLOOKUP ka matlab hai: ek value ko table ke pehle column me dhoondho aur usi row ke kisi doosre column se jawab laao. Likhne ka tarika: =VLOOKUP(lookup_value, table_range, col_index, FALSE). Aakhri FALSE ka matlab \"bilkul wahi value chahiye\" - agar chhod diya to galat jawab mil sakta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Consolidating aur linking sheets."
+   "text": "VLOOKUP poore marksheet bhar deta hai: roll number daalo, aur naam, class, marks khud aa jaate hain. HLOOKUP wahi kaam rows me karta hai (jab table ulTi ho). IF ko andar jodkar grade bhi lagaya jaa sakta hai - jaise =IF(C2>=90,\"A1\",IF(C2>=80,\"A2\",\"B1\")).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Function",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "VLOOKUP",
+     "Column me dhoondhkar value laao",
+     "=VLOOKUP(A2,marks,3,FALSE)"
+    ],
+    [
+     "HLOOKUP",
+     "Row me dhoondhkar value laao",
+     "=HLOOKUP(A2,marks_h,2,FALSE)"
+    ],
+    [
+     "IF (nested)",
+     "Shart par grade/result",
+     "=IF(C2>=90,\"A1\",IF(C2>=80,\"A2\",\"B1\"))"
+    ],
+    [
+     "SUMIF",
+     "Shart ke saath jod",
+     "=SUMIF(class,\"9A\",marks)"
+    ],
+    [
+     "COUNTIF",
+     "Shart ke saath ginti",
+     "=COUNTIF(marks,\">=75\")"
+    ],
+    [
+     "Conditional formatting",
+     "Rang se data dikhana",
+     "Pass hara, fail laal"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Sheets jodna, sort-filter aur macro",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Sort, filter aur conditional formatting."
+   "text": "Bade kaam ke liye ek se zyada sheet hoti hai: alag-alag term ki sheet, aur ek summary sheet. \"Consolidate\" (ya seedha ='Term1'!B2 jaisa reference) se sheets ko jodte hain; link karne se Term 1 ka number badla, summary khud badal jaati hai. Sort se data kram me aata hai (naam ya marks se), filter se sirf wohi row dikhti hai jo condition poori kare, aur conditional formatting se numbers ke hisaab se rang lag jaate hain - ek nazar me kamzor bachche pakde jaate hain.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Macro se dohraya jaane wala kaam automatic."
+   "text": "Aur macro woh jaadu hai jo dohraya jaane wala kaam ek baar me kar deta hai: recording shuru karo, kaam karo, recording band karo - aur agli baar sirf ek button. Macro banane se pehle sochkar banao aur file ko.xlsm (macro-enabled) me save karo; bina jaanch-e-macro kholna bhi theek nahi, kyunki macro virus ka rasta ban sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek sheet me 200 students ka data (roll, naam, class, marks) hai. MuhnDe nikalne ke liye topper ke naam, class-wise average aur fail list chahiye - steps likho.",
+     ""
+    ],
+    [
+     "(1) Topper: =MAX(marks) se sabse zyada marks lo, phir =VLOOKUP(MAX(B2:B201),B2:D201,2,FALSE) se naam nikalo.",
+     ""
+    ],
+    [
+     "(2) Class-wise average: ek chhota table banao jisme class ke naam likho (9A, 9B, 9C) aur samne =AVERAGEIF(B2:B201,class_name,D2:D201).",
+     ""
+    ],
+    [
+     "(3) Fail list: filter lagao (marks < 33) ya =COUNTIF(D2:D201,\"<33\") se ginti.",
+     ""
+    ],
+    [
+     "(4) Conditional formatting se 75 se zyada hara aur 33 se kam laal kar do.",
+     ""
+    ],
+    [
+     "(5) Summary sheet me sab figures link kar do - data badla to summary khud badlegi.",
+     ""
+    ],
+    [
+     "(6) Aakhir me poori sheet ko sort karke print karo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: VLOOKUP me aakhri FALSE na likhna - galat (approximate) match mil sakta hai. Doosri galti: lookup value table ke pehle column me na hona - lookup hamesha pehle column me dhoondhta hai. Teesri galti: sheet jodte waqt cell reference hard-coded likh dena; sheet ka naam badla to formula toot jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: VLOOKUP = (kya dhoondhna hai, table, kaun sa column, FALSE). Macro = record, chalao, band - aur file.xlsm me save karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "VLOOKUP ka table_range me pehla column kya hona chahiye?   (Uttar: Wahi jisme lookup value ho - warna jawab nahi milega.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Macro file kis extension me save hoti hai?   (Uttar: .xlsm - macro-enabled workbook.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Lookup practice",
+   "text": "20 students ki sheet banao (roll, naam, marks), phir roll number daalne par naam aur marks khud aane ka VLOOKUP formula lagao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Cell reference - relative, absolute ($A$1), mixed.",
+    "Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF.",
+    "Consolidating aur linking sheets.",
+    "Sort, filter aur conditional formatting.",
+    "Macro se dohraya jaane wala kaam automatic."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +369,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "VLOOKUP ka poora formula likho.",
+       "a": "=VLOOKUP(value, table_range, col_index, FALSE)."
+      },
+      {
+       "q": "VLOOKUP aur HLOOKUP me farak batao.",
+       "a": "VLOOKUP column me dhoondhta hai; HLOOKUP row me."
+      },
+      {
+       "q": "Nested IF ka ek udaharan likho.",
+       "a": "=IF(C2>=90,\"A1\",IF(C2>=80,\"A2\",\"B1\"))."
+      },
+      {
+       "q": "Consolidate karne ka faayda kya hai?",
+       "a": "Kai sheets ka data ek summary sheet me milaana - alag-alag term ka total."
+      },
+      {
+       "q": "Sort aur filter me farak batao.",
+       "a": "Sort kram lagata hai; filter sirf chuni hui rows dikhata hai."
+      },
+      {
+       "q": "Conditional formatting ka udaharan do.",
+       "a": "75 se kam marks laal, 90 se zyada hara."
+      },
+      {
+       "q": "Macro kaise banate hain?",
+       "a": "Recording shuru - kaam karo - recording band; phir button se chalega."
+      },
+      {
+       "q": "Bina jaanch-e-macro kholna galat kyun?",
+       "a": "Macro me virus ho sakta hai - sirf bharose wali file kholo."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +418,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Cell reference - relative, absolute ($A$1), mixed.",
+  "Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF.",
+  "Consolidating aur linking sheets.",
+  "Sort, filter aur conditional formatting.",
+  "Macro se dohraya jaane wala kaam automatic."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
