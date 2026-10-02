@@ -1,316 +1,542 @@
 {
-  "book": {
-    "series": "School-Connect Books",
-    "classLabel": "Class 9",
-    "subject": "Social Science",
-    "chapterNo": 13,
-    "chapterTitle": "India and the World-I (1900 BCE-1200 CE)",
-    "level": "senior"
-  },
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
   "chapterNo": 13,
   "chapterTitle": "India and the World-I (1900 BCE-1200 CE)",
-  "blocks": [
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "India and the World-I (1900 BCE-1200 CE)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bharat ka duniya se jod - vyapar, vichaar aur safar!"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "h2",
+   "text": "1. Bharat ke bahari sambandh aur vyapar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raston se. Harappan sabhyata ke muhar (seal) Mesopotamia (aaj ka Iraq) me mile - yeh sabse purana sabut hai ki vyapar bahut purana tha. Iske baad Roman samrajya se vyapar phala: Bharat se masale (kali mirch), kapda, ratna, haldi jaate the; wahan se sona, kaanch aur shisha aata tha - kyunki Bharat ka maal Europe me bahut pasand kiya jaata tha. Samudri raasta monsoon ki hawa par nirbhar tha - garmiyon me dakshin-pashchim ki ore, aur sardi me ulta; isliye vyapari \"monsoon ke saath chalta\" tha.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Bharat se gaya",
+    "Bharat me aaya"
+   ],
+   "rows": [
+    [
+     "Mesopotamia",
+     "Muhar, moti, kapda",
+     "Tar (metal), imarati lakdi"
+    ],
+    [
+     "Rome",
+     "Masale, kapda, ratna",
+     "Sona, kaanch, shisha"
+    ],
+    [
+     "Arab",
+     "Masale, kapda, ganit",
+     "Khajoor, ghode, nayi soch"
+    ],
+    [
+     "China",
+     "Buddh dharm, ganit, chini",
+     "Resham (silk), chini-mitti, kagaz"
+    ],
+    [
+     "Sri Lanka/SE Asia",
+     "Buddh dharm, kala, bhasha",
+     "Moti, chandan, nariyal"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Silk Route, buddh dharm ka phailav aur yatri",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Silk Route (Resham ka rasta) Asia ko Europe se jodta tha - Bharat ka vyapar China, Persia aur Europe tak pahuncha; halki cheezein (resham, masala, ratna) oont aur ghode ke qafile par jaati thi. Isi raste se vichar bhi aaye-gaye: Buddhism China, Japan, Korea aur Sri Lanka tak pahuncha; kaee yatri Bharat aaye - Faxian (5vi sadi) aur Xuanzang (7vi sadi) sidha Buddhist granth lene aur Nalanda me padhne; Al-Biruni (11vi sadi) ne Bharat ka vigyan, ganit aur samaj likha. Al-Biruni, Aryabhatta, Brahmagupta ki khoj - shunya, dashamlav paddhati aur ganit - Arab duniya ke raste Europe tak gayi; aaj hum jis \"Arabic numerals\" ko use karte hain, unka janm Bharat me hua.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Bandargah, kala aur bhasha ka aadan-pradan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke bade bandargah trade ke kendra the: Tamralipti (Bengal), Bharuch (Gujarat), Muziris (Kerala), Korkai (Tamil Nadu) aur Arikamedu (Puducherry). In bandargahon se kala aur bhasha bhi phaili - Bharat ka mandir-sthapatya, murti kala aur Ramayana-Mahabharata kee kathayein Sri Lanka, Myanmar, Thailand, Cambodia, Indonesia aur Vietnam tak pahunchi (aaj \"Greater India\" ka namuna - Angkor Wat, Borobudur). Wapas me naye vichar, nayi takneek, naye pakwan aur nayi fasalein aayi. Isliye yeh daur sikhata hai: Bharat sirf lene wala nahi, dene wala bhi tha - yani aadan-pradan (give and take) ka rista sahi sambandh hota hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Rome ke saath Bharat ka vyapar \"ek-tarfa\" tha - kyun kaha jaata hai? Ek sabut aur ek samadhan likho.",
+     ""
+    ],
+    [
+     "(1) Bharat Rome ko masale, kapda aur ratna bhejta tha - maal bahut, isliye Rome ka paisa (sona) Bharat aata tha.",
+     ""
+    ],
+    [
+     "(2) Rome ko lagta tha ki uske sona ka sara bhandaar Bharat jaa raha hai - isliye unke lekhak \"Bharat ka vyapar ghatate hain\" likhte the.",
+     ""
+    ],
+    [
+     "(3) Sabut: Rome ke sikke Bharat me milte hain - samudri raaste ke khazane ka sabut.",
+     ""
+    ],
+    [
+     "(4) Samadhan Rome ne kiya: masale ke liye apne raste (Arab, Egypt) aur apni kheti badhane ki koshish.",
+     ""
+    ],
+    [
+     "(5) Jaanch: aaj bhi \"import zyada, export kam\" ka issue tay payment santulan (trade balance) me dikhta hai - purana sabak aaj ka hisaab.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Bharat kis baat me dene wala tha?\" - do kshetra likho aur udaharan do.",
+     ""
+    ],
+    [
+     "(1) Gyan aur vigyan: shunya, dashamlav, ganit aur khagol (Aryabhatta) - Arab raste Europe tak; dawa aur shalya-chikitsa ka GYAN.",
+     ""
+    ],
+    [
+     "(2) Dharm aur kala: Buddhism aur uska sahitya, mandir-sthapatya, murti kala aur natak - Sri Lanka, Myanmar, Thailand, Cambodia, Indonesia, China, Japan tak.",
+     ""
+    ],
+    [
+     "(3) Bhasha aur katha: Pali, Sanskrit aur Ramayana-Mahabharata ki kathayein - Angkor Wat aur Borobudur ke chitr-katha ke roop me.",
+     ""
+    ],
+    [
+     "(4) Vyapar me: masale, kapda, ratna aur kalai (hastshilp) - Rome se Arab tak pasand.",
+     ""
+    ],
+    [
+     "(5) Nateeja: \"sirf lene wala\" sochna galat hai - Bharat ne vigyan, vichar aur kala duniya ko di; yahi sambandh ka sabse bada sabut hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: Silk Route ko sirf \"resham ka rasta\" samajhna - woh vyapar, dharm, vigyan aur bimariyon ka bhi rasta tha. Yeh maanna ki bharatiya ganit Arab se aaya - sach ulta hai: shunya aur dashamlav Bharat se Arab aur phir Europe tak gaye. Aur vyapar ko sirf \"cheezon ka aana-jaana\" samajhna - vichar, bhasha aur kala bhi aaye-gaye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Harappan muhar Mesopotamia me = vyapar ka pehla sabut; Muziris (Kerala) aur Tamralipti (Bengal) bade bandargah; Faxian, Xuanzang aur Al-Biruni Bharat aaye; shunya aur dashamlav Bharat ki den."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Harappan sabhyata ke vyapar ka sabse purana sabut kya hai?   (Uttar: Harappa ke muhar (seal) Mesopotamia me milna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kis vishay me Bharat dene wala tha?   (Uttar: Ganit (shunya, dashamlav), khagol, dharm-Buddhism aur mandir kala.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Silk Route par ek samaan ki yatra",
+   "text": "Kisi ek cheez ko chuno (jaise resham ya kali mirch) aur uska safar likho: Bharat se kis raste, kitne din, kis vaahan (oont/ghoda/jahaz) se, kaun se desh se hokar Rome pahunchi. Ek chhota naksha banao aur us par rasta dikhao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se.",
+    "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut.",
+    "Roman samrajya se vyapar: masale, kapda, ratna jaate; sona, kaanch aate.",
+    "Sone ka rasta (Silk Route) se Bharat ka vyapar China, Persia aur Europe tak pahuncha.",
+    "Buddhism China, Japan, Korea aur Sri Lanka tak pahuncha; kaee yatri (Faxian, Xuanzang) Bharat aaye.",
+    "Hindu-shahi aur rajya ke raste se kala, ganit aur vidya bhi phaili - shunya, dashamlav paddhati.",
+    "Bandargah: Tamralipti, Bharuch, Muziris, Korkai - samudri vyapar ke kendra.",
+    "Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha."
+   ],
+   "deep": true
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
     {
-      "type": "lead",
-      "text": "Bharat ka duniya se jod - vyapar, vichaar aur safar!"
+     "q": "Khaali sthaan bharo: 1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - ________ aur sthal ke raste se.",
+     "a": "samudri"
     },
     {
-      "type": "boardfocus",
-      "title": "Board ki nazar me ye adhyay",
-      "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
-      "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
-      "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
-      "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
-      "tag": "board-extra"
+     "q": "Table dekhkar batao: Vyapar ka bharat se gaya kya hai?",
+     "a": "masale, kapda, ratna"
     },
     {
-      "type": "p",
-      "text": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se."
-    },
-    {
-      "type": "qbox",
-      "kind": "intext",
-      "title": "Ruko aur socho",
-      "items": [
-        {
-          "q": "Khaali sthaan bharo: 1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - ________ aur sthal ke raste se.",
-          "a": "samudri"
-        },
-        {
-          "q": "Table dekhkar batao: Vyapar ka bharat se gaya kya hai?",
-          "a": "masale, kapda, ratna"
-        },
-        {
-          "q": "Sahi ya galat batao: Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha.",
-          "a": "Sahi - ye baat paath me likhi hai."
-        }
-      ],
-      "tag": "intext-mined"
-    },
-    {
-      "type": "p",
-      "text": "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut."
-    },
-    {
-      "type": "p",
-      "text": "Roman samrajya se vyapar: masale, kapda, ratna jaate; sona, kaanch aate."
-    },
-    {
-      "type": "p",
-      "text": "Sone ka rasta (Silk Route) se Bharat ka vyapar China, Persia aur Europe tak pahuncha."
-    },
-    {
-      "type": "qbox",
-      "kind": "intext",
-      "title": "Paath ke beech ke prashn",
-      "items": [
-        {
-          "q": "Khaali sthaan bharo: Harappan sabhyata ke muhar (seal) ________ me mile - vyapar ka sabut.",
-          "a": "Mesopotamia"
-        },
-        {
-          "q": "Sahi ya galat batao: Bandargah: Tamralipti, Bharuch, Muziris, Korkai - samudri vyapar ke kendra.",
-          "a": "Sahi - ye baat paath me likhi hai."
-        }
-      ],
-      "tag": "intext-mined"
-    },
-    {
-      "type": "p",
-      "text": "Buddhism China, Japan, Korea aur Sri Lanka tak pahuncha; kaee yatri (Faxian, Xuanzang) Bharat aaye."
-    },
-    {
-      "type": "p",
-      "text": "Hindu-shahi aur rajya ke raste se kala, ganit aur vidya bhi phaili - shunya, dashamlav paddhati."
-    },
-    {
-      "type": "p",
-      "text": "Bandargah: Tamralipti, Bharuch, Muziris, Korkai - samudri vyapar ke kendra."
-    },
-    {
-      "type": "p",
-      "text": "Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha."
-    },
-    {
-      "type": "table",
-      "head": [
-        "Kshetra",
-        "Bharat se gaya",
-        "Bharat me aaya"
-      ],
-      "rows": [
-        [
-          "Vyapar",
-          "masale, kapda, ratna",
-          "sona, kaanch, ghoda"
-        ],
-        [
-          "Dharm",
-          "Buddhism",
-          "Sufi vichaar"
-        ],
-        [
-          "Vidya",
-          "shunya, ganit",
-          "vartmaan ghyan (astronomy)"
-        ]
-      ],
-      "widths": [
-        130,
-        180,
-        173
-      ]
-    },
-    {
-      "type": "qbox",
-      "title": "Socho aur batao",
-      "items": [
-        "Sone ka rasta kya tha?",
-        "Buddhism kin deshon me gaya?",
-        "Bharat ke 3 purane bandargah likho."
-      ]
-    },
-    {
-      "type": "box",
-      "kind": "activity",
-      "title": "Trade map",
-      "text": "Ek duniya ka naksha banao aur usme 5 vyapar rasta (Silk Route, samudri rasta) record karo."
-    },
-    {
-      "type": "keywords",
-      "title": "Naye shabd",
-      "items": [
-        "Silk Route",
-        "bandargah",
-        "Faxian",
-        "Xuanzang",
-        "shunya"
-      ]
-    },
-    {
-      "type": "exercise",
-      "title": "Abhyas",
-      "sections": [
-        {
-          "name": "A. Bahuvikalpiya prashn (1 ank)",
-          "type": "mcq",
-          "items": [
-            {
-              "q": "Sone ka rasta kis liye?",
-              "options": [
-                "vyapar",
-                "yuddh",
-                "khel"
-              ],
-              "answer": 0
-            },
-            {
-              "q": "Xuanzang kaun tha?",
-              "options": [
-                "payatri (Chinese)",
-                "shasak",
-                "vyapari"
-              ],
-              "answer": 0
-            },
-            {
-              "q": "Shunya ki khoj?",
-              "options": [
-                "Bharat",
-                "Rome",
-                "China"
-              ],
-              "answer": 0
-            },
-            {
-              "q": "Muziris kaunsa?",
-              "options": [
-                "bandargah",
-                "kila",
-                "mandir"
-              ],
-              "answer": 0
-            }
-          ]
-        },
-        {
-          "name": "B. Abhikathan aur kaaran (1 ank)",
-          "type": "ar",
-          "items": [
-            {
-              "q": "Abhikathan (A): Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut.\nKaaran (R): Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha.",
-              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
-              "options": [
-                "Dono sahi hain aur R, A ki sahi vyakhya hai",
-                "Dono sahi hain, par R, A ki vyakhya nahi hai",
-                "A sahi hai, R galat hai",
-                "A galat hai, R sahi hai"
-              ],
-              "answer": 1,
-              "type": "ar"
-            },
-            {
-              "q": "Abhikathan (A): Roman samrajya se vyapar: masale, kapda, ratna jaate; sona, kaanch aate.\nKaaran (R): Hindu-shahi aur rajya ke raste se kala, ganit aur vidya bhi phaili - shunya, dashamlav paddhati.",
-              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
-              "options": [
-                "Dono sahi hain aur R, A ki sahi vyakhya hai",
-                "Dono sahi hain, par R, A ki vyakhya nahi hai",
-                "A sahi hai, R galat hai",
-                "A galat hai, R sahi hai"
-              ],
-              "answer": 1,
-              "type": "ar"
-            },
-            {
-              "q": "Abhikathan (A): Sone ka rasta (Silk Route) se Bharat ka vyapar China, Persia aur Europe tak pahuncha.\nKaaran (R): Buddhism China, Japan, Korea aur Sri Lanka tak pahuncha; kaee yatri (Faxian, Xuanzang) Bharat aaye.",
-              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
-              "options": [
-                "Dono sahi hain aur R, A ki sahi vyakhya hai",
-                "Dono sahi hain, par R, A ki vyakhya nahi hai",
-                "A sahi hai, R galat hai",
-                "A galat hai, R sahi hai"
-              ],
-              "answer": 1,
-              "type": "ar"
-            }
-          ]
-        },
-        {
-          "name": "D. Laghu uttariya (2 ank)",
-          "type": "short",
-          "items": [
-            {
-              "q": "Seal kis sabhyata ke milte hain?",
-              "a": "Harappan sabhyata."
-            },
-            {
-              "q": "Buddhism Japan kaise pahuncha?",
-              "a": "Bharat se, samudri/sthal raste, bhikshuon dwara."
-            }
-          ]
-        },
-        {
-          "name": "F. Deergh uttariya (5 ank)",
-          "type": "long",
-          "items": [
-            {
-              "q": "Bharat aur duniya ke vyapar ke 5 point likho.",
-              "a": "Masale, kapda, ratna, sona, bandargah."
-            },
-            {
-              "q": "Bharat se kaun se vichaar baahar gaye - 5 line.",
-              "a": "Buddhism, ganit, shunya, ayurved, kala."
-            }
-          ]
-        },
-        {
-          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
-          "type": "case",
-          "items": [
-            {
-              "q": "Aadhaar paath: India and the World-I (1900 BCE-1200 CE)",
-              "passage": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se. Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut.",
-              "parts": [
-                {
-                  "q": "Passage / paath ke aadhaar par ek line me likho: Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha.",
-                  "a": "Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha."
-                },
-                {
-                  "q": "Table ke aadhaar par batao: Vyapar ke liye kya diya gaya hai?",
-                  "a": "masale, kapda, ratna"
-                },
-                {
-                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
-                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
-                }
-              ],
-              "type": "case"
-            }
-          ]
-        },
-        {
-          "name": "H. Naksha kaam",
-          "type": "mapwork",
-          "items": [
-            {
-              "q": "Naksha kaam (Bharat): (i) Harappan sabhyata ka pramukh bandargah; (ii) Maurya samrajya ki rajdhani; (iii) wo samudri raasta jahan se Bharat ka masala Rome pahunchta tha (bhoomi-marg ke do pramukh sthaan likho).",
-              "a": "(i) Lothal, Gujarat (ii) Pataliputra (Patna), Bihar (iii) Bharuch (Gujarat) se Arab Sagar hote hue Rome",
-              "marks": 3,
-              "kind": "mapwork"
-            }
-          ],
-          "marks_each": 3,
-          "tag": "mapwork",
-          "total": 3
-        }
-      ],
-      "tag": "board-enriched"
-    },
-    {
-      "type": "box",
-      "kind": "remember",
-      "title": "Yaad rakho",
-      "text": "Bharat sada se duniya se juda raha - vyapar aur vichaar se."
+     "q": "Sahi ya galat batao: Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha.",
+     "a": "Sahi - ye baat paath me likhi hai."
     }
-  ]
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Harappan sabhyata ke muhar (seal) ________ me mile - vyapar ka sabut.",
+     "a": "Mesopotamia"
+    },
+    {
+     "q": "Sahi ya galat batao: Bandargah: Tamralipti, Bharuch, Muziris, Korkai - samudri vyapar ke kendra.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Bharat se gaya",
+    "Bharat me aaya"
+   ],
+   "rows": [
+    [
+     "Vyapar",
+     "masale, kapda, ratna",
+     "sona, kaanch, ghoda"
+    ],
+    [
+     "Dharm",
+     "Buddhism",
+     "Sufi vichaar"
+    ],
+    [
+     "Vidya",
+     "shunya, ganit",
+     "vartmaan ghyan (astronomy)"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sone ka rasta kya tha?",
+    "Buddhism kin deshon me gaya?",
+    "Bharat ke 3 purane bandargah likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trade map",
+   "text": "Ek duniya ka naksha banao aur usme 5 vyapar rasta (Silk Route, samudri rasta) record karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Silk Route",
+    "bandargah",
+    "Faxian",
+    "Xuanzang",
+    "shunya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sone ka rasta kis liye?",
+       "options": [
+        "vyapar",
+        "yuddh",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Xuanzang kaun tha?",
+       "options": [
+        "payatri (Chinese)",
+        "shasak",
+        "vyapari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shunya ki khoj?",
+       "options": [
+        "Bharat",
+        "Rome",
+        "China"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Muziris kaunsa?",
+       "options": [
+        "bandargah",
+        "kila",
+        "mandir"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut.\nKaaran (R): Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Roman samrajya se vyapar: masale, kapda, ratna jaate; sona, kaanch aate.\nKaaran (R): Hindu-shahi aur rajya ke raste se kala, ganit aur vidya bhi phaili - shunya, dashamlav paddhati.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Sone ka rasta (Silk Route) se Bharat ka vyapar China, Persia aur Europe tak pahuncha.\nKaaran (R): Buddhism China, Japan, Korea aur Sri Lanka tak pahuncha; kaee yatri (Faxian, Xuanzang) Bharat aaye.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Seal kis sabhyata ke milte hain?",
+       "a": "Harappan sabhyata."
+      },
+      {
+       "q": "Buddhism Japan kaise pahuncha?",
+       "a": "Bharat se, samudri/sthal raste, bhikshuon dwara."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bharat aur duniya ke vyapar ke 5 point likho.",
+       "a": "Masale, kapda, ratna, sona, bandargah."
+      },
+      {
+       "q": "Bharat se kaun se vichaar baahar gaye - 5 line.",
+       "a": "Buddhism, ganit, shunya, ayurved, kala."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: India and the World-I (1900 BCE-1200 CE)",
+       "passage": "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se. Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut.",
+       "parts": [
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha.",
+         "a": "Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Vyapar ke liye kya diya gaya hai?",
+         "a": "masale, kapda, ratna"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "H. Naksha kaam",
+     "type": "mapwork",
+     "items": [
+      {
+       "q": "Naksha kaam (Bharat): (i) Harappan sabhyata ka pramukh bandargah; (ii) Maurya samrajya ki rajdhani; (iii) wo samudri raasta jahan se Bharat ka masala Rome pahunchta tha (bhoomi-marg ke do pramukh sthaan likho).",
+       "a": "(i) Lothal, Gujarat (ii) Pataliputra (Patna), Bihar (iii) Bharuch (Gujarat) se Arab Sagar hote hue Rome",
+       "marks": 3,
+       "kind": "mapwork"
+      }
+     ],
+     "marks_each": 3,
+     "tag": "mapwork",
+     "total": 3
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Is daur me Bharat ke do bahari sambandh likho.",
+       "a": "Mesopotamia (muhar-vyapar) aur Rome (masale-kapda vs sona-kaanch)."
+      },
+      {
+       "q": "Silk Route kya tha?",
+       "a": "Asia ko Europe se jodne wala vyapar-rasta - resham, masale aur vichaar ka rasta."
+      },
+      {
+       "q": "Bharat ke teen bandargah likho.",
+       "a": "Tamralipti, Bharuch (Broach), Muziris, Korkai/Arikamedu."
+      },
+      {
+       "q": "Kaun se yatri Bharat aaye?",
+       "a": "Faxian aur Xuanzang (Buddhist granth), Al-Biruni (vigyan-samaj)."
+      },
+      {
+       "q": "Shunya aur dashamlav ka kya mahatva hai?",
+       "a": "Bharat ki den - ganit aur vigyan ki bhasha, Arab raste duniya tak gayi."
+      },
+      {
+       "q": "Bharat ne kaun si kala bahar bheji?",
+       "a": "Mandir-sthapatya, murti kala aur Ramayana-Mahabharata ki kathayein."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Buddhism kin deshon tak pahuncha?",
+       "a": "China, Japan, Korea, Sri Lanka, Myanmar, Thailand, Cambodia, Indonesia."
+      },
+      {
+       "q": "Bharuch aur Tamralipti kis nadi/tat par the?",
+       "a": "Bharuch Narmada ke muhane par (Gujarat); Tamralipti Bengal me (Hooghly ke paas)."
+      },
+      {
+       "q": "Bharat me kya aaya is daur me?",
+       "a": "Sona, kaanch-shisha, resham, ghode, kagaz aur naye pakwan-fasalein."
+      },
+      {
+       "q": "\"Aadan-pradan\" ka sambandh kya batata hai?",
+       "a": "Dono taraf dene-lene se sambandh mazboot hota hai - ek-tarfa nahi."
+      }
+     ],
+     "deep": true
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bharat sada se duniya se juda raha - vyapar aur vichaar se."
+  }
+ ],
+ "deep_points": [
+  "1900 BCE se 1200 CE tak Bharat duniya ke kaee deshon se juda tha - samudri aur sthal ke raste se.",
+  "Harappan sabhyata ke muhar (seal) Mesopotamia me mile - vyapar ka sabut.",
+  "Roman samrajya se vyapar: masale, kapda, ratna jaate; sona, kaanch aate.",
+  "Sone ka rasta (Silk Route) se Bharat ka vyapar China, Persia aur Europe tak pahuncha.",
+  "Buddhism China, Japan, Korea aur Sri Lanka tak pahuncha; kaee yatri (Faxian, Xuanzang) Bharat aaye.",
+  "Hindu-shahi aur rajya ke raste se kala, ganit aur vidya bhi phaili - shunya, dashamlav paddhati.",
+  "Bandargah: Tamralipti, Bharuch, Muziris, Korkai - samudri vyapar ke kendra.",
+  "Yeh dalna batata hai: Bharat sirf prapt karne wala nahi, dene wala bhi tha."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

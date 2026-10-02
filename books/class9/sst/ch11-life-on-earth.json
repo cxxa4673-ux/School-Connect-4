@@ -1,325 +1,557 @@
 {
-  "book": {
-    "series": "School-Connect Books",
-    "classLabel": "Class 9",
-    "subject": "Social Science",
-    "chapterNo": 11,
-    "chapterTitle": "Life on Earth",
-    "level": "senior"
-  },
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
   "chapterNo": 11,
   "chapterTitle": "Life on Earth",
-  "blocks": [
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Life on Earth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biomes aur jeev - prithvi ke bade parivesh!"
+  },
+  {
+   "type": "boardfocus",
+   "title": "Board ki nazar me ye adhyay",
+   "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
+   "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
+   "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
+   "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
+   "tag": "board-extra"
+  },
+  {
+   "type": "h2",
+   "text": "1. Biome aur jeev-vividhta",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Biome ek bada prakritik khetra hai jisme jalvayu, mitti aur paudhe-jaanvar ek jaise hote hain - jaise tropical rainforest, desert, grassland, taiga aur tundra. Biome ko dekh kar aap unki jaanvar aur paudhe ki tarah pahchaan sakte hain. Jeev-vividhta (biodiversity) ka matlab hai duniya me jeevon ki vibhinnata - kitne tarah ke paudhe, jaanvar, pakshi, keede, machhli aur suksham jeev hain. Biodiversity kyun zaroori hai? Har jeev langar (food chain) me juda hai; ek jeev gayab hone se doosre par asar padta hai - makkhi-machhar ke kam hone se pakshi kam, pakshi kam hone se fasal ke keede badhte hain. Isliye biodiversity hamare khaane, dawa, khaad aur swasthya ki suraksha hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Biome",
+    "Jalvayu",
+    "Bharat me udaharan",
+    "Khaas jeev"
+   ],
+   "rows": [
+    [
+     "Tropical rainforest",
+     "Garam aur nami",
+     "Western Ghats, Northeast",
+     "Bandar, saanp, keede"
+    ],
+    [
+     "Mangrove",
+     "Samudi tat, khara paani",
+     "Sundarban",
+     "Royal Bengal Tiger, kachhua"
+    ],
+    [
+     "Desert",
+     "Sookha, kam barish",
+     "Thar",
+     "Oont, chhipkali, cactus"
+    ],
+    [
+     "Grassland",
+     "Aadha sookha",
+     "Deccan ke maidan",
+     "Ghoda, blackbuck, bhainsa"
+    ],
+    [
+     "Pahadi (mountain)",
+     "Thanda, unchai se badalta",
+     "Himalaya",
+     "Bhaloo, snow leopard"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bharat ke biome, sanrakshit chetre aur vanvasi",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me jalvayu ke badlav se kai biome hain - moor (rainforest), pahadi, shushk (desert), tat (coastal) aur mangrove. Sundarban duniya ka sabse bada mangrove jungle hai - Royal Bengal Tiger, magar (crocodile), aur mangrove ki jadon ka jhunda uski pehchaan hai; yeh toofan ki dhaal bhi hai. Jeev-raksha ke liye sarkar sanrakshit chetre banati hai: udyan (national park), jeev-ashray (wildlife sanctuary), jeev-mandal (biosphere reserve - jaise Nilgiri, Sundarban, Nanda Devi), aur tiger-elephant reserve. Jungle me rahne wale log (vanvasi/Adivasi) jungle se khaana, dawa, lakdi aur Rozgaar paate hain; unke gyaan se hi kaee jadi-bootiyan duniya ki dawa bani hain. Isliye van raksha ke saath vanvasiyon ke adhikaar ki raksha bhi zaroori hai - Van Adhikaar Kanoon (Forest Rights Act, 2006) unke zameen aur jungle ke adhikaar ko maan-ta hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Ecotourism aur jungle bachane ke raste",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ecotourism ka matlab hi hai - jungle ya prakriti ko dekho, par nuksaan na pahunchao. Niyam saral hain: kachhra apne saath wapas lao, jungle me tez awaaz ya music nahi, ped na todo, jeevon ko khaana na do, photo ke liye paas na jao, aur sthanik guide-panchayat ko saath rakho - taaki paisa bhi sthanik logon tak pahunche. Jungle bachane ke raste: ped lagana aur kataai rokna, aag se bachav (forest fire), plastic aur shikar par rok, jal-srot bachana, aur sthanik samuday ko van-raksha me saajhedar banana. Ek ped bhi kaam ka hai - 10 ped ek saal me lakhon litre paani bachate hain aur CO2 sokh lete hain; isliye jungle bachana jalvayu bachana bhi hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Sundarban me ek naya resort khulna hai. Do faayde aur do khatre likho, phir ek niyam banao.",
+     ""
+    ],
+    [
+     "(1) Faayda ek: paryatan se sthanik logon ko Rozgaar - guide, boat, homestay, haath ka kaam.",
+     ""
+    ],
+    [
+     "(2) Faayda-do: log jungle ki keemat samjhenge, isliye shikar aur kataai kam hoga.",
+     ""
+    ],
+    [
+     "(3) Khatra ek: zyada tourist se kachhra, awaaz aur plastic - tiger ke raste aur ke ghar kharab.",
+     ""
+    ],
+    [
+     "(4) Khatra-do: resort ke liye zameen aur paani par dabav - mangrove kaat sakte hain.",
+     ""
+    ],
+    [
+     "(5) Niyam: har resort ke liye surakshit seema (buffer), kachhra wapas aur sthanik guide zaroori - yahi ecotourism hai: dekho, par bachao.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Jeev-vividhta kyun bachani chahiye?\" - teen tark apne shabdon me likho.",
+     ""
+    ],
+    [
+     "(1) Tark ek: khaana-langar - har jeev doosre par nirbhar hai; ek gayab hua to poora silsila hil jaata hai.",
+     ""
+    ],
+    [
+     "(2) Tark-do: dawa aur kheti - kaee dawaayein aur fasal ke keede-maar jadi-bootiyon se aate hain; unki jaanch ke liye jeev chahiye.",
+     ""
+    ],
+    [
+     "(3) Tark-teen: aapda-suraksha aur jalvayu - mangrove toofan rokte hain, jungle barish laate hain aur CO2 sokhte hain.",
+     ""
+    ],
+    [
+     "(4) Saath hi saanskritik kaaran: vanvasi samuday aur unki parampara jungle se judi hai - jungle bacha to unki pehchaan bachi.",
+     ""
+    ],
+    [
+     "(5) Jaanch: 2022 me duniya ke kai jeev sankat me hain; ek-ek pradhat (species) ka bachna poore tantra ka bachna hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: jeev-raksha ko sirf \"tiger bachana\" samajhna - tiger sabse upar hai, par usse neeche ke keede, paudhe aur machhli bhi utne hi zaroori hain. Vanvasiyon ko \"jungle ke dushman\" samajhna bilkul galat hai - wahi jungle ke sabse purane rakshak hain. Aur yeh maanna ki \"ek jeev kam hone se kuch nahi hota\" - langar me ek kadi tootne se poora silsila kamzor padta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: biome = jalvayu + jeev ka bada khetra; biodiversity = jeevon ki vibhinnata. Sundarban duniya ka sabse bada mangrove hai; biosphere reserve ke udaharan - Nilgiri, Sundarban, Nanda Devi. Forest Rights Act 2006 vanvasiyon ke adhikaar ki raksha karta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Biome kya hai?   (Uttar: Bada prakritik khetra jahan jalvayu aur jeev ek jaise hote hain (jaise desert, rainforest).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Duniya ka sabse bada mangrove jungle kaunsa hai?   (Uttar: Sundarban - West Bengal/Bangladesh me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mere kshetra ka biome chart",
+   "text": "Apne kshetra ka biome pehchano (moor, pahadi, shushk, tat ya mangrove). Chart par likho: mausam kaisa hai, do paudhe, do jaanvar, aur ek khatra (kataai, plastic, shikar). Ant me teen upay likho jo aap khud kar sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra.",
+    "Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).",
+    "Sundarban duniya ka sabse bada mangrove jungle hai - Royal Bengal Tiger yahan rehta hai.",
+    "Jeev vividhta (biodiversity): alag-alag prakritik parivesh me alag jeev - isliye sanrakshan zaroori.",
+    "Biosphere reserve: jeevon aur unke parivesh ka sanrakshit chetra - jaise Nilgiri, Sundarban, Nanda Devi.",
+    "Jungle me rahne wale log (vanvasi) jungle se khaana, dawa aur Rozgaar paate hain - unke adhikar zaroori hain.",
+    "Ecotourism: jungle dekho par bina nuksaan - kaachra na phenko, awaaz na karo, ped na todo.",
+    "Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Ruko aur socho",
+   "items": [
     {
-      "type": "lead",
-      "text": "Biomes aur jeev - prithvi ke bade parivesh!"
+     "q": "Khaali sthaan bharo: Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical ________, desert, grassland, tundra.",
+     "a": "rainforest"
     },
     {
-      "type": "boardfocus",
-      "title": "Board ki nazar me ye adhyay",
-      "unit": "Board paper: 80 marks theory (annual exam) + 20 internal",
-      "marks": "Paper ka dhancha: A - objective (1); B - short (2-3); C - long (5); D - map/source based",
-      "asked": "Is adhyay se prashn objective (MCQ), 2-3 ank ke chhote prashn aur 5 ank ke deergh uttar me aate hain - definition ke saath udaharan bhi likhna.",
-      "tip": "History me dates/timeline, Geography me map, Civics me article, Economics me definition-udaharan - sab ka apna tarika hai.",
-      "tag": "board-extra"
+     "q": "Table dekhkar batao: Tropical forest ka jeev kya hai?",
+     "a": "hathi, bandar"
     },
     {
-      "type": "p",
-      "text": "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra."
-    },
-    {
-      "type": "qbox",
-      "kind": "intext",
-      "title": "Ruko aur socho",
-      "items": [
-        {
-          "q": "Khaali sthaan bharo: Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical ________, desert, grassland, tundra.",
-          "a": "rainforest"
-        },
-        {
-          "q": "Table dekhkar batao: Tropical forest ka jeev kya hai?",
-          "a": "hathi, bandar"
-        },
-        {
-          "q": "Sahi ya galat batao: Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai.",
-          "a": "Sahi - ye baat paath me likhi hai."
-        }
-      ],
-      "tag": "intext-mined"
-    },
-    {
-      "type": "p",
-      "text": "Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban)."
-    },
-    {
-      "type": "p",
-      "text": "Sundarban duniya ka sabse bada mangrove jungle hai - Royal Bengal Tiger yahan rehta hai."
-    },
-    {
-      "type": "p",
-      "text": "Jeev vividhta (biodiversity): alag-alag prakritik parivesh me alag jeev - isliye sanrakshan zaroori."
-    },
-    {
-      "type": "qbox",
-      "kind": "intext",
-      "title": "Paath ke beech ke prashn",
-      "items": [
-        {
-          "q": "Khaali sthaan bharo: Bharat me ________: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).",
-          "a": "biome"
-        },
-        {
-          "q": "Sahi ya galat batao: Jungle me rahne wale log (vanvasi) jungle se khaana, dawa aur Rozgaar paate hain - unke adhikar zaroori hain.",
-          "a": "Sahi - ye baat paath me likhi hai."
-        }
-      ],
-      "tag": "intext-mined"
-    },
-    {
-      "type": "p",
-      "text": "Biosphere reserve: jeevon aur unke parivesh ka sanrakshit chetra - jaise Nilgiri, Sundarban, Nanda Devi."
-    },
-    {
-      "type": "p",
-      "text": "Jungle me rahne wale log (vanvasi) jungle se khaana, dawa aur Rozgaar paate hain - unke adhikar zaroori hain."
-    },
-    {
-      "type": "p",
-      "text": "Ecotourism: jungle dekho par bina nuksaan - kaachra na phenko, awaaz na karo, ped na todo."
-    },
-    {
-      "type": "p",
-      "text": "Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai."
-    },
-    {
-      "type": "table",
-      "head": [
-        "Biome",
-        "Jeev",
-        "Bharat me"
-      ],
-      "rows": [
-        [
-          "Tropical forest",
-          "hathi, bandar",
-          "Western Ghats"
-        ],
-        [
-          "Desert",
-          "oont, gainda",
-          "Thar"
-        ],
-        [
-          "Mangrove",
-          "magar, machhli",
-          "Sundarban"
-        ],
-        [
-          "Alpine",
-          "bharal, snow leopard",
-          "Himalaya"
-        ]
-      ],
-      "widths": [
-        150,
-        150,
-        173
-      ]
-    },
-    {
-      "type": "qbox",
-      "title": "Socho aur batao",
-      "items": [
-        "Biome kya hai?",
-        "Sundarban ki khaas baat likho.",
-        "Ecotourism ke 2 niyam likho."
-      ]
-    },
-    {
-      "type": "box",
-      "kind": "activity",
-      "title": "Biome chart",
-      "text": "Bharat ke 5 biome aur unke 3-3 jeev likho. Ek biome ka chitra banao."
-    },
-    {
-      "type": "keywords",
-      "title": "Naye shabd",
-      "items": [
-        "biome",
-        "biodiversity",
-        "biosphere reserve",
-        "vanvasi",
-        "ecotourism"
-      ]
-    },
-    {
-      "type": "exercise",
-      "title": "Abhyas",
-      "sections": [
-        {
-          "name": "A. Bahuvikalpiya prashn (1 ank)",
-          "type": "mcq",
-          "items": [
-            {
-              "q": "Sundarban kaisa jungle?",
-              "options": [
-                "mangrove",
-                "desert",
-                "grassland"
-              ],
-              "answer": 0
-            },
-            {
-              "q": "Biosphere reserve kya hai?",
-              "options": [
-                "sanrakshit chetra",
-                "bazaar",
-                "kila"
-              ],
-              "answer": 0
-            },
-            {
-              "q": "Forest Rights Act kab aaya?",
-              "options": [
-                "2006",
-                "1950",
-                "1991"
-              ],
-              "answer": 0
-            },
-            {
-              "q": "Tundra biome me?",
-              "options": [
-                "bahut thand",
-                "bahut garam",
-                "barish"
-              ],
-              "answer": 0
-            }
-          ]
-        },
-        {
-          "name": "B. Abhikathan aur kaaran (1 ank)",
-          "type": "ar",
-          "items": [
-            {
-              "q": "Abhikathan (A): Sundarban duniya ka sabse bada mangrove jungle hai - Royal Bengal Tiger yahan rehta hai.\nKaaran (R): Jeev vividhta (biodiversity): alag-alag prakritik parivesh me alag jeev - isliye sanrakshan zaroori.",
-              "a": "a - Paath kehta hai: Jeev vividhta (biodiversity): alag-alag prakritik parivesh me alag jeev - isliye sanrakshan zaroori.",
-              "options": [
-                "Dono sahi hain aur R, A ki sahi vyakhya hai",
-                "Dono sahi hain, par R, A ki vyakhya nahi hai",
-                "A sahi hai, R galat hai",
-                "A galat hai, R sahi hai"
-              ],
-              "answer": 0,
-              "type": "ar"
-            },
-            {
-              "q": "Abhikathan (A): Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra.\nKaaran (R): Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai.",
-              "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
-              "options": [
-                "Dono sahi hain aur R, A ki sahi vyakhya hai",
-                "Dono sahi hain, par R, A ki vyakhya nahi hai",
-                "A sahi hai, R galat hai",
-                "A galat hai, R sahi hai"
-              ],
-              "answer": 1,
-              "type": "ar"
-            },
-            {
-              "q": "Abhikathan (A): Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).\nKaaran (R): Sundarban duniya ka sabse bada mangrove jungle hai - Royal Bengal Tiger yahan rehta hai.",
-              "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
-              "options": [
-                "Dono sahi hain aur R, A ki sahi vyakhya hai",
-                "Dono sahi hain, par R, A ki vyakhya nahi hai",
-                "A sahi hai, R galat hai",
-                "A galat hai, R sahi hai"
-              ],
-              "answer": 1,
-              "type": "ar"
-            }
-          ]
-        },
-        {
-          "name": "D. Laghu uttariya (2 ank)",
-          "type": "short",
-          "items": [
-            {
-              "q": "Ecotourism kya hai?",
-              "a": "Bina nuksaan ke jungle dekhna."
-            },
-            {
-              "q": "Vanvasiyon ko jungle se kya milta hai?",
-              "a": "Khaana, dawa, lakdi, rozgaar."
-            }
-          ]
-        },
-        {
-          "name": "F. Deergh uttariya (5 ank)",
-          "type": "long",
-          "items": [
-            {
-              "q": "Bharat ke 5 biome likho aur ek-ek jeev batao.",
-              "a": "Apne shabdon me likho: Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra. Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban)."
-            },
-            {
-              "q": "Jungle bachane ke 5 tarike likho.",
-              "a": "Ped katai rok, aag se bachav, shikar band, jaagrukta, vanvasi adhikar."
-            }
-          ]
-        },
-        {
-          "name": "G. Strotaadharit (case-based) prashn (4 ank)",
-          "type": "case",
-          "items": [
-            {
-              "q": "Aadhaar paath: Life on Earth",
-              "passage": "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra. Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).",
-              "parts": [
-                {
-                  "q": "Passage me aaye \"biome\" shabd ka arth apne shabdon me likho.",
-                  "a": "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra."
-                },
-                {
-                  "q": "Passage / paath ke aadhaar par ek line me likho: Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai.",
-                  "a": "Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai."
-                },
-                {
-                  "q": "Table ke aadhaar par batao: Tropical forest ke liye kya diya gaya hai?",
-                  "a": "hathi, bandar"
-                },
-                {
-                  "q": "Is topic ka rozana jeevan me ek udaharan likho.",
-                  "a": "Paath ke udaharan dekho aur apna udaharan likho."
-                }
-              ],
-              "type": "case"
-            }
-          ]
-        },
-        {
-          "name": "H. Naksha kaam",
-          "type": "mapwork",
-          "items": [
-            {
-              "q": "Naksha kaam (Bharat): (i) do biodiversity hotspot ke naam aur unke raajya; (ii) Sundarbans ke mangrove jungle ka raajya; (iii) Bharat ka ek rashtriya udyan jahan ek-sing wala gainda (one-horned rhino) rehta hai.",
-              "a": "(i) Western Ghats (Kerala, Karnataka, Tamil Nadu, Maharashtra, Goa) aur Eastern Himalaya (Sikkim, West Bengal, Arunachal Pradesh) (ii) West Bengal (iii) Kaziranga, Assam",
-              "marks": 3,
-              "kind": "mapwork"
-            }
-          ],
-          "marks_each": 3,
-          "tag": "mapwork",
-          "total": 3
-        }
-      ],
-      "tag": "board-enriched"
-    },
-    {
-      "type": "box",
-      "kind": "remember",
-      "title": "Yaad rakho",
-      "text": "Jungle aur jeev ek doosre ke saathi - dono ko bachao."
+     "q": "Sahi ya galat batao: Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai.",
+     "a": "Sahi - ye baat paath me likhi hai."
     }
-  ]
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "qbox",
+   "kind": "intext",
+   "title": "Paath ke beech ke prashn",
+   "items": [
+    {
+     "q": "Khaali sthaan bharo: Bharat me ________: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).",
+     "a": "biome"
+    },
+    {
+     "q": "Sahi ya galat batao: Jungle me rahne wale log (vanvasi) jungle se khaana, dawa aur Rozgaar paate hain - unke adhikar zaroori hain.",
+     "a": "Sahi - ye baat paath me likhi hai."
+    }
+   ],
+   "tag": "intext-mined"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Biome",
+    "Jeev",
+    "Bharat me"
+   ],
+   "rows": [
+    [
+     "Tropical forest",
+     "hathi, bandar",
+     "Western Ghats"
+    ],
+    [
+     "Desert",
+     "oont, gainda",
+     "Thar"
+    ],
+    [
+     "Mangrove",
+     "magar, machhli",
+     "Sundarban"
+    ],
+    [
+     "Alpine",
+     "bharal, snow leopard",
+     "Himalaya"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Biome kya hai?",
+    "Sundarban ki khaas baat likho.",
+    "Ecotourism ke 2 niyam likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Biome chart",
+   "text": "Bharat ke 5 biome aur unke 3-3 jeev likho. Ek biome ka chitra banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biome",
+    "biodiversity",
+    "biosphere reserve",
+    "vanvasi",
+    "ecotourism"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Bahuvikalpiya prashn (1 ank)",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sundarban kaisa jungle?",
+       "options": [
+        "mangrove",
+        "desert",
+        "grassland"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Biosphere reserve kya hai?",
+       "options": [
+        "sanrakshit chetra",
+        "bazaar",
+        "kila"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Forest Rights Act kab aaya?",
+       "options": [
+        "2006",
+        "1950",
+        "1991"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tundra biome me?",
+       "options": [
+        "bahut thand",
+        "bahut garam",
+        "barish"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Abhikathan aur kaaran (1 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Sundarban duniya ka sabse bada mangrove jungle hai - Royal Bengal Tiger yahan rehta hai.\nKaaran (R): Jeev vividhta (biodiversity): alag-alag prakritik parivesh me alag jeev - isliye sanrakshan zaroori.",
+       "a": "a - Paath kehta hai: Jeev vividhta (biodiversity): alag-alag prakritik parivesh me alag jeev - isliye sanrakshan zaroori.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 0,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra.\nKaaran (R): Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai.",
+       "a": "b - Dono kathan sahi hain, par R, A ki vyakhya nahi karta - ye do alag baaton ke baare me hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      },
+      {
+       "q": "Abhikathan (A): Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).\nKaaran (R): Sundarban duniya ka sabse bada mangrove jungle hai - Royal Bengal Tiger yahan rehta hai.",
+       "a": "b - Dono sahi hain; R is chapter ke doosre hisse ki baat hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "answer": 1,
+       "type": "ar"
+      }
+     ]
+    },
+    {
+     "name": "D. Laghu uttariya (2 ank)",
+     "type": "short",
+     "items": [
+      {
+       "q": "Ecotourism kya hai?",
+       "a": "Bina nuksaan ke jungle dekhna."
+      },
+      {
+       "q": "Vanvasiyon ko jungle se kya milta hai?",
+       "a": "Khaana, dawa, lakdi, rozgaar."
+      }
+     ]
+    },
+    {
+     "name": "F. Deergh uttariya (5 ank)",
+     "type": "long",
+     "items": [
+      {
+       "q": "Bharat ke 5 biome likho aur ek-ek jeev batao.",
+       "a": "Apne shabdon me likho: Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra. Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban)."
+      },
+      {
+       "q": "Jungle bachane ke 5 tarike likho.",
+       "a": "Ped katai rok, aag se bachav, shikar band, jaagrukta, vanvasi adhikar."
+      }
+     ]
+    },
+    {
+     "name": "G. Strotaadharit (case-based) prashn (4 ank)",
+     "type": "case",
+     "items": [
+      {
+       "q": "Aadhaar paath: Life on Earth",
+       "passage": "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra. Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).",
+       "parts": [
+        {
+         "q": "Passage me aaye \"biome\" shabd ka arth apne shabdon me likho.",
+         "a": "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra."
+        },
+        {
+         "q": "Passage / paath ke aadhaar par ek line me likho: Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai.",
+         "a": "Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai."
+        },
+        {
+         "q": "Table ke aadhaar par batao: Tropical forest ke liye kya diya gaya hai?",
+         "a": "hathi, bandar"
+        },
+        {
+         "q": "Is topic ka rozana jeevan me ek udaharan likho.",
+         "a": "Paath ke udaharan dekho aur apna udaharan likho."
+        }
+       ],
+       "type": "case"
+      }
+     ]
+    },
+    {
+     "name": "H. Naksha kaam",
+     "type": "mapwork",
+     "items": [
+      {
+       "q": "Naksha kaam (Bharat): (i) do biodiversity hotspot ke naam aur unke raajya; (ii) Sundarbans ke mangrove jungle ka raajya; (iii) Bharat ka ek rashtriya udyan jahan ek-sing wala gainda (one-horned rhino) rehta hai.",
+       "a": "(i) Western Ghats (Kerala, Karnataka, Tamil Nadu, Maharashtra, Goa) aur Eastern Himalaya (Sikkim, West Bengal, Arunachal Pradesh) (ii) West Bengal (iii) Kaziranga, Assam",
+       "marks": 3,
+       "kind": "mapwork"
+      }
+     ],
+     "marks_each": 3,
+     "tag": "mapwork",
+     "total": 3
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Biome aur biodiversity me farak batao.",
+       "a": "Biome bada khetra (jalvayu + jeev); biodiversity jeevon ki vibhinnata."
+      },
+      {
+       "q": "Bharat ke teen biome likho.",
+       "a": "Tropical rainforest (moor), desert (shushk), mangrove (ya pahadi, tat, grassland)."
+      },
+      {
+       "q": "Sundarban ki teen khaas baatein likho.",
+       "a": "Sabse bada mangrove, Royal Bengal Tiger, toofan ki dhaal/mangrove ki jadein."
+      },
+      {
+       "q": "Biosphere reserve ke do naam likho.",
+       "a": "Nilgiri, Sundarban, Nanda Devi."
+      },
+      {
+       "q": "Van Adhikaar Kanoon (2006) kya karta hai?",
+       "a": "Vanvasiyon ke jungle aur zameen ke adhikaar ko maan-ta hai aur rakhta hai."
+      },
+      {
+       "q": "Ecotourism ke teen niyam likho.",
+       "a": "Kachhra wapas lao; awaaz/music nahi; jeevon ko pareshaan na karo; sthanik guide rakho."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Jungle jalvayu ke liye kaise madad karta hai?",
+       "a": "CO2 sokhta hai, barish laata hai, paani rokta hai aur mitti bachata hai."
+      },
+      {
+       "q": "Mangrove toofan ke samay kaise kaam aate hain?",
+       "a": "Jadein leherein todti hain aur zameen pakki rakhti hain - jaan-maal bachte hain."
+      },
+      {
+       "q": "Vanvasiyon ka gyaan dawa me kaise kaam aata hai?",
+       "a": "Jadi-bootiyon ki pahchaan aur unke gun ka gyaan unse hi milta hai - research ka aadhar."
+      },
+      {
+       "q": "Ek kaam likho jo aapke school ka \"green club\" kar sakta hai.",
+       "a": "Podhe lagana, kachhra alag karna, plastic-bandh abhiyan, bird-house banana."
+      }
+     ],
+     "deep": true
+    }
+   ],
+   "tag": "board-enriched"
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jungle aur jeev ek doosre ke saathi - dono ko bachao."
+  }
+ ],
+ "deep_points": [
+  "Biome ek bada parivesh hai jisme jalvayu aur jeev ek jaise hote hain - jaise tropical rainforest, desert, grassland, tundra.",
+  "Bharat me biome: moor (rainforest), pahadi, shushk (desert), tat (coastal), grassland aur mangrove (Sundarban).",
+  "Sundarban duniya ka sabse bada mangrove jungle hai - Royal Bengal Tiger yahan rehta hai.",
+  "Jeev vividhta (biodiversity): alag-alag prakritik parivesh me alag jeev - isliye sanrakshan zaroori.",
+  "Biosphere reserve: jeevon aur unke parivesh ka sanrakshit chetra - jaise Nilgiri, Sundarban, Nanda Devi.",
+  "Jungle me rahne wale log (vanvasi) jungle se khaana, dawa aur Rozgaar paate hain - unke adhikar zaroori hain.",
+  "Ecotourism: jungle dekho par bina nuksaan - kaachra na phenko, awaaz na karo, ped na todo.",
+  "Kanoon: Forest Rights Act, 2006 vanvasiyon ke adhikar ki raksha karta hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

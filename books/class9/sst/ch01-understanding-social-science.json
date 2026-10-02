@@ -24,6 +24,206 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Social science kya hai aur kyun padhta hai",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Social science insaan aur samaj ka vyavasthit adhyayan hai - yeh poochhta hai ki log kaise jeete hain, kyun milkar rehte hain, kaisa shasan chalata hai aur paisa kaise chalta hai. Iske chaar bade vishay hain: itihaas (history) - hum kahan se aaye aur kya badla; bhoogol (geography) - hum kahan hain aur prakriti ka asar kya hai; rajnitishastra (political science) - satta, kanoon aur nagrik ka rishta; aur arthashastra (economics) - simit sadhanon se zarooratein kaise poori hoti hain. Yeh chaaron alag nahi - jude hue hain: nadi ka badalna (bhoogol) kheti (arthashastra) aur gaon ke jeevan (samaj) ko badal deta hai, aur ek naya kanoon (rajniti) vyapar aur zameen ke rishte badal deta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay",
+    "Kya padhta hai",
+    "Bada sawaal"
+   ],
+   "rows": [
+    [
+     "Itihaas",
+     "Purane samay, srot, ghatnayein",
+     "Kya badla aur kyun?"
+    ],
+    [
+     "Bhoogol",
+     "Prithvi, jalvayu, sadhan",
+     "Kahan aur kaise rehte hain?"
+    ],
+    [
+     "Rajnitishastra",
+     "Sarkar, kanoon, adhikar",
+     "Kaun chalata hai aur kaise?"
+    ],
+    [
+     "Arthashastra",
+     "Paisa, bazaar, kaam",
+     "Zarooratein kaise poori hon?"
+    ],
+    [
+     "Samajshastra",
+     "Samuh, parampara, badlav",
+     "Log milkar kaise rehte hain?"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Srot (sources) aur tareeke",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Social science ka aadhar srot (sources) hai - bina sabut koi baat nahi maani jaati. Mukhya srot: abhilekh (inscriptions) aur shilalekh, sikke, purane granth aur hastlikhit, bhawan aur smarak, chitr-murtiyan, puratatva (archaeology) ki khudai, sarkari report aur aankde, akhbaar, aur logon ke anubhav (oral history/mulakat). Srot ke do prakar hote hain - prathmik (primary, usi samay ka ya usi vyakti ka) aur dvitiyak (secondary, baad me likha gaya - jaise aaj ki kitab). Adhyayan ke tareeke: sawaal poochhna, srot ki jaanch karna, tulna karna (do jagah ya do samay ki), aankdon ka vishleshan karna aur nateeja likhna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Srot ka prakar",
+    "Udaharan",
+    "Kya batata hai"
+   ],
+   "rows": [
+    [
+     "Abhilekh",
+     "Ashoka ka stambh-lekh",
+     "Rajya ka sandesh aur kanoon"
+    ],
+    [
+     "Sikka",
+     "Chandi-sone ke sikke",
+     "Rajya, vyapar aur arthik haal"
+    ],
+    [
+     "Granth",
+     "Arthashastra, Ramcharitmanas",
+     "Vichar, parampara, samay"
+    ],
+    [
+     "Puratatva",
+     "Harappa ki khudai",
+     "Ghar, nali, auzaar, bhojan"
+    ],
+    [
+     "Aankde",
+     "Janaganti, saakshar",
+     "Samaj ke badlav ka naap"
+    ],
+    [
+     "Mulakat",
+     "Buzurgon ka anubhav",
+     "Woh baatein jo kitabon me nahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Bharat me social science ki parampara",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me samaj ke baare me sochna bahut purana hai. Kautilya ka Arthashastra (lagbhag 300 BCE) rajya, kar, sainya aur kanoon par duniya ki pehli vyavasthit kitabon me se ek hai; Charak Samhita me swasthya aur samaj ki baat hai; Aryabhatta ne ganit aur khagol me badi khoj ki. Bahar se aaye vidwan - Al-Biruni (11vi sadi) aur Ibn Battuta (14vi sadi) - ne Bharat ka samaj, rahan-sahan aur vyapar likha. Isi tarah aaj ke samajik vaigyanik survey, interview aur aankdon se samaj samajhte hain. Social science padhne ka sabse bada faayda yahi hai ki hum andaze se nahi, sabut se baat karte hain aur ek achhe nagrik banate hain - jo vote deta hai, sawaal poochhta hai, kanoon maanta hai aur doosron ke adhikar ki izzat karta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek gaon me naya skill-centre kholne se pehle social science ke chaar vishay kaise madad karenge?",
+     ""
+    ],
+    [
+     "(1) Itihaas batayega - gaon ke log pehle kis kaam me lage the aur kya-kya badla.",
+     ""
+    ],
+    [
+     "(2) Bhoogol batayega - mausam, paani aur zameen dekh kar kaun sa hunar yahan chalega.",
+     ""
+    ],
+    [
+     "(3) Rajnitishastra batayega - gram panchayat, anumati aur yojnaon ka rasta kya hai.",
+     ""
+    ],
+    [
+     "(4) Arthashastra batayega - kitna kharcha, kitni aay, bazaar kahan hai.",
+     ""
+    ],
+    [
+     "(5) Chaaron jodne se naya centre sirf banta nahi, chal bhi sakta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: social science ko sirf ratne ka vishay samajhna. Har tathya ke saath \"sabut kya hai\" aur \"kitna sahi hai\" poochhna zaroori hai. Ein khabar ya ek kahaawat ko itihaas maan lena bhi galti hai - pehle srot, phir vishwas. Aur yeh maan lena ki chaar vishay alag-alag dibbon me band hain - asli jeevan me sab jude hote hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: social science = insaan + samaj ka adhyayan; iska hathiyaar sabut aur uska maksad samajhne ke saath behtar nagrik banna hai. Prathmik srot usi samay ka hota hai, dvitiyak baad me likha jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Social science ke chaar mukhya vishay kaun se hain?   (Uttar: Itihaas, bhoogol, rajnitishastra aur arthashastra.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Prathmik aur dvitiyak srot me farak?   (Uttar: Prathmik usi samay ka hota hai; dvitiyak baad me likha gaya.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera parivar, mera srot",
+   "text": "Apne ghar ke kisi buzurg ka interview lo - teen sawaal poochho: unke samay me school kaisa tha, khaana kaise pakta tha aur tyohaar kaise manate the? Ek page me likho aur neeche note karo ki yeh kaun sa srot hai - prathmik ya dvitiyak, aur kyun.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar.",
+    "Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai.",
+    "Ye chaaron jude hain - jaise badalti nadi (bhoogol) se kheti (arthashastra) aur gaon ka jeevan (samaj) badalta hai.",
+    "Social science ke moolya: vividhta, samanta, sabhi ke liye samman aur satat vikas.",
+    "Sources: purane granth, abhilekh (inscriptions), sikke, bhawan, murtiyan, mausam ka data, aur logon ke anubhav.",
+    "Tareeke: sawaal poochhna, srot (source) padhna, tulanatmak sochna, aur nateeja nikaalna.",
+    "Bharat me social science ki soch purani hai - Kautilya ka Arthashastra, Charak, Aryabhatta aur Al-Biruni."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +244,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar."
-  },
-  {
-   "type": "p",
-   "text": "Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai."
-  },
-  {
-   "type": "p",
-   "text": "Ye chaaron jude hain - jaise badalti nadi (bhoogol) se kheti (arthashastra) aur gaon ka jeevan (samaj) badalta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +258,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Social science ke moolya: vividhta, samanta, sabhi ke liye samman aur satat vikas."
-  },
-  {
-   "type": "p",
-   "text": "Sources: purane granth, abhilekh (inscriptions), sikke, bhawan, murtiyan, mausam ka data, aur logon ke anubhav."
-  },
-  {
-   "type": "p",
-   "text": "Tareeke: sawaal poochhna, srot (source) padhna, tulanatmak sochna, aur nateeja nikaalna."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me social science ki soch purani hai - Kautilya ka Arthashastra, Charak, Aryabhatta aur Al-Biruni."
   },
   {
    "type": "table",
@@ -292,6 +464,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Social science ki paribhasha likho.",
+       "a": "Insaan aur samaj ka vyavasthit adhyayan - srot aur sabut ke aadhar par."
+      },
+      {
+       "q": "Itihaas aur bhoogol me do farak likho.",
+       "a": "Itihaas samay aur ghatnaon ka adhyayan hai; bhoogol jagah, parivesh aur sadhanon ka."
+      },
+      {
+       "q": "Srot ke teen udaharan do.",
+       "a": "Abhilekh, sikke, purane granth (ya khudai, aankde, mulakat)."
+      },
+      {
+       "q": "Arthashastra kis baare me hai?",
+       "a": "Simit sadhanon se zarooratein poori karne ke tarikon ka adhyayan."
+      },
+      {
+       "q": "Social science padhne ka ek bada faayda batao.",
+       "a": "Sabut se sochna aur achha nagrik banna - sawaal poochhna, vote dena, adhikar maanna."
+      },
+      {
+       "q": "Kautilya ki kitab ka naam?",
+       "a": "Arthashastra - rajya, kar, kanoon aur sainya vyavastha par."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aapki class ke time-table se ek ghatna chuno jo do vishayon ko jodti hai.",
+       "a": "Khaana/paryavaran/vyapar jaisa koi udaharan - do vishayon ka mel likh kar dikhao."
+      },
+      {
+       "q": "Sochiye: ek naya park banane se pehle kaun sa vishay kya batayega?",
+       "a": "Bhoogol jagah, arthashastra kharcha, rajniti anumati, itihaas purana upyog."
+      },
+      {
+       "q": "Ek akhbaar ki khabar dhoondho aur likho ki uska srot kya ho sakta hai.",
+       "a": "Khabar ke aadhar me sarkari report, aankde ya mulakat."
+      },
+      {
+       "q": "Social science ka ek kaam likho jo poore samaj ke liye ho.",
+       "a": "Jaise janaganti - aankde se yojna aur school banane ka rasta."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -302,5 +528,16 @@
    "title": "Yaad rakho",
    "text": "Social science = insaan + samaj ka adhyayan."
   }
- ]
+ ],
+ "deep_points": [
+  "Social science insaan aur samaj ka adhyayan hai - itihaas, bhoogol, rajnitishastra aur arthashastra milkar.",
+  "Itihaas (history) batata hai hum kahan se aaye; bhoogol (geography) batata hai hum kahan hain; rajnitishastra (civics) batata hai kaise shasan hota hai; arthashastra (economics) batata hai kaam-dhandha kaise chalta hai.",
+  "Ye chaaron jude hain - jaise badalti nadi (bhoogol) se kheti (arthashastra) aur gaon ka jeevan (samaj) badalta hai.",
+  "Social science ke moolya: vividhta, samanta, sabhi ke liye samman aur satat vikas.",
+  "Sources: purane granth, abhilekh (inscriptions), sikke, bhawan, murtiyan, mausam ka data, aur logon ke anubhav.",
+  "Tareeke: sawaal poochhna, srot (source) padhna, tulanatmak sochna, aur nateeja nikaalna.",
+  "Bharat me social science ki soch purani hai - Kautilya ka Arthashastra, Charak, Aryabhatta aur Al-Biruni."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

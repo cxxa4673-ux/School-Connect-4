@@ -24,8 +24,233 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Chunav kya hai aur kitne tarah ke hote hain",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Chunav wo tarika hai jisse janta apne pratinidhi chunti hai."
+   "text": "Chunav (election) woh vyavastha hai jisme janta apne pratinidhi chunti hai - yeh loktantra ka sabse bada hathiyaar hai. Bharat me chunav kai star par hote hain: Lok Sabha (sansad), Vidhan Sabha (rajya), aur Panchayat-Nagar-palika (sthanik). Lok Sabha, Vidhan Sabha aur Panchayat ke chunav pratyakch (direct) hote hain - yani janta seedha vote deti hai. Rajya Sabha aur Rashtrapati ka chunav apratyakch hota hai - yani chune hue pratinidhi (vidhayak/MP) milkar chunte hain. Chunav ka asli maksad sirf jeetna nahi hota - chunav se sarkar badalti hai, aur log apna asantosh bina hinsa ke batate hain; isliye kaha jaata hai ki chunav loktantra ka \"shanti se badlav\" ka tarika hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chunav",
+    "Kaun chunta hai",
+    "Kaun chune jaate hain",
+    "Kya hote hain"
+   ],
+   "rows": [
+    [
+     "Lok Sabha",
+     "Sabhi matdata",
+     "Sansad (MP)",
+     "Pratyakch (direct)"
+    ],
+    [
+     "Vidhan Sabha",
+     "Rajya ke matdata",
+     "Vidhayak (MLA)",
+     "Pratyakch"
+    ],
+    [
+     "Panchayat",
+     "Gaon ke matdata",
+     "Sarpanch aur sadasya",
+     "Pratyakch"
+    ],
+    [
+     "Rajya Sabha",
+     "Vidhayak",
+     "Sansad (MP)",
+     "Apratyakch"
+    ],
+    [
+     "Rashtrapati",
+     "Chune hue pratinidhi",
+     "Rashtrapati",
+     "Apratyakch"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Nirvachan aayog aur chunav ke charan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me chunav ka sanchalan Nirvachan aayog (Election Commission) karta hai - mukhya nirvachan aayukt ke netritva me; yeh ek swatantra sanstha hai jo kisi party ke niche nahi chalti. Chunav ka pura rasta chaar-chhah charnon me chalta hai: (1) matdata suchi banana aur voter card dena; (2) naamnkan (nomination) aur symboll alot; (3) prachar aur rallies; (4) matdan (18 saal se upar sab), EVM aur VVPAT se voting, counting aur nateeja elaan. Chunav ki ghoshna hone ke saath hi aachar sanhita (model code of conduct) lagu ho jaati hai - sarkar naye bade kaam ya khazane se faayde ka elaan nahi kar sakti, taaki jeetne wale ko fair play mile.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ilaaka",
+    "Matdan ka tarika",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Nirwachan kshetra",
+     "Ek kshetra se ek pratinidhi",
+     "Delimitation se seema tay"
+    ],
+    [
+     "Matdan kendra",
+     "EVM se vote, VVPAT se jaanch",
+     "Gupt matdan (secret)"
+    ],
+    [
+     "Chunav ka saal",
+     "18 saal ki umar",
+     "NOTA ka vikalp"
+    ],
+    [
+     "Nirvachan aayog",
+     "Sanchalan aur nigrani",
+     "Aachar sanhita lagu"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Chunav ki chunautiyaan aur nagrik ka kaam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chunav ki bade challenge hain: paisa-shakti (mehnga prachar aur vote kharidna), jhuthe vaade (promises jo poore na ho sakein), jati-dharm ke naam par bhaajpa, aur galat suchna (fake news aur social media par jhuthi khabar). In sab par nigrani ka kaam sirf aayog ka nahi - nagrik, media aur vibhinn dalon ka bhi hai. Ek achhe nagrik ke liye: apna naam matdata suchi me check karo, theek se jaankari lo, khare umeedwaar ka kaam dekho, vote kho daalo, aur chune gaye pratinidhi se hisaab maango. Vote dena sirf haq nahi, zimmedari bhi hi hai - ek vote se sarkar, nayi niti aur poore desh ka bhavishya badal sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek gaon me 2000 matdata hain; 1200 ne vote daala, 700 ne candidate A ko aur 500 ne B ko. Chunav ka nateeja batao aur \"kya A jeeta\"?",
+     ""
+    ],
+    [
+     "(1) Kul matdata 2000, vote dala 1200 - matdan ka anupat = 1200/2000 = 60%.",
+     ""
+    ],
+    [
+     "(2) A ko 700 vote, B ko 500.",
+     ""
+    ],
+    [
+     "(3) Bahumat (majority) ka matlab aadhe se zyada - 1200/2 = 600; isliye A 600 se zyada pa kar jeeta.",
+     ""
+    ],
+    [
+     "(4) Nateeja: A 700 vote se vijayi, B 500 vote se haara.",
+     ""
+    ],
+    [
+     "(5) Jaanch: 700 + 500 = 1200 - koi vote wapas nahi hua; 800 log ne vote nahi dala, isliye lagta hai ki \"pura gaon A ke saath\" nahi kaha ja sakta - 40% matdata chup rahe.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek school me kal ki \"principal for a day\" ka chunav hai. Chunav ke paanch kadam likho aur ek nagrik-niti banao.",
+     ""
+    ],
+    [
+     "(1) Matdata suchi: sabhi classes ke bachche, ek vyakti ek vote.",
+     ""
+    ],
+    [
+     "(2) Naamnkan: do din, kharch ki seema tay (poster sirf recycled kagaz par).",
+     ""
+    ],
+    [
+     "(3) Prachar: ek din ka bhaashan aur sawaal-jawab, jhuthe vaade par ank katega.",
+     ""
+    ],
+    [
+     "(4) Matdan: gupt ballot aur apne-apne class me booth; counting do teacher ke saamne.",
+     ""
+    ],
+    [
+     "(5) Jawabdehi: chuna gaya bachcha mahine me ek baarta dega. Niti: jhuthe vaade, paisa ya haddi (influence) par rok - yahi aachar sanhita ka chhota roop hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"sirf vote dene wala din chunav hai\" samajhna - matdata suchi, nomination aur prachar bhi chunav ka hissa hain. Aachar sanhita ko sirf \"party wali baat\" samajhna bhi galti hai - yeh sarkari kaam par rok lagata hai. Aur sabse badi galti: yeh maanna ki ek vote se kuch nahi hota - bahut chunav bahut kam antar se harte hain, isliye har vote mayne rakhta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: pratyakch = janta khud vote kare (Lok Sabha, Vidhan Sabha, Panchayat); apratyakch = pratinidhi vote karein (Rajya Sabha, Rashtrapati). EVM = Electronic Voting Machine; VVPAT = vote parchi jo 7 second dikhti hai; NOTA = \"in me se koi nahi\" ka option."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Rajya Sabha ka chunav pratyakch hai ya apratyakch?   (Uttar: Apratyakch - vidhayak milkar chunte hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Aachar sanhita kab lagu hoti hai?   (Uttar: Chunav ki ghoshna hote hi - nateeja aane tak.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera matdata card banane ka plan",
+   "text": "Apne ghar ke ek bade vyakti ke saath matdata suchi check karne ka plan banao: kaun sa form (Form 6), kahan jama karna hai, aur online/offline kaun sa option aasan hai? Ek chhota \"voter guide\" banao jisme 5 point likho - suchi, jaankari, vote ka din, EVM/VVPAT aur NOTA.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chunav wo tarika hai jisse janta apne pratinidhi chunti hai.",
+    "Bharat me Lok Sabha, Vidhan Sabha aur Panchayat chunav hote hain; Rajya Sabha aur Rashtrapati ka chunav apratyakch hota hai.",
+    "Nirvachan aayog (Election Commission) chunav ka sanchalan karta hai - mukhya nirvachan aayukt ke netritva me.",
+    "Chunav ke charan: matdata suchi banana, naamankan (nomination), prachar, matdan, ginti aur elaan.",
+    "Matdan 18 saal se; EVM aur VVPAT use hoti hai; NOTA ka option bhi hai.",
+    "Aachar sanhita (model code of conduct) chunav ke elaan se lagu hoti hai.",
+    "Nirwachan kshetra (constituency) me matdata vote daalte hain; delimitation se seema tay hoti hai.",
+    "Chunav ki chunautiyaan: paisa-shakti, jhuthe vade, aur jati-dharm ka istemaal - in par nazar rakhna nagrik ka kaam hai."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +273,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Bharat me Lok Sabha, Vidhan Sabha aur Panchayat chunav hote hain; Rajya Sabha aur Rashtrapati ka chunav apratyakch hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Nirvachan aayog (Election Commission) chunav ka sanchalan karta hai - mukhya nirvachan aayukt ke netritva me."
-  },
-  {
-   "type": "p",
-   "text": "Chunav ke charan: matdata suchi banana, naamankan (nomination), prachar, matdan, ginti aur elaan."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -78,22 +291,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Matdan 18 saal se; EVM aur VVPAT use hoti hai; NOTA ka option bhi hai."
-  },
-  {
-   "type": "p",
-   "text": "Aachar sanhita (model code of conduct) chunav ke elaan se lagu hoti hai."
-  },
-  {
-   "type": "p",
-   "text": "Nirwachan kshetra (constituency) me matdata vote daalte hain; delimitation se seema tay hoti hai."
-  },
-  {
-   "type": "p",
-   "text": "Chunav ki chunautiyaan: paisa-shakti, jhuthe vade, aur jati-dharm ka istemaal - in par nazar rakhna nagrik ka kaam hai."
   },
   {
    "type": "table",
@@ -296,6 +493,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chunav kya hai?",
+       "a": "Woh tarika jisse janta apne pratinidhi chunti hai - loktantra ka mukhya hathiyaar."
+      },
+      {
+       "q": "Nirvachan aayog ka mukhya kaam kya hai?",
+       "a": "Chunav ka swatantra sanchalan, nigrani aur nateeja tay karna."
+      },
+      {
+       "q": "Chunav ke char charan likho.",
+       "a": "Matdata suchi, naamnkan, prachar, matdan aur ginti-elaan."
+      },
+      {
+       "q": "Matdan ki umar kitni hai? EVM aur VVPAT kya hai?",
+       "a": "18 saal; EVM machine se vote, VVPAT parchi se jaanch."
+      },
+      {
+       "q": "NOTA ka matlab?",
+       "a": "\"None of the above\" - inme se koi nahi."
+      },
+      {
+       "q": "Chunav ki do chunautiyaan likho.",
+       "a": "Paisa-shakti aur jhuthe vaade (ya jati-dharm ka istemal, fake news)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Nirwachan kshetra aur delimitation kya hai?",
+       "a": "Chunav ka ilaaka; delimitation se uski seema tay hoti hai."
+      },
+      {
+       "q": "Gupt matdan kyun zaroori hai?",
+       "a": "Taaki koi dar ya dabav ke bina apni marzi se vote de sake."
+      },
+      {
+       "q": "Ek vote ke mahatva par do line likho.",
+       "a": "Kam antar se jeet-haar hoti hai; ek vote sarkar aur niti badal sakta hai."
+      },
+      {
+       "q": "Pratyakch aur apratyakch chunav ka ek-ek udaharan.",
+       "a": "Pratyakch: Lok Sabha; apratyakch: Rashtrapati."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -306,5 +557,17 @@
    "title": "Yaad rakho",
    "text": "Vote kagaz nahi - badlav ka hathiyar hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Chunav wo tarika hai jisse janta apne pratinidhi chunti hai.",
+  "Bharat me Lok Sabha, Vidhan Sabha aur Panchayat chunav hote hain; Rajya Sabha aur Rashtrapati ka chunav apratyakch hota hai.",
+  "Nirvachan aayog (Election Commission) chunav ka sanchalan karta hai - mukhya nirvachan aayukt ke netritva me.",
+  "Chunav ke charan: matdata suchi banana, naamankan (nomination), prachar, matdan, ginti aur elaan.",
+  "Matdan 18 saal se; EVM aur VVPAT use hoti hai; NOTA ka option bhi hai.",
+  "Aachar sanhita (model code of conduct) chunav ke elaan se lagu hoti hai.",
+  "Nirwachan kshetra (constituency) me matdata vote daalte hain; delimitation se seema tay hoti hai.",
+  "Chunav ki chunautiyaan: paisa-shakti, jhuthe vade, aur jati-dharm ka istemaal - in par nazar rakhna nagrik ka kaam hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

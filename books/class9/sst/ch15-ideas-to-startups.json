@@ -24,8 +24,202 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Startup aur entrepreneur kya hai",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai."
+   "text": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai - subah chai ki tapri se le kar app wali cab tak, sab ek vichaar se shuru hote hain. Entrepreneur woh vyakti hai jo jokhim (risk) le kar naya kaam shuru karta hai - uske paas vichaar, mehnat aur hosla hota hai; kamyabi ki koi guarantee nahi hoti, isliye risk lena entrepreneur ki pehchaan hai. Ek startup ko kaam karne ke liye kaarak (resources) chahiye: vichaar (kya aur kyun), shram (kaun kaam karega), punji (paisa), kaushal (skill/takneek), bazaar ki jaankari (kise bechna hai) aur samay. Inme se koi ek kam ho to dhandha rukta hai - isliye pehle se soch-samajh kar plan (yojna) banani zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaarak",
+    "Kya chahiye",
+    "Kahan se milega"
+   ],
+   "rows": [
+    [
+     "Vichaar",
+     "Kya bechna, kiski zaroorat",
+     "Apni soch, logon ki shikayat"
+    ],
+    [
+     "Shram",
+     "Kaam karne wale log",
+     "Khud, partner, karigar"
+    ],
+    [
+     "Punji (paisa)",
+     "Shuruat aur chalane ka kharcha",
+     "Bachat, bank loan, niveshak"
+    ],
+    [
+     "Kaushal",
+     "Hunar/technical gyaan",
+     "Sikhna, training, saathi"
+    ],
+    [
+     "Bazaar",
+     "Gahak kaun, kahan",
+     "Survey, mohalla, online"
+    ],
+    [
+     "Samay",
+     "Kitne din/mahine",
+     "Plan aur mehnat"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Business plan aur sarkari madad",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Business plan ek kaagaz hai jisme saaf likha hota hai: kya bechna hai, kis bhag ka grahak hai, kitne daam par, kitna kharch hoga, paisa kahan se aayega, aur kitna labh (profit) banega; usme samay-rekha (timeline) aur jokhim (risk) ka bhi hisaab hota hai. Ek achha plan pehla sawaal \"kya log ise kharidenge\" ka jawab deta hai - isliye chhote paimane par pehle jaanch (survey/trial) karo. Bharat me startups ko sarkar madad deti hai: MSME (chhote udyog ke liye loan aur kagaz ka kaam aasan), \"Make in India\" (deshi utpadan ko badhava), \"Standup India\" (SC/ST aur mahila udyamiyon ko loan), aur MUDRA loan (chhota karobar). Digital India ne UPI, mobile aur internet se chhote vyapari ko bada bazaar diya - aaj gaon ka dukandaar bhi online order le sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Naye vichaar, purani takneek aur asafalta",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Naye vichaar purani takneek ko badal dete hain - isi ko creative destruction (rachnatmak vinash) kehte hain: app cab ne purane taxi-stand ka kaam badla, aur digital payment ne kagaz ke kaam ko kam kiya; purani dukaan band ho sakti hai, par naye kaam (driver, delivery) paida hote hain. Isliye badlav se darna nahi, seekhna chahiye. Startup me asafalta (fail hona) bhi seekhna hai - kaee bade udyami pehle do-teen baar fail hue, phir safal hue; asli galti asafalta se na seekhna hai. Udyam ka mool: kaam ki keemat samjhna, grahak ki izzat karna, saaf hisaab rakhna, aur haar ke baad phir khada hona - yahi resilience (sthairya) hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Riya apne mohalle me \"tiffin service\" shuru karna chahti hai. Chaar kaarak aur ek business plan ke bindu likho.",
+     ""
+    ],
+    [
+     "(1) Vichaar: ghar ka saaf khaana office/school ke logon ko - mohalle me kya kami hai, iska survey karo.",
+     ""
+    ],
+    [
+     "(2) Shram: Riya khud pakegi, ek saathi delivery karega; aage ek aur madad.",
+     ""
+    ],
+    [
+     "(3) Punji: shuruat me 20000 rupee - bartan, gas, dabbe, bijli; bachat se ya MUDRA/MSME loan se.",
+     ""
+    ],
+    [
+     "(4) Kaushal: khana pakana, safai, hisaab aur grahak se baat karna.",
+     ""
+    ],
+    [
+     "(5) Plan: ek tiffin 60 rupee, roz 25 tiffin = 1500 rupee din; kharcha 900, labh 600; ek mahine me 18000 ka labh - teen mahine baad delivery boy ka kharcha jodna. Isi plan se Riya jaanch kar sakti hai ki daam aur kharcha sahi hain ya nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Startup me asafalta bura nahi hai\" - do tark likho aur ek udaharan do.",
+     ""
+    ],
+    [
+     "(1) Tark ek: asafalta se pata chalta hai ki kya kaam nahi karta - isliye agla prayog behtar hota hai.",
+     ""
+    ],
+    [
+     "(2) Tark-do: jokhim lene wale log naukri ke badle naye kaam aur nayi naukri paida karte hain - asafalta ke baad bhi seekhne wale ko niveshak (investor) bharosa karte hain.",
+     ""
+    ],
+    [
+     "(3) Udaharan: kaee bade brandon ne pehle kuchh aur bech kar nuksaan uthaya, phir apna asli product dhoondha - jaise ek kavi/lekhak ki pehli kitab chali nahi, par doosri chali gayi.",
+     ""
+    ],
+    [
+     "(4) Isi tarah gaon me ek chhota udyog band hua, par usi parivar ne naya kaam shuru kiya.",
+     ""
+    ],
+    [
+     "(5) Jaanch: asli asafalta tab hoti hai jab hum apni galti se sawaal na poochhein - isliye \"fail fast, learn fast\" ka matlab hai jaldi seekho, jaldi sudharo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: startup ko \"sirf paisa\" ya \"sirf app\" samajhna - asli kaam grahak ki zaroorat dhoondhna hai. Business plan me kharch ko bhool jana aam galti hai: bijli, kiraya, delivery aur material sab jodo, warna labh galat niklega. Aur jokhim ko \"juaa\" samajhna galat hai - risk soch-samajh kar liya jaata hai, jaanch (survey/trial) aur backup ke saath."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: startup = naya dhandha + vichaar + risk; entrepreneur = jokhim lene wala. Kaarak: vichaar, shram, punji, kaushal, bazaar, samay. Sarkar ki madad - MSME, MUDRA, Standup India, Make in India, Digital India (UPI)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Entrepreneur aur naukri me farak batao.   (Uttar: Entrepreneur naya kaam shuru kar jokhim leta hai; naukri me tay tankhwah milti hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Business plan me kaun kaun se bindu hote hain?   (Uttar: Kya bechna, kisko, daam, kharcha, paisa kahan se, labh aur samay-rekha.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera chhota business plan",
+   "text": "Apne mohalle me ek chhote kaam ka plan banao - jaise cycle repair, paper bag, ya tiffin. Likho: vichaar, kaarak (kya-kya chahiye), ek din ka kharcha, ek din ki aay, aur labh. Ant me ek line likho - sabse bada jokhim kya hai aur uska backup kya hoga?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai.",
+    "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari.",
+    "Entrepreneur wo hota hai jo jokhim (risk) le kar naya kaam shuru karta hai.",
+    "Udaharan: Amul (sahakari), Infosys, Zomato, Ola, Paper Boat, Chai Point - aur gaon ke chhote startup.",
+    "Business plan: kya bechna, kisko, kitne daam par, kitna kharch, aur kitna labh.",
+    "Bharat me \"Make in India\", MSME aur Standup India startups ko madad dete hain.",
+    "Digital India ne UPI, mobile aur internet se chhote vyapariyon ko bazaar diya.",
+    "Creative destruction: purani takneek ki jagah nayi kareeb - jaise taxi ki jagah app cab.",
+    "Fail hona bhi seekhna hai - phir sudhaar kar aage badho."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +242,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari."
-  },
-  {
-   "type": "p",
-   "text": "Entrepreneur wo hota hai jo jokhim (risk) le kar naya kaam shuru karta hai."
-  },
-  {
-   "type": "p",
-   "text": "Udaharan: Amul (sahakari), Infosys, Zomato, Ola, Paper Boat, Chai Point - aur gaon ke chhote startup."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,26 +256,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Business plan: kya bechna, kisko, kitne daam par, kitna kharch, aur kitna labh."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me \"Make in India\", MSME aur Standup India startups ko madad dete hain."
-  },
-  {
-   "type": "p",
-   "text": "Digital India ne UPI, mobile aur internet se chhote vyapariyon ko bazaar diya."
-  },
-  {
-   "type": "p",
-   "text": "Creative destruction: purani takneek ki jagah nayi kareeb - jaise taxi ki jagah app cab."
-  },
-  {
-   "type": "p",
-   "text": "Fail hona bhi seekhna hai - phir sudhaar kar aage badho."
   },
   {
    "type": "table",
@@ -300,6 +462,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Startup kya hai?",
+       "a": "Naya dhandha jo naye vichaar par banta hai aur tez badhta hai."
+      },
+      {
+       "q": "Entrepreneur ke teen gun likho.",
+       "a": "Naya sochna, jokhim lena, mehnat aur sudhar karna."
+      },
+      {
+       "q": "Startup ke char kaarak likho.",
+       "a": "Vichaar, shram, punji (paisa), kaushal (ya bazaar, samay)."
+      },
+      {
+       "q": "Bharat ki do yojnaayein likho jo startup ko madad deti hain.",
+       "a": "MSME, MUDRA loan, Standup India, Make in India, Digital India (UPI)."
+      },
+      {
+       "q": "Creative destruction ka matlab?",
+       "a": "Nayi takneek purani ko badalti hai - naye kaam paida hote hain (app cab, digital pay)."
+      },
+      {
+       "q": "Asafalta se kya seekhna chahiye?",
+       "a": "Kya kaam nahi karta - usse sudhar kar phir prayog karna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "UPI ne chhote dukandaar ko kaise madad ki?",
+       "a": "Mobile se payment aasan - grahak badhe, cash ke jhanjhat kam, record saaf."
+      },
+      {
+       "q": "Ek startup ka ek udaharan likho aur uska vichaar batao.",
+       "a": "Jaise Amul (sahakari - doodh), Zomato (khana delivery), Ola (cab)."
+      },
+      {
+       "q": "Business plan me \"kisko bechna hai\" kyun zaroori hai?",
+       "a": "Grahar (customer) jaanne bina banaya maal beek nahi sakta - bazaar ki jaanch zaroori."
+      },
+      {
+       "q": "Ek line likho jisme naye kaam se purane kaam par asar dikhe.",
+       "a": "Jaise digital payment ne kagaz ke raseed ka kaam kam kiya par naye app-support jobs bane."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -310,5 +526,18 @@
    "title": "Yaad rakho",
    "text": "Vichaar chhota ho ya bada - mehnat se hi bada hota hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai.",
+  "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari.",
+  "Entrepreneur wo hota hai jo jokhim (risk) le kar naya kaam shuru karta hai.",
+  "Udaharan: Amul (sahakari), Infosys, Zomato, Ola, Paper Boat, Chai Point - aur gaon ke chhote startup.",
+  "Business plan: kya bechna, kisko, kitne daam par, kitna kharch, aur kitna labh.",
+  "Bharat me \"Make in India\", MSME aur Standup India startups ko madad dete hain.",
+  "Digital India ne UPI, mobile aur internet se chhote vyapariyon ko bazaar diya.",
+  "Creative destruction: purani takneek ki jagah nayi kareeb - jaise taxi ki jagah app cab.",
+  "Fail hona bhi seekhna hai - phir sudhaar kar aage badho."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

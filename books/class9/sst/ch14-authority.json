@@ -24,8 +24,222 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Satta aur adhikar ka matlab",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Authority (adhikar/satta) ka matlab: kisi vyakti ya sanstha ka niyam banane aur lagu karne ka adhikar."
+   "text": "Authority (satta/adhikar) ka matlab hai: kisi vyakti ya sanstha ko niyam banane, lagu karne aur faisla karne ka adhikar. Sirf \"taakat\" aur \"satta\" me farak hai - taakat dar ya zabardasti se kaam karati hai, par satta (authority) tab hoti hai jab log use swikar karte hain; isliye authority ke saath \"vaidhata\" (legitimacy) hoti hai. Authority ke teen prakar: paramparik (traditional) - raja ya mukhiya ka pad purani parampara se; kanooni-vaidhanik (legal-rational) - samvidhan aur kanoon se; aur charismatika (charismatic) - vyakti ke gun, veerta ya prerna se. In teenon ke mel se kisi bhi rajya ya sanstha ki satta chalti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Aadhar",
+    "Udaharan",
+    "Bharat me"
+   ],
+   "rows": [
+    [
+     "Paramparik",
+     "Purani parampara aur rishta",
+     "Raja, gaon ka mukhiya",
+     "Kuchh sthanik pad"
+    ],
+    [
+     "Kanooni",
+     "Samvidhan aur kanoon",
+     "Nirvachit sarkar",
+     "Sansad, nyaypalika"
+    ],
+    [
+     "Charismatika",
+     "Vyakti ke gun aur prerna",
+     "Gandhi, Ambedkar",
+     "Samajik neta, kalaakar"
+    ],
+    [
+     "Vaidhata",
+     "Janta ka aadhar aur manna",
+     "Swikriti",
+     "Free-fair chunav"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Vyavastha ke srot aur Kautilya-Shukra",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki parampara me satta par gehri soch milti hai. Kautilya ka Arthashastra kehta hai ki satta \"dand\" (dand/kanoon ka bhay) aur \"dharm\" (naitikta) dono par tikni chahiye - sirf dand se rajya zulm ban jaata hai aur sirf dharm se kamzor. Shukranitisara satta ka maksad batata hai - praja ka kalyan, naitik shasan, aur raja ke kartavy. Aaj Bharat me samvidhan satta ka sabse bada srot hai - jahan se aayi (aay) aati hai: \"Hum Bharat ke log...\" - yani satta janta se upar se neeche aati hai, neeche se upar nahi. Isliye kanoon, samvidhan aur mool adhikaar satta ke upar khade hain - koi bhi bada pad kanoon se upar nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Srot",
+    "Kya kehta hai"
+   ],
+   "rows": [
+    [
+     "Arthashastra (Kautilya)",
+     "Dand + dharm - kanoon aur naitikta saath chalein"
+    ],
+    [
+     "Shukranitisara",
+     "Rajya ka maksad praja ka kalyan aur naitik shasan"
+    ],
+    [
+     "Samvidhan (Bharat)",
+     "Janta satta ka srot - mool adhikaar sabse upar"
+    ],
+    [
+     "Loktantrik soch",
+     "Jawabdehi, paratantra (checks), aur vaidhata"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Satta ke teen ang aur jawabdehi",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me satta ke teen ang hain: vidhayika (kanoon banana), karyapalika (kanoon lagu karna aur sarkar chalana) aur nyaypalika (kanoon ka matlab aur insaaf). Teenon ek doosre par nazar rakhte hain - ise niyantran aur santulan (checks and balances) kehte hain; jaise nyaypalika kanoon ko kharij kar sakti hai, vidhayika sarkar se sawaal poochh sakti hai, aur sarkar babuon ke through kaam karati hai. Sahi satta ke liye teen shart: (1) janta ka vishwas aur samarthan, (2) kanoon ke andar kaam, aur (3) jawabdehi - apne faislon ka hisaab dena. Jo satta sirf dar par tiki ho woh tik nahi sakti - itihas me zulm wali sattayen gir gayi hain; jo janta ke vishwas se bandhi woh tik-ti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek school ke headmaster ko \"satta\" kahan se milti hai? Teen srot likho aur ek jawabdehi batao.",
+     ""
+    ],
+    [
+     "(1) Kanooni srot: school ka niyam, shiksha board aur sarkar ke kanoon - headmaster ka pad kanoon se bana hai.",
+     ""
+    ],
+    [
+     "(2) Paramparik srot: school ki purani reet - morning assembly, safai, anushasan ke niyam.",
+     ""
+    ],
+    [
+     "(3) Charismatika srot: headmaster ke apne gun - mehnat, insaaf aur bachchon ka pyar.",
+     ""
+    ],
+    [
+     "(4) Jawabdehi: school menejment, parents-teacher meeting aur sarkari nirikshan ke saamne report - \"kya faisla sahi laga, kyun?\".",
+     ""
+    ],
+    [
+     "(5) Jaanch: teenon srot milkar headmaster ko satta dete hain; inme se koi ek kam ho to kaam nahi chalta.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Satta ke saath zimmedari kyun zaroori hai?\" - do tark likho aur ek udaharan do.",
+     ""
+    ],
+    [
+     "(1) Tark ek: satta janta se milti hai, isliye janta ke bhale aur adhikaar ke liye use hona chahiye - warna satta swayam-seva (self-service) ban jaati hai.",
+     ""
+    ],
+    [
+     "(2) Tark-do: zimmedari aur jawabdehi ke bina koi galti sudhar nahi sakti; log sawaal nahi kar sakte to satta nirankar (arrogant) ho jaati hai.",
+     ""
+    ],
+    [
+     "(3) Udaharan: shasan aur sadan me prashn-kal (question hour), RTI, aur nirvachan - log sarkar se hisaab maang sakte hain.",
+     ""
+    ],
+    [
+     "(4) Isi tarah media, nyaypalika aur panchayat - teenon jawabdehi ke hathiyaar hain.",
+     ""
+    ],
+    [
+     "(5) Jaanch: Arthashastra ke \"dand\" ke saath Shukra ki \"pravritti (naitikta)\" zaroori hai - tabhi satta praja ka kalyan karti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: satta (authority) ko \"taakat\" (power) samajh lena. Koi bhi vyakti zabardasti se bhi kuchh karwa sakta hai, par bina janta ke swikriti ke woh authority nahi hoti. Teesra: charismatika satta ko paramparik ya kanooni samajhna - Gandhi ji charismatika neta the, unhone koi pad se satta nahi li. Aur yeh samajhna ki raja ki satta sab kuchh hai - Kautilya ne bhi dharm aur nyaya ko satta ke upar mana hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: authority = satta + janta ka swikriti (vaidhata). Teen prakar - paramparik, kanooni, charismatika. Teen ang - vidhayika, karyapalika, nyaypalika; aur inke beech checks and balances."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Authority ke teen prakar likho.   (Uttar: Paramparik (raja), kanooni (samvidhan) aur charismatika (vyakti ke gun).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat me satta ka srot kya hai?   (Uttar: Samvidhan - aur uske mool me \"Hum Bharat ke log\" yani janta.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apni satta ka naksha",
+   "text": "Apne ghar ya school me satta ka naksha banao: kaun kya faisla karta hai? Usme teen cheezein likho - kanooni (niyam), paramparik (purani reet), aur charismatika (vyakti ke gun wala). Ant me do line likho: kis faisle me saarthan sawaal kiya ja sakta hai aur kaise?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Authority (adhikar/satta) ka matlab: kisi vyakti ya sanstha ka niyam banane aur lagu karne ka adhikar.",
+    "Authority ke prakar: paramparik (raja), kanooni (samvidhan se), aur charismatika (vyakti ke gun se).",
+    "Kautilya ke Arthashastra me \"danda\" (dand/dharm) aur \"nyaya\" par satta ka aadhar bataya gaya.",
+    "Shukranitisara me naitik (ethical) shasan aur praja ke kalyan ki baat hai.",
+    "Bharat me samvidhan hi sabse bada adhikar ka srot hai - janta se satta aati hai.",
+    "Satta ke saath zimmedari, jawabdehi aur paratantra (checks and balances) chahiye.",
+    "Bharat me teen ang: vidhayika (kanoon), karyapalika (lagu), nyaypalika (insaaf) - ek doosre par nazar.",
+    "Sahi authority wahi hai jo janta ke vishwas se bane aur kanoon ke andar kaam kare."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +262,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Authority ke prakar: paramparik (raja), kanooni (samvidhan se), aur charismatika (vyakti ke gun se)."
-  },
-  {
-   "type": "p",
-   "text": "Kautilya ke Arthashastra me \"danda\" (dand/dharm) aur \"nyaya\" par satta ka aadhar bataya gaya."
-  },
-  {
-   "type": "p",
-   "text": "Shukranitisara me naitik (ethical) shasan aur praja ke kalyan ki baat hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +276,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bharat me samvidhan hi sabse bada adhikar ka srot hai - janta se satta aati hai."
-  },
-  {
-   "type": "p",
-   "text": "Satta ke saath zimmedari, jawabdehi aur paratantra (checks and balances) chahiye."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me teen ang: vidhayika (kanoon), karyapalika (lagu), nyaypalika (insaaf) - ek doosre par nazar."
-  },
-  {
-   "type": "p",
-   "text": "Sahi authority wahi hai jo janta ke vishwas se bane aur kanoon ke andar kaam kare."
   },
   {
    "type": "table",
@@ -290,6 +476,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Authority ki paribhasha likho.",
+       "a": "Kisi vyakti ya sanstha ka niyam banane, lagu karne aur faisla karne ka adhikar."
+      },
+      {
+       "q": "Authority aur taakat me farak batao.",
+       "a": "Taakat zabardasti par; authority janta ke swikriti (vaidhata) par tiki hoti hai."
+      },
+      {
+       "q": "Kautilya ne satta ke baare me kya kaha?",
+       "a": "Dand (kanoon) aur dharm (naitikta) dono par rajya tike; dono zaroori."
+      },
+      {
+       "q": "Shukranitisara ka mool vichaar kya hai?",
+       "a": "Rajya ka maksad praja ka kalyan aur naitik shasan."
+      },
+      {
+       "q": "Bharat me satta ke teen ang likho.",
+       "a": "Vidhayika, karyapalika, nyaypalika - checks and balances ke saath."
+      },
+      {
+       "q": "Sahi satta ke teen purv (sharten) likho.",
+       "a": "Janta ka vishwas, kanoon ke andar, aur jawabdehi (hisaab dena)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Checks and balances ka matlab kya hai?",
+       "a": "Teen ang ek doosre par nazar rakh kar satta ko seema me rakhte hain."
+      },
+      {
+       "q": "Ek kanooni aur ek paramparik satta ka udaharan do.",
+       "a": "Kanooni: chuni sarkar; paramparik: gaon ka mukhiya/raja."
+      },
+      {
+       "q": "RTI kya hai aur kis kaam aati hai?",
+       "a": "Right to Information - sarkar se jaankari maangne ka adhikar, jawabdehi ka hathiyaar."
+      },
+      {
+       "q": "Charismatika satta kab kamzor hoti hai?",
+       "a": "Jab uska charishma khatam ho - tab kanooni ya paramparik aadhar ke bina tik nahi paati."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -300,5 +540,17 @@
    "title": "Yaad rakho",
    "text": "Sahi satta kanoon aur janta ke vishwas par tike."
   }
- ]
+ ],
+ "deep_points": [
+  "Authority (adhikar/satta) ka matlab: kisi vyakti ya sanstha ka niyam banane aur lagu karne ka adhikar.",
+  "Authority ke prakar: paramparik (raja), kanooni (samvidhan se), aur charismatika (vyakti ke gun se).",
+  "Kautilya ke Arthashastra me \"danda\" (dand/dharm) aur \"nyaya\" par satta ka aadhar bataya gaya.",
+  "Shukranitisara me naitik (ethical) shasan aur praja ke kalyan ki baat hai.",
+  "Bharat me samvidhan hi sabse bada adhikar ka srot hai - janta se satta aati hai.",
+  "Satta ke saath zimmedari, jawabdehi aur paratantra (checks and balances) chahiye.",
+  "Bharat me teen ang: vidhayika (kanoon), karyapalika (lagu), nyaypalika (insaaf) - ek doosre par nazar.",
+  "Sahi authority wahi hai jo janta ke vishwas se bane aur kanoon ke andar kaam kare."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }
