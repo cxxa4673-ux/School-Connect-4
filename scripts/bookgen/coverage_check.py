@@ -42,7 +42,8 @@ def book_titles(book_dir):
     out = []
     for p in man.get('chapters', []):
         try:
-            ch = json.load(open(p, encoding='utf-8'))
+            # Repo-relative manifest paths resolve against ROOT, not cwd.
+            ch = json.load(open(p if os.path.isabs(p) else os.path.join(ROOT, p), encoding='utf-8'))
         except Exception:
             continue
         out.append(ch.get('chapterTitle', ''))

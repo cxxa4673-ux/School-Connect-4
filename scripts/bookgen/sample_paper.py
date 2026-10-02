@@ -179,18 +179,24 @@ def build_revision(chapters):
 
 def write_into(man_path, chapters_meta, apply_=True):
     d = os.path.dirname(man_path)
-    chapters = [json.load(open(p, encoding='utf-8')) for p in chapters_meta]
+    # Manifest paths are repo-relative — resolve them against ROOT rather than
+    # the caller's cwd (older manifests carry machine-absolute paths; both work).
+    chapters = [json.load(open(p if os.path.isabs(p) else os.path.join(ROOT, p), encoding='utf-8'))
+                for p in chapters_meta]
     paper, total = build_paper(man_path, chapters)
     rev = build_revision(chapters)
     if apply_:
         json.dump(paper, open(os.path.join(d, PAPER_FILE), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         json.dump(rev, open(os.path.join(d, REV_FILE), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         man = json.load(open(man_path, encoding='utf-8'))
-        have = set(man.get('chapters', []))
+        have = {os.path.normpath(os.path.relpath(p, ROOT)) if os.path.isabs(p) else os.path.normpath(p)
+                for p in man.get('chapters', [])}
         for f in (PAPER_FILE, REV_FILE):
-            p = os.path.join(d, f)
-            if p not in have:
-                man.setdefault('chapters', []).append(p)
+            # Append repo-relative: an absolute path here broke every consumer
+            # the moment the repo was cloned anywhere else.
+            rel = os.path.normpath(os.path.relpath(os.path.join(d, f), ROOT))
+            if rel not in have:
+                man.setdefault('chapters', []).append(rel)
         json.dump(man, open(man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return total
 

@@ -9,19 +9,19 @@
   "edition": "First edition"
  },
  "chapters": [
-  "/home/user/School-Connect-4/books/class8/hindi/ch01-swadesh.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch02-do-gauraiya.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch03-ek-aashirwad.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch04-haridwar.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch05-kabir-ke-dohe.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch06-tokri-bhar-mitti.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch07-mat-baandho.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch08-naye-mehman.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch09-aadmi-ka-anupat.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch10-tarun-ke-swapna.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch11-vyakaran.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch12-muhavare-lokoktiyan.json",
-  "/home/user/School-Connect-4/books/class8/hindi/ch13-rachna-pathan-abhyas.json"
+  "books/class8/hindi/ch01-swadesh.json",
+  "books/class8/hindi/ch02-do-gauraiya.json",
+  "books/class8/hindi/ch03-ek-aashirwad.json",
+  "books/class8/hindi/ch04-haridwar.json",
+  "books/class8/hindi/ch05-kabir-ke-dohe.json",
+  "books/class8/hindi/ch06-tokri-bhar-mitti.json",
+  "books/class8/hindi/ch07-mat-baandho.json",
+  "books/class8/hindi/ch08-naye-mehman.json",
+  "books/class8/hindi/ch09-aadmi-ka-anupat.json",
+  "books/class8/hindi/ch10-tarun-ke-swapna.json",
+  "books/class8/hindi/ch11-vyakaran.json",
+  "books/class8/hindi/ch12-muhavare-lokoktiyan.json",
+  "books/class8/hindi/ch13-rachna-pathan-abhyas.json"
  ],
  "coverArt": "books/assets/hindi-middle-cover.jpg",
  "howToUse": "Paath padho, shabd-arth likho, phir vyakaran aur rachna ke abhyas karo. Poora uttar apne shabdon me likho."

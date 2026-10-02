@@ -9,14 +9,14 @@
   "edition": "First edition"
  },
  "chapters": [
-  "/home/user/School-Connect-4/books/class7/sst/ch01-story-of-indian-farming.json",
-  "/home/user/School-Connect-4/books/class7/sst/ch02-india-and-her-neighbours.json",
-  "/home/user/School-Connect-4/books/class7/sst/ch03-empires-kingdoms.json",
-  "/home/user/School-Connect-4/books/class7/sst/ch04-turning-tides.json",
-  "/home/user/School-Connect-4/books/class7/sst/ch05-india-a-home-to-many.json",
-  "/home/user/School-Connect-4/books/class7/sst/ch06-state-government-and-you.json",
-  "/home/user/School-Connect-4/books/class7/sst/ch07-infrastructure.json",
-  "/home/user/School-Connect-4/books/class7/sst/ch08-banks-and-finance.json"
+  "books/class7/sst/ch01-story-of-indian-farming.json",
+  "books/class7/sst/ch02-india-and-her-neighbours.json",
+  "books/class7/sst/ch03-empires-kingdoms.json",
+  "books/class7/sst/ch04-turning-tides.json",
+  "books/class7/sst/ch05-india-a-home-to-many.json",
+  "books/class7/sst/ch06-state-government-and-you.json",
+  "books/class7/sst/ch07-infrastructure.json",
+  "books/class7/sst/ch08-banks-and-finance.json"
  ],
  "coverArt": "books/assets/class10-science-ch01-cover.jpg",
  "howToUse": "Har chapter padho, phir \"Socho aur batao\" muh se karo, phir naksha/activity karo. Nakshe aur timeline khud banana samajh ko pakka karta hai. Answer key chapter ke ant me hai."

@@ -9,19 +9,19 @@
   "edition": "First edition"
  },
  "chapters": [
-  "/home/user/School-Connect-4/books/class6/hindi/ch01-matribhumi.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch02-gol.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch03-pehli-boond.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch04-haar-ki-jeet.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch05-rahim-ke-dohe.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch06-meri-maa.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch07-jalate-chalo.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch08-sattriya-bihu.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch09-maiya-main-nahin.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch10-pariksha.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch11-ped-ki-baat.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch12-pathan-samagri-1.json",
-  "/home/user/School-Connect-4/books/class6/hindi/ch13-aao-bachcho.json"
+  "books/class6/hindi/ch01-matribhumi.json",
+  "books/class6/hindi/ch02-gol.json",
+  "books/class6/hindi/ch03-pehli-boond.json",
+  "books/class6/hindi/ch04-haar-ki-jeet.json",
+  "books/class6/hindi/ch05-rahim-ke-dohe.json",
+  "books/class6/hindi/ch06-meri-maa.json",
+  "books/class6/hindi/ch07-jalate-chalo.json",
+  "books/class6/hindi/ch08-sattriya-bihu.json",
+  "books/class6/hindi/ch09-maiya-main-nahin.json",
+  "books/class6/hindi/ch10-pariksha.json",
+  "books/class6/hindi/ch11-ped-ki-baat.json",
+  "books/class6/hindi/ch12-pathan-samagri-1.json",
+  "books/class6/hindi/ch13-aao-bachcho.json"
  ],
  "coverArt": "books/assets/hindi-middle-cover.jpg",
  "howToUse": "Paath padho, kathin shabd ka arth likho, phir uttar apne shabdon me likho. Kavita ko bhaav ke saath padho."

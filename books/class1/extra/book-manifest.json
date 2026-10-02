@@ -9,10 +9,10 @@
   "edition": "First edition"
  },
  "chapters": [
-  "/home/user/School-Connect-4/books/class1/extra/ch01-my-world-gk.json",
-  "/home/user/School-Connect-4/books/class1/extra/ch02-drawing-colouring.json",
-  "/home/user/School-Connect-4/books/class1/extra/ch03-rhymes-story-time.json",
-  "/home/user/School-Connect-4/books/class1/extra/ch04-computer-first-step.json"
+  "books/class1/extra/ch01-my-world-gk.json",
+  "books/class1/extra/ch02-drawing-colouring.json",
+  "books/class1/extra/ch03-rhymes-story-time.json",
+  "books/class1/extra/ch04-computer-first-step.json"
  ],
  "coverArt": "books/assets/class1-english-playing.jpg",
  "howToUse": "Ye kitab mazedaar hai - isliye gaao, banao aur dikhao. Har chapter me pehle padho/gaao, phir \"Karo aur seekho\" (activity), phir Abhyas likho."

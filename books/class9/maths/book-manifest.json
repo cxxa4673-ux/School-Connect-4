@@ -9,19 +9,19 @@
   "edition": "First edition"
  },
  "chapters": [
-  "/home/user/School-Connect-4/books/class9/maths/ch01-coordinates.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch02-linear-polynomials.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch03-world-of-numbers.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch04-algebraic-identities.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch05-up-down-round.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch06-perimeter-area.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch07-intro-probability.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch08-sequences.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch09-quadrilaterals.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch10-circles.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch11-heron-surface-volume.json",
-  "/home/user/School-Connect-4/books/class9/maths/ch12-statistics.json",
-  "/home/user/School-Connect-4/books/class9/maths/bx99-board-exam-special.json"
+  "books/class9/maths/ch01-coordinates.json",
+  "books/class9/maths/ch02-linear-polynomials.json",
+  "books/class9/maths/ch03-world-of-numbers.json",
+  "books/class9/maths/ch04-algebraic-identities.json",
+  "books/class9/maths/ch05-up-down-round.json",
+  "books/class9/maths/ch06-perimeter-area.json",
+  "books/class9/maths/ch07-intro-probability.json",
+  "books/class9/maths/ch08-sequences.json",
+  "books/class9/maths/ch09-quadrilaterals.json",
+  "books/class9/maths/ch10-circles.json",
+  "books/class9/maths/ch11-heron-surface-volume.json",
+  "books/class9/maths/ch12-statistics.json",
+  "books/class9/maths/bx99-board-exam-special.json"
  ],
  "coverArt": "books/assets/senior-maths-board.jpg",
  "howToUse": "Har chapter me concept padho, solved example dobara karo, phir Abhyas likho. Formula ka chhota register banao - exam se pehle wahin se revise karo. Answer key chapter ke ant me hai."

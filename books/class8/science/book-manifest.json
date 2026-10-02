@@ -9,19 +9,19 @@
   "edition": "First edition"
  },
  "chapters": [
-  "/home/user/School-Connect-4/books/class8/science/ch01-investigative-science.json",
-  "/home/user/School-Connect-4/books/class8/science/ch02-invisible-living-world.json",
-  "/home/user/School-Connect-4/books/class8/science/ch03-health.json",
-  "/home/user/School-Connect-4/books/class8/science/ch04-electricity-effects.json",
-  "/home/user/School-Connect-4/books/class8/science/ch05-exploring-forces.json",
-  "/home/user/School-Connect-4/books/class8/science/ch06-pressure-winds-storms.json",
-  "/home/user/School-Connect-4/books/class8/science/ch07-particulate-nature.json",
-  "/home/user/School-Connect-4/books/class8/science/ch08-elements-compounds-mixtures.json",
-  "/home/user/School-Connect-4/books/class8/science/ch09-solutions.json",
-  "/home/user/School-Connect-4/books/class8/science/ch10-light-mirrors-lenses.json",
-  "/home/user/School-Connect-4/books/class8/science/ch11-keeping-time.json",
-  "/home/user/School-Connect-4/books/class8/science/ch12-nature-harmony.json",
-  "/home/user/School-Connect-4/books/class8/science/ch13-our-home-earth.json"
+  "books/class8/science/ch01-investigative-science.json",
+  "books/class8/science/ch02-invisible-living-world.json",
+  "books/class8/science/ch03-health.json",
+  "books/class8/science/ch04-electricity-effects.json",
+  "books/class8/science/ch05-exploring-forces.json",
+  "books/class8/science/ch06-pressure-winds-storms.json",
+  "books/class8/science/ch07-particulate-nature.json",
+  "books/class8/science/ch08-elements-compounds-mixtures.json",
+  "books/class8/science/ch09-solutions.json",
+  "books/class8/science/ch10-light-mirrors-lenses.json",
+  "books/class8/science/ch11-keeping-time.json",
+  "books/class8/science/ch12-nature-harmony.json",
+  "books/class8/science/ch13-our-home-earth.json"
  ],
  "coverArt": "books/assets/middle-science-lab.jpg",
  "howToUse": "Har chapter me pehle \"Socho aur batao\" muh se karo, phir activity karo, phir Abhyas likho. Diagrams apne haath se banao - yaad rakhne me madad milegi. Answer key chapter ke ant me hai."

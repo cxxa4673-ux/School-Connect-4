@@ -9,17 +9,17 @@
   "edition": "First edition"
  },
  "chapters": [
-  "/home/user/School-Connect-4/books/class12/chemistry/ch01-solutions.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/ch02-electrochemistry.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/ch03-chemical-kinetics.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/ch04-d-f-block.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/ch05-coordination-compounds.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/ch06-haloalkanes.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/ch07-alcohols-phenols-ethers.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/ch08-aldehydes-ketones-acids.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/ch09-amines.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/ch10-biomolecules.json",
-  "/home/user/School-Connect-4/books/class12/chemistry/bx99-board-exam-special.json"
+  "books/class12/chemistry/ch01-solutions.json",
+  "books/class12/chemistry/ch02-electrochemistry.json",
+  "books/class12/chemistry/ch03-chemical-kinetics.json",
+  "books/class12/chemistry/ch04-d-f-block.json",
+  "books/class12/chemistry/ch05-coordination-compounds.json",
+  "books/class12/chemistry/ch06-haloalkanes.json",
+  "books/class12/chemistry/ch07-alcohols-phenols-ethers.json",
+  "books/class12/chemistry/ch08-aldehydes-ketones-acids.json",
+  "books/class12/chemistry/ch09-amines.json",
+  "books/class12/chemistry/ch10-biomolecules.json",
+  "books/class12/chemistry/bx99-board-exam-special.json"
  ],
  "coverArt": "books/assets/senior-science-lab.jpg",
  "howToUse": "Reaction yaad karne se pehle mechanism samjho - likh kar dohrao. Numerical me unit aur sarthak ankon (significant figures) ka dhyan rakho; board tip box revision ke liye hai."

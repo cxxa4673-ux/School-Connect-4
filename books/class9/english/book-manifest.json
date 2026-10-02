@@ -9,19 +9,19 @@
   "edition": "First edition"
  },
  "chapters": [
-  "/home/user/School-Connect-4/books/class9/english/ch01-grandmother-bharat.json",
-  "/home/user/School-Connect-4/books/class9/english/ch02-pot-maker.json",
-  "/home/user/School-Connect-4/books/class9/english/ch03-winds-of-change.json",
-  "/home/user/School-Connect-4/books/class9/english/ch04-vitamin-m.json",
-  "/home/user/School-Connect-4/books/class9/english/ch05-limitless-possibilities.json",
-  "/home/user/School-Connect-4/books/class9/english/ch06-twin-melodies.json",
-  "/home/user/School-Connect-4/books/class9/english/ch07-carrier-of-words.json",
-  "/home/user/School-Connect-4/books/class9/english/ch08-follow-that-dream.json",
-  "/home/user/School-Connect-4/books/class9/english/ch09-the-lost-child.json",
-  "/home/user/School-Connect-4/books/class9/english/ch10-kingdom-of-fools.json",
-  "/home/user/School-Connect-4/books/class9/english/ch11-the-happy-prince.json",
-  "/home/user/School-Connect-4/books/class9/english/ch12-weathering-the-storm.json",
-  "/home/user/School-Connect-4/books/class9/english/bx99-board-exam-special.json"
+  "books/class9/english/ch01-grandmother-bharat.json",
+  "books/class9/english/ch02-pot-maker.json",
+  "books/class9/english/ch03-winds-of-change.json",
+  "books/class9/english/ch04-vitamin-m.json",
+  "books/class9/english/ch05-limitless-possibilities.json",
+  "books/class9/english/ch06-twin-melodies.json",
+  "books/class9/english/ch07-carrier-of-words.json",
+  "books/class9/english/ch08-follow-that-dream.json",
+  "books/class9/english/ch09-the-lost-child.json",
+  "books/class9/english/ch10-kingdom-of-fools.json",
+  "books/class9/english/ch11-the-happy-prince.json",
+  "books/class9/english/ch12-weathering-the-storm.json",
+  "books/class9/english/bx99-board-exam-special.json"
  ],
  "coverArt": "books/assets/senior-english-board.jpg",
  "howToUse": "Har unit me pehle shabd padho, phir prose/kavita ka bhav samjho, phir sawaal likho. Kavita zor se padho - bhasha ka maza aayega. Answer key har chapter ke ant me hai."
