@@ -117,7 +117,7 @@ export const Navbar: React.FC = () => {
         targetHomeView = 'teacher-portal';
         break;
       case 'institution_admin':
-        targetHomeView = 'institution-batches';
+        targetHomeView = 'institution-portal';
         break;
       case 'student':
       default:
@@ -133,11 +133,11 @@ export const Navbar: React.FC = () => {
   const getRoleHomeTitle = () => {
     switch (currentUser.role) {
       case 'parent':
-        return 'Go to Parent Live Mirror';
+        return 'Go to Parent Dashboard';
       case 'teacher':
         return 'Go to Teacher Faculty Portal';
       case 'institution_admin':
-        return 'Go to Institution Admin Batches';
+        return 'Go to Campus Dashboard';
       case 'student':
       default:
         return 'Go to Student Dashboard';
@@ -173,7 +173,7 @@ export const Navbar: React.FC = () => {
       color: 'bg-blue-600 text-white',
     },
     parent: {
-      label: 'Parent (Mirror)',
+      label: 'Parent',
       icon: Users,
       color: 'bg-emerald-600 text-white',
     },
@@ -277,7 +277,7 @@ export const Navbar: React.FC = () => {
                   what the product is, right in the header). */}
               <span className="text-xs text-slate-400 font-medium leading-tight hidden sm:inline group-hover:text-slate-300 transition-colors mt-0.5">
                 {currentUser.role === 'parent'
-                  ? '👨‍👩‍👧 Parent Live Mirror Dashboard'
+                  ? '👨‍👩‍👧 Child Progress Dashboard'
                   : currentUser.role === 'teacher'
                     ? '📚 Faculty & Class Batches Portal'
                     : currentUser.role === 'institution_admin'

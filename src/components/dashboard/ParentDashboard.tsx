@@ -4,7 +4,7 @@ import { getProgressReport, ProgressReportResponse } from '../../services/aiServ
 import { getStorageMode } from '../../lib/config';
 import { exportProgressReport, ProgressReportInput } from '../../utils/pdfExport';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
-import { TrendingUp, Award, Clock, CircleCheck as CheckCircle2, TriangleAlert as AlertTriangle, Sparkles, Link2, ChartBar as BarChart2, Activity, Heart, MessageSquare, BookOpen, RefreshCw, Download, Share2, RotateCcw, Users, X } from 'lucide-react';
+import { TrendingUp, Award, CircleCheck as CheckCircle2, TriangleAlert as AlertTriangle, Sparkles, Link2, ChartBar as BarChart2, Heart, MessageSquare, BookOpen, RefreshCw, Download, Share2, RotateCcw, Users, X, LayoutDashboard, Target, CalendarDays, ChevronRight, UserPlus } from 'lucide-react';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
@@ -22,8 +22,17 @@ import { isDemoUser } from '../../lib/userScope';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 
+type ParentTab = 'overview' | 'reports' | 'link' | 'tests';
+
+const PARENT_TAB_VIEW: Record<ParentTab, 'parent-mirror' | 'parent-reports' | 'parent-link' | 'parent-tests'> = {
+  overview: 'parent-mirror',
+  reports: 'parent-reports',
+  link: 'parent-link',
+  tests: 'parent-tests',
+};
+
 interface ParentDashboardProps {
-  initialTab?: 'overview' | 'reports' | 'link' | 'tests';
+  initialTab?: ParentTab;
 }
 
 export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = 'overview' }) => {
@@ -43,7 +52,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   } = useApp();
   const isSupabase = getStorageMode() === 'supabase';
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'reports' | 'link' | 'tests'>(initialTab);
+  const [activeTab, setActiveTab] = useState<ParentTab>(initialTab);
   const [inputChildId, setInputChildId] = useState('');
   const [linkSuccess, setLinkSuccess] = useState<string | null>(null);
   const [linkSuccessIsError, setLinkSuccessIsError] = useState(false);
@@ -62,6 +71,11 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       setActiveTab(initialTab);
     }
   }, [initialTab]);
+
+  const navigateToTab = (tab: ParentTab) => {
+    setActiveTab(tab);
+    setCurrentView(PARENT_TAB_VIEW[tab]);
+  };
 
   // ---- Linked-child roster + active child (H19) ----
   // "Link Another Student" can link several children, but the dashboard used
@@ -100,6 +114,14 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   };
   // B3: the real linked child's name, never a hardcoded demo student.
   const childName = linkedId ? nameForChild(linkedId) : 'No child linked yet';
+
+  // A generated report belongs to one child. Never leave a sibling's report on
+  // screen after the parent changes the active child.
+  useEffect(() => {
+    setAiReport(null);
+    setReportError(null);
+    setChatError(null);
+  }, [linkedId]);
 
   // ---- The ACTIVE child's data (C1/C2/C6) ----
   // Supabase mode: `testAttempts` / `studentSyllabusRecords` already arrive
@@ -145,12 +167,18 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     }
     return localSyllabus;
   }, [linkedId, isSupabase, studentSyllabusRecords, childMirror, currentUser]);
+  const sortedAttempts = useMemo(
+    () =>
+      [...attempts].sort((a, b) => {
+        const aDate = Date.parse(a.completedAt || a.startedAt || '');
+        const bDate = Date.parse(b.completedAt || b.startedAt || '');
+        return (Number.isFinite(bDate) ? bDate : 0) - (Number.isFinite(aDate) ? aDate : 0);
+      }),
+    [attempts],
+  );
   const avgAccuracy = attempts.length
     ? Math.round(attempts.reduce((s, a) => s + (a.accuracy || 0), 0) / attempts.length)
     : 0;
-  const avgTimeMin = attempts.length
-    ? (attempts.reduce((s, a) => s + (a.timeSpentSeconds || 0), 0) / attempts.length / 60).toFixed(1)
-    : '0.0';
 
   const [isLinking, setIsLinking] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -198,8 +226,8 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       if (stashed) {
         localStorage.removeItem('sc_pending_child_link');
         setInputChildId(stashed);
-        setActiveTab('link');
-        setLinkSuccess('We kept the ID you entered at signup — press Link ID to send the request.');
+        navigateToTab('link');
+        setLinkSuccess('We kept the ID you entered at signup — press Send link request to send it.');
         setLinkSuccessIsError(false);
         setTimeout(() => { setLinkSuccess(null); }, 6000);
       }
@@ -284,11 +312,13 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   });
 
   const generateAIProgressGuard = async () => {
+    // Keep the result visible even when the parent launches this from another
+    // section; the previous action could finish off-screen and look unwired.
+    navigateToTab('reports');
     // A report needs a child: unlinked, the old code reported on the
     // PARENT's own syllabus under the child's name (C3).
     if (!linkedId) {
       setReportError('Link your child first — there is no student data to analyse yet.');
-      setActiveTab('reports');
       return;
     }
     setIsGeneratingReport(true);
@@ -313,340 +343,349 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
-    <div className="space-y-6 max-w-7xl mx-auto pb-10">
-      {/* Header Banner */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              Parent Mirror Portal
-            </span>
-            <span className="text-xs text-slate-400 font-mono">Linked Child: {linkedId || 'none yet'}</span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-2">
-            <span>Tracking: {childName}</span>
-            {linkedId && (
+    <div className="min-w-0 max-w-7xl mx-auto space-y-5 pb-10">
+      {/* Parent dashboard hero — clear status, active child and primary actions. */}
+      <section className="relative min-w-0 overflow-hidden rounded-3xl border border-emerald-500/25 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-950 p-4 text-white shadow-xl sm:p-6">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl" aria-hidden="true" />
+        <div className="relative min-w-0 space-y-5">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200">
+                Parent dashboard
+              </span>
               <span
-                className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"
-                title={isSupabase ? 'Synced from the server' : 'Same-device mirror — updates when your child studies on this device'}
-              />
+                className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-700 bg-slate-950/50 px-2.5 py-1 text-[10px] text-slate-300"
+                title={isSupabase ? 'Progress syncs from the School-Connect cloud.' : 'Local mirror updates when your child studies on this device.'}
+              >
+                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${linkedId ? 'bg-emerald-300' : 'bg-slate-500'}`} />
+                {linkedId ? (isSupabase ? 'Cloud sync' : 'Same-device mirror') : 'No child linked yet'}
+              </span>
+            </div>
+            <h1 id="parent-dashboard-title" className="mt-3 break-words text-2xl font-black tracking-tight text-white sm:text-3xl">
+              {linkedId ? `${childName}’s learning overview` : 'Your child’s learning hub'}
+            </h1>
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-300 sm:text-sm">
+              Test results, syllabus progress and practical next steps — together in one place.
+            </p>
+            {roster.length > 1 && (
+              <div className="mt-4 flex min-w-0 flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+                  <Users className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                  Switch child
+                </span>
+                {roster.map((code) => (
+                  <Chip
+                    key={code}
+                    selected={code === linkedId}
+                    onClick={() => setActiveChildId(code)}
+                    aria-label={`View the dashboard for ${nameForChild(code)}`}
+                    className="max-w-full"
+                  >
+                    <span className="max-w-[10rem] truncate">{nameForChild(code)}</span>
+                  </Chip>
+                ))}
+              </div>
             )}
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-300">
-            CBT test logs, syllabus progress and AI-powered progress guard for your child.
-          </p>
-          {roster.length > 1 && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <Users className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-[11px] text-slate-400">Viewing:</span>
-              {roster.map((code) => (
-                <Chip
-                  key={code}
-                  selected={code === linkedId}
-                  onClick={() => setActiveChildId(code)}
-                  aria-label={`View the dashboard for ${nameForChild(code)}`}
-                >
-                  {nameForChild(code)}
-                </Chip>
-              ))}
-            </div>
-          )}
+          </div>
+
+          <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
+            <Button
+              variant="secondary"
+              wrap
+              fullWidth
+              align="left"
+              onClick={() => linkedId ? setCurrentView('syllabus') : navigateToTab('link')}
+              title={linkedId ? 'Open your child’s syllabus progress' : 'Link your child to see syllabus progress'}
+            >
+              <BookOpen className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+              <span>{linkedId ? 'View syllabus' : 'Link child to start'}</span>
+            </Button>
+            <Button
+              variant="primary"
+              wrap
+              fullWidth
+              align="left"
+              onClick={async () => {
+                setChatError(null);
+                if (!linkedId) {
+                  navigateToTab('link');
+                  return;
+                }
+                const res = await openDirectChat(linkedId, childName);
+                if (!res.ok) setChatError(res.message);
+              }}
+            >
+              <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{linkedId ? 'Chat with child' : 'Connect to chat'}</span>
+            </Button>
+            <Button
+              variant="success"
+              wrap
+              fullWidth
+              align="left"
+              onClick={generateAIProgressGuard}
+              disabled={isGeneratingReport}
+            >
+              <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{isGeneratingReport ? 'Building report…' : 'Generate AI report'}</span>
+            </Button>
+          </div>
+          {chatError && <p role="alert" className="text-xs text-rose-300">{chatError}</p>}
         </div>
+      </section>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* ✨ Animation: spring header buttons (hover 1.05 / tap 0.95, stiffness 400) */}
-          <Button variant="secondary" onClick={() => setCurrentView('syllabus')}>
-            <BookOpen className="w-4 h-4 text-emerald-300" />
-            <span>Live Syllabus</span>
-          </Button>
-
-          <Button
-            variant="primary"
-            onClick={async () => {
-              setChatError(null);
-              if (!linkedId) {
-                setChatError('Link a child first — there is nobody to chat with yet.');
-                return;
-              }
-              const res = await openDirectChat(linkedId, childName);
-              if (!res.ok) setChatError(res.message);
-            }}
+      {/* Short, wrapped section navigation: never a horizontal scroller. */}
+      <nav aria-label="Parent dashboard sections" className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4">
+        {([
+          { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="h-3.5 w-3.5" /> },
+          { id: 'reports', label: 'AI reports', icon: <Sparkles className="h-3.5 w-3.5" /> },
+          { id: 'tests', label: 'Scorecards', icon: <BarChart2 className="h-3.5 w-3.5" /> },
+          { id: 'link', label: 'Link child', icon: <Link2 className="h-3.5 w-3.5" /> },
+        ] as const).map((item) => (
+          <Chip
+            key={item.id}
+            selected={activeTab === item.id}
+            onClick={() => navigateToTab(item.id)}
+            aria-label={`Open ${item.label}`}
+            className="w-full min-w-0"
           >
-            <MessageSquare className="w-4 h-4" />
-            <span>Chat with Child</span>
-          </Button>
+            {item.icon}
+            <span className="truncate">{item.label}</span>
+            {item.id === 'tests' && attempts.length > 0 && (
+              <span className="text-[10px] opacity-80">{attempts.length}</span>
+            )}
+            {item.id === 'link' && roster.length > 0 && (
+              <span className="text-[10px] opacity-80">{roster.length}</span>
+            )}
+          </Chip>
+        ))}
+      </nav>
 
-          <Button
-            variant="success"
-            onClick={generateAIProgressGuard}
-            disabled={isGeneratingReport}
-          >
-            <Sparkles className="w-4 h-4 text-emerald-300" />
-            <span>{isGeneratingReport ? 'Generating AI Guard...' : 'AI Guard Report'}</span>
-          </Button>
-        </div>
-        {chatError && <p className="text-[11px] text-rose-300 mt-1">{chatError}</p>}
-      </div>
-
-      {/* Tabs Navigation Bar */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto">
-        <Chip selected={activeTab === 'overview'} onClick={() => setActiveTab('overview')}>
-          <Activity className="w-3.5 h-3.5" />
-          <span>Child Live Overview</span>
-        </Chip>
-        <Chip selected={activeTab === 'reports'} onClick={() => setActiveTab('reports')}>
-          <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
-          <span>AI Progress Guard</span>
-        </Chip>
-        <Chip selected={activeTab === 'tests'} onClick={() => setActiveTab('tests')}>
-          <BarChart2 className="w-3.5 h-3.5" />
-          <span>CBT Test Scorecards ({attempts.length})</span>
-        </Chip>
-        <Chip selected={activeTab === 'link'} onClick={() => setActiveTab('link')}>
-          <Link2 className="w-3.5 h-3.5" />
-          <span>Linked Child IDs ({currentUser.linkedChildIds?.length || 0})</span>
-        </Chip>
-      </div>
-
-      {/* Tab: Link Child */}
-      {(activeTab === 'link' || activeTab === 'overview') && (
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
-              <Link2 className="w-5 h-5" />
+      {activeTab === 'overview' && linkedId && (
+        <section className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div className="flex min-w-0 items-start gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-300">
+              <Users className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300">Family connections</p>
+              <h2 className="mt-0.5 break-words text-sm font-bold text-white">{roster.length} linked child{roster.length === 1 ? '' : 'ren'}</h2>
+              <p className="mt-0.5 break-words text-xs text-slate-400">Manage requests, switch children or add another student account.</p>
             </div>
-            <div>
-              <h2 className="text-xs font-bold text-white uppercase tracking-wide">
-                Link Another Student / Child Account
-              </h2>
-              <p className="text-xs text-slate-400">
-                Enter the unique School-Connect ID from your child's student dashboard.
+          </div>
+          <Button variant="secondary" className="shrink-0" onClick={() => navigateToTab('link')}>
+            Manage links <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button>
+        </section>
+      )}
+
+      {(activeTab === 'link' || (activeTab === 'overview' && !linkedId)) && (
+        <section className={`min-w-0 rounded-2xl border p-4 sm:p-5 ${linkedId ? 'border-slate-800 bg-slate-900/70' : 'border-emerald-500/30 bg-gradient-to-br from-emerald-950/35 to-slate-900'}`}>
+          <div className="flex min-w-0 items-start gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-300">
+              {linkedId ? <UserPlus className="h-5 w-5" aria-hidden="true" /> : <Link2 className="h-5 w-5" aria-hidden="true" />}
+            </span>
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300">{linkedId ? 'Add a child' : 'Start here'}</p>
+              <h2 className="mt-0.5 break-words text-base font-bold text-white">{linkedId ? 'Link another child' : 'Link your child to get started'}</h2>
+              <p className="mt-1 max-w-2xl break-words text-xs leading-relaxed text-slate-400">
+                Enter the School-Connect ID shown on your child’s student dashboard. Your child must accept the request before their progress is shared.
               </p>
             </div>
           </div>
-
-          <form onSubmit={handleLinkChild} className="flex items-center gap-2 w-full sm:w-auto">
+          <form onSubmit={handleLinkChild} className="mt-4 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <label htmlFor="parent-child-id" className="sr-only">Child’s School-Connect ID</label>
             <input
+              id="parent-child-id"
               type="text"
+              autoComplete="off"
               placeholder="e.g. SC-STU-4821"
               value={inputChildId}
               onChange={(e) => setInputChildId(e.target.value)}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 uppercase"
+              className="min-w-0 w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3.5 py-2.5 text-xs font-mono uppercase text-white placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/20"
             />
-            <Button
-              type="submit"
-              variant="primary"
-              disabled={isLinking}
-              className="shrink-0"
-            >
-              {isLinking ? 'Sending…' : 'Link ID'}
+            <Button type="submit" variant="primary" disabled={isLinking} loading={isLinking} className="w-full sm:w-auto">
+              {isLinking ? 'Sending request…' : 'Send link request'}
             </Button>
           </form>
-        </div>
-      )}
-
-      {!linkedId && (
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-300 flex items-center gap-2">
-          <Link2 className="w-4 h-4 text-cyan-300 shrink-0" />
-          <span>No student linked yet. Enter your child's School-Connect Student ID (e.g. SC-STU-XXXX) to start monitoring.</span>
-        </div>
+        </section>
       )}
 
       {linkSuccess && (
-        <div className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${linkSuccessIsError ? 'bg-rose-500/10 border-rose-500/30 text-rose-300' : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'}`}>
-          <CheckCircle2 className="w-4 h-4" />
-          <span>{linkSuccess}</span>
+        <div
+          role={linkSuccessIsError ? 'alert' : 'status'}
+          className={`flex min-w-0 items-start gap-2 rounded-xl border p-3 text-xs ${linkSuccessIsError ? 'border-rose-500/30 bg-rose-500/10 text-rose-300' : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'}`}
+        >
+          {linkSuccessIsError ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> : <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
+          <span className="min-w-0 break-words">{linkSuccess}</span>
         </div>
       )}
 
       {pendingSentRequests.length > 0 && (activeTab === 'link' || activeTab === 'overview') && (
-        <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 space-y-2">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-bold text-amber-300 uppercase tracking-wide">Pending requests — waiting for the student to accept</p>
-            <Button
-              variant="secondary"
-              onClick={handleRefreshLinks}
-              disabled={isRefreshing}
-              aria-label="Refresh the link requests"
-            >
-              <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
+        <section className="min-w-0 space-y-3 rounded-2xl border border-amber-500/30 bg-amber-950/25 p-4">
+          <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300">Waiting for approval</p>
+              <h2 className="mt-0.5 break-words text-sm font-bold text-white">Pending child-link requests</h2>
+            </div>
+            <Button variant="secondary" onClick={handleRefreshLinks} disabled={isRefreshing} loading={isRefreshing} aria-label="Refresh the link requests" className="shrink-0">
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               {isRefreshing ? 'Checking…' : 'Refresh status'}
             </Button>
           </div>
-          {pendingSentRequests.map((r) => (
-            <div key={r.id} className="flex items-center justify-between gap-3 text-xs">
-              <span className="font-mono text-white">{r.studentSchoolConnectId || r.childId}</span>
-              <span className="text-amber-300/80 hidden sm:inline">Sent{r.requestedAt ? ` · ${new Date(r.requestedAt).toLocaleDateString()}` : ''} — ask your child to tap Accept on their dashboard</span>
-              <Button
-                variant="danger"
-                className="shrink-0"
-                onClick={() => handleCancelRequest(r.id)}
-                aria-label={`Cancel the request to ${r.studentSchoolConnectId || r.childId}`}
-              >
-                <X className="w-3 h-3" />
-                Cancel
-              </Button>
-            </div>
-          ))}
-        </div>
+          <div className="space-y-2">
+            {pendingSentRequests.map((r) => (
+              <div key={r.id} className="flex min-w-0 flex-col gap-2 rounded-xl border border-amber-500/20 bg-slate-950/40 p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="break-words font-mono font-semibold text-white">{r.studentSchoolConnectId || r.childId}</p>
+                  <p className="mt-0.5 break-words text-[11px] text-amber-200/80">
+                    Sent{r.requestedAt ? ` · ${new Date(r.requestedAt).toLocaleDateString()}` : ''} — your child needs to accept on their dashboard.
+                  </p>
+                </div>
+                <Button variant="danger" className="shrink-0" onClick={() => handleCancelRequest(r.id)} aria-label={`Cancel the request to ${r.studentSchoolConnectId || r.childId}`}>
+                  <X className="h-3.5 w-3.5" aria-hidden="true" /> Cancel
+                </Button>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {(currentUser.sentChildRequests || []).some((r) => r.status === 'rejected') && (activeTab === 'link' || activeTab === 'overview') && (
-        <div className="p-4 rounded-xl bg-rose-950/20 border border-rose-500/30 space-y-2">
-          <p className="text-xs font-bold text-rose-300 uppercase tracking-wide">Declined — you can send these again</p>
-          {(currentUser.sentChildRequests || []).filter((r) => r.status === 'rejected').map((r) => {
-            const code = (r.studentSchoolConnectId || r.childId || '').trim().toUpperCase();
-            return (
-              <div key={r.id} className="flex items-center justify-between gap-3 text-xs">
-                <span className="font-mono text-white">{code || 'Unknown ID'}</span>
-                <Button
-                  variant="primary"
-                  className="shrink-0"
-                  onClick={() => code && handleResend(code)}
-                  disabled={!code}
-                  aria-label={`Send the link request to ${code || 'this student'} again`}
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  Send again
-                </Button>
-              </div>
-            );
-          })}
-        </div>
+        <section className="min-w-0 space-y-3 rounded-2xl border border-rose-500/30 bg-rose-950/20 p-4">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-rose-300">Action needed</p>
+            <h2 className="mt-0.5 text-sm font-bold text-white">Declined requests</h2>
+            <p className="mt-0.5 text-[11px] text-slate-400">You can send a declined link request again.</p>
+          </div>
+          <div className="space-y-2">
+            {(currentUser.sentChildRequests || []).filter((r) => r.status === 'rejected').map((r) => {
+              const code = (r.studentSchoolConnectId || r.childId || '').trim().toUpperCase();
+              return (
+                <div key={r.id} className="flex min-w-0 flex-col gap-2 rounded-xl border border-rose-500/20 bg-slate-950/40 p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+                  <span className="break-words font-mono text-white">{code || 'Unknown ID'}</span>
+                  <Button variant="primary" className="shrink-0" onClick={() => code && handleResend(code)} disabled={!code} aria-label={`Send the link request to ${code || 'this student'} again`}>
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Send again
+                  </Button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       )}
 
       {roster.length > 0 && activeTab === 'link' && (
-        <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30 space-y-2">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-bold text-emerald-300 uppercase tracking-wide">Linked children ({roster.length})</p>
-            <Button
-              variant="secondary"
-              onClick={handleRefreshLinks}
-              disabled={isRefreshing}
-              aria-label="Refresh the linked children"
-            >
-              <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
+        <section className="min-w-0 space-y-3 rounded-2xl border border-emerald-500/25 bg-emerald-950/15 p-4 sm:p-5">
+          <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300">Family</p>
+              <h2 className="mt-0.5 text-sm font-bold text-white">Linked children ({roster.length})</h2>
+            </div>
+            <Button variant="secondary" onClick={handleRefreshLinks} disabled={isRefreshing} loading={isRefreshing} aria-label="Refresh the linked children" className="shrink-0">
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               {isRefreshing ? 'Checking…' : 'Refresh status'}
             </Button>
           </div>
-          {roster.map((code) => (
-            <div key={code} className="flex items-center justify-between gap-3 text-xs">
-              <span className="text-white font-semibold">{nameForChild(code)} <span className="font-mono font-normal text-slate-400">· {code}</span></span>
-              <Button
-                variant="danger"
-                className="shrink-0"
-                onClick={() => handleUnlink(code)}
-                aria-label={`Unlink ${nameForChild(code)}`}
-              >
-                <X className="w-3 h-3" />
-                Unlink
-              </Button>
-            </div>
-          ))}
-        </div>
+          <div className="space-y-2">
+            {roster.map((code) => (
+              <div key={code} className="flex min-w-0 flex-col gap-2 rounded-xl border border-emerald-500/15 bg-slate-950/40 p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="break-words font-semibold text-white">{nameForChild(code)}</p>
+                  <p className="mt-0.5 break-words font-mono text-[11px] text-slate-400">{code}</p>
+                </div>
+                <Button variant="danger" className="shrink-0" onClick={() => handleUnlink(code)} aria-label={`Unlink ${nameForChild(code)}`}>
+                  <X className="h-3.5 w-3.5" aria-hidden="true" /> Unlink
+                </Button>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
-      {/* 4 Performance Indicators */}
-      {/* ✨ Animation: stats cards stagger in 0.1s apart and lift on hover (spring 300) */}
-      {(activeTab === 'overview' || activeTab === 'reports') && (
-        <StaggerList className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <StaggerItem>
-          <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 shadow-sm">
-            <div className="flex items-center justify-between text-slate-400 text-xs">
-              <span>Overall Accuracy</span>
-              <TrendingUp className="w-4 h-4 text-emerald-300" />
+      {activeTab === 'overview' && (
+        <section className="min-w-0 space-y-4" aria-labelledby="parent-overview-heading">
+          <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">At a glance</p>
+              <h2 id="parent-overview-heading" className="mt-0.5 break-words text-lg font-black text-white">Child Live Overview</h2>
+              <p className="mt-0.5 text-xs text-slate-400">A truthful snapshot from {childName === 'No child linked yet' ? 'your linked student' : childName}’s recorded activity.</p>
             </div>
-            <div className="mt-2.5">
-              <span className="text-2xl font-extrabold text-emerald-300">{avgAccuracy}%</span>
-              <p className="text-[10px] text-slate-400 mt-0.5">{attempts.length} test{attempts.length === 1 ? '' : 's'} taken</p>
-            </div>
-          </AnimatedCard>
-          </StaggerItem>
+            {linkedId && <span className="text-[10px] text-slate-500">{isSupabase ? 'Cloud-synced data' : 'Same-device mirror'}</span>}
+          </div>
 
-          <StaggerItem>
-          <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 shadow-sm">
-            <div className="flex items-center justify-between text-slate-400 text-xs">
-              <span>Study Attendance</span>
-              <Activity className="w-4 h-4 text-blue-400" />
-            </div>
-            <div className="mt-2.5">
-              <span className="text-2xl font-extrabold text-blue-400">—</span>
-              <p className="text-[10px] text-slate-400 mt-0.5">Attendance tracking isn't available</p>
-            </div>
-          </AnimatedCard>
-          </StaggerItem>
-
-          <StaggerItem>
-          <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 shadow-sm">
-            <div className="flex items-center justify-between text-slate-400 text-xs">
-              <span>Avg Test Time</span>
-              <Clock className="w-4 h-4 text-amber-300" />
-            </div>
-            <div className="mt-2.5">
-              <span className="text-2xl font-extrabold text-amber-300">{avgTimeMin} min</span>
-              <p className="text-[10px] text-slate-400 mt-0.5">Average pace per test</p>
-            </div>
-          </AnimatedCard>
-          </StaggerItem>
-
-          <StaggerItem>
-          <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 shadow-sm">
-            <div className="flex items-center justify-between text-slate-400 text-xs">
-              <span>Institution Status</span>
-              <Award className="w-4 h-4 text-purple-400" />
-            </div>
-            <div className="mt-2.5">
-              <span className="text-base font-extrabold text-purple-300 truncate block">{linkedId ? childName || 'Linked' : 'Not linked'}</span>
-              <p className="text-[10px] text-slate-400 mt-0.5">{linkedId ? `Tracking ${childName} · ${linkedId}` : 'Link child to view details'}</p>
-            </div>
-          </AnimatedCard>
-          </StaggerItem>
-        </StaggerList>
+          <StaggerList className="grid min-w-0 grid-cols-2 gap-3 xl:grid-cols-4">
+            <StaggerItem>
+              <AnimatedCard className="h-full rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-sm">
+                <div className="flex min-w-0 items-center justify-between gap-2 text-xs text-slate-400">
+                  <span className="break-words">Test accuracy</span>
+                  <TrendingUp className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                </div>
+                <p className="mt-3 text-2xl font-black text-emerald-300">{attempts.length ? `${avgAccuracy}%` : '—'}</p>
+                <p className="mt-0.5 break-words text-[10px] text-slate-400">{attempts.length ? `Average across ${attempts.length} test${attempts.length === 1 ? '' : 's'}` : 'No scorecards recorded yet'}</p>
+              </AnimatedCard>
+            </StaggerItem>
+            <StaggerItem>
+              <AnimatedCard className="h-full rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-sm">
+                <div className="flex min-w-0 items-center justify-between gap-2 text-xs text-slate-400">
+                  <span className="break-words">Tests taken</span>
+                  <Award className="h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
+                </div>
+                <p className="mt-3 text-2xl font-black text-blue-300">{linkedId ? attempts.length : '—'}</p>
+                <p className="mt-0.5 break-words text-[10px] text-slate-400">{linkedId ? 'Completed CBT scorecards' : 'Link a child to see results'}</p>
+              </AnimatedCard>
+            </StaggerItem>
+            <StaggerItem>
+              <AnimatedCard className="h-full rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-sm">
+                <div className="flex min-w-0 items-center justify-between gap-2 text-xs text-slate-400">
+                  <span className="break-words">Syllabus progress</span>
+                  <Target className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                </div>
+                <p className="mt-3 text-2xl font-black text-amber-300">{shareStats.totalTopics ? `${shareStats.syllabusPercent}%` : '—'}</p>
+                <p className="mt-0.5 break-words text-[10px] text-slate-400">{shareStats.totalTopics ? `${shareStats.doneTopics} of ${shareStats.totalTopics} topics complete` : 'No syllabus data available yet'}</p>
+              </AnimatedCard>
+            </StaggerItem>
+            <StaggerItem>
+              <AnimatedCard className="h-full rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-sm">
+                <div className="flex min-w-0 items-center justify-between gap-2 text-xs text-slate-400">
+                  <span className="break-words">Test activity</span>
+                  <CalendarDays className="h-4 w-4 shrink-0 text-purple-300" aria-hidden="true" />
+                </div>
+                <p className="mt-3 text-2xl font-black text-purple-300">{linkedId ? shareStats.activeDays : '—'}</p>
+                <p className="mt-0.5 break-words text-[10px] text-slate-400">{linkedId ? `Active test day${shareStats.activeDays === 1 ? '' : 's'} · ${shareStats.streakDays} day streak` : 'Link a child to see activity'}</p>
+              </AnimatedCard>
+            </StaggerItem>
+          </StaggerList>
+        </section>
       )}
 
       {/* AI Progress Guard Report Section */}
-      {(activeTab === 'reports' || activeTab === 'overview') && (
+      {activeTab === 'reports' && (
         <>
-          {reportError && !aiReport && activeTab === 'overview' && (
-            <div role="alert" className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] text-rose-300 flex items-center justify-between gap-3">
-              <span>Report nahi ban paya — {reportError}</span>
-              <Button
-                variant="danger"
-                className="shrink-0"
-                onClick={generateAIProgressGuard}
-                disabled={isGeneratingReport}
-              >
-                {isGeneratingReport ? 'Retrying…' : 'Retry'}
-              </Button>
-            </div>
-          )}
-
           {!aiReport && activeTab === 'reports' && (
-            <div className="p-8 rounded-xl bg-slate-900 border border-slate-800 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center mx-auto">
-                <Sparkles className="w-6 h-6" />
+            <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 text-center sm:p-8">
+              <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-300">
+                <Sparkles className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">AI Progress Guard</p>
+              <h2 className="mt-1 text-lg font-black text-white">Turn progress data into a helpful next step</h2>
+              <p className="mx-auto mt-2 max-w-xl break-words text-xs leading-relaxed text-slate-400">
+                {linkedId
+                  ? `Build a report from ${childName}’s recorded tests and syllabus progress. If the AI service is unavailable, the report will say so and use an on-device summary where possible.`
+                  : 'First link your child’s account. The report uses only the linked student’s data, never a parent account’s activity.'}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                {!linkedId && <Button variant="secondary" onClick={() => navigateToTab('link')}>Link a child</Button>}
+                <Button variant="success" onClick={generateAIProgressGuard} disabled={isGeneratingReport} loading={isGeneratingReport}>
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  {isGeneratingReport ? 'Building report…' : reportError ? 'Try again' : 'Generate report'}
+                </Button>
               </div>
-              <div>
-                <h3 className="text-base font-bold text-white">AI Progress Guard Academic Prescription</h3>
-                <p className="text-xs text-slate-400 max-w-md mx-auto mt-1">
-                  Connect AI synthesizes all recent CBT test logs, mistake patterns in Ray Optics, and chapter revision status to produce a tailored action plan for parents.
-                </p>
-              </div>
-              {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
-              <Button
-                variant="success"
-                onClick={generateAIProgressGuard}
-                disabled={isGeneratingReport}
-              >
-                {isGeneratingReport ? 'Analyzing Academic Data...' : reportError ? 'Retry Guard Report' : 'Generate Comprehensive Guard Report'}
-              </Button>
-
               {reportError && (
-                <p role="alert" className="text-[11px] leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2 max-w-md mx-auto">
+                <p role="alert" className="mx-auto mt-4 max-w-xl break-words rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-left text-[11px] leading-relaxed text-rose-300">
                   Report nahi ban paya — {reportError}
                 </p>
               )}
-            </div>
+            </section>
           )}
 
           {aiReport && (
@@ -783,80 +822,115 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         </>
       )}
 
-      {/* Recent CBT Test Logs Table */}
       {(activeTab === 'tests' || activeTab === 'overview') && (
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <BarChart2 className="w-4 h-4 text-blue-400" />
-              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
-                Child's Recent CBT Test Scorecards
+        <section className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
+          <div className="mb-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-300">Performance</p>
+              <h2 className="mt-0.5 break-words text-base font-black text-white">
+                {activeTab === 'overview' ? 'Recent CBT scorecards' : 'CBT test scorecards'}
               </h2>
+              <p className="mt-0.5 text-xs text-slate-400">
+                {attempts.length ? `${attempts.length} recorded test${attempts.length === 1 ? '' : 's'} for ${childName}.` : 'Results appear here after your child completes a test.'}
+              </p>
             </div>
-            <span className="text-xs text-slate-400">Showing last {attempts.length} tests</span>
+            {activeTab === 'overview' && attempts.length > 0 && (
+              <Button variant="secondary" className="shrink-0" onClick={() => navigateToTab('tests')}>
+                All scorecards <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            )}
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
-                  <th className="py-2.5 px-3">Test Title</th>
-                  <th className="py-2.5 px-3">Date</th>
-                  <th className="py-2.5 px-3">Score</th>
-                  <th className="py-2.5 px-3">Accuracy</th>
-                  <th className="py-2.5 px-3">Percentile</th>
-                  <th className="py-2.5 px-3">AI Diagnostic</th>
-                </tr>
-              </thead>
-              {/* ✨ Animation: scorecard rows stagger in one-by-one (0.1s, slide from left) */}
-              <tbody className="divide-y divide-slate-800/60">
-                {attempts.length === 0 && (
-                  <tr>
-                    <td colSpan={6} className="py-6 px-3 text-center text-xs text-slate-400">
-                      {linkedId
-                        ? `No CBT attempts yet — once ${childName} takes a test, the scorecard appears here.`
-                        : 'Link your child to see their CBT scorecards here.'}
-                    </td>
-                  </tr>
-                )}
-                {attempts.map((att, idx) => (
-                  <motion.tr
-                    key={att.id}
-                    variants={staggerItemVariants}
-                    initial="hidden"
-                    animate="show"
-                    transition={{ delay: idx * 0.1 }}
-                    className="hover:bg-slate-800/40 transition cursor-pointer"
-                    title="Open the full result"
-                    onClick={() => viewAttemptResult(att)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        viewAttemptResult(att);
-                      }
-                    }}
-                    tabIndex={0}
-                  >
-                    <td className="py-3 px-3 font-semibold text-white">{att.testTitle}</td>
-                    <td className="py-3 px-3 text-slate-400 font-mono">
-                      {new Date(att.startedAt).toLocaleDateString()}
-                    </td>
-                    <td className="py-3 px-3 font-bold text-blue-400">
-                      {att.score} / {att.maxScore}
-                    </td>
-                    <td className="py-3 px-3 font-bold text-emerald-300">{att.accuracy}%</td>
-                    <td className="py-3 px-3 font-mono text-purple-400">{att.percentile != null ? `${att.percentile} %ile` : '—'}</td>
-                    <td className="py-3 px-3 text-slate-300">
-                      <span className="text-[11px] text-amber-300" title={att.aiAnalysis?.weakTopics?.[0] ? undefined : 'AI diagnostic pending'}>
-                        {att.aiAnalysis?.weakTopics?.[0] || '—'}
-                      </span>
-                    </td>
-                  </motion.tr>
+          {attempts.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-slate-700 bg-slate-950/40 px-4 py-8 text-center">
+              <BarChart2 className="mx-auto h-8 w-8 text-slate-500" aria-hidden="true" />
+              <p className="mt-2 text-sm font-semibold text-slate-200">
+                {linkedId ? `No test results for ${childName} yet` : 'Link a child to see their results'}
+              </p>
+              <p className="mx-auto mt-1 max-w-lg break-words text-xs leading-relaxed text-slate-400">
+                {linkedId
+                  ? 'When your child completes a CBT test, the score, accuracy and available AI diagnostic will appear here.'
+                  : 'Send a link request with the student’s School-Connect ID. Your child approves it before any data is shared.'}
+              </p>
+              {!linkedId && <Button variant="primary" className="mt-4" onClick={() => navigateToTab('link')}>Link a child</Button>}
+              {linkedId && activeTab === 'overview' && <Button variant="secondary" className="mt-4" onClick={() => setCurrentView('syllabus')}>View syllabus progress</Button>}
+            </div>
+          ) : (
+            <>
+              <StaggerList className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:hidden">
+                {(activeTab === 'overview' ? sortedAttempts.slice(0, 4) : sortedAttempts).map((att) => (
+                  <StaggerItem key={att.id}>
+                    <Button
+                      variant="secondary"
+                      fullWidth
+                      wrap
+                      align="left"
+                      className="min-w-0 flex-col items-stretch gap-3 text-left"
+                      onClick={() => viewAttemptResult(att)}
+                      aria-label={`Open full result for ${att.testTitle}`}
+                      title="Open the full result"
+                    >
+                      <div className="flex min-w-0 items-start justify-between gap-2">
+                        <span className="min-w-0 break-words text-sm font-bold text-white">{att.testTitle}</span>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                      </div>
+                      <div className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
+                        <span className="min-w-0 text-slate-400">Date <strong className="ml-1 break-words font-mono text-slate-200">{new Date(att.startedAt).toLocaleDateString()}</strong></span>
+                        <span className="min-w-0 text-slate-400">Score <strong className="ml-1 break-words text-blue-300">{att.score}/{att.maxScore}</strong></span>
+                        <span className="min-w-0 text-slate-400">Accuracy <strong className="ml-1 text-emerald-300">{att.accuracy}%</strong></span>
+                        <span className="min-w-0 text-slate-400">Percentile <strong className="ml-1 break-words font-mono text-purple-300">{att.percentile != null ? `${att.percentile} %ile` : '—'}</strong></span>
+                      </div>
+                      {att.aiAnalysis?.weakTopics?.[0] && (
+                        <span className="min-w-0 break-words border-t border-slate-700 pt-2 text-[11px] text-amber-200">
+                          Focus: {att.aiAnalysis.weakTopics[0]}
+                        </span>
+                      )}
+                    </Button>
+                  </StaggerItem>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+              </StaggerList>
+
+              <div className="hidden min-w-0 xl:block">
+                <table className="w-full max-w-full table-fixed text-left text-xs">
+                  <colgroup>
+                    <col className="w-[26%]" />
+                    <col className="w-[13%]" />
+                    <col className="w-[12%]" />
+                    <col className="w-[12%]" />
+                    <col className="w-[13%]" />
+                    <col className="w-[24%]" />
+                  </colgroup>
+                  <thead>
+                    <tr className="border-b border-slate-800 text-[10px] uppercase text-slate-400">
+                      <th className="break-words px-2 py-2.5">Test</th>
+                      <th className="break-words px-2 py-2.5">Date</th>
+                      <th className="break-words px-2 py-2.5">Score</th>
+                      <th className="break-words px-2 py-2.5">Accuracy</th>
+                      <th className="break-words px-2 py-2.5">Percentile</th>
+                      <th className="break-words px-2 py-2.5">AI focus</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/70">
+                    {(activeTab === 'overview' ? sortedAttempts.slice(0, 4) : sortedAttempts).map((att) => (
+                      <motion.tr key={att.id} variants={staggerItemVariants} initial="hidden" animate="show" className="align-top hover:bg-slate-800/30">
+                        <td className="min-w-0 px-1 py-2">
+                          <Button variant="ghost" wrap align="left" className="min-w-0 max-w-full" onClick={() => viewAttemptResult(att)} aria-label={`Open full result for ${att.testTitle}`} title="Open the full result">
+                            <span className="min-w-0 break-words">{att.testTitle}</span>
+                          </Button>
+                        </td>
+                        <td className="break-words px-2 py-3 font-mono text-slate-400">{new Date(att.startedAt).toLocaleDateString()}</td>
+                        <td className="break-words px-2 py-3 font-bold text-blue-300">{att.score} / {att.maxScore}</td>
+                        <td className="break-words px-2 py-3 font-bold text-emerald-300">{att.accuracy}%</td>
+                        <td className="break-words px-2 py-3 font-mono text-purple-300">{att.percentile != null ? `${att.percentile} %ile` : '—'}</td>
+                        <td className="break-words px-2 py-3 text-[11px] text-amber-200">{att.aiAnalysis?.weakTopics?.[0] || 'Not available'}</td>
+                      </motion.tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+        </section>
       )}
 
       {/* NH3: parent-mirror events (test scores, link updates, child doubts)

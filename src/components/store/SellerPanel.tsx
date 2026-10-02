@@ -23,6 +23,7 @@ import {
   updateOrderStatus,
 } from '../../services/storeService';
 import { storeBadge, listedStoreItems } from '../../lib/storeScope';
+import { requestLibraryManage } from '../../lib/libraryFocus';
 import { formatPaise, formatPrice, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import { Button } from '../ui/Button';
@@ -320,7 +321,10 @@ export const SellerPanel: React.FC = () => {
           </div>
           <Button variant="ghost"
             type="button"
-            onClick={() => setCurrentView('ncert' as never)}
+            onClick={() => {
+              requestLibraryManage();
+              setCurrentView('ncert' as never);
+            }}
             className="ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
           >
             Nayi book publish karo

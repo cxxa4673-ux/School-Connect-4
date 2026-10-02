@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { Question, Test, ResourceItem } from '../../types';
 import { validateMarketplaceItem, validateQuestion } from '../../lib/validate';
 import { primarySubject } from '../../lib/teacherSubject';
+import { requestLibraryManage } from '../../lib/libraryFocus';
 import {
   MAX_EXAM_NAME_LENGTH,
   NEW_EXAM_CHOICE,
@@ -2366,7 +2367,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 chapter ke saath publish karo — wahi listing Study, PYQ aur Store sab
                 jagah dikhegi, aur bikri/earning "Meri Books / Bikri" me.
               </span>
-              <Button variant="primary" className="ml-auto" type="button" onClick={() => setCurrentView('ncert' as never)}>
+              <Button
+                variant="primary"
+                className="ml-auto"
+                type="button"
+                onClick={() => {
+                  requestLibraryManage();
+                  setCurrentView('ncert' as never);
+                }}
+              >
                 Library kholo
               </Button>
             </div>

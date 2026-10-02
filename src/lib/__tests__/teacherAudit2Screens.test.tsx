@@ -243,8 +243,8 @@ async function clickSweep(view: string, budget = 220) {
   // that as a dead button blames a working home button for already being home.
   const roleHomeTitle = {
     teacher: 'Go to Teacher Faculty Portal',
-    parent: 'Go to Parent Live Mirror',
-    institution_admin: 'Go to Institution Admin Batches',
+    parent: 'Go to Parent Dashboard',
+    institution_admin: 'Go to Campus Dashboard',
     student: 'Go to Student Dashboard',
   } as const;
   const homeTitleHere =
@@ -406,7 +406,7 @@ describe('Teacher account — Phase 2: every reachable screen', () => {
         });
       };
       if (/^parent-/.test(view) && !/no child|link a child|not linked|no linked child/i.test(bodyText)) leak(/Child Live Overview|Linked Child|Child Report|AI Progress Guard/i, 'PARENT');
-      if (/^institution-/.test(view)) leak(/Admin Activity Log|Enrolled Students|Campus Overview|Faculty Showcase|Add Student by Unique/i, 'INSTITUTION-ADMIN');
+      if (/^institution-/.test(view)) leak(/Campus dashboard|Invite a student|Admin Activity Log|Enrolled Students|Campus Overview|Faculty Showcase|Create New Batch/i, 'INSTITUTION-ADMIN');
       for (const e of errors.filter((x) => x.level === 'error')) {
         if (/not wrapped in act|The current testing environment|Not implemented|Could not parse CSS/i.test(e.message)) continue;
         record({ severity: 'major', area: 'console-error', view: `other:${view}`, title: `Console error when a teacher opens ${view}`, detail: e.message });

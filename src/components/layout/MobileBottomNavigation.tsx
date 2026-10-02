@@ -23,7 +23,7 @@ export const MobileBottomNavigation: React.FC = () => {
       case 'teacher':
         return 'teacher-portal';
       case 'institution_admin':
-        return 'institution-batches';
+        return 'institution-portal';
       case 'student':
       default:
         return 'dashboard';
@@ -32,7 +32,14 @@ export const MobileBottomNavigation: React.FC = () => {
 
   // Determine active states
   const homeView = getHomeView();
-  const isHomeActive = currentView === homeView || currentView === 'dashboard';
+  // The parent's overview, reports, scorecards and child-link manager are all
+  // sections of one portal, so the mobile Home destination remains highlighted
+  // while moving between its routed panels.
+  const isParentPortalView = ['parent-mirror', 'parent-reports', 'parent-link', 'parent-tests'].includes(currentView);
+  const isHomeActive =
+    currentView === homeView ||
+    (currentUser.role === 'parent' && isParentPortalView) ||
+    (currentUser.role === 'student' && currentView === 'dashboard');
   // 'ncert' yahan nahi hai — Library ka apna tab hai (warna dono highlight hote).
   const isStudyActive = ['pyq', 'test-series', 'study', 'revise', 'mind-maps', 'syllabus', 'history', 'bookmarks'].includes(currentView);
   const isChatActive = ['doubt-chat', 'chat', 'teacher-doubts'].includes(currentView);

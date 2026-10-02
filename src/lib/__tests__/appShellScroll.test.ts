@@ -55,6 +55,29 @@ describe('app shell: sidebar and dashboard scroll independently', () => {
     expect(text).toMatch(/React\.useEffect\(\(\) => \{[\s\S]*?const el = mainRef\.current[\s\S]*?\}, \[currentView\]\)/);
   });
 
+  it('the institution dashboard never adds a left-to-right scroll track', () => {
+    const text = readFileSync(join(process.cwd(), 'src/components/dashboard/InstitutionDashboard.tsx'), 'utf8');
+    expect(text).not.toMatch(/overflow-x-(?:auto|scroll)/);
+    expect(text).toContain('grid min-w-0 grid-cols-2');
+    expect(text).toContain('xl:hidden'); // card roster for narrower screens
+    expect(text).toContain('table-fixed'); // the wide roster table has a fixed, wrapped layout
+  });
+
+  it('the parent dashboard has no horizontal-scroll utilities and swaps cards for its wide table', () => {
+    const text = readFileSync(join(process.cwd(), 'src/components/dashboard/ParentDashboard.tsx'), 'utf8');
+    expect(text).not.toMatch(/overflow-x-(?:auto|scroll)/);
+    expect(text).toContain('mt-4 flex min-w-0 flex-wrap items-center gap-2'); // child switcher wraps instead of scrolling
+    expect(text).toContain('grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4');
+    expect(text).toContain('xl:hidden'); // tappable scorecards on narrow screens
+    expect(text).toContain('table-fixed'); // fixed, wrapping table on wide screens
+  });
+
+  it('the shared syllabus view wraps subject filters instead of scrolling sideways', () => {
+    const text = readFileSync(join(process.cwd(), 'src/components/syllabus/SyllabusTracker.tsx'), 'utf8');
+    expect(text).not.toMatch(/overflow-x-(?:auto|scroll)/);
+    expect(text).toContain('flex flex-wrap items-center gap-2');
+  });
+
   it('a missing/broken scrollTo can never swallow the click that caused the navigation', () => {
     // Regression guard: `Element.scrollTo` does not exist in older WebViews (or
     // in jsdom). An unguarded call threw inside the effect, which users saw as

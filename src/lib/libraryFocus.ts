@@ -13,6 +13,27 @@ export type LibraryFocus = {
 };
 
 const KEY = 'sc:libraryFocus';
+const MANAGE_KEY = 'sc:libraryManage';
+
+/** Next Library visit should land directly in the staff upload/publish form. */
+export const requestLibraryManage = (): void => {
+  try {
+    sessionStorage.setItem(MANAGE_KEY, '1');
+  } catch {
+    /* storage unavailable — Library will still open normally */
+  }
+};
+
+/** One-shot handoff: consume the publish intent so later Library visits are normal. */
+export const takeLibraryManageRequest = (): boolean => {
+  try {
+    const requested = sessionStorage.getItem(MANAGE_KEY) === '1';
+    sessionStorage.removeItem(MANAGE_KEY);
+    return requested;
+  } catch {
+    return false;
+  }
+};
 
 export const setLibraryFocus = (focus: LibraryFocus): void => {
   try {

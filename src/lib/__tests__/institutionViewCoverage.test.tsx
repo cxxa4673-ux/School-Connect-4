@@ -328,7 +328,7 @@ describe('institution_admin — onboarding details survive a reload (M2)', () =>
     fireEvent.click(await screen.findByRole('button', { name: /Continue to / }, { timeout: 10000 }));
 
     await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
-    const banner = () => (document.body.textContent || '').match(/Durgapur • Estd\.[^•]*• \d+ Enrolled/)?.[0];
+    const banner = () => (document.body.textContent || '').match(/Durgapur • Estd\.[^•]*• \d+ Enrolled Students/)?.[0];
     log('banner before reload:', banner());
     expect(banner()).toMatch(/Durgapur • Estd\. 2001/);
     expect(document.body.textContent).toMatch(/Coaching Institute/);

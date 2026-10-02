@@ -27,7 +27,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { NCERTHub } from './NCERTHub';
-import { takeLibraryFocus } from '../../lib/libraryFocus';
+import { takeLibraryFocus, takeLibraryManageRequest } from '../../lib/libraryFocus';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { LibraryManage } from './LibraryManage';
@@ -78,7 +78,10 @@ export const Library: React.FC = () => {
   const { currentUser, marketplaceItems, setCurrentView } = useApp();
   // PYQ/syllabus se "Library me kholo" aaya ho to seedha usi chapter par khulo.
   const focus = useMemo(() => takeLibraryFocus(), []);
-  const [section, setSection] = useState<'ncert' | 'school'>(focus ? 'school' : 'ncert');
+  const openManagerOnEntry = useMemo(() => takeLibraryManageRequest(), []);
+  const [section, setSection] = useState<'ncert' | 'school'>(
+    focus || openManagerOnEntry ? 'school' : 'ncert',
+  );
   // Ek hi store: bundled editorial content + teacher/admin uploads. Isi ko
   // Study page bhi padhta hai — isliye yahan badlav poore app me dikhta
   // hai. (Hook hamesha chalega, tab ke andar nahi.)
@@ -145,7 +148,12 @@ export const Library: React.FC = () => {
       {section === 'ncert' ? (
         <NCERTHub onShowSchoolLibrary={() => setSection('school')} />
       ) : (
-        <SchoolLibrary items={allItems} user={currentUser} initial={focus} />
+        <SchoolLibrary
+          items={allItems}
+          user={currentUser}
+          initial={focus}
+          initialManage={openManagerOnEntry}
+        />
       )}
     </div>
   );
@@ -156,9 +164,11 @@ type SchoolLibraryProps = {
   user: { role?: string; standardClass?: string; targetExam?: string; institutionId?: string };
   /** PYQ/syllabus se aaya hua focus (class/subject/chapter). */
   initial?: { classLevel: number; subject: string; chapter: string } | null;
+  /** Seller dashboard se aane par upload/publish form seedha kholna. */
+  initialManage?: boolean;
 };
 
-const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) => {
+const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, initialManage = false }) => {
   // `user` yahan sirf role/class ka slice hai — usage ka hisaab poore account
   // (id) par hota hai, isliye context se lete hain.
   const { currentUser } = useApp();
@@ -239,7 +249,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
     [forScope, shelf],
   );
 
-  const [managing, setManaging] = useState(false);
+  const [managing, setManaging] = useState(initialManage);
   // Private (paid/school) material ka link listing me nahi hota — kholne par
   // RLS-check hone wale table se aata hai.
   const [fileNote, setFileNote] = useState('');
@@ -270,7 +280,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
           </span>
         </div>
       )}
-      {managing && staff && <LibraryManage />}
+      {managing && staff && <LibraryManage initialBook={initialManage} />}
 
       {/* Class → Subject → Chapter: NCERT website jaisa simple flow */}
       <div className="p-4 rounded-xl border border-slate-700 bg-slate-900/60 text-white space-y-3">

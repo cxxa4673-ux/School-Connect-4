@@ -83,7 +83,7 @@ const emptyDraft = (classLevel: number): Draft => ({
  * Isliye yahan ki ek entry poori website me dikhti hai; alag se kahin aur
  * upload karne ki zarurat nahi.
  */
-export const LibraryManage: React.FC = () => {
+export const LibraryManage: React.FC<{ initialBook?: boolean }> = ({ initialBook = false }) => {
   const {
     currentUser,
     marketplaceItems,
@@ -100,7 +100,14 @@ export const LibraryManage: React.FC = () => {
     return Number.isFinite(n) && n >= 6 && n <= 12 ? n : 11;
   }, [currentUser.standardClass]);
 
-  const [draft, setDraft] = useState<Draft>(() => emptyDraft(defaultClass));
+  const [draft, setDraft] = useState<Draft>(() => {
+    const firstDraft = emptyDraft(defaultClass);
+    if (initialBook) {
+      firstDraft.contentType = 'Book';
+      firstDraft.publishToStore = true;
+    }
+    return firstDraft;
+  });
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [uploading, setUploading] = useState(false);
 
@@ -276,7 +283,11 @@ export const LibraryManage: React.FC = () => {
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-black flex items-center gap-2">
           <Plus className="w-4 h-4 text-emerald-300" />
-          {draft.id ? 'Material edit karo' : 'Naya material daalo'}
+          {draft.id
+            ? 'Material edit karo'
+            : draft.contentType === 'Book' && draft.publishToStore
+              ? 'Nayi book publish karo'
+              : 'Naya material daalo'}
         </h3>
         {draft.id && (
           <Button variant="ghost"
@@ -492,7 +503,11 @@ export const LibraryManage: React.FC = () => {
           onClick={save}
           className="px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 text-xs font-bold hover:bg-emerald-400 transition"
         >
-          {draft.id ? 'Save changes' : 'Publish to Library'}
+          {draft.id
+            ? 'Save changes'
+            : draft.publishToStore
+              ? 'Publish to Library + Book Store'
+              : 'Publish to Library'}
         </Button>
         <span className="text-[10px] text-slate-500">
           {isAdmin

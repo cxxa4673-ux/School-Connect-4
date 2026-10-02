@@ -398,7 +398,7 @@ describe('Teacher account — Phase 7: definitive structural checks', () => {
       const t = (document.querySelector('main')?.textContent || '').replace(/\s+/g, ' ').trim();
       if (t.length < 40) { count(`roleguard:${v}:blank`, 1); continue; }
       const isOtherRoleUi = /^institution-/.test(v)
-        ? /Campus Overview|Enrolled Students|Admin Activity Log|Faculty Showcase|Add Student by Unique/i.test(t)
+        ? /Campus dashboard|Invite a student|Campus Overview|Enrolled Students|Admin Activity Log|Faculty Showcase|Create New Batch/i.test(t)
         : /Child Live Overview|Linked Child|Child Report|AI Progress Guard/i.test(t);
       if (isOtherRoleUi) {
         record({

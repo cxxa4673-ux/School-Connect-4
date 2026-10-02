@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PreparationProvider } from '../../../context/PreparationContext';
 import { Library } from '../Library';
 import type { ResourceItem } from '../../../types';
+import { requestLibraryManage } from '../../../lib/libraryFocus';
 
 const state = vi.hoisted(() => ({
   currentUser: {
@@ -60,8 +61,9 @@ const mount = () =>
 
 describe('Library page', () => {
   beforeEach(() => {
-    // Shelf chips ki yaaddasht test ke beech leak na ho.
+    // Shelf usage aur one-shot navigation intent test ke beech leak na ho.
     localStorage.clear();
+    sessionStorage.clear();
     state.currentUser = {
       id: 'student-a',
       name: 'A',
@@ -108,6 +110,31 @@ describe('Library page', () => {
     fireEvent.click(school);
     expect(ncert.getAttribute('aria-pressed')).toBe('false');
     expect(school.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('seller ka nayi book publish shortcut seedha upload form kholta hai', () => {
+    state.currentUser = {
+      id: 'teacher-a',
+      name: 'Teacher A',
+      role: 'teacher',
+      standardClass: 'Class 12',
+      institutionId: 'school-a',
+    };
+    requestLibraryManage();
+    mount();
+
+    expect(screen.getByRole('button', { name: 'School Library' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('Nayi book publish karo')).toBeTruthy();
+    expect(screen.getByPlaceholderText(/Title —/)).toBeTruthy();
+    expect((screen.getByDisplayValue('Book') as HTMLSelectElement).value).toBe('Book');
+    expect((screen.getByLabelText(/Book Store me publish karo/) as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByRole('button', { name: 'Publish to Library + Book Store' })).toBeTruthy();
+    expect(sessionStorage.getItem('sc:libraryManage')).toBeNull();
+
+    cleanup();
+    mount();
+    expect(screen.getByRole('button', { name: 'NCERT Hub' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.queryByText('Naya material daalo')).toBeNull();
   });
 
   it('jis class ki NCERT book nahi hai, wahan se seedha School Library khulti hai', () => {

@@ -69,10 +69,30 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
     }
   );
 
+  it('institution ka home Campus Dashboard kholta hai, batches-only view nahi', () => {
+    state.currentUser = makeUser({ role: 'institution_admin' });
+    state.currentView = 'institution-batches';
+    render(<MobileBottomNavigation />);
+    const home = document.getElementById('mobile-nav-home-tab')!;
+    fireEvent.click(home);
+    expect(state.setCurrentView).toHaveBeenCalledWith('institution-portal');
+    expect(home.textContent).toContain('Campus');
+  });
+
   it('parents ke liye Library tab nahi (wo page unke liye nahi hai)', () => {
     state.currentUser = makeUser({ role: 'parent' });
     render(<MobileBottomNavigation />);
     expect(document.getElementById('mobile-nav-library-tab')).toBeNull();
+  });
+
+  it('parent home mobile tab active rehta hai across the dashboard sections', () => {
+    state.currentUser = makeUser({ role: 'parent' });
+    state.currentView = 'parent-tests';
+    render(<MobileBottomNavigation />);
+    const home = document.getElementById('mobile-nav-home-tab')!;
+    expect(home.getAttribute('aria-current')).toBe('page');
+    fireEvent.click(home);
+    expect(state.setCurrentView).toHaveBeenCalledWith('parent-mirror');
   });
 
   it('profile tab hata diya gaya — koi dead/duplicate entry nahi', () => {
