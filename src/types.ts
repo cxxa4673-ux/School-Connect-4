@@ -531,12 +531,25 @@ export interface TestAttempt {
   isSample?: boolean;
 }
 
+export interface MasterExamOption {
+  id: string;
+  label: string;
+  category?: 'Engineering' | 'Medical' | 'Defence' | 'Civil Services' | 'Board' | 'Other';
+  subjects?: SubjectName[];
+  markingScheme?: { correct: number; incorrect: number };
+  durationMinutes?: number;
+  isActive?: boolean;
+  createdAt?: string;
+}
+
 export interface SyllabusTopic {
   id: string;
   name: string;
   completed: boolean;
-  difficulty: 'Easy' | 'Medium' | 'Hard';
-  weightageLevel: 'High' | 'Medium' | 'Low';
+  difficulty?: 'Easy' | 'Medium' | 'Hard';
+  weightageLevel?: 'High' | 'Medium' | 'Low';
+  syllabusStatus?: 'in' | 'out' | 'reduced';
+  exams?: string[];
   lastRevisedDate?: string;
   confidenceLevel?: string;
 }
@@ -552,6 +565,8 @@ export interface SyllabusChapter {
   isHighYield: boolean;
   formulaSheetAvailable: boolean;
   expectedQuestions?: number;
+  targetExam?: string;
+  exams?: string[];
 }
 
 export interface DailyGoal {

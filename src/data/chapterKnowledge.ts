@@ -25,6 +25,11 @@ export interface KnowledgeFormula {
   name: string;
   expr: string;
   note?: string;
+  topicId?: string;
+  topic?: string;
+  exams?: string[];
+  syllabusStatus?: 'in' | 'out' | 'reduced';
+  examTag?: string;
 }
 
 export interface KnowledgeNoteSection {

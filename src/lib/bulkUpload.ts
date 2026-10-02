@@ -401,3 +401,166 @@ Static friction adjusts itself up to the limiting value f_max = μs N; kinetic f
 - Using μk when the block is at rest.
 - Forgetting the pseudo force in an accelerating frame.
 `;
+
+/* ------------------------------------------------------------------ */
+/* Syllabus CSV / JSON                                                */
+/* ------------------------------------------------------------------ */
+
+export const SYLLABUS_CSV_TEMPLATE = `standardClass,subject,chapter,topic,weightagePercent,difficulty,isHighYield,targetExam
+Class 11,Physics,Units & Measurements,Dimensional Analysis & Error Propagation,8,Easy,true,JEE Main
+Class 11,Physics,Units & Measurements,Significant Figures & Vernier Calipers,8,Medium,true,JEE Main
+Class 11,Physics,Thermodynamics & KTG,First Law of Thermodynamics & PV Work,7,Medium,true,JEE Main
+Class 11,Physics,Thermodynamics & KTG,Carnot Engine & Second Law,7,Hard,true,JEE Main
+Class 12,Physics,Ray Optics & Optical Instruments,Reflection & Spherical Mirrors,8,Easy,true,JEE Main
+Class 12,Physics,Ray Optics & Optical Instruments,Prism Dispersion & Angle of Minimum Deviation,8,Medium,true,JEE Main
+Class 11,Chemistry,Chemical Bonding & Molecular Structure,VSEPR Theory & Molecular Geometry,8,Medium,true,JEE Main
+Class 11,Chemistry,Chemical Bonding & Molecular Structure,Hybridisation & Bond Order,8,Hard,true,JEE Main
+Class 12,Chemistry,Aldehydes Ketones & Carboxylic Acids,Nucleophilic Addition Reactions,8,Medium,true,JEE Main
+Class 11,Mathematics,Quadratic Equations & Sequences,Location of Roots & Common Roots,7,Hard,true,JEE Main
+Class 12,Mathematics,Definite Integrals & Differential Equations,King Property & Standard Forms,12,Medium,true,JEE Main
+Class 11,Biology,Cell Biology & Biomolecules,Cell Organelles & Mitosis Meiosis,9,Medium,true,NEET UG
+Class 12,Biology,Principles of Inheritance & Variation,Mendelian Genetics & Pedigree Analysis,10,Easy,true,NEET UG
+`;
+
+export interface SyllabusUploadResult {
+  chapters: import('../types').SyllabusChapter[];
+  errors: string[];
+  totalTopics: number;
+}
+
+export function parseSyllabusUpload(
+  raw: string,
+  format: 'csv' | 'json',
+  defaults?: { standardClass?: string; subject?: SubjectName; targetExam?: string }
+): SyllabusUploadResult {
+  const errors: string[] = [];
+  const chaptersMap = new Map<string, import('../types').SyllabusChapter>();
+  let totalTopics = 0;
+
+  if (format === 'json') {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      return { chapters: [], errors: ['Invalid JSON format.'], totalTopics: 0 };
+    }
+    const list = Array.isArray(parsed) ? parsed : [parsed];
+    list.forEach((item, idx) => {
+      if (!item || typeof item !== 'object') {
+        errors.push(`Row ${idx + 1}: Expected an object.`);
+        return;
+      }
+      const it = item as Record<string, any>;
+      const subj = normalizeSubject(it.subject || defaults?.subject) || 'Physics';
+      const sClass = String(it.standardClass || it.standard_class || defaults?.standardClass || 'Class 12').trim();
+      const chName = String(it.name || it.chapter || '').trim();
+      if (!chName) {
+        errors.push(`Row ${idx + 1}: Missing chapter name.`);
+        return;
+      }
+      const chKey = `${sClass}|${subj}|${chName}`.toLowerCase();
+      const chId = it.id || `ch_${subj.slice(0, 3).toLowerCase()}_${hash(chKey)}`;
+      let existing = chaptersMap.get(chKey);
+      if (!existing) {
+        existing = {
+          id: chId,
+          subject: subj,
+          name: chName,
+          standardClass: sClass,
+          weightagePercent: Number(it.weightagePercent || it.weightage_percent || 0),
+          isHighYield: Boolean(it.isHighYield || it.is_high_yield),
+          formulaSheetAvailable: true,
+          status: 'Not Started',
+          topics: [],
+        };
+        chaptersMap.set(chKey, existing);
+      }
+      const rawTopics = Array.isArray(it.topics) ? it.topics : (it.topic ? [it.topic] : []);
+      rawTopics.forEach((tp: any, tIdx: number) => {
+        const tpName = typeof tp === 'string' ? tp : String(tp.name || tp.title || '').trim();
+        if (!tpName) return;
+        totalTopics += 1;
+        existing!.topics.push({
+          id: tp.id || `top_${hash(`${chKey}|${tpName}|${tIdx}`)}`,
+          name: tpName,
+          completed: false,
+          difficulty: tp.difficulty === 'Hard' ? 'Hard' : tp.difficulty === 'Easy' ? 'Easy' : 'Medium',
+          weightageLevel: tp.weightageLevel === 'Low' ? 'Low' : tp.weightageLevel === 'Medium' ? 'Medium' : 'High',
+        });
+      });
+    });
+    return { chapters: Array.from(chaptersMap.values()), errors, totalTopics };
+  }
+
+  // CSV format
+  const rows = parseCsv(raw);
+  if (!rows.length) return { chapters: [], errors: ['CSV file is empty.'], totalTopics: 0 };
+
+  const header = rows[0].map((h) => norm(h));
+  const colIndex = (keys: string[]): number => {
+    for (const k of keys) {
+      const idx = header.indexOf(norm(k));
+      if (idx !== -1) return idx;
+    }
+    return -1;
+  };
+
+  const classIdx = colIndex(['standardclass', 'class', 'standard_class', 'grade']);
+  const subjIdx = colIndex(['subject', 'subj']);
+  const chIdx = colIndex(['chapter', 'chaptername', 'name', 'unit']);
+  const topicIdx = colIndex(['topic', 'topicname', 'subtopic']);
+  const wtIdx = colIndex(['weightagepercent', 'weightage', 'weightage_percent', 'marks']);
+  const diffIdx = colIndex(['difficulty', 'diff', 'level']);
+  const highYieldIdx = colIndex(['ishighyield', 'highyield', 'is_high_yield']);
+
+  for (let r = 1; r < rows.length; r += 1) {
+    const row = rows[r];
+    if (!row || !row.some((cell) => cell.trim())) continue;
+
+    const sClass = (classIdx !== -1 ? row[classIdx] : '') || defaults?.standardClass || 'Class 12';
+    const subjRaw = (subjIdx !== -1 ? row[subjIdx] : '') || defaults?.subject || 'Physics';
+    const subj = normalizeSubject(subjRaw) || 'Physics';
+    const chName = (chIdx !== -1 ? row[chIdx] : '').trim();
+    const tpName = (topicIdx !== -1 ? row[topicIdx] : '').trim();
+    const wt = wtIdx !== -1 ? Number(row[wtIdx]) || 0 : 0;
+    const diff = diffIdx !== -1 ? row[diffIdx].trim() : 'Medium';
+    const isHY = highYieldIdx !== -1 ? /true|yes|1|high/i.test(row[highYieldIdx]) : false;
+
+    if (!chName) {
+      errors.push(`Row ${r + 1}: Chapter name is empty.`);
+      continue;
+    }
+
+    const chKey = `${sClass}|${subj}|${chName}`.toLowerCase();
+    let existing = chaptersMap.get(chKey);
+    if (!existing) {
+      existing = {
+        id: `ch_${subj.slice(0, 3).toLowerCase()}_${hash(chKey)}`,
+        subject: subj,
+        name: chName,
+        standardClass: sClass,
+        weightagePercent: wt,
+        isHighYield: isHY,
+        formulaSheetAvailable: true,
+        status: 'Not Started',
+        topics: [],
+      };
+      chaptersMap.set(chKey, existing);
+    }
+    if (wt > 0 && !existing.weightagePercent) existing.weightagePercent = wt;
+    if (isHY) existing.isHighYield = true;
+
+    if (tpName) {
+      totalTopics += 1;
+      existing.topics.push({
+        id: `top_${hash(`${chKey}|${tpName}|${existing.topics.length}`)}`,
+        name: tpName,
+        completed: false,
+        difficulty: /hard/i.test(diff) ? 'Hard' : /easy/i.test(diff) ? 'Easy' : 'Medium',
+        weightageLevel: isHY ? 'High' : 'Medium',
+      });
+    }
+  }
+
+  return { chapters: Array.from(chaptersMap.values()), errors, totalTopics };
+}

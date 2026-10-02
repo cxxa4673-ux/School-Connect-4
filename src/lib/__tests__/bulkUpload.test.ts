@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { NOTES_MARKDOWN_TEMPLATE, QUESTION_CSV_TEMPLATE, parseCsv, parseNotesUpload, parseQuestionUpload } from '../bulkUpload';
+import {
+  NOTES_MARKDOWN_TEMPLATE,
+  QUESTION_CSV_TEMPLATE,
+  SYLLABUS_CSV_TEMPLATE,
+  parseCsv,
+  parseNotesUpload,
+  parseQuestionUpload,
+  parseSyllabusUpload,
+} from '../bulkUpload';
 
 const defaults = { examType: 'JEE Main', authorId: 'tch_1', authorName: 'Ms. Rao' };
 
@@ -125,5 +133,39 @@ describe('parseNotesUpload', () => {
     expect(parseNotesUpload(NOTES_MARKDOWN_TEMPLATE, 'notes.md', base).item!.title).toBe('Laws of Motion notes');
     // No title anywhere → explicit error the form can recover from.
     expect(parseNotesUpload('- a\n- b', 'x.txt', untitled).error).toMatch(/title/);
+  });
+});
+
+describe('parseSyllabusUpload (CSV & JSON)', () => {
+  it('parses the shipped syllabus template completely and groups topics into chapters', () => {
+    const r = parseSyllabusUpload(SYLLABUS_CSV_TEMPLATE, 'csv');
+    expect(r.errors).toEqual([]);
+    expect(r.chapters.length).toBeGreaterThan(5);
+    expect(r.totalTopics).toBeGreaterThan(10);
+    const optics = r.chapters.find((c) => c.name.includes('Ray Optics'));
+    expect(optics).toBeDefined();
+    expect(optics?.standardClass).toBe('Class 12');
+    expect(optics?.subject).toBe('Physics');
+    expect(optics?.topics.length).toBe(2);
+  });
+
+  it('accepts JSON syllabus structures', () => {
+    const json = JSON.stringify([
+      {
+        standardClass: 'Class 11',
+        subject: 'Physics',
+        chapter: 'Kinematics',
+        weightagePercent: 8,
+        topics: [
+          { name: 'Motion in 1D', difficulty: 'Easy' },
+          { name: 'Projectile Motion', difficulty: 'Hard' },
+        ],
+      },
+    ]);
+    const r = parseSyllabusUpload(json, 'json');
+    expect(r.errors).toEqual([]);
+    expect(r.chapters.length).toBe(1);
+    expect(r.chapters[0].name).toBe('Kinematics');
+    expect(r.chapters[0].topics.length).toBe(2);
   });
 });

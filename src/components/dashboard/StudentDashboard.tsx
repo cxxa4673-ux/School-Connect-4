@@ -210,9 +210,22 @@ export const StudentDashboard: React.FC = () => {
   })();
   const showWeaknessCard = testAttempts.length > 0;
 
-  // Calculate syllabus stats
-  const totalTopics = syllabus.reduce((acc, ch) => acc + ch.topics.length, 0);
-  const completedTopics = syllabus.reduce(
+  // Calculate syllabus stats — scoped to student's class if set, otherwise all syllabus
+  const scopedSyllabus = useMemo(() => {
+    if (!currentUser?.standardClass || currentUser.standardClass.toLowerCase().includes('dropper')) {
+      return syllabus;
+    }
+    const cls = currentUser.standardClass.toLowerCase();
+    const is11 = cls.includes('11');
+    const is12 = cls.includes('12');
+    if (!is11 && !is12) return syllabus;
+    const match = is11 ? 'class 11' : 'class 12';
+    const filtered = syllabus.filter((ch) => !ch.standardClass || ch.standardClass.toLowerCase().includes(match));
+    return filtered.length > 0 ? filtered : syllabus;
+  }, [syllabus, currentUser?.standardClass]);
+
+  const totalTopics = scopedSyllabus.reduce((acc, ch) => acc + ch.topics.length, 0);
+  const completedTopics = scopedSyllabus.reduce(
     (acc, ch) => acc + ch.topics.filter((t) => t.completed).length,
     0
   );
@@ -971,7 +984,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              {syllabus.slice(0, 4).map((ch) => {
+              {scopedSyllabus.slice(0, 4).map((ch) => {
                 const comp = ch.topics.filter((t) => t.completed).length;
                 const total = ch.topics.length;
                 // A chapter with no topics (or a corrupt persisted row) would make
@@ -985,7 +998,14 @@ export const StudentDashboard: React.FC = () => {
                         now wraps to a second line and the percentage reserves its
                         own space (`shrink-0`) instead of squeezing the text. */}
                     <div className="flex items-start justify-between gap-2 text-xs">
-                      <span className="min-w-0 font-semibold text-slate-200">{ch.name}</span>
+                      <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
+                        {ch.standardClass && (
+                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-mono">
+                            {ch.standardClass}
+                          </span>
+                        )}
+                        <span className="font-semibold text-slate-200">{ch.name}</span>
+                      </div>
                       <span className="shrink-0 font-mono text-xs font-semibold text-blue-400">{pct}%</span>
                     </div>
                     <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">

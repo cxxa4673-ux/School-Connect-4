@@ -529,7 +529,7 @@ export const INITIAL_TEST_ATTEMPTS: TestAttempt[] = [
 ];
 
 export const INITIAL_SYLLABUS: SyllabusChapter[] = [
-  // Physics
+  // Physics - Class 12
   {
     id: 'ch_phy_optics',
     subject: 'Physics',
@@ -563,6 +563,7 @@ export const INITIAL_SYLLABUS: SyllabusChapter[] = [
       { id: 'top_ele_4', name: 'Capacitance & Dielectric Insertion', completed: true, difficulty: 'Hard', weightageLevel: 'High' },
     ],
   },
+  // Physics - Class 11
   {
     id: 'ch_phy_thermo',
     subject: 'Physics',
@@ -578,7 +579,22 @@ export const INITIAL_SYLLABUS: SyllabusChapter[] = [
       { id: 'top_thm_3', name: 'Carnot Engine Efficiency & Second Law', completed: false, difficulty: 'Medium', weightageLevel: 'High' },
     ],
   },
-  // Chemistry
+  {
+    id: 'ch_phy_kinematics',
+    subject: 'Physics',
+    name: 'Units, Dimensions & Kinematics',
+    standardClass: 'Class 11',
+    weightagePercent: 8,
+    isHighYield: true,
+    formulaSheetAvailable: true,
+    status: 'Completed',
+    topics: [
+      { id: 'top_kin_1', name: 'Dimensional Analysis & Error Propagation', completed: true, difficulty: 'Easy', weightageLevel: 'Medium' },
+      { id: 'top_kin_2', name: 'Motion in a Straight Line & Graphs', completed: true, difficulty: 'Medium', weightageLevel: 'High' },
+      { id: 'top_kin_3', name: 'Projectile & Relative Motion in 2D', completed: true, difficulty: 'Hard', weightageLevel: 'High' },
+    ],
+  },
+  // Chemistry - Class 12
   {
     id: 'ch_chem_organic_ald',
     subject: 'Chemistry',
@@ -611,7 +627,23 @@ export const INITIAL_SYLLABUS: SyllabusChapter[] = [
       { id: 'top_crd_4', name: 'Isomerism (Geometrical & Optical)', completed: false, difficulty: 'Hard', weightageLevel: 'High' },
     ],
   },
-  // Mathematics
+  // Chemistry - Class 11
+  {
+    id: 'ch_chem_bonding',
+    subject: 'Chemistry',
+    name: 'Chemical Bonding & Molecular Structure',
+    standardClass: 'Class 11',
+    weightagePercent: 8,
+    isHighYield: true,
+    formulaSheetAvailable: true,
+    status: 'Completed',
+    topics: [
+      { id: 'top_bnd_1', name: 'VSEPR Theory & Molecular Geometry', completed: true, difficulty: 'Medium', weightageLevel: 'High' },
+      { id: 'top_bnd_2', name: 'Hybridisation & Bond Order (MOT)', completed: true, difficulty: 'Hard', weightageLevel: 'High' },
+      { id: 'top_bnd_3', name: 'Hydrogen Bonding & Dipole Moment', completed: true, difficulty: 'Easy', weightageLevel: 'Medium' },
+    ],
+  },
+  // Mathematics - Class 12
   {
     id: 'ch_math_integrals',
     subject: 'Mathematics',
@@ -641,6 +673,54 @@ export const INITIAL_SYLLABUS: SyllabusChapter[] = [
       { id: 'top_mat_1', name: 'Matrix Multiplication & Transpose Properties', completed: true, difficulty: 'Easy', weightageLevel: 'Medium' },
       { id: 'top_mat_2', name: 'Adjoint and Inverse of a Matrix', completed: true, difficulty: 'Medium', weightageLevel: 'High' },
       { id: 'top_mat_3', name: 'System of Linear Equations & Cramer Rule', completed: true, difficulty: 'Medium', weightageLevel: 'High' },
+    ],
+  },
+  // Mathematics - Class 11
+  {
+    id: 'ch_math_quadratic',
+    subject: 'Mathematics',
+    name: 'Quadratic Equations & Sequences',
+    standardClass: 'Class 11',
+    weightagePercent: 7,
+    isHighYield: true,
+    formulaSheetAvailable: true,
+    status: 'Completed',
+    topics: [
+      { id: 'top_quad_1', name: 'Location of Roots & Common Roots', completed: true, difficulty: 'Hard', weightageLevel: 'High' },
+      { id: 'top_quad_2', name: 'Arithmetic & Geometric Progressions (AP/GP)', completed: true, difficulty: 'Easy', weightageLevel: 'Medium' },
+      { id: 'top_quad_3', name: 'AM-GM Inequality & Telescoping Series', completed: true, difficulty: 'Medium', weightageLevel: 'High' },
+    ],
+  },
+  // Biology - Class 12
+  {
+    id: 'ch_bio_genetics',
+    subject: 'Biology',
+    name: 'Principles of Inheritance & Variation',
+    standardClass: 'Class 12',
+    weightagePercent: 10,
+    isHighYield: true,
+    formulaSheetAvailable: true,
+    status: 'In Progress',
+    topics: [
+      { id: 'top_gen_1', name: 'Mendelian Inheritance & Monohybrid/Dihybrid Cross', completed: true, difficulty: 'Easy', weightageLevel: 'High' },
+      { id: 'top_gen_2', name: 'Linkage, Recombination & Chromosomal Theory', completed: false, difficulty: 'Hard', weightageLevel: 'High' },
+      { id: 'top_gen_3', name: 'Sex Determination & Genetic Disorders (Pedigree)', completed: true, difficulty: 'Medium', weightageLevel: 'High' },
+    ],
+  },
+  // Biology - Class 11
+  {
+    id: 'ch_bio_cell',
+    subject: 'Biology',
+    name: 'Cell: The Unit of Life & Cell Cycle',
+    standardClass: 'Class 11',
+    weightagePercent: 9,
+    isHighYield: true,
+    formulaSheetAvailable: true,
+    status: 'Completed',
+    topics: [
+      { id: 'top_cell_1', name: 'Prokaryotic vs Eukaryotic Cell Organelles', completed: true, difficulty: 'Easy', weightageLevel: 'Medium' },
+      { id: 'top_cell_2', name: 'Mitosis, Meiosis & Crossing Over Stages', completed: true, difficulty: 'Medium', weightageLevel: 'High' },
+      { id: 'top_cell_3', name: 'Biomolecules & Enzyme Kinetics', completed: true, difficulty: 'Hard', weightageLevel: 'High' },
     ],
   },
 ];

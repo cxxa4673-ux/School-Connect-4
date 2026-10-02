@@ -14,6 +14,7 @@ import {
 import { isDemoUser } from '../../lib/userScope';
 import { avatarSrc } from '../../lib/avatar';
 import { ExamClassManager } from '../admin/ExamClassManager';
+import { BulkContentUpload } from '../admin/BulkContentUpload';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
 import { fetchCollection } from '../../services/dataService';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
@@ -1286,9 +1287,14 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
         </div>
       )}
 
-      {/* Tab: Manage Exams & Classes */}
+      {/* Tab: Manage Exams & Classes & Bulk Upload Studio */}
       {activeTab === 'settings' && (
-        <ExamClassManager />
+        <div className="space-y-8">
+          <ExamClassManager />
+          <div className="pt-4 border-t border-slate-800">
+            <BulkContentUpload />
+          </div>
+        </div>
       )}
 
       {/* Tab: Institute Tests & Ranks */}
