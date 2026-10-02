@@ -319,7 +319,7 @@ describe('Teacher account — Phase 3: forms, data entry and CRUD', () => {
     // Fail loudly rather than cascading: if the bank is still empty the five
     // downstream checks (picker, My Published Tests, storage, Preview, withdraw)
     // would all report phantoms blamed on the test flow instead of this step.
-    if (!/My Question Bank \([1-9]/.test((document.body.textContent || '').replace(/\s+/g, ' '))) {
+    if (!/Question Bank\s*[1-9]/.test((document.body.textContent || '').replace(/\s+/g, ' '))) {
       record({
         severity: 'critical', area: 'probe', view: 'teacher-create-question',
         title: 'PROBE SETUP FAILED: the question this test needs was not published',

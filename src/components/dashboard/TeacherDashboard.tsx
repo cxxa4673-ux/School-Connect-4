@@ -42,8 +42,12 @@ import {
   Users,
   Sparkles,
   ArrowRight,
+  ChevronRight,
   BookOpen,
   ListChecks,
+  Calendar,
+  MessageCircle,
+  GraduationCap,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
@@ -385,6 +389,76 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     ? Math.round((myRatings.reduce((a, b) => a + b, 0) / myReviewCount) * 10) /
       10
     : 0;
+
+  /* ------------------------------------------------------------------ *
+   * Dashboard (overview tab) — derived, honest numbers.
+   *
+   * Redesign (2026-10-02): the faculty portal opened on a tab called
+   * "Faculty Overview" that was really just four counters, so a teacher
+   * signing in had no sense of what needed doing TODAY. These derived values
+   * feed the new dashboard: a single priority strip at the top, metric cards
+   * that carry a proportion (not only a count), and a question-bank mix.
+   * Every one of them is computed from state the teacher actually owns — a
+   * fresh account reads 0 / "—", never a seeded showcase number.
+   * ------------------------------------------------------------------ */
+
+  /** My next scheduled classroom test — today's first, else the next upcoming. */
+  const nextScheduledTest = (() => {
+    const now = Date.now();
+    const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
+      (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
+    const dated = myTests.filter((t) => t.scheduledAt);
+    const today = dated
+      .filter(
+        (t) =>
+          new Date(t.scheduledAt as string).toDateString() ===
+          new Date().toDateString(),
+      )
+      .sort(byDate)[0];
+    const upcoming = dated
+      .filter((t) => Date.parse(t.scheduledAt as string) > now)
+      .sort(byDate)[0];
+    return { pick: today || upcoming, isToday: Boolean(today) };
+  })();
+
+  /** Question bank mix by difficulty — a bank that is 100% "Easy" is a weak bank. */
+  const questionMix = (['Easy', 'Medium', 'Hard'] as const).map((level) => ({
+    level,
+    count: myQuestionList.filter((q) => (q.difficulty || 'Medium') === level).length,
+  }));
+
+  /** Learners on MY batches (shared-institution placeholder never counted). */
+  const myBatchStudents = myBatches.reduce(
+    (sum, b) => sum + (Number(b.studentCount) || 0),
+    0,
+  );
+
+  /** Average attempts per published test — "is anybody actually sitting these?" */
+  const attemptsPerTest = myTests.length
+    ? Math.round((myTotalAttempts / myTests.length) * 10) / 10
+    : 0;
+
+  /** How many of my tests have been sat at least once (the reach, not the count). */
+  const testsWithAttempts = myTests.filter((t) =>
+    (testAttempts || []).some((a) => a.testId === t.id),
+  ).length;
+  const testReachPercent = myTests.length
+    ? Math.round((testsWithAttempts / myTests.length) * 100)
+    : 0;
+
+  /** Every doubt thread I am on, so "open" can be shown as a share of the total. */
+  const myDoubtChannels = (channels || []).filter(
+    (ch) =>
+      ch.isDoubtChannel &&
+      (ch.teacherId === currentUser.id ||
+        (ch.participantIds || []).includes(currentUser.id)),
+  );
+  const clearedDoubtPercent = myDoubtChannels.length
+    ? Math.round(
+        ((myDoubtChannels.length - openDoubts.length) / myDoubtChannels.length) * 100,
+      )
+    : 0;
+
   const [activeTab, setActiveTab] = useState<
     | 'overview'
     | 'batches'
@@ -864,92 +938,151 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
-      <div className="space-y-6 max-w-7xl mx-auto pb-10">
-        {/* Teacher Profile Banner */}
-        <div className="p-5 rounded-xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+      {/* `min-w-0` + `max-w-full`: the content column (App.tsx `<main>`) is an
+          overflow-y-auto flex child, so ANY descendant wider than it turns the
+          whole page into a left-right scroller. Pinning the portal root to the
+          column width means an over-wide child clips/wraps instead of dragging
+          a horizontal scrollbar under every screen. */}
+      <div className="space-y-4 max-w-7xl w-full min-w-0 mx-auto pb-8">
+        {/* ------------------------------------------------------------------
+            Faculty header.
+
+            Redesign (2026-10-02): this used to be a purple-bordered "profile
+            banner" whose <h1> was the teacher's own NAME — so the faculty
+            portal's biggest line of text told you who you were, not what
+            screen you were on, and it looked nothing like the student
+            dashboard's header. It now follows exactly the same recipe as
+            StudentDashboard's greeting: `rounded-2xl`, the slate→accent
+            gradient, an <h1> that names the PAGE, and the person's name in
+            the supporting line beneath it.
+            ------------------------------------------------------------------ */}
+        <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-purple-950 shadow-sm text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex items-start gap-4 min-w-0">
             <img
               src={avatarSrc(currentUser.avatar)}
-              alt={currentUser.name}
-              className="w-14 h-14 rounded-xl object-cover border border-purple-400/50"
+              alt=""
+              aria-hidden="true"
+              className="w-12 h-12 shrink-0 rounded-xl object-cover border border-purple-400/40"
             />
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                  Faculty & Content Creator Portal
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30">
+                  Faculty Desk
                 </span>
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-xs text-slate-400 font-mono break-all">
                   ID: {currentUser.schoolConnectId}
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-1">
-                {currentUser.name}
+              {/* The H1 names the SCREEN. The teacher's name belongs in the
+                  line below it — same rule the student dashboard follows. */}
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                Faculty Dashboard
               </h1>
-              <p className="text-xs text-slate-300">
-                {currentUser.qualifications || 'Faculty'}
+              <p className="text-xs sm:text-sm text-slate-300 break-words">
+                Welcome back, {currentUser.name}!{' '}
+                {currentUser.qualifications ? `${currentUser.qualifications} • ` : ''}
+                {isLinkedToInstitution
+                  ? `Faculty at ${institution.name}`
+                  : 'Independent faculty — not attached to an institution'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             {/* FIX(m8): was hardcoded "New ★" + "0 Verified Student Reviews". */}
-            <div className="text-right hidden sm:block">
-              <div className="flex items-center gap-1 text-amber-400 font-bold text-sm justify-end">
-                <Star className="w-4 h-4 fill-amber-400" />
-                <span>{myReviewCount ? myAvgRating.toFixed(1) : 'New'}</span>
-              </div>
-              <span className="text-[10px] text-slate-400">
-                {myReviewCount} Verified Student Review
-                {myReviewCount === 1 ? '' : 's'}
+            <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/60 border border-slate-700/60">
+              <Star className="w-4 h-4 text-amber-400 fill-amber-400" aria-hidden="true" />
+              <span className="text-sm font-bold text-amber-300">
+                {myReviewCount ? myAvgRating.toFixed(1) : 'New'}
+              </span>
+              <span className="text-xs text-slate-400">
+                {myReviewCount} review{myReviewCount === 1 ? '' : 's'}
               </span>
             </div>
             <Button
               variant="primary"
               onClick={() => setActiveTab('create-question')}
               aria-pressed={activeTab === 'create-question'}
+              className="flex-1 sm:flex-none"
             >
-              <Plus className="w-4 h-4" />
-              <span>Create Question / Test</span>
+              <Plus className="w-4 h-4" aria-hidden="true" />
+              <span>New Question</span>
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => setActiveTab('create-test')}
+              aria-pressed={activeTab === 'create-test'}
+            >
+              <span>New Test</span>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
             </Button>
           </div>
         </div>
 
-        {/* Tabs */}
-        <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto">
+        {/* ------------------------------------------------------------------
+            Tab bar.
+
+            FIX(2026-10-02, horizontal scroll): this row was
+            `flex … overflow-x-auto` holding SEVEN chips whose labels ran to
+            ~150 characters ("Faculty Overview", "My Batches & Students",
+            "+ Add Question / PYQ", "My Question Bank (n)", "+ Create Test",
+            "Student Doubts Queue (n)", "Content Marketplace (Freemium)").
+            Chips are `whitespace-nowrap`, so the row was ~1100px wide and
+            every teacher — on a laptop, not just a phone — got a sideways
+            scrollbar with half the portal hidden off-screen to the right.
+
+            Two changes kill it for good:
+              1. `flex-wrap` — the row reflows onto a second line instead of
+                 scrolling. Nothing is ever hidden off-screen.
+              2. Short labels. The count moves into its own badge so the label
+                 itself stays one or two words.
+            ------------------------------------------------------------------ */}
+        <nav
+          aria-label="Faculty portal sections"
+          className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3"
+        >
           {/* FIX(a11y): the selected tab used to be colour-only (bg-purple-600 vs
               text-slate-400). Chip's `selected` prop adds aria-pressed, and
               aria-current keeps the tab-bar semantics the audit suite asserts. */}
-          <Chip selected={activeTab === 'overview'} onClick={() => setActiveTab('overview')} aria-current={activeTab === 'overview' ? 'true' : undefined}>
-            Faculty Overview
-          </Chip>
-          <Chip selected={activeTab === 'batches'} onClick={() => setActiveTab('batches')} aria-current={activeTab === 'batches' ? 'true' : undefined}>
-            My Batches & Students
-          </Chip>
-          <Chip selected={activeTab === 'create-question'} onClick={() => setActiveTab('create-question')} aria-current={activeTab === 'create-question' ? 'true' : undefined}>
-            + Add Question / PYQ
-          </Chip>
-          {/* FIX(T-005/T-006): entry point to manage questions already published.
-            "+ Add Question / PYQ" could only ever create — there was no way back
-            in to correct or withdraw one. */}
-          <Chip selected={activeTab === 'my-questions'} onClick={() => setActiveTab('my-questions')} aria-current={activeTab === 'my-questions' ? 'true' : undefined}>
-            My Question Bank ({myQuestions})
-          </Chip>
-          <Chip selected={activeTab === 'create-test'} onClick={() => setActiveTab('create-test')} aria-current={activeTab === 'create-test' ? 'true' : undefined}>
-            + Create Test
-          </Chip>
-          <Chip selected={activeTab === 'doubts'} onClick={() => setActiveTab('doubts')} aria-current={activeTab === 'doubts' ? 'true' : undefined}>
-            Student Doubts Queue ({openDoubts.length})
-          </Chip>
-          <Chip selected={activeTab === 'marketplace'} onClick={() => setActiveTab('marketplace')} aria-current={activeTab === 'marketplace' ? 'true' : undefined}>
-            Content Marketplace (Freemium)
-          </Chip>
-        </div>
+          {([
+            { id: 'overview', label: 'Dashboard', count: null },
+            { id: 'batches', label: 'My Batches', count: myBatches.length || null },
+            // FIX(T-005/T-006): entry point to manage questions already
+            // published. "Add Question" could only ever create — there was no
+            // way back in to correct or withdraw one.
+            { id: 'my-questions', label: 'Question Bank', count: myQuestions || null },
+            { id: 'create-question', label: 'Add Question', count: null },
+            { id: 'create-test', label: 'Create Test', count: null },
+            { id: 'doubts', label: 'Doubts', count: openDoubts.length || null },
+            { id: 'marketplace', label: 'Marketplace', count: myListings.length || null },
+          ] as const).map((tab) => (
+            <Chip
+              key={tab.id}
+              selected={activeTab === tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              aria-current={activeTab === tab.id ? 'true' : undefined}
+            >
+              <span>{tab.label}</span>
+              {tab.count != null && (
+                <span
+                  className={`px-1.5 rounded font-mono ${
+                    activeTab === tab.id
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-900/80 text-slate-300'
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              )}
+            </Chip>
+          ))}
+        </nav>
 
         {/* Tab: Batches */}
         {activeTab === 'batches' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-white tracking-wide">
                 Assigned Batches & Student Performance Roster
               </h2>
               <span className="text-xs text-purple-400 font-semibold">
@@ -960,7 +1093,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             </div>
 
             {!isLinkedToInstitution ? (
-              <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+              <div className="p-8 text-center bg-slate-900 rounded-2xl shadow-sm space-y-2">
                 <p className="text-sm font-bold text-white">
                   You are not attached to an institution
                 </p>
@@ -977,7 +1110,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             institution.batches.filter(
                 (b) => b.teacherId === currentUser.id || !b.teacherId,
               ).length === 0 ? (
-              <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+              <div className="p-8 text-center bg-slate-900 rounded-2xl shadow-sm space-y-2">
                 <p className="text-sm font-bold text-white">
                   No batches assigned yet
                 </p>
@@ -996,12 +1129,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </div>
             ) : (
               // ✨ Animation: batch cards stagger in 0.1s apart + lift on hover (spring 300)
-              <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4 [&>*]:min-w-0">
                 {institution.batches
                   .filter((b) => b.teacherId === currentUser.id || !b.teacherId)
                   .map((batch) => (
                     <StaggerItem key={batch.id}>
-                      <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                      <AnimatedCard className="p-4 rounded-2xl bg-slate-900 shadow-sm space-y-3">
                         <div className="flex items-start justify-between">
                           <div>
                             <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
@@ -1038,7 +1171,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-2 pt-2">
+                        {/* `flex-wrap`: three batch cards sit side by side from
+                            `md`, so each card is ~300px — two nowrap buttons do
+                            not fit on one line there and used to push the card
+                            (and the page) sideways. */}
+                        <div className="flex flex-wrap items-center gap-2 pt-2">
                           {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
                           <Button variant="primary" className="flex-1" onClick={() => { setTestTitle(batch.name + ' — Practice Drill'); setActiveTab('create-test'); }} title="Compose a drill for this batch — the test appears in Test Series on creation.">
                             Assign Practice Drill
@@ -1058,8 +1195,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {/* Tab: Doubts */}
         {activeTab === 'doubts' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-white uppercase tracking-wide flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-white tracking-wide flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-amber-400" />
                 <span>Active Student Doubts & Inquiries</span>
               </h2>
@@ -1069,7 +1206,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+            <div className="p-4 rounded-2xl bg-slate-900 shadow-sm space-y-3">
               {openDoubts.length === 0 ? (
                 <div className="py-10 text-center space-y-2">
                   <HelpCircle className="w-8 h-8 text-slate-500 mx-auto" />
@@ -1136,164 +1273,351 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
         {/* Tab 1: Overview */}
         {activeTab === 'overview' && (
-          /* ✨ Student dashboard jaisa box layout: metric cards → quick tools →
-             main grid. Har number asli state se aata hai, khaali jagah par
-             imaandaar empty state. */
-          <div className="space-y-6">
-            {/* 4 Faculty Metric Cards — ek nazar me poora kaam */}
-            <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          /* ✨ Student dashboard jaisa box layout: priority strip → metric
+             cards → quick tools → main grid. Har number asli state se aata
+             hai, khaali jagah par imaandaar empty state. */
+          <div className="space-y-4">
+            {/* ----------------------------------------------------------------
+                "Aaj ka kaam" — the one thing that needs this teacher NOW.
+
+                Redesign (2026-10-02): the overview opened straight onto four
+                counters, which answer "how much have I made?" but never
+                "what should I do next?". The student dashboard solves the
+                same problem with its "Aaj ka test" strip, so the faculty
+                dashboard gets the matching control, in priority order:
+                  1. students are waiting on a doubt   → answer it
+                  2. a test of mine runs today / next  → open the series
+                  3. bank is empty                     → publish question #1
+                When none of those is true the strip renders nothing at all
+                rather than inventing a chore.
+                ---------------------------------------------------------------- */}
+            {openDoubts.length > 0 ? (
+              <Button
+                variant="secondary"
+                fullWidth
+                align="left"
+                onClick={() => setActiveTab('doubts')}
+                className="gap-x-3 gap-y-1"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-amber-500/20 border border-amber-500/30 text-amber-300">
+                  <HelpCircle className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-bold text-amber-300">Aaj ka kaam</span>
+                  <span className="block text-sm font-bold text-white">
+                    {openDoubts.length} student doubt{openDoubts.length === 1 ? '' : 's'} waiting
+                  </span>
+                  <span className="block text-xs text-slate-400 truncate">
+                    {openDoubts[0].studentName || openDoubts[0].title} ·{' '}
+                    {openDoubts[0].subject || 'General'}
+                  </span>
+                </span>
+                <span className="flex items-center gap-1 text-xs font-semibold text-amber-300">
+                  Answer <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </Button>
+            ) : nextScheduledTest.pick ? (
+              <Button
+                variant="secondary"
+                fullWidth
+                align="left"
+                onClick={() => setCurrentView('test-series' as never)}
+                className="gap-x-3 gap-y-1"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-blue-500/20 border border-blue-500/30 text-blue-300">
+                  <Calendar className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-bold text-blue-300">
+                    {nextScheduledTest.isToday ? 'Aaj ka test' : 'Agla test'}
+                  </span>
+                  <span className="block text-sm font-bold text-white truncate">
+                    {nextScheduledTest.pick.title}
+                  </span>
+                  <span className="block text-xs text-slate-400">
+                    {new Date(nextScheduledTest.pick.scheduledAt as string).toLocaleString([], {
+                      day: 'numeric',
+                      month: 'short',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}{' '}
+                    · {nextScheduledTest.pick.durationMinutes} min
+                  </span>
+                </span>
+                <span className="flex items-center gap-1 text-xs font-semibold text-blue-300">
+                  Open <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </Button>
+            ) : myQuestions === 0 ? (
+              <Button
+                variant="secondary"
+                fullWidth
+                align="left"
+                onClick={() => setActiveTab('create-question')}
+                className="gap-x-3 gap-y-1"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-purple-500/20 border border-purple-500/30 text-purple-300">
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-bold text-purple-300">Pehla kadam</span>
+                  <span className="block text-sm font-bold text-white">
+                    Publish your first question
+                  </span>
+                  <span className="block text-xs text-slate-400">
+                    Bank bharne ke baad hi tests compose kiye ja sakte hain.
+                  </span>
+                </span>
+                <span className="flex items-center gap-1 text-xs font-semibold text-purple-300">
+                  Start <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </Button>
+            ) : null}
+
+            {/* 4 Faculty Metric Cards — ek nazar me poora kaam.
+                Geometry/palette is copied verbatim from StudentDashboard's
+                metric row (`bg-slate-900/90 shadow-sm`, `min-h-36`, a 2px
+                progress rail) so the two portals read as one product. */}
+            <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 [&>*]:min-w-0">
               <StaggerItem className="h-full">
                 <AnimatedCard
                   onClick={() => setActiveTab('my-questions')}
-                  className="h-full min-h-32 p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex flex-col justify-between cursor-pointer"
-                  title="My Question Bank kholo"
+                  className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+                  title="Open my question bank"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-300">Questions Curated</span>
+                  <div className="flex items-center justify-between text-slate-400">
+                    <span className="text-xs font-semibold text-slate-300">Question Bank</span>
                     <FilePlus className="w-4 h-4 text-purple-400" aria-hidden="true" />
                   </div>
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="text-2xl font-black text-white">{myQuestions}</span>
-                    <span className="text-xs text-slate-400 font-mono">in My Question Bank</span>
+                  <div className="mt-3">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-2xl font-black text-white">{myQuestions}</span>
+                      <span className="text-xs text-slate-400 font-mono font-medium">
+                        {myQuestions === 1 ? 'question' : 'questions'} authored
+                      </span>
+                    </div>
+                    {/* The rail is the DIFFICULTY MIX, not a vanity bar: a bank
+                        that is 100% Easy cannot build an honest mock, and this
+                        is the only place a teacher would notice. */}
+                    {myQuestions > 0 ? (
+                      <>
+                        <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden flex">
+                          {questionMix.map((m) => (
+                            <div
+                              key={m.level}
+                              className={
+                                m.level === 'Easy'
+                                  ? 'bg-emerald-500 h-full'
+                                  : m.level === 'Medium'
+                                  ? 'bg-amber-500 h-full'
+                                  : 'bg-rose-500 h-full'
+                              }
+                              style={{ width: `${(m.count / myQuestions) * 100}%` }}
+                            />
+                          ))}
+                        </div>
+                        <p className="text-xs text-slate-400 mt-1">
+                          {questionMix.map((m) => `${m.count} ${m.level}`).join(' · ')}
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-xs text-slate-400 mt-1">
+                        No questions authored yet — publish one to start the bank.
+                      </p>
+                    )}
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">
-                    {myQuestions > 0 ? 'Manage, edit ya withdraw karo' : 'Abhi koi question nahi bana'}
-                  </p>
                 </AnimatedCard>
               </StaggerItem>
 
               <StaggerItem className="h-full">
                 <AnimatedCard
                   onClick={() => setActiveTab('create-test')}
-                  className="h-full min-h-32 p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex flex-col justify-between cursor-pointer"
-                  title="Mere published tests"
+                  className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+                  title="Compose or manage my tests"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between text-slate-400">
                     <span className="text-xs font-semibold text-slate-300">Tests Published</span>
                     <Timer className="w-4 h-4 text-blue-400" aria-hidden="true" />
                   </div>
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="text-2xl font-black text-white">{myTests.length}</span>
-                    <span className="text-xs text-slate-400 font-mono">
-                      {myTotalAttempts} attempt{myTotalAttempts === 1 ? '' : 's'}
-                    </span>
+                  <div className="mt-3">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-2xl font-black text-blue-300">{myTests.length}</span>
+                      <span className="text-xs text-blue-300 font-mono font-semibold">
+                        {myTotalAttempts} attempt{myTotalAttempts === 1 ? '' : 's'}
+                      </span>
+                    </div>
+                    <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
+                      <div
+                        className="bg-blue-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-blue-500/50"
+                        style={{ width: `${testReachPercent}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-slate-400 mt-1">
+                      {myTests.length === 0
+                        ? 'No test composed yet.'
+                        : testsWithAttempts === 0
+                        ? 'Published, but nobody has sat one yet.'
+                        : `${testsWithAttempts}/${myTests.length} sat · ${attemptsPerTest} attempts per test`}
+                    </p>
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">
-                    {myTests.length > 0 ? 'Compose / withdraw yahi se' : 'Pehla test compose karo'}
-                  </p>
-                </AnimatedCard>
-              </StaggerItem>
-
-              <StaggerItem className="h-full">
-                <AnimatedCard
-                  onClick={() => setActiveTab('marketplace')}
-                  className="h-full min-h-32 p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex flex-col justify-between cursor-pointer"
-                  title="Content Marketplace kholo"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-300">Marketplace Listings</span>
-                    <ShoppingBag className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-                  </div>
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="text-2xl font-black text-white">{myListings.length}</span>
-                    <span className="text-xs text-slate-400 font-mono">
-                      {myReviewCount > 0 ? `${myAvgRating.toFixed(1)}★ avg` : 'New seller'}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500 mt-1">
-                    {myListings.length > 0 ? 'Students ko Marketplace me dikhta hai' : 'Pehli listing publish karo'}
-                  </p>
                 </AnimatedCard>
               </StaggerItem>
 
               <StaggerItem className="h-full">
                 <AnimatedCard
                   onClick={() => setActiveTab('doubts')}
-                  className="h-full min-h-32 p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex flex-col justify-between cursor-pointer"
-                  title="Doubt Resolution Queue kholo"
+                  className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+                  title="Open the student doubt queue"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between text-slate-400">
                     <span className="text-xs font-semibold text-slate-300">Open Doubts</span>
                     <HelpCircle className="w-4 h-4 text-amber-400" aria-hidden="true" />
                   </div>
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className={`text-2xl font-black ${openDoubts.length > 0 ? 'text-amber-300' : 'text-white'}`}>
-                      {openDoubts.length}
-                    </span>
-                    <span className="text-xs text-slate-400 font-mono">resolve baaki</span>
+                  <div className="mt-3">
+                    <div className="flex items-baseline gap-2">
+                      <span
+                        className={`text-2xl font-black ${
+                          openDoubts.length > 0 ? 'text-amber-300' : 'text-white'
+                        }`}
+                      >
+                        {openDoubts.length}
+                      </span>
+                      <span className="text-xs text-slate-400 font-mono font-medium">
+                        of {myDoubtChannels.length} thread
+                        {myDoubtChannels.length === 1 ? '' : 's'}
+                      </span>
+                    </div>
+                    <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
+                      <div
+                        className="bg-emerald-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-emerald-500/50"
+                        style={{ width: `${clearedDoubtPercent}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-slate-400 mt-1">
+                      {myDoubtChannels.length === 0
+                        ? 'No student has raised a doubt with you yet.'
+                        : openDoubts.length > 0
+                        ? `${clearedDoubtPercent}% cleared — students are waiting on the rest.`
+                        : 'Every doubt is cleared. Nice.'}
+                    </p>
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">
-                    {openDoubts.length > 0 ? 'Students intezaar me hain' : 'Sab doubts clear hain'}
-                  </p>
+                </AnimatedCard>
+              </StaggerItem>
+
+              <StaggerItem className="h-full">
+                <AnimatedCard
+                  onClick={() => setActiveTab('marketplace')}
+                  className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+                  title="Open the content marketplace"
+                >
+                  <div className="flex items-center justify-between text-slate-400">
+                    <span className="text-xs font-semibold text-slate-300">Marketplace Listings</span>
+                    <ShoppingBag className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                  </div>
+                  <div className="mt-3">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-2xl font-black text-emerald-300">
+                        {myListings.length}
+                      </span>
+                      <span className="text-xs text-emerald-300 font-mono font-semibold">
+                        {myReviewCount > 0 ? `${myAvgRating.toFixed(1)}★ avg` : 'New seller'}
+                      </span>
+                    </div>
+                    <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
+                      <div
+                        className="bg-amber-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-amber-500/50"
+                        style={{ width: `${(myAvgRating / 5) * 100}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-slate-400 mt-1">
+                      {myListings.length === 0
+                        ? 'Nothing listed yet — publish your first resource.'
+                        : myReviewCount === 0
+                        ? 'Live for your students. No reviews yet.'
+                        : `Rated by ${myReviewCount} student${myReviewCount === 1 ? '' : 's'}.`}
+                    </p>
+                  </div>
                 </AnimatedCard>
               </StaggerItem>
             </StaggerList>
 
-            {/* Quick tools box — ek tap me kaam shuru */}
-            <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
+            {/* Quick tools box — ek tap me kaam shuru.
+                Tile copy obeys the 12px type floor (the old `text-xs`
+                sub-labels were below it) and every tile keeps the same
+                geometry, so the row reads as one control family. */}
+            <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-purple-400" aria-hidden="true" />
                   <h2 className="text-sm font-bold text-white">Teaching &amp; Content Tools</h2>
                 </div>
-                <span className="text-xs text-slate-500">Ek tap me kaam shuru</span>
+                <span className="text-xs text-slate-400">Ek tap me kaam shuru</span>
               </div>
-              <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <StaggerItem className="h-full">
-                  <AnimatedCard
-                    onClick={() => setActiveTab('create-question')}
-                    className="h-full min-h-24 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 cursor-pointer flex flex-col items-start justify-between gap-2"
-                    title="Naya question ya PYQ banao"
-                  >
-                    <FilePlus className="w-4 h-4 text-purple-300" aria-hidden="true" />
-                    <span className="text-xs font-bold text-white text-left">+ Add Question / PYQ</span>
-                    <span className="text-[11px] text-slate-400 text-left">Bank me jayega, tests me use hoga</span>
-                  </AnimatedCard>
-                </StaggerItem>
-                <StaggerItem className="h-full">
-                  <AnimatedCard
-                    onClick={() => setActiveTab('create-test')}
-                    className="h-full min-h-24 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 cursor-pointer flex flex-col items-start justify-between gap-2"
-                    title="Question bank se test banao"
-                  >
-                    <Timer className="w-4 h-4 text-blue-300" aria-hidden="true" />
-                    <span className="text-xs font-bold text-white text-left">+ Compose Test</span>
-                    <span className="text-[11px] text-slate-400 text-left">CBT exam, Classroom Tests me jayega</span>
-                  </AnimatedCard>
-                </StaggerItem>
-                <StaggerItem className="h-full">
-                  <AnimatedCard
-                    onClick={() => {
+              <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 [&>*]:min-w-0">
+                {([
+                  {
+                    key: 'add-question',
+                    icon: FilePlus,
+                    tone: 'text-purple-300',
+                    label: 'Add Question / PYQ',
+                    hint: 'Bank me jayega, tests me use hoga',
+                    title: 'Naya question ya PYQ banao',
+                    onClick: () => setActiveTab('create-question'),
+                  },
+                  {
+                    key: 'compose-test',
+                    icon: Timer,
+                    tone: 'text-blue-300',
+                    label: 'Compose Test',
+                    hint: 'CBT exam, Classroom Tests me jayega',
+                    title: 'Question bank se test banao',
+                    onClick: () => setActiveTab('create-test'),
+                  },
+                  {
+                    key: 'publish-book',
+                    icon: BookOpen,
+                    tone: 'text-emerald-300',
+                    label: 'Publish a book',
+                    hint: 'Library + Store + Study, sab jagah dikhega',
+                    title: 'Library ka publish panel khulega — Book type chuna hua',
+                    onClick: () => {
                       setLibraryManageIntent({ contentType: 'Book' });
                       setCurrentView('ncert' as never);
-                    }}
-                    className="h-full min-h-24 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 cursor-pointer flex flex-col items-start justify-between gap-2"
-                    title="Library ka publish panel khulega — Book type chuna hua"
-                  >
-                    <BookOpen className="w-4 h-4 text-emerald-300" aria-hidden="true" />
-                    <span className="text-xs font-bold text-white text-left">Nayi book publish karo</span>
-                    <span className="text-[11px] text-slate-400 text-left">Library + Store + Study, sab jagah dikhega</span>
-                  </AnimatedCard>
-                </StaggerItem>
-                <StaggerItem className="h-full">
-                  <AnimatedCard
-                    onClick={() => setCurrentView('test-series' as never)}
-                    className="h-full min-h-24 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 cursor-pointer flex flex-col items-start justify-between gap-2"
-                    title="Classroom Tests page kholo"
-                  >
-                    <ListChecks className="w-4 h-4 text-amber-300" aria-hidden="true" />
-                    <span className="text-xs font-bold text-white text-left">Classroom Tests</span>
-                    <span className="text-[11px] text-slate-400 text-left">Published tests + student attempts</span>
-                  </AnimatedCard>
-                </StaggerItem>
+                    },
+                  },
+                  {
+                    key: 'classroom-tests',
+                    icon: ListChecks,
+                    tone: 'text-amber-300',
+                    label: 'Classroom Tests',
+                    hint: 'Published tests + student attempts',
+                    title: 'Classroom Tests page kholo',
+                    onClick: () => setCurrentView('test-series' as never),
+                  },
+                ] as const).map((tool) => {
+                  const Icon = tool.icon;
+                  return (
+                    <StaggerItem key={tool.key} className="h-full">
+                      <AnimatedCard
+                        onClick={tool.onClick}
+                        className="h-full min-h-24 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 cursor-pointer flex flex-col items-start justify-between gap-2"
+                        title={tool.title}
+                      >
+                        <Icon className={`w-4 h-4 ${tool.tone}`} aria-hidden="true" />
+                        <span className="text-xs font-bold text-white text-left">{tool.label}</span>
+                        <span className="text-xs text-slate-400 text-left">{tool.hint}</span>
+                      </AnimatedCard>
+                    </StaggerItem>
+                  );
+                })}
               </StaggerList>
             </div>
 
             {/* Main grid: doubts + mera content (left) | stats + batches (right) */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 [&>*]:min-w-0">
               <div className="lg:col-span-2 space-y-4">
                 {/* Recent Student Doubts Queue */}
-                <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
+                <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
                       <HelpCircle className="w-4 h-4 text-amber-400" aria-hidden="true" />
@@ -1315,12 +1639,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     ) : (
                       openDoubts.slice(0, 3).map((ch) => (
                         <StaggerItem key={ch.id}>
-                          <div className="p-3 rounded-xl bg-slate-800/70 border border-slate-700/80 text-xs flex items-start justify-between gap-3">
+                          <div className="p-3 rounded-xl bg-slate-800/70 text-xs flex items-start justify-between gap-3">
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
                                 <span className="font-bold text-white truncate">{ch.studentName || ch.title}</span>
                                 {ch.subject && (
-                                  <span className="text-[10px] text-blue-400 font-semibold px-1.5 py-0.5 rounded bg-blue-500/10 shrink-0">
+                                  <span className="text-xs text-blue-400 font-semibold px-1.5 py-0.5 rounded bg-blue-500/10 shrink-0">
                                     {ch.subject}
                                   </span>
                                 )}
@@ -1347,7 +1671,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </div>
 
                 {/* My Recent Tests — jo maine publish kiye */}
-                <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
+                <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
                       <Timer className="w-4 h-4 text-blue-400" aria-hidden="true" />
@@ -1361,7 +1685,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     )}
                   </div>
                   {myTests.length === 0 ? (
-                    <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/60 text-xs text-slate-400 flex items-center justify-between gap-3 flex-wrap">
+                    <div className="p-3 rounded-xl bg-slate-800/50 text-xs text-slate-400 flex items-center justify-between gap-3 flex-wrap">
                       <span>Abhi koi test publish nahi kiya.</span>
                       <Button variant="primary" onClick={() => setActiveTab('create-test')}>
                         <Plus className="w-3.5 h-3.5" />
@@ -1377,15 +1701,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                           const attempts = (testAttempts || []).filter((a) => a.testId === t.id).length;
                           return (
                             <StaggerItem key={t.id}>
-                              <div className="p-3 rounded-xl bg-slate-800/70 border border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
+                              <div className="p-3 rounded-xl bg-slate-800/70 flex flex-wrap items-center justify-between gap-3">
                                 <div className="min-w-0">
                                   <p className="text-xs font-bold text-white truncate">{t.title}</p>
-                                  <p className="text-[10px] text-slate-400 mt-0.5">
+                                  <p className="text-xs text-slate-400 mt-0.5">
                                     {t.testType} · {t.targetExam} · {t.questions?.length || t.questionCount || 0} Qs · {t.totalMarks} marks
                                   </p>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
-                                  <span className="text-[10px] text-slate-400 font-mono">
+                                  <span className="text-xs text-slate-400 font-mono">
                                     {attempts} attempt{attempts === 1 ? '' : 's'}
                                   </span>
                                   <Button variant="secondary" onClick={() => startCBTTest(t)} title="Preview this test in the CBT engine">
@@ -1404,7 +1728,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               {/* Right column: profile stats + batches */}
               <div className="space-y-4">
                 {/* Teaching Stats */}
-                <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
+                <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
                   <div className="flex items-center gap-2 mb-3">
                     <Award className="w-4 h-4 text-purple-400" aria-hidden="true" />
                     <h2 className="text-sm font-bold text-white">Teaching Stats</h2>
@@ -1425,10 +1749,24 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                           : '—'}
                       </span>
                     </div>
-                    <div className="flex justify-between py-1 border-b border-slate-800">
-                      <span className="text-slate-400">Assigned Institution:</span>
-                      <span className="font-bold text-blue-400">
+                    <div className="flex justify-between gap-3 py-1 border-b border-slate-800">
+                      <span className="text-slate-400 shrink-0">Assigned Institution:</span>
+                      <span className="font-bold text-blue-400 min-w-0 truncate text-right">
                         {isLinkedToInstitution ? institution.name : '—'}
+                      </span>
+                    </div>
+                    {/* "Active Learners" above is the whole campus. This row is
+                        the number a teacher is actually responsible for — the
+                        two differ a lot at a large institute, and only one of
+                        them is their workload. */}
+                    <div className="flex justify-between py-1 border-b border-slate-800">
+                      <span className="text-slate-400">On My Batches:</span>
+                      <span className="font-bold text-white">
+                        {myBatches.length === 0
+                          ? '—'
+                          : `${myBatchStudents} across ${myBatches.length} batch${
+                              myBatches.length === 1 ? '' : 'es'
+                            }`}
                       </span>
                     </div>
                     <div className="flex justify-between py-1">
@@ -1440,8 +1778,60 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   </div>
                 </div>
 
+                {/* ------------------------------------------------------------
+                    "Reach your students" — the teacher's counterpart to the
+                    student dashboard's "My people" box.
+
+                    Redesign (2026-10-02): every communication surface a teacher
+                    has (chat, groups, the forum) lived only in the sidebar, so
+                    the portal itself had no way to actually reach a class. The
+                    student dashboard has had this card for a while; the faculty
+                    dashboard now has the same one.
+                    ------------------------------------------------------------ */}
+                <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
+                  <div className="flex items-center gap-2 mb-3">
+                    <GraduationCap className="w-4 h-4 text-purple-400" aria-hidden="true" />
+                    <h2 className="text-sm font-bold text-white">Reach your students</h2>
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 [&>*]:min-w-0">
+                    <Button
+                      variant="secondary"
+                      fullWidth
+                      align="left"
+                      onClick={() => setCurrentView('doubt-chat')}
+                      title="Open chat — add a student or parent by School-Connect ID"
+                    >
+                      <MessageCircle className="w-4 h-4 text-blue-400" aria-hidden="true" />
+                      <span className="min-w-0 flex-1">Chat with a student or parent</span>
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      fullWidth
+                      align="left"
+                      onClick={() => setCurrentView('study-groups' as never)}
+                      title="Open study groups"
+                    >
+                      <Users className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                      <span className="min-w-0 flex-1">Study groups</span>
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      fullWidth
+                      align="left"
+                      onClick={() => setCurrentView('syllabus' as never)}
+                      title="Open the syllabus mastery matrix"
+                    >
+                      <ListChecks className="w-4 h-4 text-amber-400" aria-hidden="true" />
+                      <span className="min-w-0 flex-1">Syllabus mastery matrix</span>
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                    </Button>
+                  </div>
+                </div>
+
                 {/* My Batches — sirf mere naam wale, asli roster se */}
-                <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
+                <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
                       <Users className="w-4 h-4 text-blue-400" aria-hidden="true" />
@@ -1465,19 +1855,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <StaggerList className="space-y-2">
                       {myBatches.slice(0, 4).map((b) => (
                         <StaggerItem key={b.id}>
-                          <div className="p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/80 flex items-center justify-between gap-2">
+                          <div className="p-2.5 rounded-lg bg-slate-800/70 flex items-center justify-between gap-2">
                             <div className="min-w-0">
                               <p className="text-xs font-bold text-white truncate">{b.name}</p>
-                              <p className="text-[10px] text-slate-400">{b.standardClass} · {b.targetExam}</p>
+                              <p className="text-xs text-slate-400">{b.standardClass} · {b.targetExam}</p>
                             </div>
-                            <span className="shrink-0 text-[10px] font-mono text-slate-300">
+                            <span className="shrink-0 text-xs font-mono text-slate-300">
                               {b.studentCount} student{b.studentCount === 1 ? '' : 's'}
                             </span>
                           </div>
                         </StaggerItem>
                       ))}
                       {myBatches.length > 4 && (
-                        <p className="text-[10px] text-slate-500">
+                        <p className="text-xs text-slate-500">
                           +{myBatches.length - 4} more — poora roster &ldquo;Roster&rdquo; me.
                         </p>
                       )}
@@ -1491,8 +1881,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
         {/* Tab 2: Create Question Form */}
         {activeTab === 'create-question' && (
-          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wide flex items-center gap-2">
+          <div className="p-5 rounded-2xl bg-slate-900 shadow-sm space-y-4">
+            <h2 className="text-sm font-bold text-white tracking-wide flex items-center gap-2">
               <Plus className="w-4 h-4 text-purple-400" />
               <span>Curate New CBT Exam / PYQ Question</span>
             </h2>
@@ -1519,7 +1909,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             )}
 
             <form onSubmit={handleCreateQuestion} className="space-y-4 text-xs">
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 [&>*]:min-w-0">
                 <div>
                   <label
                     htmlFor="tq-subject"
@@ -1626,7 +2016,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 [&>*]:min-w-0">
                 <div>
                   <label
                     htmlFor="tq-chapter"
@@ -1724,7 +2114,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </div>
 
               {newQuestionType === 'numerical' ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 [&>*]:min-w-0">
                   <div>
                     <label
                       htmlFor="correct-numerical-answer"
@@ -1761,7 +2151,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 [&>*]:min-w-0">
                   <div>
                     <label
                       htmlFor="option-1"
@@ -1833,7 +2223,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </div>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 [&>*]:min-w-0">
                 {newQuestionType !== 'numerical' ? (
                   <div>
                     <label
@@ -1909,7 +2299,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {activeTab === 'my-questions' && (
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+              <h2 className="text-sm font-bold text-white tracking-wide">
                 My Question Bank ({myQuestionList.length})
               </h2>
               {questionMsg && (
@@ -1999,7 +2389,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       {isEditing && (
                         <div className="mt-3 pt-3 border-t border-slate-800 space-y-3">
                           <label className="block" htmlFor={`eq-text-${q.id}`}>
-                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                            <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                               Question text
                             </span>
                             <textarea
@@ -2017,12 +2407,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             />
                           </label>
 
-                          <div className="grid grid-cols-2 gap-3">
+                          <div className="grid grid-cols-2 gap-3 [&>*]:min-w-0">
                             <label
                               className="block"
                               htmlFor={`eq-chapter-${q.id}`}
                             >
-                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                                 Chapter
                               </span>
                               <input
@@ -2042,7 +2432,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               className="block"
                               htmlFor={`eq-difficulty-${q.id}`}
                             >
-                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                                 Difficulty
                               </span>
                               <select
@@ -2068,7 +2458,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             role="group"
                             aria-label="Options and correct answer"
                           >
-                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                            <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                               Options (tick the correct one)
                             </span>
                             <div className="space-y-2">
@@ -2122,7 +2512,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             className="block"
                             htmlFor={`eq-explanation-${q.id}`}
                           >
-                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                            <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                               Explanation
                             </span>
                             <textarea
@@ -2152,8 +2542,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {/* Tab: Create Test (compose from question bank) */}
         {activeTab === 'create-test' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-white tracking-wide">
                 Compose a Test from the Question Bank
               </h2>
               <span className="text-[11px] text-slate-400">
@@ -2180,7 +2570,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             )}
 
             <form noValidate onSubmit={handleCreateTest} className="space-y-3 text-xs">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 [&>*]:min-w-0">
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="test-title"
@@ -2368,7 +2758,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-3 mb-4">
+              <div className="grid sm:grid-cols-2 gap-3 mb-4 [&>*]:min-w-0">
                 <label
                   htmlFor="series-title"
                   className="block text-xs text-slate-400"
@@ -2449,8 +2839,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               `deleteTest` enforces ownership (author or institution admin),
               soft-deletes in Supabase mode and writes an admin audit row. */}
             <div className="pt-4 border-t border-slate-800 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wide">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs font-bold text-slate-300 tracking-wide">
                   My Published Tests ({myTests.length})
                 </h3>
                 {testDeleteMsg && (
@@ -2521,7 +2911,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               className="block"
                               htmlFor={`et-title-${t.id}`}
                             >
-                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                                 Test title
                               </span>
                               <input
@@ -2537,12 +2927,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                 className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
                               />
                             </label>
-                            <div className="grid grid-cols-3 gap-3">
+                            <div className="grid grid-cols-3 gap-3 [&>*]:min-w-0">
                               <label
                                 className="block"
                                 htmlFor={`et-duration-${t.id}`}
                               >
-                                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                                   Duration (min)
                                 </span>
                                 <input
@@ -2563,7 +2953,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                 className="block"
                                 htmlFor={`et-marks-${t.id}`}
                               >
-                                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                                   Total marks
                                 </span>
                                 <input
@@ -2584,7 +2974,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                 className="block"
                                 htmlFor={`et-difficulty-${t.id}`}
                               >
-                                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                                   Difficulty
                                 </span>
                                 <select
@@ -2659,8 +3049,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </Button>
             </div>
 
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-white tracking-wide">
                 Marketplace Listings (
                 {
                   marketplaceItems.filter((i) => i.authorId === currentUser.id)
@@ -2739,7 +3129,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 onSubmit={handleAddResource}
                 className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3 text-xs"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 [&>*]:min-w-0">
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="resource-title"
@@ -2842,10 +3232,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             )}
 
             {/* ✨ Animation: resource cards stagger in + lift on hover (spring 300) */}
-            <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4 [&>*]:min-w-0">
               {visibleListings.map((item) => (
                 <StaggerItem key={item.id}>
-                  <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                  <AnimatedCard className="p-4 rounded-2xl bg-slate-900 shadow-sm space-y-3">
                     <div className="flex items-start justify-between">
                       <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
                         {item.tag}
@@ -2882,7 +3272,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             className="block"
                             htmlFor={`ei-title-${item.id}`}
                           >
-                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                            <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                               Title
                             </span>
                             <input
@@ -2898,12 +3288,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
                             />
                           </label>
-                          <div className="grid grid-cols-2 gap-2">
+                          <div className="grid grid-cols-2 gap-2 [&>*]:min-w-0">
                             <label
                               className="block"
                               htmlFor={`ei-price-${item.id}`}
                             >
-                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                                 Price (blank = Free)
                               </span>
                               <input
@@ -2923,7 +3313,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               className="block"
                               htmlFor={`ei-tag-${item.id}`}
                             >
-                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                                 Tag
                               </span>
                               <input
@@ -2944,7 +3334,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             className="block"
                             htmlFor={`ei-type-${item.id}`}
                           >
-                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                            <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
                               Content type
                             </span>
                             <select

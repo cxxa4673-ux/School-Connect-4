@@ -226,18 +226,37 @@ export const Sidebar: React.FC = () => {
   // teacher-doubts, teacher-create-question, teacher-create-test aur
   // teacher-marketplace — chhah alag sidebar entries asal me EK HI page
   // (TeacherDashboard) ke tabs the. Page par pahunchte hi sab tabs upar hi
-  // milte hain, isliye ab sirf ek entry hai. Baaki views (deep links, role
-  // redirect) waise hi zinda hain — sidebar bas unhe dobara list nahi karta.
-  // Badge = asli open doubts (portal ke overview card se wahi count).
-  const teacherMenuItems: NavItem[] = [
-    { id: 'teacher-portal', label: 'Faculty & Content Creator Portal', icon: GraduationCap, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
+  // milte hain, isliye flat list chhoti ki gayi. Baaki views (deep links, role
+  // redirect) waise hi zinda hain.
+  //
+  // Redesign (2026-10-02, part 2): the consolidation was right, but it left
+  // ONE flat list of eleven entries headed by "Faculty & Content Creator
+  // Portal" — 33 characters, and not the word anybody looks for when they
+  // want their home screen. A teacher signing in genuinely could not find a
+  // dashboard, because nothing in their sidebar was called one.
+  //
+  // Two changes, no new entries: the portal item is now "Dashboard" with the
+  // student side's LayoutDashboard icon, and the rail is split into the same
+  // three titled groups the student has had all along. The five tab aliases
+  // stay consolidated away — the page's own tab bar already carries them.
+  const teacherPrimaryItems: NavItem[] = [
+    { id: 'teacher-portal', label: 'Dashboard', icon: LayoutDashboard, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     // Badge is the teacher's REAL subject (profile) — not a hardcoded "Physics".
     { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: primarySubject(currentUser), badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'test-series', label: 'Classroom Tests', icon: ListChecks },
+  ];
+
+  // Publishing surfaces. These are genuinely their OWN screens (not aliases of
+  // a dashboard tab), which is why they are listed and the composer tabs
+  // are not.
+  const teacherStudioItems: NavItem[] = [
     { id: 'ncert', label: 'Library', icon: Library },
     { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee, badge: marketplaceBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'book-store', label: 'Book Store', icon: Store },
+  ];
+
+  const teacherCommunityItems: NavItem[] = [
     { id: 'study-groups', label: 'Study Groups', icon: Users },
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
@@ -537,17 +556,36 @@ export const Sidebar: React.FC = () => {
           </div>
         )}
 
-        {/* 3. TEACHER ONLY NAVIGATION */}
+        {/* 3. TEACHER ONLY NAVIGATION — same three-group shape as the student
+            side (Core Navigation / tools / Community) so the two portals are
+            navigated the same way. */}
         {currentUser.role === 'teacher' && (
-          <div className={NAV_GROUP}>
-            {renderSectionHeading(
-              'sidebar-faculty-heading',
-              'Faculty Portal',
-              'text-purple-400',
-              <GraduationCap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />,
-            )}
-            {renderNavList(teacherMenuItems, 'sidebar-faculty-heading')}
-          </div>
+          <>
+            <div className={NAV_GROUP}>
+              {renderSectionHeading(
+                'sidebar-faculty-heading',
+                'Faculty Desk',
+                'text-purple-400',
+                <GraduationCap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />,
+              )}
+              {renderNavList(teacherPrimaryItems, 'sidebar-faculty-heading')}
+            </div>
+
+            <div className={NAV_GROUP}>
+              {renderSectionHeading('sidebar-studio-heading', 'Content Studio')}
+              {renderNavList(teacherStudioItems, 'sidebar-studio-heading')}
+            </div>
+
+            <div className={NAV_GROUP}>
+              {renderSectionHeading(
+                'sidebar-faculty-community-heading',
+                'Community',
+                'text-slate-400',
+                <Users className="w-3 h-3 text-slate-500" aria-hidden="true" />,
+              )}
+              {renderNavList(teacherCommunityItems, 'sidebar-faculty-community-heading')}
+            </div>
+          </>
         )}
 
         {/* 4. INSTITUTION ADMIN ONLY NAVIGATION */}

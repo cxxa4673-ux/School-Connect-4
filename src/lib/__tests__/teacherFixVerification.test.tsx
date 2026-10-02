@@ -757,8 +757,13 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
     expect(sidebar, 'm9: the tab-alias duplicates are consolidated out of the sidebar').not.toContain(
       "id: 'teacher-batches'"
     );
+    // Redesign (2026-10-02): the consolidation stands — still ONE entry for
+    // the whole portal — but it is now called "Dashboard", with the student
+    // side's LayoutDashboard icon. The old 33-character label ("Faculty &
+    // Content Creator Portal") was the reason a signed-in teacher reported
+    // having "no dashboard at all": nothing in their sidebar was named one.
     expect(sidebar, 'm9: a single portal entry drives the whole teacher dashboard').toContain(
-      "id: 'teacher-portal', label: 'Faculty & Content Creator Portal'"
+      "id: 'teacher-portal', label: 'Dashboard'"
     );
     expect(sidebar, 'm9: the portal badge is the real open-doubt count').toContain(
       'badge: teacherDoubtBadge'

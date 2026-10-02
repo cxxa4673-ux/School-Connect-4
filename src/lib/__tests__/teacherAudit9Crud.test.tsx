@@ -143,7 +143,7 @@ async function asTeacher() {
 async function publishQuestion(text: string) {
   // The SIDEBAR also carries a "+ Add Question / PYQ" nav item, so a global
   // getByRole is ambiguous — click the one in the dashboard tab bar.
-  const addQ = findBtn(/\+ Add Question \/ PYQ/i);
+  const addQ = findBtn(/^Add Question\b/i);
   expect(addQ, 'the dashboard must offer + Add Question / PYQ').toBeTruthy();
   fireEvent.click(addQ!);
   await settle(500);
@@ -174,7 +174,7 @@ describe('9.1 — a published question can be EDITED (was T-001/T-005)', () => {
 
     // The management tab must exist — before the fix the only question list was
     // the read-only Compose-Test picker.
-    const bankTab = findBtn(/My Question Bank/i);
+    const bankTab = findBtn(/Question Bank/i);
     expect(bankTab, 'a "My Question Bank" tab must exist').toBeTruthy();
     fireEvent.click(bankTab!);
     await settle(500);
@@ -212,7 +212,7 @@ describe('9.1 — a published question can be EDITED (was T-001/T-005)', () => {
   it('refuses to save an edit that empties the question text', async () => {
     await asTeacher();
     await publishQuestion('Which of these is a vector quantity, velocity or speed, and why exactly?');
-    fireEvent.click(findBtn(/My Question Bank/i)!);
+    fireEvent.click(findBtn(/Question Bank/i)!);
     await settle(500);
     fireEvent.click(findBtn(/^Edit$/i)!);
     await settle(400);
@@ -232,7 +232,7 @@ describe('9.2 — a published question can be WITHDRAWN (was T-002/T-006)', () =
     const text = 'What is the moment of inertia of a uniform disc about its central axis?';
     await publishQuestion(text);
 
-    fireEvent.click(findBtn(/My Question Bank/i)!);
+    fireEvent.click(findBtn(/Question Bank/i)!);
     await settle(500);
     const del = findBtn(/^Delete$/i) || findBtn(/Withdraw this question/i);
     expect(del, 'each listed question must offer Delete').toBeTruthy();

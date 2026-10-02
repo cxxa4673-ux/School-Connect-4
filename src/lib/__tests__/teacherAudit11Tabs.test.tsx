@@ -40,13 +40,13 @@ const NAME = 'Tabs Teacher';
 
 /** The dashboard's tab bar, in the order it renders. */
 const TABS: Array<{ id: string; match: RegExp }> = [
-  { id: 'overview', match: /^Faculty Overview/i },
-  { id: 'batches', match: /^My Batches & Students/i },
-  { id: 'create-question', match: /\+ Add Question \/ PYQ/i },
-  { id: 'my-questions', match: /^My Question Bank/i },
-  { id: 'create-test', match: /\+ Create Test/i },
-  { id: 'doubts', match: /^Student Doubts Queue/i },
-  { id: 'marketplace', match: /^Content Marketplace/i },
+  { id: 'overview', match: /^Dashboard/i },
+  { id: 'batches', match: /^My Batches/i },
+  { id: 'create-question', match: /^Add Question\b/i },
+  { id: 'my-questions', match: /^Question Bank/i },
+  { id: 'create-test', match: /^Create Test\b/i },
+  { id: 'doubts', match: /^Doubts/i },
+  { id: 'marketplace', match: /^Marketplace/i },
 ];
 
 beforeEach(() => {
@@ -330,7 +330,7 @@ describe('Phase 11 — the surfaces no route reaches', () => {
     await asTeacher();
 
     // ---- make some content so the editors have something to edit ----
-    const addQ = findBtn(/\+ Add Question \/ PYQ/i);
+    const addQ = findBtn(/^Add Question\b/i);
     expect(addQ, 'the dashboard must offer + Add Question / PYQ').toBeTruthy();
     fireEvent.click(addQ!);
     await settle(700);
@@ -354,7 +354,7 @@ describe('Phase 11 — the surfaces no route reaches', () => {
     await settle(900);
 
     // ---- 1. the QUESTION editor (My Question Bank → Edit) ----
-    const bankTab = findBtn(/^My Question Bank/i);
+    const bankTab = findBtn(/^Question Bank/i);
     expect(bankTab, 'the My Question Bank tab must exist').toBeTruthy();
     fireEvent.click(bankTab!);
     await settle(700);
@@ -387,7 +387,7 @@ describe('Phase 11 — the surfaces no route reaches', () => {
     }
 
     // ---- 2. the TEST editor (Create Test → My Published Tests → Edit) ----
-    const ctTab = findBtn(/\+ Create Test/i);
+    const ctTab = findBtn(/^Create Test\b/i);
     fireEvent.click(ctTab!);
     await settle(800);
     const tTitle = fieldByLabel(/Test Title/i) as HTMLInputElement | null;
@@ -430,7 +430,7 @@ describe('Phase 11 — the surfaces no route reaches', () => {
     }
 
     // ---- 3. the LISTING editor (Marketplace → publish → Edit) ----
-    const mkTab = findBtn(/^Content Marketplace/i);
+    const mkTab = findBtn(/^Marketplace/i);
     fireEvent.click(mkTab!);
     await settle(800);
     const addRes = findBtn(/Add New Resource/i);
@@ -499,11 +499,11 @@ describe('Phase 11 — the surfaces no route reaches', () => {
         detail: text.slice(0, 200) || '(empty)',
       });
     }
-    const bankTab = findBtn(/^My Question Bank/i);
+    const bankTab = findBtn(/^Question Bank/i);
     count('tabs:my-questions-reachable-from-dashboard', bankTab ? 1 : 0);
     expect(bankTab, 'My Question Bank must be reachable from the dashboard tab bar').toBeTruthy();
     fireEvent.click(bankTab!);
     await settle(800);
-    expect((document.querySelector('main')?.textContent || '')).toMatch(/My Question Bank/i);
+    expect((document.querySelector('main')?.textContent || '')).toMatch(/Question Bank/i);
   }, 600000);
 });
