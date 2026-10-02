@@ -11,6 +11,192 @@
  "chapterTitle": "Constructions and Tilings",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Aakaar banana - scale aur compass se",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Geometry me hum sirf \"haath se\" nahi, scale aur compass (parikar) se aakaar banate hain - taaki hissa bilkul sahi ho. Compass se hum barabar doori naap sakte hain aur chakkar kheench sakte hain - isi se barabar bhuja aur kone bante hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Auzar",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Scale",
+     "seedhi line khichna aur naap"
+    ],
+    [
+     "Compass",
+     "barabar doori naapna, gola/chhap kheench"
+    ],
+    [
+     "Protector",
+     "kona naapna aur banana"
+    ],
+    [
+     "Pencil (sharp)",
+     "saaf nishaan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Tiling - farsh par aakaar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Tiling ka matlab hai kisi aakaar ko baar-baar sajaeina - bina khali jagah aur bina overlap ke. Har bindu par jo aakaar milte hain unke kono ka jod 360 degree hona chahiye, warna tiling nahi hoti. Isliye samkon, tribhuj, chaukor, sam-shadbhuj tiles achhe lagte hain; gole (circle) se tiling nahi hoti.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakaar",
+    "Tiling?",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Chaukor (square)",
+     "haan",
+     "4 x 90 degree = 360 degree"
+    ],
+    [
+     "Samabahu tribhuj",
+     "haan",
+     "6 x 60 degree = 360 degree"
+    ],
+    [
+     "Sam-shadbhuj",
+     "haan",
+     "3 x 120 degree = 360 degree"
+    ],
+    [
+     "Regular panchbhuj",
+     "nahi",
+     "108 degree se 360 nahi banta"
+    ],
+    [
+     "Gola (circle)",
+     "nahi",
+     "beech me khali jagah bachti hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kone banane ka tarika",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Compass se 60 degree ka kona: (1) line khicho aur us par bindu A. (2) Compass kholi hui doori se A se chhap lagao. (3) Wahi doori le kar X (milne wale bindu) se phir chhap - milne par aur 60 degree ka kona. (4) 90 degree ke liye 60 degree ko aadha kar lo (bisector) ya lambwat khicho. (5) 120 degree ke liye 60 degree ke bahar ka hissa.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Sam-shadbhuj (regular hexagon) ki tiling kyun hoti hai, panchbhuj ki nahi?",
+     ""
+    ],
+    [
+     "(1) Sam-shadbhuj ka har kona 120 degree hota hai.",
+     ""
+    ],
+    [
+     "(2) Ek bindu par 3 shadbhuj milte hain: 120 x 3 = 360 degree.",
+     ""
+    ],
+    [
+     "(3) Panchbhuj ka kona 108 degree hota hai.",
+     ""
+    ],
+    [
+     "(4) 108 x 3 = 324 degree, 108 x 4 = 432 degree - 360 nahi banta.",
+     ""
+    ],
+    [
+     "(5) Isliye panchbhuj se tiling nahi hoti - khali jagah bachti hai.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: tiling ka niyam = bindu par 360 degree.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: compass ko zor se dabana ya bina naap badle ghumana - isse doori badal jaati hai aur aakaar galat ban jaata hai. Compass ki sui par dhyaan do aur pencil sharp rakho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: tiling me rang badal sakte hain, aakaar wahi rehna chahiye. Bees ke chhatte (honeycomb) sam-shadbhuj ki tiling ka qudrati udaharan hai - sabse kam material me sabse zyada jagah."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kisi aakaar ki tiling ke liye kono ka jod kitna chahiye?   (Uttar: Har bindu par 360 degree.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chaukor se tiling hoti hai kyun?   (Uttar: 4 x 90 degree = 360 degree - poora ho jaata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri tiling",
+   "text": "Ek kaagaz par chhote chaukor (2 cm) kaate aur poora page bhar do - bina khali jagah. Phir tribhuj se bhi karo. Ant me likho: kya khali jagah bachi.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Construction ke auzaar: scale, compass, protractor, pencil.",
+    "Triangle banane ke liye kam se kam 3 naap chahiye (SSS, SAS, ASA ya RHS).",
+    "Tiling (vaijanti) matlab bina khaali jagah chhode aakar se farsh sajana - jaise square, hexagon ke tiles.",
+    "Har tile ke konon ka jod 360° hona chahiye, warna jagah bachegi."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +221,6 @@
    "text": "Scale, compass aur tiles - aakar banane ka hunar!"
   },
   {
-   "type": "p",
-   "text": "Construction ke auzaar: scale, compass, protractor, pencil."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +235,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Triangle banane ke liye kam se kam 3 naap chahiye (SSS, SAS, ASA ya RHS)."
-  },
-  {
-   "type": "p",
-   "text": "Tiling (vaijanti) matlab bina khaali jagah chhode aakar se farsh sajana - jaise square, hexagon ke tiles."
-  },
-  {
-   "type": "p",
-   "text": "Har tile ke konon ka jod 360° hona chahiye, warna jagah bachegi."
   },
   {
    "type": "table",
@@ -186,6 +356,68 @@
        "a": "Apne shabdon me likho: Construction ke auzaar: scale, compass, protractor, pencil. Triangle banane ke liye kam se kam 3 naap chahiye (SSS, SAS, ASA ya RHS)."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Compass ka kaam kya hai?",
+       "a": "Barabar doori naapna aur chhap/gola kheench."
+      },
+      {
+       "q": "Tiling kya hai?",
+       "a": "Aakaar ko bina khali jagah aur bina overlap sajaeina."
+      },
+      {
+       "q": "Gole se tiling kyun nahi hoti?",
+       "a": "Gol ke beech khali jagah bachti rehti hai."
+      },
+      {
+       "q": "Samabahu tribhuj ke kone se tiling kyun?",
+       "a": "6 x 60 degree = 360 degree hota hai."
+      },
+      {
+       "q": "Protector kis kaam aata hai?",
+       "a": "Kona naapne aur banane me."
+      },
+      {
+       "q": "Farsh ki tiles ka aakaar zyada kaunsa?",
+       "a": "Chaukor ya sam-shadbhuj."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: khud banao",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bina protector 90 degree kaise banao?",
+       "a": "Lambwat bisector - compass se."
+      },
+      {
+       "q": "120 degree ke liye kaunsa kona kaam aata hai?",
+       "a": "60 degree ka dohra (60 + 60)."
+      },
+      {
+       "q": "Sam-shadbhuj me kitne kone hote hain?",
+       "a": "6 kone, har ek 120 degree."
+      },
+      {
+       "q": "Ek line likho: construction kyun sikhate hain?",
+       "a": "Sahi naap aur saaf kaam ki aadat ke liye - engineer-architect ka kaam."
+      },
+      {
+       "q": "Tiling me rang ka kya niyam?",
+       "a": "Koi niyam nahi - rang badal sakte hain, aakaar nahi."
+      },
+      {
+       "q": "Ek aakaar jo tiling nahi karta?",
+       "a": "Gola (circle) ya regular panchbhuj."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -195,5 +427,13 @@
    "title": "Yaad rakho",
    "text": "Kono ka jod 360° ho to farsh bina gap bharta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Construction ke auzaar: scale, compass, protractor, pencil.",
+  "Triangle banane ke liye kam se kam 3 naap chahiye (SSS, SAS, ASA ya RHS).",
+  "Tiling (vaijanti) matlab bina khaali jagah chhode aakar se farsh sajana - jaise square, hexagon ke tiles.",
+  "Har tile ke konon ka jod 360° hona chahiye, warna jagah bachegi."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

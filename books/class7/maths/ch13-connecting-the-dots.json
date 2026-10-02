@@ -11,6 +11,188 @@
  "chapterTitle": "Connecting the Dots",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. X-Y grap kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Grap par hum do cheezein dikhate hain - x-aksh (horizontal, dayein-baayin) aur y-aksh (vertical, upar-neeche). Dono ke milne ke bindu ko \"mool-bindu\" (origin, 0) kehte hain. Kisi bhi bindu ko do numbers se dikhate hain - (x, y): pehle x (kitna dayein), phir y (kitna upar).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "x",
+    "y",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "O",
+     "0",
+     "0",
+     "mool-bindu"
+    ],
+    [
+     "A",
+     "3",
+     "2",
+     "3 dayein, 2 upar"
+    ],
+    [
+     "B",
+     "0",
+     "4",
+     "y-aksh par"
+    ],
+    [
+     "C",
+     "5",
+     "0",
+     "x-aksh par"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Grap kaise banate hain",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kaam ke kadam: (1) x aur y aksh banao, dono par barabar doori ke nishaan lagao. (2) Table se values lo. (3) Har (x, y) ke liye bindu lagao. (4) Binduon ko milao - seedhi line, ya jo aakaar bane. (5) Aksh aur binduon par naam likho - warna grap padhne me galti hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Grap me"
+   ],
+   "rows": [
+    [
+     "Aage-baayin (negative x)",
+     "baayin taraf"
+    ],
+    [
+     "Neeche (negative y)",
+     "x-aksh se neeche"
+    ],
+    [
+     "x badhe to line upar (positive)",
+     "seedhi badhti line"
+    ],
+    [
+     "x badhe to line neeche",
+     "ulti line"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Grap se kahani padhna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Seedhi line ka matlab: dono cheezein ek hi dar se badalti hain - jaise 1 ghante me 5 km. Tedi line ka matlab: dar badal rahi hai. Grah par samay ke saath taapman, doori, ya paisa - kuch bhi dikha sakte hain. Isi liye science aur news me grap sabse zyada use hote hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek gaadi ki doori: 1 ghante me 40 km, 2 me 80, 3 me 120. Grap kaise banega aur grap kaisa dikhega?",
+     ""
+    ],
+    [
+     "(1) x-aksh par samay (1, 2, 3 ghante) aur y-aksh par doori (40, 80, 120 km) le lo.",
+     ""
+    ],
+    [
+     "(2) Bindu lagao: (1,40), (2,80), (3,120).",
+     ""
+    ],
+    [
+     "(3) Teenon bindu mila kar ek seedhi line banegi.",
+     ""
+    ],
+    [
+     "(4) Line ka matlab: gaadi ek hi raftaar (40 km/h) se chal rahi hai.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: seat hi line = ek jaisi gati.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: x aur y ke bindu ulat likhna - (40, 1) likh dena (1, 40) ki jagah. Pehle x (dayein) phir y (upar) - yahi kram yaad rakho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: mool-bindu (0, 0) par dono aksh milte hain. x-aksh par sabhi binduon ka y = 0 aur y-aksh par sabhi ka x = 0 - yahi binduon ki pehchaan hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mool-bindu kya hai?   (Uttar: Wahan dono aksh milte hain - (0, 0).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "(2, 5) ka matlab kya?   (Uttar: 2 dayein (x) aur 5 upar (y).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera pehla grap",
+   "text": "Ek table banao: tumhari aayu aur us saal ki apni lambai (andaze se bhi chalega). x-aksh par saal aur y-aksh par lambai le kar grap banao. Ant me likho: line kaisa bana - seedha ya teds.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Graph paper par do lakeerein kheenchte hain - x-aksh (horizontal) aur y-aksh (vertical). Unka milan-bindu mool-bindu (origin) hota hai.",
+    "Ek bindu ko (x, y) se likhte hain - ise nirdeshank (coordinates) kehte hain.",
+    "Do nirdeshankon ke beech doori nikaalne ke liye Pythagoras pramey lagta hai.",
+    "Kuch aakar - jaise square, rectangle - ko grap par nirdeshankon se dikha sakte hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +217,6 @@
    "text": "Grap banana seekho - x aur y se kahani banti hai!"
   },
   {
-   "type": "p",
-   "text": "Graph paper par do lakeerein kheenchte hain - x-aksh (horizontal) aur y-aksh (vertical). Unka milan-bindu mool-bindu (origin) hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -49,18 +227,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Ek bindu ko (x, y) se likhte hain - ise nirdeshank (coordinates) kehte hain."
-  },
-  {
-   "type": "p",
-   "text": "Do nirdeshankon ke beech doori nikaalne ke liye Pythagoras pramey lagta hai."
-  },
-  {
-   "type": "p",
-   "text": "Kuch aakar - jaise square, rectangle - ko grap par nirdeshankon se dikha sakte hain."
   },
   {
    "type": "table",
@@ -177,6 +343,68 @@
        "a": "Rectangle; area 4 x 3 = 12 sq unit."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "x-aksh kaunsi taraf hota hai?",
+       "a": "Horizontal - dayein-baayin."
+      },
+      {
+       "q": "y-aksh par kaunse bindu hote hain?",
+       "a": "Jinke x = 0 - jaise (0, 3)."
+      },
+      {
+       "q": "(4, 0) kahan hoga?",
+       "a": "x-aksh par - char kadam dayein."
+      },
+      {
+       "q": "(1, 2), (2, 4), (3, 6) milane par kya banta hai?",
+       "a": "Seedhi line upar jaati hui."
+      },
+      {
+       "q": "Grap ka fayda kya hai?",
+       "a": "Bade data ko ek nazar me samjhaata hai."
+      },
+      {
+       "q": "Samay-dhaar grap me seedhi line kya dikhati hai?",
+       "a": "Ek hi raftaar - uniform speed."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: bindu aur aksh",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kya (3, 3) x-aksh par hai?",
+       "a": "Nahi - y bhi 3 hai, mool-bindu se tirchha."
+      },
+      {
+       "q": "Line ulti (ulta) kab banegi?",
+       "a": "Jab x badhe par y ghate."
+      },
+      {
+       "q": "Ek line likho: grap se kya pata chalta hai?",
+       "a": "Data ka dhaara, muqabla aur badlav."
+      },
+      {
+       "q": "Table se bindu kaise nikalte hain?",
+       "a": "Har jodi (x, y) ko bindu bana kar lagao."
+      },
+      {
+       "q": "Kya grap bina naama ke chalega?",
+       "a": "Nahi - aksh ke naam ke bina grap padha nahi jaata."
+      },
+      {
+       "q": "(0,0), (1,1), (2,2) milane par?",
+       "a": "45 degree ki seedhi line."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -186,5 +414,13 @@
    "title": "Yaad rakho",
    "text": "Pehle x, phir y - nirdeshank padhne ka kram yaad rakho."
   }
- ]
+ ],
+ "deep_points": [
+  "Graph paper par do lakeerein kheenchte hain - x-aksh (horizontal) aur y-aksh (vertical). Unka milan-bindu mool-bindu (origin) hota hai.",
+  "Ek bindu ko (x, y) se likhte hain - ise nirdeshank (coordinates) kehte hain.",
+  "Do nirdeshankon ke beech doori nikaalne ke liye Pythagoras pramey lagta hai.",
+  "Kuch aakar - jaise square, rectangle - ko grap par nirdeshankon se dikha sakte hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

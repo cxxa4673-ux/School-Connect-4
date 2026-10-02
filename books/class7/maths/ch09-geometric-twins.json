@@ -11,6 +11,187 @@
  "chapterTitle": "Geometric Twins",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Congruent kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do aakaar \"congruent\" hote hain jab unka shape aur size dono barabar ho - ek ko doosre par rakh den to dhoop taira ho jaaye. Jaise do same chaabi, do same rupye ke sikke, do copy ke page. Congruence ka chinh \"congruent\" hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Congruent",
+     "shape bhi same, size bhi same - poora match"
+    ],
+    [
+     "Similar",
+     "shape same, size alag - jaise chhota-bada triangle"
+    ],
+    [
+     "Original",
+     "asal aakaar"
+    ],
+    [
+     "Copy/Parchhaai",
+     "nakal - dhoop, taar, kaagaz se"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Triangle ke congruence ke niyam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Triangle me sab kuch na naap kar sirf teen cheezein jaan kar congruence pakka hota hai. Niyam: SSS (teen bhuja), SAS (do bhuja aur beech ka kona), ASA (do kona aur beech ki bhuja), RHS (samkon me karn aur ek bhuja). Aur AAA se congruence NAHI hota - sirf similarity dikhti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Kya chahiye",
+    "Note"
+   ],
+   "rows": [
+    [
+     "SSS",
+     "teenon bhuja barabar",
+     "sabse aasan"
+    ],
+    [
+     "SAS",
+     "do bhuja aur unke beech ka kona",
+     "beech ka kona zaroori"
+    ],
+    [
+     "ASA",
+     "do kona aur beech ki bhuja",
+     "kono ka jod 180 check"
+    ],
+    [
+     "RHS",
+     "samkon, karn aur ek bhuja",
+     "sirf samkon triangle me"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Congruence kaam kaise aata hai",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Congruence se hum adarsh (unknown) cheezein nikaalte hain - jaise do congruent triangles me ek ki bhuja pata ho to doosri ki bhi wahi hogi. Isi se naksha, imaarat aur makaan ka kaam hota hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Do triangles me AB = PQ, BC = QR aur angle B = angle Q hai. Congruent hain? Kaunsa niyam?",
+     ""
+    ],
+    [
+     "(1) Do bhuja barabar: AB = PQ, BC = QR.",
+     ""
+    ],
+    [
+     "(2) Beech ka kona barabar: angle B = angle Q (AB aur BC ke beech).",
+     ""
+    ],
+    [
+     "(3) Isliye SAS niyam lagta hai.",
+     ""
+    ],
+    [
+     "(4) Congruence: triangle ABC congruent triangle PQR.",
+     ""
+    ],
+    [
+     "(5) Isse AC = PR bhi mil jata hai.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: SAS me kona dono bhujaon ke beech hona zaroori hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: SAS ke jagah \"do bhuja aur koi bhi kona\" likhna. Kona dono bhujaon ke beech wala (included angle) hona chahiye - warna congruence pakka nahi hota. Aur AAA bhula dena - AAA se congruence nahi hota."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: congruent aakaar ka area aur perimeter dono barabar hote hain. Similar aakaar me sirf angles barabar; bhujaon ka anupat same hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Congruence ke chaar niyam likho.   (Uttar: SSS, SAS, ASA, RHS.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Similar aur congruent me farak?   (Uttar: Similar me shape same, size alag; congruent me dono same.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Congruent nakal",
+   "text": "Tracing paper se kisi aakaar (erajer, coin, leaf) ki nakal banao aur mila kar dekho. Phir 2 congruent triangles kaagaz se kaato (kagaz mukao). Ant me likho: congruence ka matlab dhoop.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Do aakar congruent hote hain jab unka aakar aur naap dono barabar ho (bilkul ek jaise).",
+    "Similar aakar me aakar ek jaisa hota hai par naap alag - jaise bade aur chhote triangle ki shakal same.",
+    "Congruence ke niyam: SSS, SAS, ASA, RHS.",
+    "Similar triangles me sangat kono barabar hote hain aur bhujaon ka anupat (ratio) barabar hota hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,10 +212,6 @@
    "text": "Ek jaise aakar - congruent aur similar!"
   },
   {
-   "type": "p",
-   "text": "Do aakar congruent hote hain jab unka aakar aur naap dono barabar ho (bilkul ek jaise)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -49,18 +226,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Similar aakar me aakar ek jaisa hota hai par naap alag - jaise bade aur chhote triangle ki shakal same."
-  },
-  {
-   "type": "p",
-   "text": "Congruence ke niyam: SSS, SAS, ASA, RHS."
-  },
-  {
-   "type": "p",
-   "text": "Similar triangles me sangat kono barabar hote hain aur bhujaon ka anupat (ratio) barabar hota hai."
   },
   {
    "type": "table",
@@ -176,6 +341,68 @@
        "a": "Jaise: do same kitabe (congruent), bade-chhote bhai ke jute (similar)."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "SSS ka matlab?",
+       "a": "Teenon bhuja barabar hone se congruence."
+      },
+      {
+       "q": "SAS me kya zaroori?",
+       "a": "Beech ka kona (included angle)."
+      },
+      {
+       "q": "RHS kis triangle me?",
+       "a": "Samkon triangle me."
+      },
+      {
+       "q": "AAA se congruence hota hai?",
+       "a": "Nahi - sirf similar hota hai."
+      },
+      {
+       "q": "Do congruent triangles ke area?",
+       "a": "Barabar."
+      },
+      {
+       "q": "Congruence ka chinh?",
+       "a": "congruent."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: pehchano niyam",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Teenon bhuja barabar?",
+       "a": "SSS."
+      },
+      {
+       "q": "Do kona aur beech ki bhuja?",
+       "a": "ASA."
+      },
+      {
+       "q": "Ek 90 degree kona, karn aur ek bhuja?",
+       "a": "RHS."
+      },
+      {
+       "q": "Ek line likho: congruence ka fayda?",
+       "a": "Anjaan bhuja-kone bina naape nikal jaate hain."
+      },
+      {
+       "q": "Do same sikkon me congruence?",
+       "a": "Haan - shape, size aur sab barabar."
+      },
+      {
+       "q": "Similar triangle ki bhuja ka rishta?",
+       "a": "Anupat (ratio) same hota hai - ek doosre ka guna."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -185,5 +412,13 @@
    "title": "Yaad rakho",
    "text": "Congruent = bilkul same; similar = shakal same, naap alag."
   }
- ]
+ ],
+ "deep_points": [
+  "Do aakar congruent hote hain jab unka aakar aur naap dono barabar ho (bilkul ek jaise).",
+  "Similar aakar me aakar ek jaisa hota hai par naap alag - jaise bade aur chhote triangle ki shakal same.",
+  "Congruence ke niyam: SSS, SAS, ASA, RHS.",
+  "Similar triangles me sangat kono barabar hote hain aur bhujaon ka anupat (ratio) barabar hota hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

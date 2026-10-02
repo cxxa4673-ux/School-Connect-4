@@ -15,6 +15,203 @@
    "text": "HCF aur LCM - saanjhi jamin dhoondhna!"
   },
   {
+   "type": "h2",
+   "text": "1. Guna aur bhajak ki yaad",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kisi number ke bhajak (factors) woh numbers hote hain jo usse poora bhaag karein - 12 ke bhajak: 1, 2, 3, 4, 6, 12. Guna (multiples) woh hote hain jo us number ke table me aate hain - 12 ke guna: 12, 24, 36, 48... Do ya zyada numbers ke sajha bhajak me sabse bada \"M.S.\" (HCF) aur sajha guna me sabse chhota \"L.S.\" (LCM) hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab",
+    "Udaharan (12, 18)"
+   ],
+   "rows": [
+    [
+     "Bhajak (factor)",
+     "poora bhaag karne wale",
+     "12 ke: 1, 2, 3, 4, 6, 12"
+    ],
+    [
+     "Guna (multiple)",
+     "table ke number",
+     "12, 24, 36..."
+    ],
+    [
+     "HCF (M.S.)",
+     "sabse bada sajha bhajak",
+     "6"
+    ],
+    [
+     "LCM (L.S.)",
+     "sabse chhota sajha guna",
+     "36"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. HCF-LCM nikaalne ke tarike",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Abhajya gunankhand (prime factorisation) se: 12 = 2 x 2 x 3, 18 = 2 x 3 x 3. HCF = sajha prime ka chhota power = 2 x 3 = 6. LCM = saare prime ka bada power = 2 x 2 x 3 x 3 = 36. Doosra tarika: bhag-fal (long division) se HCF nikaalte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Prime factor",
+    "HCF",
+    "LCM"
+   ],
+   "rows": [
+    [
+     "12, 18",
+     "2^2x3, 2x3^2",
+     "6",
+     "36"
+    ],
+    [
+     "24, 36",
+     "2^3x3, 2^2x3^2",
+     "12",
+     "72"
+    ],
+    [
+     "15, 25",
+     "3x5, 5^2",
+     "5",
+     "75"
+    ],
+    [
+     "8, 12, 16",
+     "2^3, 2^2x3, 2^4",
+     "4",
+     "48"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Sunehra niyam aur istemal",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do numbers ke liye: HCF x LCM = pehla number x doosra number. Jaise 12 aur 18 ke liye 6 x 36 = 216 aur 12 x 18 = 216 - barabar! Isi niyam se anjaan number nikal sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "HCF-LCM roz kaam aate hain: mithai barabar bantne me (HCF), ghadiyaan phir ek saath bajne me (LCM), aur tile lagane me (HCF - sabse bada barabar tile).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Do ghadiyan hain - ek har 12 minute aur doosri har 18 minute bajti hai. Dono phir ek saath kab bajengi?",
+     ""
+    ],
+    [
+     "(1) Sawaal \"ek saath\" ka hai - isliye LCM nikaalo.",
+     ""
+    ],
+    [
+     "(2) 12 = 2x2x3, 18 = 2x3x3.",
+     ""
+    ],
+    [
+     "(3) LCM = 2x2x3x3 = 36.",
+     ""
+    ],
+    [
+     "(4) Matlab 36 minute baad dono phir ek saath bajengi.",
+     ""
+    ],
+    [
+     "(5) HCF ka jawab hota jab \"sabse badi barabar\" banti - yahan \"ek saath\" hai, isliye LCM.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: \"ek saath kab\" = LCM, \"barabar sabse bada\" = HCF.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: HCF L.C.M. ke example me ulat dena. Yaad rakho: \"ek saath milna\" (ghanti, bus, cycle) = LCM; \"barabar bantna\" (sabse bada hissa, sabse badi tile) = HCF."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1 har number ka bhajak hota hai, aur har number khud apna sabse bada bhajak hota hai. Do sa-prime numbers (jaise 8 aur 9) ka HCF 1 aur LCM unka guna (72) hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "12 aur 18 ka HCF?   (Uttar: 6.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "HCF x LCM = ?   (Uttar: Dono numbers ka guna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ka LCM",
+   "text": "Apne ghar ke 3 kaam chuno jo har 2, 4 aur 6 din me hote hain (jaise safai, kapde dhona). Socho: teenon kab ek hi din honge? LCM nikaalo aur likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "HCF (Maha Samapvavartak) do ya zyada sankhyaon ka sabse bada saanjha gunankhand hota hai.",
+    "LCM (Laghutam Samapvavartya) sabse chhota saanjha gune hota hai.",
+    "Abhajya gunankhandan (prime factorisation) se dono nikalte hain: 24 = 2^3 x 3, 36 = 2^2 x 3^2.",
+    "HCF = saanjhe gunankhand ki sabse chhoti ghaat; LCM = saare gunankhand ki sabse badi ghaat.",
+    "HCF x LCM = pehli sankhya x doosri sankhya."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +232,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "HCF (Maha Samapvavartak) do ya zyada sankhyaon ka sabse bada saanjha gunankhand hota hai."
-  },
-  {
-   "type": "p",
-   "text": "LCM (Laghutam Samapvavartya) sabse chhota saanjha gune hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +242,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Abhajya gunankhandan (prime factorisation) se dono nikalte hain: 24 = 2^3 x 3, 36 = 2^2 x 3^2."
-  },
-  {
-   "type": "p",
-   "text": "HCF = saanjhe gunankhand ki sabse chhoti ghaat; LCM = saare gunankhand ki sabse badi ghaat."
-  },
-  {
-   "type": "p",
-   "text": "HCF x LCM = pehli sankhya x doosri sankhya."
   },
   {
    "type": "table",
@@ -181,6 +358,68 @@
        "a": "LCM = 24 minute."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "20 aur 30 ka HCF?",
+       "a": "10."
+      },
+      {
+       "q": "4 aur 6 ka LCM?",
+       "a": "12."
+      },
+      {
+       "q": "Prime number kya hai?",
+       "a": "Wo number jo sirf 1 aur khud se bhaage - 2, 3, 5, 7."
+      },
+      {
+       "q": "15 aur 45 ka HCF?",
+       "a": "15."
+      },
+      {
+       "q": "8 aur 12 ka LCM?",
+       "a": "24."
+      },
+      {
+       "q": "Sa-prime numbers ka HCF?",
+       "a": "1."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: socho aur lagao",
+     "type": "extra",
+     "items": [
+      {
+       "q": "63 aur 84 ka HCF (factorisation se)?",
+       "a": "21."
+      },
+      {
+       "q": "6, 8 ka LCM?",
+       "a": "24."
+      },
+      {
+       "q": "Sabse badi tile jisse 24 aur 36 dono ki jagah poore bhar jaayein?",
+       "a": "HCF = 12."
+      },
+      {
+       "q": "Ek line likho: HCF-LCM kaam kahan aate hain?",
+       "a": "Ghanti, tile, mithai batna, aur samay ka hisaab."
+      },
+      {
+       "q": "HCF kabhi LCM se bada ho sakta hai?",
+       "a": "Sirf jab dono numbers barabar ho (us waqt dono barabar)."
+      },
+      {
+       "q": "45 aur 60 ka LCM?",
+       "a": "180."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -190,5 +429,14 @@
    "title": "Yaad rakho",
    "text": "Baantna = HCF, milna = LCM."
   }
- ]
+ ],
+ "deep_points": [
+  "HCF (Maha Samapvavartak) do ya zyada sankhyaon ka sabse bada saanjha gunankhand hota hai.",
+  "LCM (Laghutam Samapvavartya) sabse chhota saanjha gune hota hai.",
+  "Abhajya gunankhandan (prime factorisation) se dono nikalte hain: 24 = 2^3 x 3, 36 = 2^2 x 3^2.",
+  "HCF = saanjhe gunankhand ki sabse chhoti ghaat; LCM = saare gunankhand ki sabse badi ghaat.",
+  "HCF x LCM = pehli sankhya x doosri sankhya."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -11,6 +11,194 @@
  "chapterTitle": "Large Numbers Around Us",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Bade numbers ka kram",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jaise hum chhote numbers ginte hain, waise hi bade numbers ka bhi apna kram hota hai. 10 hazaar = 1 'lakh'? Nahi! Pehle kram samjho: 10 chhote = 1 bada, 100 = 1 sau, 1000 = 1 hazaar, 100 hazaar = 1 lakh, 100 lakh = 1 crore, 100 crore = 1 arab, 100 arab = 1 kharab.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Naam",
+    "Kaisa likhna hai",
+    "Kitna"
+   ],
+   "rows": [
+    [
+     "1 hazaar",
+     "1,000",
+     "10 sau"
+    ],
+    [
+     "1 lakh",
+     "1,00,000",
+     "100 hazaar"
+    ],
+    [
+     "10 lakh",
+     "10,00,000",
+     "1 million"
+    ],
+    [
+     "1 crore",
+     "1,00,00,000",
+     "100 lakh"
+    ],
+    [
+     "1 arab",
+     "1,00,00,00,000",
+     "100 crore"
+    ],
+    [
+     "1 kharab",
+     "1,00,00,00,00,000",
+     "100 arab"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Indian place-value system",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me numbers ko \"hazaar-lakh-crore\" wale kram me likhte hain aur comma uske hisaab se lagate hain. Pehle 3 ankon (hazaar tak), phir har 2 ankon ka group. Jaise 4,56,78,901. English system me group 3-3 ka hota hai (456,789,012). Dono me digits wahi hote hain, sirf comma ki jagah badalti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Indian",
+    "English",
+    "Dono me"
+   ],
+   "rows": [
+    [
+     "4,56,78,901",
+     "456,789,012",
+     "char-crore chhepan lakh..."
+    ],
+    [
+     "1,00,000",
+     "100,000",
+     "ek lakh"
+    ],
+    [
+     "25,00,000",
+     "2,500,000",
+     "pachees lakh"
+    ],
+    [
+     "7,00,00,000",
+     "70,000,000",
+     "saat crore"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Bade number padhna aur likhna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Number ko padhne ka tarika: group karke padho. 8,34,67,105 = \"aath crore chauntis lakh sadsath hazaar sau paanch\". Pehle crore, phir lakh, phir hazaar, phir sau. Digit ka place dekho: har jagah (place) ka apna value hota hai - 7 lakh me 7 = 7 x 1,00,000.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 5,07,26,340 ko Indian aur English system me likho aur padh kar batao.",
+     ""
+    ],
+    [
+     "(1) Indian: 5,07,26,340 - \"paanch crore saat lakh chhabbis hazaar teen sau chalis\".",
+     ""
+    ],
+    [
+     "(2) English: 50,726,340 - \"fifty million seven hundred twenty-six thousand three hundred forty\".",
+     ""
+    ],
+    [
+     "(3) Place value: 5 -> 5 crore, 0 -> lakh, 7 -> 7 lakh, 2 -> 20 hazaar, 6 -> 6 hazaar, 3 -> 3 sau, 4 -> 40.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: digits wahi, groups alag.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: English tarike se Indian commas lagana (1,000,000 ko Indian me 10,00,000 likhna hai). Ek aur galti: sabse chhoti face ka digit aur sabse bada digit me confuse hona - dhyan se place dekho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1 million = 10 lakh aur 1 billion = 100 crore. Isi liye news me \"crore\" zyada aur \"million\" kam sunai deta hai - dono ek hi tarah naapo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1 crore me kitne lakh hote hain?   (Uttar: 100 lakh.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1 arab me kitne crore hote hain?   (Uttar: 100 crore.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bade number khud likho",
+   "text": "Apne ghar ke sabse bade number likho - jaise pincode, mobile numbers, units of bijli, paani bill. Unhe Indian aur English dono tarah se likho. Ant me likho: kis number me kitne crore hain.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bharat ki jansankhya 140 crore se zyada hai. Aise bade numbers ko padhne ke liye sthaan-man (place value) samajhna zaroori hai.",
+    "Bharatiya paddhati: hazaar, lakh, crore, arab, kharab. Antarrashtriya paddhati: thousand, million, billion.",
+    "1 lakh = 1,00,000; 1 crore = 1,00,00,000; 1 arab = 100 crore.",
+    "Bade numbers ko aasani se padhne ke liye 3-2-2 ke group me comma lagate hain: 34,56,78,910."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +223,6 @@
    "text": "Crore, arab aur kharab - bade numbers ki duniya!"
   },
   {
-   "type": "p",
-   "text": "Bharat ki jansankhya 140 crore se zyada hai. Aise bade numbers ko padhne ke liye sthaan-man (place value) samajhna zaroori hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +237,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bharatiya paddhati: hazaar, lakh, crore, arab, kharab. Antarrashtriya paddhati: thousand, million, billion."
-  },
-  {
-   "type": "p",
-   "text": "1 lakh = 1,00,000; 1 crore = 1,00,00,000; 1 arab = 100 crore."
-  },
-  {
-   "type": "p",
-   "text": "Bade numbers ko aasani se padhne ke liye 3-2-2 ke group me comma lagate hain: 34,56,78,910."
   },
   {
    "type": "table",
@@ -186,6 +358,68 @@
        "a": "Baarah lakh paintalis hazaar chhe sau aathattar; dugni 24,91,356."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "1 lakh me kitne hazaar hote hain?",
+       "a": "100 hazaar."
+      },
+      {
+       "q": "1 million kitne lakh hota hai?",
+       "a": "10 lakh."
+      },
+      {
+       "q": "Indian system me comma kahan lagta hai?",
+       "a": "Pehle 3 ankan ke baad, phir har 2 ankan par."
+      },
+      {
+       "q": "4,00,00,000 ko shabdon me likho.",
+       "a": "Chaar crore."
+      },
+      {
+       "q": "50,00,000 ko English system me likho.",
+       "a": "5,000,000."
+      },
+      {
+       "q": "Digits ka place value kya batata hai?",
+       "a": "Digit kis jagah (crore/lakh/hazaar) par hai - wahi value ka swaroop batata hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: hisaab lagao",
+     "type": "extra",
+     "items": [
+      {
+       "q": "10 lakh + 5 hazaar?",
+       "a": "10,05,000 = das lakh paanch hazaar."
+      },
+      {
+       "q": "1 crore ka 10 guna?",
+       "a": "10 crore."
+      },
+      {
+       "q": "Sabse bada 5-ankan number?",
+       "a": "99,999."
+      },
+      {
+       "q": "Kya 1 arab > 1 kharab?",
+       "a": "Nahi - 1 kharab = 100 arab, isliye chhota."
+      },
+      {
+       "q": "2,34,56,789 me 3 ka place value?",
+       "a": "3 lakh (3,00,000)."
+      },
+      {
+       "q": "Ek line likho: bade number kahan kaam aate hain?",
+       "a": "Jansankhya, paisa, doori aur bijli ke hisaab me - sab jagah."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -195,5 +429,13 @@
    "title": "Yaad rakho",
    "text": "Comma laga kar padhna seekho - bade number aasan ho jaate hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Bharat ki jansankhya 140 crore se zyada hai. Aise bade numbers ko padhne ke liye sthaan-man (place value) samajhna zaroori hai.",
+  "Bharatiya paddhati: hazaar, lakh, crore, arab, kharab. Antarrashtriya paddhati: thousand, million, billion.",
+  "1 lakh = 1,00,000; 1 crore = 1,00,00,000; 1 arab = 100 crore.",
+  "Bade numbers ko aasani se padhne ke liye 3-2-2 ke group me comma lagate hain: 34,56,78,910."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

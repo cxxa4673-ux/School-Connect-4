@@ -11,6 +11,192 @@
  "chapterTitle": "Parallel and Intersecting Lines",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Rekhaon ke rishte",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do rekhaayein ek doosre se milti hain to unhe \"pratichhedi\" (intersecting) kehte hain. Jo rekhaayein kabhi na milein - chahe jitni aage badhao - unhe \"samantar\" (parallel) kehte hain. Railway ki patriyan aur exercise book ki lines samantar hoti hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Naam",
+    "Kya",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Samantar (parallel)",
+     "kabhi nahi milti, doori barabar",
+     "patri, note-book ki line"
+    ],
+    [
+     "Pratichhedi (intersecting)",
+     "ek bindu par milti hain",
+     "plus chinh, kainchi"
+    ],
+    [
+     "Lambwat (perpendicular)",
+     "90 degree par milti hain",
+     "deewar aur farash"
+    ],
+    [
+     "Transversal",
+     "do rekhaon ko kaatti hui tirchi rekha",
+     "patri ke upar se jaati sarak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kone kaise bante hain",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do rekhaayein miltin hain to 4 kone bante hain. Samne wale kone \"shirshabhimukhi\" (vertically opposite) hote hain aur barabar hote hain. Jab ek transversal do samantar rekhaon ko kaatti hai, to aaur bhi khaas kone bante hain - samgna, ekantarik aur saha-antarik.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kone ka naam",
+    "Kya",
+    "Gun"
+   ],
+   "rows": [
+    [
+     "Sangat (corresponding)",
+     "ek hi taraf, ek hi stithi par",
+     "barabar"
+    ],
+    [
+     "Ekantarik (alternate)",
+     "aamne-saamne, transversal ke alag alag",
+     "barabar"
+    ],
+    [
+     "Saha-antar (co-interior)",
+     "ek hi taraf ke andar ke kone",
+     "jod 180 degree"
+    ],
+    [
+     "Shirshabhimukhi",
+     "milne par samne ke kone",
+     "barabar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kone ke naam unke naap se",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kone naap ke hisaab se: nyoon (acute - 90 degree se kam), samkon (right - 90 degree), adhik (obtuse - 90 degree se zyada par 180 degree se kam), rinn (straight - 180 degree), prativarti (reflex - 180 degree se zyada) aur poorn (360 degree). Do kone \"poorak\" (complementary) hote hain jab unka jod 90 degree ho, aur \"sampurak\" (supplementary) jab jod 180 degree ho.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Do samantar rekhaon ko transversal kaatta hai. Ek kona 65 degree ka hai. Baaki saat kone nikalo.",
+     ""
+    ],
+    [
+     "(1) Shirshabhimukhi: samne wala bhi 65 degree.",
+     ""
+    ],
+    [
+     "(2) Saha-antar (co-interior): 180 - 65 = 115 degree.",
+     ""
+    ],
+    [
+     "(3) Sangat (corresponding): wahi 65 degree.",
+     ""
+    ],
+    [
+     "(4) Ekantarik: 115 degree.",
+     ""
+    ],
+    [
+     "(5) Isi tarah chaar kone 65 degree ke aur chaar 115 degree ke honge.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: samantar hone se chaar kone barabar aur apne saha-antar ke jod 180 degree.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: saha-antar kono ko barabar samajhna. Saha-antar kone barabar nahi hote - unka jod 180 degree hota hai (sampurak). Sirf sangat aur ekantarik kone barabar hote hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: samantar rekhaon ka \"sabse chhota\" doori har jagah same hota hai - isi liye rail ki patriyan kabhi nahi miltin. Aisa doori naapne ke liye 90 degree par naapo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Samantar rekhaayein kab milti hain?   (Uttar: Kabhi nahi - chahe jitna aage badhao.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Do kone poorak kab hote hain?   (Uttar: Jab unka jod 90 degree ho.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rekhaon ki khoj",
+   "text": "Apne aas-paas (kamre, school, sadak) se 3 samantar, 3 pratichhedi aur 3 lambwat jodiyan dhoondho aur likho. Ant me likho: sabse aam kaun sa jodi mili.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Do lakeerein jab kabhi nahi milti to wo parallel hoti hain (jaise rail ki patriyan).",
+    "Jab wo ek bindu par milti hain to intersecting hoti hain; 90° par milein to perpendicular.",
+    "Transversal ek lakeer hai jo do parallel lakeeron ko kaatti hai. Isse 8 kone bante hain.",
+    "Aise kone: sangat kone (corresponding angles - barabar), ekantarik (alternate - barabar), aur andar ke kone (co-interior) ka jod 180° hota hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +221,6 @@
    "text": "Rekhaon ke rishte - parallel, intersecting aur transversal!"
   },
   {
-   "type": "p",
-   "text": "Do lakeerein jab kabhi nahi milti to wo parallel hoti hain (jaise rail ki patriyan)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -49,18 +231,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Jab wo ek bindu par milti hain to intersecting hoti hain; 90° par milein to perpendicular."
-  },
-  {
-   "type": "p",
-   "text": "Transversal ek lakeer hai jo do parallel lakeeron ko kaatti hai. Isse 8 kone bante hain."
-  },
-  {
-   "type": "p",
-   "text": "Aise kone: sangat kone (corresponding angles - barabar), ekantarik (alternate - barabar), aur andar ke kone (co-interior) ka jod 180° hota hai."
   },
   {
    "type": "diagram",
@@ -177,6 +347,68 @@
        "a": "Apne shabdon me likho: Do lakeerein jab kabhi nahi milti to wo parallel hoti hain (jaise rail ki patriyan). Jab wo ek bindu par milti hain to intersecting hoti hain; 90° par milein to perpendicular."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Parallel aur intersecting me farak likho.",
+       "a": "Parallel kabhi nahi milti; intersecting ek bindu par milti hai."
+      },
+      {
+       "q": "Lambwat kone kitne ka hota hai?",
+       "a": "90 degree."
+      },
+      {
+       "q": "Transversal kya hai?",
+       "a": "Wo rekha jo do rekhaon ko kaatti hai."
+      },
+      {
+       "q": "Sangat kone ka gun?",
+       "a": "Barabar hote hain."
+      },
+      {
+       "q": "Saha-antar kono ka jod?",
+       "a": "180 degree (sampurak)."
+      },
+      {
+       "q": "Ek kona 45 degree, uska sampurak?",
+       "a": "135 degree."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: kone pehchano",
+     "type": "extra",
+     "items": [
+      {
+       "q": "120 degree kaunsa kona hai?",
+       "a": "Adhik (obtuse) - 90 degree se zyada, 180 degree se kam."
+      },
+      {
+       "q": "Do kono ka jod 180 degree - inhe kya kehte hain?",
+       "a": "Sampurak (supplementary)."
+      },
+      {
+       "q": "Ek kona 30 degree, uska poorak?",
+       "a": "60 degree."
+      },
+      {
+       "q": "Vertical (shirshabhimukhi) kone kaise hote hain?",
+       "a": "Barabar."
+      },
+      {
+       "q": "Ek line par bane do kone ka jod?",
+       "a": "180 degree - rinn kone."
+      },
+      {
+       "q": "Ek line likho: kone kaam kahan aate hain?",
+       "a": "Architecture, naksha, khel ke maidan aur deewar-farash - har jagah."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -186,5 +418,13 @@
    "title": "Yaad rakho",
    "text": "Parallel ka matlab: kabhi na milna, chahe kitna badhao."
   }
- ]
+ ],
+ "deep_points": [
+  "Do lakeerein jab kabhi nahi milti to wo parallel hoti hain (jaise rail ki patriyan).",
+  "Jab wo ek bindu par milti hain to intersecting hoti hain; 90° par milein to perpendicular.",
+  "Transversal ek lakeer hai jo do parallel lakeeron ko kaatti hai. Isse 8 kone bante hain.",
+  "Aise kone: sangat kone (corresponding angles - barabar), ekantarik (alternate - barabar), aur andar ke kone (co-interior) ka jod 180° hota hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }
