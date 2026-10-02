@@ -58,7 +58,7 @@ async function asTeacher(subject = 'Physics') {
   fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years' } });
   fireEvent.click(screen.getByRole('button', { name: /Next/ }));
   fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 60000 });
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 60000 });
   await act(async () => { await new Promise((r) => setTimeout(r, 800)); });
 }
 

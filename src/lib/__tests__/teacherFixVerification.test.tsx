@@ -67,7 +67,7 @@ async function asTeacher(subject = 'Chemistry', email = EMAIL) {
   fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years' } });
   fireEvent.click(screen.getByRole('button', { name: /Next/ }));
   fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), {
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches/i), {
     timeout: 60000,
   });
   await act(async () => {
@@ -153,7 +153,7 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
     cleanup();
     await signIn(EMAIL);
     await boot();
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), {
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches/i), {
       timeout: 60000,
     });
     expect(live().subject, 'subject after re-login').toBe('Chemistry');
@@ -174,7 +174,7 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
       const leakedParent = /Child Live Overview|Linked Child|Parent Mirror Portal|AI Progress Guard/i.test(t);
       expect(leakedAdmin, `${v}: institution-admin UI rendered for a teacher`).toBe(false);
       expect(leakedParent, `${v}: parent UI rendered for a teacher`).toBe(false);
-      const bounced = /Faculty Overview|Faculty & Content Creator Portal|My Batches/i.test(t);
+      const bounced = /Faculty Dashboard|Faculty Overview|Faculty & Content Creator Portal|My Batches/i.test(t);
       const refused = /Not available for your role/i.test(t);
       expect(bounced || refused, `${v}: neither redirected nor refused — got "${t.slice(0, 120)}"`).toBe(true);
     }

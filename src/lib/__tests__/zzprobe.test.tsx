@@ -72,7 +72,7 @@ describe('probe', () => {
     const done = await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 });
     out.step3Text = (document.body.textContent || '').replace(/\s+/g, ' ').slice(0, 1500);
     fireEvent.click(done);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 40000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 40000 });
     await act(async () => { await new Promise((r) => setTimeout(r, 800)); });
 
     out.storageKeys = Object.keys(localStorage);

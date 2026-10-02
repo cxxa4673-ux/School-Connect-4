@@ -27,6 +27,14 @@
  *   TEACHER_AUDIT_FILE=/tmp/audit8.json npx vitest run \
  *     --config vitest.audit.config.ts src/lib/__tests__/teacherAudit8Gaps.test.tsx
  */
+/*
+ * Boot-waits below key off "Faculty Desk" — the sidebar section heading and
+ * footer banner, which render for a teacher on EVERY view. They used to key off
+ * dashboard/tab copy, which silently depended on the teacher sidebar carrying a
+ * "My Batches" entry; when that entry was folded into the dashboard tab bar
+ * (2026-10-02) the waits that resume onto Chat had nothing left to match and
+ * died at the 60s timeout. Match on something role-stable, not view-stable.
+ */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { screen, fireEvent, waitFor, act, cleanup } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
@@ -95,7 +103,7 @@ async function asTeacher(subject = 'Physics', email = T_EMAIL, name = T_NAME) {
   fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years' } });
   fireEvent.click(screen.getByRole('button', { name: /Next/ }));
   fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal/i), {
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Desk|Faculty Dashboard|Faculty Overview|My Batches/i), {
     timeout: 60000,
   });
   await act(async () => {
@@ -278,7 +286,7 @@ describe('Phase 8 — the gaps phases 1–7 never covered', () => {
     // they shipped. Open the tab and re-run the same row-scoped check.
     await goTo('teacher-portal');
     const bankTabEl = Array.from(document.querySelectorAll('main button')).find((b) =>
-      /My Question Bank/i.test(accName(b))
+      /^Question Bank/i.test(accName(b))
     );
     if (!bankTabEl) {
       record({
@@ -436,7 +444,7 @@ describe('Phase 8 — the gaps phases 1–7 never covered', () => {
     cleanup();
     await signIn(T_EMAIL);
     await boot();
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal/i), {
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Desk|Faculty Dashboard|Faculty Overview|My Batches/i), {
       timeout: 60000,
     });
     const tId = live()?.id;
@@ -710,7 +718,7 @@ describe('Phase 8 — the gaps phases 1–7 never covered', () => {
     // A real reload = tear the React tree down and boot again from storage only.
     cleanup();
     await boot();
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal/i), { timeout: 60000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Desk|Faculty Dashboard|Faculty Overview|My Batches/i), { timeout: 60000 });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 1200));
     });

@@ -14,6 +14,45 @@ import { setLibraryManageIntent } from '../../lib/libraryFocus';
 /** The four subjects the question form offers. */
 type SubjectChoice = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
 
+/* -------------------------------------------------------------------------- *
+ * Field vocabulary (redesign 2026-10-02)
+ *
+ * This portal is almost entirely forms — 47 inputs, selects and textareas —
+ * and it had written NINE different recipes for them: three paddings (`p-2`,
+ * `p-2.5`, `px-3 py-2`, `px-2.5 py-1.5`), two fills (`bg-slate-800` vs
+ * `bg-slate-950`), two radii, a sub-12px size, and three different focus
+ * colours (blue, purple, none at all). Two fields doing the same job on the
+ * same screen did not match, which is most of why the page "looked wrong"
+ * without any single control being obviously broken.
+ *
+ * This is the identical problem `Button.tsx` was written to solve for the 44
+ * hand-rolled buttons, and it gets the identical answer: one closed recipe,
+ * declared once.
+ *
+ *   FIELD      the default — same `min-h-9 px-3 py-2 text-xs` geometry as
+ *              Button's `md`, so a field and a button in one row line up
+ *   FIELD_SM   dense inline editors — matches Button's `sm` (`min-h-8`)
+ *
+ * Colour is kept OUT of the base so a variant can set it without two
+ * `text-*` utilities fighting over stylesheet order.
+ * -------------------------------------------------------------------------- */
+const FIELD_BASE =
+  'w-full min-h-9 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 ' +
+  'text-xs placeholder:text-slate-500 outline-none transition-colors ' +
+  'focus:border-purple-500 disabled:opacity-60';
+const FIELD = `${FIELD_BASE} text-slate-200`;
+/** Computed, read-back values (auto-reconciled total marks). */
+const FIELD_TOTAL = `${FIELD_BASE} text-emerald-400 font-bold`;
+/** Server/derived values the teacher may read but not type into. */
+const FIELD_READONLY = `${FIELD} read-only:opacity-70 read-only:cursor-not-allowed`;
+/** Dense variant for the inline edit rows inside a list item. */
+const FIELD_SM =
+  'w-full min-h-8 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 ' +
+  'text-xs text-slate-200 placeholder:text-slate-500 outline-none transition-colors ' +
+  'focus:border-purple-500 disabled:opacity-60';
+/** The one label style above a field (12px floor, quiet, consistent gap). */
+const FIELD_LABEL = 'block text-xs text-slate-400 mb-1';
+
 /**
  * FIX(m6): the four standard Assertion–Reason choices (NTA / CBSE wording).
  * The A–R format has a FIXED option set, but the form reused the plain
@@ -44,6 +83,7 @@ import {
   ArrowRight,
   ChevronRight,
   BookOpen,
+  FileText,
   ListChecks,
   Calendar,
   MessageCircle,
@@ -1082,8 +1122,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {activeTab === 'batches' && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-white tracking-wide">
-                Assigned Batches & Student Performance Roster
+              <h2 className="text-sm font-bold text-white tracking-wide flex items-center gap-2">
+                <Users className="w-4 h-4 text-purple-400" />
+                <span>Assigned Batches & Student Performance Roster</span>
               </h2>
               <span className="text-xs text-purple-400 font-semibold">
                 {isLinkedToInstitution
@@ -1137,7 +1178,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       <AnimatedCard className="p-4 rounded-2xl bg-slate-900 shadow-sm space-y-3">
                         <div className="flex items-start justify-between">
                           <div>
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
+                            <span className="text-xs px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
                               {batch.targetExam}
                             </span>
                             <h3 className="text-sm font-bold text-white mt-1.5">
@@ -1166,7 +1207,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               }
                             </strong>
                           </p>
-                          <p className="text-[11px] text-slate-400 font-mono">
+                          <p className="text-xs text-slate-400 font-mono">
                             {batch.schedule}
                           </p>
                         </div>
@@ -1225,7 +1266,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <Plus className="w-3.5 h-3.5" />
                     Add a Student to start receiving doubts
                   </Button>
-                  <p className="text-[10px] text-slate-500 pt-1">
+                  <p className="text-xs text-slate-500 pt-1">
                     Opens Chat, where you can add a student by their
                     School-Connect ID.
                   </p>
@@ -1242,12 +1283,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                           {ch.studentName || ch.title}
                         </span>
                         {ch.subject && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold shrink-0">
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold shrink-0">
                             {ch.subject}
                           </span>
                         )}
                       </div>
-                      <span className="text-[10px] text-slate-400 shrink-0">
+                      <span className="text-xs text-slate-400 shrink-0">
                         {ch.lastMessageTime}
                       </span>
                     </div>
@@ -1913,7 +1954,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <div>
                   <label
                     htmlFor="tq-subject"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Subject
                   </label>
@@ -1928,7 +1969,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       setNewChapter('');
                       setNewTopic('');
                     }}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                   >
                     <option value="Physics">Physics</option>
                     <option value="Chemistry">Chemistry</option>
@@ -1940,7 +1981,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <div>
                   <label
                     htmlFor="target-exam"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Target Exam
                   </label>
@@ -1948,7 +1989,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     id="target-exam"
                     value={newExam}
                     onChange={(e: any) => setNewExam(e.target.value)}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                   >
                     {availableExams.map((ex) => (
                       <option key={ex} value={ex}>
@@ -1964,10 +2005,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       onChange={(e) => setCustomExam(e.target.value)}
                       maxLength={MAX_EXAM_NAME_LENGTH}
                       placeholder="e.g. WBJEE, CUET"
-                      className="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200"
+                      className={`mt-1 ${FIELD}`}
                     />
                   )}
-                  <p className="text-[10px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     A new exam becomes selectable for students automatically
                     once its first question is published.
                   </p>
@@ -1981,7 +2022,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     honest.) */}
                   <label
                     htmlFor="tq-year"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Year / Shift
                   </label>
@@ -1992,14 +2033,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     max={new Date().getFullYear() + 2}
                     value={newYear}
                     onChange={(e) => setNewYear(e.target.value)}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="difficulty"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Difficulty
                   </label>
@@ -2007,7 +2048,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     id="difficulty"
                     value={difficulty}
                     onChange={(e: any) => setDifficulty(e.target.value)}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                   >
                     <option value="Easy">Easy</option>
                     <option value="Medium">Medium</option>
@@ -2020,7 +2061,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <div>
                   <label
                     htmlFor="tq-chapter"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Chapter Name
                   </label>
@@ -2031,13 +2072,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     value={newChapter}
                     onChange={(e) => setNewChapter(e.target.value)}
                     placeholder={`e.g. a ${newSubject} chapter`}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="specific-micro-topic"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Specific Micro-Topic
                   </label>
@@ -2047,7 +2088,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     maxLength={120}
                     value={newTopic}
                     onChange={(e) => setNewTopic(e.target.value)}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                   />
                 </div>
               </div>
@@ -2055,7 +2096,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               <div>
                 <label
                   htmlFor="question-text-markdown-formu"
-                  className="block text-slate-400 mb-1"
+                  className={FIELD_LABEL}
                 >
                   Question Text (Markdown & Formula formatted)
                 </label>
@@ -2066,14 +2107,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   value={newQuestionText}
                   onChange={(e) => setNewQuestionText(e.target.value)}
                   placeholder="Enter complete question statement..."
-                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 focus:outline-none focus:border-purple-500"
+                  className={FIELD}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="question-type"
-                  className="block text-slate-400 mb-1"
+                  className={FIELD_LABEL}
                 >
                   Question Type
                 </label>
@@ -2098,14 +2139,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       setOpt4('');
                     }
                   }}
-                  className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                  className={FIELD}
                 >
                   <option value="single_correct">Single Correct (MCQ)</option>
                   <option value="numerical">Numerical Value</option>
                   <option value="assertion_reason">Assertion–Reason</option>
                 </select>
                 {newQuestionType === 'assertion_reason' && (
-                  <p className="text-[10px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     Assertion–Reason uses the four standard choices (locked).
                     Put both the Assertion (A) and the Reason (R) in the
                     Question Text.
@@ -2118,7 +2159,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   <div>
                     <label
                       htmlFor="correct-numerical-answer"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       Correct Numerical Answer
                     </label>
@@ -2129,13 +2170,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={numericalAnswer}
                       onChange={(e) => setNumericalAnswer(e.target.value)}
                       placeholder="e.g. 12.5"
-                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-emerald-400 font-bold"
+                      className={FIELD_TOTAL}
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="tolerance"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       Tolerance (±)
                     </label>
@@ -2146,7 +2187,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={numericalTolerance}
                       onChange={(e) => setNumericalTolerance(e.target.value)}
                       placeholder="e.g. 0.01"
-                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                      className={FIELD}
                     />
                   </div>
                 </div>
@@ -2155,7 +2196,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   <div>
                     <label
                       htmlFor="option-1"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       Option 1
                     </label>
@@ -2166,13 +2207,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={opt1}
                       onChange={(e) => setOpt1(e.target.value)}
                       readOnly={newQuestionType === 'assertion_reason'}
-                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
+                      className={FIELD_READONLY}
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="option-2"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       Option 2
                     </label>
@@ -2183,13 +2224,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={opt2}
                       onChange={(e) => setOpt2(e.target.value)}
                       readOnly={newQuestionType === 'assertion_reason'}
-                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
+                      className={FIELD_READONLY}
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="option-3"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       Option 3
                     </label>
@@ -2200,13 +2241,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={opt3}
                       onChange={(e) => setOpt3(e.target.value)}
                       readOnly={newQuestionType === 'assertion_reason'}
-                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
+                      className={FIELD_READONLY}
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="option-4"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       Option 4
                     </label>
@@ -2217,7 +2258,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={opt4}
                       onChange={(e) => setOpt4(e.target.value)}
                       readOnly={newQuestionType === 'assertion_reason'}
-                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
+                      className={FIELD_READONLY}
                     />
                   </div>
                 </div>
@@ -2228,7 +2269,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   <div>
                     <label
                       htmlFor="correct-option"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       Correct Option
                     </label>
@@ -2236,7 +2277,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       id="correct-option"
                       value={correctIdx}
                       onChange={(e) => setCorrectIdx(Number(e.target.value))}
-                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-emerald-400 font-bold"
+                      className={FIELD_TOTAL}
                     >
                       <option value={0}>Option 1</option>
                       <option value={1}>Option 2</option>
@@ -2249,7 +2290,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <div>
                   <label
                     htmlFor="key-formula-used"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Key Formula Used
                   </label>
@@ -2260,7 +2301,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     value={formulaUsed}
                     onChange={(e) => setFormulaUsed(e.target.value)}
                     placeholder="e.g. 1/f = (μ-1)(1/R1 - 1/R2)"
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                   />
                 </div>
               </div>
@@ -2268,7 +2309,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               <div>
                 <label
                   htmlFor="detailed-step-by-step-soluti"
-                  className="block text-slate-400 mb-1"
+                  className={FIELD_LABEL}
                 >
                   Detailed Step-by-Step Solution & Teacher Notes
                 </label>
@@ -2279,7 +2320,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   value={explanation}
                   onChange={(e) => setExplanation(e.target.value)}
                   placeholder="Explain the intuition and derivation..."
-                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                  className={FIELD}
                 />
               </div>
 
@@ -2298,20 +2339,21 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           to fix it and no way to withdraw it. */}
         {activeTab === 'my-questions' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-sm font-bold text-white tracking-wide">
-                My Question Bank ({myQuestionList.length})
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-white tracking-wide flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-purple-400" />
+                <span>My Question Bank ({myQuestionList.length})</span>
               </h2>
               {questionMsg && (
                 <span
                   role="status"
-                  className={`text-[11px] font-semibold ${questionMsgKind === 'err' ? 'text-rose-300' : 'text-emerald-300'}`}
+                  className={`text-xs font-semibold ${questionMsgKind === 'err' ? 'text-rose-300' : 'text-emerald-300'}`}
                 >
                   {questionMsg}
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-xs text-slate-500">
               Questions you authored. Edit to correct the text, options, answer
               key or explanation; withdraw to pull it out of every student's
               practice pool.
@@ -2340,14 +2382,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-[11px] text-slate-300 font-semibold">
+                          <p className="text-xs text-slate-300 font-semibold">
                             {q.subject} · {q.chapter || 'No chapter'} ·{' '}
                             {q.difficulty}
                           </p>
-                          <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-2">
+                          <p className="text-xs text-slate-400 mt-0.5 line-clamp-2">
                             {q.questionText}
                           </p>
-                          <p className="text-[10px] text-slate-500 mt-1">
+                          <p className="text-xs text-slate-500 mt-1">
                             {q.examType}
                             {q.year ? ` ${q.year}` : ''} · used in {usedInTests}{' '}
                             of your test
@@ -2389,7 +2431,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       {isEditing && (
                         <div className="mt-3 pt-3 border-t border-slate-800 space-y-3">
                           <label className="block" htmlFor={`eq-text-${q.id}`}>
-                            <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                            <span className={FIELD_LABEL}>
                               Question text
                             </span>
                             <textarea
@@ -2403,7 +2445,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                 }))
                               }
                               rows={3}
-                              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                              className={FIELD}
                             />
                           </label>
 
@@ -2412,7 +2454,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               className="block"
                               htmlFor={`eq-chapter-${q.id}`}
                             >
-                              <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                              <span className={FIELD_LABEL}>
                                 Chapter
                               </span>
                               <input
@@ -2425,14 +2467,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                     chapter: e.target.value,
                                   }))
                                 }
-                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                className={FIELD}
                               />
                             </label>
                             <label
                               className="block"
                               htmlFor={`eq-difficulty-${q.id}`}
                             >
-                              <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                              <span className={FIELD_LABEL}>
                                 Difficulty
                               </span>
                               <select
@@ -2445,7 +2487,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                       .value as Question['difficulty'],
                                   }))
                                 }
-                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                className={FIELD}
                               >
                                 <option value="Easy">Easy</option>
                                 <option value="Medium">Medium</option>
@@ -2458,7 +2500,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             role="group"
                             aria-label="Options and correct answer"
                           >
-                            <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                            <span className={FIELD_LABEL}>
                               Options (tick the correct one)
                             </span>
                             <div className="space-y-2">
@@ -2484,7 +2526,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                     className="flex-1 flex items-center gap-2"
                                     htmlFor={`eq-opt-${q.id}-${i}`}
                                   >
-                                    <span className="text-[10px] font-bold text-slate-500 w-4 shrink-0">
+                                    <span className="text-xs font-bold text-slate-500 w-4 shrink-0">
                                       {String.fromCharCode(65 + i)}
                                     </span>
                                     <input
@@ -2500,7 +2542,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                         }))
                                       }
                                       aria-label={`Option ${String.fromCharCode(65 + i)} text`}
-                                      className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                      className={`flex-1 ${FIELD}`}
                                     />
                                   </label>
                                 </div>
@@ -2512,7 +2554,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             className="block"
                             htmlFor={`eq-explanation-${q.id}`}
                           >
-                            <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                            <span className={FIELD_LABEL}>
                               Explanation
                             </span>
                             <textarea
@@ -2526,7 +2568,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                 }))
                               }
                               rows={2}
-                              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                              className={FIELD}
                             />
                           </label>
                         </div>
@@ -2543,10 +2585,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {activeTab === 'create-test' && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-white tracking-wide">
-                Compose a Test from the Question Bank
+              <h2 className="text-sm font-bold text-white tracking-wide flex items-center gap-2">
+                <FileText className="w-4 h-4 text-purple-400" />
+                <span>Compose a Test from the Question Bank</span>
               </h2>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 {selectedQuestionIds.length} question(s) selected
               </span>
             </div>
@@ -2574,7 +2617,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="test-title"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Test Title
                   </label>
@@ -2585,14 +2628,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     value={testTitle}
                     onChange={(e) => setTestTitle(e.target.value)}
                     placeholder="e.g. Physics Rotational Motion Chapter Test"
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
+                    className={FIELD}
                     required
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="ct-duration"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Duration (minutes)
                   </label>
@@ -2603,18 +2646,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     max={240}
                     value={testDuration}
                     onChange={(e) => setTestDuration(e.target.value)}
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
+                    className={FIELD}
                   />
                   {/* FIX(M7): min=5 is only native form validation, which this
                     submit bypassed — a 1-minute paper could be published. */}
-                  <p className="text-[10px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     Minimum 5 minutes.
                   </p>
                 </div>
                 <div>
                   <label
                     htmlFor="ct-marks"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Total Marks
                   </label>
@@ -2624,11 +2667,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     min={1}
                     value={testMarks}
                     onChange={(e) => setTestMarks(e.target.value)}
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
+                    className={FIELD}
                   />
                   {/* FIX(M5): live reconciliation so the declared total cannot
                     silently disagree with the paper. */}
-                  <p className="text-[10px] mt-1 text-slate-500">
+                  <p className="text-xs mt-1 text-slate-500">
                     {selectedQuestionIds.length} selected ×{' '}
                     {marksPerQuestion || '0'} ={' '}
                     <span
@@ -2650,7 +2693,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   </p>
                 </div>
                 <div>
-                  <label htmlFor="ct-mpq" className="block text-slate-400 mb-1">
+                  <label htmlFor="ct-mpq" className={FIELD_LABEL}>
                     Marks per question
                   </label>
                   <input
@@ -2659,13 +2702,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     min={1}
                     value={marksPerQuestion}
                     onChange={(e) => setMarksPerQuestion(e.target.value)}
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
+                    className={FIELD}
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="ct-negative"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Negative marks
                   </label>
@@ -2676,18 +2719,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     step="0.25"
                     value={negativeMarks}
                     onChange={(e) => setNegativeMarks(e.target.value)}
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
+                    className={FIELD}
                   />
                   {/* FIX(m7): negative marking was hardcoded to 0 with no control,
                     yet JEE Main/Advanced papers have it. */}
-                  <p className="text-[10px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     0 for CBSE-style papers.
                   </p>
                 </div>
                 <div>
                   <label
                     htmlFor="target-exam-2"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Target Exam
                   </label>
@@ -2695,7 +2738,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     id="target-exam-2"
                     value={testExam}
                     onChange={(e: any) => setTestExam(e.target.value)}
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                   >
                     {availableExams.map((ex) => (
                       <option key={ex} value={ex}>
@@ -2711,14 +2754,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       onChange={(e) => setCustomTestExam(e.target.value)}
                       maxLength={MAX_EXAM_NAME_LENGTH}
                       placeholder="e.g. WBJEE, CUET"
-                      className="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200"
+                      className={`mt-1 ${FIELD}`}
                     />
                   )}
                 </div>
                 <div>
                   <label
                     htmlFor="test-type"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Test Type
                   </label>
@@ -2726,7 +2769,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     id="test-type"
                     value={testType}
                     onChange={(e: any) => setTestType(e.target.value)}
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                   >
                     <option>Full Mock</option>
                     <option>Chapter Test</option>
@@ -2739,7 +2782,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <div>
                   <label
                     htmlFor="subject"
-                    className="block text-slate-400 mb-1"
+                    className={FIELD_LABEL}
                   >
                     Subject
                   </label>
@@ -2747,7 +2790,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     id="subject"
                     value={testSubject}
                     onChange={(e: any) => setTestSubject(e.target.value)}
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                   >
                     <option>Physics</option>
                     <option>Chemistry</option>
@@ -2766,7 +2809,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   Series name (optional)
                   <input
                     id="series-title"
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                     value={seriesTitle}
                     maxLength={100}
                     placeholder="e.g. JEE 2027 complete preparation"
@@ -2780,7 +2823,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   Recommended practice date (optional)
                   <input
                     id="series-scheduled-at"
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    className={FIELD}
                     type="datetime-local"
                     value={scheduledAt}
                     onChange={(e) => setScheduledAt(e.target.value)}
@@ -2794,7 +2837,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               <div role="group" aria-labelledby="ct-question-picker">
                 <span
                   id="ct-question-picker"
-                  className="block text-slate-400 mb-1.5 text-xs"
+                  className={FIELD_LABEL}
                 >
                   Select questions to include ({questions.length} in bank)
                 </span>
@@ -2811,10 +2854,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                         className="mt-0.5 accent-blue-500"
                       />
                       <span className="flex-1">
-                        <span className="text-[11px] text-slate-300 font-semibold">
+                        <span className="text-xs text-slate-300 font-semibold">
                           {q.subject} · {q.chapter}
                         </span>
-                        <span className="block text-[11px] text-slate-400 mt-0.5 line-clamp-2">
+                        <span className="block text-xs text-slate-400 mt-0.5 line-clamp-2">
                           {q.questionText}
                         </span>
                       </span>
@@ -2844,14 +2887,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   My Published Tests ({myTests.length})
                 </h3>
                 {testDeleteMsg && (
-                  <span className="text-[11px] text-amber-300">
+                  <span className="text-xs text-amber-300">
                     {testDeleteMsg}
                   </span>
                 )}
               </div>
 
               {myTests.length === 0 ? (
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Nothing published by you yet. Compose a test above and it will
                   appear here.
                 </p>
@@ -2871,7 +2914,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             <p className="text-xs font-bold text-white truncate">
                               {t.title}
                             </p>
-                            <p className="text-[10px] text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-400 mt-0.5">
                               {t.targetExam} · {t.testType} ·{' '}
                               {t.durationMinutes} min · {attempts} attempt
                               {attempts === 1 ? '' : 's'}
@@ -2911,7 +2954,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               className="block"
                               htmlFor={`et-title-${t.id}`}
                             >
-                              <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                              <span className={FIELD_LABEL}>
                                 Test title
                               </span>
                               <input
@@ -2924,7 +2967,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                     title: e.target.value,
                                   }))
                                 }
-                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                className={FIELD}
                               />
                             </label>
                             <div className="grid grid-cols-3 gap-3 [&>*]:min-w-0">
@@ -2932,7 +2975,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                 className="block"
                                 htmlFor={`et-duration-${t.id}`}
                               >
-                                <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                                <span className={FIELD_LABEL}>
                                   Duration (min)
                                 </span>
                                 <input
@@ -2946,14 +2989,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                       durationMinutes: Number(e.target.value),
                                     }))
                                   }
-                                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                  className={FIELD}
                                 />
                               </label>
                               <label
                                 className="block"
                                 htmlFor={`et-marks-${t.id}`}
                               >
-                                <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                                <span className={FIELD_LABEL}>
                                   Total marks
                                 </span>
                                 <input
@@ -2967,14 +3010,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                       totalMarks: Number(e.target.value),
                                     }))
                                   }
-                                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                  className={FIELD}
                                 />
                               </label>
                               <label
                                 className="block"
                                 htmlFor={`et-difficulty-${t.id}`}
                               >
-                                <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                                <span className={FIELD_LABEL}>
                                   Difficulty
                                 </span>
                                 <select
@@ -2987,7 +3030,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                         .value as Test['difficulty'],
                                     }))
                                   }
-                                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                  className={FIELD}
                                 >
                                   <option value="Easy">Easy</option>
                                   <option value="Moderate">Moderate</option>
@@ -2997,7 +3040,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                 </select>
                               </label>
                             </div>
-                            <p className="text-[10px] text-slate-500">
+                            <p className="text-xs text-slate-500">
                               The {t.questions?.length ?? 0} question
                               {t.questions?.length === 1 ? '' : 's'} and all
                               recorded attempts stay as they are.
@@ -3024,6 +3067,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {/* Tab 3: Marketplace */}
         {activeTab === 'marketplace' && (
           <div className="space-y-4">
+            {/* Every other tab opens with a heading that says where you are;
+                this one opened straight onto a yellow advisory banner, so the
+                tab read as an error state rather than a section. */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-white tracking-wide flex items-center gap-2">
+                <ShoppingBag className="w-4 h-4 text-purple-400" />
+                <span>Marketplace</span>
+              </h2>
+              <span className="text-xs text-slate-400">
+                Apne notes aur books portal par bech sakte ho
+              </span>
+            </div>
+
             {/* Book Store (2026-09-24): yahan ki listings portal ke liye hain.
                 Paid book bechne ke liye class/subject/chapter ke saath Library se
                 publish hota hai — ek hi jagah se sab jagah (Study, PYQ, Store). */}
@@ -3063,7 +3119,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               {itemMsg && (
                 <span
                   role="status"
-                  className="text-[11px] font-semibold text-emerald-300"
+                  className="text-xs font-semibold text-emerald-300"
                 >
                   {itemMsg}
                 </span>
@@ -3094,7 +3150,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <X className="w-4 h-4" />
                   </Button>
                 )}
-                <span className="text-[10px] text-slate-500 shrink-0">
+                <span className="text-xs text-slate-500 shrink-0">
                   {visibleListings.length}/{marketplaceItems.length}
                 </span>
               </div>
@@ -3133,7 +3189,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="resource-title"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       Resource Title
                     </label>
@@ -3144,12 +3200,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={resTitle}
                       onChange={(e) => setResTitle(e.target.value)}
                       placeholder="e.g. Rotational Motion Formula Sheet"
-                      className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                      className={FIELD}
                       required
                     />
                   </div>
                   <div>
-                    <label htmlFor="tag" className="block text-slate-400 mb-1">
+                    <label htmlFor="tag" className={FIELD_LABEL}>
                       Tag
                     </label>
                     <input
@@ -3159,13 +3215,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={resTag}
                       onChange={(e) => setResTag(e.target.value)}
                       placeholder="e.g. JEE Main"
-                      className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                      className={FIELD}
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="mr-price"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       Price
                     </label>
@@ -3175,13 +3231,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={resPrice}
                       onChange={(e) => setResPrice(e.target.value)}
                       placeholder="Empty = free · or ₹299"
-                      className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                      className={FIELD}
                     />
                   </div>
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="file-link-url-optional"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       File / link URL (optional)
                     </label>
@@ -3192,13 +3248,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       value={resUrl}
                       onChange={(e) => setResUrl(e.target.value)}
                       placeholder="https://… — students open this from their library"
-                      className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                      className={FIELD}
                     />
                   </div>
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="content-type"
-                      className="block text-slate-400 mb-1"
+                      className={FIELD_LABEL}
                     >
                       Content Type
                     </label>
@@ -3206,7 +3262,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       id="content-type"
                       value={resType}
                       onChange={(e: any) => setResType(e.target.value)}
-                      className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                      className={FIELD}
                     >
                       <option>Notes</option>
                       <option>Guide</option>
@@ -3223,7 +3279,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   Publish Resource
                 </Button>
                 {/* FIX(C4): publishing gave no confirmation either way. */}
-                <p className="text-[10px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Leave Price empty to list it as free. A number like{' '}
                   <span className="font-mono">299</span> or{' '}
                   <span className="font-mono">₹299</span> sets a price.
@@ -3237,7 +3293,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <StaggerItem key={item.id}>
                   <AnimatedCard className="p-4 rounded-2xl bg-slate-900 shadow-sm space-y-3">
                     <div className="flex items-start justify-between">
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
+                      <span className="text-xs px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
                         {item.tag}
                       </span>
                       <span className="text-xs font-bold text-emerald-400">
@@ -3248,7 +3304,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <h3 className="text-xs font-bold text-white leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-[10px] text-slate-500">
+                    <p className="text-xs text-slate-500">
                       by {item.authorName}
                       {item.authorId === currentUser.id ? ' (you)' : ''} ·{' '}
                       {item.contentType}
@@ -3272,7 +3328,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             className="block"
                             htmlFor={`ei-title-${item.id}`}
                           >
-                            <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                            <span className={FIELD_LABEL}>
                               Title
                             </span>
                             <input
@@ -3285,7 +3341,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                   title: e.target.value,
                                 }))
                               }
-                              className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                              className={FIELD_SM}
                             />
                           </label>
                           <div className="grid grid-cols-2 gap-2 [&>*]:min-w-0">
@@ -3293,7 +3349,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               className="block"
                               htmlFor={`ei-price-${item.id}`}
                             >
-                              <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                              <span className={FIELD_LABEL}>
                                 Price (blank = Free)
                               </span>
                               <input
@@ -3306,14 +3362,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                   }))
                                 }
                                 placeholder="Free"
-                                className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                                className={FIELD_SM}
                               />
                             </label>
                             <label
                               className="block"
                               htmlFor={`ei-tag-${item.id}`}
                             >
-                              <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                              <span className={FIELD_LABEL}>
                                 Tag
                               </span>
                               <input
@@ -3326,7 +3382,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                     tag: e.target.value,
                                   }))
                                 }
-                                className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                                className={FIELD_SM}
                               />
                             </label>
                           </div>
@@ -3334,7 +3390,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             className="block"
                             htmlFor={`ei-type-${item.id}`}
                           >
-                            <span className="block text-[10px] font-bold text-slate-400 tracking-wide mb-1">
+                            <span className={FIELD_LABEL}>
                               Content type
                             </span>
                             <select
@@ -3347,7 +3403,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                     .value as ResourceItem['contentType'],
                                 }))
                               }
-                              className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                              className={FIELD_SM}
                             >
                               <option value="Notes">Notes</option>
                               <option value="Course">Course</option>
@@ -3378,7 +3434,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                         </div>
                       )
                     ) : (
-                      <p className="text-[10px] text-slate-500 text-center">
+                      <p className="text-xs text-slate-500 text-center">
                         Listed by another creator — read-only for you.
                       </p>
                     )}

@@ -133,7 +133,7 @@ async function asTeacher() {
   fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years' } });
   fireEvent.click(screen.getByRole('button', { name: /Next/ }));
   fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), {
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches/i), {
     timeout: 60000,
   });
   await settle(800);
@@ -264,7 +264,7 @@ describe('9.3 — a published test can be EDITED without losing attempts (was T-
     await publishQuestion('Which quantity is conserved in an isolated system undergoing collision?');
 
     // Compose a test from the bank.
-    fireEvent.click(screen.getByRole('button', { name: /\+ Create Test/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Create Test/i }));
     await settle(600);
     const title = fieldByLabel(/Test Title|Title/i) as HTMLInputElement | null;
     expect(title, 'the test title box must exist').toBeTruthy();
@@ -321,7 +321,7 @@ describe('9.3 — a published test can be EDITED without losing attempts (was T-
 describe('9.4 — a marketplace listing can be EDITED (was T-004)', () => {
   it('Edit changes title/price and keeps downloads + rating', async () => {
     await asTeacher();
-    fireEvent.click(findBtn(/Content Marketplace/i)!);
+    fireEvent.click(findBtn(/^Marketplace/i)!);
     await settle(700);
 
     const addBtn = findBtn(/Add New Resource/i);

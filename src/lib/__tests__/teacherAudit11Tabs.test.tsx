@@ -137,7 +137,7 @@ async function asTeacher() {
   await boot();
   await completeOnboarding('teacher');
   await waitFor(
-    () => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i),
+    () => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i),
     { timeout: 60000 }
   );
   await settle(700);
